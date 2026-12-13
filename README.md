@@ -1,0 +1,58 @@
+# 帝国学院 · AoE2 Academy
+
+帝国学院是面向《帝国时代 II》玩家的独立项目，围绕录像复盘、战术研究、沙盘推演与专项练习展开。
+
+从一场比赛的录像中找到关键决策，回到当时的玩家视角，推演其他走法。把多场比赛中反复出现的决策整理成例题，再用陌生的局面检验自己是否真正理解。
+
+**项目阶段**　产品与工程设计、可运行的数据实验、离线样例。当前没有通用游戏客户端、全版本原生重演服务或已上线的网站。最新工程决策见[多版本录像引擎](ENGINE.md)。
+
+## 先打开这三个入口
+
+| 想了解什么 | 从哪里开始 |
+|---|---|
+| 产品为什么值得做，第一版先交付什么 | [产品总方案](PRODUCT-STRATEGY.md) · [网页回放与竞品](REPLAY-DESIGN.md) |
+| 给一份录像，怎样识别版本、提取状态和长期播放 | [引擎选型与兼容验证](ENGINE.md) · [七局压缩实测](research/CACHE-STUDY.md) |
+| 如何从一个片段走到更高层的知识 | [知识体系](KNOWLEDGE-V2.md) · [逐层设计](KNOWLEDGE-LAYERS.md) · [综合问题](KNOWLEDGE-COMBINATIONS.md) |
+
+## 两个离线样例
+
+下载仓库后在浏览器中打开下列文件。GitHub 文件页主要用于阅读源码。
+
+- [知识分层手册](research/knowledge_atlas.html)可单文件离线使用。查找“连续施压”，点开净收益、时间窗口、后方负荷和相应的下层知识。目录包含 19 类知识的 99 层设计，以及 24 个跨类型问题的 83 个组合节点。
+- [样本回放与教学题](research/demo.html)须与同目录下的 demo.js 和 sample.js 一起使用。可查看一局公开样本的数值投影、跳转和虚构对照题。只展示已有字段，原始游戏、美术和声音均未附带。[样本说明和复现](research/README.md)
+
+## 架构共识
+
+1. **录像入库**　保留原件、规则和来源身份。系统选择支持相应版本的解析或重演提供方。只有指令时标清能力范围，不假定全部状态已知。
+2. **分析与回放**　同一事实流可供程序统计、战术发现、知识证据和回放缓存使用。单次分析可边读边算。对不可再生的轨道、已发布的证据及高频访问片段优先保留独立状态。按需导出离线包。
+3. **从比赛到知识**　M 追查事实，T 分析当时的选择，K 提炼可跨局检验的知识。同一知识可被多座塔引用。横向关联、时序与论证依赖分开管理。
+4. **控制成本**　已发现机会不设建档数量上限。先用程序计算，再对重点、反例和缺口进行模型分析。修订时依据来源、范围和版本补算。
+5. **分清证据**　真实记录、推断、假设、模拟和个人偏好各自标示。盲题只用当时可知的信息。合成题与真实比赛统计隔离。
+
+## 文档导航
+
+| 方向 | 当前方案 | 补充资料与历史取舍 |
+|---|---|---|
+| 产品与训练 | [产品路线](PRODUCT-STRATEGY.md) · [地图增强、决策与沙盘](DECISION-LAB.md) | [早期产品场景](PRODUCT.md) |
+| 回放与呈现 | [网页功能树](REPLAY-DESIGN.md) · [原生观感与操作](REPLAY-FIDELITY.md) | [既有格式、项目与样本](REPLAY-ARCHITECTURE.md) |
+| 版本与存储 | [多版本引擎、直算与缓存](ENGINE.md) · [十种分块编码比较](research/CACHE-STUDY.md) | [历史构建清单](REPLAY-BUILDS.md) · [一千对文件长度](research/storage_summary.json) |
+| 比赛与战术分析 | [分析系统](SYSTEM.md) · [三座金字塔](PYRAMIDS.md) · [18 层维度](DIMENSIONS.md) | [案例与验收题](PYRAMID-EXAMPLES.md) · [设计复核](PYRAMID-REVIEW.md) · [早期想法](ANALYSIS.md) |
+| 知识与认知 | [知识图与知识原子](KNOWLEDGE-V2.md) · [局部塔](KNOWLEDGE-LAYERS.md) · [综合塔](KNOWLEDGE-COMBINATIONS.md) | [可查询手册](research/knowledge_atlas.html) · [结构数据](research/knowledge_atlas.json) |
+| 工作量与预算 | [单局模型测量](research/TACTIC-TOKENS.md) · [预算试算表](budget/tactical-analysis.xlsx) | [早期整站估算](ESTIMATE.md) · [可调估算程序](research/analysis_budget.py) |
+| 验证与演进 | [执行记录](EXECUTION-LOG.md) · [实验入口](research/README.md) | [分析结构样例](research/analysis_schema.sql) · [采样损失](research/sampling_grid_result.json) |
+
+较早文档保留决策背景。产品优先级以产品总方案为准，运行时与缓存以引擎选型为准，局部层与综合问题以 v2.1 目录为准。旧 K0–K5 保留作跨局研究流程。模型、单价、吞吐、工期与综合评分属于当时的情景假设，采购和上线前应另行核对。
+
+## 本地检查
+
+以下检查在项目根目录运行，使用 Python 3.12 标准库，无需联网、游戏、模型密钥或第三方服务。
+
+```sh
+python3 research/check_contract.py
+python3 research/knowledge_graph.py
+python3 research/decision_checks.py
+python3 research/build_knowledge_atlas.py
+python3 research/check_package.py
+```
+
+依赖公开数据的可重复实验另见[实验说明](research/README.md)和[压缩对照](research/CACHE-STUDY.md)。仓库附有可核对的结果与输入摘要，不随附原始比赛档、私有讨论附件、原版运行时或游戏资源。
