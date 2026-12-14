@@ -1,3 +1,4 @@
+import ts from "typescript";
 import { it, expect } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -48,8 +49,23 @@ it("configures component tones, density and accessible pressed state", () => {
 it("pages compose the design system without page-only styling or DOM", () => {
   for (const file of readdirSync("src").filter((f) => f.endsWith(".tsx"))) {
     const text = readFileSync("src/" + file, "utf8");
-    expect(text, file).not.toMatch(
-      /\b(?:style|className)=|<\/?[a-z][\w-]*(?:\s|\/?>)|import .*\.css['"]/,
+    const src = ts.createSourceFile(
+      file,
+      text,
+      ts.ScriptTarget.Latest,
+      true,
+      ts.ScriptKind.TSX,
     );
+    function check(n: ts.Node) {
+      if (ts.isJsxSelfClosingElement(n) || ts.isJsxOpeningElement(n)) {
+        expect(n.tagName.getText(src), file).toMatch(/^[A-Z]/);
+      }
+      if (ts.isJsxAttribute(n))
+        expect(n.name.getText(src), file).not.toMatch(/^(?:style|className)$/);
+      if (ts.isImportDeclaration(n))
+        expect(n.moduleSpecifier.getText(src), file).not.toMatch(/\.css['"]$/);
+      ts.forEachChild(n, check);
+    }
+    check(src);
   }
 });

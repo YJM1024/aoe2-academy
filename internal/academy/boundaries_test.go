@@ -16,6 +16,7 @@ func TestPackageBoundaries(t *testing.T) {
 	const root = "github.com/YJM1024/aoe2-academy/internal/"
 	allowed := map[string][]string{
 		"engine":         {},
+		"lessons":        {},
 		"recording":      {},
 		"exchange":       {"engine"},
 		"playback":       {"github.com/parquet-go/parquet-go"},
@@ -23,7 +24,7 @@ func TestPackageBoundaries(t *testing.T) {
 		"ingest":         {"engine", "recording", "sage"},
 		"store":          {"modernc.org/sqlite"},
 		"academy":        {"engine", "exchange", "ingest", "recording", "store"},
-		"viewer":         {"academy", "engine", "playback"},
+		"viewer":         {"academy", "engine", "playback", "lessons"},
 		"../cmd/server":  {"viewer"},
 		"../cmd/academy": {"academy", "engine", "exchange"},
 	}

@@ -144,6 +144,10 @@ func (a *app) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		q.Del("view")
 	}
 	p := r.URL.Path
+	if p == "/api/library" || p == "/api/practice" || p == "/api/grade" {
+		learning(w, p, q)
+		return
+	}
 	validFrame := p == "/api/frame" && len(q["ms"]) == 1
 	validFeatures := p == "/api/features" && len(q["id"]) == 1
 	if len(q) > 1 || len(q) == 1 && !validFrame && !validFeatures {

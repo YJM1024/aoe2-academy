@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  BookOpen,
   MonitorPlay,
   CircleHelp,
   Eye,
@@ -8,11 +9,13 @@ import {
 } from "lucide-react";
 import { Theme, Shell, Chip, Button, Dialog, Text, Empty, Stack } from "./ui";
 import { read, type Match } from "./data";
+import { Academy } from "./Academy";
 import { Replay } from "./Replay";
 function App() {
   const [m, load] = useState<Match>(),
     [help, open] = useState(false),
     [error, fail] = useState(false);
+  const [origin, setOrigin] = useState<string>();
   const [tab, select] = useState("replay");
   useEffect(() => {
     read<Match>("match")
@@ -40,6 +43,14 @@ function App() {
               <ChartNoAxesCombined size={17} />
               全局统计
             </Button>
+            <Button
+              label="知识学院"
+              active={tab === "academy"}
+              onClick={() => select("academy")}
+            >
+              <BookOpen size={17} />
+              知识学院
+            </Button>
           </>
         }
         actions={
@@ -62,7 +73,17 @@ function App() {
         }
       >
         {m ? (
-          <Replay match={m} statistics={tab === "stats"} />
+          tab === "academy" ? (
+            <Academy
+              match={m}
+              review={(point) => {
+                setOrigin(point.id);
+                select("replay");
+              }}
+            />
+          ) : (
+            <Replay match={m} origin={origin} statistics={tab === "stats"} />
+          )
         ) : (
           <Empty>
             {error ? "本地数据未能载入，请检查服务后刷新。" : "正在载入对局…"}

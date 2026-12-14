@@ -41,19 +41,22 @@ import {
 } from "./data";
 export function Replay({
   match: m,
+  origin,
   statistics,
 }: {
   match: Match;
+  origin?: string;
   statistics: boolean;
 }) {
   const initial = useMemo(
     () =>
-      m.source === "commands"
+      m.events.find((e) => e.id === origin) ??
+      (m.source === "commands"
         ? (m.events.find(
             (e) => e.orderX != null && e.atMs >= m.lastMs * 0.55,
           ) ?? preferred(m.events))
-        : preferred(m.events),
-    [m],
+        : preferred(m.events)),
+    [m, origin],
   );
   const [selected, select] = useState<EventPoint | undefined>(initial),
     [time, seek] = useState(bound(m, initial?.atMs ?? m.firstMs));
