@@ -14,16 +14,19 @@ import (
 )
 
 type match struct {
-	ID       string   `json:"id"`
-	Title    string   `json:"title"`
-	Subtitle string   `json:"subtitle"`
-	Source   string   `json:"source"`
-	FirstMS  int64    `json:"firstMs"`
-	LastMS   int64    `json:"lastMs"`
-	Map      *terrain `json:"map"`
-	Players  []player `json:"players"`
-	Events   []event  `json:"events"`
-	Limits   []string `json:"limits"`
+	ID       string           `json:"id"`
+	Title    string           `json:"title"`
+	Subtitle string           `json:"subtitle"`
+	Source   string           `json:"source"`
+	FirstMS  int64            `json:"firstMs"`
+	LastMS   int64            `json:"lastMs"`
+	Map      *terrain         `json:"map"`
+	Players  []player         `json:"players"`
+	Events   []event          `json:"events"`
+	Limits   []string         `json:"limits"`
+	Layers   map[string]int   `json:"layers,omitempty"`
+	Reviews  []engine.Finding `json:"reviews,omitempty"`
+	Unlinked int              `json:"unlinked"`
 }
 type terrain struct {
 	Width     int      `json:"width"`
@@ -140,6 +143,19 @@ func load(source, store string) (*review, error) {
 		m.Limits = append(m.Limits, "坐标仅表示单条指令的目标。当前解析结果不含地图、单位位置或到达结果。")
 	}
 	m.Events = collectEvents(x, r, study, m.Map)
+	m.Layers, m.Unlinked = study.Tactics.Counts, study.Tactics.UnlinkedActions
+	for _, n := range study.Tactics.Findings {
+		if n.Layer == "L7" || n.Layer == "L6" {
+			n.Inputs = nil // lower-level evidence stays in the study projection
+			if rest, ok := strings.CutPrefix(n.Text, "本段优先复查 "); ok {
+				kind, detail, _ := strings.Cut(rest, "，")
+				if label, found := titles[kind]; found {
+					n.Text = "本段优先复查 " + label + "，" + detail
+				}
+			}
+			m.Reviews = append(m.Reviews, n)
+		}
+	}
 	return &review{m, engine.Metrics(x, r), snapshots(timeline, x.Frames), indexFeatures(m.Events, study.Features)}, nil
 }
 

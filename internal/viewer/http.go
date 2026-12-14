@@ -122,6 +122,10 @@ func (a *app) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "local origin required", http.StatusForbidden)
 		return
 	}
+	if r.URL.Path == "/api/plan" {
+		planRequest(w, r)
+		return
+	}
 	if r.Method != http.MethodGet {
 		h.Set("Allow", "GET")
 		http.Error(w, "GET only", http.StatusMethodNotAllowed)

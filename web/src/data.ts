@@ -24,6 +24,16 @@ export type Match = {
   players: { id: number; name: string }[];
   events: EventPoint[];
   limits: string[];
+  unlinked?: number;
+  layers?: Record<string, number>;
+  reviews?: {
+    ID: string;
+    Layer: string;
+    Text: string;
+    Side: number;
+    Start: number;
+    End: number;
+  }[];
 };
 export type Reading = {
   id: number;
@@ -47,6 +57,7 @@ export type Features = {
     Priority: string;
   }[];
   Points: {
+    PointID: string;
     Cutoff: number;
     Values: {
       Key: string;
@@ -91,4 +102,20 @@ export async function read<T>(path: string, signal?: AbortSignal): Promise<T> {
   const r = await fetch("/api/" + path, { signal });
   if (!r.ok) throw Error("读取失败 · " + r.status);
   return r.json();
+}
+
+// Limit visual collisions without dropping anything from the event index.
+export function overviewMarks(
+  events: EventPoint[],
+  start: number,
+  end: number,
+) {
+  const bins = new Map<number, EventPoint>();
+  for (const e of events) {
+    if (e.atMs < start || e.atMs > end) continue;
+    const index = Math.floor(((e.atMs - start) * 32) / (end - start + 1));
+    const old = bins.get(index);
+    if (!old || e.priority > old.priority) bins.set(index, e);
+  }
+  return [...bins.values()];
 }

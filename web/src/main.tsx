@@ -1,15 +1,27 @@
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  Compass,
   BookOpen,
   MonitorPlay,
   CircleHelp,
   Eye,
   ChartNoAxesCombined,
 } from "lucide-react";
-import { Theme, Shell, Chip, Button, Dialog, Text, Empty, Stack } from "./ui";
+import {
+  Retained,
+  Theme,
+  Shell,
+  Chip,
+  Button,
+  Dialog,
+  Text,
+  Empty,
+  Stack,
+} from "./ui";
 import { read, type Match } from "./data";
 import { Academy } from "./Academy";
+import { Preparation } from "./Preparation";
 import { Replay } from "./Replay";
 function App() {
   const [m, load] = useState<Match>(),
@@ -51,6 +63,14 @@ function App() {
               <BookOpen size={17} />
               知识学院
             </Button>
+            <Button
+              label="备战沙盘"
+              active={tab === "prep"}
+              onClick={() => select("prep")}
+            >
+              <Compass size={17} />
+              备战沙盘
+            </Button>
           </>
         }
         actions={
@@ -72,8 +92,11 @@ function App() {
           </>
         }
       >
+        <Retained active={tab === "prep"}>
+          <Preparation />
+        </Retained>
         {m ? (
-          tab === "academy" ? (
+          tab === "prep" ? null : tab === "academy" ? (
             <Academy
               match={m}
               review={(point) => {

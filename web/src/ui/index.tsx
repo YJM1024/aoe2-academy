@@ -1,5 +1,6 @@
 import {
   isValidElement,
+  useState,
   type ReactNode as Node,
   type CSSProperties,
   useRef,
@@ -306,4 +307,11 @@ export function Grid({ children, min = 270 }: Slot & { min?: number }) {
       {children}
     </div>
   );
+}
+export function Retained({ active, children }: Slot & { active: boolean }) {
+  const [mounted, keep] = useState(active);
+  useEffect(() => {
+    if (active) keep(true);
+  }, [active]);
+  return mounted || active ? <div hidden={!active}>{children}</div> : null;
 }

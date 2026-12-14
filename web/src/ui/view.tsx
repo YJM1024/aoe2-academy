@@ -109,6 +109,7 @@ export function Board({
   }, [focusId]);
   useLayoutEffect(() => {
     const el = canvas.current!;
+    size({ w: el.clientWidth, h: el.clientHeight });
     const resize = new ResizeObserver(([e]) =>
       size({ w: e.contentRect.width, h: e.contentRect.height }),
     );
@@ -186,36 +187,43 @@ export function Board({
             onSelect?.(a, b);
         }}
       />
-      {ar && target && x >= 0 && x <= w && y >= 0 && y <= h && (
-        <div className="overlay">
-          <svg
-            width={w}
-            height={h}
-            fill="none"
-            stroke="var(--brand)"
-            strokeWidth={2}
-          >
-            <ellipse cx={x} cy={y} rx={34} ry={17} fill="#53ffbf22" />
-            <ellipse cx={x} cy={y} rx={42} ry={21} strokeDasharray="4 5" />
-            <path d={`M${x} ${y - 17} L${lx + 14} ${ly + 26}`} />
-            {target.link && (
-              <>
-                <line x1={x} y1={y} x2={bx} y2={by} strokeDasharray="6 4" />
-                <ellipse cx={bx} cy={by} rx={29} ry={14} />
-              </>
-            )}
-          </svg>
-          <div className="callout" style={{ left: lx, top: ly }}>
-            <Row gap={6}>
-              <MapPin size={15} />
-              <Text size="sm" tone="brand" bold>
-                {target.tag ?? "战术标记"}
-              </Text>
-            </Row>
-            <Text bold>{target.label}</Text>
+      {ar &&
+        target &&
+        w > 0 &&
+        h > 0 &&
+        x >= 0 &&
+        x <= w &&
+        y >= 0 &&
+        y <= h && (
+          <div className="overlay">
+            <svg
+              width={w}
+              height={h}
+              fill="none"
+              stroke="var(--brand)"
+              strokeWidth={2}
+            >
+              <ellipse cx={x} cy={y} rx={34} ry={17} fill="#53ffbf22" />
+              <ellipse cx={x} cy={y} rx={42} ry={21} strokeDasharray="4 5" />
+              <path d={`M${x} ${y - 17} L${lx + 14} ${ly + 26}`} />
+              {target.link && (
+                <>
+                  <line x1={x} y1={y} x2={bx} y2={by} strokeDasharray="6 4" />
+                  <ellipse cx={bx} cy={by} rx={29} ry={14} />
+                </>
+              )}
+            </svg>
+            <div className="callout" style={{ left: lx, top: ly }}>
+              <Row gap={6}>
+                <MapPin size={15} />
+                <Text size="sm" tone="brand" bold>
+                  {target.tag ?? "战术标记"}
+                </Text>
+              </Row>
+              <Text bold>{target.label}</Text>
+            </div>
           </div>
-        </div>
-      )}
+        )}
       <div className="maptools">
         <Button
           variant="glass"

@@ -32,6 +32,7 @@ import {
   read,
   bound,
   preferred,
+  overviewMarks,
   visible,
   type Match,
   type EventPoint,
@@ -63,7 +64,7 @@ export function Replay({
   const [playing, play] = useState(false),
     [speed, rate] = useState(1),
     [full, focus] = useState(false);
-  const [frame, load] = useState<Frame>(),
+  const [frame, load] = useState<Frame & { requested: number }>(),
     [error, fail] = useState(false);
   const [tab, change] = useState("events"),
     [query, search] = useState(""),
@@ -78,15 +79,16 @@ export function Replay({
   const list = useMemo(() => visible(m.events, side, query), [side, query, m]);
   const index = selected ? list.indexOf(selected) : -1;
   const markers = useMemo(
-    () =>
-      list
-        .slice()
-        .sort((a, b) => b.priority - a.priority)
-        .slice(0, 32)
-        .filter((e) => e.atMs >= m.firstMs && e.atMs <= m.lastMs),
+    () => overviewMarks(list, m.firstMs, m.lastMs),
     [list, m],
   );
   const jump = (t: number) => {
+    select(
+      list
+        .slice()
+        .reverse()
+        .find((e) => e.atMs <= t),
+    );
     play(false);
     seek(bound(m, t));
     place(undefined);
@@ -119,17 +121,33 @@ export function Replay({
     }
   }, [statistics]);
   useEffect(() => {
-    if (!playing) return;
     elapsed.current = performance.now();
-    const id = setInterval(() => {
-      const now = performance.now(),
-        delta = now - elapsed.current;
-      elapsed.current = now;
-      seek((t) => bound(m, t + delta * speed));
-    }, 120);
-    return () => clearInterval(id);
-  }, [playing, speed, m]);
+  }, [playing, speed]);
   useEffect(() => {
+    if (!playing || (m.map && frame?.requested !== time)) return;
+    const id = setTimeout(
+      () => {
+        const now = performance.now(),
+          delta = now - elapsed.current;
+        elapsed.current = now;
+        seek((t) => bound(m, t + delta * speed));
+      },
+      Math.max(0, 120 - (performance.now() - elapsed.current)),
+    );
+    return () => clearTimeout(id);
+  }, [playing, speed, m, time, frame?.requested]);
+  useEffect(() => {
+    if (playing) {
+      const event = list
+        .slice()
+        .reverse()
+        .find((e) => e.atMs <= time);
+      if (
+        event &&
+        (!selected || event.atMs > selected.atMs || time < selected.atMs)
+      )
+        select(event);
+    }
     if (time >= m.lastMs) play(false);
   }, [time, m]);
   useEffect(() => {
@@ -161,7 +179,7 @@ export function Replay({
     read<Frame>("frame?ms=" + time, ac.signal)
       .then((v) => {
         if (!ac.signal.aborted && v.atMs <= time) {
-          load(v);
+          load({ ...v, requested: time });
           fail(false);
         }
       })
@@ -196,7 +214,7 @@ export function Replay({
     selected?.x != null && selected.y != null
       ? { x: selected.x, y: selected.y, label: selected.title }
       : undefined;
-  const point = features?.Points[0];
+  const point = features?.Points.find((p) => p.PointID === selected?.id);
   const distance = point?.Values.find(
     (v) => v.Key === "space.site_distance" && v.Value != null,
   );
@@ -218,7 +236,10 @@ export function Replay({
           link: other ? ([other.X, other.Y] as [number, number]) : undefined,
         }
       : undefined;
-  const valid = frame && frame.atMs <= time ? frame : undefined;
+  const valid =
+    frame && frame.atMs <= time && (playing || frame.requested === time)
+      ? frame
+      : undefined;
   const header = (
     <Stack pad={12}>
       <Row gap={9} wrap>
@@ -251,6 +272,61 @@ export function Replay({
         <Text tone="quiet">
           赛后汇总 · 缺失值用 — 标明。不同指标使用各自的观测分母。
         </Text>
+        {m.layers && (
+          <Panel>
+            <Stack>
+              <Row wrap>
+                <Text bold>战术金字塔</Text>
+                <Chip tone="gold">离线模拟 · 不代表胜因</Chip>
+                <Space />
+                <Text tone="quiet">未关联行为 {m.unlinked}</Text>
+              </Row>
+              <Row wrap>
+                {[
+                  "事件",
+                  "行为",
+                  "模式",
+                  "初筛",
+                  "组合",
+                  "重复组合",
+                  "分期",
+                  "全局",
+                ].map((label, i) => (
+                  <Chip key={i}>
+                    L{i} {label} · {m.layers!["L" + i]}
+                  </Chip>
+                ))}
+              </Row>
+              <Grid>
+                {m.reviews
+                  ?.filter((n) => n.Layer === "L7")
+                  .map((n) => (
+                    <Stack key={n.ID}>
+                      <Text bold>玩家 {n.Side}</Text>
+                      <Text>{n.Text}</Text>
+                      <Disclosure title="逐阶段查看">
+                        <Stack>
+                          {m.reviews
+                            ?.filter(
+                              (stage) =>
+                                stage.Layer === "L6" && stage.Side === n.Side,
+                            )
+                            .map((stage) => (
+                              <Stack gap={4} key={stage.ID}>
+                                <Text tone="brand" mono>
+                                  {clock(stage.Start)} – {clock(stage.End)}
+                                </Text>
+                                <Text>{stage.Text}</Text>
+                              </Stack>
+                            ))}
+                        </Stack>
+                      </Disclosure>
+                    </Stack>
+                  ))}
+              </Grid>
+            </Stack>
+          </Panel>
+        )}
         {metrics.length ? (
           <Grid min={320}>
             {metrics.map((d) => (
@@ -541,7 +617,7 @@ export function Replay({
           <Board
             map={m.map}
             pieces={valid?.entities ?? []}
-            target={target}
+            target={valid?.requested === time ? target : undefined}
             focus={spot}
             focusId={String(jumpId)}
             onSelect={(x, y) => place({ x, y })}

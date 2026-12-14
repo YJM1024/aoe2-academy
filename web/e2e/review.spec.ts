@@ -7,6 +7,21 @@ test("演示、地图、标注、查证和回放控制", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByText("双靶场接续出兵").first()).toBeVisible();
   await expect(page.getByText("封建时代").first()).toBeVisible();
+  await expect
+    .poll(() =>
+      page
+        .locator("canvas")
+        .first()
+        .evaluate((n: HTMLCanvasElement) => {
+          const ctx = n.getContext("2d")!;
+          const pixels = ctx.getImageData(0, 0, n.width, n.height).data;
+          const colors = new Set<number>();
+          for (let i = 0; i < pixels.length; i += 3200)
+            colors.add(pixels[i] * 256 + pixels[i + 1]);
+          return colors.size;
+        }),
+    )
+    .toBeGreaterThan(60);
   await page.screenshot({ path: "../outputs/web-desktop.png" });
   await button("放大").click();
   await button("重置视角").click();
@@ -70,6 +85,7 @@ test("普通录像 ZIP 无状态轨，目标点可检索", async ({ page }) => {
   await page.goto("http://127.0.0.1:18912");
   await expect(page.locator("canvas")).toHaveCount(0);
   await expect(page.getByText("指令坐标图")).toBeVisible();
+  await page.screenshot({ path: "../outputs/web-orders.png" });
   await page.getByRole("textbox").fill("建造指令");
   await page
     .getByRole("button", { name: /建造指令/ })
@@ -78,9 +94,10 @@ test("普通录像 ZIP 无状态轨，目标点可检索", async ({ page }) => {
   await expect(
     page.locator('svg[aria-label="建造指令落点"] circle').first(),
   ).toBeVisible();
-  await page.screenshot({ path: "../outputs/web-orders.png" });
+
   await page.getByRole("button", { name: "指令列表" }).click();
   await expect(page.getByText("指令轨道")).toBeVisible();
   await page.getByRole("button", { name: "全局统计" }).click();
+  await expect(page.getByText("战术金字塔")).toBeVisible();
   await expect(page.getByText("部分可测").first()).toBeVisible();
 });

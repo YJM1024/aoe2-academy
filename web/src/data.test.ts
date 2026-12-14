@@ -3,7 +3,14 @@ import { it, expect } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement as el } from "react";
-import { clock, visible, preferred, bound, type Match } from "./data";
+import {
+  overviewMarks,
+  clock,
+  visible,
+  preferred,
+  bound,
+  type Match,
+} from "./data";
 import { Button, Theme, Chip } from "./ui";
 it("orders anchored points and never mutates the source", () => {
   const a = {
@@ -68,4 +75,22 @@ it("pages compose the design system without page-only styling or DOM", () => {
     }
     check(src);
   }
+});
+
+it("covers the full time range and resolves dense periods by priority", () => {
+  const many = Array.from({ length: 100 }, (_, i) => ({
+    id: String(i),
+    side: 1,
+    kind: "build",
+    atMs: i * 100,
+    endMs: i * 100,
+    priority: i % 2,
+    title: "",
+    note: "",
+  }));
+  const marks = overviewMarks(many, 0, 10000);
+  expect(marks.length).toBe(32);
+  expect(marks[0].id).toBe("1");
+  expect(marks[31].atMs).toBeGreaterThan(9500);
+  expect(many.length).toBe(100);
 });
