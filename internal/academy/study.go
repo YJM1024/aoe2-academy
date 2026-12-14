@@ -7,7 +7,6 @@ import (
 	"slices"
 
 	"github.com/YJM1024/aoe2-academy/internal/engine"
-	"github.com/YJM1024/aoe2-academy/internal/ingest"
 	"github.com/YJM1024/aoe2-academy/internal/store"
 )
 
@@ -57,11 +56,15 @@ func (s *Service) Study(id string, width int64, cache bool) (*Study, error) {
 	if width < 100 || width > 60000 {
 		return nil, errors.New("block size must be between 100 and 60000 game milliseconds")
 	}
-	r, err := s.Report(id)
+	k, err := s.resolve(id)
 	if err != nil {
 		return nil, err
 	}
-	key := fmt.Sprintf("%s/%s/%d", ingest.Version, engine.Rules, width)
+	r, err := s.report(k)
+	if err != nil {
+		return nil, err
+	}
+	key := fmt.Sprintf("%s/%s/%d", k.Parser, k.Rules, width)
 	if cache {
 		var hit Study
 		err = s.repo.Part(id, "study", engine.StudyVersion, key, &hit)
@@ -78,7 +81,7 @@ func (s *Service) Study(id string, width int64, cache bool) (*Study, error) {
 			return nil, err
 		}
 	}
-	x, err := s.Facts(id)
+	x, err := s.facts(k)
 	if err != nil {
 		return nil, err
 	}

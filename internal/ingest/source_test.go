@@ -10,7 +10,10 @@ import (
 )
 
 func TestInvalidArchives(t *testing.T) {
-	for _, names := range [][]string{{"../world.parquet"}, {"folder/world.parquet"}, {"world.parquet", "world.parquet"}, {"commands.parquet"}} {
+	for _, names := range [][]string{{"../world.parquet"}, {"folder/world.parquet"}, {"world.parquet", "world.parquet"}, {"commands.parquet"},
+		{"a.aoe2record", "b.AOE2RECORD"}, {"world.parquet", "a.aoe2record"},
+		{"a.aoe2record", "other.txt"}, {"sub/a.aoe2record"}, {"../a.aoe2record"}, {`sub\a.aoe2record`},
+	} {
 		path := filepath.Join(t.TempDir(), "bad.zip")
 		f, e := os.Create(path)
 		if e != nil {
@@ -95,5 +98,29 @@ func TestDirectoryAndArchiveIdentity(t *testing.T) {
 	defer b.Close()
 	if a.Digest != b.Digest {
 		t.Fatal("transport changed identity")
+	}
+}
+
+func TestRecordingZIPSize(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "oversize.zip")
+	f, err := os.Create(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	z := zip.NewWriter(f)
+	if _, err = z.CreateRaw(&zip.FileHeader{Name: "a.aoe2record", UncompressedSize64: maxRecording + 1}); err != nil {
+		t.Fatal(err)
+	}
+	if err = z.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err = f.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if src, err := Open(path); err == nil {
+		src.Close()
+		t.Fatal("oversized recording accepted")
+	} else if err.Error() != "oversized ZIP entry" {
+		t.Fatal(err)
 	}
 }

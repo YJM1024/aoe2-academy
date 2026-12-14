@@ -23,9 +23,14 @@ func words(values ...uint32) []byte {
 // Minimal synthetic DE envelope, without any game assets.
 func fixture(t testing.TB, build uint32, padding int, parts ...[]byte) []byte {
 	t.Helper()
+	return fixtureWithSave(t, build, 0x429999, padding, parts...)
+}
+
+func fixtureWithSave(t testing.TB, build, save uint32, padding int, parts ...[]byte) []byte {
+	t.Helper()
 	h := make([]byte, 40+77)
 	copy(h, "VER 9.4")
-	copy(h[8:], words(0xbf800000, 0x429999, build))
+	copy(h[8:], words(0xbf800000, save, build))
 	for _, i := range []int{40, 44, 73} {
 		copy(h[40+i:], words(0x25fa3))
 	}

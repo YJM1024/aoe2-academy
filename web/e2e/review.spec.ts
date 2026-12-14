@@ -1,0 +1,86 @@
+import { test, expect } from "@playwright/test";
+test("演示、地图、标注、查证和回放控制", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  await page.goto("/");
+  await expect(page.getByText("双靶场接续出兵").first()).toBeVisible();
+  await expect(page.getByText("封建时代").first()).toBeVisible();
+  await page.screenshot({ path: "../outputs/web-desktop.png" });
+  await button("放大").click();
+  await button("重置视角").click();
+  await button("AR 标注").click();
+  await expect(button("AR 标注")).toHaveAttribute("aria-pressed", "false");
+  await button("AR 标注").click();
+  await page
+    .locator("canvas")
+    .first()
+    .click({ position: { x: 100, y: 123 } });
+  await expect(page.getByText("个人标记")).toBeVisible();
+  await button("清除标记").click();
+  await button("下一条").click();
+  await expect(page.getByRole("slider")).toHaveValue("1005000");
+  await button("查看事件详情").click();
+  await expect(button("回到事件")).toBeVisible();
+  await button("返回战术事件").click();
+  await page.getByRole("textbox").fill("双靶场");
+  await expect(page.getByText(/排序 · 1 条/)).toBeVisible();
+  await button("播放").click();
+  await expect
+    .poll(() => page.getByRole("slider").inputValue())
+    .not.toBe("1005000");
+  await button("暂停").click();
+  await button("全局统计").click();
+  await expect(page.getByText("教学脚本 · 各类事件数量").first()).toBeVisible();
+  expect(errors).toEqual([]);
+});
+test("手机尺寸与触屏布局", async ({ browser }) => {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "下一条" }).tap();
+  await expect(page.getByRole("slider")).toHaveValue("1005000");
+  await expect(page.getByText("封建时代").first()).toBeVisible();
+  await page.screenshot({ path: "../outputs/web-mobile.png", fullPage: true });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    390,
+  );
+  await page.close();
+});
+test("SAGE 全图双靶场在同一观测时刻标距", async ({ page }) => {
+  test.skip(!process.env.AOE_PLAYBACK_KOTD4);
+  await page.goto("http://127.0.0.1:18911");
+  await page.getByRole("textbox").fill("双靶场");
+  await page
+    .getByRole("button", { name: /15:29 双靶场/ })
+    .first()
+    .click();
+  await expect(page.getByText(/间距 5.8 格/)).toBeVisible();
+  await expect(page.getByRole("slider")).toHaveValue("929995");
+  await page.screenshot({ path: "../outputs/web-sage.png" });
+  await page.getByRole("button", { name: "查看事件详情" }).click();
+  await expect(page.getByText(/证据截止/)).toBeVisible();
+});
+test("普通录像 ZIP 无状态轨，目标点可检索", async ({ page }) => {
+  test.skip(!process.env.ACADEMY_E2E_ZIP);
+  await page.goto("http://127.0.0.1:18912");
+  await expect(page.locator("canvas")).toHaveCount(0);
+  await expect(page.getByText("指令坐标图")).toBeVisible();
+  await page.getByRole("textbox").fill("建造指令");
+  await page
+    .getByRole("button", { name: /建造指令/ })
+    .nth(4)
+    .click();
+  await expect(
+    page.locator('svg[aria-label="建造指令落点"] circle').first(),
+  ).toBeVisible();
+  await page.screenshot({ path: "../outputs/web-orders.png" });
+  await page.getByRole("button", { name: "指令列表" }).click();
+  await expect(page.getByText("指令轨道")).toBeVisible();
+  await page.getByRole("button", { name: "全局统计" }).click();
+  await expect(page.getByText("部分可测").first()).toBeVisible();
+});

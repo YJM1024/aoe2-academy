@@ -5,6 +5,7 @@ package academy
 import (
 	"errors"
 	"io"
+	"slices"
 	"sync"
 
 	"github.com/YJM1024/aoe2-academy/internal/engine"
@@ -41,28 +42,55 @@ func (s *Service) Close() error { return s.repo.Close() }
 func keyFor(id string) store.Key {
 	return store.Key{ID: id, Parser: ingest.Version, Rules: engine.Rules}
 }
-func (s *Service) List() ([]Match, error) { return s.repo.List(ingest.Version) }
+
+// Resolve once per operation. A concurrent upgrade must not mix revisions.
+func (s *Service) resolve(id string) (store.Key, error) {
+	k := keyFor(id)
+	parser, err := s.repo.PreferredParser(id, k.Parser, ingest.LegacyVersion)
+	k.Parser = parser
+	return k, err
+}
+func (s *Service) List() ([]Match, error) {
+	return s.repo.ListPreferred(ingest.Version, ingest.LegacyVersion)
+}
 func (s *Service) Recording(id string) (recording.Report, error) {
 	var r recording.Report
-	err := s.repo.Recording(keyFor(id), &r)
+	k, err := s.resolve(id)
+	if err == nil {
+		err = s.repo.Recording(k, &r)
+	}
 	return r, err
 }
 func (s *Service) Facts(id string) (*engine.Facts, error) {
-	var x engine.Facts
-	if err := s.repo.Facts(keyFor(id), &x); err != nil {
+	k, err := s.resolve(id)
+	if err != nil {
 		return nil, err
 	}
-	if x.ID != id {
+	return s.facts(k)
+}
+func (s *Service) facts(k store.Key) (*engine.Facts, error) {
+	var x engine.Facts
+	if err := s.repo.Facts(k, &x); err != nil {
+		return nil, err
+	}
+	if x.ID != k.ID {
 		return nil, errors.New("source identity mismatch")
 	}
 	return &x, nil
 }
 func (s *Service) Report(id string) (*engine.Report, error) {
-	var r engine.Report
-	if err := s.repo.Report(keyFor(id), &r); err != nil {
+	k, err := s.resolve(id)
+	if err != nil {
 		return nil, err
 	}
-	if r.Summary.Match != id || r.Summary.Rules != engine.Rules {
+	return s.report(k)
+}
+func (s *Service) report(k store.Key) (*engine.Report, error) {
+	var r engine.Report
+	if err := s.repo.Report(k, &r); err != nil {
+		return nil, err
+	}
+	if r.Summary.Match != k.ID || r.Summary.Rules != k.Rules {
 		return nil, errors.New("report identity mismatch")
 	}
 	return &r, nil
@@ -78,21 +106,37 @@ func (s *Service) Import(path string) (Result, error) {
 	lock.Lock()
 	defer lock.Unlock()
 	out := Result{ID: id}
-	r, err := s.Report(id)
-	if err == nil {
-		return Result{id, true, true, r}, nil
-	}
-	if !errors.Is(err, ErrMissing) {
+	k, err := s.resolve(id)
+	if err != nil {
 		return out, err
 	}
-	x, err := s.Facts(id)
-	if err == nil {
-		out.ReusedFacts = true
-		out.Report, err = s.recompute(x)
+	r, err := s.report(k)
+	if err != nil && !errors.Is(err, ErrMissing) {
 		return out, err
 	}
-	if !errors.Is(err, ErrMissing) {
-		return out, err
+	// A legacy header-only projection can become readable. Check its
+	// exact wire version before decoding, leaving other old rows intact.
+	upgrade := false
+	if k.Parser == ingest.LegacyVersion && src.Format == "recording" && (r == nil || r.Summary.Tracks["commands"] == 0) {
+		var old recording.Report
+		if err := s.repo.Recording(k, &old); err != nil {
+			return out, err
+		}
+		upgrade = len(old.Timeline) == 0 && !slices.Contains(old.Capabilities, "stream_clock_ms") && recording.SupportsStream(old.Build, old.SaveCode)
+	}
+	if !upgrade {
+		if r != nil {
+			return Result{id, true, true, r}, nil
+		}
+		x, err := s.facts(k)
+		if err == nil {
+			out.ReusedFacts = true
+			out.Report, err = s.recompute(k, x)
+			return out, err
+		}
+		if !errors.Is(err, ErrMissing) {
+			return out, err
+		}
 	}
 	x, rec, err := src.Decode()
 	if err != nil {
@@ -112,23 +156,31 @@ func (s *Service) Import(path string) (Result, error) {
 	}
 	return out, s.repo.Commit(keyFor(id), src.Format, x, attachment, out.Report)
 }
-func (s *Service) recompute(x *engine.Facts) (*engine.Report, error) {
+func (s *Service) recompute(k store.Key, x *engine.Facts) (*engine.Report, error) {
 	evaluation, err := s.Evaluate(x)
 	r := evaluation.Report
 	if err != nil {
 		return nil, err
 	}
-	return r, s.repo.Commit(keyFor(x.ID), x.Source, nil, nil, r)
+	return r, s.repo.Commit(k, x.Source, nil, nil, r)
 }
 func (s *Service) Rebuild(id string) (*engine.Report, error) {
-	x, err := s.Facts(id)
+	k, err := s.resolve(id)
 	if err != nil {
 		return nil, err
 	}
-	return s.recompute(x)
+	x, err := s.facts(k)
+	if err != nil {
+		return nil, err
+	}
+	return s.recompute(k, x)
 }
 func (s *Service) Clip(id, point string, pad int64) (engine.Clip, error) {
-	r, err := s.Report(id)
+	k, err := s.resolve(id)
+	if err != nil {
+		return engine.Clip{}, err
+	}
+	r, err := s.report(k)
 	if err != nil {
 		return engine.Clip{}, err
 	}
@@ -136,7 +188,7 @@ func (s *Service) Clip(id, point string, pad int64) (engine.Clip, error) {
 	if err != nil {
 		return engine.Clip{}, err
 	}
-	x, err := s.Facts(id)
+	x, err := s.facts(k)
 	if err != nil {
 		return engine.Clip{}, err
 	}
@@ -144,9 +196,13 @@ func (s *Service) Clip(id, point string, pad int64) (engine.Clip, error) {
 }
 
 func (s *Service) Export(id string, w io.Writer) error {
-	x, e := s.Facts(id)
+	k, e := s.resolve(id)
 	if e != nil {
 		return e
 	}
-	return exchange.Write(w, x, ingest.Version)
+	x, e := s.facts(k)
+	if e != nil {
+		return e
+	}
+	return exchange.Write(w, x, k.Parser)
 }

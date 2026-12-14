@@ -23,16 +23,25 @@ func TestExistingStoreParity(t *testing.T) {
 	}
 	defer service.Close()
 	parser := os.Getenv("ACADEMY_BASELINE_PARSER")
+	var matches []Match
 	if parser == "" {
-		parser = keyFor("").Parser
+		matches, e = service.List()
+	} else {
+		matches, e = service.repo.List(parser)
 	}
-	matches, e := service.repo.List(parser)
 	if e != nil || len(matches) == 0 {
 		t.Fatal("empty baseline", e)
 	}
 	for _, m := range matches {
 		t.Run(m.ID[:12], func(t *testing.T) {
 			k := store.Key{ID: m.ID, Parser: parser, Rules: engine.Rules}
+			if parser == "" {
+				var err error
+				k, err = service.resolve(m.ID)
+				if err != nil {
+					t.Fatal(err)
+				}
+			}
 			var prior engine.Report
 			if e := service.repo.Report(k, &prior); e != nil {
 				t.Fatal(e)
@@ -42,7 +51,7 @@ func TestExistingStoreParity(t *testing.T) {
 				t.Fatal(e)
 			}
 			var buf bytes.Buffer
-			if e := exchange.Write(&buf, &original, parser); e != nil {
+			if e := exchange.Write(&buf, &original, k.Parser); e != nil {
 				t.Fatal(e)
 			}
 			size := buf.Len()

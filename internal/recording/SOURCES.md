@@ -8,14 +8,27 @@
 
 - [头与版本](https://github.com/happyleavesaoc/aoc-mgz/blob/2592a1b0c548ef94abb9ce91be61ed093e5b8994/mgz/fast/header.py) 提供原始 DEFLATE、版本编码、构建号、DLC 列表、地图编号及人数的布局。
 - [流操作](https://github.com/happyleavesaoc/aoc-mgz/blob/2592a1b0c548ef94abb9ce91be61ed093e5b8994/mgz/fast/__init__.py) 和 [日志前导](https://github.com/happyleavesaoc/aoc-mgz/blob/2592a1b0c548ef94abb9ce91be61ed093e5b8994/mgz/body/__init__.py) 用于核对操作边界、同步增量、扩展校验块及倒序终局块。
-- [动作编号](https://github.com/happyleavesaoc/aoc-mgz/blob/2592a1b0c548ef94abb9ce91be61ed093e5b8994/mgz/fast/enums.py) 和 [动作布局](https://github.com/happyleavesaoc/aoc-mgz/blob/2592a1b0c548ef94abb9ce91be61ed093e5b8994/mgz/fast/actions.py) 用于识别 14 类常见指令。实测三份样本中，移动和一般命令的固定载荷分别为 18、20、20 字节，排队分别为 12、12、16 字节。对象列表长度另计。上游称为 sequence 的包尾值在这三局逐包等于累积毫秒，本实现将相等作为支持条件，不能外推到其他格式。
+- [动作编号](https://github.com/happyleavesaoc/aoc-mgz/blob/2592a1b0c548ef94abb9ce91be61ed093e5b8994/mgz/fast/enums.py) 和 [动作布局](https://github.com/happyleavesaoc/aoc-mgz/blob/2592a1b0c548ef94abb9ce91be61ed093e5b8994/mgz/fast/actions.py) 用于识别 14 类常见指令。下表列出各构建实测的固定载荷字节数，对象列表长度另计。上游称为 sequence 的包尾值在已核对的样本里逐包等于累积毫秒，本实现将相等作为支持条件，不能外推到其他格式。
+
+| 构建 | 原始存档编码 | 移动和一般命令 | 集结点 | 排队 |
+|---:|---|---:|---:|---:|
+| 79888 | `0x323333` | 18 | 20 | 12 |
+| 107882 | `0x3d8000` | 20 | 20 | 12 |
+| 158041 | `0x429999` | 20 | 21 | 16 |
+| 188329 | `0x44e666` | 20 | 21 | 16 |
 
 ## 能力与限制
 
-- 只接受通过头部结构校验的 VER 9.4、定点存档版本、日志版本 5 和单章前导。仅下表三组构建号与原始存档编码开启指令解析。其他通过上述头部校验的组合只给头部及缺口，调用方应先查 capabilities。头部只读取部分设置，不解析选手身份。
+- 只接受通过头部结构校验的 VER 9.4、定点存档版本、日志版本 5 和单章前导。`SupportsStream(build, save)` 只匹配上表四组构建号与原始存档编码。其他通过上述头部校验的组合只给头部及缺口，调用方应先查 capabilities。头部只读取部分设置，不解析选手身份。发令槽位为零或大于头部人数时保留 unknown 和字节范围，不推测稀疏槽位与人员的对应关系。
 - timeline 按文件顺序保存动作。同刻用 offset 排序，结合 source_sha256 和 length 回查原件。slot 仅为指令槽位，position 为命令所带坐标，类型 ID 需使用匹配版本的字典。无法推出执行、完工、移动轨迹、连续状态、视野或选手认知。适配器不重演比赛。
 - 已知长度但未识别的动作保留 code、时间与字节范围，标记 unknown。遇无法确定长度的操作时停止并登记余下区段。聊天与镜头只检查包边界，不输出内容。clock_ms 只到已解析前缀，只有 postgame_clock_verified 为真才通过终局时钟核对。缺少终局时显式报告。时钟不符、包截断、长度矛盾、解压异常均拒绝。
-- 时间核对来自原件内部多个字段。开发集每种布局各一份，另有 107882 和 158041 各一份独立回归。79888 尚无第二份同构建样本。没有独立重演或选手视角对照。
+- 时间核对来自原件内部多个字段。107882 和 158041 各有一份独立回归。79888 和 188329 尚无第二份同构建样本。没有独立重演或选手视角对照。
+
+## 构建 188329 的本机验证
+
+本机按动作内层长度遍历完整单章样本，复核外层长度、发令槽位、14 类已知指令的固定字段及对象列表、包尾毫秒、每 500 次同步的检查块与终局世界时间。与 158041 共用指令布局。其他编号及长度不符的载荷保持 unknown。相邻存档编码即使显示值同为 68.90 也只返回头部。样本、身份信息和逐局统计均不随代码提供。
+
+`TestBuild188329` 使用合成数据覆盖上述指令和损坏变体。可将 `AOE2_NEW_RECORDING` 指向本机同构建、含检查块和已知指令的完整单章文件，再运行 `go test -count=1 -run 'TestLocalBuild188329' ./internal/recording`。本机测试逐包交叉核对，并在内存中变异原件检查损坏与降级处理。
 
 ## 复现
 
@@ -77,4 +90,4 @@ AOE2_HOLDOUT=/path/to/holdout go test -count=1 -run '^TestHoldout$' -v ./interna
 AOE2_RECORDINGS=/path/to/recs AOE2_HOLDOUT=/path/to/holdout go test -count=1 -cover ./internal/recording
 ```
 
-两个环境变量分别控制两个外部样本集，均未设置时只跑合成测试。测试本身无需联网。
+三个环境变量分别控制公开样本、独立回归集及本机新构建录像，均未设置时只跑合成测试。测试本身无需联网。

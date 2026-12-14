@@ -196,15 +196,17 @@ func checkRawLog(t *testing.T, b []byte, tc holdout, r Report) {
 			take(int(word()))
 		case 6:
 			if word() != tc.clock || word() != 4 || word() != 1 || ms != uint64(tc.clock) || syncs != tc.syncs || packets != tc.packets {
-				t.Fatalf("raw totals differ: %d ms, %d syncs, %d actions", ms, syncs, packets)
+				t.Fatal("raw log totals differ")
 			}
 			if tc.unknown >= 0 {
 				if unknown != tc.unknown || builds != tc.builds {
-					t.Fatalf("unknown %d builds %d", unknown, builds)
+					t.Fatal("unexpected number of unknown or build packets")
 				}
 				checkDamage(t, b, r, checkpoint, at)
 			}
-			t.Logf("build=%d raw_packets=%d returned=%d ms=%d checkpoints=%d", tc.build, packets, len(r.Timeline), ms, syncs/period)
+			if tc.name != "" {
+				t.Logf("build=%d raw_packets=%d returned=%d ms=%d checkpoints=%d", tc.build, packets, len(r.Timeline), ms, syncs/period)
+			}
 			return
 		default:
 			t.Fatalf("unexpected fixture operation at %d", at)

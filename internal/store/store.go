@@ -162,8 +162,28 @@ type Match struct {
 	Explanations int
 }
 
+// PreferredParser resolves one match without loading its compressed facts.
+// A new match defaults to the current parser.
+func (d *DB) PreferredParser(id, current, legacy string) (string, error) {
+	var parser string
+	err := d.conn.QueryRow(`SELECT parser FROM facts WHERE id=? AND parser IN (?,?)
+        ORDER BY parser=? DESC LIMIT 1`, id, current, legacy, current).Scan(&parser)
+	if errors.Is(err, ErrMissing) {
+		return current, nil
+	}
+	return parser, err
+}
+
 func (d *DB) List(parser string) ([]Match, error) {
-	rows, e := d.conn.Query("SELECT f.id,f.source,(SELECT count(*) FROM explanations e WHERE e.id=f.id AND e.parser=f.parser) FROM facts f WHERE f.parser=? ORDER BY f.id", parser)
+	return d.ListPreferred(parser, parser)
+}
+
+func (d *DB) ListPreferred(current, legacy string) ([]Match, error) {
+	rows, e := d.conn.Query(`SELECT f.id,f.source,
+        (SELECT count(*) FROM explanations e WHERE e.id=f.id AND e.parser=f.parser)
+        FROM facts f WHERE f.parser=? OR (f.parser=? AND NOT EXISTS
+        (SELECT 1 FROM facts n WHERE n.id=f.id AND n.parser=?))
+        ORDER BY f.id`, current, legacy, current)
 	if e != nil {
 		return nil, e
 	}

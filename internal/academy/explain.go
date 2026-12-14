@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/YJM1024/aoe2-academy/internal/engine"
-	"github.com/YJM1024/aoe2-academy/internal/ingest"
 	"github.com/YJM1024/aoe2-academy/internal/store"
 )
 
@@ -33,7 +32,11 @@ var errTemporary = errors.New("temporary model failure")
 type generator func(engine.Card) (engine.Explanation, error)
 
 func (d *Service) explain(id, mode, point, question string, budget int, generate generator) (Answer, error) {
-	r, e := d.Report(id)
+	k, e := d.resolve(id)
+	if e != nil {
+		return Answer{}, e
+	}
+	r, e := d.report(k)
 	if e != nil {
 		return Answer{}, e
 	}
@@ -41,7 +44,7 @@ func (d *Service) explain(id, mode, point, question string, budget int, generate
 	if e != nil {
 		return Answer{}, e
 	}
-	data, digest, e := encodeCard(card)
+	data, digest, e := encodeCard(k.Parser, card)
 	if e != nil {
 		return Answer{}, e
 	}
@@ -90,14 +93,14 @@ func (d *Service) explain(id, mode, point, question string, budget int, generate
 	if e != nil {
 		return out, e
 	}
-	return out, d.repo.SaveAnswer(keyFor(id), key, mode, point, data, result)
+	return out, d.repo.SaveAnswer(k, key, mode, point, data, result)
 }
 
-func encodeCard(card engine.Card) ([]byte, [32]byte, error) {
+func encodeCard(parser string, card engine.Card) ([]byte, [32]byte, error) {
 	data, err := json.Marshal(card)
 	if err != nil {
 		return nil, [32]byte{}, err
 	}
-	digest := sha256.Sum256(append([]byte(ingest.Version+"/local-mock-v1/"), data...))
+	digest := sha256.Sum256(append([]byte(parser+"/local-mock-v1/"), data...))
 	return data, digest, nil
 }

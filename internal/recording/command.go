@@ -9,6 +9,7 @@ func (c *Command) decode(packet []byte, build uint32) bool {
 		return false
 	}
 	p := packet[4:]
+	extended := build == 158041 || build == 188329
 	list := func(base, count int) bool { return len(p) == base+4*count }
 	var kind string
 	switch c.Code {
@@ -64,7 +65,7 @@ func (c *Command) decode(packet []byte, build uint32) bool {
 		}
 	case 120:
 		base := 20
-		if build == 158041 {
+		if extended {
 			base = 21
 		}
 		if len(p) < base || !list(base, int(u16(p))) {
@@ -81,7 +82,7 @@ func (c *Command) decode(packet []byte, build uint32) bool {
 		}
 	case 129:
 		base := 12
-		if build == 158041 {
+		if extended {
 			base = 16
 		}
 		if len(p) < base || !list(base, int(u16(p))) {

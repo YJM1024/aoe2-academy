@@ -1,0 +1,139 @@
+.board {
+  flex: 1;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  min-height: 300px;
+  background: #101b20;
+}
+.canvas,
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.canvas:active {
+  cursor: grabbing;
+}
+.overlay {
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px #132b28aa);
+}
+.callout {
+  position: absolute;
+  background: #0d1c24f2;
+  border: 1px solid var(--brand);
+  min-width: 160px;
+  max-width: 184px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  color: white;
+  box-shadow: 0 6px 14px #06101042;
+}
+.callout svg {
+  color: var(--brand);
+}
+.maptools {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  display: flex;
+  gap: 8px;
+}
+.zoom {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+}
+.mini {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  width: clamp(126px, 16vw, 180px);
+  height: auto;
+  background: #0a141bea;
+  border: 1px solid #ffffff50;
+  border-radius: 10px;
+  cursor: crosshair;
+  box-shadow: 0 3px 12px #10192252;
+}
+.transport {
+  padding: 14px 20px 12px;
+  border-top: 1px solid var(--edge);
+}
+.rail {
+  height: 6px;
+  background: #354255;
+  border-radius: 6px;
+  position: relative;
+  margin: 6px 6px 15px;
+}
+.elapsed {
+  border-radius: 6px;
+  height: 100%;
+  background: var(--brand);
+}
+.rail input {
+  position: absolute;
+  width: calc(100% + 14px);
+  top: -9px;
+  left: -7px;
+  appearance: none;
+  background: transparent;
+  height: 24px;
+  margin: 0;
+  cursor: pointer;
+}
+.rail input::-webkit-slider-thumb {
+  appearance: none;
+  background: white;
+  border: 3px solid var(--brand);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #72dfc32b;
+}
+.rail i {
+  position: absolute;
+  top: -1px;
+  background: var(--gold);
+  border: 1px solid #162127;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  transform: translateX(-4px) rotate(45deg);
+}
+@media (max-width: 600px) {
+  .transport {
+    padding: 10px;
+  }
+  .transport .btn {
+    min-height: 29px;
+  }
+  .transport .mono {
+    font-size: 11px;
+  }
+  .mini {
+    width: 95px;
+    bottom: 9px;
+    left: 9px;
+  }
+  .zoom {
+    right: 9px;
+    bottom: 9px;
+  }
+  .zoom .btn {
+    min-height: 30px;
+  }
+  .maptools {
+    left: 9px;
+    top: 9px;
+  }
+  .callout {
+    min-width: 132px;
+    font-size: 12px;
+  }
+}

@@ -28,7 +28,11 @@ func (s *Service) Plan(id, question string, minPriority, budget int) (Plan, erro
 	if budget < 0 || minPriority < 0 || minPriority > 100 {
 		return Plan{}, errors.New("invalid byte budget or priority")
 	}
-	r, err := s.Report(id)
+	k, err := s.resolve(id)
+	if err != nil {
+		return Plan{}, err
+	}
+	r, err := s.report(k)
 	if err != nil {
 		return Plan{}, err
 	}
@@ -42,7 +46,7 @@ func (s *Service) Plan(id, question string, minPriority, budget int) (Plan, erro
 		if err != nil {
 			return Plan{}, err
 		}
-		data, digest, err := encodeCard(card)
+		data, digest, err := encodeCard(k.Parser, card)
 		if err != nil {
 			return Plan{}, err
 		}

@@ -63,6 +63,17 @@ type Command struct {
 func u32(p []byte) uint32 { return binary.LittleEndian.Uint32(p) }
 func u16(p []byte) uint16 { return binary.LittleEndian.Uint16(p) }
 
+// SupportsStream checks the exact build and raw fixed-point save code.
+// Parse must still validate the header, preamble and stream itself.
+func SupportsStream(build, save uint32) bool {
+	switch [2]uint32{build, save} {
+	case [2]uint32{79888, 0x323333}, [2]uint32{107882, 0x3d8000},
+		[2]uint32{158041, 0x429999}, [2]uint32{188329, 0x44e666}:
+		return true
+	}
+	return false
+}
+
 // Parse accepts an unwrapped .aoe2record. Malformed framing fails closed.
 // Unrecognized operations with no trustworthy length end the usable prefix.
 func Parse(r io.Reader) (Report, error) {
@@ -84,10 +95,7 @@ func Parse(r io.Reader) (Report, error) {
 	out.Capabilities = []string{"de_header"}
 	out.Timeline = []Command{}
 	out.Gaps = []Gap{{0, len(b), "commands_only_no_state_replay_or_player_vision"}}
-	// Match the actual fixed-point save code, not its rounded display value.
-	switch [2]uint32{out.Build, out.SaveCode} {
-	case [2]uint32{79888, 0x323333}, [2]uint32{107882, 0x3d8000}, [2]uint32{158041, 0x429999}:
-	default:
+	if !SupportsStream(out.Build, out.SaveCode) {
 		out.Gaps = append(out.Gaps, Gap{out.HeaderBytes, len(b), "unverified_build_or_save"})
 		return out, nil
 	}
@@ -180,7 +188,9 @@ func (out *Report) stream(b []byte) error {
 				return fmt.Errorf("recording: action clock mismatch at %d", off)
 			}
 			c := Command{TimeMS: out.ClockMS, Offset: off, Length: size, Code: p[8], Kind: "unknown"}
-			if !c.decode(p[8:size-4], out.Build) {
+			// Sparse or out-of-range issuing slots cannot be attributed
+			// from the player count alone. Keep the packet as evidence.
+			if uint32(p[9]) > out.Players || !c.decode(p[8:size-4], out.Build) {
 				out.Gaps = append(out.Gaps, Gap{off, off + size, "unknown_action_or_layout"})
 			}
 			out.Timeline = append(out.Timeline, c)

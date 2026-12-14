@@ -10,6 +10,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/YJM1024/aoe2-academy/internal/engine"
@@ -17,10 +18,11 @@ import (
 )
 
 const maxBytes int64 = 2 << 30
+const maxRecording = 64 << 20
 
 var tables = []string{"world", "players", "events", "commands", "entities"}
 
-// Source is a stable private snapshot of the recognized SAGE payloads.
+// Source is a stable private snapshot of the recognized input files.
 type Source struct {
 	Root, Digest, Format string
 	Files                map[string]string
@@ -63,7 +65,7 @@ func Open(path string) (*Source, error) {
 			return closeErr
 		}
 		if n > left {
-			return errors.New("export exceeds 2 GiB limit")
+			return errors.New("input exceeds size limit")
 		}
 		left -= n
 		s.Files[name] = dest
@@ -91,7 +93,8 @@ func Open(path string) (*Source, error) {
 			}
 		}
 	} else if stat.Mode().IsRegular() && strings.EqualFold(filepath.Ext(path), ".aoe2record") {
-		if stat.Size() > 64<<20 {
+		left = maxRecording
+		if stat.Size() > left {
 			return nil, errors.New("recording larger than 64 MiB")
 		}
 		s.Format = "recording"
@@ -115,20 +118,30 @@ func Open(path string) (*Source, error) {
 			if !filepath.IsLocal(entry.Name) || strings.ContainsAny(entry.Name, "\\/") || !entry.Mode().IsRegular() {
 				return nil, fmt.Errorf("expected flat archive: %q", entry.Name)
 			}
-			for _, name := range tableFiles() {
-				if entry.Name != name {
-					continue
+			if strings.EqualFold(filepath.Ext(entry.Name), ".aoe2record") {
+				if len(archive.File) != 1 {
+					return nil, errors.New("recording ZIP must contain exactly one file")
 				}
-				if entry.UncompressedSize64 > uint64(left) {
-					return nil, errors.New("oversized ZIP entry")
-				}
-				r, e := entry.Open()
-				if e != nil {
-					return nil, e
-				}
-				if e = save(entry.Name, r); e != nil {
-					return nil, e
-				}
+				s.Format = "recording"
+				left = maxRecording
+			}
+		}
+		for _, entry := range archive.File {
+			name := entry.Name
+			if s.Format == "recording" {
+				name = "match.aoe2record"
+			} else if !slices.Contains(tableFiles(), name) {
+				continue
+			}
+			if entry.UncompressedSize64 > uint64(left) {
+				return nil, errors.New("oversized ZIP entry")
+			}
+			r, e := entry.Open()
+			if e != nil {
+				return nil, e
+			}
+			if e = save(name, r); e != nil {
+				return nil, e
 			}
 		}
 	} else {

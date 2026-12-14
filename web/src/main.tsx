@@ -1,0 +1,93 @@
+import { useEffect, useState } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  MonitorPlay,
+  CircleHelp,
+  Eye,
+  ChartNoAxesCombined,
+} from "lucide-react";
+import { Theme, Shell, Chip, Button, Dialog, Text, Empty, Stack } from "./ui";
+import { read, type Match } from "./data";
+import { Replay } from "./Replay";
+function App() {
+  const [m, load] = useState<Match>(),
+    [help, open] = useState(false),
+    [error, fail] = useState(false);
+  const [tab, select] = useState("replay");
+  useEffect(() => {
+    read<Match>("match")
+      .then(load)
+      .catch(() => fail(true));
+  }, []);
+  return (
+    <Theme>
+      <Shell
+        nav={
+          <>
+            <Button
+              label="比赛复盘"
+              active={tab === "replay"}
+              onClick={() => select("replay")}
+            >
+              <MonitorPlay size={17} />
+              比赛复盘
+            </Button>
+            <Button
+              label="全局统计"
+              active={tab === "stats"}
+              onClick={() => select("stats")}
+            >
+              <ChartNoAxesCombined size={17} />
+              全局统计
+            </Button>
+          </>
+        }
+        actions={
+          <>
+            <Chip tone={m?.source === "demo" ? "gold" : "brand"}>
+              {m?.source === "demo"
+                ? "合成演示"
+                : m?.source === "sage"
+                  ? "SAGE 观测"
+                  : "指令录像"}
+            </Chip>
+            <Chip>
+              <Eye size={14} />
+              观战
+            </Chip>
+            <Button label="数据说明" onClick={() => open(true)}>
+              <CircleHelp size={18} />
+            </Button>
+          </>
+        }
+      >
+        {m ? (
+          <Replay match={m} statistics={tab === "stats"} />
+        ) : (
+          <Empty>
+            {error ? "本地数据未能载入，请检查服务后刷新。" : "正在载入对局…"}
+          </Empty>
+        )}
+        {help && (
+          <Dialog title="数据说明与快捷键" close={() => open(false)}>
+            <Text>
+              空格播放或暂停，左右方向键跳转 10
+              秒。拖动地图平移，滚轮缩放，点击小地图定位。按 Esc 退出专注。
+            </Text>
+            <Stack>
+              {m?.limits.map((x, i) => (
+                <Text key={i} tone="quiet">
+                  {x}
+                </Text>
+              ))}
+            </Stack>
+            <Text size="sm" tone="brand">
+              赛后全图视角 · 标注仅供复查 · 不推断选手意图
+            </Text>
+          </Dialog>
+        )}
+      </Shell>
+    </Theme>
+  );
+}
+createRoot(document.getElementById("root")!).render(<App />);

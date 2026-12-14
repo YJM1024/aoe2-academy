@@ -9,7 +9,8 @@ import (
 	"github.com/YJM1024/aoe2-academy/internal/recording"
 )
 
-const Version = "sage-de-3"
+const Version = "sage-de-4"
+const LegacyVersion = "sage-de-3"
 
 func (s *Source) Decode() (*engine.Facts, *recording.Report, error) {
 	if s.Format == "sage" {

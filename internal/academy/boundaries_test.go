@@ -23,6 +23,8 @@ func TestPackageBoundaries(t *testing.T) {
 		"ingest":         {"engine", "recording", "sage"},
 		"store":          {"modernc.org/sqlite"},
 		"academy":        {"engine", "exchange", "ingest", "recording", "store"},
+		"viewer":         {"academy", "engine", "playback"},
+		"../cmd/server":  {"viewer"},
 		"../cmd/academy": {"academy", "engine", "exchange"},
 	}
 	for pkg, edges := range allowed {
@@ -44,7 +46,7 @@ func TestPackageBoundaries(t *testing.T) {
 					t.Fatal(err)
 				}
 				first, _, _ := strings.Cut(path, "/")
-				if first == "net" || (pkg != "store" && path == "database/sql") || (pkg == "engine" && (first == "os" || first == "io" && path == "io/fs")) {
+				if (first == "net" && pkg != "viewer" && pkg != "../cmd/server") || (pkg != "store" && path == "database/sql") || (pkg == "engine" && (first == "os" || first == "io" && path == "io/fs")) {
 					t.Errorf("%s: forbidden dependency on %s", file, path)
 				}
 				if strings.Contains(first, ".") && !slices.Contains(edges, strings.TrimPrefix(path, root)) {
