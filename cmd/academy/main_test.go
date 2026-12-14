@@ -83,6 +83,18 @@ func TestOfflineWorkflow(t *testing.T) {
 		t.Fatal(in)
 	}
 	id := in.ID
+	var study academy.Study
+	command(&study, "study", "-match", id, "-section", "all")
+	if !study.Tactics.Mock || study.Tactics.Counts["L7"] != 2 || study.BlockMS != 10000 {
+		t.Fatal("missing study")
+	}
+	var domains []engine.MetricDomain
+	command(&domains, "metrics", "-match", id)
+	if len(domains) != 16 {
+		t.Fatal("metrics", len(domains))
+	}
+	reject("study", "-match", id, "-section", "bad")
+	reject("cohort", "-bin-ms", "0")
 	command(&in, "import", "-source", src)
 	if !in.ReusedFacts || !in.ReusedReport || id != in.ID {
 		t.Fatal("not idempotent")

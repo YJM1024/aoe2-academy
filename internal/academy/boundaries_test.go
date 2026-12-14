@@ -18,6 +18,7 @@ func TestPackageBoundaries(t *testing.T) {
 		"engine":         {},
 		"recording":      {},
 		"exchange":       {"engine"},
+		"playback":       {"github.com/parquet-go/parquet-go"},
 		"sage":           {"engine", "github.com/parquet-go/parquet-go"},
 		"ingest":         {"engine", "recording", "sage"},
 		"store":          {"modernc.org/sqlite"},

@@ -21,6 +21,9 @@ academy <操作> [-store outputs/phase1] [选项]
   import     -source <SAGE目录、ZIP 或 .aoe2record>
   list
   report     -match <ID>
+  study      -match <ID> [-block-ms 10000] [-fresh] [-section summary|all|blocks|behaviors|features|tactics]
+  cohort     [-bin-ms 5000]
+  metrics    -match <ID>
   audit      -match <ID>
   profile    -match <ID>
   revise     -source match.ndjson
@@ -52,6 +55,10 @@ func run(args []string, out io.Writer) error {
 		return e
 	}
 	flags := flag.NewFlagSet(args[0], flag.ContinueOnError)
+	width := flags.Int64("block-ms", 10000, "逻辑块宽度，游戏毫秒")
+	bin := flags.Int64("bin-ms", 5000, "聚类的持续时间桶宽")
+	fresh := flags.Bool("fresh", false, "不读取或写入战术投影缓存")
+	section := flags.String("section", "summary", "投影范围")
 	root := flags.String("store", "outputs/phase1", "本地目录")
 	source := flags.String("source", "", "输入路径")
 	compress := flags.Bool("gzip", false, "压缩导出的事实文件")
@@ -75,7 +82,7 @@ func run(args []string, out io.Writer) error {
 	if *compress && op != "export" {
 		return errors.New("-gzip 仅适用于 export")
 	}
-	if op != "import" && op != "list" && op != "analyze" && op != "revise" && *match == "" {
+	if op != "cohort" && op != "import" && op != "list" && op != "analyze" && op != "revise" && *match == "" {
 		return errors.New("需要 -match，见 academy help")
 	}
 	if (op == "import" || op == "analyze" || op == "revise") && *source == "" {
@@ -126,7 +133,34 @@ func run(args []string, out io.Writer) error {
 	}
 	defer db.Close()
 	switch op {
-	case "audit":
+	case "cohort":
+		groups, err := db.Cohort(*bin)
+		return emit(struct {
+			BinMS  int64
+			Groups []academy.Group
+		}{*bin, groups}, err)
+	case "study":
+		result, err := db.Study(*match, *width, !*fresh)
+		if err != nil {
+			return err
+		}
+		switch *section {
+		case "all":
+			return emit(result, nil)
+		case "blocks":
+			return emit(result.Blocks, nil)
+		case "behaviors":
+			return emit(result.Behaviors, nil)
+		case "features":
+			return emit(result.Features, nil)
+		case "tactics":
+			return emit(result.Tactics, nil)
+		case "summary":
+			return emit(map[string]any{"Match": result.Match, "Version": result.Version, "BlockMS": result.BlockMS, "Blocks": len(result.Blocks), "Features": len(result.Features.Definitions), "Points": len(result.Features.Points), "Counts": result.Tactics.Counts, "Mock": result.Tactics.Mock, "Limits": result.Tactics.Limits, "ReviewedPatterns": result.Tactics.ReviewedPatterns, "UnlinkedActions": result.Tactics.UnlinkedActions}, nil)
+		default:
+			return errors.New("unknown study section")
+		}
+	case "audit", "metrics":
 		x, err := db.Facts(*match)
 		if err != nil {
 			return err
@@ -134,6 +168,9 @@ func run(args []string, out io.Writer) error {
 		r, err := db.Report(*match)
 		if err != nil {
 			return err
+		}
+		if op == "metrics" {
+			return emit(engine.Metrics(x, r), nil)
 		}
 		return emit(engine.Verify(x, r))
 	case "profile":
