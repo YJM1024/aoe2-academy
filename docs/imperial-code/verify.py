@@ -35,7 +35,7 @@ def rows(name):
 
 
 def audit(source):
-    for name in ("README.md", "RESEARCH.md", "DOMAINS.md", "DELIVERY.md", "STANDARD.md",
+    for name in ("README.md", "SCOPE.md", "RESEARCH.md", "DOMAINS.md", "DELIVERY.md", "STANDARD.md",
                  "ROADMAP.md", "TEAM.md", "TEMPLATES.md", "EXAMPLE.md", "VERIFY.md",
                  "BROWSER.md", "RIGHTS.md", "trace/README.md", "studies/frameworks.md",
                  "studies/intelligence.md", "studies/replay.md", "studies/engine-sources.md"):
@@ -60,6 +60,16 @@ def audit(source):
     for doc in ["trace/README.md", "DELIVERY.md", "BROWSER.md", "ROADMAP.md"]:
         check("CHG-MEDIA-01" in read(doc), doc + " media scope")
         check("CHG-MOTION-01" in read(doc), doc + " motion scope")
+    for doc in ("README.md", "SCOPE.md", "ROADMAP.md", "DELIVERY.md", "TEAM.md", "BROWSER.md"):
+        check("CHG-SCOPE-03" in read(doc), doc + " active scope")
+    phases = "V0.1 V0.2 V0.3 V1.0 V2.0 V2.1 V2.2 V3.0 V4.0 正式发行".split()
+    check(" → ".join(phases) in read("SCOPE.md"), "serial scope")
+    plan = re.findall(r"^\| (V\d+\.\d+|正式发行) (.+)$", read("ROADMAP.md"), re.M)
+    check([version for version, _ in plan] == phases, "missing or out-of-order release")
+    for phase, terms in {"V2.1": ("AR", "AI", "决策复盘"), "V2.2": ("手工原创", "SUP-03"),
+                         "V4.0": ("赛制", "阵营", "SUP-04")}.items():
+        check(all(term in dict(plan)[phase] for term in terms), phase + " scope")
+    print("OK  CHG-SCOPE-03 / 10 ordered stages / design scope only")
 
     builds = rows("replay-builds.csv")
     check(len(builds) == len({b["游戏构建号"] for b in builds}) == 103, "historical build IDs")
@@ -106,9 +116,8 @@ def audit(source):
             parts = [item.strip() for item in line.split("|")[1:-1]]
             check(parts[0] == f'<a id="ref-{short}"></a>{short}', key)
             check(parts[1:4] == [b["旧阶段"], b["名称"], b["原验收场景"]], key)
-            if key in p:
-                check(set(re.findall(r"#ref-([A-Z]\d+)", parts[4])) ==
-                      {n.split(".")[1] for n in neighbors}, key + " source links")
+            check(Counter(re.findall(r"#ref-([A-Z]\d+)", parts[4])) ==
+                  Counter(n.split(".")[1] for n in neighbors), key + " source links")
     print("OK  22 domains / 88 topics / 66 source URLs / 80 + 73 + 6 IDs / 223 edges / 9 supplements")
     if source:
         print("OK  BUILD-PLAN sha256 / 153 historical clauses / 223 product dependencies")

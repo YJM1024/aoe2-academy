@@ -9,8 +9,8 @@ import (
 	"testing"
 )
 
-// Keep the full product scope separate from a successful demo or unit run.
-// A signed row links to reviewed evidence. This cannot judge its contents.
+// This is an inventory of historical implementations. There is no trusted
+// product sign-off source for V0.1. A link cannot promote a row to accepted.
 func TestDeliveryLedger(t *testing.T) {
 	plan := map[string]string{}
 	id := regexp.MustCompile(`<a id="ref-([A-Z][0-9]+)"></a>`)
@@ -37,10 +37,11 @@ func TestDeliveryLedger(t *testing.T) {
 			if key != fmt.Sprintf("R%02d", extra) || len(fields) != 5 || strings.TrimSpace(fields[2]) == "" || strings.TrimSpace(fields[3]) == "" {
 				t.Fatalf("invalid release check %s", key)
 			}
-			if !strings.HasPrefix(strings.TrimSpace(fields[3]), "已验收 ") {
-				missing++
-				continue
+			if strings.Contains(fields[3], "已验收") || strings.Contains(fields[3], "已交付") {
+				t.Fatalf("%s: release claims require independent evidence outside the inventory", key)
 			}
+			missing++
+			continue
 		} else {
 			if len(fields) != 8 || plan[key] != strings.Join(fields[1:5], "|") {
 				t.Fatalf("unknown, duplicate or changed item %s", key)
@@ -57,7 +58,6 @@ func TestDeliveryLedger(t *testing.T) {
 				continue
 			case "有样例":
 				missing++
-			case "已验收":
 			default:
 				t.Fatalf("%s invalid status %q", key, status)
 			}
@@ -88,8 +88,21 @@ func TestDeliveryLedger(t *testing.T) {
 			t.Errorf("update summary %s", expected)
 		}
 	}
-	t.Logf("unsigned checks: %d (including six release scenarios)", missing)
-	if os.Getenv("ACADEMY_REQUIRE_COMPLETE") == "1" && missing > 0 {
-		t.Errorf("incomplete delivery: %d unsigned checks", missing)
+	scope := loadScope(t)
+	if err := scope.check(readPlanCSV(t, "assignments.csv")); err != nil {
+		t.Fatal(err)
+	}
+	supplements := 0
+	for id := range scope {
+		if strings.HasPrefix(id, "SUP-") {
+			supplements++
+		}
+	}
+	if missing+supplements != len(scope) {
+		t.Fatal("inventory does not reconcile to scope")
+	}
+	t.Logf("unsigned checks: %d (including six release scenarios) + %d supplements", missing, supplements)
+	if os.Getenv("ACADEMY_REQUIRE_COMPLETE") == "1" && missing+supplements > 0 {
+		t.Errorf("incomplete delivery: %d unsigned checks (80 product, 73 technical, R01–R06) + %d supplements (SUP-01–09)", missing, supplements)
 	}
 }

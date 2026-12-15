@@ -44,13 +44,48 @@ func tableRows(t *testing.T, doc, pattern string, columns int) [][]string {
 	return rows
 }
 
+func TestDomainMap(t *testing.T) {
+	doc := read(t, "des-01-02.md")
+	modules := tableRows(t, doc, `[^|]+，F\d{2}–\d{2} [|]`, 4)
+	if len(modules) != 4 || !strings.Contains(doc, "共享领域覆盖 F74–80") {
+		t.Fatal("review four module boundaries and shared responsibilities")
+	}
+	owners := map[string]string{}
+	for _, row := range modules {
+		module, span, _ := strings.Cut(row[0], "，")
+		var first, last int
+		if _, err := fmt.Sscanf(span, "F%d–%d", &first, &last); err != nil || first < 1 || first > last || last > 73 {
+			t.Fatal("bad module span", row[0])
+		}
+		for i := first; i <= last; i++ {
+			id := fmt.Sprintf("product.F%02d", i)
+			if owners[id] != "" {
+				t.Fatal("conflicting owners", id)
+			}
+			owners[id] = module
+		}
+	}
+	for i := 74; i <= 80; i++ {
+		owners[fmt.Sprintf("product.F%02d", i)] = "跨模块"
+	}
+	for _, row := range readPlanCSV(t, "../imperial-code/trace/baseline.csv")[1:] {
+		if strings.HasPrefix(row[0], "product.") && owners[row[0]] != row[1] {
+			t.Fatal("wrong domain", row[0], owners[row[0]], row[1])
+		}
+	}
+}
+
 func TestInventory(t *testing.T) {
 	coverage := read(t, "coverage.md")
+	scope := loadScope(t)
+	if err := scope.check(readPlanCSV(t, "assignments.csv")); err != nil {
+		t.Fatal(err)
+	}
 	for _, item := range []struct {
 		file, prefix string
 		start, n     int
 	}{
-		{"match.md", "| M%d ", 0, 7}, {"tactics.md", "### L%d", 0, 8}, {"knowledge.md", "| K%d ", 0, 8},
+		{"tactics.md", "### L%d", 0, 8},
 		{"knowledge.md", "| [P%02d ", 1, 19}, {"match.md", "| `metric.M%02d`", 1, 16},
 		{"coverage.md", "| C%02d ", 1, 24}, {"coverage.md", "| M%d |", 0, 7}, {"coverage.md", "| L%d |", 0, 8}, {"coverage.md", "| K%d |", 0, 8},
 	} {
@@ -62,10 +97,33 @@ func TestInventory(t *testing.T) {
 			}
 		}
 	}
+	layers, sources, found := strings.Cut(read(t, "match.md"), "### 每层怎样回到来源")
+	if !found {
+		t.Fatal("missing source index")
+	}
+	for _, part := range []struct {
+		text, prefix  string
+		rows, columns int
+	}{
+		{layers, "M", 7, 4}, {sources, "M", 7, 3},
+		{read(t, "tactics.md"), "L", 8, 3}, {read(t, "knowledge.md"), "K", 8, 5},
+	} {
+		rows := tableRows(t, part.text, part.prefix+`[0-9]+ `, part.columns)
+		if len(rows) != part.rows {
+			t.Fatal("incomplete layer table", part.prefix)
+		}
+		for i, row := range rows {
+			id, _, _ := strings.Cut(row[0], " ")
+			if id != fmt.Sprintf("%s%d", part.prefix, i) {
+				t.Fatal("unexpected or duplicate layer", id)
+			}
+		}
+	}
+	integration := map[string]bool{}
 	for _, m := range []struct {
 		section       string
 		rows, columns int
-	}{{"A", 24, 7}, {"B", 23, 5}, {"C", 6, 3}, {"D", 7, 4}, {"E", 10, 3}} {
+	}{{"A", 24, 7}, {"B", 23, 5}, {"C", 6, 4}, {"D", 7, 5}, {"E", 10, 4}} {
 		_, body, found := strings.Cut(coverage, "\n## "+m.section+"　")
 		body, _, _ = strings.Cut(body, "\n## ")
 		rows := tableRows(t, body, "", m.columns)
@@ -79,16 +137,45 @@ func TestInventory(t *testing.T) {
 				t.Fatal("duplicate row", row[0])
 			}
 			seen[row[0]] = true
+			if m.section >= "C" {
+				// Each sample family, lifecycle and product group must lead to
+				// an actual assigned AC. Bare titles cannot stand in for a test.
+				for _, ref := range strings.Fields(row[len(row)-1]) {
+					if _, ok := scope[ref]; !ok {
+						t.Fatal("unknown coverage target", m.section, row[0], ref)
+					}
+				}
+			}
 			if m.section == "E" {
 				var start, end int
 				if _, err := fmt.Sscanf(row[0], "F%d–F%d", &start, &end); err != nil || start != last+1 || end < start {
 					t.Fatal("missing or overlapping product range", row[0])
 				}
 				last = end
+				for _, ref := range strings.Fields(row[len(row)-1]) {
+					if !strings.HasPrefix(ref, "tech.") {
+						integration[ref] = true
+						continue
+					}
+					linked := false
+					for i := start; i <= end; i++ {
+						if slices.Contains(scope[fmt.Sprintf("product.F%02d", i)], ref) {
+							linked = true
+						}
+					}
+					if !linked {
+						t.Fatal("technology outside product group", row[0], ref)
+					}
+				}
 			}
 		}
 		if m.section == "E" && last != 80 {
 			t.Fatal("expected coverage through F80")
+		}
+	}
+	for id := range scope {
+		if (strings.HasPrefix(id, "release.") || strings.HasPrefix(id, "SUP-")) && !integration[id] {
+			t.Fatal("missing integration entry in E", id)
 		}
 	}
 	files, err := filepath.Glob("*.md")
@@ -140,6 +227,8 @@ func TestKnowledgeTrace(t *testing.T) {
 		t.Fatal("expected 19 knowledge entry points")
 	}
 	validK := regexp.MustCompile(`^K[0-7](、K[0-7])*$`)
+	example := regexp.MustCompile(`\[(P\d{2}\.\d+) → (X\d{2}\.[a-z])\]\(\.\./\.\./KNOWLEDGE-COMBINATIONS\.md#(x\d{2})\)`)
+	linked := map[string]bool{}
 	for i, row := range entry {
 		id := fmt.Sprintf("P%02d", i+1)
 		tower := atlas.Towers[id]
@@ -147,6 +236,21 @@ func TestKnowledgeTrace(t *testing.T) {
 		if row[0] != link || !validK.MatchString(row[1]) || strings.Count(row[2], "→")+1 != len(tower.Nodes) {
 			t.Fatalf("%s: check K entries, source link or local layer count", id)
 		}
+		refs := example.FindAllStringSubmatch(row[3], -1)
+		if len(refs) == 0 {
+			t.Fatal("missing local-to-composite example", id)
+		}
+		for _, ref := range refs {
+			child, parent := atlas.Nodes[ref[1]], atlas.Nodes[ref[2]]
+			if child.Tower != id || !slices.Contains(parent.Inputs, ref[1]) ||
+				strings.ToLower(parent.Tower) != ref[3] || linked[parent.Tower] {
+				t.Fatalf("%s: invalid or repeated composite example %s", id, ref[0])
+			}
+			linked[parent.Tower] = true
+		}
+	}
+	if len(linked) != 24 {
+		t.Fatalf("expected an example for each X tower, got %d", len(linked))
 	}
 	members, reverse := map[string][]string{}, map[string][]string{}
 	seen := map[string]bool{}
@@ -253,7 +357,19 @@ func TestBidirectionalProductMapping(t *testing.T) {
 	if products != 80 || len(edges)-products != 73 || count != 223 {
 		t.Errorf("review inventory: %d products %d capabilities %d links", products, len(edges)-products, count)
 	}
+	scope := loadScope(t)
 	for k, refs := range edges {
+		if k[0] == 'F' {
+			fromCSV := scope["product."+k]
+			if len(fromCSV) != len(refs) {
+				t.Fatal("dependency count differs from frozen links.csv", k)
+			}
+			for _, dep := range fromCSV {
+				if !refs[strings.TrimPrefix(dep, "tech.")] {
+					t.Fatalf("frozen edge %s -> %s differs from BUILD-PLAN", k, dep)
+				}
+			}
+		}
 		for ref := range refs {
 			if !edges[ref][k] {
 				t.Errorf("%s missing reverse link to %s", ref, k)

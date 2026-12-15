@@ -193,9 +193,11 @@ AI 评测负责人负责，关联 A06 R03。依据包括 [NIST AI RMF](https://w
 - D14.3　反应分支
 - D14.4　概率校准
 
-**落地**　少量规则直接校验，组合膨胀再引入约束求解；预测独立留出。  
-**抽验**　穷举小型赛制，核对不可行计划与未求解分离，撤销后原局不变。  
-**拒收例**　把未选分支当实测胜率。
+**落地**　从赛制读取人数、队形、局制、禁选与阵营关系。少量规则直接校验，复杂组合可用约束求解，预测须独立留出。
+
+**抽验**　穷举小型赛制，另测非对称、多方阵容和规则切换。区分不可行与未求解，撤销后原局不变。
+
+**拒收例**　固定为两支同人数队伍，或把未选分支当实测胜率。
 
 ## D15 测试与质量工程
 
@@ -251,7 +253,7 @@ AI 评测负责人负责，关联 A06 R03。依据包括 [NIST AI RMF](https://w
 
 ## D19 多智能体协作
 
-总控负责，关联 Q1 Q5。依据包括 [Agent Skills](https://agentskills.io/specification)、[BMad](https://docs.bmad-method.org/reference/skills-and-agents/)、[Google 评审](https://google.github.io/eng-practices/review/reviewer/looking-for.html)、[Actions 权限](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)。
+协作规范负责人负责，关联 Q1 Q5。依据包括 [Agent Skills](https://agentskills.io/specification)、[BMad](https://docs.bmad-method.org/reference/skills-and-agents/)、[Google 评审](https://google.github.io/eng-practices/review/reviewer/looking-for.html)、[Actions 权限](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)。
 
 - D19.1　授权边界
 - D19.2　专业职责
