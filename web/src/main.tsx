@@ -113,7 +113,12 @@ function App() {
               }}
             />
           ) : (
-            <Replay match={m} origin={origin} statistics={tab === "stats"} />
+            <Replay
+              match={m}
+              origin={origin}
+              statistics={tab === "stats"}
+              onView={select}
+            />
           )
         ) : (
           <Empty>

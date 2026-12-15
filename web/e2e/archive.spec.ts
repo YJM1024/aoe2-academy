@@ -54,16 +54,24 @@ test("观测包精确定位，读取失败时清除旧实体并允许恢复", as
   const slider = page.getByRole("slider");
   const input = page.getByLabel("定位时间");
   const board = page.getByLabel("全图观测地图");
-  const centre = () =>
+  // This fixture has one blue building on green land. Check its team
+  // colour directly. Resizing and antialiasing can change the RGB sum
+  // of the same frame, even when the building is drawn correctly.
+  const bluePixels = () =>
     board.evaluate((c: HTMLCanvasElement) => {
       const ctx = c.getContext("2d")!;
       const pixels = ctx.getImageData(
-        c.width / 2 - 16,
-        c.height / 2 - 16,
-        32,
-        32,
+        c.width / 4,
+        0,
+        Math.floor(c.width / 2),
+        Math.floor(c.height / 2),
       ).data;
-      return pixels.reduce((sum, p) => sum + p, 0);
+      let count = 0;
+      for (let i = 0; i < pixels.length; i += 4) {
+        const blue = pixels[i + 2];
+        if (blue > pixels[i] + 60 && blue > pixels[i + 1] + 35) count++;
+      }
+      return count;
     });
   await page.goto("/");
   await expect(page.getByText("SAGE 观测包")).toBeVisible();
@@ -84,19 +92,19 @@ test("观测包精确定位，读取失败时清除旧实体并允许恢复", as
   await expect(page.getByText("沿用 177 毫秒前的位置")).toBeVisible();
   await expect(page.getByText("实际观测 00:04.946")).toBeVisible();
 
-  const visible = await centre();
+  await expect.poll(bluePixels).toBeGreaterThan(100);
   damaged = true;
   await button("播放").click();
   await expect(page.getByText(/观测读取失败/)).toBeVisible();
   await expect(button("播放")).toBeVisible();
   await expect(page.getByText(/实际观测|本帧实体记录|沿用/)).toHaveCount(0);
-  expect(await centre()).not.toBe(visible);
+  await expect.poll(bluePixels).toBe(0);
   const atFailure = await slider.inputValue();
   damaged = false;
   await button("重试").click();
   await expect(page.getByText("实际观测 00:04.946")).toBeVisible();
   await expect(slider).toHaveValue(atFailure);
-  expect(await centre()).toBe(visible);
+  await expect.poll(bluePixels).toBeGreaterThan(100);
   await button("末帧").click();
   await expect(page.getByText("实际观测 00:15.123")).toBeVisible();
   await slider.press("Home");

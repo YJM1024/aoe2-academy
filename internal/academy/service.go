@@ -3,6 +3,7 @@
 package academy
 
 import (
+	"context"
 	"errors"
 	"io"
 	"slices"
@@ -101,11 +102,21 @@ func (s *Service) Import(path string) (Result, error) {
 		return Result{}, err
 	}
 	defer src.Close()
+	return s.importSource(context.Background(), src, nil)
+}
+
+// importSource uses one snapshot for both the identity check and the import.
+// Cancellation can stop publication up to the last check before Commit. Once
+// the transaction begins, report its actual outcome even if the caller stops.
+func (s *Service) importSource(ctx context.Context, src *ingest.Source, waiting func() error) (Result, error) {
 	id := src.Digest
 	lock := &s.imports[(id[0]^id[1])%64]
 	lock.Lock()
 	defer lock.Unlock()
 	out := Result{ID: id}
+	if err := ctx.Err(); err != nil {
+		return out, err
+	}
 	k, err := s.resolve(id)
 	if err != nil {
 		return out, err
@@ -124,27 +135,46 @@ func (s *Service) Import(path string) (Result, error) {
 		}
 		upgrade = len(old.Timeline) == 0 && !slices.Contains(old.Capabilities, "stream_clock_ms") && recording.SupportsStream(old.Build, old.SaveCode)
 	}
+	var x *engine.Facts
 	if !upgrade {
 		if r != nil {
-			return Result{id, true, true, r}, nil
+			return Result{id, true, true, r}, ctx.Err()
 		}
-		x, err := s.facts(k)
+		x, err = s.facts(k)
 		if err == nil {
 			out.ReusedFacts = true
-			out.Report, err = s.recompute(k, x)
-			return out, err
-		}
-		if !errors.Is(err, ErrMissing) {
+		} else if !errors.Is(err, ErrMissing) {
 			return out, err
 		}
 	}
-	x, rec, err := src.Decode()
-	if err != nil {
+	var rec *recording.Report
+	if !out.ReusedFacts {
+		x, rec, err = src.Decode()
+		if err != nil {
+			return out, err
+		}
+	}
+	if err := ctx.Err(); err != nil {
+		return out, err
+	}
+	if waiting != nil {
+		if err := waiting(); err != nil {
+			return out, err
+		}
+	}
+	if err := ctx.Err(); err != nil {
+		return out, err
+	}
+	if out.ReusedFacts {
+		out.Report, err = s.recompute(ctx, k, x)
 		return out, err
 	}
 	evaluation, err := s.Evaluate(x)
 	out.Report = evaluation.Report
 	if err != nil {
+		return out, err
+	}
+	if err = ctx.Err(); err != nil {
 		return out, err
 	}
 	if err = src.Archive(s.root); err != nil {
@@ -154,12 +184,18 @@ func (s *Service) Import(path string) (Result, error) {
 	if rec != nil {
 		attachment = rec
 	}
+	if err = ctx.Err(); err != nil {
+		return out, err
+	}
 	return out, s.repo.Commit(keyFor(id), src.Format, x, attachment, out.Report)
 }
-func (s *Service) recompute(k store.Key, x *engine.Facts) (*engine.Report, error) {
+func (s *Service) recompute(ctx context.Context, k store.Key, x *engine.Facts) (*engine.Report, error) {
 	evaluation, err := s.Evaluate(x)
 	r := evaluation.Report
 	if err != nil {
+		return nil, err
+	}
+	if err = ctx.Err(); err != nil {
 		return nil, err
 	}
 	return r, s.repo.Commit(k, x.Source, nil, nil, r)
@@ -173,7 +209,7 @@ func (s *Service) Rebuild(id string) (*engine.Report, error) {
 	if err != nil {
 		return nil, err
 	}
-	return s.recompute(k, x)
+	return s.recompute(context.Background(), k, x)
 }
 func (s *Service) Clip(id, point string, pad int64) (engine.Clip, error) {
 	k, err := s.resolve(id)

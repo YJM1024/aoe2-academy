@@ -48,7 +48,9 @@ it("shows a single observed frame without event, simulation or score controls", 
     players: [],
     limits: ["不含指令与经济读数。"],
   };
-  const html = renderToStaticMarkup(el(Replay, { match, statistics: true }));
+  const html = renderToStaticMarkup(
+    el(Replay, { match, statistics: true, onView: () => {} }),
+  );
   expect(html).toContain("包内仅有一帧观测");
   expect(html).toContain("00:04.999");
   expect(html).toContain("不含指令与经济读数");

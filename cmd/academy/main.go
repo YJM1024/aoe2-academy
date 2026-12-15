@@ -20,11 +20,13 @@ const help = `帝国学院 · 单局分析
 academy <操作> [-store outputs/phase1] [选项]
   inspect    -source <普通录像、SAGE 目录或 ZIP>
   pack       -source <SAGE 目录或 ZIP> -out <新文件.aoeobs>
+  batch      [-store 目录] [-retry | -resume] <路径>...
   import     -source <SAGE目录、ZIP 或 .aoe2record>
   list
   report     -match <ID>
   study      -match <ID> [-block-ms 10000] [-fresh] [-section summary|all|blocks|behaviors|features|tactics]
   cohort     [-bin-ms 5000]
+  review-queue -match <ID> [-section summary|all] [-point <待查 ID> -pad 毫秒] [-fresh]
   metrics    -match <ID>
   audit      -match <ID>
   profile    -match <ID>
@@ -55,6 +57,9 @@ func run(args []string, out io.Writer) error {
 	if len(args) == 0 || args[0] == "help" || args[0] == "--help" || args[0] == "-h" {
 		_, e := fmt.Fprintln(out, help)
 		return e
+	}
+	if args[0] == "batch" {
+		return batchCommand(args, out)
 	}
 	if args[0] == "inspect" || args[0] == "pack" {
 		return observationCommand(args, out)
@@ -138,6 +143,24 @@ func run(args []string, out io.Writer) error {
 	}
 	defer db.Close()
 	switch op {
+	case "review-queue":
+		if *section != "summary" && *section != "all" || *section == "all" && *point != "" {
+			return errors.New("review-queue 只接受 summary、all 或单个 -point")
+		}
+		if *pad < 0 || *pad > 120000 {
+			return errors.New("补查范围必须在 0 到 120000 游戏毫秒之间")
+		}
+		queue, err := db.ReviewQueue(*match, *width, !*fresh)
+		if err != nil {
+			return err
+		}
+		if *point != "" {
+			return emit(queue.Clip(*point, *pad))
+		}
+		if *section == "all" {
+			return emit(queue.Queue, nil)
+		}
+		return emit(map[string]any{"Match": queue.Queue.Match, "Version": queue.Queue.Version, "View": queue.Queue.View, "Provider": queue.Queue.Provider, "Mock": queue.Queue.Mock, "Counts": queue.Queue.Counts, "Limits": queue.Queue.Limits}, nil)
 	case "cohort":
 		groups, err := db.Cohort(*bin)
 		return emit(struct {

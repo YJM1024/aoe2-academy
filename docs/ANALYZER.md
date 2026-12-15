@@ -1,6 +1,8 @@
 # 帝国学院 · Go 离线分析器
 
-当前实现覆盖第一期的首批交付。程序在本机读取文件，写入 SQLite 和私有样本目录。模型调用由固定规则模拟，无需 API 密钥。前端规划为 React 和 TypeScript，本阶段没有新建网站。
+[探测输入并导出观测包](V2.md) · [批量导入、取消与恢复](architecture/batch.md) · [按编号核查战术线索](architecture/review-queue.md)
+
+当前实现覆盖第一期的首批交付。程序在本机读取文件，写入 SQLite 和私有样本目录。模型调用由固定规则模拟，无需 API 密钥。本机浏览器通过 [React 与 TypeScript 工作台](V2.md) 读取复盘结果。
 
 ## 从一场比赛开始
 

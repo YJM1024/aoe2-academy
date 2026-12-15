@@ -154,7 +154,7 @@ func (a *app) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	validFrame := p == "/api/frame" && len(q["ms"]) == 1
 	validFeatures := p == "/api/features" && len(q["id"]) == 1
-	if len(q) > 1 || len(q) == 1 && !validFrame && !validFeatures {
+	if p != "/api/review-queue" && (len(q) > 1 || len(q) == 1 && !validFrame && !validFeatures) {
 		http.Error(w, "unsupported query", 400)
 		return
 	}
@@ -165,6 +165,22 @@ func (a *app) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		b = a.match
 	case "/api/metrics":
 		b = a.metrics
+	case "/api/review-queue":
+		idx := a.review.queue
+		if idx == nil || idx.q.Match != a.review.match.ID || idx.q.View != "spectator" {
+			http.NotFound(w, r)
+			return
+		}
+		page, e := idx.page(q)
+		if e != nil {
+			http.Error(w, e.Error(), http.StatusBadRequest)
+			return
+		}
+		b, err = json.Marshal(page)
+		if err != nil {
+			http.Error(w, "invalid review data", http.StatusInternalServerError)
+			return
+		}
 	case "/api/features":
 		id := q.Get("id")
 		if id == "" {

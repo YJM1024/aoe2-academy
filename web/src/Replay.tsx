@@ -28,6 +28,14 @@ import { Board, Ledger, Transport } from "./ui/view";
 import { Scores } from "./ui/stats";
 import { Plot } from "./ui/plot";
 import { ArchivePanel } from "./ArchivePanel";
+import { ReviewQueue, ReviewEntry } from "./ReviewQueue";
+import {
+  inReplay,
+  reviewSide,
+  sourceRow,
+  type ReviewTarget,
+  type ReviewQuery,
+} from "./review";
 import {
   clock,
   preciseClock,
@@ -46,10 +54,12 @@ export function Replay({
   match: m,
   origin,
   statistics: showStatistics,
+  onView,
 }: {
   match: Match;
   origin?: string;
   statistics: boolean;
+  onView: (view: "stats" | "replay") => void;
 }) {
   const archive = m.source === "archive";
   const statistics = showStatistics && !archive;
@@ -81,6 +91,8 @@ export function Replay({
     [limit, more] = useState(50);
   const [metrics, update] = useState<Domain[]>([]),
     [features, inspect] = useState<Features>();
+  const [queue, setQueue] = useState<ReviewQuery>();
+  const [trace, setTrace] = useState<ReviewTarget>();
   const [pin, place] = useState<{ x: number; y: number }>(),
     [plot, chart] = useState(true);
   const elapsed = useRef(0);
@@ -92,6 +104,7 @@ export function Replay({
     [list, m],
   );
   const jump = (t: number) => {
+    setTrace(undefined);
     if (archive && error) reload();
     select(
       list
@@ -102,6 +115,20 @@ export function Replay({
     play(false);
     seek(bound(m, t));
     place(undefined);
+  };
+  const locate = (target: ReviewTarget) => {
+    if (!inReplay(m, target.ref)) return;
+    // The cue addresses a source row, not the nearest tactical event.
+    play(false);
+    select(undefined);
+    place(undefined);
+    focus(false);
+    chart(true);
+    change("events");
+    setTrace(target);
+    seek(target.ref.At);
+    onView("replay");
+    window.scrollTo(0, 0);
   };
   const pick = (e: EventPoint) => {
     jump(e.atMs);
@@ -119,6 +146,7 @@ export function Replay({
     if (n) pick(n);
   };
   const toggle = () => {
+    setTrace(undefined);
     if (archive && error) reload();
     if (time >= m.lastMs) seek(m.firstMs);
     if (m.lastMs > m.firstMs) play(!playing);
@@ -302,7 +330,20 @@ export function Replay({
                 <Text bold>战术金字塔</Text>
                 <Chip tone="gold">离线模拟 · 不代表胜因</Chip>
                 <Space />
-                <Text tone="quiet">未关联行为 {m.unlinked}</Text>
+                {!queue && <Text tone="quiet">未关联行为 {m.unlinked}</Text>}
+                {(m.source === "commands" || m.source === "sage") && (
+                  <Button
+                    label="待查线索"
+                    variant="frame"
+                    active={!!queue}
+                    onClick={() =>
+                      setQueue(queue ? undefined : { reason: "all", offset: 0 })
+                    }
+                  >
+                    <Rows3 size={16} />
+                    待查线索
+                  </Button>
+                )}
               </Row>
               <Row wrap>
                 {[
@@ -320,12 +361,20 @@ export function Replay({
                   </Chip>
                 ))}
               </Row>
+              {queue && (
+                <ReviewQueue
+                  match={m}
+                  query={queue}
+                  update={setQueue}
+                  locate={locate}
+                />
+              )}
               <Grid>
                 {m.reviews
                   ?.filter((n) => n.Layer === "L7")
                   .map((n) => (
                     <Stack key={n.ID}>
-                      <Text bold>玩家 {n.Side}</Text>
+                      <Text bold>{reviewSide(n.Side)}</Text>
                       <Text>{n.Text}</Text>
                       <Disclosure title="逐阶段查看">
                         <Stack>
@@ -482,6 +531,30 @@ export function Replay({
   );
   const panel = archive ? (
     <ArchivePanel match={m} frame={valid} jump={jump} />
+  ) : trace ? (
+    <Scroll>
+      <Stack pad={16} gap={16}>
+        <Text bold size="lg">
+          待查线索
+        </Text>
+        <ReviewEntry
+          match={m}
+          item={trace.item}
+          locate={locate}
+          selected={trace.ref}
+        />
+        <Rule />
+        <Text tone="quiet" size="sm">
+          仅按原始行的时间定位，附近事件与本条的关系尚未核实。
+        </Text>
+        <Button
+          label="返回待查线索"
+          variant="frame"
+          onClick={() => onView("stats")}
+        />
+        <Button label="查看战术事件" onClick={() => setTrace(undefined)} />
+      </Stack>
+    </Scroll>
   ) : (
     <>
       <Stack pad={14}>
@@ -636,6 +709,27 @@ export function Replay({
   );
   const track = (
     <>
+      {trace && (
+        <Row pad={10} wrap gap={8}>
+          <Chip tone="gold">待查定位</Chip>
+          <Text mono>
+            {sourceRow(trace.ref)} · {preciseClock(trace.ref.At)}
+          </Text>
+          <Text size="sm" tone="quiet">
+            {!m.map
+              ? "无实体观测，指令落点仅供对照。"
+              : valid
+                ? valid.atMs === time
+                  ? "同刻全图观测，未定位具体实体。"
+                  : "没有同刻观测。画面取自 " +
+                    preciseClock(valid.atMs) +
+                    "，仅供对照。"
+                : error
+                  ? "未取得观测。"
+                  : "正在读取观测…"}
+          </Text>
+        </Row>
+      )}
       {m.map ? (
         <>
           {archive ? (
@@ -677,7 +771,7 @@ export function Replay({
             target={valid?.requested === time ? target : undefined}
             focus={spot}
             focusId={String(jumpId)}
-            onSelect={archive ? undefined : (x, y) => place({ x, y })}
+            onSelect={archive || trace ? undefined : (x, y) => place({ x, y })}
             overlay={
               pin && (
                 <Button
@@ -691,18 +785,20 @@ export function Replay({
         </>
       ) : (
         <>
-          <Row pad={10}>
-            <Button
-              label="指令分布"
-              active={plot}
-              onClick={() => chart(true)}
-            />
-            <Button
-              label="指令列表"
-              active={!plot}
-              onClick={() => chart(false)}
-            />
-          </Row>
+          {!trace && (
+            <Row pad={10}>
+              <Button
+                label="指令分布"
+                active={plot}
+                onClick={() => chart(true)}
+              />
+              <Button
+                label="指令列表"
+                active={!plot}
+                onClick={() => chart(false)}
+              />
+            </Row>
+          )}
           <Rule />
           {plot && m.events.some((e) => e.orderX != null) ? (
             <Plot
@@ -712,6 +808,8 @@ export function Replay({
               selected={current}
               pick={pick}
             />
+          ) : trace ? (
+            <Empty>该条线索未提供可核对的指令落点。</Empty>
           ) : (
             <Ledger
               events={m.events}
@@ -737,7 +835,7 @@ export function Replay({
         onRate={rate}
         onJump={jump}
         toggle={toggle}
-        onStep={archive ? undefined : step}
+        onStep={archive || trace ? undefined : step}
         full={full}
         onFocus={() => focus(!full)}
       />

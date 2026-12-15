@@ -75,6 +75,7 @@ type review struct {
 	metrics  []engine.MetricDomain
 	at       func(int64) (frame, error)
 	features map[string]eventFeatures
+	queue    *queueIndex
 }
 
 type eventFeatures struct {
@@ -167,7 +168,11 @@ func load(source, store string) (*review, error) {
 			m.Reviews = append(m.Reviews, n)
 		}
 	}
-	return &review{m, engine.Metrics(x, r), snapshots(timeline, x.Frames), indexFeatures(m.Events, study.Features)}, nil
+	queue, err := engine.BuildReviewQueue(x, r, study.Behaviors, study.Tactics)
+	if err != nil {
+		return nil, fmt.Errorf("cannot verify review queue: %w", err)
+	}
+	return &review{match: m, metrics: engine.Metrics(x, r), at: snapshots(timeline, x.Frames), features: indexFeatures(m.Events, study.Features), queue: indexQueue(queue)}, nil
 }
 
 func snapshots(t *playback.Timeline, frames []engine.Frame) func(int64) (frame, error) {

@@ -64,10 +64,17 @@ func (s *Service) Study(id string, width int64, cache bool) (*Study, error) {
 	if err != nil {
 		return nil, err
 	}
+	return s.studyProjection(k, r, nil, width, cache)
+}
+
+// All consumers use the same resolved parser and rules. A cache hit for a
+// normal Study request need not deserialize the original facts.
+func (s *Service) studyProjection(k store.Key, r *engine.Report, x *engine.Facts, width int64, cache bool) (*Study, error) {
+	id := k.ID
 	key := fmt.Sprintf("%s/%s/%d", k.Parser, k.Rules, width)
 	if cache {
 		var hit Study
-		err = s.repo.Part(id, "study", engine.StudyVersion, key, &hit)
+		err := s.repo.Part(id, "study", engine.StudyVersion, key, &hit)
 		if err == nil {
 			if hit.Match != id || hit.BlockMS != width || hit.Version != engine.StudyVersion {
 				return nil, errors.New("study cache mismatch")
@@ -81,9 +88,12 @@ func (s *Service) Study(id string, width int64, cache bool) (*Study, error) {
 			return nil, err
 		}
 	}
-	x, err := s.facts(k)
-	if err != nil {
-		return nil, err
+	if x == nil {
+		var err error
+		x, err = s.facts(k)
+		if err != nil {
+			return nil, err
+		}
 	}
 	out, err := BuildStudy(x, r, width)
 	if err != nil {
