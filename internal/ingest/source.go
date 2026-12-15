@@ -2,7 +2,7 @@
 package ingest
 
 import (
-	"archive/zip"
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
@@ -10,215 +10,322 @@ import (
 	"io"
 	"os"
 	"path/filepath"
-	"slices"
 	"strings"
-
-	"github.com/YJM1024/aoe2-academy/internal/engine"
-	"github.com/YJM1024/aoe2-academy/internal/sage"
 )
 
-const maxBytes int64 = 2 << 30
-const maxRecording = 64 << 20
+const (
+	maxBytes     int64 = 2 << 30
+	maxRecording       = 64 << 20
+	matchFile          = "match.aoe2record"
+)
 
-var tables = []string{"world", "players", "events", "commands", "entities"}
+var (
+	ErrFormat    = errors.New("unsupported source format or path")
+	ErrIntegrity = errors.New("source integrity check failed")
+	ErrLimit     = errors.New("source exceeds limit")
+)
 
-// Source is a stable private snapshot of the recognized input files.
+// The order and spelling below are part of the existing manifest digest.
+var tableNames = []string{
+	"world.parquet", "players.parquet", "events.parquet", "commands.parquet", "entities.parquet",
+	"map.parquet", "fow.parquet", "research-states.parquet", "masters.parquet", "settings.parquet",
+	"strings.parquet", "descriptor.json",
+}
+
+// Source is a private snapshot. Digest identifies the normalized manifest,
+// independent of file names outside the snapshot and ZIP packaging.
+// TransportSHA256 is empty for directories. SHA256 covers each original file.
 type Source struct {
-	Root, Digest, Format string
-	Files                map[string]string
+	Root, Digest, Format             string
+	Files                            map[string]string
+	TransportSHA256, RecordingSHA256 string
+	SHA256                           map[string]string
+	temp                             os.FileInfo
+	tempPath                         string
 }
 
 func Open(path string) (*Source, error) {
-	stat, err := os.Stat(path)
+	return OpenContext(context.Background(), path, nil)
+}
+
+func OpenContext(ctx context.Context, path string, progress func(done, total int64)) (*Source, error) {
+	return OpenIn(ctx, path, "", progress)
+}
+
+// OpenIn creates a new 0700 subdirectory of tempParent, or of the system's
+// temporary directory when empty. Progress counts bytes within each input.
+// For a ZIP, copying the container and unpacking each get half the work.
+func OpenIn(ctx context.Context, path, tempParent string, progress func(done, total int64)) (*Source, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	if path == "" {
+		return nil, ErrFormat
+	}
+	path = filepath.Clean(path)
+	st, err := os.Lstat(path)
 	if err != nil {
 		return nil, err
 	}
-	dir, err := os.MkdirTemp("", "academy-")
+	if !st.IsDir() && !isRegular(st) {
+		return nil, ErrFormat
+	}
+	if tempParent != "" {
+		tempParent = filepath.Clean(tempParent)
+		if fi, err := os.Lstat(tempParent); err != nil || !fi.IsDir() {
+			return nil, ErrFormat
+		}
+	}
+	dir, err := os.MkdirTemp(tempParent, "academy-")
 	if err != nil {
 		return nil, err
 	}
-	s := &Source{Root: dir, Files: map[string]string{}, Format: "sage"}
 	ok := false
 	defer func() {
 		if !ok {
-			s.Close()
+			os.RemoveAll(dir)
 		}
 	}()
-	h := sha256.New()
-	left := maxBytes
-	save := func(name string, r io.ReadCloser) error {
-		defer r.Close()
-		if _, dup := s.Files[name]; dup {
-			return fmt.Errorf("duplicate source table %q", name)
-		}
-		dest := filepath.Join(dir, name)
-		w, err := os.OpenFile(dest, os.O_WRONLY|os.O_EXCL|os.O_CREATE, 0600)
-		if err != nil {
-			return err
-		}
-		n, err := io.Copy(w, io.LimitReader(r, left+1))
-		closeErr := w.Close()
-		if err != nil {
-			return err
-		}
-		if closeErr != nil {
-			return closeErr
-		}
-		if n > left {
-			return errors.New("input exceeds size limit")
-		}
-		left -= n
-		s.Files[name] = dest
-		return nil
+	s := &Source{Root: dir, tempPath: dir, Format: "sage", Files: map[string]string{}, SHA256: map[string]string{}}
+	s.temp, err = os.Lstat(dir)
+	if err != nil {
+		return nil, err
 	}
-	if stat.IsDir() {
-		for _, name := range tableFiles() {
-			file := filepath.Join(path, name)
-			fi, e := os.Lstat(file)
-			if errors.Is(e, os.ErrNotExist) {
-				continue
-			}
-			if e != nil {
-				return nil, e
-			}
-			if !fi.Mode().IsRegular() || fi.Size() > left {
-				return nil, fmt.Errorf("invalid source file %s", name)
-			}
-			f, e := os.Open(file)
-			if e != nil {
-				return nil, e
-			}
-			if e = save(name, f); e != nil {
-				return nil, e
-			}
-		}
-	} else if stat.Mode().IsRegular() && strings.EqualFold(filepath.Ext(path), ".aoe2record") {
-		left = maxRecording
-		if stat.Size() > left {
-			return nil, errors.New("recording larger than 64 MiB")
-		}
-		s.Format = "recording"
-		f, e := os.Open(path)
-		if e != nil {
-			return nil, e
-		}
-		if e = save("match.aoe2record", f); e != nil {
-			return nil, e
-		}
-	} else if stat.Mode().IsRegular() && stat.Size() <= maxBytes {
-		archive, e := zip.OpenReader(path)
-		if e != nil {
-			return nil, e
-		}
-		defer archive.Close()
-		if len(archive.File) > 128 {
-			return nil, errors.New("too many ZIP entries")
-		}
-		for _, entry := range archive.File {
-			if !filepath.IsLocal(entry.Name) || strings.ContainsAny(entry.Name, "\\/") || !entry.Mode().IsRegular() {
-				return nil, fmt.Errorf("expected flat archive: %q", entry.Name)
-			}
-			if strings.EqualFold(filepath.Ext(entry.Name), ".aoe2record") {
-				if len(archive.File) != 1 {
-					return nil, errors.New("recording ZIP must contain exactly one file")
-				}
-				s.Format = "recording"
-				left = maxRecording
-			}
-		}
-		for _, entry := range archive.File {
-			name := entry.Name
-			if s.Format == "recording" {
-				name = "match.aoe2record"
-			} else if !slices.Contains(tableFiles(), name) {
-				continue
-			}
-			if entry.UncompressedSize64 > uint64(left) {
-				return nil, errors.New("oversized ZIP entry")
-			}
-			r, e := entry.Open()
-			if e != nil {
-				return nil, e
-			}
-			if e = save(name, r); e != nil {
-				return nil, e
-			}
-		}
+	dst, err := openDirectory(dir)
+	if err != nil {
+		return nil, err
+	}
+	defer dst.Close()
+
+	if st.IsDir() {
+		err = s.directory(ctx, dst, path, st, progress)
 	} else {
-		return nil, errors.New("unsupported input or size")
+		raw := strings.EqualFold(filepath.Ext(path), ".aoe2record")
+		if st.Size() > maxBytes || raw && st.Size() > maxRecording {
+			return nil, ErrLimit
+		}
+		f, e := openRegular(os.OpenFile, path, st)
+		if e != nil {
+			return nil, e
+		}
+		defer f.Close()
+		if raw {
+			s.Format = "recording"
+			err = s.save(ctx, dst, matchFile, f, st.Size(), progress)
+			s.TransportSHA256 = s.SHA256[matchFile]
+		} else {
+			err = s.unpack(ctx, dst, f, st.Size(), progress)
+		}
+		if err == nil {
+			err = unchanged(os.Lstat, path, st)
+		}
+	}
+	if err != nil {
+		return nil, err
+	}
+	if err = ctx.Err(); err != nil {
+		return nil, err
 	}
 	if s.Format == "sage" && s.Files["world.parquet"] == "" {
-		return nil, errors.New("missing world.parquet")
+		return nil, fmt.Errorf("%w: missing world.parquet", ErrFormat)
 	}
-	for _, name := range append([]string{"match.aoe2record"}, tableFiles()...) {
-		if file := s.Files[name]; file != "" {
-			f, e := os.Open(file)
-			if e != nil {
-				return nil, e
-			}
-			sum := sha256.New()
-			_, e = io.Copy(sum, f)
-			f.Close()
-			if e != nil {
-				return nil, e
-			}
-			fmt.Fprintf(h, "%s:%x\n", name, sum.Sum(nil))
-		}
-	}
-	s.Digest = hex.EncodeToString(h.Sum(nil))
+	s.RecordingSHA256 = s.SHA256[matchFile]
+	s.Digest = manifest(s.SHA256)
 	ok = true
 	return s, nil
 }
-func tableFiles() []string {
-	names := make([]string, len(tables))
-	for i, t := range tables {
-		names[i] = t + ".parquet"
-	}
-	return append(names, "map.parquet", "fow.parquet", "research-states.parquet", "masters.parquet", "settings.parquet", "strings.parquet", "descriptor.json")
-}
-func (s *Source) Close() { os.RemoveAll(s.Root) }
 
-func (s *Source) Load() (*engine.Facts, error) {
-	if s.Format != "sage" {
-		return nil, errors.New("expected state export")
+// Close removes only the temporary directory created by OpenIn. A rehydrated
+// record or a renamed snapshot is owned by the material catalog.
+func (s *Source) Close() {
+	if s.temp != nil {
+		if fi, err := os.Lstat(s.tempPath); err == nil && os.SameFile(fi, s.temp) {
+			os.RemoveAll(s.tempPath)
+		}
 	}
-	return (&sage.Source{Digest: s.Digest, Files: s.Files}).Load()
 }
 
-// Archive the exact input tracks used for this projection, separately from derived data.
-func (s *Source) Archive(root string) error {
-	parent := filepath.Join(root, "sources")
-	dest := filepath.Join(parent, s.Digest)
-	if err := os.MkdirAll(parent, 0700); err != nil {
+func manifest(sums map[string]string) string {
+	h := sha256.New()
+	for _, name := range append([]string{matchFile}, tableNames...) {
+		if sum, ok := sums[name]; ok {
+			fmt.Fprintf(h, "%s:%s\n", name, sum)
+		}
+	}
+	return hex.EncodeToString(h.Sum(nil))
+}
+
+func (s *Source) directory(ctx context.Context, dst *os.Root, path string, original os.FileInfo, progress func(int64, int64)) error {
+	src, err := openDirectory(path)
+	if err != nil {
 		return err
 	}
-	if fi, e := os.Stat(dest); e == nil && fi.IsDir() {
+	defer src.Close()
+	if fi, err := src.Stat("."); err != nil || !os.SameFile(fi, original) {
+		return ErrIntegrity
+	}
+	var total, done int64
+	files := make(map[string]os.FileInfo)
+	for _, name := range tableNames {
+		fi, err := src.Lstat(name)
+		if errors.Is(err, os.ErrNotExist) {
+			continue
+		}
+		if err != nil {
+			return err
+		}
+		if !isRegular(fi) {
+			return ErrFormat
+		}
+		if fi.Size() > maxBytes-total {
+			return ErrLimit
+		}
+		total += fi.Size()
+		files[name] = fi
+	}
+	for _, name := range tableNames {
+		fi := files[name]
+		if fi == nil {
+			continue
+		}
+		r, err := openRegular(src.OpenFile, name, fi)
+		if err != nil {
+			return err
+		}
+		err = s.save(ctx, dst, name, r, fi.Size(), func(n, _ int64) {
+			if progress != nil {
+				progress(done+n, total)
+			}
+		})
+		r.Close()
+		if err != nil {
+			return err
+		}
+		done += fi.Size()
+	}
+	// Refuse a mixed generation if a producer replaces an earlier table
+	// while later tables are being copied, including newly added tracks.
+	for _, name := range tableNames {
+		if err := unchanged(src.Lstat, name, files[name]); err != nil {
+			return err
+		}
+	}
+	// The pinned root still sees the old files after a directory rename.
+	if fi, err := os.Lstat(path); err != nil || !os.SameFile(fi, original) {
+		return ErrIntegrity
+	}
+	return nil
+}
+
+func (s *Source) save(ctx context.Context, dst *os.Root, name string, r io.Reader, size int64, progress func(int64, int64)) error {
+	if _, dup := s.Files[name]; dup {
+		return ErrFormat
+	}
+	sum, err := writeSnapshot(ctx, dst, name, r, size, progress)
+	if err != nil {
+		return err
+	}
+	s.Files[name], s.SHA256[name] = filepath.Join(s.Root, name), sum
+	return nil
+}
+
+func openDirectory(path string) (*os.Root, error) {
+	st, err := os.Lstat(path)
+	if err != nil {
+		return nil, err
+	}
+	if !st.IsDir() {
+		return nil, ErrFormat
+	}
+	root, err := os.OpenRoot(path)
+	if err != nil {
+		return nil, err
+	}
+	if fi, err := root.Stat("."); err != nil || !os.SameFile(fi, st) {
+		root.Close()
+		return nil, ErrIntegrity
+	}
+	return root, nil
+}
+
+func openRegular(open func(string, int, os.FileMode) (*os.File, error), name string, st os.FileInfo) (*os.File, error) {
+	if !isRegular(st) {
+		return nil, ErrFormat
+	}
+	f, err := open(name, readFlags, 0)
+	if err != nil {
+		return nil, err
+	}
+	fi, err := f.Stat()
+	if err != nil || !sameVersion(st, fi) {
+		f.Close()
+		return nil, ErrIntegrity
+	}
+	return f, nil
+}
+
+func unchanged(stat func(string) (os.FileInfo, error), name string, old os.FileInfo) error {
+	fi, err := stat(name)
+	if old == nil && errors.Is(err, os.ErrNotExist) {
 		return nil
 	}
-	tmp, e := os.MkdirTemp(parent, ".import-")
-	if e != nil {
-		return e
+	if err != nil || old == nil || !sameVersion(old, fi) {
+		return ErrIntegrity
 	}
-	defer os.RemoveAll(tmp)
-	for name, path := range s.Files {
-		r, e := os.Open(path)
-		if e != nil {
-			return e
-		}
-		w, e := os.OpenFile(filepath.Join(tmp, name), os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
-		if e != nil {
-			r.Close()
-			return e
-		}
-		_, e = io.Copy(w, r)
-		r.Close()
-		closeErr := w.Close()
-		if e != nil {
-			return e
-		}
-		if closeErr != nil {
-			return closeErr
-		}
+	return nil
+}
+
+func sameVersion(a, b os.FileInfo) bool {
+	return isRegular(b) && os.SameFile(a, b) && a.Size() == b.Size() && a.ModTime().Equal(b.ModTime())
+}
+
+func writeSnapshot(ctx context.Context, dst *os.Root, name string, r io.Reader, size int64, progress func(int64, int64)) (string, error) {
+	w, err := dst.OpenFile(name, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0400)
+	if err != nil {
+		return "", err
 	}
-	return os.Rename(tmp, dest)
+	sum, err := transfer(ctx, w, r, size, progress)
+	if closeErr := w.Close(); err == nil {
+		err = closeErr
+	}
+	return sum, err
+}
+
+// The extra byte forces a final EOF/CRC check, even for empty ZIP members.
+func transfer(ctx context.Context, w io.Writer, r io.Reader, size int64, progress func(int64, int64)) (string, error) {
+	h := sha256.New()
+	count := countedReader{ctx: ctx, r: io.LimitReader(r, size+1), total: size, progress: progress}
+	n, err := io.Copy(io.MultiWriter(w, h), &count)
+	if err != nil {
+		return "", err
+	}
+	if err := ctx.Err(); err != nil {
+		return "", err
+	}
+	if n != size {
+		return "", ErrIntegrity
+	}
+	return hex.EncodeToString(h.Sum(nil)), nil
+}
+
+type countedReader struct {
+	ctx         context.Context
+	r           io.Reader
+	done, total int64
+	progress    func(int64, int64)
+}
+
+func (c *countedReader) Read(p []byte) (int, error) {
+	if err := c.ctx.Err(); err != nil {
+		return 0, err
+	}
+	n, err := c.r.Read(p)
+	c.done += int64(n)
+	if n > 0 && c.progress != nil {
+		c.progress(min(c.done, c.total), c.total)
+	}
+	if c.ctx.Err() != nil {
+		return 0, c.ctx.Err()
+	}
+	return n, err
 }

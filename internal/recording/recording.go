@@ -5,6 +5,7 @@ package recording
 import (
 	"bytes"
 	"compress/flate"
+	"context"
 	"crypto/sha256"
 	"encoding/binary"
 	"errors"
@@ -21,21 +22,32 @@ const (
 )
 
 type Report struct {
-	SourceSHA256 string    `json:"source_sha256"`
-	Build        uint32    `json:"build"`
-	SaveVersion  float64   `json:"save_version"`
-	SaveCode     uint32    `json:"save_code"`
-	LogVersion   uint32    `json:"log_version"`
-	Players      uint32    `json:"player_count"`
-	MapID        uint32    `json:"rms_map_id"`
-	HeaderBytes  int       `json:"header_bytes"`
-	ClockMS      uint32    `json:"clock_ms"` // observed stream prefix, not necessarily duration
-	Syncs        int       `json:"syncs"`
-	ClockChecks  int       `json:"clock_checks"`
-	Postgame     bool      `json:"postgame_clock_verified"`
-	Capabilities []string  `json:"capabilities"`
-	Gaps         []Gap     `json:"gaps"`
-	Timeline     []Command `json:"timeline"` // in file order, including ties
+	SourceSHA256 string  `json:"source_sha256"`
+	Build        uint32  `json:"build"`
+	SaveVersion  float64 `json:"save_version"`
+	SaveCode     uint32  `json:"save_code"`
+	LogVersion   uint32  `json:"log_version"`
+	Players      uint32  `json:"player_count"`
+	MapID        uint32  `json:"rms_map_id"`
+	HeaderBytes  int     `json:"header_bytes"`
+	ClockMS      uint32  `json:"clock_ms"` // observed stream prefix, not necessarily duration
+	// Strictly positive recorded sync increments, including the first
+	// increment from zero. Both are zero if none have been observed.
+	MinIntervalMS uint32    `json:"min_interval_ms"`
+	MaxIntervalMS uint32    `json:"max_interval_ms"`
+	InitialMap    *MapInfo  `json:"initial_map,omitempty"`
+	Syncs         int       `json:"syncs"`
+	ClockChecks   int       `json:"clock_checks"`
+	Postgame      bool      `json:"postgame_clock_verified"`
+	Capabilities  []string  `json:"capabilities"`
+	Gaps          []Gap     `json:"gaps"`
+	Timeline      []Command `json:"timeline"` // in file order, including ties
+}
+
+// MapInfo describes the initial terrain only. It has no entity or player data.
+type MapInfo struct {
+	Width  int `json:"width"`
+	Height int `json:"height"`
 }
 
 // Gap describes a half-open byte range. File-wide limitations cover [0, size).
@@ -77,10 +89,33 @@ func SupportsStream(build, save uint32) bool {
 // Parse accepts an unwrapped .aoe2record. Malformed framing fails closed.
 // Unrecognized operations with no trustworthy length end the usable prefix.
 func Parse(r io.Reader) (Report, error) {
+	return ParseContext(context.Background(), r)
+}
+
+type contextReader struct {
+	ctx context.Context
+	r   io.Reader
+}
+
+func (r contextReader) Read(p []byte) (int, error) {
+	if err := r.ctx.Err(); err != nil {
+		return 0, err
+	}
+	return r.r.Read(p)
+}
+
+// ParseContext returns no partial result on cancellation or structural damage.
+func ParseContext(ctx context.Context, r io.Reader) (Report, error) {
+	if err := ctx.Err(); err != nil {
+		return Report{}, err
+	}
 	if r == nil {
 		return Report{}, errors.New("recording: nil reader")
 	}
-	b, err := io.ReadAll(io.LimitReader(r, maxFile+1))
+	b, err := io.ReadAll(io.LimitReader(contextReader{ctx, r}, maxFile+1))
+	if ctx.Err() != nil {
+		return Report{}, ctx.Err()
+	}
 	if err != nil {
 		return Report{}, err
 	}
@@ -88,10 +123,16 @@ func Parse(r io.Reader) (Report, error) {
 		return Report{}, errors.New("recording: file exceeds 64 MiB")
 	}
 	var out Report
-	if err := out.header(b); err != nil {
+	if err := out.headerContext(ctx, b); err != nil {
+		if ctx.Err() != nil {
+			return Report{}, ctx.Err()
+		}
 		return Report{}, err
 	}
 	out.SourceSHA256 = fmt.Sprintf("%x", sha256.Sum256(b))
+	if err := ctx.Err(); err != nil {
+		return Report{}, err
+	}
 	out.Capabilities = []string{"de_header"}
 	out.Timeline = []Command{}
 	out.Gaps = []Gap{{0, len(b), "commands_only_no_state_replay_or_player_vision"}}
@@ -99,7 +140,17 @@ func Parse(r io.Reader) (Report, error) {
 		out.Gaps = append(out.Gaps, Gap{out.HeaderBytes, len(b), "unverified_build_or_save"})
 		return out, nil
 	}
-	if err := out.stream(b); err != nil {
+	if err := out.stream(ctx, b); err != nil {
+		return Report{}, err
+	}
+	// The optional initial grid is read from the same immutable bytes as
+	// the command log. A failed terrain check cannot grant this capability.
+	if out.Build == 188329 && out.SaveCode == 0x44e666 {
+		if g, err := inflateTerrain(ctx, b[8:out.HeaderBytes]); err == nil {
+			out.InitialMap = &MapInfo{Width: g.Width, Height: g.Height}
+		}
+	}
+	if err := ctx.Err(); err != nil {
 		return Report{}, err
 	}
 	out.Capabilities = append(out.Capabilities, "stream_clock_ms")
@@ -110,6 +161,10 @@ func Parse(r io.Reader) (Report, error) {
 }
 
 func (out *Report) header(b []byte) error {
+	return out.headerContext(context.Background(), b)
+}
+
+func (out *Report) headerContext(ctx context.Context, b []byte) error {
 	bad := errors.New("recording: unsupported or invalid DE header")
 	if len(b) < 8 || u32(b) <= 8 || u32(b) > 16<<20 || int(u32(b))+40 > len(b) || u32(b[4:]) != 0 {
 		return bad
@@ -120,7 +175,7 @@ func (out *Report) header(b []byte) error {
 	defer z.Close()
 	// Keep only the header prefix. Drain through the DEFLATE end marker
 	// to reject truncation, extra compressed bytes and oversized expansion.
-	r := &io.LimitedReader{R: z, N: maxHeader + 1}
+	r := &io.LimitedReader{R: contextReader{ctx, z}, N: maxHeader + 1}
 	var prefix [40]byte
 	if _, err := io.ReadFull(r, prefix[:]); err != nil || string(prefix[:8]) != "VER 9.4\x00" || u32(prefix[8:]) != 0xbf800000 {
 		return bad
@@ -169,8 +224,11 @@ func (out *Report) header(b []byte) error {
 	return nil
 }
 
-func (out *Report) stream(b []byte) error {
+func (out *Report) stream(ctx context.Context, b []byte) error {
 	for off := out.HeaderBytes + 32; off < len(b); {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
 		p := b[off:]
 		if len(p) < 4 {
 			return io.ErrUnexpectedEOF
@@ -202,7 +260,12 @@ func (out *Report) stream(b []byte) error {
 			if u32(p[4:]) > math.MaxUint32-out.ClockMS {
 				return fmt.Errorf("recording: clock overflow at %d", off)
 			}
-			out.ClockMS += u32(p[4:])
+			delta := u32(p[4:])
+			out.ClockMS += delta
+			if delta > 0 && (out.MinIntervalMS == 0 || delta < out.MinIntervalMS) {
+				out.MinIntervalMS = delta
+			}
+			out.MaxIntervalMS = max(out.MaxIntervalMS, delta)
 			out.Syncs++
 			off += 8
 			// A whole missing block would otherwise leave the next opcode
@@ -232,7 +295,10 @@ func (out *Report) stream(b []byte) error {
 			}
 			off += 12 + int(u32(p[8:]))
 		case 6:
-			if !postgame(p[4:], out.ClockMS) {
+			if !postgame(ctx, p[4:], out.ClockMS) {
+				if ctx.Err() != nil {
+					return ctx.Err()
+				}
 				return fmt.Errorf("recording: invalid postgame at %d", off)
 			}
 			out.Postgame = true
@@ -248,7 +314,7 @@ func (out *Report) stream(b []byte) error {
 
 // DE stores block lengths after the payload. Walk backwards without
 // interpreting leaderboard contents. Require exactly one world-time block.
-func postgame(p []byte, clock uint32) bool {
+func postgame(ctx context.Context, p []byte, clock uint32) bool {
 	if len(p) < 16 || u32(p[len(p)-12:]) != 1 || string(p[len(p)-8:]) != "\xce\xa4\x59\xb1\x05\xdb\x7b\x43" {
 		return false
 	}
@@ -256,6 +322,9 @@ func postgame(p []byte, clock uint32) bool {
 	p = p[:len(p)-16]
 	found := false
 	for ; count > 0; count-- {
+		if ctx.Err() != nil {
+			return false
+		}
 		n := len(p)
 		if n < 8 || u32(p[n-8:]) > uint32(n-8) {
 			return false

@@ -21,7 +21,15 @@ func TestPackageBoundaries(t *testing.T) {
 		"recording":      {},
 		"exchange":       {"engine"},
 		"playback":       {"github.com/parquet-go/parquet-go"},
-		"sage":           {"engine", "github.com/parquet-go/parquet-go"},
+		"sage":           {"engine", "observation", "github.com/parquet-go/parquet-go"},
+		"observation":    {"engine"},
+		"capability":     {"observation", "recording"},
+		"alignment":      {"engine", "sage", "github.com/parquet-go/parquet-go"},
+		"replayport":     {"recording"},
+		"jobs":           {},
+		"access":         {},
+		"intake":         {"access", "alignment", "capability", "ingest", "jobs", "observation", "recording", "replayport", "sage", "modernc.org/sqlite"},
+		"../cmd/intake":  {"intake", "golang.org/x/sys/unix"},
 		"ingest":         {"engine", "recording", "sage"},
 		"store":          {"modernc.org/sqlite"},
 		"academy":        {"engine", "exchange", "ingest", "playback", "recording", "store"},
@@ -29,7 +37,34 @@ func TestPackageBoundaries(t *testing.T) {
 		"../cmd/server":  {"viewer"},
 		"../cmd/academy": {"academy", "engine", "exchange"},
 	}
-	for pkg, edges := range allowed {
+	permits := func(pkg, path string) bool {
+		first, _, _ := strings.Cut(path, "/")
+		switch {
+		case first == "net":
+			// intake uses url.URL only to escape the local SQLite filename.
+			return pkg == "viewer" || pkg == "../cmd/server" || (pkg == "intake" && path == "net/url")
+		case path == "database/sql":
+			return pkg == "store" || pkg == "access" || pkg == "jobs" || pkg == "intake"
+		case pkg == "engine" && (first == "os" || path == "io/fs"):
+			return false
+		case strings.Contains(first, "."):
+			return slices.Contains(allowed[pkg], strings.TrimPrefix(path, root))
+		}
+		return true
+	}
+	// Even an unchanged edge count must not allow a lower layer to select
+	// its own caller, inject a provider or bypass the catalog and ACL.
+	for _, bad := range [][2]string{
+		{"recording", root + "intake"}, {"observation", root + "sage"},
+		{"replayport", root + "alignment"}, {"capability", root + "replayport"},
+		{"jobs", root + "access"}, {"access", root + "jobs"}, {"sage", "database/sql"},
+		{"intake", "net/http"}, {"../cmd/intake", root + "ingest"},
+	} {
+		if permits(bad[0], bad[1]) {
+			t.Errorf("%s must not import %s", bad[0], bad[1])
+		}
+	}
+	for pkg := range allowed {
 		files, err := filepath.Glob(filepath.Join("..", pkg, "*.go"))
 		if err != nil || len(files) == 0 {
 			t.Fatalf("%s: %v", pkg, err)
@@ -47,12 +82,8 @@ func TestPackageBoundaries(t *testing.T) {
 				if err != nil {
 					t.Fatal(err)
 				}
-				first, _, _ := strings.Cut(path, "/")
-				if (first == "net" && pkg != "viewer" && pkg != "../cmd/server") || (pkg != "store" && path == "database/sql") || (pkg == "engine" && (first == "os" || first == "io" && path == "io/fs")) {
+				if !permits(pkg, path) {
 					t.Errorf("%s: forbidden dependency on %s", file, path)
-				}
-				if strings.Contains(first, ".") && !slices.Contains(edges, strings.TrimPrefix(path, root)) {
-					t.Errorf("%s: undeclared dependency on %s", file, path)
 				}
 			}
 		}

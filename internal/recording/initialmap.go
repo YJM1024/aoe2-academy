@@ -3,6 +3,7 @@ package recording
 import (
 	"bytes"
 	"compress/flate"
+	"context"
 	"errors"
 	"io"
 )
@@ -45,9 +46,13 @@ func InitialTerrain(r io.Reader) (*Terrain, error) {
 	if h.Build != 188329 || h.SaveCode != 0x44e666 {
 		return nil, errors.New("recording: unsupported initial terrain build or save version")
 	}
-	z := flate.NewReader(bytes.NewReader(b[8:n]))
+	return inflateTerrain(context.Background(), b[8:n])
+}
+
+func inflateTerrain(ctx context.Context, compressed []byte) (*Terrain, error) {
+	z := flate.NewReader(bytes.NewReader(compressed))
 	defer z.Close()
-	world, err := io.ReadAll(io.LimitReader(z, maxHeader+1))
+	world, err := io.ReadAll(io.LimitReader(contextReader{ctx, z}, maxHeader+1))
 	if err != nil || len(world) > maxHeader {
 		return nil, errInitialMap
 	}
