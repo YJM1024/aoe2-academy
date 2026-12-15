@@ -27,6 +27,7 @@ academy <操作> [-store outputs/phase1] [选项]
   study      -match <ID> [-block-ms 10000] [-fresh] [-section summary|all|blocks|behaviors|features|tactics]
   cohort     [-bin-ms 5000]
   review-queue -match <ID> [-section summary|all] [-point <待查 ID> -pad 毫秒] [-fresh]
+  blind      -match <ID> -seed <预定种子> -kind <问题> -side <玩家> [-count 8] [-window-ms 30000] [-pad 5000] [-labels answers.csv]
   metrics    -match <ID>
   audit      -match <ID>
   profile    -match <ID>
@@ -60,6 +61,9 @@ func run(args []string, out io.Writer) error {
 	}
 	if args[0] == "batch" {
 		return batchCommand(args, out)
+	}
+	if args[0] == "blind" {
+		return blindCommand(args, out)
 	}
 	if args[0] == "inspect" || args[0] == "pack" {
 		return observationCommand(args, out)
