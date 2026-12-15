@@ -1,0 +1,92 @@
+{
+  "mode": "exercise",
+  "candidate": "demo-r1",
+  "source": "sample-A",
+  "build": 188329,
+  "tasks": {
+    "TASK-IN": {
+      "owner": "intake",
+      "covers": [
+        "tech.I2",
+        "tech.I4"
+      ]
+    },
+    "TASK-SOURCE": {
+      "owner": "adapter",
+      "covers": [
+        "tech.E1"
+      ]
+    },
+    "TASK-STATE": {
+      "owner": "replay",
+      "covers": [
+        "tech.E2"
+      ]
+    },
+    "TASK-END": {
+      "owner": "integration",
+      "covers": [
+        "product.F07",
+        "release.R01"
+      ]
+    }
+  },
+  "runs": {
+    "TEST-IN": {
+      "task": "TASK-IN",
+      "ac": "AC-IN",
+      "kind": "ordinary",
+      "build": 188329,
+      "source": "sample-A",
+      "candidate": "demo-r1",
+      "evidence": "EV-IN",
+      "status": "pass",
+      "executed": 1
+    },
+    "TEST-SOURCE": {
+      "task": "TASK-SOURCE",
+      "ac": "AC-SOURCE",
+      "kind": "ordinary",
+      "build": 188329,
+      "source": "sample-A",
+      "candidate": "demo-r1",
+      "evidence": "EV-SOURCE",
+      "status": "pass",
+      "executed": 1
+    },
+    "TEST-STATE": {
+      "task": "TASK-STATE",
+      "ac": "AC-STATE",
+      "kind": "ordinary",
+      "build": 188329,
+      "source": "sample-A",
+      "candidate": "demo-r1",
+      "evidence": "EV-STATE",
+      "status": "pass",
+      "executed": 1
+    },
+    "TEST-END": {
+      "task": "TASK-END",
+      "ac": "AC-END",
+      "kind": "ordinary",
+      "build": 188329,
+      "source": "sample-A",
+      "candidate": "demo-r1",
+      "evidence": "EV-END",
+      "status": "pass",
+      "executed": 1
+    }
+  },
+  "comparison": {
+    "match": "sample-A",
+    "reference": "independent-A",
+    "independent": true,
+    "continuous": true,
+    "verdict": "pass"
+  },
+  "review": {
+    "actor": "auditor",
+    "candidate": "demo-r1",
+    "verdict": "ready"
+  }
+}
