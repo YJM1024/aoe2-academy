@@ -17,10 +17,11 @@ export type Match = {
   id: string;
   title: string;
   subtitle: string;
-  source: "demo" | "sage" | "commands";
+  source: "demo" | "sage" | "commands" | "archive";
   firstMs: number;
   lastMs: number;
   map: Landscape | null;
+  initialTerrain?: Landscape;
   players: { id: number; name: string }[];
   events: EventPoint[];
   limits: string[];
@@ -78,6 +79,18 @@ export function clock(t: number) {
   return [Math.floor(t / 60000), Math.floor(t / 1000) % 60]
     .map((x) => String(x).padStart(2, "0"))
     .join(":");
+}
+export function preciseClock(ms: number) {
+  return clock(ms) + "." + String(ms % 1000).padStart(3, "0");
+}
+export function parseTime(input: string) {
+  const value = input.trim();
+  if (/^\d+$/.test(value) && Number.isSafeInteger(+value)) return +value;
+  const parts = /^(\d+):([0-5]\d)(?:\.(\d{1,3}))?$/.exec(value);
+  if (!parts) return;
+  const ms =
+    +parts[1] * 60000 + +parts[2] * 1000 + +(parts[3] ?? "").padEnd(3, "0");
+  if (Number.isSafeInteger(ms)) return ms;
 }
 export function bound(m: Match, t: number) {
   return Math.round(Math.max(m.firstMs, Math.min(m.lastMs, t)));

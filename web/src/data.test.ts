@@ -6,12 +6,57 @@ import { createElement as el } from "react";
 import {
   overviewMarks,
   clock,
+  parseTime,
+  preciseClock,
   visible,
   preferred,
   bound,
   type Match,
 } from "./data";
 import { Button, Theme, Chip } from "./ui";
+import { Replay } from "./Replay";
+it("preserves millisecond precision for archive seeks", () => {
+  expect(preciseClock(4946)).toBe("00:04.946");
+  expect(parseTime(" 00:04.9 ")).toBe(4900);
+  expect(parseTime("00:04.09")).toBe(4090);
+  expect(parseTime("60:00")).toBe(3600000);
+  for (const ms of [0, 1, 4946, 1909997, 4294967295]) {
+    expect(parseTime(preciseClock(ms))).toBe(ms);
+    expect(parseTime(String(ms))).toBe(ms);
+  }
+  for (const value of [
+    "",
+    "-1",
+    "1e3",
+    "0:60",
+    "00:00.1234",
+    "1.23",
+    "9".repeat(25),
+  ])
+    expect(parseTime(value)).toBeUndefined();
+});
+it("shows a single observed frame without event, simulation or score controls", () => {
+  const match: Match = {
+    id: "archive-test",
+    source: "archive",
+    title: "全图观测回放",
+    subtitle: "独立观测包",
+    map: { width: 1, height: 1, elevation: [0], terrain: [0] },
+    firstMs: 4999,
+    lastMs: 4999,
+    events: [],
+    players: [],
+    limits: ["不含指令与经济读数。"],
+  };
+  const html = renderToStaticMarkup(el(Replay, { match, statistics: true }));
+  expect(html).toContain("包内仅有一帧观测");
+  expect(html).toContain("00:04.999");
+  expect(html).toContain("不含指令与经济读数");
+  expect(html).toContain("全图观测地图");
+  expect(html).not.toMatch(
+    /全局统计|教学脚本|战术事件|实时数据|上一条|下一条|AR 标注|定位时间|scoreline/,
+  );
+});
 it("orders anchored points and never mutates the source", () => {
   const a = {
     id: "first",

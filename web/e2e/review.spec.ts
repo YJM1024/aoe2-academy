@@ -80,11 +80,33 @@ test("SAGE 全图双靶场在同一观测时刻标距", async ({ page }) => {
   await page.getByRole("button", { name: "查看事件详情" }).click();
   await expect(page.getByText(/证据截止/)).toBeVisible();
 });
-test("普通录像 ZIP 无状态轨，目标点可检索", async ({ page }) => {
+test("普通录像 ZIP 显示开局地形与指令落点，不请求当前实体", async ({
+  page,
+}) => {
   test.skip(!process.env.ACADEMY_E2E_ZIP);
+  const frames: string[] = [];
+  page.on("request", (r) => {
+    if (new URL(r.url()).pathname === "/api/frame") frames.push(r.url());
+  });
   await page.goto("http://127.0.0.1:18912");
-  await expect(page.locator("canvas")).toHaveCount(0);
   await expect(page.getByText("指令坐标图")).toBeVisible();
+  await expect(page.locator("canvas")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "实时数据" })).toHaveCount(0);
+  await expect(
+    page.getByText(/开局 \d+ × \d+ · 仅下令，未确认执行/),
+  ).toBeVisible();
+  const layer = page.getByLabel("开局底图");
+  const paths = page.locator('g[aria-label="开局静态地形"] path');
+  await expect(layer).toHaveValue("base");
+  await expect(paths.first()).toBeVisible();
+  const firstPath = await paths.first().getAttribute("d");
+  await layer.selectOption("height");
+  await expect(paths.first()).toBeVisible();
+  await layer.selectOption("plain");
+  await expect(paths).toHaveCount(0);
+  await layer.selectOption("base");
+  await page.locator('svg[aria-label="建造指令落点"]').hover();
+  await expect(page.getByText(/地形 ID \d+ · 高度 \d+/)).toBeVisible();
   await page.screenshot({ path: "../outputs/web-orders.png" });
   await page.getByRole("textbox").fill("建造指令");
   await page
@@ -94,6 +116,8 @@ test("普通录像 ZIP 无状态轨，目标点可检索", async ({ page }) => {
   await expect(
     page.locator('svg[aria-label="建造指令落点"] circle').first(),
   ).toBeVisible();
+  expect(await paths.first().getAttribute("d")).toBe(firstPath);
+  expect(frames).toEqual([]);
 
   await page.getByRole("button", { name: "指令列表" }).click();
   await expect(page.getByText("指令轨道")).toBeVisible();

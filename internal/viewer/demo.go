@@ -34,12 +34,12 @@ func demo() *review {
 	add(1320, 1, 80, 26, 33, "age", "蓝方进入城堡时代", "比较升级前后的食物和黄金余量，选择下一轮投入方向。")
 	add(1455, 2, 70, 46, 52, "production", "第二座靶场增援", "红方开始从第二座靶场增援。观察增援与前队之间的空隙。")
 	add(1575, 1, 82, 43, 42, "advance", "山口重新集结", "对照两侧的资源和军力，选择继续集结还是分队绕行。")
-	return &review{m, []engine.MetricDomain{}, func(ms int64) frame {
+	return &review{m, []engine.MetricDomain{}, func(ms int64) (frame, error) {
 		f := frame{AtMS: ms, Entities: append([]playback.Entity{}, gaia...)}
 		for side := 1; side <= 2; side++ {
 			populate(&f, side, float64(ms)/1000)
 		}
-		return f
+		return f, nil
 	}, indexFeatures(m.Events, engine.FeatureSet{})}
 }
 

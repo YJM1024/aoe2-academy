@@ -224,18 +224,20 @@ export function Board({
             </div>
           </div>
         )}
-      <div className="maptools">
-        <Button
-          variant="glass"
-          active={ar}
-          label="AR 标注"
-          onClick={() => show(!ar)}
-        >
-          <Scan size={16} />
-          AR 标注
-        </Button>
-        {overlay}
-      </div>
+      {(onSelect || target || overlay) && (
+        <div className="maptools">
+          <Button
+            variant="glass"
+            active={ar}
+            label="AR 标注"
+            onClick={() => show(!ar)}
+          >
+            <Scan size={16} />
+            AR 标注
+          </Button>
+          {overlay}
+        </div>
+      )}
       <div className="zoom">
         <Stack gap={6}>
           <Button label="放大" variant="glass" onClick={() => zoom(1.2)}>
@@ -279,7 +281,7 @@ type TransportProps = {
   marks: EventPoint[];
   onJump: (v: number) => void;
   toggle: () => void;
-  onStep: (d: number) => void;
+  onStep?: (d: number) => void;
   onRate: (v: number) => void;
   onFocus: () => void;
   full: boolean;
@@ -305,9 +307,11 @@ export function Transport(p: TransportProps) {
         />
       </div>
       <Row gap={5} wrap>
-        <Button label="上一条" onClick={() => p.onStep(-1)}>
-          <SkipBack size={17} />
-        </Button>
+        {p.onStep && (
+          <Button label="上一条" onClick={() => p.onStep?.(-1)}>
+            <SkipBack size={17} />
+          </Button>
+        )}
         <Button
           variant="solid"
           label={p.playing ? "暂停" : "播放"}
@@ -320,9 +324,11 @@ export function Transport(p: TransportProps) {
             <Play size={18} fill="currentColor" />
           )}
         </Button>
-        <Button label="下一条" onClick={() => p.onStep(1)}>
-          <SkipForward size={17} />
-        </Button>
+        {p.onStep && (
+          <Button label="下一条" onClick={() => p.onStep?.(1)}>
+            <SkipForward size={17} />
+          </Button>
+        )}
         <Text mono bold>
           {clock(p.time)}
         </Text>

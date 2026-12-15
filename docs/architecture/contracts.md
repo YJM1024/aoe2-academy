@@ -7,7 +7,7 @@
 | 契约 | 必需字段及约束 |
 |---|---|
 | Ref | kind、id、revision 同时定位不可变对象。ID 用不透明字符串。新修订可替代旧修订，不能重用其版本号 |
-| 单局 Scope | match_id、来源、构建、规则集、perspective、cutoff_ms。多方共享信息必须有送达时间与允许的接收方 |
+| 单局 Scope | match_id、source_kind、source_sha256、build、ruleset（Ref）、perspective、cutoff_ms。多方共享信息必须有送达时间与允许的接收方 |
 | Span | 游戏时间用整数毫秒。点事件使用 at_ms，连续查询区间为 [from_ms,to_ms)。离散证据保存首末命中点，不能把最后一个点转换为连续有效区间 |
 | Anchor | 地图版本、坐标系、有效区间、对象代次、位置或区域。路径距离与直线距离用不同 key |
 | Evidence | 来源摘要＋轨道＋定位＋观察时刻＋可知时刻＋精度。原表行号从 1 开始，世界窗口从 0 开始。引擎推导、模型意见和合成资料分开标注 |
@@ -16,6 +16,14 @@
 | Revision | 上一修订、修订人或算法、输入清单摘要、变更原因、输出摘要、状态、替代关系。发布前核对所有引用 |
 
 **三种时间不能混用。** 事件发生时间用于比赛分析，玩家获知时间用于决策，数据库写入时间用于审计。队友在 100 秒发现建筑，在 104 秒报点，103 秒的判断不能包含这条信息。冻结视角后先过滤事实，再计算指标、候选、排名与题干。任何缓存均须按观察者、截止时刻和权限分隔。缺少可见性数据时只允许标明观战视角。
+
+### 单局引用的接收顺序
+
+1. 由接收方从已授权的来源清单取得比赛和来源身份。按来源种类校验摘要，对照构建、规则集修订和可读视角。生产者随请求传来的 Scope 不能自行授权。缺构建或规则时保留原始记录，依赖该信息的投影标为 unknown。
+2. 在已核对的 Scope 内按 Ref 三元组解引用，核对轨道、定位、对象代次和可知时刻。单来源的内嵌引用继承外层 Scope，不允许在 Ref 里覆盖局号。独立传递时须连同 Scope 一起保存。禁止按裸 ID 或最新版本回退。同局多源各带 Scope，另需同局证明及校时修订。缺证明不得拼接。
+3. 单局计算如混入其他比赛、不同规则版本、未经授权的视角或截止后才可知的事实，拒绝整条派生记录，保留失败字段和原有有效修订。只改正有误的引用后重算。两局恰有同号对象也不能互相补值。K 的跨局统计逐局验引用，再按独立比赛去重，各局保留各自的 Scope。
+
+当前 [facts/1](../FACTS-V1.md) 只携带部分来源信息。其 `source_sha256` 按规范化输入清单计算，不能与普通录像原件的单文件摘要互换。读取旧文件不推测缺失的构建、规则集或玩家视角。[Metrics](../../internal/engine/metrics.go) 合并报告前已检查比赛 ID 与观战视角，尚未实现此处的完整 Scope 校验。
 
 ## 2　特征注册
 
@@ -30,22 +38,45 @@
 | 表达 | 原值、标准化方式及版本、可读文案模板、排序权重、AI 摘要级别、图层和详情 |
 | 质量 | 来源、误差、覆盖区间、观察者、反例、复查时间。模型置信声明不充当统计概率 |
 
-示例为合成计算。两个点坐标分别为 (3,4) 和 (6,8)，距离为 5 格。若最近目标不可见，玩家视角只能计算最近**已知**目标距离，必须改用不同定义。
+以下为合成计算。第一行是来源清单，其后为同一地图上两条位置记录。示例的 `source_sha256` 覆盖代码块内三行 UTF-8 字节，每行以 LF 结尾。构建与规则集限于此样例。每条位置在本例只出现一次，行号从清单行起按 1 计。
+
+```jsonl
+{"match_id":"synthetic-1","build":"grid-1","ruleset":{"kind":"ruleset","id":"grid","revision":"1"},"perspective":"spectator","unit":"tile"}
+{"ref":{"kind":"site","id":"example-site","revision":"1"},"at_ms":200,"known_ms":200,"x":3,"y":4}
+{"ref":{"kind":"town_center","id":"example-tc","revision":"1"},"at_ms":200,"known_ms":200,"x":6,"y":8}
+```
+
+选择两个对象的同刻中心点，按 `√((6−3)²+(8−4)²) = 5` 格复算。此例的坐标和毫秒均为精确合成值，显示精度不改变原值。若要计算玩家视角最近**已知**目标的距离，须先筛选当时可见或已知的候选，并使用独立定义。
 
 ```json
 {
-  "feature": "match.distance_to_selected_tc",
-  "revision": "1",
+  "schema": "feature-example/1",
+  "feature": {"kind":"feature","id":"match.distance_to_selected_tc","revision":"1"},
   "subject": {"kind":"site","id":"example-site","revision":"1"},
-  "scope": {"match_id":"synthetic-1","perspective":"spectator","cutoff_ms":200},
+  "scope": {
+    "match_id":"synthetic-1",
+    "source_kind":"synthetic",
+    "source_sha256":"52cc5347c1a2b176f59478c96129c85d2b39a9561b3997f96e5d080d4e7a4d9d",
+    "build":"grid-1",
+    "ruleset":{"kind":"ruleset","id":"grid","revision":"1"},
+    "perspective":"spectator",
+    "cutoff_ms":200
+  },
+  "at_ms": 200,
   "status": "observed",
   "value": 5,
   "unit": "tile",
   "method": "euclidean_center_v1",
-  "refs": ["example-site@200","example-tc@200"],
+  "refs": [
+    {"kind":"site","id":"example-site","revision":"1"},
+    {"kind":"town_center","id":"example-tc","revision":"1"}
+  ],
+  "rows": [2,3],
   "display": {"layer":"ruler","priority":"P2","precision":1}
 }
 ```
+
+[样例测试](contracts_test.go)逐项比对输入行与 `refs`，复算摘要、时刻和数值。把结果改挂到另一局、换规则集修订、删去引用类型或把截止改到 199 ms 都应拒收，恢复原值后应再次通过。测试范围仅为上述合成投影。
 
 ### 三个领域使用同一条证据
 

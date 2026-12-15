@@ -25,5 +25,6 @@ export default defineConfig({
       ? [server(18911, "AOE_PLAYBACK_KOTD4")]
       : []),
     ...(process.env.ACADEMY_E2E_ZIP ? [server(18912, "ACADEMY_E2E_ZIP")] : []),
+    ...(process.env.ACADEMY_OBS ? [server(18913, "ACADEMY_OBS")] : []),
   ],
 });

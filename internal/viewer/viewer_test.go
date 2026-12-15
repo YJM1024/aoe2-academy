@@ -92,7 +92,7 @@ func TestSyntheticTimeline(t *testing.T) {
 	v := demo()
 	m := v.match
 	if m.Source != "demo" || len(v.metrics) > 0 || len(m.Events) < 10 || len(m.Map.Terrain) != m.Map.Width*m.Map.Height ||
-		len(m.Map.Elevation) != len(m.Map.Terrain) || !reflect.DeepEqual(v.at(930000), demo().at(930000)) {
+		len(m.Map.Elevation) != len(m.Map.Terrain) || !reflect.DeepEqual(mustFrame(t, v, 930000), mustFrame(t, demo(), 930000)) {
 		t.Fatal("incomplete or non-reproducible demo")
 	}
 	last := int64(-1)
@@ -101,7 +101,7 @@ func TestSyntheticTimeline(t *testing.T) {
 			t.Fatal("invalid event", e)
 		}
 		last = e.AtMS
-		f := v.at(e.AtMS)
+		f := mustFrame(t, v, e.AtMS)
 		near := false
 		ids := map[int]bool{}
 		pop := map[int]int{}
@@ -126,7 +126,7 @@ func TestSyntheticTimeline(t *testing.T) {
 			}
 		}
 	}
-	if reflect.DeepEqual(v.at(930000).Entities, v.at(931000).Entities) {
+	if reflect.DeepEqual(mustFrame(t, v, 930000).Entities, mustFrame(t, v, 931000).Entities) {
 		t.Fatal("static units")
 	}
 }
@@ -141,7 +141,7 @@ func TestKotD4(t *testing.T) {
 		t.Fatal(err)
 	}
 	m := v.match
-	f := v.at(929999)
+	f := mustFrame(t, v, 929999)
 	if m.Source != "sage" || m.Map == nil || m.Map.Width != 120 || len(v.metrics) != 16 || f.AtMS != 929995 || len(f.Entities) < 1000 || len(f.Players) != 2 || f.Players[0].Age == nil || *f.Players[0].Age != 1 {
 		t.Fatal("wrong snapshot")
 	}
@@ -181,7 +181,7 @@ func TestDE(t *testing.T) {
 		t.Fatal(err)
 	}
 	m := v.match
-	f := v.at(m.LastMS)
+	f := mustFrame(t, v, m.LastMS)
 	points := 0
 	for _, e := range m.Events {
 		if e.X != nil || e.Y != nil || (e.OrderX == nil) != (e.OrderY == nil) {
@@ -198,4 +198,13 @@ func TestDE(t *testing.T) {
 	if m.Source != "commands" || m.Map != nil || len(m.Events) < 136 || f.AtMS != m.LastMS || f.Players == nil || len(f.Players) != 0 || f.Entities == nil || len(f.Entities) != 0 || len(v.metrics) != 16 {
 		t.Fatal("invalid command-only projection")
 	}
+}
+
+func mustFrame(t *testing.T, v *review, ms int64) frame {
+	t.Helper()
+	f, err := v.at(ms)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return f
 }

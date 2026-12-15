@@ -187,7 +187,12 @@ func (a *app) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, "expected game milliseconds within the match", 400)
 			return
 		}
-		b, err = json.Marshal(a.review.at(ms))
+		snapshot, err := a.review.at(ms)
+		if err != nil {
+			http.Error(w, "observation block unavailable", http.StatusInternalServerError)
+			return
+		}
+		b, err = json.Marshal(snapshot)
 		if err != nil {
 			http.Error(w, "invalid frame", 500)
 			return

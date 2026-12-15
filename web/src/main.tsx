@@ -23,6 +23,12 @@ import { read, type Match } from "./data";
 import { Academy } from "./Academy";
 import { Preparation } from "./Preparation";
 import { Replay } from "./Replay";
+const sources = {
+  demo: "合成演示",
+  sage: "SAGE 观测",
+  commands: "指令录像",
+  archive: "SAGE 观测包",
+} satisfies Record<Match["source"], string>;
 function App() {
   const [m, load] = useState<Match>(),
     [help, open] = useState(false),
@@ -47,44 +53,46 @@ function App() {
               <MonitorPlay size={17} />
               比赛复盘
             </Button>
-            <Button
-              label="全局统计"
-              active={tab === "stats"}
-              onClick={() => select("stats")}
-            >
-              <ChartNoAxesCombined size={17} />
-              全局统计
-            </Button>
-            <Button
-              label="知识学院"
-              active={tab === "academy"}
-              onClick={() => select("academy")}
-            >
-              <BookOpen size={17} />
-              知识学院
-            </Button>
-            <Button
-              label="备战沙盘"
-              active={tab === "prep"}
-              onClick={() => select("prep")}
-            >
-              <Compass size={17} />
-              备战沙盘
-            </Button>
+            {m && m.source !== "archive" && (
+              <>
+                <Button
+                  label="全局统计"
+                  active={tab === "stats"}
+                  onClick={() => select("stats")}
+                >
+                  <ChartNoAxesCombined size={17} />
+                  全局统计
+                </Button>
+                <Button
+                  label="知识学院"
+                  active={tab === "academy"}
+                  onClick={() => select("academy")}
+                >
+                  <BookOpen size={17} />
+                  知识学院
+                </Button>
+                <Button
+                  label="备战沙盘"
+                  active={tab === "prep"}
+                  onClick={() => select("prep")}
+                >
+                  <Compass size={17} />
+                  备战沙盘
+                </Button>
+              </>
+            )}
           </>
         }
         actions={
           <>
-            <Chip tone={m?.source === "demo" ? "gold" : "brand"}>
-              {m?.source === "demo"
-                ? "合成演示"
-                : m?.source === "sage"
-                  ? "SAGE 观测"
-                  : "指令录像"}
-            </Chip>
+            {m && (
+              <Chip tone={m.source === "demo" ? "gold" : "brand"}>
+                {sources[m.source]}
+              </Chip>
+            )}
             <Chip>
               <Eye size={14} />
-              观战
+              {m?.source === "archive" ? "只读" : "观战"}
             </Chip>
             <Button label="数据说明" onClick={() => open(true)}>
               <CircleHelp size={18} />
@@ -126,7 +134,9 @@ function App() {
               ))}
             </Stack>
             <Text size="sm" tone="brand">
-              赛后全图视角 · 标注仅供复查 · 不推断选手意图
+              {m?.source === "archive"
+                ? "赛后全图视角 · 不代表选手当时可见的信息"
+                : "赛后全图视角 · 标注仅供复查 · 不推断选手意图"}
             </Text>
           </Dialog>
         )}

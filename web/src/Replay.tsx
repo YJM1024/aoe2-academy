@@ -27,8 +27,10 @@ import {
 import { Board, Ledger, Transport } from "./ui/view";
 import { Scores } from "./ui/stats";
 import { Plot } from "./ui/plot";
+import { ArchivePanel } from "./ArchivePanel";
 import {
   clock,
+  preciseClock,
   read,
   bound,
   preferred,
@@ -43,12 +45,14 @@ import {
 export function Replay({
   match: m,
   origin,
-  statistics,
+  statistics: showStatistics,
 }: {
   match: Match;
   origin?: string;
   statistics: boolean;
 }) {
+  const archive = m.source === "archive";
+  const statistics = showStatistics && !archive;
   const initial = useMemo(
     () =>
       m.events.find((e) => e.id === origin) ??
@@ -65,7 +69,12 @@ export function Replay({
     [speed, rate] = useState(1),
     [full, focus] = useState(false);
   const [frame, load] = useState<Frame & { requested: number }>(),
-    [error, fail] = useState(false);
+    [error, fail] = useState(false),
+    [attempt, retry] = useState(0);
+  const reload = () => {
+    fail(false);
+    retry((n) => n + 1);
+  };
   const [tab, change] = useState("events"),
     [query, search] = useState(""),
     [side, filter] = useState(""),
@@ -83,6 +92,7 @@ export function Replay({
     [list, m],
   );
   const jump = (t: number) => {
+    if (archive && error) reload();
     select(
       list
         .slice()
@@ -109,6 +119,7 @@ export function Replay({
     if (n) pick(n);
   };
   const toggle = () => {
+    if (archive && error) reload();
     if (time >= m.lastMs) seek(m.firstMs);
     if (m.lastMs > m.firstMs) play(!playing);
   };
@@ -178,6 +189,15 @@ export function Replay({
     const ac = new AbortController();
     read<Frame>("frame?ms=" + time, ac.signal)
       .then((v) => {
+        if (
+          archive &&
+          (!Number.isInteger(v.atMs) ||
+            v.atMs < m.firstMs ||
+            v.atMs > time ||
+            !Array.isArray(v.entities) ||
+            !v.entities.length)
+        )
+          throw Error("无有效观测");
         if (!ac.signal.aborted && v.atMs <= time) {
           load({ ...v, requested: time });
           fail(false);
@@ -185,12 +205,13 @@ export function Replay({
       })
       .catch(() => {
         if (!ac.signal.aborted) {
+          if (archive) load(undefined);
           fail(true);
           play(false);
         }
       });
     return () => ac.abort();
-  }, [time, m]);
+  }, [time, m, attempt]);
   useEffect(() => {
     inspect(undefined);
     if (!selected || m.source === "demo") return;
@@ -240,6 +261,8 @@ export function Replay({
     frame && frame.atMs <= time && (playing || frame.requested === time)
       ? frame
       : undefined;
+  // During playback, keep the clock and canvas on the same completed request.
+  const shownTime = archive && valid ? valid.requested : time;
   const header = (
     <Stack pad={12}>
       <Row gap={9} wrap>
@@ -251,7 +274,7 @@ export function Replay({
           {m.subtitle}
         </Text>
         <Space />
-        {error ? (
+        {error && !archive ? (
           <Text tone="red">部分数据加载失败，请刷新</Text>
         ) : (
           <Chip>
@@ -457,7 +480,9 @@ export function Replay({
       )}
     </Stack>
   );
-  const panel = (
+  const panel = archive ? (
+    <ArchivePanel match={m} frame={valid} jump={jump} />
+  ) : (
     <>
       <Stack pad={14}>
         <Row gap={6}>
@@ -613,14 +638,46 @@ export function Replay({
     <>
       {m.map ? (
         <>
-          <Scores players={m.players} values={valid?.players ?? []} />
+          {archive ? (
+            <Row wrap pad={12} gap={10}>
+              <Text mono>请求 {preciseClock(shownTime)}</Text>
+              {error ? (
+                <>
+                  <Text tone="red">
+                    观测读取失败，仅显示地形。可重试或跳至其他时刻。
+                  </Text>
+                  <Button
+                    size="sm"
+                    label="重试"
+                    variant="frame"
+                    onClick={reload}
+                  />
+                </>
+              ) : valid ? (
+                <>
+                  <Text mono bold tone="brand">
+                    实际观测 {preciseClock(valid.atMs)}
+                  </Text>
+                  {shownTime > valid.atMs && (
+                    <Chip tone="gold">
+                      沿用 {shownTime - valid.atMs} 毫秒前的位置
+                    </Chip>
+                  )}
+                </>
+              ) : (
+                <Text tone="quiet">正在读取观测…</Text>
+              )}
+            </Row>
+          ) : (
+            <Scores players={m.players} values={valid?.players ?? []} />
+          )}
           <Board
             map={m.map}
             pieces={valid?.entities ?? []}
             target={valid?.requested === time ? target : undefined}
             focus={spot}
             focusId={String(jumpId)}
-            onSelect={(x, y) => place({ x, y })}
+            onSelect={archive ? undefined : (x, y) => place({ x, y })}
             overlay={
               pin && (
                 <Button
@@ -649,6 +706,7 @@ export function Replay({
           <Rule />
           {plot && m.events.some((e) => e.orderX != null) ? (
             <Plot
+              initial={m.initialTerrain}
               points={m.events}
               time={time}
               selected={current}
@@ -670,7 +728,7 @@ export function Replay({
         </>
       )}
       <Transport
-        time={time}
+        time={shownTime}
         start={m.firstMs}
         end={m.lastMs}
         playing={playing}
@@ -679,7 +737,7 @@ export function Replay({
         onRate={rate}
         onJump={jump}
         toggle={toggle}
-        onStep={step}
+        onStep={archive ? undefined : step}
         full={full}
         onFocus={() => focus(!full)}
       />

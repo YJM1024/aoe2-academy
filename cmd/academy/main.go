@@ -18,6 +18,8 @@ import (
 
 const help = `帝国学院 · 单局分析
 academy <操作> [-store outputs/phase1] [选项]
+  inspect    -source <普通录像、SAGE 目录或 ZIP>
+  pack       -source <SAGE 目录或 ZIP> -out <新文件.aoeobs>
   import     -source <SAGE目录、ZIP 或 .aoe2record>
   list
   report     -match <ID>
@@ -53,6 +55,9 @@ func run(args []string, out io.Writer) error {
 	if len(args) == 0 || args[0] == "help" || args[0] == "--help" || args[0] == "-h" {
 		_, e := fmt.Fprintln(out, help)
 		return e
+	}
+	if args[0] == "inspect" || args[0] == "pack" {
+		return observationCommand(args, out)
 	}
 	flags := flag.NewFlagSet(args[0], flag.ContinueOnError)
 	width := flags.Int64("block-ms", 10000, "逻辑块宽度，游戏毫秒")

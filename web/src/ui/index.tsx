@@ -236,11 +236,13 @@ export function Field({
   value,
   onChange,
   placeholder,
+  onSubmit,
 }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
   placeholder?: string;
+  onSubmit?: () => void;
 }) {
   return (
     <input
@@ -249,6 +251,9 @@ export function Field({
       placeholder={placeholder ?? label}
       value={value}
       onChange={(e) => onChange(e.target.value)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" && !e.nativeEvent.isComposing) onSubmit?.();
+      }}
     />
   );
 }

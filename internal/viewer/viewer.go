@@ -20,6 +20,7 @@ type match struct {
 	Source   string           `json:"source"`
 	FirstMS  int64            `json:"firstMs"`
 	LastMS   int64            `json:"lastMs"`
+	Initial  *terrain         `json:"initialTerrain,omitempty"`
 	Map      *terrain         `json:"map"`
 	Players  []player         `json:"players"`
 	Events   []event          `json:"events"`
@@ -72,7 +73,7 @@ type reading struct {
 type review struct {
 	match    match
 	metrics  []engine.MetricDomain
-	at       func(int64) frame
+	at       func(int64) (frame, error)
 	features map[string]eventFeatures
 }
 
@@ -99,6 +100,9 @@ func indexFeatures(events []event, set engine.FeatureSet) map[string]eventFeatur
 func load(source, store string) (*review, error) {
 	if source == "" {
 		return demo(), nil
+	}
+	if strings.EqualFold(filepath.Ext(source), ".aoeobs") {
+		return loadArchive(source)
 	}
 	db, err := academy.Open(store)
 	if err != nil {
@@ -140,7 +144,14 @@ func load(source, store string) (*review, error) {
 		m.Map = &terrain{info.Width, info.Height, info.Terrain, info.Elevation}
 		m.Limits = append(m.Limits, "帧取请求时刻及之前最近的一次全图观测。事件在帧之间也可能发生。")
 	} else {
-		m.Limits = append(m.Limits, "坐标仅表示单条指令的目标。当前解析结果不含地图、单位位置或到达结果。")
+		// Keep the initial terrain separate from the stateful playback capability.
+		if t, e := db.InitialTerrain(x.ID); e == nil && t != nil {
+			m.Initial = &terrain{t.Width, t.Height, t.Terrain, t.Elevation}
+			m.Subtitle = "DE 录像 · 开局地形与指令"
+			m.Limits = append(m.Limits, "仅显示开局地形和高度。地图不随时间更新，落点仅表示下令目标，不能证明执行、单位位置或到达。")
+		} else {
+			m.Limits = append(m.Limits, "未取得可验证的开局地形。坐标仅表示指令目标，无法确认单位位置或到达结果。")
+		}
 	}
 	m.Events = collectEvents(x, r, study, m.Map)
 	m.Layers, m.Unlinked = study.Tactics.Counts, study.Tactics.UnlinkedActions
@@ -159,18 +170,18 @@ func load(source, store string) (*review, error) {
 	return &review{m, engine.Metrics(x, r), snapshots(timeline, x.Frames), indexFeatures(m.Events, study.Features)}, nil
 }
 
-func snapshots(t *playback.Timeline, frames []engine.Frame) func(int64) frame {
+func snapshots(t *playback.Timeline, frames []engine.Frame) func(int64) (frame, error) {
 	players := make(map[int64][]reading)
 	for _, f := range frames {
 		players[f.At] = append(players[f.At], reading{f.Side, f.Age, f.Population, f.Civilian, f.Military, f.Food, f.Wood, f.Gold, f.Stone})
 	}
-	return func(ms int64) frame {
+	return func(ms int64) (frame, error) {
 		if t != nil {
 			if f, ok := t.At(ms); ok {
-				return frame{f.AtMS, f.Entities, append([]reading{}, players[f.AtMS]...)}
+				return frame{f.AtMS, f.Entities, append([]reading{}, players[f.AtMS]...)}, nil
 			}
 		}
-		return frame{ms, []playback.Entity{}, []reading{}}
+		return frame{ms, []playback.Entity{}, []reading{}}, nil
 	}
 }
 

@@ -17,7 +17,7 @@ import (
 func main() {
 	addr := flag.String("addr", "127.0.0.1:8787", "listen on 127.0.0.1:PORT")
 	web := flag.String("web", "web/dist", "frontend build directory")
-	source := flag.String("source", "", "SAGE export directory or .aoe2record (default: synthetic demo)")
+	source := flag.String("source", "", "SAGE export directory, .aoeobs or .aoe2record (default: synthetic demo)")
 	store := flag.String("store", "outputs/viewer", "local import and analysis cache")
 	flag.Parse()
 	if flag.NArg() != 0 {

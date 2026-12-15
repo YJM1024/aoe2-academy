@@ -4,7 +4,11 @@
 
 从一场比赛的录像中找到关键决策，回到当时的玩家视角，推演其他走法。把多场比赛中反复出现的决策整理成例题，再用陌生的局面检验自己是否真正理解。
 
-**当前可运行版本**　Go 后端与 React / TypeScript 本地工作台。运行下列命令后打开 [帝国学院](http://127.0.0.1:8787/)。默认使用合成演示，可按 [数据源说明](docs/V2.md) 换成普通录像或 SAGE 全图导出。
+**建设入口**　[帝国法典](docs/imperial-code/README.md) · [本轮范围](docs/imperial-code/SCOPE.md) · [分派与检查](docs/architecture/assignments.md) · [重演可行性决策](docs/planning/ENGINE-DECISION.md)
+
+**[交付核对表](docs/architecture/acceptance.md)**　80 项功能、73 项技术能力及六项整体验收。当前仅有本地阶段版本。普通录像无法直接还原原版游戏画面。
+
+**当前可运行版本**　Go 后端与 React / TypeScript 本地工作台。运行下列命令后打开 [帝国学院](http://127.0.0.1:8787/)。默认使用合成演示，可按 [数据源说明](docs/V2.md) 换成普通录像、SAGE 全图导出或独立观测包。七局[观测包实测记录](docs/planning/OBSERVATION-RESULTS.md)列出体积与适用范围。
 
 ```sh
 (cd web && npm ci && npm run build)
