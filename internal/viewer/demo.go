@@ -34,13 +34,15 @@ func demo() *review {
 	add(1320, 1, 80, 26, 33, "age", "蓝方进入城堡时代", "比较升级前后的食物和黄金余量，选择下一轮投入方向。")
 	add(1455, 2, 70, 46, 52, "production", "第二座靶场增援", "红方开始从第二座靶场增援。观察增援与前队之间的空隙。")
 	add(1575, 1, 82, 43, 42, "advance", "山口重新集结", "对照两侧的资源和军力，选择继续集结还是分队绕行。")
-	return &review{match: m, metrics: []engine.MetricDomain{}, at: func(ms int64) (frame, error) {
+	v := &review{match: m, metrics: []engine.MetricDomain{}, at: func(ms int64) (frame, error) {
 		f := frame{AtMS: ms, Entities: append([]playback.Entity{}, gaia...)}
 		for side := 1; side <= 2; side++ {
 			populate(&f, side, float64(ms)/1000)
 		}
 		return f, nil
 	}, features: indexFeatures(m.Events, engine.FeatureSet{})}
+	v.trends = demoTrends(m, v.at)
+	return v
 }
 
 const size = 80
@@ -204,6 +206,6 @@ func populate(f *frame, side int, sec float64) {
 		food = 260 + (t-castle+360)*3
 	}
 	value := func(n int) *float32 { v := float32(n); return &v }
-	f.Players = append(f.Players, reading{side, value(age), value(eco + army), value(eco), value(army),
+	f.Players = append(f.Players, reading{nil, side, value(age), value(eco + army), value(eco), value(army),
 		value(food), value(42 + (t*2+side*107)%245), value(50 + max(0, t-450)*side%235), value(200 - 100*max(0, age-1))})
 }

@@ -40,6 +40,7 @@ type player struct {
 	Name string `json:"name"`
 }
 type event struct {
+	Report   bool     `json:"report"`
 	ID       string   `json:"id"`
 	AtMS     int64    `json:"atMs"`
 	EndMS    int64    `json:"endMs"`
@@ -59,23 +60,27 @@ type frame struct {
 	Players  []reading         `json:"players"`
 }
 type reading struct {
-	ID    int      `json:"id"`
-	Age   *float32 `json:"age,omitempty"`
-	Pop   *float32 `json:"pop,omitempty"`
-	Eco   *float32 `json:"eco,omitempty"`
-	Army  *float32 `json:"army,omitempty"`
-	Food  *float32 `json:"food,omitempty"`
-	Wood  *float32 `json:"wood,omitempty"`
-	Gold  *float32 `json:"gold,omitempty"`
-	Stone *float32 `json:"stone,omitempty"`
+	MaxPopRaw *float32 `json:"maxPopRaw,omitempty"`
+	ID        int      `json:"id"`
+	Age       *float32 `json:"age,omitempty"`
+	Pop       *float32 `json:"pop,omitempty"`
+	Eco       *float32 `json:"eco,omitempty"`
+	Army      *float32 `json:"army,omitempty"`
+	Food      *float32 `json:"food,omitempty"`
+	Wood      *float32 `json:"wood,omitempty"`
+	Gold      *float32 `json:"gold,omitempty"`
+	Stone     *float32 `json:"stone,omitempty"`
 }
 
 type review struct {
-	match    match
-	metrics  []engine.MetricDomain
-	at       func(int64) (frame, error)
-	features map[string]eventFeatures
-	queue    *queueIndex
+	proof      *proofIndex
+	production *productionIndex
+	trends     *trendIndex
+	match      match
+	metrics    []engine.MetricDomain
+	at         func(int64) (frame, error)
+	features   map[string]eventFeatures
+	queue      *queueIndex
 }
 
 type eventFeatures struct {
@@ -172,13 +177,17 @@ func load(source, store string) (*review, error) {
 	if err != nil {
 		return nil, fmt.Errorf("cannot verify review queue: %w", err)
 	}
-	return &review{match: m, metrics: engine.Metrics(x, r), at: snapshots(timeline, x.Frames), features: indexFeatures(m.Events, study.Features), queue: indexQueue(queue)}, nil
+	return &review{
+		match: m, metrics: engine.Metrics(x, r), at: snapshots(timeline, x.Frames),
+		features: indexFeatures(m.Events, study.Features), queue: indexQueue(queue),
+		proof: indexProof(x, r), production: indexProduction(x, study.Behaviors), trends: trendReader(x),
+	}, nil
 }
 
 func snapshots(t *playback.Timeline, frames []engine.Frame) func(int64) (frame, error) {
 	players := make(map[int64][]reading)
 	for _, f := range frames {
-		players[f.At] = append(players[f.At], reading{f.Side, f.Age, f.Population, f.Civilian, f.Military, f.Food, f.Wood, f.Gold, f.Stone})
+		players[f.At] = append(players[f.At], playerReading(f))
 	}
 	return func(ms int64) (frame, error) {
 		if t != nil {
@@ -235,7 +244,7 @@ func collectEvents(x *engine.Facts, r *engine.Report, s *academy.Study, grid *te
 		if n.Layer != "L3" || (n.Status != "candidate" && n.Kind != "unclassified") {
 			continue
 		}
-		e := event{ID: strings.TrimPrefix(n.ID, "point/"), AtMS: n.Start, EndMS: n.End, Side: n.Side, Kind: n.Kind,
+		e := event{Report: strings.HasPrefix(n.ID, "point/"), ID: strings.TrimPrefix(n.ID, "point/"), AtMS: n.Start, EndMS: n.End, Side: n.Side, Kind: n.Kind,
 			Title: titles[n.Kind], Note: n.Text, Priority: n.Priority}
 		if e.Title == "" {
 			e.Title = n.Kind

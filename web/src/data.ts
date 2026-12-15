@@ -1,5 +1,6 @@
 import type { Landscape, Piece } from "./ui/terrain";
 export type EventPoint = {
+  report?: boolean;
   id: string;
   atMs: number;
   endMs: number;
@@ -37,6 +38,7 @@ export type Match = {
   }[];
 };
 export type Reading = {
+  maxPopRaw?: number;
   id: number;
   age?: number;
   pop?: number;

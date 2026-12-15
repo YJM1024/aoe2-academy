@@ -20,6 +20,7 @@ const help = `帝国学院 · 单局分析
 academy <操作> [-store outputs/phase1] [选项]
   inspect    -source <普通录像、SAGE 目录或 ZIP>
   pack       -source <SAGE 目录或 ZIP> -out <新文件.aoeobs>
+  catalog    -h 查看赛事、天梯、系列赛和同水平对照用法
   batch      [-store 目录] [-retry | -resume] <路径>...
   import     -source <SAGE目录、ZIP 或 .aoe2record>
   list
@@ -58,6 +59,9 @@ func run(args []string, out io.Writer) error {
 	if len(args) == 0 || args[0] == "help" || args[0] == "--help" || args[0] == "-h" {
 		_, e := fmt.Fprintln(out, help)
 		return e
+	}
+	if args[0] == "catalog" {
+		return catalogCommand(args, out)
 	}
 	if args[0] == "batch" {
 		return batchCommand(args, out)

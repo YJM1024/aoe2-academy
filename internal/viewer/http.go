@@ -152,6 +152,24 @@ func (a *app) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		learning(w, p, q)
 		return
 	}
+	if p == "/api/production" {
+		idx := a.review.production
+		if idx == nil || idx.match != a.review.match.ID || idx.source != a.review.match.Source {
+			http.NotFound(w, r)
+			return
+		}
+		serveProduction(w, q, idx)
+		return
+	}
+	if p == "/api/proof" {
+		idx := a.review.proof
+		if idx == nil || idx.facts == nil || idx.facts.ID != a.review.match.ID {
+			http.NotFound(w, r)
+			return
+		}
+		serveProof(w, q, idx)
+		return
+	}
 	validFrame := p == "/api/frame" && len(q["ms"]) == 1
 	validFeatures := p == "/api/features" && len(q["id"]) == 1
 	if p != "/api/review-queue" && (len(q) > 1 || len(q) == 1 && !validFrame && !validFeatures) {
@@ -163,6 +181,17 @@ func (a *app) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	switch p {
 	case "/api/match":
 		b = a.match
+	case "/api/trends":
+		idx := a.review.trends
+		if idx == nil || idx.match != a.review.match.ID || idx.source != a.review.match.Source {
+			http.NotFound(w, r)
+			return
+		}
+		b, err = idx.encode()
+		if err != nil {
+			http.Error(w, "invalid observation series", http.StatusInternalServerError)
+			return
+		}
 	case "/api/metrics":
 		b = a.metrics
 	case "/api/review-queue":

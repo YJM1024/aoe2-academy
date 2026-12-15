@@ -86,6 +86,10 @@ func (x *Facts) SiteTrack(side, id int) []SiteSample {
 	return out
 }
 
+// ObservationGapMS is the same discontinuity threshold used by analysis.
+// Charts should never join observations across a break in the clock.
+func ObservationGapMS(clock []int64) int64 { return gapLimit(clockAudit(clock)) }
+
 func gapLimit(a Audit) int64 { return max(int64(150), min(int64(1500), a.MedianStepMS*3/2)) }
 
 type Sample struct {

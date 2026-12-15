@@ -27,6 +27,12 @@ import {
 import { Board, Ledger, Transport } from "./ui/view";
 import { Scores } from "./ui/stats";
 import { Plot } from "./ui/plot";
+import { Production } from "./Production";
+import { Proof } from "./Proof";
+import { StudyStrip } from "./StudyStrip";
+import { advance, type ClipWindow } from "./trends";
+import { emptyFilters, filterEvents } from "./eventFilters";
+import { EventFilters } from "./EventFilterDialog";
 import { ArchivePanel } from "./ArchivePanel";
 import { ReviewQueue, ReviewEntry } from "./ReviewQueue";
 import {
@@ -95,15 +101,32 @@ export function Replay({
   const [trace, setTrace] = useState<ReviewTarget>();
   const [pin, place] = useState<{ x: number; y: number }>(),
     [plot, chart] = useState(true);
+  const [strip, openStrip] = useState(false);
+  const [clip, setClip] = useState<ClipWindow>();
+  const [loop, repeat] = useState(false);
+  const [criteria, filterBy] = useState(emptyFilters);
   const elapsed = useRef(0);
   const [jumpId, setJump] = useState(0);
-  const list = useMemo(() => visible(m.events, side, query), [side, query, m]);
+  const list = useMemo(
+    () => filterEvents(m, visible(m.events, side, query), criteria),
+    [side, query, m, criteria],
+  );
+  const evidenceJump = (ms: number, keep = false) => {
+    if (ms < m.firstMs || ms > m.lastMs) return;
+    play(false);
+    setTrace(undefined);
+    place(undefined);
+    if (!keep) select(undefined);
+    if (clip && (ms < clip[0] || ms > clip[1])) repeat(false);
+    seek(ms);
+  };
   const index = selected ? list.indexOf(selected) : -1;
   const markers = useMemo(
     () => overviewMarks(list, m.firstMs, m.lastMs),
     [list, m],
   );
   const jump = (t: number) => {
+    if (clip && (t < clip[0] || t > clip[1])) repeat(false);
     setTrace(undefined);
     if (archive && error) reload();
     select(
@@ -125,6 +148,7 @@ export function Replay({
     focus(false);
     chart(true);
     change("events");
+    repeat(false);
     setTrace(target);
     seek(target.ref.At);
     onView("replay");
@@ -148,7 +172,9 @@ export function Replay({
   const toggle = () => {
     setTrace(undefined);
     if (archive && error) reload();
-    if (time >= m.lastMs) seek(m.firstMs);
+    if (!playing && loop && clip && (time >= clip[1] || time < clip[0]))
+      seek(clip[0]);
+    else if (time >= m.lastMs) seek(m.firstMs);
     if (m.lastMs > m.firstMs) play(!playing);
   };
   useEffect(() => {
@@ -169,12 +195,12 @@ export function Replay({
         const now = performance.now(),
           delta = now - elapsed.current;
         elapsed.current = now;
-        seek((t) => bound(m, t + delta * speed));
+        seek((t) => advance(m, t, delta * speed, loop ? clip : undefined));
       },
       Math.max(0, 120 - (performance.now() - elapsed.current)),
     );
     return () => clearTimeout(id);
-  }, [playing, speed, m, time, frame?.requested]);
+  }, [playing, speed, m, time, frame?.requested, clip, loop]);
   useEffect(() => {
     if (playing) {
       const event = list
@@ -182,12 +208,13 @@ export function Replay({
         .reverse()
         .find((e) => e.atMs <= time);
       if (
-        event &&
-        (!selected || event.atMs > selected.atMs || time < selected.atMs)
+        !selected ||
+        selected.atMs > time ||
+        (event && event.atMs > selected.atMs)
       )
         select(event);
     }
-    if (time >= m.lastMs) play(false);
+    if (time >= m.lastMs && !loop) play(false);
   }, [time, m]);
   useEffect(() => {
     if (statistics) return;
@@ -290,7 +317,7 @@ export function Replay({
       ? frame
       : undefined;
   // During playback, keep the clock and canvas on the same completed request.
-  const shownTime = archive && valid ? valid.requested : time;
+  const shownTime = valid ? valid.requested : time;
   const header = (
     <Stack pad={12}>
       <Row gap={9} wrap>
@@ -302,6 +329,21 @@ export function Replay({
           {m.subtitle}
         </Text>
         <Space />
+        {!statistics && m.lastMs > m.firstMs && (
+          <Button
+            size="sm"
+            label={m.map && !archive ? "趋势与片段" : "片段回看"}
+            variant="frame"
+            active={strip}
+            onClick={() => {
+              if (strip && loop) {
+                repeat(false);
+                play(false);
+              }
+              openStrip(!strip);
+            }}
+          />
+        )}
         {error && !archive ? (
           <Text tone="red">部分数据加载失败，请刷新</Text>
         ) : (
@@ -490,6 +532,12 @@ export function Replay({
           <Text tone="quiet" size="sm">
             {selected.kind} · {selected.id}
           </Text>
+          <Proof
+            match={m}
+            point={selected}
+            jump={(ms) => evidenceJump(ms, true)}
+            pick={pick}
+          />
           {point && (
             <>
               <Text tone="quiet">
@@ -557,9 +605,10 @@ export function Replay({
     </Scroll>
   ) : (
     <>
-      <Stack pad={14}>
-        <Row gap={6}>
+      <Stack pad={12} gap={8}>
+        <Row gap={3} wrap>
           <Button
+            size="sm"
             active={tab === "events"}
             label="战术事件"
             onClick={() => change("events")}
@@ -568,6 +617,7 @@ export function Replay({
             战术事件
           </Button>
           <Button
+            size="sm"
             label="详情"
             active={tab === "details"}
             onClick={() => change("details")}
@@ -576,6 +626,7 @@ export function Replay({
           </Button>
           {m.map && (
             <Button
+              size="sm"
               label="实时数据"
               active={tab === "live"}
               onClick={() => change("live")}
@@ -583,35 +634,67 @@ export function Replay({
               实时数据
             </Button>
           )}
+          {(m.source === "sage" || m.source === "commands") && (
+            <Button
+              label="生产记录"
+              size="sm"
+              active={tab === "production"}
+              onClick={() => change("production")}
+            />
+          )}
         </Row>
         {tab === "events" && (
-          <Row gap={8}>
-            <Field
-              label="搜索事件"
-              placeholder="搜索战术、时间…"
-              value={query}
+          <>
+            <Row gap={8}>
+              <Field
+                label="搜索事件"
+                placeholder="搜索战术、时间…"
+                value={query}
+                onChange={(v) => {
+                  search(v);
+                  more(50);
+                }}
+              />
+              <Select
+                label="筛选玩家"
+                value={side}
+                onChange={(v) => {
+                  filter(v);
+                  more(50);
+                }}
+                items={[
+                  ["", "全部玩家"],
+                  ...m.players.map((p) => [String(p.id), p.name] as const),
+                  ...Array.from(
+                    new Set(
+                      m.events
+                        .filter((e) => !m.players.some((p) => p.id === e.side))
+                        .map((e) => e.side),
+                    ),
+                    (v) => [String(v), "未归属 (" + v + ")"] as const,
+                  ),
+                ]}
+              />
+            </Row>
+            <EventFilters
+              match={m}
+              value={criteria}
               onChange={(v) => {
-                search(v);
+                filterBy(v);
                 more(50);
               }}
             />
-            <Select
-              label="筛选玩家"
-              value={side}
-              onChange={(v) => {
-                filter(v);
-                more(50);
-              }}
-              items={[
-                ["", "全部玩家"],
-                ...m.players.map((p) => [String(p.id), p.name] as const),
-              ]}
-            />
-          </Row>
+          </>
         )}
       </Stack>
       <Rule />
-      {tab === "events" ? (
+      {tab === "production" ? (
+        <Production
+          match={m}
+          time={shownTime}
+          jump={(ms) => evidenceJump(ms)}
+        />
+      ) : tab === "events" ? (
         <Scroll focusKey={selected?.id}>
           <Stack pad={13} gap={9}>
             <Row>
@@ -825,6 +908,30 @@ export function Replay({
           )}
         </>
       )}
+      {strip && (
+        <StudyStrip
+          match={m}
+          time={shownTime}
+          jump={(ms) => {
+            if (error && archive) reload();
+            evidenceJump(ms);
+          }}
+          clip={clip}
+          setClip={setClip}
+          loop={loop}
+          repeat={(on) => {
+            repeat(on);
+            if (on && clip) {
+              play(true);
+              setTrace(undefined);
+              place(undefined);
+              select(undefined);
+              seek(clip[0]);
+              elapsed.current = performance.now();
+            } else play(false);
+          }}
+        />
+      )}
       <Transport
         time={shownTime}
         start={m.firstMs}
@@ -844,7 +951,9 @@ export function Replay({
   return (
     <>
       {header}
-      <Split aside={full ? null : panel}>{track}</Split>
+      <Split expanded={strip} aside={full ? null : panel}>
+        {track}
+      </Split>
     </>
   );
 }

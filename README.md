@@ -4,9 +4,11 @@
 
 从一场比赛的录像中找到关键决策，回到当时的玩家视角，推演其他走法。把多场比赛中反复出现的决策整理成例题，再用陌生的局面检验自己是否真正理解。
 
-**建设入口**　[帝国法典](docs/imperial-code/README.md) · [本轮范围](docs/imperial-code/SCOPE.md) · [分派与检查](docs/architecture/assignments.md) · [重演可行性决策](docs/planning/ENGINE-DECISION.md)
+**建设入口**　[帝国法典](docs/imperial-code/README.md) · [本轮范围](docs/imperial-code/SCOPE.md) · [分派与检查](docs/architecture/assignments.md) · [重演候选路线与未决条件](docs/planning/ENGINE-DECISION.md)
 
 **本轮可用**　[本机批量导入与失败重试](docs/architecture/batch.md) · [战术待查队列与逐点取证](docs/architecture/review-queue.md) · [独立抽窗复核](docs/architecture/blind.md) · [独立观测包](docs/V2.md)
+
+**比赛中心**　[本地检索与跨局对照](docs/architecture/catalog.md) · [高级筛选](docs/architecture/event-filters.md) · [候选查证](docs/architecture/proof.md) · [生产记录](docs/architecture/production.md) · [曲线与片段](docs/V2.md#从曲线查到具体时刻)
 
 **[交付核对表](docs/architecture/acceptance.md)**　80 项功能、73 项技术能力及六项整体验收。当前仅有本地阶段版本。普通录像无法直接还原原版游戏画面。
 

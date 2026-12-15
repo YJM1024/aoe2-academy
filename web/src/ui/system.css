@@ -100,6 +100,17 @@ main {
   gap: 18px;
   height: max(570px, calc(100dvh - 117px - var(--pad)));
 }
+@media (min-width: 841px) {
+  .split.expanded {
+    min-height: 810px;
+  }
+}
+.split.expanded .workspace {
+  overflow-y: auto;
+}
+.split.expanded .workspace > * {
+  flex-shrink: 0;
+}
 .workspace,
 aside {
   display: flex;

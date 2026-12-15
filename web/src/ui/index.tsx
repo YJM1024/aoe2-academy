@@ -44,10 +44,14 @@ export function Shell({
     </>
   );
 }
-export function Split({ children, aside }: Slot & { aside: Node }) {
+export function Split({
+  children,
+  aside,
+  expanded,
+}: Slot & { aside: Node; expanded?: boolean }) {
   return (
     <div
-      className="split"
+      className={expanded ? "split expanded" : "split"}
       style={aside ? undefined : { gridTemplateColumns: "1fr" }}
     >
       <section className="workspace">{children}</section>
