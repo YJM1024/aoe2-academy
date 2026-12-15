@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/YJM1024/aoe2-academy/internal/access"
@@ -21,6 +22,7 @@ import (
 // Terminal isolates credential input and output readiness from the application.
 // Ready may wait for a pipe to drain, but never while holding a database lock.
 type Terminal struct {
+	In       io.Reader
 	Out      io.Writer
 	Ready    func(context.Context) error
 	Password func() (string, error)
@@ -28,11 +30,13 @@ type Terminal struct {
 }
 
 type request struct {
-	name, home  string
-	args        []string
-	json, queue bool
-	timeout     time.Duration
-	filters     map[string]string
+	name, home, sha string
+	seat            int
+	until           int64
+	args            []string
+	json, queue     bool
+	timeout         time.Duration
+	filters         map[string]string
 }
 
 var errUsage = errors.New("invalid command")
@@ -65,7 +69,7 @@ func parse(args []string) (request, error) {
 	case "import", "retry":
 		f.BoolVar(&c.queue, "queue", false, "")
 		f.DurationVar(&c.timeout, "timeout", jobs.DefaultTimeout, "")
-	case "support":
+	case "support", "history":
 		c.filters = map[string]string{}
 		for _, name := range []string{"build", "save", "rules", "mod", "mode", "view", "source", "platform", "format", "protocol"} {
 			f.Func(name, "", func(v string) error {
@@ -76,11 +80,23 @@ func parse(args []string) (request, error) {
 				return nil
 			})
 		}
-	case "share", "revoke":
+	case "share-view":
+		f.IntVar(&c.seat, "player", 0, "")
+		f.Int64Var(&c.until, "until", -1, "")
 		count = 2
-	case "row":
+	case "migrate":
+		f.StringVar(&c.sha, "sha256", "", "")
+		count = 2
+	case "offline":
+		count = len(rest)
+		if count < 1 || count > 4 {
+			return c, errUsage
+		}
+	case "play", "view", "seek", "revoke-view", "export", "share", "revoke":
+		count = 2
+	case "events", "row":
 		count = 3
-	case "align", "register", "login", "status", "run", "cancel", "inspect", "open", "replay", "delete":
+	case "sync", "pack", "verify", "align", "register", "login", "status", "run", "cancel", "inspect", "open", "replay", "delete":
 	default:
 		return c, errUsage
 	}
@@ -91,10 +107,16 @@ func parse(args []string) (request, error) {
 		return c, errUsage
 	}
 	c.args = f.Args()
-	if len(c.args) != count && !(c.name == "align" && len(c.args) == 2) {
+	if len(c.args) != count && !((c.name == "align" || c.name == "sync" || c.name == "history") && len(c.args) == 2) {
 		return c, errUsage
 	}
 	if (c.name == "import" || c.name == "retry") && c.timeout <= 0 {
+		return c, errUsage
+	}
+	if c.name == "offline" || c.name == "migrate" {
+		return c, nil
+	}
+	if c.name == "share-view" && ((c.seat != 1 && c.seat != 2) || c.until < 0) {
 		return c, errUsage
 	}
 	if c.home == "" {
@@ -160,6 +182,9 @@ type response struct {
 	Replay    *replayport.Decision `json:"replay,omitempty"`
 	Alignment *alignment.Report    `json:"alignment,omitempty"`
 	Link      string               `json:"link,omitempty"`
+	extension
+	viewGrant *access.ViewGrant
+	streamed  bool
 	session   access.Session
 	grants    []access.Grant
 }
@@ -173,6 +198,8 @@ func Run(ctx context.Context, args []string, token string, t Terminal) int {
 	var l *library
 	if err == nil && c.name == "help" {
 		result.Help = help
+	} else if err == nil && (c.name == "offline" || c.name == "migrate") {
+		result, err = c.external(ctx, t)
 	} else if err == nil {
 		l, err = openLibrary(ctx, c.home)
 		if err == nil {
@@ -180,12 +207,25 @@ func Run(ctx context.Context, args []string, token string, t Terminal) int {
 			result, err = l.execute(ctx, c, token, t)
 		}
 	}
+	if result.streamed {
+		if err != nil {
+			return 1
+		}
+		return 0
+	}
+	if err != nil && result.viewGrant != nil {
+		err = restrictedError(err)
+	}
 	if err != nil {
-		result = response{Error: describe(err), Job: result.Job, session: result.session, grants: result.grants}
+		result = response{extension: extension{Sync: result.Sync, Block: badBlock(err)}, viewGrant: result.viewGrant, Error: describe(err), Job: result.Job, session: result.session, grants: result.grants}
 	} else {
 		result.OK = true
 	}
 	data, e := render(c, result)
+	if len(data) > maxResponse && isNew(c.name) {
+		err = errOutput
+		data, e = render(c, response{Error: describe(err)})
+	}
 	if e != nil {
 		return 1
 	}
@@ -229,6 +269,10 @@ func (l *library) execute(ctx context.Context, c request, token string, t Termin
 	}
 	out.session = s
 	switch c.name {
+	case "history", "sync", "pack", "verify", "events", "seek", "play", "view", "export", "share-view":
+		return l.archiveCommand(ctx, c, out, t)
+	case "revoke-view":
+		err = l.acl.RevokeView(ctx, s, a[0], a[1])
 	case "whoami":
 		out.Name = s.Name()
 	case "logout":
@@ -336,7 +380,15 @@ func (l *library) deliver(ctx context.Context, t Terminal, r response, data []by
 		// authorization and the corresponding bounded write. A revoked
 		// reader can never receive a later chunk using its cached grant.
 		err := l.update(context.WithoutCancel(ctx), func(tx *sql.Tx) error {
-			if r.Link != "" {
+			if r.viewGrant != nil {
+				if e := l.acl.ValidateViewTx(ctx, tx, r.session, *r.viewGrant); e != nil {
+					return e
+				}
+			} else if strings.HasPrefix(r.Link, "v_") {
+				if e := l.acl.ValidateViewLinkTx(ctx, tx, r.session, r.Link); e != nil {
+					return e
+				}
+			} else if r.Link != "" {
 				if e := l.acl.ValidateShareTx(ctx, tx, r.session, r.Link); e != nil {
 					return e
 				}

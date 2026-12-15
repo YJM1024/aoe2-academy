@@ -6,17 +6,22 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 
 	"github.com/YJM1024/aoe2-academy/internal/access"
 	"github.com/YJM1024/aoe2-academy/internal/alignment"
 	"github.com/YJM1024/aoe2-academy/internal/capability"
+	"github.com/YJM1024/aoe2-academy/internal/compat"
 	"github.com/YJM1024/aoe2-academy/internal/ingest"
 	"github.com/YJM1024/aoe2-academy/internal/jobs"
 	"github.com/YJM1024/aoe2-academy/internal/observation"
+	"github.com/YJM1024/aoe2-academy/internal/playclock"
+	"github.com/YJM1024/aoe2-academy/internal/replaypack"
 	"github.com/YJM1024/aoe2-academy/internal/replayport"
+	"github.com/YJM1024/aoe2-academy/internal/synctime"
 )
 
-const help = `帝国学院 · 接入 V0.2
+const help = `帝国学院 · 接入 V0.3
 用法  intake [-home DIR] [-json] COMMAND [选项] 参数
 
 由受信操作员选择私有目录和获准的输入。默认使用系统用户配置目录。
@@ -46,7 +51,23 @@ whoami 查看当前账户。logout 使会话失效，再执行 unset INTAKE_TOKE
   revoke MATERIAL NAME                 撤销该账户的链接
   delete MATERIAL                      删除库内材料、受控副本和关联任务
 
-脚本可将 -json 置于命令前，输出单行 JSON。请核对退出码及完整性。
+历史、校时与归档
+  history [同 support 的过滤条件] MATERIAL [REFERENCE]  同一原件复读或导出与归档首差
+  sync MATERIAL [REFERENCE]              复核同局施工与实体创建时钟
+  pack MATERIAL                          所有者建立受控归档
+  verify MATERIAL                        逐块校验
+  events MATERIAL FROM_MS TO_MS          查询事件，含起点，不含终点
+  seek MATERIAL AT_MS                    定位至不晚于指定毫秒的实读窗
+  play REF SCRIPT                        持续逐步操作，SCRIPT 为 JSON 数组或 - 逐行输入
+  share-view -player N -until MS MATERIAL NAME  授予玩家 1 或 2 在截止内的双证观测
+  view LINK AT_MS                        查最后可见位置，失视保留旧值
+  revoke-view MATERIAL NAME              撤销受限链接
+  export MATERIAL FILE                   所有者导出独立副本，不覆盖已有文件
+  offline FILE [AT_MS]                   脱离资料库校验或定位，也支持 events 和 play
+  migrate -sha256 OLD_FILE_SHA256 OLD NEW  按独立清单迁移，不改旧包
+播放示例  play REF '[{"op":"seek","ms":1008202},{"op":"next"},{"op":"prev"}]'
+可用 play、pause、speed 配 rate、tick 配 ms。支持 0.25、0.5、1、2、4、8 倍。
+脚本可将 -json 置于命令前，播放时每步一行 JSON。请核对退出码及完整性。
 无连续观测时不推算轨迹。用户已取得的外部副本无法远程收回。
 `
 
@@ -65,6 +86,25 @@ func describe(err error) *problem {
 		err        error
 		code, text string
 	}{
+		{errMissingTrack, "missing_track", "旧包没有事件轨，无法逐条查询或判断有无事件。请按时刻定位。"},
+		{errUnpacked, "unpacked", "尚无受控归档，请所有者先运行 pack。"},
+		{errDestination, "destination", "请在库外同一卷选择新文件，避免链接及已存在的路径。"},
+		{errOutput, "limit", "响应或脚本过大，请缩短区间或分批播放。"},
+		{compat.ErrIdentity, "identity", "参考必须来自同一份获准的材料。"},
+		{synctime.ErrIdentity, "identity", "校时需要同一份导出。"},
+		{synctime.ErrClock, "clock", "同局锚点不一致，拒绝对齐。"},
+		{synctime.ErrSource, "reference", "无法核对校时来源。"},
+		{synctime.ErrInsufficient, "unverified", "有效校时锚点不足。"},
+		{playclock.ErrCommand, "usage", "播放命令、参数或倍率无效。"},
+		{playclock.ErrRange, "range", "播放时刻超出可用范围。"},
+		{playclock.ErrLimit, "limit", "事件过多，请缩短播放区间。"},
+		{playclock.ErrSource, "integrity", "播放来源不一致。"},
+		{playclock.ErrSuperseded, "stale", "已取消旧的播放请求。"},
+		{replaypack.ErrInvalid, "integrity", "归档损坏或版本不支持，请核对来源并重新建包。"},
+		{replaypack.ErrRange, "range", "归档时刻或区间无效。"},
+		{replaypack.ErrStale, "stale", "旧跳转已经失效。"},
+		{replaypack.ErrIdentity, "identity", "归档来源与原始材料不一致。"},
+		{io.EOF, "end", "当前方向没有更多事件。"},
 		{errUsage, "usage", "命令或参数有误。运行 intake help 查看用法。"},
 		{errHome, "library", "无法安全打开资料库。请指定受信操作员的私有目录，目录权限须为 0700。"},
 		{errCleanup, "cleanup", "授权已失效，清理尚未完成。请核对库目录权限后重新打开。"},
@@ -112,10 +152,18 @@ func render(c request, r response) ([]byte, error) {
 	case r.Job != nil:
 		jobText(&b, r.Job)
 	case r.Error != nil:
+		if r.Block != nil {
+			fmt.Fprintf(&b, "损坏块 %d，影响 %d 至 %d ms，原因 %s。\n", r.Block.ID, r.Block.FirstMS, r.Block.LastMS, r.Block.Reason)
+		}
+		if r.Sync != nil {
+			fmt.Fprintln(&b, r.Sync.Status, r.Sync.Reason)
+		}
 	case r.Help != "":
 		b.WriteString(r.Help)
 	case r.Token != "":
 		fmt.Fprintln(&b, r.Token)
+	case r.Link != "" && c.name == "share-view":
+		fmt.Fprintf(&b, "受限分享已生效。收件人可运行 intake view %s AT_MS\n", r.Link)
 	case r.Link != "":
 		fmt.Fprintf(&b, "已分享。收件人可运行 intake open %s\n", r.Link)
 	case r.Name != "":
@@ -138,6 +186,8 @@ func render(c request, r response) ([]byte, error) {
 		}
 		supportText(&b, m.Support)
 		fmt.Fprintln(&b, "用 row 查询原表行。带 -json 查看全部原件指令和缺口。")
+	case isNew(c.name):
+		archiveText(&b, c, r)
 	case r.Support != nil:
 		supportText(&b, *r.Support)
 	case r.Replay != nil:
@@ -226,4 +276,66 @@ func supportText(b *bytes.Buffer, r capability.Report) {
 		}
 	}
 	fmt.Fprintln(b, "用 intake -json support 加材料编号查看逐段时间和所有缺口。")
+}
+
+func archiveText(b *bytes.Buffer, c request, r response) {
+	if len(r.Missing) > 0 || r.Migrate != nil {
+		fmt.Fprintln(b, "旧包迁移仅保留筛选后实体与地形。事件、玩家、动作、代次和视野缺测。")
+	}
+	switch {
+	case r.History != nil:
+		if r.Support != nil {
+			supportText(b, *r.Support)
+		}
+		fmt.Fprintln(b, "同源历史比对。真实引擎重演未核验。首差及适用范围如下。")
+		json.NewEncoder(b).Encode(r.History)
+		if r.Alignment != nil {
+			fmt.Fprintln(b, "独立转录核对", r.Alignment.Status, r.Alignment.Reason)
+		}
+	case r.Sync != nil:
+		s := r.Sync
+		fmt.Fprintf(b, "校时 %s，匹配 %d 对，%d 个不同时点，首末 %d 至 %d ms，最大偏差 %d ms。\n", s.Status, s.Matched, s.DistinctMS, s.FirstMS, s.LastMS, s.MaxErrorMS)
+	case r.View != nil:
+		fmt.Fprintf(b, "玩家观测 窗 %d，实读 %d ms。记忆位置只代表最后所见。\n", r.View.Window, r.View.AtMS)
+		for _, v := range r.View.Entities {
+			if v.X != nil && v.Y != nil && v.LastSeenMS != nil {
+				fmt.Fprintf(b, "对象 %d 第 %d 代 坐标 (%g, %g) 最后所见 %d ms 失视 %s\n", v.ID, v.Generation, *v.X, *v.Y, *v.LastSeenMS, yn(v.Remembered))
+			}
+		}
+	case r.Play != nil:
+		fmt.Fprintln(b, "播放步骤，时刻单位为游戏毫秒。")
+		json.NewEncoder(b).Encode(r.Play)
+	default:
+		frame, events := r.Seek, r.Events
+		if r.Offline != nil {
+			frame, events = r.Offline.Frame, r.Offline.Events
+		}
+		if frame != nil {
+			fmt.Fprintf(b, "目标 %d ms，窗口 %d，实读 %d ms，实体记录 %d 条。\n", *r.Requested, frame.Window, frame.AtMS, len(frame.Entities))
+			if frame.Window < 0 || frame.AtMS != *r.Requested {
+				fmt.Fprintln(b, "目标时刻缺少实读窗，未推算中间状态。")
+			}
+		} else if events != nil {
+			fmt.Fprintf(b, "区间内事件 %d 条\n", len(*events))
+			for _, v := range *events {
+				fmt.Fprintf(b, "%d ms %s 原行 %d %s\n", v.AtMS, v.Source, v.Row, v.Kind)
+			}
+		} else {
+			m := r.Pack
+			switch {
+			case r.Offline != nil:
+				m = &r.Offline.Manifest
+			case r.Migrate != nil:
+				m = r.Migrate
+			case r.Export != nil:
+				m = r.Export
+			case r.Verify != nil:
+				m = r.Verify
+			}
+			if m != nil {
+				fmt.Fprintf(b, "归档 %s 完成，来源 %s，%d 块，%d 至 %d ms，%d 字节。\n根摘要 %s\n", c.name, m.Origin, len(m.Blocks), m.FirstMS, m.LastMS, m.Size, m.RootSHA256)
+			}
+		}
+		fmt.Fprintln(b, "离散观测，不能证明原件重演。用 -json 查看明细。")
+	}
 }

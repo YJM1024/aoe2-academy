@@ -28,7 +28,13 @@ func TestPackageBoundaries(t *testing.T) {
 		"replayport":     {"recording"},
 		"jobs":           {},
 		"access":         {},
-		"intake":         {"access", "alignment", "capability", "ingest", "jobs", "observation", "recording", "replayport", "sage", "modernc.org/sqlite"},
+		"compat":         {"recording", "capability"},
+		"synctime":       {"sage", "github.com/parquet-go/parquet-go"},
+		"statefeed":      {"sage", "playback", "observation", "github.com/parquet-go/parquet-go"},
+		"replaypack":     {"sage", "statefeed", "observation", "playback"},
+		"projection":     {"statefeed"},
+		"playclock":      {"statefeed"},
+		"intake":         {"compat", "synctime", "statefeed", "replaypack", "projection", "playclock", "golang.org/x/sys/unix", "access", "alignment", "capability", "ingest", "jobs", "observation", "recording", "replayport", "sage", "modernc.org/sqlite"},
 		"../cmd/intake":  {"intake", "golang.org/x/sys/unix"},
 		"ingest":         {"engine", "recording", "sage"},
 		"store":          {"modernc.org/sqlite"},
@@ -58,7 +64,10 @@ func TestPackageBoundaries(t *testing.T) {
 		{"recording", root + "intake"}, {"observation", root + "sage"},
 		{"replayport", root + "alignment"}, {"capability", root + "replayport"},
 		{"jobs", root + "access"}, {"access", root + "jobs"}, {"sage", "database/sql"},
-		{"intake", "net/http"}, {"../cmd/intake", root + "ingest"},
+		{"projection", root + "replaypack"}, {"playclock", root + "access"},
+		{"compat", root + "replayport"}, {"statefeed", root + "intake"},
+		{"replaypack", "database/sql"}, {"synctime", root + "projection"},
+		{"../cmd/intake", root + "replaypack"}, {"intake", "net/http"}, {"../cmd/intake", root + "ingest"},
 	} {
 		if permits(bad[0], bad[1]) {
 			t.Errorf("%s must not import %s", bad[0], bad[1])

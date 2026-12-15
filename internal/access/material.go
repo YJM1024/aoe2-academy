@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS access_deletions(
 	revision INTEGER NOT NULL,
 	PRIMARY KEY(owner,fingerprint)
 ) STRICT;
-`
+` + viewSchema
 
 // Grant identifies a read of one material in one session. A share's random
 // link is also its generation. A revoked link is never issued again, even

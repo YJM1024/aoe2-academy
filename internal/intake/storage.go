@@ -35,6 +35,14 @@ CREATE TABLE IF NOT EXISTS intake_materials (
     checksum TEXT NOT NULL,
     UNIQUE (owner,digest,parser)
 );
+CREATE TABLE IF NOT EXISTS intake_exports (
+    name TEXT PRIMARY KEY
+) STRICT;
+CREATE TABLE IF NOT EXISTS intake_archives (
+    material TEXT PRIMARY KEY REFERENCES intake_materials(id) ON DELETE CASCADE,
+    source TEXT NOT NULL,
+    root TEXT NOT NULL
+) STRICT;
 CREATE TABLE IF NOT EXISTS intake_receipts (
     job TEXT PRIMARY KEY,
     material TEXT NOT NULL REFERENCES intake_materials(id) ON DELETE CASCADE,
@@ -115,6 +123,9 @@ func openLibrary(ctx context.Context, home string) (*library, error) {
 	lib := &library{abs, db, acl, q}
 	// A crash may have left private staging files. Authorization never
 	// resolves a pending slot, even when cleanup has to be retried.
+	if err = lib.sweepExports(ctx); err != nil {
+		return nil, err
+	}
 	if err = lib.sweep(ctx); err != nil {
 		return nil, err
 	}

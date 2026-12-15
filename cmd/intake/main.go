@@ -17,6 +17,7 @@ import (
 func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	code := intake.Run(ctx, os.Args[1:], os.Getenv("INTAKE_TOKEN"), intake.Terminal{
+		In:       os.Stdin,
 		Out:      os.Stdout,
 		Password: func() (string, error) { return password(ctx, os.Stdin, os.Stderr) },
 		Ready:    func(ctx context.Context) error { return ready(ctx, os.Stdout) },
