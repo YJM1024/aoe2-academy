@@ -7,6 +7,7 @@
 | 项目 | [建设总表](../../BUILD-PLAN.md) · [分期与预算](DELIVERY.md) | 产品功能、业务能力、技术实现的对应关系 |
 | 单局分析 | [一期评审](ENGINE-REVIEW.md) · [实施路线](../../PHASE-1.md) · [动态采样](../../research/SAMPLING-PLAN.md) | 一期以评审稿的后端范围为准，独立验收网页与 AR |
 | 录像 | [引擎选择](ENGINE-CHOICES.md) · [兼容验证](../../ENGINE.md) | 分开处理指令、已观测状态与可续演状态 |
+| 专题一 · 比赛录像索引采集 | [完整调研报告](AOE-IDX-01.md) · [Liquipedia 的录像线索](AOE-IDX-01.md#liquipedia) · [赛事补漏实例](AOE-IDX-01.md#kotd4) · [比赛与录像的关系](AOE-IDX-01.md#relations) | 对照公开来源、各分段与模式，按赛事阶段、晋级、局序和视角核对录像。仅调研与采集要求 |
 | 通用备战 | [场景](PREPARATION.md) · [产品评审](PREPARATION-REVIEW.md) · [赛例](PREPARATION-PLAYBOOK.md) · [技术与验收](PREPARATION-TECH.md) | 1v1 至 4v4，阵容与赛制约束，分角色可执行的计划 |
 
 ## 共同的证据要求
