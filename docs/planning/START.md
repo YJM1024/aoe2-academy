@@ -8,6 +8,7 @@
 | 单局分析 | [一期评审](ENGINE-REVIEW.md) · [实施路线](../../PHASE-1.md) · [动态采样](../../research/SAMPLING-PLAN.md) | 一期以评审稿的后端范围为准，独立验收网页与 AR |
 | 录像 | [引擎选择](ENGINE-CHOICES.md) · [兼容验证](../../ENGINE.md) | 分开处理指令、已观测状态与可续演状态 |
 | 专题一 · 比赛录像索引采集 | [完整调研报告](AOE-IDX-01.md) · [Liquipedia 的录像线索](AOE-IDX-01.md#liquipedia) · [赛事补漏实例](AOE-IDX-01.md#kotd4) · [比赛与录像的关系](AOE-IDX-01.md#relations) | 对照公开来源、各分段与模式，按赛事阶段、晋级、局序和视角核对录像。仅调研与采集要求 |
+| 专题二 · 比赛与录像查询维护 | [系统设计方案](AOE-IDX-02.md) · [任务周期](AOE-IDX-02.md#schedule) · [赛事关系](AOE-IDX-02.md#relations) · [镜头与多线分析](AOE-IDX-02.md#analysis) · [验收用例](AOE-IDX-02.md#acceptance) | 定时拉取、处理与落库，查询纠错、多视角归档、分层抽样和恢复。仅设计 |
 | 通用备战 | [场景](PREPARATION.md) · [产品评审](PREPARATION-REVIEW.md) · [赛例](PREPARATION-PLAYBOOK.md) · [技术与验收](PREPARATION-TECH.md) | 1v1 至 4v4，阵容与赛制约束，分角色可执行的计划 |
 
 ## 共同的证据要求
