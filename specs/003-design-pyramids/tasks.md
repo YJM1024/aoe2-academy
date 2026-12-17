@@ -38,12 +38,12 @@
 
 独立判据见 [复核路线](quickstart.md) US4。
 
-- [ ] T013 [US4] FR-011 核算执行成本与恢复。docs/architecture/pyramids/D11-execution.md 按 data-model.md 的 Run.key 约束。
-- [ ] T014 [US4] FR-012 串联三树、四模块及反例。docs/architecture/pyramids/D12-system.md 按 data-model.md 的 Handoff.ref 约束。
+- [x] T013 [US4] FR-011 核算执行成本与恢复。docs/architecture/pyramids/D11-execution.md 按 data-model.md 的 Run.key 约束。
+- [x] T014 [US4] FR-012 串联三树、四模块及反例。docs/architecture/pyramids/D12-system.md 按 data-model.md 的 Handoff.ref 约束。
 
 ## Phase 7 · Polish
 
-- [ ] T015 在 docs/architecture/pyramids/README.md 汇总 SC-001～004 入口，在 specs/003-design-pyramids/review.md 记录同版文档与例数核对结果。
+- [x] T015 在 docs/architecture/pyramids/README.md 汇总 SC-001、SC-002、SC-003、SC-004 入口，在 specs/003-design-pyramids/review.md 记录同版文档与例数核对结果。
 
 ## Dependencies & Execution Order
 
