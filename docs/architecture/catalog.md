@@ -1,14 +1,10 @@
 # 本地比赛检索、系列赛与同水平参考
 
-覆盖 [F04、F05、F17](assignments.csv) 的离线入口。先按[运行手册](../ANALYZER.md)导入比赛。以下命令使用默认库 `outputs/phase1`，其他库在每条命令后加 `-store 目录`。仅供可信本机赛后观战，数据不会上传。
+> **架构设计**　架构设计稿。实现描述仅对应历史候选，当前仓库只交付文档。 [查看说明](../imperial-code/SCOPE.md)
+
+覆盖 [F04、F05、F17](../../archive/decisions/baseline/assignments.csv) 的离线入口。先按[运行手册](../../archive/decisions/early/ANALYZER.md)导入比赛。以下命令使用默认库 `outputs/phase1`，其他库在每条命令后加 `-store 目录`。仅供可信本机赛后观战，数据不会上传。
 
 ## 查询已导入的比赛
-
-```sh
-./academy catalog -h
-./academy catalog
-./academy catalog -build 188329 -map rms-9
-```
 
 `Count` 与 `Matches` 中的比赛数一致。每场列出导入 ID、来源类型、解析器、时钟范围及有观测或归属指令的席位。时间单位为游戏毫秒，末端可能仅为已读取的前缀。普通录像提供构建号和可用的 RMS 地图编号，分别标为 `HeaderBuild`、`HeaderMap`。原始地图编号 0 和 4294967295 按未知处理。SAGE 事实投影没有这两项可靠标识。空字段表示未知，不会命中具体条件。
 
@@ -40,31 +36,13 @@ MATCH_D,r4,g4,ladder,,,1v1,rm,rms-9,100,1,p4,b12,celts
 
 ## 组合检索与逐场对照
 
-```sh
-./academy catalog -metadata matches.csv -type tournament -series cup-final -player p1 -band b12 -civ franks -map rms-9 -build 100
-./academy catalog -metadata matches.csv -type ladder -band b12
-./academy catalog -metadata matches.csv -mode series -series cup-final
-```
-
 筛选条件取交集，选手、分段、文明须由同一席位满足。首条命令只会命中示例 A。系列赛按指定代号和局序列出，示例 B 会关联到 A 的同一选手 p1，保留换位前的席位、文明及上一局地图，不会引入 C。缺少紧邻的上一局时标记 `no_previous_round`。构建、来源、解析版本、类型、赛制或规则缺失或不一致时，`Comparison` 给出原因，并停算战术变化。
 
 `Signals` 逐类记录具名候选和行为模式的命中数、首次证据时间与 ID。`Changes` 记录相邻局同一选手的命中数或首次时刻变化。两局都命中才计算 `FirstShiftMS`，正值代表本局首次证据较晚。用对应场次的 `Match` 和 `FirstID` 复核。
 
-```sh
-# candidate/ 开头的种类
-./academy clip -match "$ID" -point "$FIRST_ID"
-# pattern/ 开头的种类，在 Patterns 中查 FirstID
-./academy study -match "$ID" -section behaviors
-```
-
 同一证据可能支持多个候选或模式。命中变化受局长和观测缺口影响，不能推断主动调整、执行成效或胜因。
 
 ## 同水平参考
-
-```sh
-./academy catalog -metadata matches.csv -mode peers -match "$ID" -side 1 -metric command_rows
-./academy metrics -match "$ID"
-```
 
 目标席位必须有选手、分段、地图、构建、赛制和规则。参考样本限其他比赛中不同于目标选手的已知选手，需要分段、构建、地图、比赛类型、赛制、规则、来源类型及解析版本全部相同。以示例 A 的席位 1 为目标时，只有 C 的席位 1 具备资格，仍需该席位有有效指标。B 地图不同，D 类型不同。
 
@@ -75,9 +53,5 @@ MATCH_D,r4,g4,ladder,,,1v1,rm,rms-9,100,1,p4,b12,celts
 - 同局以及同一选手的多个观测可能相关。未控制文明、局长、覆盖率与对手。结果仅供描述样本，不能推算总体排名或胜率。
 
 ## 本地验证
-
-```sh
-go test -race -count=1 -v ./internal/academy ./cmd/academy -run '^(TestCatalog|TestPackageBoundaries)'
-```
 
 测试使用临时库。CLI 用合成 Parquet 数据导入再查询，覆盖清单隔离、同席位筛选、换位和断局、跨构建排除、缺测与零值、重复场次、文件错误脱敏及证据回查。没有在线权限验证、真人身份核验或真实分段分布评测。

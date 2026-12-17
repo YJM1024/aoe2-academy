@@ -1,0 +1,8 @@
+id	实现	正例	反例	真实证据或缺口
+F12.01.a	internal/matchreports/evidence.go#func (r *Report) Resolve	internal/matchreports/report_test.go#exact row and order	internal/matchreports/report_test.go#same name checksum	实证 01120 命令轨 7 行与事件轨 1 行同在 728 毫秒，分别保留轨内顺序，原行按同局定位
+F12.01.b	internal/matchreports/evidence.go#slices.Contains(row.Objects	internal/matchreports/report_test.go#subject and target	internal/matchreports/report_test.go#reused object linked	实证 01120 事件轨 16 行主体 3424 第 1 代、目标 3659 第 1 代，换代拒绝另用反例验证
+F12.02.b	internal/matchreports/points.go#时界宽	internal/matchreports/report_test.go#bounded switch	internal/matchreports/report_test.go#inferred production	实证 01120 切换观测 58136 至 59137 毫秒，切换时刻仅能限于 1001 毫秒内
+F74.02	internal/matchreports/project.go#func event(	internal/matchreports/report_test.go#主体 21（第 1 代）	internal/matchreports/report_test.go#目标 22（代次未知）	实证 01120 命令 10 行文本列出 00:01.768、玩家 1、移动、三个单位与代次未知的目标
+D3.01	internal/matchreports/project.go#func field(	internal/matchreports/report_test.go#native fields	internal/matchreports/report_test.go#sparse field invented cadence	实证 01120 玩家 1 食物 710 窗，最细正间隔 26 毫秒，首末来源为玩家轨 2 与 2129 行
+S3.01	internal/matchreports/project.go#func value(	internal/matchreports/report_test.go#known zero and estimate	internal/matchreports/report_test.go#missing became zero	实证 01120 玩家 1 首个时代读数 0，人口限制含义未知，明确缺测时段和来源
+S3.03	web/reports/ui/paper.css#@media(max-width:760px)	web/reports/check.mjs#zoomed readings and warning	web/reports/check.mjs#hidden warning detected	实证 01120 双篇及索引在离线 Chrome 以 1440、390、320 像素检查，字号 200% 去色后数字、单位、告警和原行仍可读，隐藏告警会被检出

@@ -1,6 +1,8 @@
 # 本机批量导入与恢复
 
-范围为 [F03](../imperial-code/trace/clauses.md#ref-F03) 的命令行进度和 [F06](../imperial-code/trace/clauses.md#ref-F06) 的失败重试。接入沿用 [单局导入](../../internal/academy/service.go) 的源文件筛选、大小限制、内容标识、解析器和规则版本。只处理可信的本机输入。S1 涵盖本地任务恢复。I6 的多维索引、S6 的发布回滚、网页任务页和跨用户隔离仍待独立验证。
+> **架构设计**　架构设计稿。实现描述仅对应历史候选，当前仓库只交付文档。 [查看说明](../imperial-code/SCOPE.md)
+
+范围为 [F03](../imperial-code/trace/clauses.md#ref-F03) 的命令行进度和 [F06](../imperial-code/trace/clauses.md#ref-F06) 的失败重试。接入沿用 单局导入 的源文件筛选、大小限制、内容标识、解析器和规则版本。只处理可信的本机输入。S1 涵盖本地任务恢复。I6 的多维索引、S6 的发布回滚、网页任务页和跨用户隔离仍待独立验证。
 
 ## 本轮判据
 
@@ -15,12 +17,6 @@
 ## 命令与进度
 
 准备好两个本地输入，把环境变量 `GOOD`、`OTHER` 换成普通录像、SAGE 目录或单局 ZIP 的路径。选项放在所有路径之前。首次命令以给定顺序开始新一轮，覆盖该列表上一次的进度清单，保留库内已导入的比赛。第二条用于修复失败项后重试，第三条用于 Ctrl+C 取消或进程中断后续跑。
-
-```sh
-go run ./cmd/academy batch -store outputs/phase1 "$GOOD" "$OTHER"
-go run ./cmd/academy batch -store outputs/phase1 -retry "$GOOD" "$OTHER"
-go run ./cmd/academy batch -store outputs/phase1 -resume "$GOOD" "$OTHER"
-```
 
 标准输出采用逐行 JSON。用从 1 开始的 `index` 对照输入参数，`total` 包括重复项。逐项事件中的 `state` 有以下含义。
 
@@ -41,7 +37,7 @@ go run ./cmd/academy batch -store outputs/phase1 -resume "$GOOD" "$OTHER"
 
 ## 中断与恢复边界
 
-- 复用 [Service.Import](../../internal/academy/service.go) 的单局实现，每次从同一份私有快照取得内容摘要和解码数据。命中成功项时，恢复仅重读输入核对摘要并查验本地报告，不再分析或提交。换库、改变路径顺序、清单损坏、版本不匹配、已成功项更换内容或缺失报告时，会在发布其他项前拒绝。恢复原件或去掉两个开关开启新一轮。核对期间不要改动输入。
+- 复用 Service.Import 的单局实现，每次从同一份私有快照取得内容摘要和解码数据。命中成功项时，恢复仅重读输入核对摘要并查验本地报告，不再分析或提交。换库、改变路径顺序、清单损坏、版本不匹配、已成功项更换内容或缺失报告时，会在发布其他项前拒绝。恢复原件或去掉两个开关开启新一轮。核对期间不要改动输入。
 - `-retry` 只选失败项。开始重试后若立即中断，当前项进入可恢复状态，尚未轮到的失败项仍需 `-retry`。`-resume` 只选待处理、已中断和已取消的项。两种情况并存时，先续跑再重试。首次明确失败的项可在原路径换成修复后的文件。
 - 进程可能在单局提交之后、成功标记落盘之前退出。清单在提交前先保存快照摘要。此后恢复即使再次取消、临时失去输入或读取库失败，仍须沿用同一摘要。恢复原件可命中已提交的报告。如需更换这类已绑定内容，开启新一轮。
 - Ctrl+C 采用协作取消。读取、解码、分析或归档中的工作会先返回，再检查取消信号。已经进入提交的项按事务的实际结果记录，已完成项不回滚。提交前取消可能留下已写入的分析缓存或归档文件，不发布新比赛。程序串行运行，回调同步执行，没有后台任务覆盖取消结果。若输出中断，先核对本地状态再续跑。
@@ -51,8 +47,4 @@ go run ./cmd/academy batch -store outputs/phase1 -resume "$GOOD" "$OTHER"
 
 ## 回归入口
 
-```sh
-go test -race -count=1 ./internal/academy ./cmd/academy -run '^Test(Batch|LegacyImport|OfflineWorkflow|PackageBoundaries)'
-```
-
-[服务回归](../../internal/academy/batch_test.go) 用合成普通录像和文件系统故障覆盖取消、迟到提交的恢复、拒绝替换和清单完整性。[命令行回归](../../cmd/academy/batch_test.go) 从 `run` 入口导入合成 SAGE 目录，核对坏件、重复件、修复、重复重试和列表去重。以上属于开发验证，未覆盖网站、真实终端信号或独立交付签收。
+服务回归 用合成普通录像和文件系统故障覆盖取消、迟到提交的恢复、拒绝替换和清单完整性。命令行回归 从 `run` 入口导入合成 SAGE 目录，核对坏件、重复件、修复、重复重试和列表去重。以上属于开发验证，未覆盖网站、真实终端信号或独立交付签收。

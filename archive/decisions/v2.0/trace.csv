@@ -1,0 +1,19 @@
+需求,目标期,主责岗位,设计入口,依赖,验收用例,拒收反例,验证状态,实施岗,任务,核验,复核岗
+product.F27,V2.0,回放负责人,A03,tech.V1 tech.V2 tech.D2,前后逐事件并循环短片段，对照原始同刻顺序,跨块首项被漏播,待验证,v03app,TASK-product.F27,TEST-product.F27,r02audit
+product.F28,V2.0,回放负责人,A03,tech.V2 tech.D1,选地块和对象，对照当时状态和来源时间,用下一次采样冒充当前观察,待验证,v03app,TASK-product.F28,TEST-product.F28,r02audit
+product.F29,V2.0,回放负责人,A03,tech.V3 tech.V5 tech.S4,整局倍速、暂停、倒查与任意跳转，对比同刻位置及动作相位,跳转后动作重启或时钟漂移,待验证,v03app,TASK-product.F29,TEST-product.F29,r02audit
+product.F30,V2.0,回放负责人,A03,tech.V4 tech.V5,两台设备分别缩放、框选、小地图跳转和跟随，各自保留镜头,一个设备切镜改变另一设备画面,待验证,v03app,TASK-product.F30,TEST-product.F30,r02audit
+product.F31,V2.0,回放负责人,A03,tech.V6 tech.V5 tech.M2,拖动曲线后对照地图、选区和生产队列的同一时刻,队列仍停在上个窗口,待验证,v03app,TASK-product.F31,TEST-product.F31,r02audit
+product.F32,V2.0,回放负责人,A03,tech.D6 tech.V6,同刻切换全图、玩家和历史记忆，逐轨核查范围,切回玩家仍见全图缓存,待验证,v03app,TASK-product.F32,TEST-product.F32,r02audit
+product.F33,V2.0,回放负责人,A03,tech.V4 tech.V6,并排观察生产与到场，对照两个镜头的统一时钟,暂停后副镜头仍推进,待验证,v03app,TASK-product.F33,TEST-product.F33,r02audit
+product.F34,V2.0,回放负责人,A02,tech.V7 tech.D6 tech.S5,导出授权片段与整局，断网冷启动后核对所选轨道及视角,仅原标签页可播或含未授权轨道,待验证,v03app,TASK-product.F34,TEST-product.F34,r02audit
+product.F36,V2.0,观战负责人,A03,tech.E6 tech.V3 tech.D6,受控延迟下断流重连，核对增量顺序与恢复进度,提前曝光或重放已处理事件,待验证,v03app,TASK-product.F36,TEST-product.F36,r02audit
+product.F74,V2.0,平台负责人,Q5,tech.S3 tech.V1,仅用键盘和文字事件表复核同一段内容,只有颜色或鼠标可区分关键项,待验证,effortpublish,TASK-product.F74,TEST-product.F74,r02audit
+product.F75,V2.0,平台负责人,A10,tech.S5 tech.L2,重新登录后恢复本人收藏、进度及学习记录,切账号沿用上个用户的缓存,待验证,effortpublish,TASK-product.F75,TEST-product.F75,r02audit
+product.F76,V2.0,平台负责人,A10,tech.V1 tech.S5 tech.D6,受控链接仅打开同局同刻获准视角与问题，撤权后复查,旧链接、分块接口或受控缓存仍可读,待验证,effortpublish,TASK-product.F76,TEST-product.F76,r02audit
+product.F77,V2.0,平台负责人,A10,tech.S5 tech.D5,查看、导出再删除自己的资料，逐项核查原件与派生撤回,旧分析仍能定位到删除的原件,待验证,effortpublish,TASK-product.F77,TEST-product.F77,r02audit
+tech.E6,V2.0,观战负责人,A03,tech.D6 tech.V3,注入乱序与断线，核对延迟界限和恢复顺序,重连后提前展示未到期增量,待验证,v03app,TASK-tech.E6,TEST-tech.E6,r02audit
+tech.V2,V2.0,回放负责人,A03,tech.V1,按时点核对局部对象、区域、前后采样和统计,将后续状态当成当时已知,待验证,v03app,TASK-tech.V2,TEST-tech.V2,r02audit
+tech.V4,V2.0,回放负责人,A03,tech.V2,缩放、遮挡、选择和跟随前后对比数据摘要,改镜头导致对象状态改变,待验证,v03app,TASK-tech.V4,TEST-tech.V4,r02audit
+tech.L2,V2.0,教学负责人,A08,tech.S5,逐人保存判断、执行、信心及复测结果,复测覆盖初次作答,待验证,effortpublish,TASK-tech.L2,TEST-tech.L2,r02audit
+SUP-06,V2.0,设计系统负责人,Q5,tech.S3,逐页核查通用组件来源、尺寸颜色风格配置、键盘及真机操作,页面自建专用样式或只在模拟视口测试,待验证,effortpublish,TASK-SUP-06,TEST-SUP-06,r02audit

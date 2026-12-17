@@ -1,0 +1,114 @@
+id	status	reason	evidence	next
+F21.01.a	A	价值和风险重算与冻结榜相同，可信度单独进入紧迫度。	spatial/p03_counts.json rank_shift=3997，spatial/replay.txt 十局Go原榜逐值相等，review.go#Rank。internal/tacticdiscovery/review.go#func Rank。原验收 01120 rankings 与 queue 对照 L3 原始 934 项，模拟调整权重仅检验排序	复核风险标签与影响分，区分待查优先级。
+F21.01.b	A	逆序输入全榜复原，影响权重1改4后十局首位均变。00827施工7变19、并行5变20，风险权重仍为1。	spatial/p03_counts.json rank_shift=3997，spatial/replay.txt 十局Go原榜逐值相等，review.go#Rank。internal/tacticdiscovery/review.go#func Recheck	沿首位实体8328355及事件1290行复算两项，不能据此声称出现新反证。
+F21.02.a	A	逐榜展开成员后与全部L3编号一一对应，末位也有原判断可查。	spatial/p03_counts.json 已处理49548、待判20924、排除7。internal/tacticdiscovery/review.go#func Triage。原验收 01120 rankings 与 queue 对照 L3 原始 934 项，模拟调整权重仅检验排序	按成员ID核队列分区并查最后一页原行。
+F21.02.b	C	十局榜单成员全覆盖但无多成员组，无法检验合并后逐个恢复原分。	spatial/p03_counts.json merged=0/70479，逆序对账见spatial/replay.go。internal/tacticdiscovery/review.go#func Rank	采同判断多来源真实重复，核成员、原分和独立命中计数。
+F21.03.a	F	拒绝项不等于同题失败，未见独立裁定的失效条件变更。	spatial/p03_counts.json reject=7，counters=0/70479。internal/tacticdiscovery/review.go#func NearFailures	分机会盲核同题异条件近失例，排除仅动作相似。
+F21.03.b	F	权重变化可以重排，十局无有效反证新增及失效裁决。	spatial/p03_counts.json reject=7，counters=0/70479。internal/tacticdiscovery/review.go#func Recheck	登记独立反证、撤回顺序及版本，逐次对比榜次和引用。
+F16.03.a	D	多次打到同一对象可查，尚无可验证的补给接手及目标延续定义。	spatial/p03_counts.json events伤害38785，按局席同代同目标间隔5/10/20秒分8219/7404/6949段，唯一发起者983。internal/tacticdiscovery/strategy_team.go#func Campaigns	预定作战目标、补充单位口径和接手时限，再连调派到场。
+F18.01.a	E	单条报点命令未提供逐接收方送达时刻，另无同盟双方。	spatial/totals.txt commands.flare=1，events无收件类，teams十局1v1。internal/tacticdiscovery/strategy_team.go#func TraceSupport	取有发送和收件序号的同局队友样本，逐人核先后。
+F18.01.b	C	冲车移动可追，未出现队友按求援调派的同局正例。	spatial/totals.txt teams十局席1队3、席2队0，同盟对0，events无tribute。internal/tacticdiscovery/strategy_team.go#func TraceSupport	在团队局核调派、出发和目标半径内同代单位。
+F18.01.c	C	没有同队任务交接及其有效期，敌对接触不能充当接力。	spatial/totals.txt teams十局席1队3、席2队0，同盟对0，events无tribute。internal/tacticdiscovery/strategy_team.go#func TraceSupport	收集带截止任务，分开迟到和按时共同作用。
+F18.02.a	C	无盟友支援和tribute事件，交易黄金不能冒充转账到账。	spatial/totals.txt teams十局席1队3、席2队0，同盟对0，events无tribute。internal/tacticdiscovery/strategy_window.go#func Settle	对齐双方库存及同笔转出、收款时标。
+F18.02.b	E	库存是快照，未导出并发承诺与锁定记录，不能由余额回推两笔80。	economy/README.md 黄金交易97窗中52窗简单对账近零，spatial/totals.txt events无承诺流水。internal/tacticdiscovery/strategy_window.go#func Settle	取同主同资源承诺流水，换序核100减160缺60。
+F18.02.c	E	真实执行只有已走分支，未见互斥提案集和共同初始库存凭证。	economy/README.md 黄金交易97窗中52窗简单对账近零，spatial/totals.txt events无承诺流水。internal/tacticdiscovery/strategy_window.go#func Settle	封存互斥组与费用，从100各扣80并分报余20。
+F18.02.d	C	双方独立玩家库存可见，未出现盟友各自支用场景。	spatial/totals.txt teams十局席1队3、席2队0，同盟对0，events无tribute。internal/tacticdiscovery/strategy_window.go#func Settle	取无转入和有转入同盟对照，各按持有人核余20及超支。
+F18.03.a	C	无同盟调动，敌方受击不提供支援线与原线共同损失归属。	spatial/totals.txt teams十局席1队3、席2队0，同盟对0，events无tribute。internal/tacticdiscovery/strategy_team.go#func NetSupport	以同一调度号对齐两线损益，损失引用去重。
+F18.03.b	C	十局均无已核支援基准，无法选择同条件未支援机会。	spatial/totals.txt teams十局席1队3、席2队0，同盟对0，events无tribute。internal/tacticdiscovery/strategy_team.go#func Controls	补同队可知、期限和资源相当的实战对照。
+F25.01.a	E	缺跨线收件确认，发令前后高密度活动仍可能仅并发。	spatial/totals.txt commands.flare=1，events无收件类，teams十局1v1。internal/tacticdiscovery/strategy_team.go#func TraceSupport	采同局双方通信回执并保留未收到的并发例。
+F25.01.b	C	未见跨席响应出发到场链，载体上的位移不构成援军响应。	spatial/totals.txt teams十局席1队3、席2队0，同盟对0，events无tribute。internal/tacticdiscovery/strategy_team.go#func TraceSupport	绑定信号、换向、抵达和作用事件，另抽未到场调派。
+F25.02.a	D	同目标受击不提供主攻、牵制和接应的角色判据，团队协作另缺样本。	spatial/totals.txt focus 同目标3秒桶8820，多主体3589。internal/tacticdiscovery/strategy_team.go#func OrderedRoles	先定义目标依赖和必要前置，再核角色顺序及独立并发。
+F25.02.b	D	同代受损可核，缺调离导致原线损失的归属准则。	spatial/totals.txt direction 双方前后齐35749次，受方降血35080次。internal/tacticdiscovery/strategy_team.go#func NetSupport	绑定原线职责与撤离区间，按同一损失行求并集。
+F25.03.a	D	切分阈值改变重复接触数，不能独证休整、补给和换目标。	spatial/p03_counts.json events伤害38785，按局席同代同目标间隔5/10/20秒分8219/7404/6949段，唯一发起者983。internal/tacticdiscovery/strategy_team.go#func Campaigns	定义同目标接续、换线及补给条件后按空档重分。
+F25.03.b	B	有真实动作引用和重复命中，尚未核跨波调派行并集。	spatial/p03_counts.json events伤害38785，按局席同代同目标间隔5/10/20秒分8219/7404/6949段，唯一发起者983。internal/tacticdiscovery/strategy_team.go#func Campaigns	建波次到命令及到场的多对多表，按轨行去重再对账。
+F25.04.a	C	无可核接力期限及迟到实局，不能测断边后两个战术点留存。	spatial/totals.txt teams十局席1队3、席2队0，同盟对0，events无tribute。internal/tacticdiscovery/strategy_team.go#func TraceSupport	取有时限接应局，剔除迟到边再反查两端。
+F25.04.b	D	可看阶段和后续投入，尚缺区分短歇和转向的预设续投量与时间阈值。	spatial/p03_counts.json L6=60，L7=20，outputs/p03-accept/r1/results仅temporal/1。internal/tacticdiscovery/strategy_team.go#func SustainedShift	冻结分线边界、退出和续投规则，比较删续投后的转向。
+F25.05.a	D	损耗可部分定位，何种增援算同波恢复、何时重回可用尚无判据。	spatial/p03_counts.json events伤害38785，按局席同代同目标间隔5/10/20秒分8219/7404/6949段，唯一发起者983。internal/tacticdiscovery/strategy_team.go#func Campaigns	逐波核损失行、新增补给和重新受令状态，缺项留空。
+F25.05.b	B	全图位置、变更目标与后续指令可核，尚未按末次撤离和转用回放。	spatial/totals.txt visibility 未驻留CombatEntity同真204048、仅格亮281、仅对象新鲜17。internal/tacticdiscovery/strategy_team.go#func Campaigns	对同代队列联接离区与新任务行，用失视未离区作反例。
+F19.01.a	A	按L0轨、行、时刻定位底层触发，保留原始毫秒。	spatial/p03_counts.json L0=298390，同刻超首项127569，未知命令44。internal/tacticdiscovery/discover.go#func Discover。原验收 01120 timeline 的 3906 条原事件均在 L0 按行和轨序回查	按轨序对照原表，原始未知包字节另见I2.03。
+F19.01.b	A	同刻多项确实存在，轨内顺序独立保留，未知码没有强行认作已知动作。	spatial/p03_counts.json L0=298390，同刻超首项127569，未知命令44。internal/tacticdiscovery/discover.go#func Discover。原验收 01120 timeline 的 3906 条原事件均在 L0 按行和轨序回查	按轨序对照原表，原始未知包字节另见I2.03。
+F19.02.a	A	驻留进入与退出按同代主体、容器和时限配对，跨窗及歧义为原验收反测。	spatial/p03_counts.json L2/garrison=1731。internal/tacticdiscovery/discover.go#func (s *scan) stays。原验收 01120 同代容器 garrison 78 组，另用构造例检查跨窗和过期	按驻留对象和容器回查前后行，区分真实配对与规则反测。
+F19.02.b	A	并行模式保留两设施推进交窗，交替生产不能据此声称双开。	spatial/p03_counts.json L2/parallel=3820。internal/tacticdiscovery/discover.go#func (s *scan) parallel。原验收 01120 parallel 19 个推进交窗，未推断持续产出	用双设施相邻窗核进度交集，另见M2.03.b。
+F19.03.a	A	可按席位、位置与阶段筛查，未命名活动仍有节点。	spatial/p03_counts.json L2=334749，L3=70479。internal/tacticdiscovery/review.go#Page。原验收 01120 construction 41 个模式产生 44 个问题，包括 3 次取消的独立库存追问	逐页核席位阶段和位置，零候选另见F19.04.a。
+F19.03.b	A	原验收按稳定编号分页核总数，复读榜单无遗漏尾项。	spatial/p03_counts.json 已处理49548、待判20924、排除7。internal/tacticdiscovery/review.go#Page。原验收 01120 construction 41 个模式产生 44 个问题，包括 3 次取消的独立库存追问	按成员ID核队列分区并查最后一页原行。
+F19.04.a	C	全部默认窗口都有候选，没有零候选窗口可验证下钻及扫描状态。	spatial/p03_counts.json windows=612，no_candidate=0，no_l0=0。internal/tacticdiscovery/review.go#Affected	冻结同口径有空窗材料，区分未扫描、缺轨和确无触发。
+F19.04.b	A	低频未命名行为和状态变化仍保留边界，原行可查。	spatial/p03_counts.json residual=241637，state_change=22718。internal/tacticdiscovery/discover.go#func (s *scan) changes。原验收 01120 residual 3119、state_change 491，范围为已导出的事件与逐席资源人口变动	按L2类型回查未命名边界，不能外推未导出轨。
+F19.04.c	F	不能用已有推荐反推未发现的正例。	spatial/p03_counts.json wholly_unlabelled=10/10，L3=70479，specs/004-p03-tactics/acceptance.md 结论。internal/tacticdiscovery/eval.go#func Evaluate	独立全窗标记后按缺轨、规则及展示逐段归因。
+F19.05.a	A	模式保留来源与判断去向，施工中同一个模式能够关联多个问题。	spatial/p03_counts.json cases=70479，施工1896模式1981问。internal/tacticdiscovery/discover.go#func (s *scan) behavior。原验收 01120 construction 41 个模式产生 44 个问题，包括 3 次取消的独立库存追问	按问题查case、父节点和原轨，区分待判与已证结论。
+F19.05.b	A	单点有角色、选择和替代项，期限缺据可以为空，不能自动认定意图。	spatial/p03_counts.json cases=70479，施工1896模式1981问。internal/tacticdiscovery/discover.go#func (s *scan) behavior。原验收 01120 construction 41 个模式产生 44 个问题，包括 3 次取消的独立库存追问	按问题查case、父节点和原轨，区分待判与已证结论。
+F19.05.c	A	命题保留修订与父模式，可列尚缺成本或后效，十局无追加反证。	spatial/p03_counts.json cases=70479，施工1896模式1981问。internal/tacticdiscovery/discover.go#func (s *scan) behavior。原验收 01120 construction 41 个模式产生 44 个问题，包括 3 次取消的独立库存追问	按问题查case、父节点和原轨，区分待判与已证结论。
+F19.05.d	C	同一取消分问已有，严格同题同代同证据的真实合并组为零。	spatial/p03_counts.json merged=0/70479，逆序对账见spatial/replay.go。internal/tacticdiscovery/review.go#func Rank	取同锚重复及异题邻例，检验合并和拆回原成员。
+F19.05.e	A	同一取消的施工中断和资金释放分别成问，后者不因前者成立而通过。	spatial/p03_counts.json cases=70479，施工1896模式1981问。internal/tacticdiscovery/discover.go#func (s *scan) behavior。原验收 01120 construction 41 个模式产生 44 个问题，包括 3 次取消的独立库存追问	按问题查case、父节点和原轨，区分待判与已证结论。
+F19.05.f	E	可分别查中断和资金追问，未见可撤回的逐笔退款归属证据。	spatial/p03_counts.json ref_interrupted=86、ref_previously_completed=177，economy/README.md 库存残差不可定位退款。internal/tacticdiscovery/review.go#func Recheck	补带版本的退款流水，撤回时只改变资金判断。
+F19.06.a	E	乘员离开与容器到达可追，缺分批交付编号与独立接收方角色反馈。	spatial/witnesses.txt 00827事件50717至55742，载体14562乘员5301，spatial/totals.txt移动载体37对。internal/tacticdiscovery/relations.go#func Transfers	用带移交批号、接收和到达记录的同代材料核查。
+F19.06.b	D	乘员容器可多次配对，不能直接定义批次角色、交接目标和最大间隔。	spatial/witnesses.txt 00827事件50717至55742，载体14562乘员5301，spatial/totals.txt移动载体37对。internal/tacticdiscovery/relations.go#func Transfers	先定批次键和角色变化，再检查多解不续接。
+F20.01.a	A	原始受令对象与目标可查，无反馈仍能记录已下令。	spatial/p03_counts.json order=4516，construction模式1896。internal/tacticdiscovery/discover.go#func validateInstance。原验收 01120 order 115 个下令追问，construction 41 个同代开工实例，不能仅凭下令绑定执行	对照order追问及construction同代开工反馈。
+F20.01.b	A	实际开工须同代执行反馈，只有下令时不能直接确认启动。	spatial/p03_counts.json order=4516，construction模式1896。internal/tacticdiscovery/discover.go#func validateInstance。原验收 01120 order 115 个下令追问，construction 41 个同代开工实例，不能仅凭下令绑定执行	对照order追问及construction同代开工反馈。
+F20.02.a	D	指令和完成时刻有据，未见事前指定数量、单位和期限的目标登记。	spatial/p03_counts.json L2/construction=1896，L3/construction=1981，spatial/totals.txt events完成科技242。internal/tacticdiscovery/rules.go#func (g Goal) Assess	在独立保留局开始前锁定阈值版本。
+F20.02.b	D	可核开工和完工，但缺事前达标条件，不能把完成当达标。	spatial/p03_counts.json L2/construction=1896，L3/construction=1981，spatial/totals.txt events完成科技242。internal/tacticdiscovery/rules.go#func (g Goal) Assess	按已冻结必要条件核达标、未达和缺测。
+F20.03.a	D	伤害前后可见，同窗多击与共同成本缺统一归因和计价。	spatial/totals.txt direction 双方前后齐35749次，受方降血35080次。internal/tacticdiscovery/rules.go#func (g Goal) Assess	固定前后等长有效窗，分别报实测差与未计损失。
+F24.01.a	E	格点和对象观测可交叉，不能决定玩家何时收到通信。	spatial/totals.txt commands.flare=1，events无收件类，teams十局1v1。internal/tacticdiscovery/strategy_window.go#func freeze	采逐观察方送达时间，单列画面、发出和收到。
+F24.01.b	B	观测前缀可从实局重建，尚未用真实前缀替换后果核可选行动不变。	spatial/totals.txt visibility 未驻留CombatEntity同真204048、仅格亮281、仅对象新鲜17。internal/tacticdiscovery/strategy_window.go#func freeze	冻结直接可证画面子集，置换后窗再逐项比对，消息未知。
+F24.02.a	D	位置及占地可得，但地形许可、门墙与碰撞没有可执行版规。	spatial/totals.txt tiles地表差4655337格时，spatial/p03_counts.json response_window=12977。internal/tacticdiscovery/strategy_window.go#func Decisions	核同版单位通行规则，重放障碍绕行再交可用时刻。
+F24.02.b	D	期限、准备和可走路线耗时缺统一约束，库存锁定也未导出。	spatial/totals.txt tiles地表差4655337格时，spatial/p03_counts.json response_window=12977。internal/tacticdiscovery/strategy_window.go#func Decisions	登记截止与准备执行量，扣已证占用，缺路线不给精确值。
+F24.03.a	B	可从可见触发脱离行为枚举机会候选，还缺控制状态、路径和占用交集。	spatial/p03_counts.json L2/visual_trigger=12977，L3/response_window=12977，strategy.go#discoverSignals。internal/tacticdiscovery/strategy_window.go#func Decisions	先按席位合并可证连续控制窗再接命令，保留未动及未知。
+F24.03.b	D	行为相邻不代表当时来得及，未固定可行和响应规则。	spatial/totals.txt response 1881窗前5秒1857发令、后5秒1853、后窗指向目标96。internal/tacticdiscovery/strategy_window.go#func Decisions	先核可知及通路期限，再按完整反馈分已做、错失、不可行和未知。
+F79.01	F	没有独立窗口抽样框和未扫标签，固定抽查不能报告漏报率。	spatial/p03_counts.json wholly_unlabelled=10/10，L3=70479，specs/004-p03-tactics/acceptance.md 结论。internal/tacticdiscovery/eval.go#out.Unscanned = append	保留未推荐和空窗，盲核命中漏报及未扫。
+I2.03	E	陌生命令码存在，Parquet无原字节、包偏移或声明长度。	spatial/p03_counts.json unknown_code=44/44，commands.parquet仅解码列。internal/tacticdiscovery/review.go#func ActionPrefix	另取同局原录像字节段，逐包核长度错位停点。
+D4.01.a	A	物理行与轨序可对照，跨轨同刻保持并列，换序为原验收算法反测。	spatial/p03_counts.json L0=298390，同刻超首项127569，未知命令44。internal/tacticdiscovery/discover.go#func Discover。原验收 01120 timeline 的 3906 条原事件均在 L0 按行和轨序回查	按轨序对照原表，原始未知包字节另见I2.03。
+D5.02.a	B	已存谓词和修订，未见真实空窗订阅增量重算。	spatial/p03_counts.json windows=612，no_candidate=0，no_l0=0。internal/tacticdiscovery/review.go#Affected	在研究副本暂扣后恢复真实触发行，核订阅区间及结果。
+D5.02.b	B	父子引用可遍历，尚未从真实变更行和规则分别对照全量重算。	spatial/p03_counts.json L6=60，L7=20，outputs/p03-accept/r1/results仅temporal/1。internal/tacticdiscovery/review.go#Affected	对真实跨块节点比较反向闭包和全重建差异。
+M2.03.a	A	按不同设施求任务区间交集，原验收排除了单座重复读数。	spatial/p03_counts.json L2/parallel=3820。internal/tacticdiscovery/discover.go#func (s *scan) parallel。原验收 01120 parallel 19 个推进交窗，未推断持续产出	用双设施相邻窗核进度交集，另见M2.03.b。
+M2.03.b	E	进度和产物均有，但单件无直接设施绑定，唯一候选也不能证明连续产出。	economy/README.md 同类进度增59311对，2223个产物按ref匹配1493唯一、726多解、4无。internal/tacticdiscovery/relations.go#func Dual	补产物到生产实例键，再核双设施连续进度和完成。
+M3.03.b	C	无同盟局势，无法核队友缺测与各线时差。	spatial/totals.txt teams十局席1队3、席2队0，同盟对0，events无tribute。internal/tacticdiscovery/strategy_team.go#func AlignTeam	按当时阵营补队伍局，遮后果并交换缺测线。
+M4.02.c	D	共同调动归因和同口径价值未定，受击数不能直接结算净支援。	spatial/totals.txt direction 双方前后齐35749次，受方降血35080次。internal/tacticdiscovery/strategy_team.go#func NetSupport	双线固定同一调动、归属与单位，按代次去重。
+M4.03.a	B	真实上下车能量时差，仍需绑定退出前后同一任务的反馈，不能以出车当恢复。	spatial/witnesses.txt 00827事件50717至55742，载体14562乘员5301，spatial/totals.txt移动载体37对。internal/tacticdiscovery/strategy_team.go#func recovery	沿同代前后任务取最后退出和首次重返，缺窗报界。
+M4.03.b	B	已按参与者同代求唯一数和重击段，点事件仍缺有效参与起止及波次核定。	spatial/p03_counts.json events伤害38785，按局席同代同目标间隔5/10/20秒分8219/7404/6949段，唯一发起者983。internal/tacticdiscovery/strategy_team.go#func Campaigns	保存离开与回到任务边界，逐波成员并集核实后再计唯一人数。
+M5.01.d	A	每席每代可查首次非记忆观测，限首次可证时刻。	spatial/p03_counts.json first_obs=12889。internal/tacticdiscovery/strategy.go#func discoverSignals。原验收 P0.2 r4 01120 spatial.sight 按席位、对象、代次取最早非记忆原行，共 234 组，仅首次观测	按实体与fow同刻双引用复核，不回填更早目击。
+T1.01	A	驻留模式可按必要角色和时间差反查两端事件，跨块对照限原验收范围。	spatial/p03_counts.json L2/garrison=1731。internal/tacticdiscovery/discover.go#func (s *scan) stays。原验收 01120 同代容器 garrison 78 组，另用构造例检查跨窗和过期	按驻留对象和容器回查前后行，区分真实配对与规则反测。
+T1.02	A	真实驻留提供必要角色命中，移除字段后未知仅由原规则测试核验。	spatial/p03_counts.json L2/garrison=1731。internal/tacticdiscovery/rules.go#func (r Rule) Match。原验收 01120 角色同代容器配对 78 次，另测条件缺失	按驻留对象和容器回查前后行，区分真实配对与规则反测。
+T1.03.a	A	同代驻留配对可追到可执行规则，最小反例由原测试提供。	spatial/p03_counts.json L2/garrison=1731。internal/tacticdiscovery/rules.go#func (r Rule) Match。原验收 01120 角色同代容器配对 78 次，另测条件缺失	按驻留对象和容器回查前后行，区分真实配对与规则反测。
+T1.03.b	A	命题另存前提、备选、收益及失效条件，没有把模式直接解释成意图。	spatial/p03_counts.json cases=70479，施工1896模式1981问。internal/tacticdiscovery/discover.go#func (s *scan) behavior。原验收 01120 construction 41 个模式产生 44 个问题，包括 3 次取消的独立库存追问	按问题查case、父节点和原轨，区分待判与已证结论。
+T1.03.c	F	只有当前修订，未见真实旧版构建、适用域和发布对照。	spatial/p03_counts.json L6=60，L7=20，outputs/p03-accept/r1/results仅temporal/1。internal/tacticdiscovery/relations.go#func RevisionMap	封存两版构建与规则，重跑旧局建实例映射。
+T1.04.b	D	现有目标文本不能替代事先锁定的必要条件。	spatial/p03_counts.json L2/construction=1896，L3/construction=1981，spatial/totals.txt events完成科技242。internal/tacticdiscovery/rules.go#func (g Goal) Assess	登记量纲和期限，区分完成未达、未完成及未知。
+T1.04.c	D	事件后效能量测局部变化，尚缺与目标独立的收益口径。	spatial/totals.txt direction 双方前后齐35749次，受方降血35080次。internal/tacticdiscovery/rules.go#func (g Goal) Assess	先定独立观察窗及收益项，分别检验零收益和未观测。
+T1.05	E	运输有容器键，缺带批号、目标和换角色的送收双方反馈。	spatial/witnesses.txt 00827事件50717至55742，载体14562乘员5301，spatial/totals.txt移动载体37对。internal/tacticdiscovery/relations.go#func Transfers	取同代离开、接收、抵达记录，多解时保留未决。
+T2.01.a	A	未覆盖成员分别记作行为残余和状态变化，仅针对已导出轨。	spatial/p03_counts.json residual=241637，state_change=22718。internal/tacticdiscovery/discover.go#func (s *scan) changes。原验收 01120 residual 3119、state_change 491，范围为已导出的事件与逐席资源人口变动	按L2类型回查未命名边界，不能外推未导出轨。
+T2.01.b	F	只有已运行且有候选的任务，无未实现或未处理的运行记录。	spatial/p03_counts.json windows=612，no_candidate=0，no_l0=0。internal/tacticdiscovery/review.go#func (w Window) Reason	保留拒绝、未处理、缺轨和完整无触发的实际任务台账。
+T2.02	A	原验收双向索引按时空和身份关联，可顺读已存在窗口及同刻多对象。	spatial/p03_counts.json L2=334749，L3=70479。internal/tacticdiscovery/review.go#Page。原验收 01120 construction 41 个模式产生 44 个问题，包括 3 次取消的独立库存追问	逐页核席位阶段和位置，零候选另见F19.04.a。
+T2.03.a	A	施工问题多于施工模式，未命名活动另有残余去向。	spatial/p03_counts.json cases=70479，施工1896模式1981问。internal/tacticdiscovery/discover.go#func (s *scan) behavior。原验收 01120 construction 41 个模式产生 44 个问题，包括 3 次取消的独立库存追问	按问题查case、父节点和原轨，区分待判与已证结论。
+T2.03.b	A	三类判断合计70479，明显不同于334749个模式，待判有独立位置。	spatial/p03_counts.json 已处理49548、待判20924、排除7。internal/tacticdiscovery/review.go#func Triage。原验收 01120 rankings 与 queue 对照 L3 原始 934 项，模拟调整权重仅检验排序	按成员ID核队列分区并查最后一页原行。
+T3.01.a	A	按规则、角色、阶段、选择和来源复查模式到命题，反证为空时不补造。	spatial/p03_counts.json cases=70479，施工1896模式1981问。internal/tacticdiscovery/discover.go#func (s *scan) behavior。原验收 01120 construction 41 个模式产生 44 个问题，包括 3 次取消的独立库存追问	按问题查case、父节点和原轨，区分待判与已证结论。
+T3.01.b	C	现有多问不等同重复，无法核实真实合并成员保留。	spatial/p03_counts.json merged=0/70479，逆序对账见spatial/replay.go。internal/tacticdiscovery/review.go#func Rank	加同题同主体同证据重复，保留取消双问作拆分对照。
+T3.02.a	E	真实取消能分问，缺关键退款证据及其撤销更正。	spatial/p03_counts.json ref_interrupted=86、ref_previously_completed=177，economy/README.md 库存残差不可定位退款。internal/tacticdiscovery/review.go#func Recheck	撤去可追溯退款行，逐问比对旧版关系与状态。
+T3.02.b	A	共享来源可沿父节点反查，换序去重及保留反证仅限原算法反测。	spatial/p03_counts.json cases=70479，施工1896模式1981问。internal/tacticdiscovery/relations.go#func (d *Discovery) Evidence。原验收 01120 construction 41 个模式产生 44 个问题，包括 3 次取消的独立库存追问	按问题查case、父节点和原轨，区分待判与已证结论。
+T4.01.a	A	价值和风险重算与冻结榜相同，可信度单独进入紧迫度。	spatial/p03_counts.json rank_shift=3997，spatial/replay.txt 十局Go原榜逐值相等，review.go#Rank。internal/tacticdiscovery/review.go#func Rank。原验收 01120 rankings 与 queue 对照 L3 原始 934 项，模拟调整权重仅检验排序	复核风险标签与影响分，区分待查优先级。
+T4.01.b	A	全量逐项复算紧迫度，低可信度不会直接扣价值分。	spatial/p03_counts.json rank_shift=3997，spatial/replay.txt 十局Go原榜逐值相等，review.go#Rank。internal/tacticdiscovery/review.go#func Rank。原验收 01120 rankings 与 queue 对照 L3 原始 934 项，模拟调整权重仅检验排序	固定风险和影响对照置信分层，扰动仅核算法。
+T4.02	A	处理、待核、排除之和等于逐局问题总数，逆序取榜未失零分项。	spatial/p03_counts.json 已处理49548、待判20924、排除7。internal/tacticdiscovery/review.go#func Triage。原验收 01120 rankings 与 queue 对照 L3 原始 934 项，模拟调整权重仅检验排序	按成员ID核队列分区并查最后一页原行。
+B3.01.a	E	逐笔承诺和授权共享键缺失，余额差不能定位两笔80。	economy/README.md 黄金交易97窗中52窗简单对账近零，spatial/totals.txt events无承诺流水。internal/tacticdiscovery/strategy_window.go#func Settle	绑定持有人、到账和锁定序号，逆序复算缺60。
+B3.01.b	E	账面快照不含决策当时未执行的互斥分支。	economy/README.md 黄金交易97窗中52窗简单对账近零，spatial/totals.txt events无承诺流水。internal/tacticdiscovery/strategy_window.go#func Settle	取同基准方案账本验证每支余20并隔离余额。
+B3.01.c	C	无实际盟友使用各自余额的样本，不能用对手余额测试团队授权。	spatial/totals.txt teams十局席1队3、席2队0，同盟对0，events无tribute。internal/tacticdiscovery/strategy_window.go#func Settle	补独立账户团队并发支出及实际转入证据。
+B3.02.a	D	设施和人员占用可抽取，换岗、切换和跨阶段保留时长缺同版规则。	economy/README.md 同类进度增59311对，2223个产物按ref匹配1493唯一、726多解、4无。internal/tacticdiscovery/strategy_window.go#func Conflict	逐任务计算有效区间，按切换耗时扩展后求交。
+T5.01	E	仅画面可按席位约束，未见实际收讯和跨轨同刻序号。	spatial/totals.txt commands.flare=1，events无收件类，teams十局1v1。internal/tacticdiscovery/strategy_window.go#func freeze	取带权限的收件事件及顺序，隔离后果后重算。
+T5.02.a	D	真实触发可用，通行与被占用资源的可用定义未定。	spatial/totals.txt tiles地表差4655337格时，spatial/p03_counts.json response_window=12977。internal/tacticdiscovery/strategy_window.go#func Decisions	按路线、人员、预算逐项记录覆盖，分未知和空交。
+T5.02.b	D	缺已核最短可走时长及必要准备和执行定义。	spatial/totals.txt tiles地表差4655337格时，spatial/p03_counts.json response_window=12977。internal/tacticdiscovery/strategy_window.go#func Decisions	指定期限并验证零余量和迟一刻，路线缺证时不报确定值。
+T5.02.c	B	已先枚举视觉触发，但同一触发下连续可行段尚未经过占用与路径筛查。	spatial/p03_counts.json L2/visual_trigger=12977，L3/response_window=12977，strategy.go#discoverSignals。internal/tacticdiscovery/strategy_window.go#func Decisions	脱离行为按主体合并可证区间，再查未行动窗口。
+T5.03	D	普通发令在事前同样频繁，可行窗与有效响应尚未登记。	spatial/totals.txt response 1881窗前5秒1857发令、后5秒1853、后窗指向目标96。internal/tacticdiscovery/strategy_window.go#func Decisions	对照窗内反馈，覆盖不全标未知，不用无命令推错失。
+T6.01.b	E	同时活动可数，缺共同承诺或替代关系记录，无法验证真实依赖边。	economy/README.md 黄金交易97窗中52窗简单对账近零，spatial/totals.txt events无承诺流水。internal/tacticdiscovery/strategy_team.go#func OrderedRoles	取支援、替代和争用共享标识，按时序验环及共现。
+T6.01.c	C	全部单挑，缺同联盟基准和可比未支援窗口。	spatial/totals.txt teams十局席1队3、席2队0，同盟对0，events无tribute。internal/tacticdiscovery/strategy_team.go#func Controls	在团队实局匹配同期限、资源和预先可知条件。
+T6.02.a	D	重返同目标可为不同任务，缺续投和目标变化的分段准则。	spatial/p03_counts.json events伤害38785，按局席同代同目标间隔5/10/20秒分8219/7404/6949段，唯一发起者983。internal/tacticdiscovery/strategy_team.go#func Campaigns	按目标、恢复、补给及接手证据分波，保留空档。
+T6.02.b	E	同代重复攻击可复算，未见逐波成员对应的实际支用凭据。	economy/README.md 黄金交易97窗中52窗简单对账近零，spatial/totals.txt events无承诺流水。internal/tacticdiscovery/strategy_team.go#func Campaigns	将原始费用行绑定投入和波次，跨波去重并保留参与时间。
+T6.03.a	D	有阶段候选，未冻结各线退出与有效续投门槛。	spatial/p03_counts.json L6=60，L7=20，outputs/p03-accept/r1/results仅temporal/1。internal/tacticdiscovery/strategy_team.go#func SustainedShift	固定线别和判据后移除真实续投，复核剩余时代信号不独证转向。
+T6.03.b	D	同一画面可提出守线换线，未定两路线投入与到达约束。	spatial/totals.txt tiles地表差4655337格时，spatial/p03_counts.json response_window=12977。internal/tacticdiscovery/strategy_window.go#func Alternatives	固定前缀分支求交，逐支列出可推翻的阻塞或占用证据。
+K5.01	F	缺独立机制和条件相等的机会裁决，同局重编码关系未提供。	spatial/p03_counts.json wholly_unlabelled=10/10，L3=70479，specs/004-p03-tactics/acceptance.md 结论。internal/tacticdiscovery/strategy_window.go#func Classify	先按源局去重，再盲核正例、反证、未试和不可比。
+G3.01.a	A	可反查同局物理来源与代次，实际权限判定另列。	spatial/p03_counts.json L0=298390，同刻超首项127569，未知命令44。internal/tacticdiscovery/eval_evidence.go#func VerifyPrefix。原验收 r4 01120 commands 第7行 728ms 对象3402代1，前缀授权另为构造	核命令第7行和同代归属，不推及隐藏后效隔离。
+G3.03	B	可用同席画面和真实结果隔离重算，尚未核隐藏承诺及完整权限边界。	spatial/totals.txt visibility 未驻留CombatEntity同真204048、仅格亮281、仅对象新鲜17。internal/tacticdiscovery/eval_evidence.go#result.Counts[e.Kind]	以真实观察行固定前缀，分别置换胜负和隐藏项比对全部可见引用。
+G3.04.a	A	冻结规则、基准、单位、时间及误差可查，模型读取一致性尚未实调。	spatial/p03_counts.json L3=70479，p03_check.py逐局核Shares。internal/tacticdiscovery/eval_evidence.go#func audit。原验收 r4 01120 及同局发现输出的 L3 与 audit.Shares，模型消费未实调	核audit.Shares、有效时长与误差，模型实调不在实证内。
+G3.04.b	A	十局逐席按已分配L3分母重算与冻结份额相符，空分母处理限原规则反测。	spatial/p03_counts.json L3=70479，p03_check.py逐局核Shares。internal/tacticdiscovery/eval_evidence.go#func RecomputeFeature。原验收 r4 01120 及同局发现输出的 L3 与 audit.Shares，模型消费未实调	核audit.Shares、有效时长与误差，模型实调不在实证内。
+G6.01.a	F	没有按系列隔离的双盲参考或争议裁决。	spatial/p03_counts.json wholly_unlabelled=10/10，L3=70479，specs/004-p03-tactics/acceptance.md 结论。internal/tacticdiscovery/eval.go#slices.Contains(r.SeenSeries	锁定未见系列，双人独立逐窗标注，第三人裁决并保留零例。
+G6.01.b	F	有分问候选，缺独立参考来核等题和解释方向。	spatial/p03_counts.json wholly_unlabelled=10/10，L3=70479，specs/004-p03-tactics/acceptance.md 结论。internal/tacticdiscovery/eval.go#a.Question != b.Question	逐局锁席位、代次、阶段、必要动作及观察方，分别配中断和腾资。
+G6.01.c	F	时标和格点已可追，缺参考核心对象、免空间声明和间隔校准。	spatial/p03_counts.json wholly_unlabelled=10/10，L3=70479，specs/004-p03-tactics/acceptance.md 结论。internal/tacticdiscovery/eval.go#switch a.Anchor	先锁锚点政策，再逐题核毫秒、邻窗、同图格与核心交集。
+G6.01.d	F	没有真实合格参考预测边集，无法实证最优与平局裁决。	spatial/p03_counts.json wholly_unlabelled=10/10，L3=70479，specs/004-p03-tactics/acceptance.md 结论。internal/tacticdiscovery/eval_match.go#func optimal	建边后独立复算最大命中、最小误差和字典序。
+G6.01.e	F	真实阳性分母未建立，候选总数不能充当召回分母。	spatial/p03_counts.json wholly_unlabelled=10/10，L3=70479，specs/004-p03-tactics/acceptance.md 结论。internal/tacticdiscovery/eval.go#out.Candidate = optimal	保留低分及零候选局，唯一匹配后与模式初判覆盖分报。
+G6.01.f	F	未锁定真实命名发布清单与独立阳性参考。	spatial/p03_counts.json wholly_unlabelled=10/10，L3=70479，specs/004-p03-tactics/acceptance.md 结论。internal/tacticdiscovery/eval.go#out.Publication = optimal	单独配对发布结果，阳性弃答计漏报，参考未知另列。
+G6.01.g	F	无命名发布分母和参考冲突裁决，榜单重复率无法代替误报。	spatial/p03_counts.json wholly_unlabelled=10/10，L3=70479，specs/004-p03-tactics/acceptance.md 结论。internal/tacticdiscovery/eval_match.go#score.DuplicateRate =	对命名发布核唯一真命中、重复误报和异题误报。

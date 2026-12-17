@@ -1,12 +1,14 @@
 # 帝国学院 V0.1 · 知识金字塔
 
+> **架构设计**　架构设计稿。实现描述仅对应历史候选，当前仓库只交付文档。 [查看说明](../imperial-code/SCOPE.md)
+
 **设计稿，供领域建模和后续验收使用。** 当红方看到五名村民离开主金，能否断定对方停采了黄金？单局分析给出红方当时能看到的证据。知识库保存可复用的辨别方法、使判断改变的信号、适用边界和可做的练习。文末用两局合成材料演算这道题。
 
-**现有证据范围**　[本地词库](../../internal/lessons/content.go)的 `lessons/1` 用 9 个词条演示八层，19 类有词典，另有 10 类缺少词条。正反例和练习均使用合成素材。[练习隔离测试](../../internal/lessons/library_test.go)覆盖题面、反馈和版本等局部行为。[目录数据](../../research/knowledge_atlas.json)登记的局部层和组合是设计定义。真实跨局归纳、独立盲答迁移与发布审核仍待验证。四模块的责任和异常恢复见 [DES-01、02](des-01-02.md)。
+**现有证据范围**　本地词库的 `lessons/1` 用 9 个词条演示八层，19 类有词典，另有 10 类缺少词条。正反例和练习均使用合成素材。练习隔离测试覆盖题面、反馈和版本等局部行为。[目录数据](../domain/knowledge_atlas.json)登记的局部层和组合是设计定义。真实跨局归纳、独立盲答迁移与发布审核仍待验证。四模块的责任和异常恢复见 [DES-01、02](des-01-02.md)。
 
 ## 1　从问题进入知识图
 
-沿用[知识原子与关系](../../KNOWLEDGE-V2.md)、[十九类局部塔](../../KNOWLEDGE-LAYERS.md)和[跨类型组合](../../KNOWLEDGE-COMBINATIONS.md)。知识图只维护一份主张。打开一座塔时，按问题、版本、视角和用途选择其中的引用。学习者可向下查先修和练习，研究者可查证据和反例，复盘时可查下一步动作及退出条件。
+沿用[知识原子与关系](../domain/KNOWLEDGE-V2.md)、[十九类局部塔](../domain/KNOWLEDGE-LAYERS.md)和[跨类型组合](../domain/KNOWLEDGE-COMBINATIONS.md)。知识图只维护一份主张。打开一座塔时，按问题、版本、视角和用途选择其中的引用。学习者可向下查先修和练习，研究者可查证据和反例，复盘时可查下一步动作及退出条件。
 
 | 坐标 | 回答什么 | 唯一性与计数 |
 |---|---|---|
@@ -42,27 +44,27 @@ K4 可以保存“在哪些条件下通常出现某种结果”，K5 还要解�
 
 | 既有类型 | 常用 K | 局部子层的递进 | 专项复核与跨类引用 |
 |---|---|---|---|
-| [P01 术语与分类](../../KNOWLEDGE-LAYERS.md#p01) | K0 | 划边界 → 定判据 → 区分类别分面 → 对齐词表 | 同轴互斥、异轴可共存，别名映射留损失。[P01.1 → X01.a](../../KNOWLEDGE-COMBINATIONS.md#x01) |
-| [P02 事实、规则与例外](../../KNOWLEDGE-LAYERS.md#p02) | K0、K3 | 查事实 → 列条件 → 处理覆盖 → 查联合可行性 → 限定规则域 | 两任务单独可行，共用唯一对象时应报冲突。[P02.4 → X16.a](../../KNOWLEDGE-COMBINATIONS.md#x16) |
-| [P03 数量与机制](../../KNOWLEDGE-LAYERS.md#p03) | K0、K4、K5 | 定尺度 → 算局部关系 → 求关键路径 → 找反转点 → 查反馈 → 迁移模型 | 统一时钟，区间跨阈值时保留风险。[P03.2 → X03.a](../../KNOWLEDGE-COMBINATIONS.md#x03)、[P03.4 → X10.b](../../KNOWLEDGE-COMBINATIONS.md#x10) |
-| [P04 地图与空间](../../KNOWLEDGE-LAYERS.md#p04) | K0、K3、K5 | 查占地 → 查连接 → 算影响 → 验替代 → 看区域控制 → 归纳全图结构 | 两处资源共用单一通道时不算独立退路。[P04.2 → X04.b](../../KNOWLEDGE-COMBINATIONS.md#x04)、[P04.5 → X13.b](../../KNOWLEDGE-COMBINATIONS.md#x13) |
-| [P05 基本功与程序](../../KNOWLEDGE-LAYERS.md#p05) | K1、K2 | 执行 → 检查返回 → 稳定循环 → 并发协调 → 干扰恢复 → 陌生任务迁移 | 比较单任务与双任务各自慢端延迟、漏项率。[P05.3 → X06.b](../../KNOWLEDGE-COMBINATIONS.md#x06) |
-| [P06 感知、侦察与意识](../../KNOWLEDGE-LAYERS.md#p06) | K1、K3、K6 | 获得信号 → 注意辨识 → 保存时效 → 规划观察 → 反馈更新 → 分配全局关注 | 分开世界发生、可见、实际注意与理解。[P06.2 → X05.b](../../KNOWLEDGE-COMBINATIONS.md#x05) |
-| [P07 诊断与经验判断](../../KNOWLEDGE-LAYERS.md#p07) | K3、K5 | 辨现象 → 列解释 → 定局部结论 → 条件判断 → 经验校准 | 揭晓前记录竞争解释，按信心分组复核。[P07.0 → X02.a](../../KNOWLEDGE-COMBINATIONS.md#x02)、[P07.4 → X23.a](../../KNOWLEDGE-COMBINATIONS.md#x23) |
-| [P08 战术方法](../../KNOWLEDGE-LAYERS.md#p08) | K1、K2、K3 | 动作 → 片段 → 局部方法 → 应答退出 → 变体组合 → 战术族 | 换目标或作用机制时重新判断身份。[P08.3 → X09.b](../../KNOWLEDGE-COMBINATIONS.md#x09) |
-| [P09 经济与发展](../../KNOWLEDGE-LAYERS.md#p09) | K3、K5、K6 | 作业产出 → 收支 → 产能约束 → 投资回报 → 阶段转换 → 长期发展 | 同查库存、流量、预留和兑现时点。[P09.4 → X08.a](../../KNOWLEDGE-COMBINATIONS.md#x08) |
-| [P10 对手建模与博弈](../../KNOWLEDGE-LAYERS.md#p10) | K3、K5、K6 | 行为样本 → 竞争假说 → 条件倾向 → 双向适应 → 稳健计划 | 替换合理应答后重新检验原计划。[P10.2 → X07.a](../../KNOWLEDGE-COMBINATIONS.md#x07) |
-| [P11 战略与大局观](../../KNOWLEDGE-LAYERS.md#p11) | K5、K6 | 定目标 → 找矛盾 → 配置多线 → 阶段承接 → 比较路线 → 全局修正 | 明确何时应放弃仍有局部收益的任务。[P11.1 → X11.a](../../KNOWLEDGE-COMBINATIONS.md#x11) |
-| [P12 团队与协作](../../KNOWLEDGE-LAYERS.md#p12) | K1、K2、K6 | 报信 → 确认角色 → 接力 → 分配资源 → 团队应变 | 查信息延迟、接手确认、各方代价和替补。[P12.2 → X14.b](../../KNOWLEDGE-COMBINATIONS.md#x14) |
-| [P13 原则与迁移](../../KNOWLEDGE-LAYERS.md#p13) | K3、K4 | 经验 → 同类对照 → 不变机制 → 有界原则 → 迁移重估 | 新地图先报预测，失败时限定迁移范围。[P13.3 → X21.a](../../KNOWLEDGE-COMBINATIONS.md#x21) |
-| [P14 反例与纠错](../../KNOWLEDGE-LAYERS.md#p14) | K3、K4、K5 | 定偏差 → 分错因 → 找最小反例 → 修订 → 防复发 | 原正例、反例、邻近边界一起回归。[P14.1 → X17.c](../../KNOWLEDGE-COMBINATIONS.md#x17)、[P14.2 → X22.c](../../KNOWLEDGE-COMBINATIONS.md#x22) |
-| [P15 元认知与自我管理](../../KNOWLEDGE-LAYERS.md#p15) | K3、K5、K6 | 觉察 → 校准盲点 → 估注意预算 → 调节 → 长期管理 | 本人报告、行为和外部推断分开保留。[P15.3 → X12.c](../../KNOWLEDGE-COMBINATIONS.md#x12) |
-| [P16 训练与复盘方法](../../KNOWLEDGE-LAYERS.md#p16) | K1、K3、K4 | 定任务 → 首次诊断 → 针对练习 → 延迟迁移 → 自主复盘 | 无提示新题复测，分记识别与执行。[P16.3 → X18.c](../../KNOWLEDGE-COMBINATIONS.md#x18) |
-| [P17 偏好与品味](../../KNOWLEDGE-LAYERS.md#p17) | K7 | 记录取舍 → 分离偏好轴 → 找例外 → 形成个人排序 | 只改一项代价再问，允许并列和不可比。[P17.1 → X24.b](../../KNOWLEDGE-COMBINATIONS.md#x24) |
-| [P18 风格与打法](../../KNOWLEDGE-LAYERS.md#p18) | K7 | 统计倾向 → 识别节奏 → 跨阶段接续 → 验稳定性 → 切换适应 | 以可选机会为分母，留出对手，分离版本与实力。[P18.4 → X15.c](../../KNOWLEDGE-COMBINATIONS.md#x15)、[P18.3 → X19.b](../../KNOWLEDGE-COMBINATIONS.md#x19) |
-| [P19 哲学与价值](../../KNOWLEDGE-LAYERS.md#p19) | K7 | 表述 → 价值冲突 → 实践准则 → 整体反思 | 查原意、语境、牺牲项与例外，允许不同立场。[P19.0 → X20.a](../../KNOWLEDGE-COMBINATIONS.md#x20) |
+| [P01 术语与分类](../domain/KNOWLEDGE-LAYERS.md#p01) | K0 | 划边界 → 定判据 → 区分类别分面 → 对齐词表 | 同轴互斥、异轴可共存，别名映射留损失。[P01.1 → X01.a](../domain/KNOWLEDGE-COMBINATIONS.md#x01) |
+| [P02 事实、规则与例外](../domain/KNOWLEDGE-LAYERS.md#p02) | K0、K3 | 查事实 → 列条件 → 处理覆盖 → 查联合可行性 → 限定规则域 | 两任务单独可行，共用唯一对象时应报冲突。[P02.4 → X16.a](../domain/KNOWLEDGE-COMBINATIONS.md#x16) |
+| [P03 数量与机制](../domain/KNOWLEDGE-LAYERS.md#p03) | K0、K4、K5 | 定尺度 → 算局部关系 → 求关键路径 → 找反转点 → 查反馈 → 迁移模型 | 统一时钟，区间跨阈值时保留风险。[P03.2 → X03.a](../domain/KNOWLEDGE-COMBINATIONS.md#x03)、[P03.4 → X10.b](../domain/KNOWLEDGE-COMBINATIONS.md#x10) |
+| [P04 地图与空间](../domain/KNOWLEDGE-LAYERS.md#p04) | K0、K3、K5 | 查占地 → 查连接 → 算影响 → 验替代 → 看区域控制 → 归纳全图结构 | 两处资源共用单一通道时不算独立退路。[P04.2 → X04.b](../domain/KNOWLEDGE-COMBINATIONS.md#x04)、[P04.5 → X13.b](../domain/KNOWLEDGE-COMBINATIONS.md#x13) |
+| [P05 基本功与程序](../domain/KNOWLEDGE-LAYERS.md#p05) | K1、K2 | 执行 → 检查返回 → 稳定循环 → 并发协调 → 干扰恢复 → 陌生任务迁移 | 比较单任务与双任务各自慢端延迟、漏项率。[P05.3 → X06.b](../domain/KNOWLEDGE-COMBINATIONS.md#x06) |
+| [P06 感知、侦察与意识](../domain/KNOWLEDGE-LAYERS.md#p06) | K1、K3、K6 | 获得信号 → 注意辨识 → 保存时效 → 规划观察 → 反馈更新 → 分配全局关注 | 分开世界发生、可见、实际注意与理解。[P06.2 → X05.b](../domain/KNOWLEDGE-COMBINATIONS.md#x05) |
+| [P07 诊断与经验判断](../domain/KNOWLEDGE-LAYERS.md#p07) | K3、K5 | 辨现象 → 列解释 → 定局部结论 → 条件判断 → 经验校准 | 揭晓前记录竞争解释，按信心分组复核。[P07.0 → X02.a](../domain/KNOWLEDGE-COMBINATIONS.md#x02)、[P07.4 → X23.a](../domain/KNOWLEDGE-COMBINATIONS.md#x23) |
+| [P08 战术方法](../domain/KNOWLEDGE-LAYERS.md#p08) | K1、K2、K3 | 动作 → 片段 → 局部方法 → 应答退出 → 变体组合 → 战术族 | 换目标或作用机制时重新判断身份。[P08.3 → X09.b](../domain/KNOWLEDGE-COMBINATIONS.md#x09) |
+| [P09 经济与发展](../domain/KNOWLEDGE-LAYERS.md#p09) | K3、K5、K6 | 作业产出 → 收支 → 产能约束 → 投资回报 → 阶段转换 → 长期发展 | 同查库存、流量、预留和兑现时点。[P09.4 → X08.a](../domain/KNOWLEDGE-COMBINATIONS.md#x08) |
+| [P10 对手建模与博弈](../domain/KNOWLEDGE-LAYERS.md#p10) | K3、K5、K6 | 行为样本 → 竞争假说 → 条件倾向 → 双向适应 → 稳健计划 | 替换合理应答后重新检验原计划。[P10.2 → X07.a](../domain/KNOWLEDGE-COMBINATIONS.md#x07) |
+| [P11 战略与大局观](../domain/KNOWLEDGE-LAYERS.md#p11) | K5、K6 | 定目标 → 找矛盾 → 配置多线 → 阶段承接 → 比较路线 → 全局修正 | 明确何时应放弃仍有局部收益的任务。[P11.1 → X11.a](../domain/KNOWLEDGE-COMBINATIONS.md#x11) |
+| [P12 团队与协作](../domain/KNOWLEDGE-LAYERS.md#p12) | K1、K2、K6 | 报信 → 确认角色 → 接力 → 分配资源 → 团队应变 | 查信息延迟、接手确认、各方代价和替补。[P12.2 → X14.b](../domain/KNOWLEDGE-COMBINATIONS.md#x14) |
+| [P13 原则与迁移](../domain/KNOWLEDGE-LAYERS.md#p13) | K3、K4 | 经验 → 同类对照 → 不变机制 → 有界原则 → 迁移重估 | 新地图先报预测，失败时限定迁移范围。[P13.3 → X21.a](../domain/KNOWLEDGE-COMBINATIONS.md#x21) |
+| [P14 反例与纠错](../domain/KNOWLEDGE-LAYERS.md#p14) | K3、K4、K5 | 定偏差 → 分错因 → 找最小反例 → 修订 → 防复发 | 原正例、反例、邻近边界一起回归。[P14.1 → X17.c](../domain/KNOWLEDGE-COMBINATIONS.md#x17)、[P14.2 → X22.c](../domain/KNOWLEDGE-COMBINATIONS.md#x22) |
+| [P15 元认知与自我管理](../domain/KNOWLEDGE-LAYERS.md#p15) | K3、K5、K6 | 觉察 → 校准盲点 → 估注意预算 → 调节 → 长期管理 | 本人报告、行为和外部推断分开保留。[P15.3 → X12.c](../domain/KNOWLEDGE-COMBINATIONS.md#x12) |
+| [P16 训练与复盘方法](../domain/KNOWLEDGE-LAYERS.md#p16) | K1、K3、K4 | 定任务 → 首次诊断 → 针对练习 → 延迟迁移 → 自主复盘 | 无提示新题复测，分记识别与执行。[P16.3 → X18.c](../domain/KNOWLEDGE-COMBINATIONS.md#x18) |
+| [P17 偏好与品味](../domain/KNOWLEDGE-LAYERS.md#p17) | K7 | 记录取舍 → 分离偏好轴 → 找例外 → 形成个人排序 | 只改一项代价再问，允许并列和不可比。[P17.1 → X24.b](../domain/KNOWLEDGE-COMBINATIONS.md#x24) |
+| [P18 风格与打法](../domain/KNOWLEDGE-LAYERS.md#p18) | K7 | 统计倾向 → 识别节奏 → 跨阶段接续 → 验稳定性 → 切换适应 | 以可选机会为分母，留出对手，分离版本与实力。[P18.4 → X15.c](../domain/KNOWLEDGE-COMBINATIONS.md#x15)、[P18.3 → X19.b](../domain/KNOWLEDGE-COMBINATIONS.md#x19) |
+| [P19 哲学与价值](../domain/KNOWLEDGE-LAYERS.md#p19) | K7 | 表述 → 价值冲突 → 实践准则 → 整体反思 | 查原意、语境、牺牲项与例外，允许不同立场。[P19.0 → X20.a](../domain/KNOWLEDGE-COMBINATIONS.md#x20) |
 
-同一现象可拆出多个独立问题。例如 P05.3 检查双线时是否漏操作，P15.2 检查本人能否提前觉察负荷，P16.3 检查换题后能否改善。一次失败可以支持三项调查，各自需要不同的判断标准。完整依赖可从[手册](../../research/knowledge_atlas.html)或目录的 `nodes[id].inputs` 与 `used_by[id]` 双向查看。99 个局部层中 87 个被组合直接引用，余下 12 个可独立使用。83 个组合节点共有 146 条指向 P、84 条指向 X 的输入引用。这里统计定义依赖，不能据此计算实战样本量或教学覆盖率。
+同一现象可拆出多个独立问题。例如 P05.3 检查双线时是否漏操作，P15.2 检查本人能否提前觉察负荷，P16.3 检查换题后能否改善。一次失败可以支持三项调查，各自需要不同的判断标准。完整依赖可从手册或目录的 `nodes[id].inputs` 与 `used_by[id]` 双向查看。99 个局部层中 87 个被组合直接引用，余下 12 个可独立使用。83 个组合节点共有 146 条指向 P、84 条指向 X 的输入引用。这里统计定义依赖，不能据此计算实战样本量或教学覆盖率。
 
 ## 4　对象、证据与生命周期
 
@@ -86,9 +88,9 @@ K4 可以保存“在哪些条件下通常出现某种结果”，K5 还要解�
 
 ## 5　跨知识组合和局部更新
 
-[24 个综合问题](../../KNOWLEDGE-COMBINATIONS.md)沿用原地址。X01–X06 覆盖证据、经济、信息、空间、时机与执行，X07–X12 比较个人选择、转型、应答、施压和顺逆风，X13–X18 处理长期资源、团队、系列赛、开局、纠错与训练，X19–X24 处理风格、理念、迁移、发现、全局排序与个人应用。
+[24 个综合问题](../domain/KNOWLEDGE-COMBINATIONS.md)沿用原地址。X01–X06 覆盖证据、经济、信息、空间、时机与执行，X07–X12 比较个人选择、转型、应答、施压和顺逆风，X13–X18 处理长期资源、团队、系列赛、开局、纠错与训练，X19–X24 处理风格、理念、迁移、发现、全局排序与个人应用。
 
-以 [X03 信息价值](../../KNOWLEDGE-COMBINATIONS.md#x03) 为例，顶层问题是“现在查、直接做还是暂缓”。三个输入应独立求值。
+以 [X03 信息价值](../domain/KNOWLEDGE-COMBINATIONS.md#x03) 为例，顶层问题是“现在查、直接做还是暂缓”。三个输入应独立求值。
 
 | 分支 | 输入 | 输出与失败处理 |
 |---|---|---|
@@ -122,7 +124,7 @@ K4 可以保存“在哪些条件下通常出现某种结果”，K5 还要解�
 
 ## 7　可复核的成功案例与反例
 
-采用[甲乙压塔教学样例](../../PYRAMID-EXAMPLES.md)第 1、2 节。以下为合成数据，假定五人的工作轨和视野完整。成功标准限定为“在最晚下令前查明指定背金是否有人作业”。不推断真实版本的优选打法。
+采用[甲乙压塔教学样例](../domain/PYRAMID-EXAMPLES.md)第 1、2 节。以下为合成数据，假定五人的工作轨和视野完整。成功标准限定为“在最晚下令前查明指定背金是否有人作业”。不推断真实版本的优选打法。
 
 | 游戏时刻 | 输入或计算 | 允许给出的结论 |
 |---|---|---|
@@ -142,8 +144,8 @@ K4 可以保存“在哪些条件下通常出现某种结果”，K5 还要解�
 
 | 原体系 | 迁移目标 |
 |---|---|
-| [旧跨局研究 K0–K5](../../PYRAMIDS.md) | 旧 K0 对齐案例进入 Case。旧 K1 原子判断拆成 Claim，依问题放置。旧 K2 条件决策进入 RuleGroup，常见于新 K3。旧 K3 战术体系进入 K2 课题并引用 K3 分支。旧 K4 权衡原则复核后归 K4。旧 K5 全局认知拆为 K5 模型、K6 取舍 |
-| [旧学习导航 L0–L6](../../KNOWLEDGE-V2.md) | 旧 L0 用法分到 K1–K3，旧 L1 基本功进入 K1，旧 L2 机制拆到 K0、K4、K5，旧 L3 判断与原则拆到 K3–K5，旧 L4 战略进入 K6，旧 L5 风格和 L6 价值在 K7 保留不同类型 |
+| [旧跨局研究 K0–K5](../domain/PYRAMIDS.md) | 旧 K0 对齐案例进入 Case。旧 K1 原子判断拆成 Claim，依问题放置。旧 K2 条件决策进入 RuleGroup，常见于新 K3。旧 K3 战术体系进入 K2 课题并引用 K3 分支。旧 K4 权衡原则复核后归 K4。旧 K5 全局认知拆为 K5 模型、K6 取舍 |
+| [旧学习导航 L0–L6](../domain/KNOWLEDGE-V2.md) | 旧 L0 用法分到 K1–K3，旧 L1 基本功进入 K1，旧 L2 机制拆到 K0、K4、K5，旧 L3 判断与原则拆到 K3–K5，旧 L4 战略进入 K6，旧 L5 风格和 L6 价值在 K7 保留不同类型 |
 | 旧 M、T0–T5 | 保留来源快照。旧 T0 核对事件与行为，T1、T2 核对机会和战术点，T3 核对组合与聚合，T4、T5 核对阶段及全局解释。仅有摘要时保留旧证据等级，不倒填新链 |
 | 既有 P 与 X | 保留局部编号和依赖。新增 K 位置只改变阅读入口，拆合后保存原节点到新引用的映射 |
 
@@ -159,4 +161,4 @@ K4 可以保存“在哪些条件下通常出现某种结果”，K5 还要解�
 | 以无比赛编号的受控练习建课，随后换题延迟复测 | 可独立归档，首次通过与迁移通过分别记录。自述权限撤回后，受限内容不经题库或缓存泄露 |
 | 载入同号的旧 K0、新 K0、旧导航 L0 与单局 L0 | 分别定位到案例、术语或事实、学习用法、单局事件，报告计数不混合 |
 
-以上是设计判据。[已有多塔样例](../../research/knowledge_graph.py)可辅助理解组合、复用与传播，生产迁移、真实样本复验和学习效果仍需独立验证。
+以上是设计判据。已有多塔样例可辅助理解组合、复用与传播，生产迁移、真实样本复验和学习效果仍需独立验证。

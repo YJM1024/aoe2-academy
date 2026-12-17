@@ -1,5 +1,7 @@
 # 调研方法、证据与选型决定
 
+> **研究快照**　历史研究记录。结果依赖当时的样本与计量方法。 [查看说明](SCOPE.md)
+
 **结论**　帝国学院自己持有三类受控记录。长期规格给用户承诺定版本，变更规格表达差异，RTM 把承诺连到任务与证据。墨线 Next 用于参考日常执行方式，v2.1 与 v3 补充派单和回写。单独部署一套外部 SDD 服务不作为前提。
 
 ## 1 研究范围与止点
@@ -37,7 +39,7 @@
 | DEC-04 追踪 | ID 和双向关系表先行，借鉴 [NASA 双向追踪](https://swehb.nasa.gov/spaces/7150/pages/16449898/SWE-072%2B-%2BBidirectional%2BTraceability%2BBetween%2BSoftware%2BTest%2BProcedures%2Band%2BSoftware%2BRequirements) | [StrictDoc](https://strictdoc.readthedocs.io/en/latest/latest/docs/strictdoc_01_user_guide.sdoc-TRACE.html) 暂列候选，先证明迁移不丢旧身份 | 多版本同时维护、逆向影响查询不可承受 |
 | DEC-05 领域实现 | Go 模块化单体，独立交换格式，React 与 TS 组合通用库。按 DDD 做领域归属，用 C4 和 ADR 描述重要取舍 | 暂不强制微服务、图数据库、专用 BDD 执行器或重建 CI | 存在可复现的扩容、隔离、协作成本证据 |
 | DEC-06 发布证据 | 必跑清单、实际用例、同一候选与独立裁决同时成立 | [GitHub 分支保护](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)可能接受跳过或中性状态。[制品检查摘要](https://docs.github.com/en/actions/tutorials/store-and-share-data)不符可能仅警告。仅看绿灯不够 | 发布平台、制品存储或授权模型改变 |
-| DEC-07 重演 | 先核验状态源和授权，再决定哪些构建可复用。观看端必须本地绘制 | 固定视频、串流、依赖观众游戏安装的做法均无法关闭 SUP-02 | 见[浏览器实验](BROWSER.md)与[重演协议](studies/replay.md) |
+| DEC-07 重演 | 先核验状态源和授权，再决定哪些构建可复用。观看端必须本地绘制 | 固定视频、串流、依赖观众游戏安装的做法均无法关闭 SUP-02 | 见[浏览器实验](BROWSER.md)与[浏览器验收](BROWSER.md) |
 | DEC-08 AI 与知识 | 程序守恒、解释分级、异局盲测、反证和实际费用分开核对 | 模型自评、对局副本、同局后效和未校准评分无权充当真值 | 见[独立评测方案](studies/intelligence.md) |
 | DEC-09 许可 | 软件、状态、媒体、分发与商业用途逐项审查 | 免费或本机已购买不能自动关闭授权项 | 按[许可核对](RIGHTS.md)取得范围相符的材料后再审 |
 
@@ -47,4 +49,4 @@
 
 用 `sdd contract` 对旧表的 `ref-F07` 检查，因 HTML 锚在表格内，直接匹配为零。按同一包的 `section` 接口检查所有 153 条也为零。保留原表不动，生成[独立标题视图](trace/clauses.md)，复测 153/153 唯一定位。验证了查阅能力，未验证任何游戏行为。固定版本、实验复跑及限制在[验证说明](VERIFY.md)。
 
-待决问题包括可部署且授权的状态源、独立同局参考、原创媒体的制作与分发范围、各构建和设备清单、真人盲标样本、真实模型成本与性能预算。每项分配到[建设规划](ROADMAP.md)的先行验证。上述问题不能靠通用方法论直接消除。
+待决问题包括可部署且授权的状态源、独立同局参考、原创媒体的制作与分发范围、各构建和设备清单、真人盲标样本、真实模型成本与性能预算。每项分配到[建设规划](../roadmap/versions.md)的先行验证。上述问题不能靠通用方法论直接消除。

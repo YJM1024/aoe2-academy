@@ -1,0 +1,16 @@
+需求,目标期,主责岗位,设计入口,依赖,验收用例,拒收反例,验证状态,本期边界,实施岗,任务,核验,复核岗
+product.F67,V4.0,备战负责人,A09,tech.B1 tech.K1,切换赛制，按规则生成并校验人数、队形、局制、禁选、阵营关系、地图、资源、文明与目标,合法非对称或多阵营被拒绝，禁选冲突却能进入计划,待验证,交付,effortpublish,TASK-product.F67,TEST-product.F67,r02audit
+product.F68,V4.0,备战负责人,A09,tech.B1 tech.L3 tech.B4,调节水平与操作负荷，核查可执行方案,超负荷选项无说明仍被推荐,待验证,交付,effortpublish,TASK-product.F68,TEST-product.F68,r02audit
+product.F69,V4.0,备战负责人,A09,tech.B5 tech.B2,各方独立选择，按阵营关系与新公开信息逐段推演和复核可见范围,提前读到其他阵营未公开的选择,待验证,交付,v03app,TASK-product.F69,TEST-product.F69,r02audit
+product.F70,V4.0,备战负责人,A09,tech.B3 tech.B2,按赛制、资源所有者、种类和时段核算库存与生产占用，比较阵营内外并发和互斥方案,同一时段重复承诺或错误合并独立预算,待验证,交付,v03app,TASK-product.F70,TEST-product.F70,r02audit
+product.F71,V4.0,备战负责人,A09,tech.B5 tech.B3 tech.M3,从开局推进到转型，逐段核对资源条件与假设,后期无来源地补足资源,待验证,交付,v03app,TASK-product.F71,TEST-product.F71,r02audit
+product.F72,V4.0,备战负责人,A09,tech.B2 tech.S5 tech.A6,保存同一赛制修订下的两支，比较后撤销，核对比分、禁选、原局和分支状态,撤销一支改动另一支或沿用错误赛制,待验证,交付,v03app,TASK-product.F72,TEST-product.F72,r02audit
+product.F73,V4.0,续演负责人,A09,tech.E5 tech.E2 tech.B2,从完整分叉状态保持选择不变复现对照，再改选验证独立推进,仅有策略树或回放跳转,仅调研,能力探测与对照，真实续演单列,v03app,TASK-product.F73,TEST-product.F73,r02audit
+product.F80,V4.0,平台负责人,A09,tech.L4 tech.S7,按成员与访客角色核对共享教案、私有评议和公开内容,团队外可见内部评议,待验证,交付,effortpublish,TASK-product.F80,TEST-product.F80,r02audit
+tech.E5,V4.0,续演负责人,A09,tech.E2,保持分叉点选择不变，对照后续状态与终局,缺队列上下文仍判可续演,仅调研,能力探测与对照，真实续演单列,v03app,TASK-tech.E5,TEST-tech.E5,r02audit
+tech.B5,V4.0,沙盘负责人,A09,tech.B2 tech.B3,按赛制与阵营关系推演各方应答，核查假设、截止与失效边界,未公开选择被其他阵营读取或推演事件写回原局,待验证,交付,v03app,TASK-tech.B5,TEST-tech.B5,r02audit
+release.R04,V4.0,独立验收人,A10,product.F41 product.F76 product.F77 product.F80 tech.D6 tech.S5 tech.S7,跨角色复查截止、视角、分享、删除、团队隔离与撤权,仅隐藏界面，分块接口或受控缓存仍泄露,待验证,独立复验,r02audit,TASK-release.R04,TEST-release.R04,主会话
+release.R05,V4.0,独立验收人,A08,product.F58 product.F63 product.F70 SUP-01 SUP-04,对照跨局依据、异局复测和动态赛制下合法可执行的多方计划,仅合成题、非法禁选或未经校准展示胜率,待验证,独立复验,r02audit,TASK-release.R05,TEST-release.R05,主会话
+SUP-01,V4.0,业务架构负责人,DES-05,product.F19 product.F52 product.F54 product.F58 product.F63 product.F67,授权实局往返知识、Wiki、异局训练和推演，保留局号、时点、镜头、视角与对象,撤权后仍能从旧深链接跳回,待验证,交付,v03app,TASK-SUP-01,TEST-SUP-01,r02audit
+SUP-04,V4.0,备战负责人,A09,product.F05 product.F18 product.F67 product.F68 product.F69 product.F70 product.F71 product.F72 product.F73 product.F80 tech.B3,按赛制核对模式、人数、队形、局制、禁选、阵营关系、画像、地图、文明、开局与协同，按时点核查赛中调整建议和局间修订，覆盖1v1至4v4示例及非对称多方场景,只支持等人数双方、以观战全图或未来信息给参赛者建议、同一库存100并发两笔80、误拒互斥备选或展示未校准胜率,待验证,交付,effortpublish,TASK-SUP-04,TEST-SUP-04,r02audit
+SUP-08,V4.0,研究负责人,A09,product.F73 tech.E5,交付可行性评估，分列只读回放、策略模拟、可控续演与游戏AI的来源、状态、权限和接口缺口,从可播放推断可操控或把完整游戏纳入交付,评估待验证,仅评估,effortpublish,TASK-SUP-08,TEST-SUP-08,r02audit
