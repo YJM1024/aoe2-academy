@@ -30,9 +30,9 @@
 
 独立判据见 [复核路线](quickstart.md) US3。
 
-- [ ] T010 [US3] FR-008 设计八层比赛与结算反例。docs/architecture/pyramids/D08-match.md 按 data-model.md 的 MatchOutcome.result 约束。
-- [ ] T011 [US3] FR-009 设计八层战术及类型差异。docs/architecture/pyramids/D09-tactics.md 按 data-model.md 的 Assessment.verdict 约束。
-- [ ] T012 [US3] FR-010 设计八层主张及反例。docs/architecture/pyramids/D10-knowledge.md 按 data-model.md 的 Proposition.scope 约束。
+- [x] T010 [US3] FR-008 设计八层比赛与结算反例。docs/architecture/pyramids/D08-match.md 按 data-model.md 的 MatchOutcome.result 约束。
+- [x] T011 [US3] FR-009 设计八层战术及类型差异。docs/architecture/pyramids/D09-tactics.md 按 data-model.md 的 Assessment.verdict 约束。
+- [x] T012 [US3] FR-010 设计八层主张及反例。docs/architecture/pyramids/D10-knowledge.md 按 data-model.md 的 Proposition.scope 约束。
 
 ## Phase 6 · US4 系统 · P2
 
