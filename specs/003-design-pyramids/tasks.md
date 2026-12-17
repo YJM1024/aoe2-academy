@@ -22,9 +22,9 @@
 
 独立判据见 [复核路线](quickstart.md) US2。
 
-- [ ] T007 [US2] FR-005 定义模板合并冲突及未知分支。docs/architecture/pyramids/D05-templates.md 按 data-model.md 的 Template.binding 约束。
-- [ ] T008 [US2] FR-006 规定候选准入及反例。docs/architecture/pyramids/D06-evolution.md 按 data-model.md 的 Proposal.state 约束。
-- [ ] T009 [US2] FR-007 设计局部重算及撤回。docs/architecture/pyramids/D07-versions.md 按 data-model.md 的 Manifest.revision 约束。
+- [x] T007 [US2] FR-005 定义模板合并冲突及未知分支。docs/architecture/pyramids/D05-templates.md 按 data-model.md 的 Template.binding 约束。
+- [x] T008 [US2] FR-006 规定候选准入及反例。docs/architecture/pyramids/D06-evolution.md 按 data-model.md 的 Proposal.state 约束。
+- [x] T009 [US2] FR-007 设计局部重算及撤回。docs/architecture/pyramids/D07-versions.md 按 data-model.md 的 Manifest.revision 约束。
 
 ## Phase 5 · US3 三塔 · P1
 

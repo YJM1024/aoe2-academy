@@ -1,6 +1,6 @@
 # 帝国学院 · 系统实体树与三座金字塔
 
-**总体与详细设计 r1 · 已归档 1/4 阶段**　[系统实体树](../../capabilities/entity-tree.md) · [产品功能树](../../capabilities/product-tree.md) · [技术能力树](../../capabilities/capability-tree.md) · [规划与讨论记录](../../../specs/003-design-pyramids/plan.md)
+**总体与详细设计 r1 · 已归档 2/4 阶段**　[系统实体树](../../capabilities/entity-tree.md) · [产品功能树](../../capabilities/product-tree.md) · [技术能力树](../../capabilities/capability-tree.md) · [规划与讨论记录](../../../specs/003-design-pyramids/plan.md)
 
 用三棵树分别查实体、功能与技术。三座塔安排问题的抽象层次。以一条训练记录为例，先确认它与另一座靶场实际重叠多久，再讨论这次扩产意图，最后看独立案例是否支持下次这样做。
 
@@ -9,6 +9,7 @@
 | 阶段 | 阅读顺序 | 评审抓手 |
 |---|---|---|
 | 一　对象与计算 | [D01 实体与属性](D01-entities.md) · [D02 维度、策略、方法与执行器](D02-dimensions.md) · [D03 统一特征定义](D03-features.md) · [D04 层内加工和跨层依赖](D04-dependencies.md) | 同一行为如何支持两种解释且只计一次 |
+| 二　模板和演化 | [D05 子类型与动态模板](D05-templates.md) · [D06 日常分析和周期优化](D06-evolution.md) · [D07 版本、重算与回退](D07-versions.md) | 未知战术如何进入模板，怎样回到旧版 |
 
 ## 如何理解本版
 
