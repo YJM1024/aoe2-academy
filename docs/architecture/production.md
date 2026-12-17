@@ -1,6 +1,8 @@
 # F11 建造与生产顺序
 
-[建设总表 F11](../../BUILD-PLAN.md#ref-F11) · [比赛事实与行为](match.md) · [事实格式](../FACTS-V1.md)
+> **架构设计**　架构设计稿。实现描述仅对应历史候选，当前仓库只交付文档。 [查看说明](../imperial-code/SCOPE.md)
+
+[建设总表 F11](../../archive/decisions/early/BUILD-PLAN.md#ref-F11) · [比赛事实与行为](match.md) · [事实格式](FACTS-V1.md)
 
 本次变更面向可信本机的单局赛后观战，依赖 D1 时钟、D2 事件与 M2 建筑和任务观测。指标负责人维护事实解释，复盘端负责来源校验、筛选和跳转。独立验收与发布另记。
 
@@ -24,14 +26,6 @@
 - 索引在载入时由与待查线索相同的已校验事实和行为生成，按选手、类型保存位置。查询先定位截止再计数和分页。切换时间或筛选后旧请求被撤销，顺播等待中仅沿用明确标有较早截止的同条件首页。失败时显示重试。该功能不修改导入、事实格式或数据库，撤回入口和路由即可停用。
 
 ## 复核入口
-
-```sh
-go test ./internal/engine ./internal/viewer -run '^TestProduction' -v
-cd web
-npm test -- src/production.test.ts
-npm run build
-npm run e2e -- production.spec.ts
-```
 
 真实样本测试从环境读取 `AOE_PLAYBACK_KOTD4` 和 `ACADEMY_E2E_ZIP`，分别指向本机授权的 SAGE 目录与普通录像或其 ZIP。未设路径的实样项会跳过。浏览器服务需用同一份前端构建。测试覆盖截止前后、分页、错局、未知归属、读数缺失、失败重试和回放定位。浏览器窄屏测试不能替代真机验收。
 

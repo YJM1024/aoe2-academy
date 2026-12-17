@@ -1,0 +1,20 @@
+需求,目标期,主责岗位,设计入口,依赖,验收用例,拒收反例,验证状态,实施岗,任务,核验,复核岗
+product.F37,V2.1,AR负责人,A03,tech.A1 tech.V2 tech.G3,点选地块或对象标记，回到原始事件和当时代次,对象号复用后标记跳错,待验证,v03app,TASK-product.F37,TEST-product.F37,r02audit
+product.F38,V2.1,AR负责人,A03,tech.A1 tech.A2 tech.V4,移动镜头核查轨迹锚点，区分实测点和推断连接,推断连线标为实际路径,待验证,v03app,TASK-product.F38,TEST-product.F38,r02audit
+product.F39,V2.1,AR负责人,A03,tech.M5 tech.T5 tech.A2,调整时刻，核对可达区、作用范围和失效时间,过期窗口仍高亮为可用,待验证,v03app,TASK-product.F39,TEST-product.F39,r02audit
+product.F40,V2.1,AR负责人,A03,tech.A3 tech.V6 tech.T3,跟随多镜头导览，逐段核对准备、执行与后效依据,证据缺失仍标为确定结果,待验证,v03app,TASK-product.F40,TEST-product.F40,r02audit
+product.F41,V2.1,AR负责人,A03,tech.A4 tech.D6 tech.V5,暂停冻结玩家信息，提交后再揭晓原局并核查 AI 决策复盘所见证据,请求、缩略图或 AI 提示提前透露结果,待验证,v03app,TASK-product.F41,TEST-product.F41,r02audit
+product.F42,V2.1,AR负责人,A03,tech.A2 tech.G3 tech.G6,分层查观测、真实 AI 解释、未知和反例，回查原文、调用与用量,模拟答复冒充真实调用或反证并入支持证据,待验证,v03app,TASK-product.F42,TEST-product.F42,r02audit
+product.F43,V2.1,AR负责人,A03,tech.A5 tech.A1 tech.S5,修订箭头、标签和讲解后查回旧版,旧版被覆盖或跨账号可编辑,待验证,effortpublish,TASK-product.F43,TEST-product.F43,r02audit
+product.F44,V2.1,AR负责人,A09,tech.A6 tech.B1 tech.M5,拖动半透明替代建筑，核对可行性和影响区域,假设位置写回原局,待验证,effortpublish,TASK-product.F44,TEST-product.F44,r02audit
+product.F45,V2.1,AR负责人,A09,tech.B4 tech.B1 tech.A6,改变目标和约束，复算原局与备选的代价及反转条件,条件不满足仍列为可行首选,待验证,effortpublish,TASK-product.F45,TEST-product.F45,r02audit
+product.F46,V2.1,AR负责人,A09,tech.B2 tech.A6 tech.B3,从多处展开条件分支，撤销回原局并比对摘要,分支占用污染另一备选,待验证,effortpublish,TASK-product.F46,TEST-product.F46,r02audit
+tech.A1,V2.1,AR负责人,A03,tech.V2,按时点在对象和地块间回查标记,对象消失后锚点串号,待验证,v03app,TASK-tech.A1,TEST-tech.A1,r02audit
+tech.A2,V2.1,AR负责人,A03,tech.A1 tech.V4,缩放密集标记后展开查回各自原文,标记滑离地块或被永久遮蔽,待验证,v03app,TASK-tech.A2,TEST-tech.A2,r02audit
+tech.A3,V2.1,AR负责人,A03,tech.T3 tech.V6,按准备、执行、后效跨区域重放镜头,时序跳转漏掉中间证据,待验证,v03app,TASK-tech.A3,TEST-tech.A3,r02audit
+tech.A4,V2.1,AR负责人,A03,tech.D6 tech.V5,揭晓前核对题面、排序、缩略图和请求,任一通路可提前获知结局,待验证,v03app,TASK-tech.A4,TEST-tech.A4,r02audit
+tech.A5,V2.1,AR负责人,A03,tech.A1 tech.S5,区分人工与模型标注并追溯修订,作者和来源被静默覆盖,待验证,effortpublish,TASK-tech.A5,TEST-tech.A5,r02audit
+tech.A6,V2.1,AR负责人,A03,tech.V2 tech.B1,拖动备选后核对差分和原局摘要,无关假设层或原局被改,待验证,effortpublish,TASK-tech.A6,TEST-tech.A6,r02audit
+tech.B1,V2.1,沙盘负责人,A09,tech.M5 tech.D6,同时核对资源、空间、时限及可见性并解释被拒选择,无视截止仍列为合法,待验证,effortpublish,TASK-tech.B1,TEST-tech.B1,r02audit
+tech.B2,V2.1,沙盘负责人,A09,tech.B1,操作多根、汇合、条件触发和撤销，逐支核对状态,撤销后另一支预算改变,待验证,effortpublish,TASK-tech.B2,TEST-tech.B2,r02audit
+tech.B4,V2.1,沙盘负责人,A09,tech.B1,调整目标或负荷，复算排序反转条件,评分变化无可核对的输入,待验证,effortpublish,TASK-tech.B4,TEST-tech.B4,r02audit

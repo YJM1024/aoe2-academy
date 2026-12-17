@@ -1,6 +1,8 @@
 # F19 战术事件筛选
 
-[复盘工作台](../V2.md) · [筛选逻辑](../../web/src/eventFilters.ts) · [筛选面板](../../web/src/EventFilterDialog.tsx) · [待查线索](review-queue.md)
+> **架构设计**　架构设计稿。实现描述仅对应历史候选，当前仓库只交付文档。 [查看说明](../imperial-code/SCOPE.md)
+
+[复盘工作台](../../archive/decisions/early/V2.md) · 筛选逻辑 · 筛选面板 · [待查线索](review-queue.md)
 
 在「比赛复盘 → 战术事件」先选玩家、输入关键词，再打开「高级筛选」。所有已填条件取交集。点击「应用筛选」更新目录。按 Esc 或取消会放弃本次修改。「重置条件」只改弹窗中的草稿，「清除高级筛选」直接恢复全部高级条件，保留玩家与搜索词。
 
@@ -23,4 +25,4 @@
 
 ## 回归检查
 
-在 `web` 目录执行 `npx vitest run src/eventFilters.test.ts` 运行[边界用例](../../web/src/eventFilters.test.ts)。执行 `npm run build` 后，以 `npm run e2e -- event-filters.spec.ts` 运行[窄侧栏与手机用例](../../web/e2e/event-filters.spec.ts)。浏览器检查使用内置演示和拦截的合成指令响应，无需导入个人录像。
+在 `web` 目录执行 `npx vitest run src/eventFilters.test.ts` 运行边界用例。执行 `npm run build` 后，以 `npm run e2e -- event-filters.spec.ts` 运行窄侧栏与手机用例。浏览器检查使用内置演示和拦截的合成指令响应，无需导入个人录像。

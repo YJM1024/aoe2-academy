@@ -1,6 +1,8 @@
 # 帝国学院 · V0.1 架构基线
 
-2026-12-15 · 本版按 [CHG-SCOPE-03](../imperial-code/SCOPE.md) 核验六项设计。[交付基准](../imperial-code/DELIVERY.md)定义最终目标，[建设总表](../../BUILD-PLAN.md)保留原始编号。本目录给出候选契约与迁移方案。[facts/1](../FACTS-V1.md) 保持原义，已有实现的实测边界见[离线分析器](../ANALYZER.md)。本版不签收任何产品能力。
+> **架构设计**　架构设计稿。实现描述仅对应历史候选，当前仓库只交付文档。 [查看说明](../imperial-code/SCOPE.md)
+
+2026-12-15 · 本版按 [现行范围](../imperial-code/SCOPE.md) 核验六项设计。[交付基准](../imperial-code/DELIVERY.md)定义最终目标，[建设总表](../../archive/decisions/early/BUILD-PLAN.md)保留原始编号。本目录给出候选契约与迁移方案。[facts/1](FACTS-V1.md) 保持原义，旧实现的实测边界见[离线分析器](../../archive/decisions/early/ANALYZER.md)。本版不签收任何产品能力。
 
 | 设计 | 要核对的问题 | 复核材料 |
 |---|---|---|
@@ -11,9 +13,9 @@
 | DES-05 | 跨模块如何回到原局，撤权、迟到与冲突时保留什么 | [关系与数据流](des-05.md)、[重演端口及隔离](des-05.md#replay) |
 | DES-06 | 实际覆盖哪些要求，有哪些漏项和失效证据 | [五个矩阵](coverage.md)、[设计验收和拒收路径](des-06.md) |
 
-从仓库根目录运行 `python3 -B docs/architecture/verify.py` 复核设计，先按 [DES-06](des-06.md) 配置两份已授权实样。独立结论由未参与编写的复核人另记于 `assurance/v0.1.md`。缺实样、缺裁决或候选变化均不能进入下一版。
+六项设计按 [DES-06](des-06.md) 复核。参见[当时的设计结论](../../archive/retrospectives/v0.1.md)。设计结论不能代替产品验证。
 
-[逐项分派与用例](assignments.md) · [版本、决策与迁移](delivery.md) · [历史实现盘点](acceptance.md)
+[逐项分派与用例](../../archive/decisions/baseline/assignments.md) · [版本、决策与迁移](../../archive/decisions/baseline/delivery.md) · [历史实现盘点](../../archive/decisions/baseline/acceptance.md)
 
 ## 领域地图
 
@@ -86,4 +88,4 @@ flowchart LR
 
 当前只处理可信本机输入。在线化前先增加租户隔离、来源许可、上传资源限制、后台任务取消、访问与删除审计。私有原件、玩家标识、语音及未脱敏提示不得进入公开样例。训练结果归用户，队伍计划按成员和教练授权。删除来源后撤销可定位至原件的派生内容，已发布结论重新核验证据数量。
 
-同一版本内部可分工。各版按 [建设顺序](../imperial-code/ROADMAP.md) 串行。仅引擎可在隔离端口用明确标识的替身验证调用方，真实重演与续演仍缺证。V2.0 交互回放、V2.1 AR 与 AI 决策复盘、V2.2 手工原创媒体分别复核。
+同一版本内部可分工。各版按 [建设顺序](../roadmap/versions.md) 串行。仅引擎可在隔离端口用明确标识的替身验证调用方，真实重演与续演仍缺证。V2.0 交互回放、V2.1 AR 与 AI 决策复盘、V2.2 手工原创媒体分别复核。

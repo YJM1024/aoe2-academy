@@ -1,0 +1,65 @@
+{
+  "baseline": "b2b610a7f87add42b95ec751cc3a47423b89944945a4e354829ee7527b7da0fd",
+  "revision": "reader/1",
+  "author": "maker",
+  "build": "demo-1",
+  "claim": "全部达标",
+  "results": [
+    {
+      "id": "F",
+      "kind": "功能",
+      "task": "按修订打开指定文本",
+      "source": "目录-F",
+      "method": "全查",
+      "total": 2,
+      "minimum": 100,
+      "observed": 2,
+      "correct": 2,
+      "status": "通过",
+      "proof": "demo-F",
+      "condition": "当前与历史修订各一份"
+    },
+    {
+      "id": "C",
+      "kind": "内容",
+      "task": "找全草稿与生效件",
+      "source": "目录-C",
+      "method": "全查",
+      "total": 4,
+      "minimum": 100,
+      "observed": 4,
+      "correct": 4,
+      "status": "通过",
+      "proof": "demo-C",
+      "condition": "两个版本各含草稿与生效件"
+    },
+    {
+      "id": "Q",
+      "kind": "质量",
+      "task": "无颜色提示时区分状态",
+      "source": "目录-Q",
+      "method": "专业评审",
+      "total": 4,
+      "minimum": 100,
+      "observed": 4,
+      "correct": 4,
+      "status": "通过",
+      "proof": "demo-Q",
+      "condition": "去除颜色显示四份文件"
+    },
+    {
+      "id": "O",
+      "kind": "结果",
+      "task": "读者不经提示选出生效件",
+      "source": "目录-O",
+      "method": "用户抽样",
+      "total": 20,
+      "minimum": 90,
+      "observed": 20,
+      "correct": 20,
+      "status": "通过",
+      "proof": "demo-O",
+      "condition": "首用者独立完成，不给提示"
+    }
+  ]
+}

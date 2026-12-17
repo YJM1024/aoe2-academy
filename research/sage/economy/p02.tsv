@@ -1,0 +1,142 @@
+id	status	reason	evidence	next
+F09.01.a	A	49048令、159948事件、1853锚。timeline 逐行核时序与相邻世界时差，clock 同局事件和实体创建锚点。TestClock 拒绝中段漂移、异主、单位错和重复。	specs/003-p02-match/acceptance.md F09.01.a，outputs/p02-accept/r4/verified.jsonl	保持轨内原序，跨轨同刻不判先后。
+F09.01.b	A	49048令、159948事件、1853锚。timeline 逐行核时序与相邻世界时差，clock 同局事件和实体创建锚点。TestClock 拒绝中段漂移、异主、单位错和重复。	specs/003-p02-match/acceptance.md F09.01.b，outputs/p02-accept/r4/verified.jsonl	保持轨内原序，跨轨同刻不判先后。
+F09.02.a	A	按席位、设施、科技顺序复核41次开研，40次完成与升代一致，00827行56513仅开研。	economy/review.json ages，economy/README.md 研究与时代、作者 ids.ts 472/507	以01120行644、960复查，保持点击与完成分列。
+F09.02.b	A	80阶段、40次升代。phases 各席独立时界，升级观测前后时刻与原始行对照。	specs/003-p02-match/acceptance.md F09.02.b，outputs/p02-accept/r4/verified.jsonl	区分阶段端点和事件时刻。
+F09.03.a	A	36514个人窗、9字段。samples 全量人口与资源、comparison 共同积分。TestEconomy 单方尾段不得延长共同窗口。	specs/003-p02-match/acceptance.md F09.03.a，outputs/p02-accept/r4/verified.jsonl	均值仅按相邻有效读数左值估计，库存不代交付。
+F09.03.b	A	36514个人窗、9字段。samples 全量人口与资源、comparison 共同积分。TestEconomy 单方尾段不得延长共同窗口。	specs/003-p02-match/acceptance.md F09.03.b，outputs/p02-accept/r4/verified.jsonl	均值仅按相邻有效读数左值估计，库存不代交付。
+F09.03.c	B	41481条接触可分区，但两区存在共享损失428个，接触跨度不能直接量持续投入。	outputs/p02-accept/r4/verified.jsonl contacts、shared	用同代到场轨逐线去重，逐段标出看不全的席位。
+F09.04.a	E	同类连续设施观测60111对仅证端点，降低800次不能证明产出何时停复。	economy/summary.json production	补逐件产出、停复信号及完整观测区间。
+F09.04.b	B	升级研究覆盖5881人窗，时代边界可核，仍需跨边界比较生产和投入。	economy/summary.json age_states	按40次完成作锚，预先规定持续窗并保留尾段截断。
+F10.01.a	A	36514个人窗、9字段。economy 九字段按席对原行、实际首末差与左端积分。断档单列，首末差仅为观测净变。	specs/003-p02-match/acceptance.md F10.01.a，outputs/p02-accept/r4/verified.jsonl	均值仅按相邻有效读数左值估计，库存不代交付。
+F10.01.b	A	36514个人窗、9字段。economy 九字段按席对原行、实际首末差与左端积分。断档单列，首末差仅为观测净变。	specs/003-p02-match/acceptance.md F10.01.b，outputs/p02-accept/r4/verified.jsonl	均值仅按相邻有效读数左值估计，库存不代交付。
+F10.01.c	D	四项累计均单调，但42个卖货窗金累计全部覆盖卖金，未经校正不能报纯采集。	economy/summary.json sales	去掉卖金，独核退款、被动收入和采集计数定义。
+F10.01.d	B	141笔交易可拆成66卖75买，其他流入缺明确归因，可按判据保留未知。	economy/summary.json market	输出交易原行及符号，与库存对账后单列未归因。
+F10.01.e	B	黄金交易97窗从52窗闭合改善到92窗，仍有5窗负差。	economy/summary.json gold_trade、summary.json sales	扩展到逐资源期初期末，原型成本与实际支出分开。
+F10.01.f	D	201353个矿工观测同时有目标掉量、携带增加且动作5，端点在采和全资源动作含义待核。	economy/review.json mine	核动作类型和状态字典，再按席位、代次、资源列名单。
+F10.01.g	B	村民1235986条可按同代追踪携带和作业目标，派令与换工须分开。	economy/各局.json actions、summary.json join_check	校准动作后按前后资源去重人员，同资源复工不计。
+F10.01.h	E	村民38276窗无动作，离散读数不含整段连续工作证明。	economy/summary.json join_check	追加作业启停或完整动作区间，按代次裁剪。
+F10.01.i	E	1012759个携带正数的村民窗不能折成有效人时。	economy/summary.json join_check	补逐人工时覆盖与同期时长，零覆盖返回未知。
+F10.01.j	D	食物36494个观测差中9084次正增量，可算累计变化率，缺交付口径。	economy/summary.json food	验计数连续性和排除项，含有效零值按实际分钟折算。
+F10.01.k	E	木材9762个携带重置窗仅8526个金额相符，缺人到交付批次的凭证。	economy/summary.json wood	补同批工人、携带来源、入账和实际工时。
+F10.01.l	E	634个食物累计增加窗库存不增，缺同时成立的失点、工时和归属交付链。	economy/summary.json food	分开列库存与累计变化，补采集点分配和停复工轨。
+F10.01.m	B	四资源各36494个差值齐全，可核独立字段覆盖，交付语义另待核。	economy/summary.json food	逐字段用真实毫秒合并有效区间，验证金缺而木不缺。
+F10.01.n	A	36514个人窗、9字段。economy 九字段按席对原行、实际首末差与左端积分。断档单列，首末差仅为观测净变。	specs/003-p02-match/acceptance.md F10.01.n，outputs/p02-accept/r4/verified.jsonl	均值仅按相邻有效读数左值估计，库存不代交付。
+F10.02.a	D	可见供给减人口34829窗相等，02818匈奴席1另多2000，未证硬上限。	economy/summary.json population	按构建核人口硬限、文明和房屋逐时生效规则。
+F10.02.b	B	633窗余量零、40窗负数可夹定候选触顶与恢复，未逐段核边界。	economy/summary.json population	限已核容量的席位列相邻边界，另查独立队列信号。
+F10.03.a	A	01120每页3点、36514人窗。库存与面积曲线逐点核变化双端、误差与省点数。01120 三点分页后合并核全量一致。	specs/003-p02-match/acceptance.md F10.03.a，outputs/p02-accept/r4/verified.jsonl	复核限已验库存及面积曲线，不能外推所有实体。
+F10.03.b	A	01120每页3点、36514人窗。库存与面积曲线逐点核变化双端、误差与省点数。01120 三点分页后合并核全量一致。	specs/003-p02-match/acceptance.md F10.03.b，outputs/p02-accept/r4/verified.jsonl	复核限已验库存及面积曲线，不能外推所有实体。
+F10.04.a	D	673个非正余量窗含9个无排队窗；非正样本占比不可当时长占比。	economy/summary.json population	核上限规则与变化事件，分段去重并保留无队列触顶。
+F10.04.b	E	199个非正余量训练队首窗中46个仍有训练动作，缺人口阻因。	economy/summary.json stall	补明确阻塞原因与解锁，区分空队和缺轨。
+F10.04.c	B	双端余量非正的40个训练对仍全有进度，可给保守界但缺实际阻塞根因。	economy/summary.json production	分算触顶及阻塞必然时长和可能时长，断档只入上界。
+F11.01.a	E	2451条批量排队命令能定位意图，未见逐命令接受拒收和入队时戳。	economy/summary.json commands	补命令回执与任务键，队列首见只作上界。
+F11.01.b	B	255个开研事件均能联到当前研究动作，训练61627窗可核动作，尚未逐设施分实例。	economy/summary.json tech_events	依开工反馈与前后读数核启动，不把队首等同生产。
+F11.01.c	E	2223个出生观测中726个多候选、4个无候选，缺任务终点与产物绑定。	economy/summary.json normalized_birth	补设施任务与出生ID及目的地的关联后核首达。
+F11.02.a	C	旧证据为额外00123对象5386。十局85次确证取消最短1027毫秒，未见Transient与同主施工开工配对。	specs/003-p02-match/acceptance.md F11.02.a，outputs/p02-accept/r4/verified.jsonl，economy/review.json transient、cancel_durations	保留旧819毫秒正例，十局分母不纳入额外录像。
+F11.02.b	A	85个取消令后移除实例。十局同代取消和移除可回查，00123去指令反例另列。	specs/003-p02-match/acceptance.md F11.02.b，outputs/p02-accept/r4/verified.jsonl	仅认同代、有取消令且随后移除的实例。
+F11.02.c	A	1715完成、85取消、96未决。production.instances 同代工期按开工、完工原时差复算，未决独列。	specs/003-p02-match/acceptance.md F11.02.c，outputs/p02-accept/r4/verified.jsonl	保留原分母限定，复查多主对象过度剔除。
+F11.02.d	A	1715完成、85取消、96未决。施工取消口径限同代取消令后移除。分母只含完工和该类取消，零分母无率。	specs/003-p02-match/acceptance.md F11.02.d，outputs/p02-accept/r4/verified.jsonl	保留原分母限定，复查多主对象过度剔除。
+F11.03.a	E	24630个多件队列窗没有持久队项键，重排与同类替代可能同形。	economy/summary.json queue	需要逐项插入、撤销与重排记录。
+F11.03.b	B	255项科技可重放242完成7取消6未决，原结果漏00827设施9616的两次完成，训练终止也需另核。	economy/review.json diff	按时刻切归属，复查26343→28606与35935→37136。
+F11.03.c	E	40次升级完成至新读数差0至988毫秒，不含独立的科技首个生效时戳。	economy/summary.json ages	补构建规则及属性或可用性变化凭证。
+F11.04.a	E	398个训练队首无动作窗中245窗仍有正余量，无法直接分闲置和受阻。	economy/summary.json stall	补设施可用条件和受阻反馈。
+F11.04.b	B	255次研究能配249个终点，可算已证运行段；训练连续期与可生产分母未复验。	economy/review.json tech_end	限同主同代有证区间，未决、队列等待与断档剔除。
+F11.04.c	D	队列非空75848设施窗，空队未必可生产，缺版本可用条件。	economy/summary.json queue	校验完工、停用和生产资格，再对空闲段计时。
+F11.04.d	E	153窗同时余量非正且无训练动作，仍未给出阻因或停复时界。	economy/summary.json stall	需要明确受阻及解锁记录。
+F11.04.e	B	60111个相邻训练对可划证据窗，尚未在每个设施核四类区间守恒。	economy/summary.json production	对确证时段求并集，所有无充分判据的时段列缺测。
+F11.04.f	B	1493个单候选出生可供复核，不能由候选数证明各设施首产。	economy/summary.json normalized_birth	联任务终止与产物反馈，前史缺口只报首见。
+F11.04.g	B	45203个正进度地基窗有45187个原型阈值，仍需在连续实例内取首次跨越。	economy/summary.json join_check	以动工、完工及重置分段，检验首样已达的上界。
+F13.01.a	A	41481接触反馈。spatial.contacts 逐行核伤害和死亡反馈。TestSpatialGenerations 核区外观测切段，片段不证明连续投入。	specs/003-p02-match/acceptance.md F13.01.a，outputs/p02-accept/r4/verified.jsonl	接触与末见只限定观察范围。
+F13.01.b	A	41481接触反馈。spatial.contacts 逐行核伤害和死亡反馈。TestSpatialGenerations 核区外观测切段，片段不证明连续投入。	specs/003-p02-match/acceptance.md F13.01.b，outputs/p02-accept/r4/verified.jsonl	接触与末见只限定观察范围。
+F13.02.a	A	982个损失、428个共享。losses 仅核同代死亡通知和 died 配对的玩家对象数，跨区并集去重。未知价值不折算。	specs/003-p02-match/acceptance.md F13.02.a，outputs/p02-accept/r4/verified.jsonl	按同代对象计数，不推断价值或击杀者。
+F13.02.b	A	982个损失、428个共享。losses 仅核同代死亡通知和 died 配对的玩家对象数，跨区并集去重。未知价值不折算。	specs/003-p02-match/acceptance.md F13.02.b，outputs/p02-accept/r4/verified.jsonl	按同代对象计数，不推断价值或击杀者。
+F13.03.a	B	同目标聚集3589桶；异地时差可算但需另证对应应答，近时令很多。	spatial/README.md 武器，spatial/totals.txt	确定两处目标、主体和后续反馈后双向定位。
+F13.03.b	A	2470条两线关联。links 全量按起止时间复算交叠和时差，仅指反馈跨度。	specs/003-p02-match/acceptance.md F13.03.b，outputs/p02-accept/r4/verified.jsonl	限于起止差与交叠，不外推响应关系。
+F13.04.a	A	41481接触反馈。segments 的离场依据逐行回查所属、容器、移除与末见。仅有容器 ID 时类型未知，后续不足时保留未知。	specs/003-p02-match/acceptance.md F13.04.a，outputs/p02-accept/r4/verified.jsonl	接触与末见只限定观察范围。
+F13.04.b	A	982个损失、428个共享。losses 仅核同代死亡通知和 died 配对的玩家对象数，跨区并集去重。未知价值不折算。	specs/003-p02-match/acceptance.md F13.04.b，outputs/p02-accept/r4/verified.jsonl	按同代对象计数，不推断价值或击杀者。
+F14.01.a	A	809073视野变化、35223记忆。sight 全序列核旧坐标、年龄，抽原实体和掩码行。TestSpatialMask 核冲突和失视。	specs/003-p02-match/acceptance.md F14.01.a，outputs/p02-accept/r4/verified.jsonl	保留掩码与末见冲突，不据格亮推断玩家所见。
+F14.01.b	A	809073视野变化、35223记忆。sight 全序列核旧坐标、年龄，抽原实体和掩码行。TestSpatialMask 核冲突和失视。	specs/003-p02-match/acceptance.md F14.01.b，outputs/p02-accept/r4/verified.jsonl	保留掩码与末见冲突，不据格亮推断玩家所见。
+F14.01.c	A	73068区域时点。coverage 各席两区逐时刻复算当前格及首次可见并集下界，facts 缺轨不报零。	specs/003-p02-match/acceptance.md F14.01.c，outputs/p02-accept/r4/verified.jsonl	探索只给采样并集下界。
+F14.01.d	A	73068区域时点。coverage 各席两区逐时刻复算当前格及首次可见并集下界，facts 缺轨不报零。	specs/003-p02-match/acceptance.md F14.01.d，outputs/p02-accept/r4/verified.jsonl	探索只给采样并集下界。
+F14.02.a	D	263044800个格时能还原地表，但4655337个与初图不同，缺单位通行规则。	spatial/README.md 地形，spatial/totals.txt	按版本补地形许可、碰撞、门墙有效期后重算。
+F14.02.b	D	32829次正射程命中中17908次中心距超射程，静态圆不足。	spatial/README.md 武器，spatial/totals.txt	补攻击资格、冷却、碰撞半径及可达时刻。
+F14.03.a	E	能证在场和活动，38785次敌对伤害未给出对方无法通行的证据。	spatial/README.md 地形，spatial/totals.txt	补受限行为、可绕行规则及反证。
+F14.03.b	E	18267个视野帧不能给出真实控制开始与解除。	spatial/README.md 地形，spatial/totals.txt	先取有受限证据的连续时段，再分别统计控制与缺口。
+F14.04.a	B	矿量下降末点仅4961次格亮且末见新鲜，另58779次均否，须分视角。	spatial/README.md 矿点，spatial/totals.txt	对01120矿3528核最后双证时刻，隐藏期间保持旧值。
+F14.04.b	D	已核623个初始矿点和资源余量，停采与替代点可达性仍缺规则。	spatial/README.md 矿点，spatial/totals.txt	对齐工人目标、停复与替代路线。
+F15.01.a	A	49048令、3767疑似重复、80阶段。timeline 保留所有发令，复核疑似重复行与同对象。phases 逐段原始数、可核分钟数和峰值对照。	specs/003-p02-match/acceptance.md F15.01.a，outputs/p02-accept/r4/verified.jsonl	保留所有点击，疑似重复不等于网络重复包。
+F15.01.b	A	1916次目标切换。task_switches 逐条核发令、同主前后实体与独立目标读数。未核完成和收益。	specs/003-p02-match/acceptance.md F15.01.b，outputs/p02-accept/r4/verified.jsonl	限命令及前后实际目标，不当作已完成。
+F15.02.a	A	49048令、3767疑似重复、80阶段。timeline 保留所有发令，复核疑似重复行与同对象。phases 逐段原始数、可核分钟数和峰值对照。	specs/003-p02-match/acceptance.md F15.02.a，outputs/p02-accept/r4/verified.jsonl	保留所有点击，疑似重复不等于网络重复包。
+F15.02.b	A	49048令、3767疑似重复、80阶段。逐段列同窗口实际目标切换、疑似重复与峰值。原始点击和有效切换分开，不推断效率。	specs/003-p02-match/acceptance.md F15.02.b，outputs/p02-accept/r4/verified.jsonl	保留所有点击，疑似重复不等于网络重复包。
+F16.01.a	B	各席40次升级可作为阶段锚，逐线实际投入和产能尚未归入同一窗口。	economy/summary.json age_states	分席切段后联施工、训练和交战，不强制同步。
+F16.02.a	B	59311对训练进度增加可作投入代理，尚未验证其代表产能比例。	economy/summary.json production	逐线核投入分母和持续性，区间内变化只给边界。
+D3.02	B	旧验撤列用构造数据。实局55次同代两席转属可核切段，仍须逐例验证断开与恢复输出。	specs/003-p02-match/acceptance.md D3.02，outputs/p02-accept/r4/verified.jsonl，spatial/README.md 转属	对55次转属检查错误跨接及恢复行。
+D3.03	A	80阶段、40次升代。phases 各席独立时界，升级观测前后时刻与原始行对照。	specs/003-p02-match/acceptance.md D3.03，outputs/p02-accept/r4/verified.jsonl	区分阶段端点和事件时刻。
+I5.02	A	49048令、159948事件、1853锚。timeline 逐行核时序与相邻世界时差，clock 同局事件和实体创建锚点。TestClock 拒绝中段漂移、异主、单位错和重复。	specs/003-p02-match/acceptance.md I5.02，outputs/p02-accept/r4/verified.jsonl	保持轨内原序，跨轨同刻不判先后。
+I5.03	A	49048令、159948事件、1853锚。timeline 逐行核时序与相邻世界时差，clock 同局事件和实体创建锚点。TestClock 拒绝中段漂移、异主、单位错和重复。	specs/003-p02-match/acceptance.md I5.03，outputs/p02-accept/r4/verified.jsonl	保持轨内原序，跨轨同刻不判先后。
+D2.01	A	十局11352条Transient保留生灭两端，原验另核00123短命施工。	specs/003-p02-match/acceptance.md D2.01，outputs/p02-accept/r4/verified.jsonl，spatial/README.md 身份	区分一般短命对象与特定施工案例。
+D2.02	A	85个取消令后移除实例。十局同代取消和移除可回查，00123去指令反例另列。	specs/003-p02-match/acceptance.md D2.02，outputs/p02-accept/r4/verified.jsonl	仅认同代、有取消令且随后移除的实例。
+D6.01	A	809073视野变化、35223记忆。sight 全序列核旧坐标、年龄，抽原实体和掩码行。TestSpatialMask 核冲突和失视。	specs/003-p02-match/acceptance.md D6.01，outputs/p02-accept/r4/verified.jsonl	保留掩码与末见冲突，不据格亮推断玩家所见。
+D6.02	A	809073视野变化、35223记忆。sight 全序列核旧坐标、年龄，抽原实体和掩码行。TestSpatialMask 核冲突和失视。	specs/003-p02-match/acceptance.md D6.02，outputs/p02-accept/r4/verified.jsonl	保留掩码与末见冲突，不据格亮推断玩家所见。
+D4.01.b	C	旧证据为额外00123对象5386。十局85次确证取消最短1027毫秒，未见Transient与同主施工开工配对。	specs/003-p02-match/acceptance.md D4.01.b，outputs/p02-accept/r4/verified.jsonl，economy/review.json transient、cancel_durations	保留旧819毫秒正例，十局分母不纳入额外录像。
+D4.02.a	A	01120每页3点、36514人窗。库存与面积曲线逐点核变化双端、误差与省点数。01120 三点分页后合并核全量一致。	specs/003-p02-match/acceptance.md D4.02.a，outputs/p02-accept/r4/verified.jsonl	复核限已验库存及面积曲线，不能外推所有实体。
+D4.02.b	A	01120每页3点、36514人窗。库存与面积曲线逐点核变化双端、误差与省点数。01120 三点分页后合并核全量一致。	specs/003-p02-match/acceptance.md D4.02.b，outputs/p02-accept/r4/verified.jsonl	复核限已验库存及面积曲线，不能外推所有实体。
+D4.03.a	A	01120每页3点、36514人窗。库存与面积曲线逐点核变化双端、误差与省点数。01120 三点分页后合并核全量一致。	specs/003-p02-match/acceptance.md D4.03.a，outputs/p02-accept/r4/verified.jsonl	复核限已验库存及面积曲线，不能外推所有实体。
+D4.03.b	A	01120每页3点、36514人窗。库存与面积曲线逐点核变化双端、误差与省点数。01120 三点分页后合并核全量一致。	specs/003-p02-match/acceptance.md D4.03.b，outputs/p02-accept/r4/verified.jsonl	复核限已验库存及面积曲线，不能外推所有实体。
+M1.01.a	A	36514个人窗、9字段。economy 九字段按席对原行、实际首末差与左端积分。断档单列，首末差仅为观测净变。	specs/003-p02-match/acceptance.md M1.01.a，outputs/p02-accept/r4/verified.jsonl	均值仅按相邻有效读数左值估计，库存不代交付。
+M1.01.b	D	卖货42窗有28窗金累计增量恰等于卖金，累计不符合纯开采口径。	economy/summary.json sales	验资源分项定义，排除交易及转入后复核交付。
+M1.01.c	B	141笔市场事件可还原收付双向，其他转账和退款缺同级证据。	economy/summary.json market	逐原行排序去重，非交易残余只列未归因。
+M1.01.d	E	201353个矿工相邻观测有增减双证，仍缺期间行走和停工边界。	economy/review.json mine	补完整动作时轴后按代次并集去重。
+M1.01.e	D	201353个矿量下降且携带增加的连续目标对均为动作5，需核其状态枚举与其他资源。	economy/review.json mine	对单时点按作业反馈分类，移动与命令排除。
+M1.01.f	E	金3986个重置窗仅2831个金额一致，未能据此分配每批工时。	economy/summary.json gold	跨窗保留携带批次和人员，零分母不报效率。
+M1.01.g	B	每资源独立36494个有效差分可核，交付覆盖仍受累计字段含义约束。	economy/summary.json stone	分资源独立合并有效时段和缺口，交叉删列复验。
+M1.01.h	A	36514个人窗、9字段。economy 九字段按席对原行、实际首末差与左端积分。断档单列，首末差仅为观测净变。	specs/003-p02-match/acceptance.md M1.01.h，outputs/p02-accept/r4/verified.jsonl	均值仅按相邻有效读数左值估计，库存不代交付。
+M1.01.i	B	黄金校正交易后仍有5窗未平，差额尚未分配到已知生产支出。	economy/summary.json gold_trade、summary.json sales	逐资源复算期初加收支减期末，保留未知。
+M1.01.j	A	36514个人窗、9字段。economy 九字段按席对原行、实际首末差与左端积分。断档单列，首末差仅为观测净变。	specs/003-p02-match/acceptance.md M1.01.j，outputs/p02-accept/r4/verified.jsonl	均值仅按相邻有效读数左值估计，库存不代交付。
+M1.01.k	B	236815个矿工指向记录可据同代前后目标核换工，停顿复工需另去重。	economy/review.json mine	建立按资源的作业段，核跨资源切换与同资源恢复。
+M1.01.l	E	共1235986个村民观测，玩家采样时长无法代替持续作业时长。	economy/summary.json join_check	补工时和同期完整作业覆盖再除。
+M1.01.m	D	木材累计11167次增长，包含零增量时段的分钟率可算但纯交付定义未验。	economy/summary.json wood	核口径和断档，按完整时段分钟数折算。
+M1.01.n	E	木库存未增而累计增有738次，仍缺失点时刻与同批交付、人时关联。	economy/summary.json wood	联动有效窗口，缺归因时仅报告各自变化。
+M1.02.a	D	已用容量36514窗全等，军民两栏相加仅35258窗相等，匈奴偏置另存。	economy/summary.json population	采用已用总量并逐版本核真实上限再扣减。
+M1.02.b	E	245个余量为正的无训练动作队首窗表明缺动作不唯一指向人口。	economy/summary.json stall	补阻因和实际解除记录，排除未核时段。
+M1.02.c	D	633窗为零40窗负，无队列仍可能触顶；缺有效硬限，阻塞更缺原因。	economy/summary.json population	分别按容量变化与真实阻因限定时长。
+M1.02.d	B	40对双端余量非正仍有进度，现有端点足以保守界定可能区间。	economy/summary.json production	双端相同不补满，阻因未知只给上下界。
+M2.01.a	E	1350条建造令与1896个动工事件粒度不同，未见逐令接受凭证。	economy/summary.json commands	补受理ID再联施工与终止，命令单独保留。
+M2.01.b	A	1715完成、85取消、96未决。production.instances 同代工期按开工、完工原时差复算，未决独列。	specs/003-p02-match/acceptance.md M2.01.b，outputs/p02-accept/r4/verified.jsonl	保留原分母限定，复查多主对象过度剔除。
+M2.01.c	A	1715完成、85取消、96未决。施工取消口径限同代取消令后移除。分母只含完工和该类取消，零分母无率。	specs/003-p02-match/acceptance.md M2.01.c，outputs/p02-accept/r4/verified.jsonl	保留原分母限定，复查多主对象过度剔除。
+M2.02.a	E	同型相邻任务降低800次，缺逐件键时无法区分重置和同类替换。	economy/summary.json production	补实例序号、插入删除反馈和开工记录。
+M2.02.b	E	40次完成中有8次末条同科技点击晚于开研，同时缺独立效果应用事件。	economy/summary.json ages	验命令关联和构建效果表，分段核生效。
+M2.02.c	B	249个开研终止对能算部分实证工作时长，但可生产分母仍待限定。	economy/review.json tech_end	仅按有资格时段交集核利用率并另列缺时。
+M2.02.d	E	2223个出生记录含726个多解，缺实际生产者与任务逐件绑定。	economy/summary.json normalized_birth	需出生对象、设施代次和队项共同回执。
+M2.02.e	B	2200次完工中1820次窗末进度已达阈值，离散首达还需实例分段。	economy/summary.json build	以最后未达及首次达标夹界，重置另起。
+M2.02.f	B	非空队列400个无动作窗须列未知，不能仅由队列推断闲置或阻塞。	economy/summary.json queue	每设施按可证段互斥归类，余段归缺测后核和。
+M2.02.g	B	前窗归一化后1493次出生仅一个设施候选，仍需独立完成反馈。	economy/summary.json normalized_birth	先验证产物与设施绑定，再查首个实证任务。
+M3.01	A	36514个人窗的最高已完成时代与玩家栏全部相等，40次改变均落在对应完成事件后首窗。	economy/summary.json age_states，economy/README.md 研究与时代、作者 ids.ts 472/507	以各席101至103事件核时界，00827末项未完成不升级。
+M3.02.a	B	8820个接触桶可定位局部活动，持续趋势与短暂反转尚未比较。	spatial/README.md 武器，spatial/totals.txt	同代到场、投入与接触按分线前后窗复核。
+M3.02.b	B	75448个有训练或研究动作的设施窗可与资源对时，缺分线产能及兵力口径。	economy/summary.json queue	同期按到场轨取交集，异步时保留误差。
+M3.03.a	B	40次真实升代能重建逐席边界，仍须逐线区分空档与末段截断。	economy/summary.json ages	枚举每条线从首见到末见的可核段和缺口。
+M4.01.a	A	41481接触反馈。spatial.contacts 逐行核伤害和死亡反馈。TestSpatialGenerations 核区外观测切段，片段不证明连续投入。	specs/003-p02-match/acceptance.md M4.01.a，outputs/p02-accept/r4/verified.jsonl	接触与末见只限定观察范围。
+M4.01.b	B	32136条驻留对象可联容器，1364个移动容器乘员窗全为冲车，另有55次转属。	spatial/README.md 运输，spatial/totals.txt	按兵种与编组核到场，冲车乘员与换主分列。
+M4.02.a	B	41次转属对上僧侣转换，余14次不能推定死亡或转换，982个旧配对只覆盖一部分。	spatial/README.md 转属，spatial/totals.txt，outputs/p02-accept/r4/verified.jsonl	按对象寿命和归属段分清死亡、移除及换主。
+M4.02.b	C	428个跨区损失已去重，但十局全部为两席对抗，没有队友共同贡献正例。	spatial/README.md 队伍，spatial/totals.txt，outputs/p02-accept/r4/verified.jsonl	增同队多席含共享损失的录像再验归因。
+M5.01.a	A	809073视野变化、35223记忆。sight 全序列核旧坐标、年龄，抽原实体和掩码行。TestSpatialMask 核冲突和失视。	specs/003-p02-match/acceptance.md M5.01.a，outputs/p02-accept/r4/verified.jsonl	保留掩码与末见冲突，不据格亮推断玩家所见。
+M5.01.b	A	809073视野变化、35223记忆。sight 全序列核旧坐标、年龄，抽原实体和掩码行。TestSpatialMask 核冲突和失视。	specs/003-p02-match/acceptance.md M5.01.b，outputs/p02-accept/r4/verified.jsonl	保留掩码与末见冲突，不据格亮推断玩家所见。
+M5.01.c	A	73068区域时点。coverage 各席两区逐时刻复算当前格及首次可见并集下界，facts 缺轨不报零。	specs/003-p02-match/acceptance.md M5.01.c，outputs/p02-accept/r4/verified.jsonl	探索只给采样并集下界。
+M5.01.e	A	73068区域时点。coverage 各席两区逐时刻复算当前格及首次可见并集下界，facts 缺轨不报零。	specs/003-p02-match/acceptance.md M5.01.e，outputs/p02-accept/r4/verified.jsonl	探索只给采样并集下界。
+M5.02	D	144000个局内格和动态地表已见，缺通行规则与障碍有效期。	spatial/README.md 地形，spatial/totals.txt	按单位、时刻和门墙条件核替代路径。
+M5.03	D	18067行射程与初值不同，冷却和目标资格未由当前范围给出。	spatial/README.md 武器，spatial/totals.txt	依构建核武器类别、冷却及可达时界。
+M5.04	E	38785条敌对伤害可证接触，未见对手不能绕行的直接证据。	spatial/README.md 武器，spatial/totals.txt	补受限轨与备选路径，撤证后只留威胁。
+M5.05.a	B	229031个连续目标对有矿量下降，其中201353个有同矿携带增长，尚需分点去重。	economy/review.json mine	用同代矿点实测余量与工人目标逐窗重建，不累加多人共享减量。
+M5.05.b	B	236815个矿工指向样本可找候选停采，目标保持不保证持续工作。	economy/review.json mine	结合矿量、同代工人和恢复时刻核真实停复区间。
+M5.05.c	D	249个石矿与374个金矿可查剩余量，独立退路取决于动态通行和瓶颈。	spatial/README.md 矿点，spatial/totals.txt	补规则后验证共用唯一通道反例。
+M5.06	E	18267个视野时点不含控制权交接与受限的连续凭证。	spatial/README.md 地形，spatial/totals.txt	补控制成立和解除条件，未知空档不补切换。
+M6.01.a	E	49048条命令的sequence全部为空，按毫秒合并会丢10390行，不能复原协议包。	schema/profile.csv commands.sequence	补原始包序及签发者映射再算每分钟。
+M6.01.b	A	1916次目标切换。task_switches 逐条核发令、同主前后实体与独立目标读数。未核完成和收益。	specs/003-p02-match/acceptance.md M6.01.b，outputs/p02-accept/r4/verified.jsonl	限命令及前后实际目标，不当作已完成。
+M6.02.a	B	1881个有完整前后窗的首见对象能枚举候选机会，仍需资格约束及跨段任务去重。	spatial/README.md 武器，spatial/totals.txt	逐阶段联任务重叠和可响应条件并验证分母。
+M6.02.b	E	首见前5秒1857例有命令、后5秒1853例，缺可靠信号收取与回岗绑定。	spatial/README.md 武器，spatial/totals.txt	补收讯、对应任务和返回原岗的逐次反馈。
+T1.04.a	B	科技255次开始可区分完成、取消及未决，但已发未执行与尚待执行需另查。	economy/review.json diff	修复两项漏配，按命令、动作、终止三轨核实。
+T6.01.a	C	十局仅1条flare，均无盟友，且未见接收记录，不能重放同队接力。	spatial/README.md 队伍，spatial/totals.txt	换用有发收凭据的多人局，核请求到共同作用。
+V1.01	A	01120双席原行。TestLinkArchive 按材料、原序、代次冷开定位两席原行，错代及错局拒绝。另核 00123 事件及命令重开一致。	specs/003-p02-match/acceptance.md V1.01，outputs/p02-accept/r4/verified.jsonl	按原序和代次重开，保留错局错代拒收。
+V6.01.a	E	11张表没有同席摄像机轨，实体和世界时间对齐不能还原镜头。	schema/descriptor.csv	补同局镜头轨并核正查、逆查、空选。
+V6.01.b	F	809073条既有视野变化可重放，未核真实切席、悬停、撤权并发交互。	spatial/README.md 视角，spatial/totals.txt，outputs/p02-accept/r4/verified.jsonl	在实际授权产品中交错切席与旧请求返回。
+V6.02	B	首见后仅96例直接指令引用目标，时差可量但缺响应与原线对应关系。	spatial/README.md 武器，spatial/totals.txt	固定行动主体、两区与观察者，双向跳查并标假设。
