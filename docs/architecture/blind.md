@@ -1,20 +1,15 @@
 # 从整局时间轴独立抽窗
 
-[离线分析](../V1.md) · [待查队列](review-queue.md) · [抽窗实现](../../internal/engine/blind.go) · [核对表](acceptance.md)
+> **架构设计**　架构设计稿。实现描述仅对应历史候选，当前仓库只交付文档。 [查看说明](../imperial-code/SCOPE.md)
+
+[离线分析](../../archive/decisions/early/V1.md) · [待查队列](review-queue.md) · 抽窗实现 · [核对表](../../archive/decisions/baseline/acceptance.md)
 
 **用途**　检查一个指定玩家的一类可观测现象，找出程序没有报告、复核者却看见了的窗口，反向检查程序独报。待查队列从算法已经提取的对象出发，本命令从已保存的比赛时钟和原始事实出发，保留完全没有指令的时段。解析之前的漏读仍需另找同局参照。
 
 ## 使用步骤
 
-1. 先在本地约定检查问题、选手、整局留出名单、种子、样本数、窗口大小和上下文。把这些参数、解析器与规则版本和代码提交号存入试验记录。测试局不用于修规则。下列命令以普通录像的一方建造指令为例，使用 [导入](../ANALYZER.md) 返回的比赛 ID。文件包含真实对局细节，只保存在获准访问的本地目录。
+1. 先在本地约定检查问题、选手、整局留出名单、种子、样本数、窗口大小和上下文。把这些参数、解析器与规则版本和代码提交号存入试验记录。测试局不用于修规则。下列命令以普通录像的一方建造指令为例，使用 [导入](../../archive/decisions/early/ANALYZER.md) 返回的比赛 ID。文件包含真实对局细节，只保存在获准访问的本地目录。
 2. 由保管人运行下列命令。复核者只看问题、规则说明和 `windows.json`。不展示程序报告、待查队列、胜负摘要或此前的标注。标注包不含比赛 ID、种子和模型结论，时间、事件、实体和位置仍可能识别对局，不能视作匿名数据。
-
-```sh
-umask 077
-go build -o outputs/academy ./cmd/academy
-outputs/academy blind -match "$ID" -seed round-a -kind build_order -side 1 \
-  -count 8 -window-ms 30000 -pad 5000 > outputs/windows.json
-```
 
 3. 每个窗口只回答该现象是否在核心区间 `Start` 到 `End` 内**开始**。前后文 `From` 至 `To` 只辅助判断。四个时间都是含端点的游戏毫秒。答案用 UTF-8 CSV，每个抽中窗口一行。表头如下，packet 原样填写 JSON 顶层 Packet，start_ms 使用 Start，verdict 取 yes、no 或 unknown，reason 写明原行、时间或无法判断的原因。有逗号时用双引号。空窗、缺轨、前因超出上下文时先核查范围，证据不足用 unknown，不能直接计为无。可另记未在本次问题中出现的新现象。
 
@@ -23,11 +18,6 @@ packet,start_ms,verdict,reason
 ```
 
 4. 保管人先封存标注，再按同一组参数加 `-labels`。指令按原始事实重新计算该局的确定性报告，逐窗列出程序候选编号与独立判断。两位复核者各留一份答案，有差异要保留原意见再仲裁。程序目前不验证人员身份、事前封存或独立性。
-
-```sh
-outputs/academy blind -match "$ID" -seed round-a -kind build_order -side 1 \
-  -count 8 -window-ms 30000 -pad 5000 -labels outputs/answers.csv > outputs/comparison.json
-```
 
 ## 当前问题与判读
 
@@ -39,7 +29,7 @@ outputs/academy blind -match "$ID" -seed round-a -kind build_order -side 1 \
 | 已有状态 | military_drop | 相邻可比观测军事人口下降至少 3，按前一帧归窗，不推断阵亡原因 |
 | 已有状态 | wood_low、maxpop_zero | 木材非负且低于 25，或人口大于零且 maxPop 原值为零，取连续段开头。保留字段语义限制 |
 
-全局缺少所需轨道会拒绝抽窗。窗口内仍须识别读数缺口。连续段要按相邻观测和断档判断，见[测量口径](../../internal/engine/sampling.go)。事件和玩家状态在各轨中按时间排列，时刻相同的事件保持来源顺序。短时建筑按删除时刻定位，保留创建时间。
+全局缺少所需轨道会拒绝抽窗。窗口内仍须识别读数缺口。连续段要按相邻观测和断档判断，见测量口径。事件和玩家状态在各轨中按时间排列，时刻相同的事件保持来源顺序。短时建筑按删除时刻定位，保留创建时间。
 
 `AgreedYes` 和 `AgreedNo` 是双方一致的窗口数，`OnlyReviewer` 和 `OnlyProgram` 是需要进一步核对的两类分歧，`Unknown` 单列。每窗至多计一次，同窗多次发生仍须逐行对照。双方都说有，也可能各指不同的事件。**不能把这些数字当作战术点召回率、精确率或模型质量结论。**
 
@@ -59,4 +49,4 @@ outputs/academy blind -match "$ID" -seed round-a -kind build_order -side 1 \
 | 7 局已有状态 | 610 | 270,615 | 36,068 | 18,034 | 62 |
 | 3 局普通录像 | 227 | 15,745 | — | — | — |
 
-首次逐项比对发现玩家分组顺序使第二条状态时间错位，改为窗内稳定时间排序后通过。[回归测试](../../internal/engine/blind_test.go)同时检查没有改动原事实。额外的普通录像由 [命令行用例](../../cmd/academy/blind_test.go) 检查，移走原件后仍可用本地事实抽取完整指令。样本和标注文件均不随库发布。现有 CSV 对照只用合成判断测试，R03 未签收。
+首次逐项比对发现玩家分组顺序使第二条状态时间错位，改为窗内稳定时间排序后通过。回归测试同时检查没有改动原事实。额外的普通录像由 命令行用例 检查，移走原件后仍可用本地事实抽取完整指令。样本和标注文件均不随库发布。现有 CSV 对照只用合成判断测试，R03 未签收。

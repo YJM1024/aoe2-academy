@@ -1,6 +1,8 @@
 # V0.1 五张覆盖表
 
-[架构索引](README.md) · [DES-06 复核入口](des-06.md) · 每个格子分开记录**设计适用性**和**实现证据**。前者取自下表，后者从[实现盘点](acceptance.md)追至具体输入和测试。C、D、E 末列是代表性验收入口，按完整 ID 查[分派表](assignments.csv)的主责、依赖、正例和拒收条件，未提供的实证保持待验证。A、B 由[能力与特征](des-03-04.md)和[三塔设计](des-01-02.md)给出定义。
+> **架构设计**　架构设计稿。实现描述仅对应历史候选，当前仓库只交付文档。 [查看说明](../imperial-code/SCOPE.md)
+
+[架构索引](README.md) · [DES-06 复核入口](des-06.md) · 每个格子分开记录**设计适用性**和**实现证据**。前者取自下表，后者从[实现盘点](../../archive/decisions/baseline/acceptance.md)追至具体输入和测试。C、D、E 末列是代表性验收入口，按完整 ID 查[分派表](../../archive/decisions/baseline/assignments.csv)的主责、依赖、正例和拒收条件，未提供的实证保持待验证。A、B 由[能力与特征](des-03-04.md)和[三塔设计](des-01-02.md)给出定义。
 
 <a id="capabilities"></a>
 ## A　共享能力 × 领域
@@ -66,9 +68,9 @@
 
 ### 从 K 层追回局部知识与组合
 
-[十九类知识](../../KNOWLEDGE-LAYERS.md)按 P01–P19 定义 **99 个局部层**。[知识架构](knowledge.md)对应行从左至右依次是该类的 .0 至末层，保留常用 K 入口。[综合问题](../../KNOWLEDGE-COMBINATIONS.md)按 X01–X24 定义 **83 个组合节点**。先从节点的输入列查 P 或 X，再从[离线手册](../../research/knowledge_atlas.html)的使用位置或[目录数据](../../research/knowledge_atlas.json)的 `used_by` 反查直接消费者。
+[十九类知识](../domain/KNOWLEDGE-LAYERS.md)按 P01–P19 定义 **99 个局部层**。[知识架构](knowledge.md)对应行从左至右依次是该类的 .0 至末层，保留常用 K 入口。[综合问题](../domain/KNOWLEDGE-COMBINATIONS.md)按 X01–X24 定义 **83 个组合节点**。先从节点的输入列查 P 或 X，再从离线手册的使用位置或[目录数据](../domain/knowledge_atlas.json)的 `used_by` 反查直接消费者。
 
-- 例子见 [P03.2 过程与关键路径](../../KNOWLEDGE-LAYERS.md#p03) → [X03.a 来得及吗 → X03.d 现在查还是先做](../../KNOWLEDGE-COMBINATIONS.md#x03)。核查耗时从 12 秒改为 15 秒，另需 2 秒下令，剩余 16 秒。余量从 2 秒降至 −1 秒，原核查路径被排除。X03.b 的辨别力不随时限改变。
+- 例子见 [P03.2 过程与关键路径](../domain/KNOWLEDGE-LAYERS.md#p03) → [X03.a 来得及吗 → X03.d 现在查还是先做](../domain/KNOWLEDGE-COMBINATIONS.md#x03)。核查耗时从 12 秒改为 15 秒，另需 2 秒下令，剩余 16 秒。余量从 2 秒降至 −1 秒，原核查路径被排除。X03.b 的辨别力不随时限改变。
 - 目录有 230 条直接输入引用，其中 146 条指向 P、84 条指向 X。87 个 P 层被直接引用。另 12 个可以是独立课题，如 P01.0。不得为补齐链接而假造依赖。19 类都至少有一层被 X 直接引用。
 - 根目录运行 `go test -count=1 ./docs/architecture` 核对表格、地址、正反向引用与已登记向量。再运行 `python3 -B research/build_knowledge_atlas.py` 核对原文、生成物、组合层高、循环和五个拒收例。两项检查均不证明实际案例、战术召回或教学效果。
 
@@ -101,7 +103,7 @@
 
 ## E　产品 × 技术 × 验收
 
-逐项依赖沿用 [F01–F80 与 73 项技术能力的双向表](../../BUILD-PLAN.md)。其中技术 M1 等编号统一写作 tech.M1，区别于比赛层 M1。目标期和责任分配见[任务表](assignments.csv)。原版模拟引擎只作调研，音画制作推迟到 V2.2。分组材料仅为入口，不能替代逐项验收。
+逐项依赖沿用 [F01–F80 与 73 项技术能力的双向表](../../archive/decisions/early/BUILD-PLAN.md)。其中技术 M1 等编号统一写作 tech.M1，区别于比赛层 M1。目标期和责任分配见[任务表](../../archive/decisions/baseline/assignments.csv)。原版模拟引擎只作调研，音画制作推迟到 V2.2。分组材料仅为入口，不能替代逐项验收。
 
 | 产品组 | 主责领域 | 最小验证材料 | 验收入口 |
 |---|---|---|---|
@@ -116,4 +118,4 @@
 | F67–F73 | 沙盘与备战 | 按赛制校验模式、阵营、人数、库存权属，检查赛中调整依据、局间修订和返回原局 | tech.B3 SUP-04 SUP-08 |
 | F74–F80 | 任务、权限与协作 | 失败恢复、隔离和撤权 | tech.S5 tech.S7 SUP-06 SUP-07 release.R04 release.R06 |
 
-扩展备战场景另见[通用备战工具](../planning/PREPARATION.md)。新功能加入总表前需核对去重，不能直接加到 80 项基线上。
+扩展备战场景另见[通用备战工具](../product/preparation/PREPARATION.md)。新功能加入总表前需核对去重，不能直接加到 80 项基线上。

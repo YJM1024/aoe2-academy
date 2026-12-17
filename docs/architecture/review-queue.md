@@ -1,18 +1,14 @@
 # V1 战术发现缺口队列
 
-[战术分析](tactics.md) · [单局运行手册](../V1.md) · [队列构造](../../internal/engine/review_queue.go) · [按点取证](../../internal/engine/review_queue_clip.go)
+> **架构设计**　架构设计稿。实现描述仅对应历史候选，当前仓库只交付文档。 [查看说明](../imperial-code/SCOPE.md)
+
+[战术分析](tactics.md) · [单局运行手册](../../archive/decisions/early/V1.md) · 队列构造 · 按点取证
 
 `review-queue/1` 回答两个问题。哪些已提取的行为还没有进入模式？哪些模式经过离线初筛后仍待解释？每个待查项都能回到这场比赛的原始行。系统保留已读指令和状态观测的区别，不推断执行结果、动机或玩家当时知道的信息。
 
 ## 从计数查到原始行
 
-先用 [导入命令](../ANALYZER.md) 取得比赛标识 `ID`。默认输出全局计数和能力限制。用 `-section all` 查看完整 `Items`，从中取一个 `ID` 赋给 `POINT`。下列最后一条命令会把证据范围向前、向后各扩五个游戏秒。
-
-```sh
-go run ./cmd/academy review-queue -match "$ID"
-go run ./cmd/academy review-queue -match "$ID" -section all
-go run ./cmd/academy review-queue -match "$ID" -point "$POINT" -pad 5000
-```
+先用 [导入命令](../../archive/decisions/early/ANALYZER.md) 取得比赛标识 `ID`。默认输出全局计数和能力限制。用 `-section all` 查看完整 `Items`，从中取一个 `ID` 赋给 `POINT`。下列最后一条命令会把证据范围向前、向后各扩五个游戏秒。
 
 | 待查原因 `Reason` | 纳入条件 | 回查线索 |
 |---|---|---|
@@ -32,11 +28,11 @@ go run ./cmd/academy review-queue -match "$ID" -point "$POINT" -pad 5000
 
 ## 验证范围
 
-`go test -count=1 ./internal/engine -run '^TestReviewQueue'` 可运行[合成用例](../../internal/engine/review_queue_test.go)。测试包含同刻 4097 条未知指令、跨块移动、共享生产行为、两帧之间的建筑、漏项及错引。
+`go test -count=1 ./internal/engine -run '^TestReviewQueue'` 可运行合成用例。测试包含同刻 4097 条未知指令、跨块移动、共享生产行为、两帧之间的建筑、漏项及错引。
 
 程序在构造队列时对比赛标识、待查项和它引用的证据内容计算 SHA-256。即使时间和行号不变，把移动指令换成建造指令或只改目标对象，也会导致取证失败。修改附近未引用的指令不影响该项。摘要仅用于进程内校验，不写入 JSON。命令行每次从本地事实重建队列，不能把旧 JSON 当作已验证的证据。
 
-本机按 `sage-de-4` 重新读取 [V1 开发样本](../V1.md)，对每局每种出现的行为或模式类型与状态组合抽取首项核对零扩展取证。样本未随仓库提供。
+本机按 `sage-de-4` 重新读取 [V1 开发样本](../../archive/decisions/early/V1.md)，对每局每种出现的行为或模式类型与状态组合抽取首项核对零扩展取证。样本未随仓库提供。
 
 | 输入 | 行为 | 未关联行为 | 模式 | 未解模式 | 指令 | 原始 unknown | 其他未映射 | 队列项 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|

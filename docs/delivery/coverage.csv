@@ -1,0 +1,169 @@
+﻿需求,目标期,原名或补充简称,本方案分册章节,验收范围,验收用例,拒收反例,依赖,直接消费者,跨期关联与复验,主责岗位,设计入口,原条款定位
+product.F01,V0.2,载入比赛,implementation.md#baseline,接入、去重与可用范围,同份普通录像和状态表分别重复导入，各复用自己的材料版本,同名异局被合并,tech.I1 tech.I2 tech.I3 tech.S1,—,按原期及发行范围核查,接入负责人,A01,../imperial-code/trace/clauses.md#ref-F01
+product.F02,V0.2,检查支持范围,implementation.md#baseline,接入、去重与可用范围,按构建和存档码查询实测轨道、可用时段和降级原因,仅有指令或测试提供方却显示可完整重演,tech.I4 tech.E1 tech.D3 tech.S3,—,按原期及发行范围核查,接入负责人,A01,../imperial-code/trace/clauses.md#ref-F02
+product.F03,V0.2,查看任务进度,implementation.md#baseline,接入、去重与可用范围,中断解析再重试，逐步可见解析、可回看、待分析和失败状态,取消后迟到响应把任务改为成功,tech.S1 tech.I1,—,按原期及发行范围核查,接入负责人,A10,../imperial-code/trace/clauses.md#ref-F03
+product.F04,V1.0,赛事与天梯检索,v1.0.md#acceptance,检索、系列赛、批次与版本回退,组合赛事或天梯、选手、分段、文明和构建筛选，逐局核对索引,无权限的局仍计入命中数,tech.I6 tech.K2 tech.S5,—,按原期及发行范围核查,录像接入负责人,A04,../imperial-code/trace/clauses.md#ref-F04
+product.F05,V1.0,系列赛对照,v1.0.md#acceptance,检索、系列赛、批次与版本回退,打开同一系列赛，逐局核对选图、文明和战术调整,同名选手的另一场系列赛被并入,tech.I6 tech.M7 tech.T6,SUP-04,复验 V4.0,录像接入负责人,A04,../imperial-code/trace/clauses.md#ref-F05
+product.F06,V1.0,批量处理,v1.0.md#acceptance,检索、系列赛、批次与版本回退,批量导入含坏件的集合，修复后只重跑失败项,已成功任务重复发布或计费,tech.I6 tech.S1 tech.S6,—,按原期及发行范围核查,录像接入负责人,A04,../imperial-code/trace/clauses.md#ref-F06
+product.F07,V0.2,普通录像一键转换,implementation.md#baseline,已有观测接入与引擎分开，真实引擎分支未签,实测原件入口与隔离的接口契约，另用未见普通原件生成真实连续轨道并对齐同局独立参考,用替身、预导出状态包、指令或初始地图替代重演,tech.I2 tech.I4 tech.E1 tech.E2,release.R01 SUP-02,复验 V2.2,重演负责人,A01,../imperial-code/trace/clauses.md#ref-F07
+product.F08,V0.3,旧版录像支持,implementation.md#baseline,已有观测接入与引擎分开，真实引擎分支未签,实测两个构建的能力查询、历史轨道首差与缺口说明，另按组合比对真实重演轨道,一个构建可读指令就继承另一个的重演结论,tech.E2 tech.E3 tech.I4,—,按原期及发行范围核查,版本负责人,A01,../imperial-code/trace/clauses.md#ref-F08
+product.F09,V1.0,双方比赛总览,v1.0.md#match,比赛事实、行为、统计与观察边界,同屏逐方对照时代切换、阶段和缺轨,一方升级后双方同时切段,tech.M3 tech.M1 tech.D1,—,按原期及发行范围核查,指标负责人,A04,../imperial-code/trace/clauses.md#ref-F09
+product.F10,V1.0,经济与人口曲线,v1.0.md#match,比赛事实、行为、统计与观察边界,拖选资源曲线窗口，按原始读数复算变化和人口上限命中,缺测被计作零资源,tech.M1 tech.D4 tech.V1,—,按原期及发行范围核查,指标负责人,A04,../imperial-code/trace/clauses.md#ref-F10
+product.F11,V1.0,建造与生产顺序,v1.0.md#match,比赛事实、行为、统计与观察边界,回查下令、动工、取消、排队与完工的事件顺序,已取消项目算作完工,tech.M2 tech.D2 tech.D1,—,按原期及发行范围核查,指标负责人,A04,../imperial-code/trace/clauses.md#ref-F11
+product.F12,V1.0,报告查证,v1.0.md#match,比赛事实、行为、统计与观察边界,从结论打开出处和关键时段，核对对象代次与原始行,跳到另一局相同时刻,tech.G3 tech.V1 tech.D5,—,按原期及发行范围核查,指标负责人,A04,../imperial-code/trace/clauses.md#ref-F12
+product.F13,V1.0,交互与损失对照,v1.0.md#match,比赛事实、行为、统计与观察边界,框选跨区交互，按双方对象核查投入与损失,同一损失在两个区域累加,tech.M4 tech.V6,—,按原期及发行范围核查,指标负责人,A04,../imperial-code/trace/clauses.md#ref-F13
+product.F14,V1.0,空间与侦察变化,v1.0.md#match,比赛事实、行为、统计与观察边界,切换观察方，比对当时可见、记忆、未探索和受压范围,记忆区随全图对象实时更新,tech.M5 tech.D6 tech.V6,—,按原期及发行范围核查,指标负责人,A04,../imperial-code/trace/clauses.md#ref-F14
+product.F15,V1.0,操作效率,v1.0.md#match,比赛事实、行为、统计与观察边界,分阶段回查重复命令和有效任务切换,重复点击全算新任务,tech.M6 tech.I2,—,按原期及发行范围核查,指标负责人,A04,../imperial-code/trace/clauses.md#ref-F15
+product.F16,V1.0,双方战略复盘,v1.0.md#match,比赛事实、行为、统计与观察边界,逐阶段回查目标、转折、竞争解释和未解项,只有赛果就断定唯一意图,tech.M3 tech.T6 tech.G4 tech.G6 tech.G3,—,按原期及发行范围核查,指标负责人,A04,../imperial-code/trace/clauses.md#ref-F16
+product.F17,V1.0,同水平参考,v1.0.md#match,比赛事实、行为、统计与观察边界,选择同分段、版本和地图，复核参考分布及样本数,跨补丁混算且不提示,tech.M7 tech.I6,—,按原期及发行范围核查,指标负责人,A04,../imperial-code/trace/clauses.md#ref-F17
+product.F18,V1.0,团队复盘,v1.0.md#match,比赛事实、行为、统计与观察边界,对齐队友支援时刻和多线承诺，核对资源冲突,同一笔投入可同时支援两线,tech.M5 tech.M4 tech.T6 tech.B3,SUP-04,复验 V4.0,指标负责人,A04,../imperial-code/trace/clauses.md#ref-F18
+product.F19,V1.0,战术点目录,v1.0.md#tactics,战术机会、决策及竞争解释,按位置、阶段、主体回查所有候选和未知活动,排名前列以外的候选消失,tech.T1 tech.T2 tech.T3 tech.D1,release.R03 SUP-01,复验 V4.0,战术负责人,A05,../imperial-code/trace/clauses.md#ref-F19
+product.F20,V1.0,战术过程拆解,v1.0.md#tactics,战术机会、决策及竞争解释,用取消与执行样本分别核对尝试、执行、达标、结果和待证项,下令即判达标,tech.T1 tech.M2 tech.G1,—,按原期及发行范围核查,战术负责人,A05,../imperial-code/trace/clauses.md#ref-F20
+product.F21,V1.0,重要度与反例,v1.0.md#tactics,战术机会、决策及竞争解释,从排序解释打开低分片段及反例,排序后低分证据被删,tech.T4 tech.T3 tech.S2,—,按原期及发行范围核查,战术负责人,A05,../imperial-code/trace/clauses.md#ref-F21
+product.F22,V1.0,单点补析演练,v1.0.md#models,分层解释、特征复用与真实成本,选一点用模拟器补证，超时重试后核对引用与影响范围,模拟答复记作真实调用,tech.G1 tech.G2 tech.G3 tech.D5,—,按原期及发行范围核查,战术负责人,A06,../imperial-code/trace/clauses.md#ref-F22
+product.F23,V1.0,GPT 指定深析,v1.0.md#models,分层解释、特征复用与真实成本,选一点真实深析，复算支持、反证、建议与本次费用,引用别局证据或账单漏记重试,tech.G4 tech.G5 tech.G6 tech.G3 tech.D5,release.R03,按原期及发行范围核查,AI负责人,A06,../imperial-code/trace/clauses.md#ref-F23
+product.F24,V1.0,错失机会核查,v1.0.md#tactics,战术机会、决策及竞争解释,冻结观察方和截止，核实可知信号、可行条件与最后窗口,用赛后信息判定错失机会,tech.T5 tech.M5 tech.D6,—,按原期及发行范围核查,战术负责人,A05,../imperial-code/trace/clauses.md#ref-F24
+product.F25,V1.0,连续应对与多线联系,v1.0.md#tactics,战术机会、决策及竞争解释,从一线行动跳到异地应对，核对时差、配合和代价,同时发生即判配合,tech.T6 tech.V6 tech.M4,—,按原期及发行范围核查,战术负责人,A05,../imperial-code/trace/clauses.md#ref-F25
+product.F26,V1.0,查找相似与罕见战术,v1.0.md#tactics,战术机会、决策及竞争解释,检索同类与罕见战术并核对变体、反例和未分类活动,离群活动强行并入常见类别,tech.T7 tech.M7 tech.K5,—,按原期及发行范围核查,战术负责人,A05,../imperial-code/trace/clauses.md#ref-F26
+product.F27,V2.0,关键片段回看,v2.0.md#f27,时钟、独立浏览与授权回放,前后逐事件并循环短片段，对照原始同刻顺序,跨块首项被漏播,tech.V1 tech.V2 tech.D2,—,按原期及发行范围核查,回放负责人,A03,../imperial-code/trace/clauses.md#ref-F27
+product.F28,V2.0,局部对象检查,v2.0.md#f28,时钟、独立浏览与授权回放,选地块和对象，对照当时状态和来源时间,用下一次采样冒充当前观察,tech.V2 tech.D1,—,按原期及发行范围核查,回放负责人,A03,../imperial-code/trace/clauses.md#ref-F28
+product.F29,V2.0,整局播放,v2.0.md#f29,时钟、独立浏览与授权回放,整局倍速、暂停、倒查与任意跳转，对比同刻位置及动作相位,跳转后动作重启或时钟漂移,tech.V3 tech.V5 tech.S4,release.R02 SUP-02,复验 V2.2,回放负责人,A03,../imperial-code/trace/clauses.md#ref-F29
+product.F30,V2.0,自由镜头,v2.0.md#f30,时钟、独立浏览与授权回放,两台设备分别缩放、框选、小地图跳转和跟随，各自保留镜头,一个设备切镜改变另一设备画面,tech.V4 tech.V5,release.R02 SUP-02,复验 V2.2,回放负责人,A03,../imperial-code/trace/clauses.md#ref-F30
+product.F31,V2.0,同步统计面板,v2.0.md#f31,时钟、独立浏览与授权回放,拖动曲线后对照地图、选区和生产队列的同一时刻,队列仍停在上个窗口,tech.V6 tech.V5 tech.M2,—,按原期及发行范围核查,回放负责人,A03,../imperial-code/trace/clauses.md#ref-F31
+product.F32,V2.0,观察视角切换,v2.0.md#f32,时钟、独立浏览与授权回放,同刻切换全图、玩家和历史记忆，逐轨核查范围,切回玩家仍见全图缓存,tech.D6 tech.V6,—,按原期及发行范围核查,回放负责人,A03,../imperial-code/trace/clauses.md#ref-F32
+product.F33,V2.0,双地点对照,v2.0.md#f33,时钟、独立浏览与授权回放,并排观察生产与到场，对照两个镜头的统一时钟,暂停后副镜头仍推进,tech.V4 tech.V6,—,按原期及发行范围核查,回放负责人,A03,../imperial-code/trace/clauses.md#ref-F33
+product.F34,V2.0,离线片段与整局导出,v2.0.md#f34,时钟、独立浏览与授权回放,导出授权片段与整局，断网冷启动后核对所选轨道及视角,仅原标签页可播或含未授权轨道,tech.V7 tech.D6 tech.S5,SUP-02,复验 V2.2,回放负责人,A02,../imperial-code/trace/clauses.md#ref-F34
+product.F35,V2.2,原生视听片段,v2.2.md#f35,原创素材、实体映射与动作音画同步,同钟切换手工原创音画与战术地图，真机核对动作、动画、分文明语音、音效和音乐,仅有样图、未授权素材或换画风后落点漂移,tech.E4 tech.I5 tech.V5,release.R02 SUP-03,按原期及发行范围核查,音画负责人,A03,../imperial-code/trace/clauses.md#ref-F35
+product.F36,V2.0,实时观战,v2.0.md#f36,实时增量与延迟,受控延迟下断流重连，核对增量顺序与恢复进度,提前曝光或重放已处理事件,tech.E6 tech.V3 tech.D6,—,按原期及发行范围核查,观战负责人,A03,../imperial-code/trace/clauses.md#ref-F36
+product.F37,V2.1,原局证据标记,v2.1.md#f37,原局锚点、轨迹、范围与导览,点选地块或对象标记，回到原始事件和当时代次,对象号复用后标记跳错,tech.A1 tech.V2 tech.G3,—,按原期及发行范围核查,AR负责人,A03,../imperial-code/trace/clauses.md#ref-F37
+product.F38,V2.1,轨迹与引导线,v2.1.md#f38,原局锚点、轨迹、范围与导览,移动镜头核查轨迹锚点，区分实测点和推断连接,推断连线标为实际路径,tech.A1 tech.A2 tech.V4,—,按原期及发行范围核查,AR负责人,A03,../imperial-code/trace/clauses.md#ref-F38
+product.F39,V2.1,范围与时间窗口,v2.1.md#f39,原局锚点、轨迹、范围与导览,调整时刻，核对可达区、作用范围和失效时间,过期窗口仍高亮为可用,tech.M5 tech.T5 tech.A2,—,按原期及发行范围核查,AR负责人,A03,../imperial-code/trace/clauses.md#ref-F39
+product.F40,V2.1,战术自动导览,v2.1.md#f40,原局锚点、轨迹、范围与导览,跟随多镜头导览，逐段核对准备、执行与后效依据,证据缺失仍标为确定结果,tech.A3 tech.V6 tech.T3,—,按原期及发行范围核查,AR负责人,A03,../imperial-code/trace/clauses.md#ref-F40
+product.F41,V2.1,事前暂停与揭晓,v2.1.md#f41,盲答、解释与批注权限,暂停冻结玩家信息，提交后再揭晓原局并核查 AI 决策复盘所见证据,请求、缩略图或 AI 提示提前透露结果,tech.A4 tech.D6 tech.V5,release.R04,复验 V4.0,AR负责人,A03,../imperial-code/trace/clauses.md#ref-F41
+product.F42,V2.1,证据与异议图层,v2.1.md#f42,盲答、解释与批注权限,分层查观测、真实 AI 解释、未知和反例，回查原文、调用与用量,模拟答复冒充真实调用或反证并入支持证据,tech.A2 tech.G3 tech.G6,—,按原期及发行范围核查,AR负责人,A03,../imperial-code/trace/clauses.md#ref-F42
+product.F43,V2.1,手工绘制与批注,v2.1.md#f43,盲答、解释与批注权限,修订箭头、标签和讲解后查回旧版,旧版被覆盖或跨账号可编辑,tech.A5 tech.A1 tech.S5,—,按原期及发行范围核查,AR负责人,A03,../imperial-code/trace/clauses.md#ref-F43
+product.F44,V2.1,半透明替代落点,v2.1.md#f44,假设位置、分支与代价,拖动半透明替代建筑，核对可行性和影响区域,假设位置写回原局,tech.A6 tech.B1 tech.M5,—,按原期及发行范围核查,AR负责人,A09,../imperial-code/trace/clauses.md#ref-F44
+product.F45,V2.1,原局与备选评分,v2.1.md#f45,假设位置、分支与代价,改变目标和约束，复算原局与备选的代价及反转条件,条件不满足仍列为可行首选,tech.B4 tech.B1 tech.A6,—,按原期及发行范围核查,AR负责人,A09,../imperial-code/trace/clauses.md#ref-F45
+product.F46,V2.1,地图决策树,v2.1.md#f46,假设位置、分支与代价,从多处展开条件分支，撤销回原局并比对摘要,分支占用污染另一备选,tech.B2 tech.A6 tech.B3,—,按原期及发行范围核查,AR负责人,A09,../imperial-code/trace/clauses.md#ref-F46
+product.F47,V3.0,术语与机制,v3.0.md#wiki,同构建规则与实体证据,通过别名查规则，核对同构建的计算口径和来源,旧构建回落新版且无提示,tech.K1 tech.K2,—,按原期及发行范围核查,规则目录负责人,A08,../imperial-code/trace/clauses.md#ref-F47
+product.F48,V3.0,文明与科技树,v3.0.md#wiki,同构建规则与实体证据,跨文明切换科技树，核对前置、可用项和例外,另一文明的专属项仍可用,tech.K1 tech.K4,—,按原期及发行范围核查,规则目录负责人,A08,../imperial-code/trace/clauses.md#ref-F48
+product.F49,V3.0,单位与建筑对照,v3.0.md#wiki,同构建规则与实体证据,并列查询同版本单位和建筑，核对属性及相互作用,两列属性来自不同补丁,tech.K1 tech.K2,—,按原期及发行范围核查,规则目录负责人,A08,../imperial-code/trace/clauses.md#ref-F49
+product.F50,V3.0,地图与配置,v3.0.md#wiki,同构建规则与实体证据,切换地图与人数，核对对应资源条件和规模影响,不同配置复用同一结论,tech.K1 tech.M5,—,按原期及发行范围核查,规则目录负责人,A08,../imperial-code/trace/clauses.md#ref-F50
+product.F51,V3.0,补丁差异,v3.0.md#wiki,同构建规则与实体证据,比较两个补丁的同条目，逐项查差异及出处,缺版本资料被解释为无变化,tech.K1 tech.K6 tech.I4,—,按原期及发行范围核查,规则目录负责人,A08,../imperial-code/trace/clauses.md#ref-F51
+product.F52,V3.0,词条跳实战,v3.0.md#wiki,同构建规则与实体证据,从规则进入真实案例再返回原词条和构建,跳入无权访问或版本不符的局,tech.K2 tech.K3 tech.V1,SUP-01,复验 V4.0,规则目录负责人,A08,../imperial-code/trace/clauses.md#ref-F52
+product.F53,V3.0,知识分层导航,v3.0.md#teaching,知识分层、机会与正反证据,从动作回溯原则、认知与风格并沿原路径返回,单局动作被直接归为长期风格,tech.K4 tech.K3,—,按原期及发行范围核查,知识负责人,A08,../imperial-code/trace/clauses.md#ref-F53
+product.F54,V3.0,条件判断卡,v3.0.md#teaching,知识分层、机会与正反证据,打开判断卡，核对前提、信号、选择、代价与反例,条件不满足仍推荐,tech.K3 tech.K5,SUP-01,复验 V4.0,知识负责人,A08,../imperial-code/trace/clauses.md#ref-F54
+product.F55,V3.0,多维知识检索,v3.0.md#teaching,知识分层、机会与正反证据,联合筛选水平、阶段、文明、地图和能力，核实案例,切换分段仍显示旧命中,tech.K2 tech.K4 tech.I6,—,按原期及发行范围核查,知识负责人,A08,../imperial-code/trace/clauses.md#ref-F55
+product.F56,V3.0,开局与变体,v3.0.md#teaching,知识分层、机会与正反证据,按条件核对开局步骤、时间范围及偏离后调整,超窗仍按原计划标为准时,tech.K3 tech.K1 tech.M2,—,按原期及发行范围核查,知识负责人,A08,../imperial-code/trace/clauses.md#ref-F56
+product.F57,V3.0,跨战术关联,v3.0.md#teaching,知识分层、机会与正反证据,逐边核对变体、先修、克制、递进及并行关系,把并行强制当先修,tech.K3 tech.K4,—,按原期及发行范围核查,知识负责人,A08,../imperial-code/trace/clauses.md#ref-F57
+product.F58,V3.0,跨局证据,v3.0.md#teaching,知识分层、机会与正反证据,对照异局成功、失败、未尝试及不可比记录，复核独立局数,副本重复计数或未尝试当失败,tech.K5 tech.M7,release.R05 SUP-01,复验 V4.0,知识负责人,A08,../imperial-code/trace/clauses.md#ref-F58
+product.F59,V3.0,认知与风格,v3.0.md#teaching,知识分层、机会与正反证据,比较运营、节奏、风险偏好和执行要求,单次失误推定长期偏好,tech.K4 tech.K5,—,按原期及发行范围核查,知识负责人,A08,../imperial-code/trace/clauses.md#ref-F59
+product.F60,V3.0,覆盖缺口,v3.0.md#teaching,知识分层、机会与正反证据,按阶段与分段核实待补证的空白和覆盖率,空分母标为全覆盖,tech.K6 tech.K4,—,按原期及发行范围核查,知识负责人,A08,../imperial-code/trace/clauses.md#ref-F60
+product.F61,V3.0,情境盲练,v3.0.md#transfer,异局学习、协作与迁移,冻结玩家视角后提交方案和信心，核对揭晓顺序,题面请求包含未来答案,tech.A4 tech.L1,—,按原期及发行范围核查,教学负责人,A08,../imperial-code/trace/clauses.md#ref-F61
+product.F62,V3.0,多解反馈,v3.0.md#transfer,异局学习、协作与迁移,查看自己的方案和其他可行解，逐项回查依据,可行替代方案一律判错,tech.L1 tech.G3 tech.K3,—,按原期及发行范围核查,教学负责人,A08,../imperial-code/trace/clauses.md#ref-F62
+product.F63,V3.0,异局复测,v3.0.md#transfer,异局学习、协作与迁移,换未见真实对局复测同一判断，按局身份核对,原题副本冒充异局,tech.L2 tech.L1 tech.K5,release.R05 SUP-01,复验 V4.0,教学负责人,A08,../imperial-code/trace/clauses.md#ref-F63
+product.F64,V3.0,薄弱项档案,v3.0.md#transfer,异局学习、协作与迁移,分别查看理解、执行、信心及迁移记录,信心增长自动提升执行分,tech.L2 tech.S5,—,按原期及发行范围核查,教学负责人,A08,../imperial-code/trace/clauses.md#ref-F64
+product.F65,V3.0,个性化练习,v3.0.md#transfer,异局学习、协作与迁移,按目标、能力和负荷调整题目，核对事实不变,降低难度时改写原局,tech.L3 tech.L2,—,按原期及发行范围核查,教学负责人,A08,../imperial-code/trace/clauses.md#ref-F65
+product.F66,V3.0,教练课堂,v3.0.md#transfer,异局学习、协作与迁移,多人同看、各自提交、统一揭晓再点评,提交前可见同伴答案,tech.L4 tech.A4 tech.S7,—,按原期及发行范围核查,教学负责人,A08,../imperial-code/trace/clauses.md#ref-F66
+product.F67,V4.0,自建局面,v4.0.md#profile,动态赛制、角色能力和分工,切换赛制，按规则生成并校验人数、队形、局制、禁选、阵营关系、地图、资源、文明与目标,合法非对称或多阵营被拒绝，禁选冲突却能进入计划,tech.B1 tech.K1,SUP-01 SUP-04,按原期及发行范围核查,备战负责人,A09,../imperial-code/trace/clauses.md#ref-F67
+product.F68,V4.0,分段选择,v4.0.md#profile,动态赛制、角色能力和分工,调节水平与操作负荷，核查可执行方案,超负荷选项无说明仍被推荐,tech.B1 tech.L3 tech.B4,SUP-04,按原期及发行范围核查,备战负责人,A09,../imperial-code/trace/clauses.md#ref-F68
+product.F69,V4.0,双方推演,v4.0.md#simulation,多方推演、联合承诺与回退,各方独立选择，按阵营关系与新公开信息逐段推演和复核可见范围,提前读到其他阵营未公开的选择,tech.B5 tech.B2,SUP-04,按原期及发行范围核查,备战负责人,A09,../imperial-code/trace/clauses.md#ref-F69
+product.F70,V4.0,多线资源协调,v4.0.md#simulation,多方推演、联合承诺与回退,按赛制、资源所有者、种类和时段核算库存与生产占用，比较阵营内外并发和互斥方案,同一时段重复承诺或错误合并独立预算,tech.B3 tech.B2,release.R05 SUP-04,按原期及发行范围核查,备战负责人,A09,../imperial-code/trace/clauses.md#ref-F70
+product.F71,V4.0,长期战略推演,v4.0.md#simulation,多方推演、联合承诺与回退,从开局推进到转型，逐段核对资源条件与假设,后期无来源地补足资源,tech.B5 tech.B3 tech.M3,SUP-04,按原期及发行范围核查,备战负责人,A09,../imperial-code/trace/clauses.md#ref-F71
+product.F72,V4.0,分支保存与比较,v4.0.md#simulation,多方推演、联合承诺与回退,保存同一赛制修订下的两支，比较后撤销，核对比分、禁选、原局和分支状态,撤销一支改动另一支或沿用错误赛制,tech.B2 tech.S5 tech.A6,SUP-04,按原期及发行范围核查,备战负责人,A09,../imperial-code/trace/clauses.md#ref-F72
+product.F73,V4.0,受验证的分支续演,v4.0.md#acceptance,可行性评估与真实续演分别核验,从完整分叉状态保持选择不变复现对照，再改选验证独立推进,仅有策略树或回放跳转,tech.E5 tech.E2 tech.B2,SUP-04 SUP-08,按原期及发行范围核查,续演负责人,A09,../imperial-code/trace/clauses.md#ref-F73
+product.F74,V2.0,可读与无障碍视图,v2.0.md#f74,键盘、个人进度、分享与撤权,仅用键盘和文字事件表复核同一段内容,只有颜色或鼠标可区分关键项,tech.S3 tech.V1,—,按原期及发行范围核查,平台负责人,Q5,../imperial-code/trace/clauses.md#ref-F74
+product.F75,V2.0,我的学院,v2.0.md#f75,键盘、个人进度、分享与撤权,重新登录后恢复本人收藏、进度及学习记录,切账号沿用上个用户的缓存,tech.S5 tech.L2,—,按原期及发行范围核查,平台负责人,A10,../imperial-code/trace/clauses.md#ref-F75
+product.F76,V2.0,片段分享,v2.0.md#f76,键盘、个人进度、分享与撤权,受控链接仅打开同局同刻获准视角与问题，撤权后复查,旧链接、分块接口或受控缓存仍可读,tech.V1 tech.S5 tech.D6,release.R04,复验 V4.0,平台负责人,A10,../imperial-code/trace/clauses.md#ref-F76
+product.F77,V2.0,资料控制,v2.0.md#f77,键盘、个人进度、分享与撤权,查看、导出再删除自己的资料，逐项核查原件与派生撤回,旧分析仍能定位到删除的原件,tech.S5 tech.D5,release.R04,复验 V4.0,平台负责人,A10,../imperial-code/trace/clauses.md#ref-F77
+product.F78,V3.0,勘误与审核,v3.0.md#acceptance,修订、治理、计费与团队边界,提交勘误，审核来源后发布修订并查回旧版,未审核内容直接可见,tech.K6 tech.A5 tech.S6,—,按原期及发行范围核查,平台负责人,A10,../imperial-code/trace/clauses.md#ref-F78
+product.F79,V3.0,研究看板,v3.0.md#acceptance,修订、治理、计费与团队边界,按版本核对漏报抽检、成本、样本缺口和变化,看板只统计命中窗口,tech.S2 tech.S4 tech.G5 tech.K6,—,按原期及发行范围核查,平台负责人,A06,../imperial-code/trace/clauses.md#ref-F79
+product.F80,V4.0,团队工作区,v4.0.md#acceptance,角色隔离、分享和删除,按成员与访客角色核对共享教案、私有评议和公开内容,团队外可见内部评议,tech.L4 tech.S7,release.R04 SUP-04,按原期及发行范围核查,平台负责人,A09,../imperial-code/trace/clauses.md#ref-F80
+tech.I1,V0.2,材料登记与去重,implementation.md#baseline,接入、去重与可用范围,以相同摘要并发重试，核对唯一材料版本,只按文件名去重,@材料,product.F01 product.F03 tech.I2 tech.I3 tech.I4 tech.I6 tech.D1,复验 V1.0,接入负责人,A01,../imperial-code/trace/clauses.md#ref-I1
+tech.I2,V0.2,原录像解析,implementation.md#baseline,接入、去重与可用范围,对照普通原件逐行核查头、已知指令和未知区间,跳过陌生记录且不报缺口,tech.I1,product.F01 product.F07 product.F15 tech.E2,复验 V1.0,接入负责人,A01,../imperial-code/trace/clauses.md#ref-I2
+tech.I3,V0.2,状态表导入,implementation.md#baseline,接入、去重与可用范围,导入缺列和乱序状态表，定位受影响窗口,默认补零且不告警,tech.I1,product.F01,按原期及发行范围核查,接入负责人,A01,../imperial-code/trace/clauses.md#ref-I3
+tech.I4,V0.2,构建与能力匹配,implementation.md#baseline,接入、去重与可用范围,对比构建、格式和规则包，逐轨查来源、精度与时段,同构建不同存档码继承全部能力,tech.I1,product.F02 product.F07 product.F08 product.F51 tech.E1 tech.D3 tech.K1,复验 V0.3、V3.0,接入负责人,A01,../imperial-code/trace/clauses.md#ref-I4
+tech.I5,V0.3,多来源校时,implementation.md#baseline,同局校时、轨道裁剪与独立读包,跨源比对同局多时点，漂移时分段校准或拒绝,不同局靠时间平移后拼接,tech.D1,product.F35 tech.E4,复验 V2.2,协议负责人,A01,../imperial-code/trace/clauses.md#ref-I5
+tech.I6,V1.0,批量索引,v1.0.md#acceptance,检索、系列赛、批次与版本回退,组合检索系列赛、地图、文明与补丁后比对授权清单,旧索引命中已撤权记录,tech.I1 tech.S5,product.F04 product.F05 product.F06 product.F17 product.F55 tech.M7,复验 V3.0,接入负责人,A04,../imperial-code/trace/clauses.md#ref-I6
+tech.E1,V0.2,运行时适配与对照,implementation.md#baseline,已有观测接入与引擎分开，真实引擎分支未签,实测已有导出表挂接与同局首差对照，另验测试提供方契约与来源隔离，真实引擎另验,其他局同名导出被接受或替身能力进入真实支持表,tech.I4,product.F02 product.F07 tech.E2,按原期及发行范围核查,重演负责人,A01,../imperial-code/trace/clauses.md#ref-E1
+tech.E2,V0.2,单构建可信重演,implementation.md#release,普通原件独立重演与同局对照，暂缓未签,仅用未见普通原件生成连续轨道，核对独立同局参考与终局,起终点相同却漏绕行、停顿或改令,tech.I2 tech.E1,product.F07 product.F08 product.F73 tech.E3 tech.E5 release.R01,复验 V0.3、V4.0,重演负责人,A01,../imperial-code/trace/clauses.md#ref-E2
+tech.E3,V0.3,兼容性回归,implementation.md#baseline,已有观测接入与引擎分开，真实引擎分支未签,按构建、模式和规则包分别验证真实引擎重演行为，报告首个行为差异,仅切换数据版本就算兼容,tech.E2,product.F08,按原期及发行范围核查,重演负责人,A01,../imperial-code/trace/clauses.md#ref-E3
+tech.E4,V2.2,原生音画对齐,v2.2.md#e4,原创素材、实体映射与动作音画同步,用获准原创素材真机测试变速、切镜、暂停和动作中断,切镜后语音重播或停步滑行,tech.I5 tech.V5,product.F35 SUP-03,按原期及发行范围核查,音画负责人,A03,../imperial-code/trace/clauses.md#ref-E4
+tech.E5,V4.0,可续演状态,v4.0.md#acceptance,可行性评估与真实续演分别核验,保持分叉点选择不变，对照后续状态与终局,缺队列上下文仍判可续演,tech.E2,product.F73 SUP-08,按原期及发行范围核查,续演负责人,A09,../imperial-code/trace/clauses.md#ref-E5
+tech.E6,V2.0,实时增量接入,v2.0.md#e6,实时增量与延迟,注入乱序与断线，核对延迟界限和恢复顺序,重连后提前展示未到期增量,tech.D6 tech.V3,product.F36,按原期及发行范围核查,观战负责人,A03,../imperial-code/trace/clauses.md#ref-E6
+tech.D1,V0.2,统一事实与时空标识,implementation.md#baseline,接入、去重与可用范围,重放同刻事件和复用编号，回查代次、顺序及来源行,同号对象跨代合并,tech.I1,product.F09 product.F11 product.F19 product.F28 tech.I5 tech.D2 tech.D5 tech.D6 tech.M3 tech.M6 tech.G3 tech.V1 tech.V3 tech.B3,复验 V1.0、V2.0、V0.3,数据负责人,A04,../imperial-code/trace/clauses.md#ref-D1
+tech.D2,V0.3,事件与短命对象保全,implementation.md#baseline,同局校时、轨道裁剪与独立读包,两次快照间加入短命对象及取消，核对检索和归档,只保留快照导致事件丢失,tech.D1,product.F11 product.F27 tech.D4 tech.M2 tech.M4 tech.T1 tech.V3,复验 V1.0、V2.0,数据负责人,A04,../imperial-code/trace/clauses.md#ref-D2
+tech.D3,V0.2,最细可用状态扫描,implementation.md#baseline,接入、去重与可用范围,接入不等间隔状态，核查最细实际间隔及断段,把插值当作采样,tech.I4,product.F02 tech.D4 tech.M1,复验 V1.0,数据负责人,A04,../imperial-code/trace/clauses.md#ref-D3
+tech.D4,V1.0,局部动态降采样,v1.0.md#match,比赛事实、行为、统计与观察边界,以全量事实计算指标，展示或送模时按实体组、区域和指标独立降采样，核对完整边界,跨窗短事件丢失或稀疏展示改变统计分母,tech.D2 tech.D3,product.F10 tech.T2,按原期及发行范围核查,数据负责人,A04,../imperial-code/trace/clauses.md#ref-D4
+tech.D5,V1.0,按需回取与增量重算,v1.0.md#match,比赛事实、行为、统计与观察边界,修改曾无命中的窗口，局部重算对比全量并核查复用,空查询没记依赖导致旧结果残留,tech.D1 tech.S2,product.F12 product.F22 product.F23 product.F77 tech.G1 SUP-05,复验 V2.0,数据负责人,A07,../imperial-code/trace/clauses.md#ref-D5
+tech.D6,V0.3,玩家视角裁剪,implementation.md#baseline,同局校时、轨道裁剪与独立读包,服务端按主体、视角、截止与最后可见裁剪，撤权后重读,直读分块或受控缓存仍返回受限信息,tech.D1 tech.S5,product.F14 product.F24 product.F32 product.F34 product.F36 product.F41 product.F76 tech.E6 tech.M5 tech.G1 tech.G3 tech.V6 tech.V7 tech.A4 tech.B1 release.R04,复验 V1.0、V2.0、V2.1、V4.0,数据负责人,A10,../imperial-code/trace/clauses.md#ref-D6
+tech.M1,V1.0,经济与人口测量,v1.0.md#match,比赛事实、行为、统计与观察边界,对照资源与人口原值复算分母、有效时长及缺测,缺测时长被计入分母,tech.D3,product.F09 product.F10,按原期及发行范围核查,指标负责人,A04,../imperial-code/trace/clauses.md#ref-M1
+tech.M2,V1.0,建造科技与队列,v1.0.md#match,比赛事实、行为、统计与观察边界,对照指令、施工、科技、队列、完工和首达时刻,取消队列仍产生到场事件,tech.D2,product.F11 product.F20 product.F31 product.F56,复验 V2.0、V3.0,指标负责人,A04,../imperial-code/trace/clauses.md#ref-M2
+tech.M3,V1.0,双方阶段分段,v1.0.md#match,比赛事实、行为、统计与观察边界,分别核对双方升时代时刻和阶段边界,一方变化触发全局切段,tech.D1,product.F09 product.F16 product.F71,复验 V4.0,指标负责人,A04,../imperial-code/trace/clauses.md#ref-M3
+tech.M4,V1.0,交互和损失核算,v1.0.md#match,比赛事实、行为、统计与观察边界,跨战线按对象代次核对共同损失,同一损失计入两次,tech.D2,product.F13 product.F18 product.F25 tech.T6,按原期及发行范围核查,指标负责人,A04,../imperial-code/trace/clauses.md#ref-M4
+tech.M5,V1.0,空间与信息分析,v1.0.md#match,比赛事实、行为、统计与观察边界,对比视野、可达性、威胁和实际控制的各自证据,可达区域直接标为可控,tech.D6,product.F14 product.F18 product.F24 product.F39 product.F44 product.F50 tech.T5 tech.T6 tech.B1,复验 V2.1、V3.0,指标负责人,A04,../imperial-code/trace/clauses.md#ref-M5
+tech.M6,V1.0,操作与负荷测量,v1.0.md#match,比赛事实、行为、统计与观察边界,回查重复命令和任务切换，按阶段复算负荷,从高频点击断言心理状态,tech.D1,product.F15,按原期及发行范围核查,指标负责人,A04,../imperial-code/trace/clauses.md#ref-M6
+tech.M7,V1.0,同条件对照,v1.0.md#match,比赛事实、行为、统计与观察边界,比较同条件独立样本，列局数和区间,未剔除不兼容版本,tech.I6,product.F05 product.F17 product.F26 product.F58 tech.T7 tech.K5,复验 V3.0,指标负责人,A04,../imperial-code/trace/clauses.md#ref-M7
+tech.T1,V1.0,时序规则检测,v1.0.md#tactics,战术机会、决策及竞争解释,按规则版本与必需字段重放跨窗序列,缺关键字段仍判命中,tech.D2,product.F19 product.F20 tech.T3,按原期及发行范围核查,战术负责人,A05,../imperial-code/trace/clauses.md#ref-T1
+tech.T2,V1.0,变化与未命名活动,v1.0.md#tactics,战术机会、决策及竞争解释,检索未命名变化，回查时空索引与原始行,只有具名模式能找到,tech.D4,product.F19 tech.T3 tech.T7,按原期及发行范围核查,战术负责人,A05,../imperial-code/trace/clauses.md#ref-T2
+tech.T3,V1.0,候选合并与拆分,v1.0.md#tactics,战术机会、决策及竞争解释,合并拆分重叠片段，核对同动作关联的不同问题,不同问题被去重为一次,tech.T1 tech.T2,product.F19 product.F21 product.F40 tech.T4 tech.A3,复验 V2.1,战术负责人,A05,../imperial-code/trace/clauses.md#ref-T3
+tech.T4,V1.0,优先级与补证队列,v1.0.md#tactics,战术机会、决策及竞争解释,分开排序缺证与低价值候选，核查补证队列,排序截断候选集合,tech.T3,product.F21 SUP-05,按原期及发行范围核查,战术负责人,A05,../imperial-code/trace/clauses.md#ref-T4
+tech.T5,V1.0,机会窗口检测,v1.0.md#tactics,战术机会、决策及竞争解释,同时对照可知信号、可行条件、截止和响应,缺信号仍断言未响应,tech.M5,product.F24 product.F39,复验 V2.1,战术负责人,A05,../imperial-code/trace/clauses.md#ref-T5
+tech.T6,V1.0,多线与战略关联,v1.0.md#tactics,战术机会、决策及竞争解释,比对多线投入与应答，区分共现和配合,时间相同即认定协作,tech.M4 tech.M5,product.F05 product.F16 product.F18 product.F25,按原期及发行范围核查,战术负责人,A05,../imperial-code/trace/clauses.md#ref-T6
+tech.T7,V1.0,残余聚类,v1.0.md#tactics,战术机会、决策及竞争解释,核对残余聚类的代表、离群反例和待审名称,聚类自动发布为已证实规则,tech.T2 tech.M7,product.F26,按原期及发行范围核查,战术负责人,A05,../imperial-code/trace/clauses.md#ref-T7
+tech.G1,V1.0,证据摘要与检索,v1.0.md#models,分层解释、特征复用与真实成本,核对摘要最少字段与局部补取的原始引用,未授权明细随摘要传出,tech.D5 tech.D6,product.F20 product.F22 tech.G2 tech.G4,按原期及发行范围核查,AI负责人,A06,../imperial-code/trace/clauses.md#ref-G1
+tech.G2,V1.0,模拟解释与故障注入,v1.0.md#models,分层解释、特征复用与真实成本,无密钥模拟成功、拒答、超时及失效引用,模拟结果进入真实质量统计,tech.G1,product.F22,按原期及发行范围核查,AI负责人,A06,../imperial-code/trace/clauses.md#ref-G2
+tech.G3,V1.0,事实与引用校验,v1.0.md#models,分层解释、特征复用与真实成本,对照原始行、对象代次、截止和数值核验引用,未知对象、未来或错值通过,tech.D1 tech.D6,product.F12 product.F16 product.F22 product.F23 product.F37 product.F42 product.F62 tech.G4 tech.G6,复验 V2.1、V3.0,AI负责人,A06,../imperial-code/trace/clauses.md#ref-G3
+tech.G4,V1.0,GPT 任务路由,v1.0.md#models,分层解释、特征复用与真实成本,分别选择预读、全局、深析和复核，核对实际路由,路由失败后默转其他模型,tech.G1 tech.G3,product.F16 product.F23 tech.G6,按原期及发行范围核查,AI负责人,A06,../imperial-code/trace/clauses.md#ref-G4
+tech.G5,V1.0,成本与调用控制,v1.0.md#models,分层解释、特征复用与真实成本,逐任务核对限额、重试、缓存、实际用量和账单,失败调用费用丢失,tech.S1,product.F23 product.F79 SUP-05,复验 V3.0,AI负责人,A06,../imperial-code/trace/clauses.md#ref-G5
+tech.G6,V1.0,解释质量评测,v1.0.md#models,分层解释、特征复用与真实成本,独立盲样复核事实错误、备选解释与过度归因,参考来自待测模型自身,tech.G3 tech.G4,product.F16 product.F23 product.F42 release.R03 SUP-09,复验 V2.1,AI负责人,A06,../imperial-code/trace/clauses.md#ref-G6
+tech.V1,V1.0,片段与时间定位,v1.0.md#match,比赛事实、行为、统计与观察边界,从报告定位到同局同刻、原对象代次,同时刻多项只定位到第一项,tech.D1,product.F10 product.F12 product.F27 product.F52 product.F74 product.F76 tech.V2 tech.V6,复验 V2.0、V3.0,回放负责人,A03,../imperial-code/trace/clauses.md#ref-V1
+tech.V2,V2.0,局部地图投影,v2.0.md#v2,时钟、独立浏览与授权回放,按时点核对局部对象、区域、前后采样和统计,将后续状态当成当时已知,tech.V1,product.F27 product.F28 product.F37 tech.V4 tech.A1 tech.A6,复验 V2.1,回放负责人,A03,../imperial-code/trace/clauses.md#ref-V2
+tech.V3,V0.3,分块与跳转,implementation.md#baseline,同局校时、轨道裁剪与独立读包,按索引跨块随机恢复，对比快照加增量顺读，定位损坏块,旧预取覆盖新跳转,tech.D1 tech.D2,product.F29 product.F36 tech.E6 tech.V5 tech.V7,复验 V2.0,协议负责人,A02,../imperial-code/trace/clauses.md#ref-V3
+tech.V4,V2.0,等距渲染与镜头,v2.0.md#v4,时钟、独立浏览与授权回放,缩放、遮挡、选择和跟随前后对比数据摘要,改镜头导致对象状态改变,tech.V2,product.F30 product.F33 product.F38 tech.A2,复验 V2.1,回放负责人,A03,../imperial-code/trace/clauses.md#ref-V4
+tech.V5,V0.3,统一播放时钟,implementation.md#baseline,同局校时、轨道裁剪与独立读包,对比逐事件、变速、倒查重播与顺序读取,同刻事件乱序或取用未来状态,tech.V3,product.F29 product.F30 product.F31 product.F35 product.F41 tech.E4 tech.V7 tech.A4,复验 V2.0、V2.2、V2.1,回放负责人,A03,../imperial-code/trace/clauses.md#ref-V5
+tech.V6,V1.0,多轨与视角联动,v1.0.md#match,比赛事实、行为、统计与观察边界,在选区、曲线、对象、镜头间往返，复核视角及时刻,一条轨道仍停在旧视角,tech.V1 tech.D6,product.F13 product.F14 product.F25 product.F31 product.F32 product.F33 product.F40 tech.A3,复验 V2.0、V2.1,回放负责人,A03,../imperial-code/trace/clauses.md#ref-V6
+tech.V7,V0.3,离线打包,implementation.md#baseline,同局校时、轨道裁剪与独立读包,将已有状态样本独立打包，断网无运行时读取授权轨道,坏块静默跳过或读包被计为原件重演,tech.V3 tech.V5 tech.D6,product.F34,复验 V2.0,协议负责人,A02,../imperial-code/trace/clauses.md#ref-V7
+tech.A1,V2.1,证据锚定,v2.1.md#a1,原局锚点、轨迹、范围与导览,按时点在对象和地块间回查标记,对象消失后锚点串号,tech.V2,product.F37 product.F38 product.F43 tech.A2 tech.A5,按原期及发行范围核查,AR负责人,A03,../imperial-code/trace/clauses.md#ref-A1
+tech.A2,V2.1,动态图层与避让,v2.1.md#a2,原局锚点、轨迹、范围与导览,缩放密集标记后展开查回各自原文,标记滑离地块或被永久遮蔽,tech.A1 tech.V4,product.F38 product.F39 product.F42,按原期及发行范围核查,AR负责人,A03,../imperial-code/trace/clauses.md#ref-A2
+tech.A3,V2.1,战术镜头编排,v2.1.md#a3,原局锚点、轨迹、范围与导览,按准备、执行、后效跨区域重放镜头,时序跳转漏掉中间证据,tech.T3 tech.V6,product.F40,按原期及发行范围核查,AR负责人,A03,../imperial-code/trace/clauses.md#ref-A3
+tech.A4,V2.1,事前冻结与揭示,v2.1.md#a4,盲答、解释与批注权限,揭晓前核对题面、排序、缩略图和请求,任一通路可提前获知结局,tech.D6 tech.V5,product.F41 product.F61 product.F66 tech.L1 tech.L4,复验 V3.0,AR负责人,A03,../imperial-code/trace/clauses.md#ref-A4
+tech.A5,V2.1,标注编辑与修订,v2.1.md#a5,盲答、解释与批注权限,区分人工与模型标注并追溯修订,作者和来源被静默覆盖,tech.A1 tech.S5,product.F43 product.F78,复验 V3.0,AR负责人,A03,../imperial-code/trace/clauses.md#ref-A5
+tech.A6,V2.1,虚拟对象与差分,v2.1.md#a6,假设位置、分支与代价,拖动备选后核对差分和原局摘要,无关假设层或原局被改,tech.V2 tech.B1,product.F44 product.F45 product.F46 product.F72,复验 V4.0,AR负责人,A03,../imperial-code/trace/clauses.md#ref-A6
+tech.B1,V2.1,候选生成与约束,v2.1.md#b1,假设位置、分支与代价,同时核对资源、空间、时限及可见性并解释被拒选择,无视截止仍列为合法,tech.M5 tech.D6,product.F44 product.F45 product.F67 product.F68 tech.A6 tech.B2 tech.B4,复验 V4.0,沙盘负责人,A09,../imperial-code/trace/clauses.md#ref-B1
+tech.B2,V2.1,条件分支图,v2.1.md#b2,假设位置、分支与代价,操作多根、汇合、条件触发和撤销，逐支核对状态,撤销后另一支预算改变,tech.B1,product.F46 product.F69 product.F70 product.F72 product.F73 tech.B5,复验 V4.0,沙盘负责人,A09,../imperial-code/trace/clauses.md#ref-B2
+tech.B3,V1.0,共享资源与时间预算,v1.0.md#tactics,战术机会、决策及竞争解释,同一时段同种资源共用库存100，两路各需80，互斥备选分别通过，独立库存各自核算,并发160被允许、互斥方案被合计或按队伍合并独立库存,tech.D1,product.F18 product.F46 product.F70 product.F71 tech.B5 SUP-04,复验 V2.1、V4.0,沙盘负责人,A09,../imperial-code/trace/clauses.md#ref-B3
+tech.B4,V2.1,评分与敏感度,v2.1.md#b4,假设位置、分支与代价,调整目标或负荷，复算排序反转条件,评分变化无可核对的输入,tech.B1,product.F45 product.F68,复验 V4.0,沙盘负责人,A09,../imperial-code/trace/clauses.md#ref-B4
+tech.B5,V4.0,双方条件推演,v4.0.md#simulation,多方推演、联合承诺与回退,按赛制与阵营关系推演各方应答，核查假设、截止与失效边界,未公开选择被其他阵营读取或推演事件写回原局,tech.B2 tech.B3,product.F69 product.F71,按原期及发行范围核查,沙盘负责人,A09,../imperial-code/trace/clauses.md#ref-B5
+tech.K1,V3.0,版本化规则字典,v3.0.md#wiki,同构建规则与实体证据,依构建查实体、科技和文明规则及来源,错误回落到最新值,tech.I4,product.F47 product.F48 product.F49 product.F50 product.F51 product.F56 product.F67 tech.K3,复验 V4.0,知识负责人,A08,../imperial-code/trace/clauses.md#ref-K1
+tech.K2,V1.0,语义与别名索引,v1.0.md#acceptance,检索、系列赛、批次与版本回退,比对中英文、俗称和自然语言查询的实体标识,歧义词强制指向唯一实体,@词典,product.F04 product.F47 product.F49 product.F52 product.F55,复验 V3.0,知识负责人,A08,../imperial-code/trace/clauses.md#ref-K2
+tech.K3,V3.0,知识原子与关系,v3.0.md#teaching,知识分层、机会与正反证据,核对前提、结论、变体、反例、后续和各自修订,编辑变体时覆盖原命题,tech.K1,product.F52 product.F53 product.F54 product.F56 product.F57 product.F62 tech.K4 tech.L1,按原期及发行范围核查,知识负责人,A08,../imperial-code/trace/clauses.md#ref-K3
+tech.K4,V3.0,层级与多维投影,v3.0.md#teaching,知识分层、机会与正反证据,跨19类知识及不同能力树投影，按同一知识身份去重,重复展示导致重复计数,tech.K3,product.F48 product.F53 product.F55 product.F57 product.F59 product.F60 tech.K6,按原期及发行范围核查,知识负责人,A08,../imperial-code/trace/clauses.md#ref-K4
+tech.K5,V1.0,跨局归纳与反证,v1.0.md#tactics,战术机会、决策及竞争解释,核对独立正反实例、不可比条件和适用边界,单局副本提升独立样本量,tech.M7,product.F26 product.F54 product.F58 product.F59 product.F63 tech.K6,复验 V3.0,知识负责人,A08,../imperial-code/trace/clauses.md#ref-K5
+tech.K6,V3.0,内容审核与覆盖,v3.0.md#acceptance,修订、治理、计费与团队边界,触发缺证、冲突和补丁失效，检查审核队列,过期判断继续无提示发布,tech.K4 tech.K5,product.F51 product.F60 product.F78 product.F79,按原期及发行范围核查,知识负责人,A08,../imperial-code/trace/clauses.md#ref-K6
+tech.L1,V3.0,出题与评阅,v3.0.md#transfer,异局学习、协作与迁移,区分真实与合成题，按约束核验多个合理解,合成题冒充真实案例,tech.A4 tech.K3,product.F61 product.F62 product.F63,按原期及发行范围核查,教学负责人,A08,../imperial-code/trace/clauses.md#ref-L1
+tech.L2,V2.0,学习档案,v2.0.md#l2,键盘、个人进度、分享与撤权,逐人保存判断、执行、信心及复测结果,复测覆盖初次作答,tech.S5,product.F63 product.F64 product.F65 product.F75 tech.L3,复验 V3.0,教学负责人,A08,../imperial-code/trace/clauses.md#ref-L2
+tech.L3,V3.0,个性化编排,v3.0.md#transfer,异局学习、协作与迁移,按能力和负荷编排后复查题目事实,个性化改变原始证据,tech.L2,product.F65 product.F68,复验 V4.0,教学负责人,A08,../imperial-code/trace/clauses.md#ref-L3
+tech.L4,V3.0,共享教案与同步,v3.0.md#transfer,异局学习、协作与迁移,合并多人标注并按角色同步揭晓,学员越权揭晓,tech.A4 tech.S7,product.F66 product.F80,复验 V4.0,教学负责人,A08,../imperial-code/trace/clauses.md#ref-L4
+tech.S1,V0.2,本地任务与隔离,implementation.md#baseline,平台前置与隔离，正式发行另验,超限及异常任务隔离，健康任务可续跑,重试造成重复发布,@材料,product.F01 product.F03 product.F06 tech.G5 tech.S6 SUP-07,复验 V1.0、正式发行,平台负责人,A10,../imperial-code/trace/clauses.md#ref-S1
+tech.S2,V0.2,版本与回归测试,implementation.md#baseline,平台前置与隔离，正式发行另验,按版本复算并独立抽样，核查依赖及缺失测试,候选变化仍沿用旧证据,@版本,product.F21 product.F79 tech.D5 tech.S6 SUP-07,复验 V1.0、V3.0、正式发行,平台负责人,A10,../imperial-code/trace/clauses.md#ref-S2
+tech.S3,V0.2,基础访问与可读性,implementation.md#baseline,平台前置与隔离，正式发行另验,用键盘和文本替代访问缺轨状态,降级原因只能靠颜色辨识,@界面,product.F02 product.F74 SUP-06 SUP-07,复验 V2.0、正式发行,平台负责人,A10,../imperial-code/trace/clauses.md#ref-S3
+tech.S4,V0.3,性能测量,implementation.md#baseline,平台前置与隔离，正式发行另验,用30和60分钟样本记录首读、跳转、内存、压缩量和缓存命中,只测热缓存却当冷启动,@环境,product.F29 product.F79 release.R06 SUP-07,复验 V2.0、V3.0、正式发行,平台负责人,A10,../imperial-code/trace/clauses.md#ref-S4
+tech.S5,V0.2,账户与访问范围,implementation.md#baseline,平台前置与隔离，正式发行另验,用两账号测试私有、分享、撤权和删除,旧链接仍授予访问,@授权,product.F04 product.F34 product.F43 product.F64 product.F72 product.F75 product.F76 product.F77 tech.I6 tech.D6 tech.A5 tech.L2 tech.S7 release.R04 SUP-07 SUP-09,复验 V1.0、V2.0、V2.1、V3.0、V4.0、V0.3、正式发行,平台负责人,A10,../imperial-code/trace/clauses.md#ref-S5
+tech.S6,V1.0,批处理与发布,v1.0.md#acceptance,检索、系列赛、批次与版本回退,重试批处理后逐版本发布、回滚并核查费用,回滚后残留错误内容,tech.S1 tech.S2,product.F06 product.F78 SUP-07,复验 V3.0、正式发行,平台负责人,A10,../imperial-code/trace/clauses.md#ref-S6
+tech.S7,V3.0,团队授权,v3.0.md#acceptance,修订、治理、计费与团队边界,切换团队和角色，逐项核对协作权限与私有数据,共享教案泄露私有评议,tech.S5,product.F66 product.F80 tech.L4 release.R04 SUP-07,复验 V4.0、正式发行,平台负责人,A10,../imperial-code/trace/clauses.md#ref-S7
+release.R01,V0.2,专项 R01,implementation.md#release,普通原件独立重演与同局对照，暂缓未签,对188329未见普通原件核对同局独立连续轨道、首差与终局,同名异局、预导出或漏绕行被放行,product.F07 tech.E2,—,V0.3 至 V4.0 原件自动转换链保留未签,独立验收人,A01,../imperial-code/trace/baseline.csv
+release.R02,V2.2,专项 R02,v2.2.md#r02,双设备与真实回放整验,真机复核授权音画、走位、步态、建造破坏及中断与时钟同步,用固定视频代替自由视角或停步仍滑行,product.F29 product.F30 product.F35 SUP-02 SUP-03,—,V2.0 双设备，V2.1 标注，V2.2 真机联动,独立验收人,A03,../imperial-code/trace/baseline.csv
+release.R03,V1.0,专项 R03,v1.0.md#acceptance,独立盲评、留出隔离与错误分布,留出整局盲标，核查命中和无命中窗口、误报、漏报、真实解释与费用,仅模拟或只审命中,product.F19 product.F23 tech.G6 SUP-05 SUP-09,—,V2.1 复验真实解释与权限,独立验收人,A06,../imperial-code/trace/baseline.csv
+release.R04,V4.0,专项 R04,v4.0.md#acceptance,角色隔离、分享和删除,跨角色复查截止、视角、分享、删除、团队隔离与撤权,仅隐藏界面，分块接口或受控缓存仍泄露,product.F41 product.F76 product.F77 product.F80 tech.D6 tech.S5 tech.S7,SUP-07,V2.0 分享，V2.1 盲答，V3.0 课堂，V4.0 团队,独立验收人,A10,../imperial-code/trace/baseline.csv
+release.R05,V4.0,专项 R05,v4.0.md#acceptance,学习与备战全程往返,对照跨局依据、异局复测和动态赛制下合法可执行的多方计划,仅合成题、非法禁选或未经校准展示胜率,product.F58 product.F63 product.F70 SUP-01 SUP-04,—,V3.0 异局迁移，V4.0 备战执行,独立验收人,A08,../imperial-code/trace/baseline.csv
+release.R06,正式发行,专项 R06,implementation.md#release,独立交接、运行与恢复,独立接手者在干净环境安装、升级、回滚、恢复并做压力及真机全链测试,只跑本机服务或模拟视口,SUP-07 tech.S4,—,正式发行重验 Q1–Q7、R01–R06,独立验收人,A10,../imperial-code/trace/baseline.csv
+SUP-01,V4.0,四模块往返,v4.0.md#acceptance,学习与备战全程往返,授权实局往返知识、Wiki、异局训练和推演，保留局号、时点、镜头、视角与对象,撤权后仍能从旧深链接跳回,product.F19 product.F52 product.F54 product.F58 product.F63 product.F67,release.R05,V3.0 学习往返，V4.0 跨模块与撤权,业务架构负责人,DES-05,../imperial-code/trace/README.md
+SUP-02,V2.2,双设备独立观看,v2.2.md#sup-02,双设备与真实回放整验,两台无游戏设备关闭转换端后独立切镜倒查，核对改令与走位,仅远程串流、固定视频或依赖本机游戏,product.F07 product.F29 product.F30 product.F34,release.R02,V2.0 双设备与断网，V2.2 音画联验，普通原件另核 R01,回放负责人,A03,../imperial-code/trace/README.md
+SUP-03,V2.2,手工原创音画,v2.2.md#sup-03,原创素材、实体映射与动作音画同步,逐项查手工原创界面、图像、动作、动画、音乐、分文明配音和音效的授权、预览试听及实局联动,素材缺来源或只看静帧,product.F35 tech.E4,release.R02,V2.2 按原创范围验场景及来源,音画负责人,A03,../imperial-code/trace/README.md
+SUP-04,V4.0,赛制驱动备战,v4.0.md#simulation,赛制、画像、阶段承诺与执行效用,按赛制核对模式、人数、队形、局制、禁选、阵营关系、画像、地图、文明、开局与协同，按时点核查赛中调整建议和局间修订，覆盖1v1至4v4示例及非对称多方场景,只支持等人数双方、以观战全图或未来信息给参赛者建议、同一库存100并发两笔80、误拒互斥备选或展示未校准胜率,product.F05 product.F18 product.F67 product.F68 product.F69 product.F70 product.F71 product.F72 product.F73 product.F80 tech.B3,release.R05,V4.0 多方、非对称及赛中与局间,备战负责人,A09,../imperial-code/trace/README.md
+SUP-05,V1.0,特征复用与费用,v1.0.md#models,分层解释、特征复用与真实成本,实测程序、模型与详情的同源特征、低优先级明细、局部重算与账单，V2.1 联测 AR 复用,改一条规则重算无关项或遗漏空依赖,tech.T4 tech.D5 tech.G5,release.R03,V2.1 复验 AR 特征与重算,分析负责人,A07,../imperial-code/trace/README.md
+SUP-06,V2.0,通用组件治理,v2.0.md#sup-06,键盘、个人进度、分享与撤权,逐页核查通用组件来源、尺寸颜色风格配置、键盘及真机操作,页面自建专用样式或只在模拟视口测试,tech.S3,—,首个界面起查，V2.1 至 V4.0 逐页回归,设计系统负责人,Q5,../imperial-code/trace/README.md
+SUP-07,正式发行,正式运维发行,implementation.md#release,独立交接、运行与恢复,由接手者实测多用户隔离、批次限额、备份恢复、发布回滚、告警和手册,无法恢复或跨用户访问,tech.S1 tech.S2 tech.S3 tech.S4 tech.S5 tech.S6 tech.S7 release.R04,release.R06,各版验适用子项，发行独立接手,平台负责人,A10,../imperial-code/trace/README.md
+SUP-08,V4.0,续演与游戏AI评估,v4.0.md#acceptance,可行性评估与真实续演分别核验,交付可行性评估，分列只读回放、策略模拟、可控续演与游戏AI的来源、状态、权限和接口缺口,从可播放推断可操控或把完整游戏纳入交付,product.F73 tech.E5,—,V4.0 交评估，真实续演另验,研究负责人,A09,../imperial-code/trace/README.md
+SUP-09,V1.0,盲评与材料隔离,v1.0.md#acceptance,独立盲评、留出隔离与错误分布,盲评前冻结真实、合成、留出、过期与权限边界，撤回后核查派生失效,盲标人看过候选答案或同局副本跨组,tech.G6 tech.S5,release.R03,V1.0 盲标，V3.0 与 V4.0 复查曝光和失效,评测负责人,A06,../imperial-code/trace/README.md

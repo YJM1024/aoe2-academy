@@ -1,0 +1,8 @@
+id	实现	正例	反例	真实证据或缺口
+F76.01	internal/publication/share.go#func projectShare	internal/publication/share_test.go#unexpected preview	internal/publication/share_test.go#x.Observer = 1	实证 P0.4 r2 01120 机器版，本机隔离目录，施工取消题，席位2，530517ms。视角按行动席位，未重建玩家战争迷雾
+F76.02	internal/publication/share.go#t.Recipient != user	internal/publication/share_test.go#projection exceeded scope	"internal/publication/share_test.go#call(""owner"", ""read"", read, 404)"	实证 P0.4 r2 01120 机器版，本机隔离目录，指定读者可读，转发给另一账号或导出拒绝
+F76.03	internal/publication/share.go#records[revoke.MatchID] =	"internal/publication/share_test.go#call(""owner"", ""revoke"", rev, 200)"	"internal/publication/share_test.go#call(""reader"", ""read"", read, 404)"	实证 P0.4 r2 01120 机器版，本机隔离目录，撤权后重开，读旧授权拒绝
+S5.02	"internal/publication/share.go#q.Purpose != ""review"""	internal/publication/share_test.go#grant differs from preview	internal/publication/share_test.go#expired ticket remained listed	实证 P0.4 r2 01120 机器版，本机隔离目录，重签缩短期限，旧代作废，另以本机提前过期记录核拒读
+S5.03	internal/publication/share.go#t.Generation != read.Generation	internal/publication/share_test.go#second segment	"internal/publication/share_test.go#call(""reader"", ""read"", tail, 404)"	实证 P0.4 r2 01120 机器版，本机隔离目录，两段按授权分别读取，撤权及过期后第二段拒绝
+S5.07	internal/publication/share.go#t.Generation != revoke.Generation	"internal/publication/share_test.go#call(""reader"", ""read"", fresh, 200)"	"internal/publication/share_test.go#call(""owner"", ""revoke"", rev, 404)"	实证 P0.4 r2 01120 机器版，本机隔离目录，错材料、错接收者与迟到旧代撤销均拒绝，新代仍可读
+D6.03	internal/publication/share.go#ref.At > q.AtMS	internal/publication/share_test.go#missing valid delayed evidence	internal/publication/share_test.go#future reference exposed	实证 P0.4 r2 01120 机器版，本机隔离目录，并行活动末引用晚于名义窗口，提前1ms拒绝，正文仅六字段
