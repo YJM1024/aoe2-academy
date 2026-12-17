@@ -1,0 +1,18 @@
+# 设计对象与核对约束
+
+本页为本次设计任务的定位索引。字段清单与取值由对应专题维护。
+
+| 必核字段 | 约束 | 专题 |
+|---|---|---|
+| Level.key | 三个命名空间各 0～7，旧号不漂移 | D01 |
+| Dimension.question | 绑定具体层与问题 | D02 |
+| FeatureValue.scope | 有对象、时窗、视角和截止，跨局分开 | D03 |
+| Dependency.input | 固定修订，单次计算无环 | D04 |
+| Template.binding | 可回查模板层次与版本 | D05 |
+| Proposal.state | 未经验证不得启用 | D06 |
+| Manifest.revision | 已生效清单不可覆盖 | D07 |
+| MatchOutcome.result | 逐方且允许未知和冲突 | D08 |
+| Assessment.verdict | 判断与证据分离 | D09 |
+| Proposition.scope | 限适用范围和反例 | D10 |
+| Run.key | 重试不重复发布 | D11 |
+| Handoff.ref | 指定对象及修订 | D12 |

@@ -1,0 +1,50 @@
+# Tasks · 系统实体树与三塔设计
+路径以仓库根为准，data-model.md 指[本规格的字段索引](data-model.md)。主责为设计会话，评阅由项目负责人并行开展。勾选表示撰写或作者自检完成。独立签收另计。
+
+## Phase 1 · Setup
+
+- [x] T001 在 specs/003-design-pyramids/spec.md 锁定四个故事与归档范围，覆盖 SC-001。
+
+## Phase 2 · Foundational
+
+- [x] T002 对照 specs/003-design-pyramids/plan.md 和 research.md 固定历史与新增边界，关联 SC-002。
+
+## Phase 3 · US1 基础模型 · P1
+
+独立判据见 [复核路线](quickstart.md) US1。
+
+- [x] T003 [US1] FR-001 定义三树、层级属性与实体身份，补 docs/capabilities/entity-tree.md。docs/architecture/pyramids/D01-entities.md 按 data-model.md 的 Level.key 约束。
+- [x] T004 [US1] FR-002 区分策略、方法、执行器。docs/architecture/pyramids/D02-dimensions.md 按 data-model.md 的 Dimension.question 约束。
+- [x] T005 [US1] FR-003 定义特征与缺证语义。docs/architecture/pyramids/D03-features.md 按 data-model.md 的 FeatureValue.scope 约束。
+- [x] T006 [US1] FR-004 复算时段及跨层去重。docs/architecture/pyramids/D04-dependencies.md 按 data-model.md 的 Dependency.input 约束。
+
+## Phase 4 · US2 演化 · P1
+
+独立判据见 [复核路线](quickstart.md) US2。
+
+- [ ] T007 [US2] FR-005 定义模板合并冲突及未知分支。docs/architecture/pyramids/D05-templates.md 按 data-model.md 的 Template.binding 约束。
+- [ ] T008 [US2] FR-006 规定候选准入及反例。docs/architecture/pyramids/D06-evolution.md 按 data-model.md 的 Proposal.state 约束。
+- [ ] T009 [US2] FR-007 设计局部重算及撤回。docs/architecture/pyramids/D07-versions.md 按 data-model.md 的 Manifest.revision 约束。
+
+## Phase 5 · US3 三塔 · P1
+
+独立判据见 [复核路线](quickstart.md) US3。
+
+- [ ] T010 [US3] FR-008 设计八层比赛与结算反例。docs/architecture/pyramids/D08-match.md 按 data-model.md 的 MatchOutcome.result 约束。
+- [ ] T011 [US3] FR-009 设计八层战术及类型差异。docs/architecture/pyramids/D09-tactics.md 按 data-model.md 的 Assessment.verdict 约束。
+- [ ] T012 [US3] FR-010 设计八层主张及反例。docs/architecture/pyramids/D10-knowledge.md 按 data-model.md 的 Proposition.scope 约束。
+
+## Phase 6 · US4 系统 · P2
+
+独立判据见 [复核路线](quickstart.md) US4。
+
+- [ ] T013 [US4] FR-011 核算执行成本与恢复。docs/architecture/pyramids/D11-execution.md 按 data-model.md 的 Run.key 约束。
+- [ ] T014 [US4] FR-012 串联三树、四模块及反例。docs/architecture/pyramids/D12-system.md 按 data-model.md 的 Handoff.ref 约束。
+
+## Phase 7 · Polish
+
+- [ ] T015 在 docs/architecture/pyramids/README.md 汇总 SC-001～004 入口，在 specs/003-design-pyramids/review.md 记录同版文档与例数核对结果。
+
+## Dependencies & Execution Order
+
+T001 → T002 → US1 → US2 → US3 → US4 → T015。每个故事从前到后编写。US1 是首个可评版本，不缩减后续范围。标题中的 Phase 为任务模板分组，四次交付按 US 编号。各阶段成稿后可并行查看实体与维度、模板与回退、三塔各表、执行与案例，无需派工。

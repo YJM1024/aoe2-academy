@@ -1,5 +1,7 @@
 # 帝国学院 · V0.1 架构基线
 
+新增设计见[系统实体树与三塔专题](pyramids/README.md)。专题增加 M7 终局结算。下列历史架构和验收范围保持原编号。
+
 > **架构设计**　架构设计稿。实现描述仅对应历史候选，当前仓库只交付文档。 [查看说明](../imperial-code/SCOPE.md)
 
 2026-12-15 · 本版按 [现行范围](../imperial-code/SCOPE.md) 核验六项设计。[交付基准](../imperial-code/DELIVERY.md)定义最终目标，[建设总表](../../archive/decisions/early/BUILD-PLAN.md)保留原始编号。本目录给出候选契约与迁移方案。[facts/1](FACTS-V1.md) 保持原义，旧实现的实测边界见[离线分析器](../../archive/decisions/early/ANALYZER.md)。本版不签收任何产品能力。

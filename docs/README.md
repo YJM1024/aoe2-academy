@@ -1,5 +1,7 @@
 # 文档总索引
 
+[系统实体树](capabilities/entity-tree.md) · [三塔总体与详细设计](architecture/pyramids/README.md) · [设计过程与阶段规划](../specs/003-design-pyramids/plan.md)
+
 [项目首页](../README.md) · [当前范围](imperial-code/SCOPE.md) · [120 份来源的去向](../archive/register.md)
 
 优先查对应主题的入口。原始分派、旧版方案、复盘记录和研究结论均按当时的时间与样本解读。
