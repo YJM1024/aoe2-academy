@@ -22,3 +22,7 @@
 [字段与关系入口](../../docs/architecture/entities/README.md) · [通用值与修订](../../docs/architecture/entities/common.md) · [双向关系](../../docs/architecture/entities/relations.md)
 
 D01–D12 仍为前序依据。上述 Proposition.scope 在知识共用结构中查，Handoff.ref 是跨模块携带的固定引用。两者不增加独立叶。
+
+## US7 · 三树索引
+
+以稳定的功能点、技术点和实体点编号关联。功能与技术的边表示需要核对的职责。实体索引区分直接业务对象与支撑所作用的对象。它们是设计导航，不增加实体、持久化关系或运行时权限。层标与技术编号分别解析。

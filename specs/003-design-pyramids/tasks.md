@@ -73,3 +73,14 @@ T001 → T002 → US1 → US2 → US3 → US4 → T015。每个故事从前到�
 - [x] T026 [US6] FR-024 运行、版本与评测。核对 docs/architecture/entities/08-execution.md。重试不重复发布，受理未知先核账，盲评不得互相覆盖。
 - [x] T027 [US6] FR-025 产品与协作。核对 docs/architecture/entities/09-applications.md、docs/architecture/entities/10-access.md。撤权阻断派生阅读，课堂可讲评，虚拟结局不得计分。
 - [x] T028 [US6] FR-026 SC-007 SC-008 全局同版复审与交接。核对 docs/architecture/entities/README.md、relations.md、scenarios.md 和 specs/003-design-pyramids/detail-review.md。从 110 点及 24 层正反核引用，复算时间窗与费用，核对同版摘要。
+
+## US7 · r5 两树整体评审
+
+主责为设计会话。按 T029–034 串行。每轮均按 FR-032 记录问题、修正和复验，未通过不得前进。全局发现问题返回相关轮，重新全局核验。负责人清单见 [tree-review](checklists/tree-review.md)。
+
+- [x] T029 [US7] FR-027 逐支核对 docs/capabilities/product-tree.md，验遗漏、重复、粒度、归类及反例。
+- [x] T030 [US7] FR-028 核对 docs/capabilities/capability-tree.md，验复用、依赖、职责和失效。
+- [x] T031 [US7] FR-029 SC-009 核对 docs/capabilities/mapping.md 和 docs/capabilities/entity-map.csv，往返检查三树和层。
+- [x] T032 [US7] FR-030 SC-009 核对 docs/roadmap/README.md 及两树优先级，解释每处晚依赖与范围例外。
+- [x] T033 [US7] FR-031 核对 docs/capabilities/review-r5.md，写清输入、产出、证据限制、风险和分工。
+- [x] T034 [US7] FR-032 SC-009 SC-010 核对 specs/003-design-pyramids/tree-review.md 及同版全部产物，修正至全局自审通过。

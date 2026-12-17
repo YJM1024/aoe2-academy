@@ -1,6 +1,8 @@
 # 文档总索引
 
-[110 点属性与关系 r4 · 待终审](architecture/entities/README.md) · [双向关系索引](architecture/entities/relations.md) · [本轮复审](../specs/003-design-pyramids/detail-review.md)
+[双树整体评审 r5](capabilities/review-r5.md) · [三树索引](capabilities/entity-index.md) · [评审记录](../specs/003-design-pyramids/tree-review.md)
+
+[110 点属性与关系 r4 · 待终审](architecture/entities/README.md) · [双向关系索引](architecture/entities/relations.md) · [属性复审](../specs/003-design-pyramids/detail-review.md)
 
 [系统实体树 r3 · 已确认](capabilities/entity-tree-r3.md) · [核心关系图](capabilities/entity-relations.md) · [上一轮复审](../specs/003-design-pyramids/entity-review.md) · [原树 r1](capabilities/entity-tree.md)
 

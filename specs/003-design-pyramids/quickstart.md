@@ -14,3 +14,9 @@ SC-001 看任务编号，SC-002 看三塔分层，SC-003 看复算案例，SC-00
 ## US6 · 复审路径
 
 从 [r4 入口](../../docs/architecture/entities/README.md) 选择编号，核对相应实体的身份与字段。再到[双向关系](../../docs/architecture/entities/relations.md)按角色反查目标。独立复验可先只读[场景](../../docs/architecture/entities/scenarios.md)的输入，遮住结论，按正文规则重推。逐轮条件见 [清单](checklists/entity-detail.md)，作者结果见 [记录](detail-review.md)。不需要启动产品。
+
+## US7 · 复核两树
+
+1. 从[结论与限制](../../docs/capabilities/review-r5.md)进入任一末项。例查 F81.02 → M8.02 → 28，再由[实体索引](../../docs/capabilities/entity-index.md)返回对应行。阶段指首次需要，历史标记优先。
+2. 按字符串读取 [CSV](../../docs/capabilities/entity-map.csv)。按空格拆分对端编号，跳过“独立出口”。以功能在左、技术在右分别构造两组关系，差集应为空。按主对象字段分组，分别与实体索引的两列比较，上下文另查。
+3. 对每条关系比较最早阶段，单列 F02.02 与 F16.05.a 的两条例外。取层标的去重集合与[实体层位](../../docs/architecture/entities/layers.md)比对。检查 [复审记录](tree-review.md) 中各项拒绝条件、版本及证据范围。
