@@ -48,3 +48,16 @@
 ## Dependencies & Execution Order
 
 T001 → T002 → US1 → US2 → US3 → US4 → T015。每个故事从前到后编写。US1 是首个可评版本，不缩减后续范围。标题中的 Phase 为任务模板分组，四次交付按 US 编号。各阶段成稿后可并行查看实体与维度、模板与回退、三塔各表、执行与案例，无需派工。
+
+## 增补 · 实体树终审准备 r3
+
+### US5 · 逐轮自审与终审交接
+
+每轮主责为设计会话。按 T016 → T017 → T018 → T019 → T020 → T021 顺序，不并行。未通过时修复并重审，只有复审通过才可进入下一轮。全局退回时重开被影响的轮次，复核后再做完整全局检查。各轮出口见 [核查清单](checklists/entity-review.md)。勾选只代表本轮自检完成。
+
+- [x] T016 [US5] FR-013 评审类型、分类与分析能力，修正 docs/capabilities/entity-tree-r3.md 第 01 和 07 支并复核运行归属。
+- [x] T017 [US5] FR-014 核对赛制与比赛身份，在 docs/capabilities/entity-tree-r3.md 第 02 和 03 支消除歧义。
+- [x] T018 [US5] FR-015 核对 docs/capabilities/entity-tree-r3.md 第 04–06 支及 24 层，复核事实复用。
+- [x] T019 [US5] FR-016 在 docs/capabilities/entity-tree-r3.md 第 08 支复核运行、审计、版本及重试。
+- [x] T020 [US5] FR-017 在 docs/capabilities/entity-tree-r3.md 第 09、10 支复核四模块与权限边界。
+- [x] T021 [US5] FR-018 SC-005 SC-006 完成 docs/capabilities/entity-relations.md、specs/003-design-pyramids/entity-coverage.md 和 specs/003-design-pyramids/entity-review.md，在相同候选上复查各轮与三树，异常修复后重验。

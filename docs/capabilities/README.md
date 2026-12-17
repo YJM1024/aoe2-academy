@@ -2,7 +2,10 @@
 
 | 主文档 | 如何使用 |
 | --- | --- |
-| [系统实体树](entity-tree.md) | 以实体点为叶子，查对象身份、三塔归属及功能点和技术点 |
+| [系统实体树 r3 · 待终审](entity-tree-r3.md) | 查 10 支 110 个实体点的完整树形和逐点职责 |
+| [实体关系和三塔层位](entity-relations.md) | 查同局身份、三塔引用、分析与版本变更 |
+| [复审记录](../../specs/003-design-pyramids/entity-review.md) · [新旧去向与三树对照](../../specs/003-design-pyramids/entity-coverage.md) | 查逐轮裁决、反例、修正、功能点与技术点 |
+| [系统实体树 r1](entity-tree.md) | 保留原来的 74 点，供核对历史设计 |
 | [产品功能树](product-tree.md) | 按用户要完成的事情查最小功能、优先级和产品版本 |
 | [技术能力树](capability-tree.md) | 按实现职责查输入、输出、消费者及工程判据 |
 | [双向映射](mapping.md) | 查直接依赖、比赛与战术层级、反例和证据要求 |
