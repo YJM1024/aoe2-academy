@@ -10,3 +10,7 @@
 | US4 · D11–12 | 从实体树反查两树，模拟权限收回 | 入口可反向追溯，缓存和建议同时受限。跳过未知对象的廉价方案不合格。 |
 
 SC-001 看任务编号，SC-002 看三塔分层，SC-003 看复算案例，SC-004 看实体树和四模块。若收到反馈，保留原候选和异议，再核对受影响章节。
+
+## US6 · 复审路径
+
+从 [r4 入口](../../docs/architecture/entities/README.md) 选择编号，核对相应实体的身份与字段。再到[双向关系](../../docs/architecture/entities/relations.md)按角色反查目标。独立复验可先只读[场景](../../docs/architecture/entities/scenarios.md)的输入，遮住结论，按正文规则重推。逐轮条件见 [清单](checklists/entity-detail.md)，作者结果见 [记录](detail-review.md)。不需要启动产品。

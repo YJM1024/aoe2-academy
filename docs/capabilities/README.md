@@ -2,7 +2,8 @@
 
 | 主文档 | 如何使用 |
 | --- | --- |
-| [系统实体树 r3 · 待终审](entity-tree-r3.md) | 查 10 支 110 个实体点的完整树形和逐点职责 |
+| [实体属性与关系 r4 · 待终审](../architecture/entities/README.md) | 按实体点查字段、取值、业务约束及反向引用 |
+| [系统实体树 r3 · 已确认](entity-tree-r3.md) | 查 10 支 110 个实体点的完整树形和逐点职责，原终审稿保留当时状态 |
 | [实体关系和三塔层位](entity-relations.md) | 查同局身份、三塔引用、分析与版本变更 |
 | [复审记录](../../specs/003-design-pyramids/entity-review.md) · [新旧去向与三树对照](../../specs/003-design-pyramids/entity-coverage.md) | 查逐轮裁决、反例、修正、功能点与技术点 |
 | [系统实体树 r1](entity-tree.md) | 保留原来的 74 点，供核对历史设计 |

@@ -16,3 +16,9 @@
 | Proposition.scope | 限适用范围和反例 | D10 |
 | Run.key | 重试不重复发布 | D11 |
 | Handoff.ref | 指定对象及修订 | D12 |
+
+## US6 · r4 的 110 点逻辑设计
+
+[字段与关系入口](../../docs/architecture/entities/README.md) · [通用值与修订](../../docs/architecture/entities/common.md) · [双向关系](../../docs/architecture/entities/relations.md)
+
+D01–D12 仍为前序依据。上述 Proposition.scope 在知识共用结构中查，Handoff.ref 是跨模块携带的固定引用。两者不增加独立叶。

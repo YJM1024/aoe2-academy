@@ -1,6 +1,8 @@
 # 文档总索引
 
-[系统实体树 r3 · 待终审](capabilities/entity-tree-r3.md) · [实体关系](capabilities/entity-relations.md) · [五轮与全局复审](../specs/003-design-pyramids/entity-review.md) · [原树 r1](capabilities/entity-tree.md)
+[110 点属性与关系 r4 · 待终审](architecture/entities/README.md) · [双向关系索引](architecture/entities/relations.md) · [本轮复审](../specs/003-design-pyramids/detail-review.md)
+
+[系统实体树 r3 · 已确认](capabilities/entity-tree-r3.md) · [核心关系图](capabilities/entity-relations.md) · [上一轮复审](../specs/003-design-pyramids/entity-review.md) · [原树 r1](capabilities/entity-tree.md)
 
 [三塔总体与详细设计](architecture/pyramids/README.md) · [设计过程与阶段规划](../specs/003-design-pyramids/plan.md)
 

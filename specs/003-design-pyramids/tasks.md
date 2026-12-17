@@ -61,3 +61,15 @@ T001 → T002 → US1 → US2 → US3 → US4 → T015。每个故事从前到�
 - [x] T019 [US5] FR-016 在 docs/capabilities/entity-tree-r3.md 第 08 支复核运行、审计、版本及重试。
 - [x] T020 [US5] FR-017 在 docs/capabilities/entity-tree-r3.md 第 09、10 支复核四模块与权限边界。
 - [x] T021 [US5] FR-018 SC-005 SC-006 完成 docs/capabilities/entity-relations.md、specs/003-design-pyramids/entity-coverage.md 和 specs/003-design-pyramids/entity-review.md，在相同候选上复查各轮与三树，异常修复后重验。
+
+## Phase 9 · US6 属性与关系 · P1
+
+依次执行 T022 至 T028，主责为设计会话。各轮均须满足 FR-019、FR-020 和 FR-026。按 [核查清单](checklists/entity-detail.md) 检查，每轮只有复审通过才可进入下一轮。全局失败时修复并复核受影响轮次，重新全局复审直至通过。作者勾选任务，负责人独立终审。
+
+- [x] T022 [US6] FR-019 FR-020 通用字段、身份、结构值和反查规则。核对 docs/architecture/entities/common.md。共用字段不与专属字段重名，未知与零分开。
+- [x] T023 [US6] FR-021 元模型与分析能力。核对 docs/architecture/entities/01-meta.md、docs/architecture/entities/07-analysis.md。说明改写保持原特征，改单位或循环依赖不能复用。
+- [x] T024 [US6] FR-022 游戏规则与赛事。核对 docs/architecture/entities/02-game.md、docs/architecture/entities/03-competition.md。同局位可重开，未上场者不得计贡献，判罚无局不造 M7。
+- [x] T025 [US6] FR-023 比赛、战术、知识及三层事实投影。核对 docs/architecture/entities/04-match.md、docs/architecture/entities/05-tactics.md、docs/architecture/entities/06-knowledge.md。重复来源不扩样，缺视角和事后信息不能推定意图。
+- [x] T026 [US6] FR-024 运行、版本与评测。核对 docs/architecture/entities/08-execution.md。重试不重复发布，受理未知先核账，盲评不得互相覆盖。
+- [x] T027 [US6] FR-025 产品与协作。核对 docs/architecture/entities/09-applications.md、docs/architecture/entities/10-access.md。撤权阻断派生阅读，课堂可讲评，虚拟结局不得计分。
+- [x] T028 [US6] FR-026 SC-007 SC-008 全局同版复审与交接。核对 docs/architecture/entities/README.md、relations.md、scenarios.md 和 specs/003-design-pyramids/detail-review.md。从 110 点及 24 层正反核引用，复算时间窗与费用，核对同版摘要。
