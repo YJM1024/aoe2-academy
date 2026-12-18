@@ -1,5 +1,7 @@
 # 帝国学院 · V0.1 架构基线
 
+[MVP 0.1 单局双塔设计与交接](mvp-0.1/README.md)汇总冷启动、执行、出版与开发验收。
+
 [战术金字塔 L0–L7 详细设计 r8](tactical-analysis/README.md)以 [L3 独立选择](tactical-analysis/L3.md)为核心，附[十四问推演](tactical-analysis/cases.md)。
 
 [比赛金字塔 M0–M7 详细设计 r7](match-analysis/README.md)提供逐层程序算法、[特征索引](match-analysis/features.md)与[完整复算例](match-analysis/coverage.md)。

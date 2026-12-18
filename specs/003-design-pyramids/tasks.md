@@ -117,3 +117,16 @@ T035–040 由设计会话串行完成。每轮依 FR-038 自审，失败即修�
 - [x] T050 [US10] FR-048 SC-016 编写 L4.md、L5.md、L6.md、L7.md，核相邻、接替、单波、空段、分摊与改判。
 - [x] T051 [US10] FR-049 SC-017 编写 cases.md、coverage.md，检算从事实到路线的正反例、模型回执、漏检与范围映射。
 - [x] T052 [US10] FR-050 SC-016 SC-017 生成 features.md，检查同版内容、引用及依赖，在 specs/003-design-pyramids/tactical-review.md 留存逐轮与全局复验。
+
+## US11–14 · MVP 0.1 后续设计
+
+以下任务由本设计会话依次完成，正文位于 docs/architecture/mvp-0.1/，复审写入 specs/003-design-pyramids/mvp-design-review.md。每阶段全局复审是本阶段出口，专题检查按实际问题展开。每次退回修复后重新核验，负责人可按[核对项](checklists/mvp-design.md)并行评阅。未授权工程实施。
+
+- [x] T053 [US11] FR-051 SC-018 建 README.md、catalog.md、rules.md，按 r7/r8 核战术族、模板、结构判据和例子。
+- [x] T054 [US11] FR-052 SC-018 第五阶段全局复审，跨查原题、子型、证据与无名回退，保留同版清单。
+- [ ] T055 [US12] FR-053 SC-019 编写 execution.md、contracts.md，核单局任务、数据流、特征依赖及执行契约。
+- [ ] T056 [US12] FR-054 SC-019 第六阶段全局复审，核路由、幂等、预算、重算和恢复。
+- [ ] T057 [US13] FR-055 SC-020 编写 publication.md 及 examples/ 中 match.md、tactics.md、evidence.md 的双报告设计样例。
+- [ ] T058 [US13] FR-056 SC-020 第七阶段全局复审，复核正文、可查全集、末页、交叉定位和可选网站。
+- [ ] T059 [US14] FR-057 SC-021 生成 handoff.md、scope.md，按原范围逐项查开发依赖、交付与评测方案。
+- [ ] T060 [US14] FR-058 SC-021 第八阶段全局复审，再做四阶段贯通复审。将反馈入口及最终同版结果写入 quickstart.md 和 mvp-design-review.md。

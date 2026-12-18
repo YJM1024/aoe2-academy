@@ -38,3 +38,7 @@ SC-001 看任务编号，SC-002 看三塔分层，SC-003 看复算案例，SC-00
 1. 从[贯穿案例](../../docs/architecture/tactical-analysis/cases.md)查 S、Q、A、B，确认同点多解和独立护建，再删除唯一送达或改到场时刻。
 2. 按[公共问题](../../docs/architecture/tactical-analysis/L3-analysis.md)复算同父预算、余量上下界及等时规则，比较[专属分支](../../docs/architecture/tactical-analysis/L3-types.md)的压塔、扩产和无名回退。从[索引](../../docs/architecture/tactical-analysis/features.md)反查 r7 输入。
 3. 替换赛果和对手防御时刻，检查两类变更的失效范围。按[覆盖与漏检](../../docs/architecture/tactical-analysis/coverage.md)分别算 O0、候选召回和命名交付真命中率。核对[作者记录](tactical-review.md)。
+
+## US11–14 · 设计与交接
+
+以 [MVP 0.1 目录](../../docs/architecture/mvp-0.1/README.md)为当前入口。从首版战术问题进入模式与实例计划，检查同一组合的成立、反例和证据不足分支。按[复审记录](mvp-design-review.md)核各阶段同版材料。

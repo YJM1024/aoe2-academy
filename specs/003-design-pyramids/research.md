@@ -53,3 +53,7 @@
 - [D09](../../docs/architecture/pyramids/D09-tactics.md)规定八层、十四类关系、十四组 T1 和八类候选族。[实体卡](../../docs/architecture/entities/05-tactics.md)限制主体和基数。[旧战术设计](../../docs/architecture/tactics.md)保留 O0 全量初判与独立盲抽。
 - [r7 定义](../../docs/architecture/match-analysis/features.md)是比赛键来源，[D02](../../docs/architecture/pyramids/D02-dimensions.md)给出时间界和资源约束，[D05](../../docs/architecture/pyramids/D05-templates.md)决定如何组合问题，[D11](../../docs/architecture/pyramids/D11-execution.md)限制补证与升级。
 - r8 细化身份归并、证据装配、分析分支和版本影响。以决策而非固定时长切段，避免长准备动作被切碎。以证据和问题区分独立点，避免把两种解释算作协作。八类示例不穷举真实打法，未锁定参数不默认填值。
+
+## US11–14 · 衔接依据
+
+r6 按首次步骤区分接入、比赛、战术、文档和网站。r7 给出确定性特征，r8 给出投影、独立选择、竞争解释及撤回条件。先复用已登记量，避免另建平行统计口径。旧 002 r2 工程材料只在共享工作区参考，历史样本和精选报告不能证明 r6 已实现。沿用 [MVP 0.1](../../docs/capabilities/mvp-0.1.md) 的起始验证场景与限制。全部新代号、样例数值和分工为开发前设计。
