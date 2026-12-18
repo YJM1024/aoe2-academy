@@ -1,6 +1,8 @@
 # 文档总索引
 
-[双树整体评审 r5](capabilities/review-r5.md) · [三树索引](capabilities/entity-index.md) · [评审记录](../specs/003-design-pyramids/tree-review.md)
+[MVP 0.1 双塔范围](capabilities/mvp-0.1.md) · [产品功能树](capabilities/product-tree.md) · [技术能力树](capabilities/capability-tree.md) · [本轮评审](../specs/003-design-pyramids/mvp-review.md)
+
+[上一版双树评审 r5](capabilities/review-r5.md) · [三树索引](capabilities/entity-index.md) · [评审记录](../specs/003-design-pyramids/tree-review.md)
 
 [110 点属性与关系 r4 · 待终审](architecture/entities/README.md) · [双向关系索引](architecture/entities/relations.md) · [属性复审](../specs/003-design-pyramids/detail-review.md)
 
@@ -44,13 +46,13 @@
 ## 产品功能与技术能力
 
 - [产品功能与技术能力](capabilities/README.md)
-- [技术能力树 · 从输入到独立验收 最早 `P0.1`](capabilities/capability-tree.md)
+- [技术能力树 · 从输入到独立验收 最早 `P0`](capabilities/capability-tree.md)
 - [capability.csv](capabilities/capability.csv)
 - [计算条件、失败语义与验收契约 · V1.0 附录](capabilities/contracts.md)
 - [双树交叉核对方法](capabilities/crosscheck.md)
 - [用户场景与验收反例 · V1.0 附录](capabilities/journeys.md)
 - [从产品问题查技术依据，从技术能力查使用处](capabilities/mapping.md)
-- [产品功能树 · 从用户问题到可单独核对的结果 最早 `P0.1`](capabilities/product-tree.md)
+- [产品功能树 · 从用户问题到可单独核对的结果 最早 `P0`](capabilities/product-tree.md)
 - [product.csv](capabilities/product.csv)
 
 ## 架构与契约

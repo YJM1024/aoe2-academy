@@ -84,3 +84,14 @@ T001 → T002 → US1 → US2 → US3 → US4 → T015。每个故事从前到�
 - [x] T032 [US7] FR-030 SC-009 核对 docs/roadmap/README.md 及两树优先级，解释每处晚依赖与范围例外。
 - [x] T033 [US7] FR-031 核对 docs/capabilities/review-r5.md，写清输入、产出、证据限制、风险和分工。
 - [x] T034 [US7] FR-032 SC-009 SC-010 核对 specs/003-design-pyramids/tree-review.md 及同版全部产物，修正至全局自审通过。
+
+## US8 · MVP 0.1 范围与优先级
+
+T035–040 由设计会话串行完成。每轮依 FR-038 自审，失败即修复、重查，合格后继续。全局不通过时重开所有受影响轮并重新全局复审。[需求清单](checklists/mvp-scope.md)供负责人审阅。无工程实施任务。
+
+- [x] T035 [US8] FR-033 SC-011 核 docs/capabilities/product-tree.md，区别逐层阅读与出版，验无网站可读及缺层反例。
+- [x] T036 [US8] FR-034 SC-011 核 docs/capabilities/capability-tree.md，验同版查询、分页并集、证据和重建。
+- [x] T037 [US8] FR-035 SC-012 更新 docs/roadmap/README.md、docs/capabilities/mapping.md、entity-map.csv 和 entity-index.md，验两树优先级、适用条件与双向依赖。
+- [x] T038 [US8] FR-036 SC-011 在 docs/capabilities/mvp-0.1.md 定义交付边界和反例，按单局及失败条件核对。
+- [x] T039 [US8] FR-037 SC-013 在 docs/capabilities/mvp-0.1.md 明确初稿、开发反馈、交付与回写，推演未交付和实体变更。
+- [x] T040 [US8] FR-038 SC-011 SC-012 SC-013 重新读取同版文件，全局检查并在 specs/003-design-pyramids/mvp-review.md 记录退回及复验。
