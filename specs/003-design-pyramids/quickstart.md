@@ -42,3 +42,6 @@ SC-001 看任务编号，SC-002 看三塔分层，SC-003 看复算案例，SC-00
 ## US11–14 · 设计与交接
 
 以 [MVP 0.1 目录](../../docs/architecture/mvp-0.1/README.md)为当前入口。从首版战术问题进入模式与实例计划，检查同一组合的成立、反例和证据不足分支。按[复审记录](mvp-design-review.md)核各阶段同版材料。
+
+- 评阅时先读[战术样稿](../../docs/architecture/mvp-0.1/examples/tactics.md#point-a)，从 7 秒协作、8 秒停采分别回到底稿，再核对[比赛样稿](../../docs/architecture/mvp-0.1/examples/match.md)的事件末项。
+- 开发接手按[交接顺序](../../docs/architecture/mvp-0.1/handoff.md)和[末项清单](../../docs/architecture/mvp-0.1/scope.md)比较 002 的候选与缺口。评阅或实测反馈按[回写约定](../../docs/architecture/mvp-0.1/handoff.md#feedback)关联原末项、来源、判断和复验位置。

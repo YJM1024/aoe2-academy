@@ -128,5 +128,5 @@ T035–040 由设计会话串行完成。每轮依 FR-038 自审，失败即修�
 - [x] T056 [US12] FR-054 SC-019 第六阶段全局复审，核路由、幂等、预算、重算和恢复。
 - [x] T057 [US13] FR-055 SC-020 编写 publication.md 及 examples/ 中 match.md、tactics.md、evidence.md 的双报告设计样例。
 - [x] T058 [US13] FR-056 SC-020 第七阶段全局复审，复核正文、可查全集、末页、交叉定位和可选网站。
-- [ ] T059 [US14] FR-057 SC-021 生成 handoff.md、scope.md，按原范围逐项查开发依赖、交付与评测方案。
-- [ ] T060 [US14] FR-058 SC-021 第八阶段全局复审，再做四阶段贯通复审。将反馈入口及最终同版结果写入 quickstart.md 和 mvp-design-review.md。
+- [x] T059 [US14] FR-057 SC-021 生成 handoff.md、scope.md，按原范围逐项查开发依赖、交付与评测方案。
+- [x] T060 [US14] FR-058 SC-021 第八阶段全局复审，再做四阶段贯通复审。将反馈入口及最终同版结果写入 quickstart.md 和 mvp-design-review.md。
