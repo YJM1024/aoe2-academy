@@ -6,6 +6,8 @@
 
 [历史战术设计](../tactics.md) · [实例模板](D05-templates.md) · [时机方法](D02-dimensions.md)
 
+[r8 八层详细设计](../tactical-analysis/README.md) · [L3 如何立点](../tactical-analysis/L3.md) · [公共问题](../tactical-analysis/L3-analysis.md) · [专属问题](../tactical-analysis/L3-types.md) · [合成复算](../tactical-analysis/cases.md)
+
 ## 1　八层对象和计算
 
 | 层与实体点 | 属性与输入 | 本层独立问题 | 策略、方法与输出 | 复用和否决 |

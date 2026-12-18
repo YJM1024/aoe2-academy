@@ -106,3 +106,14 @@ T035–040 由设计会话串行完成。每轮依 FR-038 自审，失败即修�
 - [x] T044 [US9] FR-042 SC-014 编写 docs/architecture/match-analysis/M5.md、M6.md，核结构、重叠、残余、异步和变点。
 - [x] T045 [US9] FR-043 SC-015 编写 docs/architecture/match-analysis/M7.md、coverage.md，核通道、终值、赛后隔离、P0 和跨层例。
 - [x] T046 [US9] FR-044 SC-014 SC-015 重读全部交付物，在 specs/003-design-pyramids/match-review.md 记录五轮证据和同版全局复验，核 docs/architecture/match-analysis/features.md。
+
+## US10 · L0–L7 与战术点
+
+主责为本设计会话，串行执行。下列正文路径均相对 docs/architecture/tactical-analysis/。每轮修复后读回复核，最后重开受影响轮再跑全部判据。负责人可按[核对问题](checklists/tactical-design.md)并行评阅。
+
+- [x] T047 [US10] FR-045 SC-016 编写 README.md、L0.md、L1.md、L2.md，核原引用、时间、跨片去重、残余及 O0 缺包。
+- [x] T048 [US10] FR-046 SC-016 编写 L3.md，验证多解、异点、无动作、删信号和漏检分支的立点与撤回。
+- [x] T049 [US10] FR-047 SC-016 编写 L3-analysis.md、L3-types.md，检查十四问、八族及未知计划，复算时限、互斥方案和反证。
+- [x] T050 [US10] FR-048 SC-016 编写 L4.md、L5.md、L6.md、L7.md，核相邻、接替、单波、空段、分摊与改判。
+- [x] T051 [US10] FR-049 SC-017 编写 cases.md、coverage.md，检算从事实到路线的正反例、模型回执、漏检与范围映射。
+- [x] T052 [US10] FR-050 SC-016 SC-017 生成 features.md，检查同版内容、引用及依赖，在 specs/003-design-pyramids/tactical-review.md 留存逐轮与全局复验。

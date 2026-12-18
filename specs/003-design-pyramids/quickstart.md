@@ -32,3 +32,9 @@ SC-001 看任务编号，SC-002 看三塔分层，SC-003 看复算案例，SC-00
 1. 打开[八层目录](../../docs/architecture/match-analysis/README.md)，从 M5.03 反查 M4、M2 和 M1。对比同点共现、持续并行与设施忙时。
 2. 用[同一局数据](../../docs/architecture/match-analysis/coverage.md)复算三个分段、工作量与终局，再删去一项证据。对照 [M3](../../docs/architecture/match-analysis/M3.md) 的十六域，确认零分母、端点错位和时长覆盖的退回处理。
 3. 在[特征索引](../../docs/architecture/match-analysis/features.md)选任一键，核生产问题、直接引用和复算分支。查 [M7](../../docs/architecture/match-analysis/M7.md) 的双通道与截尾例。最后核对[五轮和全局记录](match-review.md)，不把记录当作产品实测。
+
+## US10 · 战术复审入口
+
+1. 从[贯穿案例](../../docs/architecture/tactical-analysis/cases.md)查 S、Q、A、B，确认同点多解和独立护建，再删除唯一送达或改到场时刻。
+2. 按[公共问题](../../docs/architecture/tactical-analysis/L3-analysis.md)复算同父预算、余量上下界及等时规则，比较[专属分支](../../docs/architecture/tactical-analysis/L3-types.md)的压塔、扩产和无名回退。从[索引](../../docs/architecture/tactical-analysis/features.md)反查 r7 输入。
+3. 替换赛果和对手防御时刻，检查两类变更的失效范围。按[覆盖与漏检](../../docs/architecture/tactical-analysis/coverage.md)分别算 O0、候选召回和命名交付真命中率。核对[作者记录](tactical-review.md)。

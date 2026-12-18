@@ -47,3 +47,9 @@
 ### 01120 历史输入摘录
 
 工作区 002 的 `specs/002-sage-pyramids/dimensions.md` 第 11 行，来源文件 SHA-256 为 `725151b2c8cad50fa3b5ddc1a411f869f94266d51c8743f2b158c16311683437`。该开发专题没有随本设计归档。历史记录给出的游戏时刻为乙 e960 完成封建 481000 ms、乙射箭场开工 483535 ms、完工 523172 ms、甲 e1152 完成封建 557453 ms。本设计只据这四个数复算时差，不据此承诺解析器可用性或甲方视野。
+
+## US10 · 决策依据
+
+- [D09](../../docs/architecture/pyramids/D09-tactics.md)规定八层、十四类关系、十四组 T1 和八类候选族。[实体卡](../../docs/architecture/entities/05-tactics.md)限制主体和基数。[旧战术设计](../../docs/architecture/tactics.md)保留 O0 全量初判与独立盲抽。
+- [r7 定义](../../docs/architecture/match-analysis/features.md)是比赛键来源，[D02](../../docs/architecture/pyramids/D02-dimensions.md)给出时间界和资源约束，[D05](../../docs/architecture/pyramids/D05-templates.md)决定如何组合问题，[D11](../../docs/architecture/pyramids/D11-execution.md)限制补证与升级。
+- r8 细化身份归并、证据装配、分析分支和版本影响。以决策而非固定时长切段，避免长准备动作被切碎。以证据和问题区分独立点，避免把两种解释算作协作。八类示例不穷举真实打法，未锁定参数不默认填值。
