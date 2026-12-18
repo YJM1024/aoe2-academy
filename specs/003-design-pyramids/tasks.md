@@ -124,8 +124,8 @@ T035–040 由设计会话串行完成。每轮依 FR-038 自审，失败即修�
 
 - [x] T053 [US11] FR-051 SC-018 建 README.md、catalog.md、rules.md，按 r7/r8 核战术族、模板、结构判据和例子。
 - [x] T054 [US11] FR-052 SC-018 第五阶段全局复审，跨查原题、子型、证据与无名回退，保留同版清单。
-- [ ] T055 [US12] FR-053 SC-019 编写 execution.md、contracts.md，核单局任务、数据流、特征依赖及执行契约。
-- [ ] T056 [US12] FR-054 SC-019 第六阶段全局复审，核路由、幂等、预算、重算和恢复。
+- [x] T055 [US12] FR-053 SC-019 编写 execution.md、contracts.md，核单局任务、数据流、特征依赖及执行契约。
+- [x] T056 [US12] FR-054 SC-019 第六阶段全局复审，核路由、幂等、预算、重算和恢复。
 - [ ] T057 [US13] FR-055 SC-020 编写 publication.md 及 examples/ 中 match.md、tactics.md、evidence.md 的双报告设计样例。
 - [ ] T058 [US13] FR-056 SC-020 第七阶段全局复审，复核正文、可查全集、末页、交叉定位和可选网站。
 - [ ] T059 [US14] FR-057 SC-021 生成 handoff.md、scope.md，按原范围逐项查开发依赖、交付与评测方案。
