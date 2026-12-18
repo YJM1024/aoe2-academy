@@ -95,3 +95,14 @@ T035–040 由设计会话串行完成。每轮依 FR-038 自审，失败即修�
 - [x] T038 [US8] FR-036 SC-011 在 docs/capabilities/mvp-0.1.md 定义交付边界和反例，按单局及失败条件核对。
 - [x] T039 [US8] FR-037 SC-013 在 docs/capabilities/mvp-0.1.md 明确初稿、开发反馈、交付与回写，推演未交付和实体变更。
 - [x] T040 [US8] FR-038 SC-011 SC-012 SC-013 重新读取同版文件，全局检查并在 specs/003-design-pyramids/mvp-review.md 记录退回及复验。
+
+## US9 · M0–M7 设计
+
+设计会话按 T041–046 串行执行。每轮均依 FR-044 修复并复验至通过，最后失败重开来源轮及受影响轮，重新全局核对。[问题清单](checklists/match-design.md)供负责人查阅。作者复审不代替独立验收。
+
+- [x] T041 [US9] FR-039 SC-014 编写 docs/architecture/match-analysis/README.md、M0.md、M1.md，核来源列、时钟、冲突和事件守恒。
+- [x] T042 [US9] FR-040 SC-014 编写 docs/architecture/match-analysis/M2.md、M4.md，核代次、区间、十二类状态与短命反例。
+- [x] T043 [US9] FR-041 SC-014 编写 docs/architecture/match-analysis/M3.md，核十六域输入、分母、去重、证据与后置依赖。
+- [x] T044 [US9] FR-042 SC-014 编写 docs/architecture/match-analysis/M5.md、M6.md，核结构、重叠、残余、异步和变点。
+- [x] T045 [US9] FR-043 SC-015 编写 docs/architecture/match-analysis/M7.md、coverage.md，核通道、终值、赛后隔离、P0 和跨层例。
+- [x] T046 [US9] FR-044 SC-014 SC-015 重读全部交付物，在 specs/003-design-pyramids/match-review.md 记录五轮证据和同版全局复验，核 docs/architecture/match-analysis/features.md。

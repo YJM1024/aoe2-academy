@@ -6,6 +6,8 @@
 
 [历史比赛模型与 16 个指标域](../match.md) · [共享字段契约](../contracts.md) · [特征字典](D03-features.md)
 
+详细设计见 [M0–M7 执行顺序与逐层定义](../match-analysis/README.md)、[特征反查](../match-analysis/features.md)及[单局复算](../match-analysis/coverage.md)。
+
 ## 1　八层结构与数据流
 
 每行的对象列为实体点及专属属性。共同继承 Ref、Scope、主体、证据、覆盖及修订头。输入可以跨层直读。应用按观察者与截止重新裁剪。

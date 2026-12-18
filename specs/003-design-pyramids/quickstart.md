@@ -26,3 +26,9 @@ SC-001 看任务编号，SC-002 看三塔分层，SC-003 看复算案例，SC-00
 1. 打开[范围](../../docs/capabilities/mvp-0.1.md)与[逐点表](../../docs/capabilities/entity-map.csv)。按字符串读编号，第四列仅为原路线。按 MVP 优先级和首次步骤统计两树，核对[执行顺序](../../docs/roadmap/README.md)。
 2. 从 F01.05 追 D7.03，从 F83.01–02 查两塔的直接层，沿 F88.03、F88.05 找分段读数和回证。移除 F89 与 S10 后再检查 P0 前置。按 [US7 的反查方法](tree-review.md)核双方对端集合及保留的两条跨期资料。
 3. 推演 A1–A6，再用“正文缩短”“部分交付”“赛后改判”三个例子判断哪些资料应当修订。设计检查和后续工程验收分开。见[本轮记录](mvp-review.md)。
+
+## US9 · 单局比赛设计复核
+
+1. 打开[八层目录](../../docs/architecture/match-analysis/README.md)，从 M5.03 反查 M4、M2 和 M1。对比同点共现、持续并行与设施忙时。
+2. 用[同一局数据](../../docs/architecture/match-analysis/coverage.md)复算三个分段、工作量与终局，再删去一项证据。对照 [M3](../../docs/architecture/match-analysis/M3.md) 的十六域，确认零分母、端点错位和时长覆盖的退回处理。
+3. 在[特征索引](../../docs/architecture/match-analysis/features.md)选任一键，核生产问题、直接引用和复算分支。查 [M7](../../docs/architecture/match-analysis/M7.md) 的双通道与截尾例。最后核对[五轮和全局记录](match-review.md)，不把记录当作产品实测。

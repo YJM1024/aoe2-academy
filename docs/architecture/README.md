@@ -1,5 +1,7 @@
 # 帝国学院 · V0.1 架构基线
 
+[比赛金字塔 M0–M7 详细设计 r7](match-analysis/README.md)提供逐层程序算法、[特征索引](match-analysis/features.md)与[完整复算例](match-analysis/coverage.md)。
+
 新增设计见[110 点属性与关系 r4](entities/README.md)和[系统实体树与三塔专题](pyramids/README.md)。专题增加 M7 终局结算。下列历史架构和验收范围保持原编号。
 
 > **架构设计**　架构设计稿。实现描述仅对应历史候选，当前仓库只交付文档。 [查看说明](../imperial-code/SCOPE.md)
