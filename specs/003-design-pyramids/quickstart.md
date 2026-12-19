@@ -45,3 +45,14 @@ SC-001 看任务编号，SC-002 看三塔分层，SC-003 看复算案例，SC-00
 
 - 评阅时先读[战术样稿](../../docs/architecture/mvp-0.1/examples/tactics.md#point-a)，从 7 秒协作、8 秒停采分别回到底稿，再核对[比赛样稿](../../docs/architecture/mvp-0.1/examples/match.md)的事件末项。
 - 开发接手按[交接顺序](../../docs/architecture/mvp-0.1/handoff.md)和[末项清单](../../docs/architecture/mvp-0.1/scope.md)比较 002 的候选与缺口。评阅或实测反馈按[回写约定](../../docs/architecture/mvp-0.1/handoff.md#feedback)关联原末项、来源、判断和复验位置。
+
+## US15 · 方向评审路径
+
+先读[复盘方向稿](../../docs/architecture/ai-review/direction.md)，尝试说明先升封建的一方在对手升代前做到了哪一步。再读[逐章设计](../../docs/architecture/ai-review/report.md)，把护建到场时间改到完工时刻，检查哪些判断须撤回。按[负责人评阅项](checklists/ai-review-direction.md)确认阅读顺序、评价深度和练习取舍。作者检查另见[复审记录](ai-review-direction-audit.md)。
+
+## US16–18 · 第九阶段正式交付核对
+
+1. 读[完整报告](../../docs/architecture/ai-review/sample.md)，先分别解释比交接目标晚 22 秒和比破口晚 12 秒。沿[证据册](../../docs/architecture/ai-review/evidence.md#e06)从 E06 查到 E09，再反查第四章。
+2. 打开[逐章设计](../../docs/architecture/ai-review/chapters.md#u04c)，从 M3.13、T1.05、T1.06 查耗时界、期限和余量。用[反查表](../../docs/architecture/ai-review/sources.md#pT1)找同一输出还用在哪一章。核六章、附录与九方向。
+3. 去掉结算，保留对局过程。只改信号时刻，再看第六章的变式题。两次变化分别检查[判断边界](../../docs/architecture/ai-review/execution.md#choice)和[重算](../../docs/architecture/ai-review/execution.md#talk)。查 E10 的反例是否仍成立。
+4. 按[检查表](checklists/ai-review-delivery.md)与[复审记录](ai-review-delivery.md)核 r13–r14。这里的演算和作者评审只验设计。产品调用、教练盲比和独立验收须另取真实证据。

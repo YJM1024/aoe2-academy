@@ -130,3 +130,33 @@ T035–040 由设计会话串行完成。每轮依 FR-038 自审，失败即修�
 - [x] T058 [US13] FR-056 SC-020 第七阶段全局复审，复核正文、可查全集、末页、交叉定位和可选网站。
 - [x] T059 [US14] FR-057 SC-021 生成 handoff.md、scope.md，按原范围逐项查开发依赖、交付与评测方案。
 - [x] T060 [US14] FR-058 SC-021 第八阶段全局复审，再做四阶段贯通复审。将反馈入口及最终同版结果写入 quickstart.md 和 mvp-design-review.md。
+
+## US15 · 第九阶段方向稿 r13（P1）
+
+交付入口为 docs/architecture/ai-review/。下列任务由设计会话完成。T061 为依据，T062、T063 可分别起草，T064 合读后再做 T065。按 quickstart.md 的 US15 路径独立查方向。未授权继续完整样例或实施。
+
+- [x] T061 [US15] FR-059 SC-022 在 docs/architecture/ai-review/research.md 区分用户任务、专业能力、项目材料、一手研究和不可外推项。
+- [x] T062 [US15] FR-060 SC-023 在 docs/architecture/ai-review/report.md 设计每章问题、材料、分析、输出、降级和追问。对照原十二项，不漏能力画像及学习建议。
+- [x] T063 [US15] FR-061 SC-023 SC-024 在 docs/architecture/ai-review/README.md 以局部试读和反例检查事前与事后、决策质量与效果、练习和追问。
+- [x] T064 [US15] FR-062 SC-024 在 docs/architecture/ai-review/research.md 明确独立对照、误导和教学复测，保留 specs/003-design-pyramids/checklists/ai-review-direction.md 待负责人判断。
+- [x] T065 [US15] FR-059 FR-060 FR-061 FR-062 SC-022 SC-023 SC-024 核对入口、反例、来源、内容取舍与边界。专题和本轮全局复审修复至通过，证据在 specs/003-design-pyramids/ai-review-direction-audit.md，停在方向评审。
+
+## 第九阶段 · r14 详细设计与整阶段交付
+
+主责为设计会话。下列正文以 docs/architecture/ai-review/ 为根，复审在 specs/003-design-pyramids/ai-review-delivery.md。以已核定资料为前置，依次完成 US16 → US17 → US18。各故事内部可分别复查键与语义、执行与交互、计算与阅读。每次修复回查受影响项，最终同版复验。
+
+### US16 · 逐章取数和组合
+
+- [x] T066 [US16] FR-063 SC-025 编制 chapters.md、sources.md，逐问查双塔层、键、类型与输入端口。反向核每个键的生产锚点。
+- [x] T067 [US16] FR-064 SC-025 在 chapters.md 核六章、九方向、附录的计算、时窗、条件与失败处理。检验分母、并集、时序和反例。
+
+### US17 · 分工、评价、交互
+
+- [x] T068 [US17] FR-065 SC-026 在 execution.md 细化运行、执行器、费用、回执、隔离和重算，核无模型及权限异常。
+- [x] T069 [US17] FR-066 SC-026 在 execution.md 明确评价、独立复核、补证改判、训练和盲比。对照隐藏后效、信号变化与零分母。
+
+### US18 · 样例与最终交接
+
+- [x] T070 [US18] FR-067 SC-027 写 sample.md 与 evidence.md。固定整局材料，双向复算双方时间线、决定、影响与练习。
+- [x] T071 [US18] FR-068 SC-025 SC-026 SC-027 完成 README.md、direction.md、specs/003-design-pyramids/quickstart.md 和阶段复审，记录专题与修复。
+- [x] T072 [US18] FR-068 SC-027 全局复审 r13–14、上游契约与同版交付物，按 specs/003-design-pyramids/checklists/ai-review-delivery.md 和 ai-review-delivery.md 核验，归档设计。
