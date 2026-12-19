@@ -101,3 +101,5 @@ flowchart LR
 同一版本内部可分工。各版按 [建设顺序](../roadmap/versions.md) 串行。仅引擎可在隔离端口用明确标识的替身验证调用方，真实重演与续演仍缺证。V2.0 交互回放、V2.1 AR 与 AI 决策复盘、V2.2 手工原创媒体分别复核。
 
 **设计 r15**　[跨比赛分析与战术持续演化](cross-match/README.md) · [第十至十三阶段设计目录](../../specs/003-design-pyramids/batch-10-13/README.md)
+
+**设计 r16**　[知识金字塔详细设计](knowledge-analysis/README.md) · [第十至十三阶段设计目录](../../specs/003-design-pyramids/batch-10-13/README.md)

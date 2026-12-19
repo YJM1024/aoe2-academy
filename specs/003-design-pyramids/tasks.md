@@ -175,9 +175,9 @@ T035–040 由设计会话串行完成。每轮依 FR-038 自审，失败即修�
 
 ## US20 · 知识金字塔详细设计 · r16
 
-- [ ] T076 [US20] FR-072 SC-029 在 docs/architecture/knowledge-analysis/README.md 交付「追溯八层判断」设计或复核。每层有独立问题、正例和近似反例。层间跳转不能自动提升证据等级。
-- [ ] T077 [US20] FR-073 SC-029 在 docs/architecture/knowledge-analysis/atlas.md 交付「按不同知识类型检索」设计或复核。从组合返回原层，不重复统计共享前提。拒绝循环先修和缺少必要前提的肯定结论。
-- [ ] T078 [US20] FR-074 SC-029 在 docs/architecture/knowledge-analysis/cases.md 交付「从案例形成有条件知识」设计或复核。样本不足保留假设，改变一个条件后能够改判。
+- [x] T076 [US20] FR-072 SC-029 在 docs/architecture/knowledge-analysis/README.md 交付「追溯八层判断」设计或复核。每层有独立问题、正例和近似反例。层间跳转不能自动提升证据等级。
+- [x] T077 [US20] FR-073 SC-029 在 docs/architecture/knowledge-analysis/atlas.md 交付「按不同知识类型检索」设计或复核。从组合返回原层，不重复统计共享前提。拒绝循环先修和缺少必要前提的肯定结论。
+- [x] T078 [US20] FR-074 SC-029 在 docs/architecture/knowledge-analysis/cases.md 交付「从案例形成有条件知识」设计或复核。样本不足保留假设，改变一个条件后能够改判。
 
 阶段全局复审及修复证据记于 specs/003-design-pyramids/batch-10-13/stage-11.md。设计会话负责，按前项顺序完成后归档。
 

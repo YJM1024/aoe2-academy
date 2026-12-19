@@ -9,3 +9,9 @@
 [正文](../../../docs/architecture/cross-match/README.md) · [阶段复审](stage-10.md)
 
 可从七项机会复算两类分母、相似度、近似反例和改版影响。传给下一阶段的是带范围的证据集合。
+
+## 第十一阶段 · r16　知识金字塔详细设计
+
+[正文](../../../docs/architecture/knowledge-analysis/README.md) · [阶段复审](stage-11.md)
+
+K0–K7 共 32 个维度，附 182 个原目录节点和正反向依赖，使用同局不同主张演示证据角色。
