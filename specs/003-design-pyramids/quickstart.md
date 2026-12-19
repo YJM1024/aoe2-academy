@@ -58,3 +58,7 @@ SC-001 看任务编号，SC-002 看三塔分层，SC-003 看复算案例，SC-00
 4. 按[检查表](checklists/ai-review-delivery.md)与[复审记录](ai-review-delivery.md)核 r13–r14。这里的演算和作者评审只验设计。产品调用、教练盲比和独立验收须另取真实证据。
 
 **r14.1 复核**　以[正式报告](../../docs/architecture/ai-review/sample.md)和[逐章规范](../../docs/architecture/ai-review/report.md)为当前文本。原版与修订版的范围对照见[全局复审记录](ai-review-editorial-audit.md)。
+
+## US19–23 · 跨局至产品
+
+从[批次目录](batch-10-13/README.md)按已交付阶段阅读。第十阶段复算独立机会和局权重，删除一条观测再核未知。第十一阶段从主张追到先修和反例，核对一种条件翻转。第十二阶段切换构建，说明受影响与未受影响集合。第十三阶段离线打开交互稿，走完四入口并核实假设未覆盖事实。最终在同一归档上从两端复查。

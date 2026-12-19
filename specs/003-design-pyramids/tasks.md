@@ -164,3 +164,39 @@ T035–040 由设计会话串行完成。每轮依 FR-038 自审，失败即修�
 ### r14.1 · 既有任务的表述复核
 
 本次沿用 US15–18 的 T061–T072。按 T062–T064 核对叙述与原需求，T066–T069 对照取数、分工和判断条件，T070–T072 核对同局全文、证据与全局复审。T061、T065 的历史研究及评审保留原记录。结果见[表述修订复审](ai-review-editorial-audit.md)。
+
+## US19 · 跨比赛分析与战术持续演化 · r15
+
+- [x] T073 [US19] FR-069 SC-028 在 docs/architecture/cross-match/README.md 交付「分析师按可比条件选局」设计或复核。同局多份导出只计一次，缺第二局时不能直接比较第一、三局。
+- [x] T074 [US19] FR-070 SC-028 在 docs/architecture/cross-match/discovery.md 交付「复核多维统计与新战术」设计或复核。同一结构有两种结果仍按同一发现规则入组，重算两种分母和距离。
+- [x] T075 [US19] FR-071 SC-028 在 docs/architecture/cross-match/evolution.md 交付「管理模板及重跑」设计或复核。改失效规则时包含旧空窗，未获独立验证不能变更生产清单。
+
+阶段全局复审及修复证据记于 specs/003-design-pyramids/batch-10-13/stage-10.md。设计会话负责，按前项顺序完成后归档。
+
+## US20 · 知识金字塔详细设计 · r16
+
+- [ ] T076 [US20] FR-072 SC-029 在 docs/architecture/knowledge-analysis/README.md 交付「追溯八层判断」设计或复核。每层有独立问题、正例和近似反例。层间跳转不能自动提升证据等级。
+- [ ] T077 [US20] FR-073 SC-029 在 docs/architecture/knowledge-analysis/atlas.md 交付「按不同知识类型检索」设计或复核。从组合返回原层，不重复统计共享前提。拒绝循环先修和缺少必要前提的肯定结论。
+- [ ] T078 [US20] FR-074 SC-029 在 docs/architecture/knowledge-analysis/cases.md 交付「从案例形成有条件知识」设计或复核。样本不足保留假设，改变一个条件后能够改判。
+
+阶段全局复审及修复证据记于 specs/003-design-pyramids/batch-10-13/stage-11.md。设计会话负责，按前项顺序完成后归档。
+
+## US21 · 游戏 Wiki 与知识数据处理 · r17
+
+- [ ] T079 [US21] FR-075 SC-030 在 docs/architecture/wiki-data/README.md 交付「查询游戏数据及出处」设计或复核。同名异物不能误连，地图规则与一局生成结果分开。
+- [ ] T080 [US21] FR-076 SC-030 在 docs/architecture/wiki-data/pipeline.md 交付「追踪补丁与知识生产」设计或复核。同一条规则跨两个构建手算，并证明无关结果可保留。
+- [ ] T081 [US21] FR-077 SC-030 在 docs/architecture/wiki-data/contracts.md 交付「核对数据消费」设计或复核。越权、冲突、历史版和证据缺失分开处理。
+
+阶段全局复审及修复证据记于 specs/003-design-pyramids/batch-10-13/stage-12.md。设计会话负责，按前项顺序完成后归档。
+
+## US22 · 产品总体设计与交互原型 · r18
+
+- [ ] T082 [US22] FR-078 SC-031 在 docs/product/academy/README.md 交付「用户从四个模块完成任务」设计或复核。从四个入口都能完成有结果的操作，明确原型和后续实现范围。
+- [ ] T083 [US22] FR-079 SC-031 在 docs/product/academy/index.html 交付「体验核心操作」设计或复核。更换构建后规则值和适用性同步，推演不能改写比赛事实。
+- [ ] T084 [US22] FR-080 SC-031 在 docs/product/academy/journeys.md 交付「评审产品覆盖」设计或复核。显式列未实现内容，不能用无交互页面代替实际可操作原型。
+
+阶段全局复审及修复证据记于 specs/003-design-pyramids/batch-10-13/stage-13.md。设计会话负责，按前项顺序完成后归档。
+
+## US23 · 第十至十三阶段跨阶段复审 · r18.1
+
+- [ ] T085 [US23] FR-081 SC-032 在 specs/003-design-pyramids/batch-10-13/global-review.md 交付「核查全链路」设计或复核。最终同版全部通过，归档可读取，分支仅含核准材料。
