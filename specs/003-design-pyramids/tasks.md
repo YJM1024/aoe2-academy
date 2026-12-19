@@ -183,9 +183,9 @@ T035–040 由设计会话串行完成。每轮依 FR-038 自审，失败即修�
 
 ## US21 · 游戏 Wiki 与知识数据处理 · r17
 
-- [ ] T079 [US21] FR-075 SC-030 在 docs/architecture/wiki-data/README.md 交付「查询游戏数据及出处」设计或复核。同名异物不能误连，地图规则与一局生成结果分开。
-- [ ] T080 [US21] FR-076 SC-030 在 docs/architecture/wiki-data/pipeline.md 交付「追踪补丁与知识生产」设计或复核。同一条规则跨两个构建手算，并证明无关结果可保留。
-- [ ] T081 [US21] FR-077 SC-030 在 docs/architecture/wiki-data/contracts.md 交付「核对数据消费」设计或复核。越权、冲突、历史版和证据缺失分开处理。
+- [x] T079 [US21] FR-075 SC-030 在 docs/architecture/wiki-data/README.md 交付「查询游戏数据及出处」设计或复核。同名异物不能误连，地图规则与一局生成结果分开。
+- [x] T080 [US21] FR-076 SC-030 在 docs/architecture/wiki-data/pipeline.md 交付「追踪补丁与知识生产」设计或复核。同一条规则跨两个构建手算，并证明无关结果可保留。
+- [x] T081 [US21] FR-077 SC-030 在 docs/architecture/wiki-data/contracts.md 交付「核对数据消费」设计或复核。越权、冲突、历史版和证据缺失分开处理。
 
 阶段全局复审及修复证据记于 specs/003-design-pyramids/batch-10-13/stage-12.md。设计会话负责，按前项顺序完成后归档。
 

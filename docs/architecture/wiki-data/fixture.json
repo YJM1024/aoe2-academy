@@ -1,0 +1,99 @@
+{
+  "kind": "synthetic-design-only",
+  "unit": "illustrative_distance",
+  "program": "fixed_route_drill",
+  "rules": {
+    "speed_u_per_s": 2,
+    "preparation_ms": 0,
+    "rounding": "ceil_ms",
+    "endpoint": "inclusive",
+    "party": 4,
+    "motion": "same_speed_clear_outer",
+    "short_only_if_clear": true
+  },
+  "layouts": {
+    "G1": {
+      "outer_u": 84,
+      "short_u": 36
+    },
+    "G2": {
+      "outer_u": 100,
+      "short_u": 36
+    }
+  },
+  "match": {
+    "id": "FG-01",
+    "build": "G1",
+    "ready_ms": 1512000,
+    "deadline_ms": 1560000,
+    "closed_ms": 1534000,
+    "confirmed_ms": 1536000,
+    "started_ms": 1540000,
+    "breach_ms": 1570000,
+    "arrived_ms": 1582000
+  },
+  "vectors": [
+    {
+      "build": "G1",
+      "ready_ms": 1512000,
+      "outer_ms": 42000,
+      "latest_ms": 1518000,
+      "margin_ms": 6000
+    },
+    {
+      "build": "G1",
+      "ready_ms": 1518000,
+      "outer_ms": 42000,
+      "latest_ms": 1518000,
+      "margin_ms": 0
+    },
+    {
+      "build": "G1",
+      "ready_ms": 1522000,
+      "outer_ms": 42000,
+      "latest_ms": 1518000,
+      "margin_ms": -4000
+    },
+    {
+      "build": "G2",
+      "ready_ms": 1512000,
+      "outer_ms": 50000,
+      "latest_ms": 1510000,
+      "margin_ms": -2000
+    }
+  ],
+  "cases": [
+    {
+      "when": "insufficient_rights",
+      "response": "unavailable"
+    },
+    {
+      "when": "missing_build",
+      "response": "build_required"
+    },
+    {
+      "when": "ambiguous_alias",
+      "response": "choose_identity"
+    },
+    {
+      "when": "missing_evidence",
+      "response": "unverified"
+    },
+    {
+      "when": "incompatible_effects",
+      "response": "conflict"
+    },
+    {
+      "when": "predicate_false",
+      "response": "inapplicable"
+    },
+    {
+      "when": "old_permitted",
+      "response": "historical"
+    },
+    {
+      "when": "reader_changed",
+      "response": "refresh_scope"
+    }
+  ]
+}

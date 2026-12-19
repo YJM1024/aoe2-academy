@@ -15,3 +15,9 @@
 [正文](../../../docs/architecture/knowledge-analysis/README.md) · [阶段复审](stage-11.md)
 
 K0–K7 共 32 个维度，附 182 个原目录节点和正反向依赖，使用同局不同主张演示证据角色。
+
+## 第十二阶段 · r17　游戏 Wiki 与知识数据处理
+
+[正文](../../../docs/architecture/wiki-data/README.md) · [阶段复审](stage-12.md)
+
+游戏实体、规则裁决、数据处理、知识发布和六类查询。构造两版布局验证时限翻转、独立支路保留与撤权。
