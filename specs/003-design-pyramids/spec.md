@@ -1,6 +1,6 @@
 # Feature Specification · 帝国学院系统实体树与三塔设计
 
-**Feature Branch** `codex/003-design-pyramids` · **Created** 2026-12-17 · **Status** 三塔设计 r1，[实体树 r3](../../docs/capabilities/entity-tree-r3.md)已确认，属性关系 r4 待审，[双树整体评审 r5](../../docs/capabilities/review-r5.md)，[MVP 0.1 范围 r6](../../docs/capabilities/mvp-0.1.md) · [比赛详细设计 r7](../../docs/architecture/match-analysis/README.md) · [战术详细设计 r8](../../docs/architecture/tactical-analysis/README.md) · [MVP 设计交接 r9–r12](../../docs/architecture/mvp-0.1/README.md) · [第九阶段 AI 交互式复盘 r13–r14.1](../../docs/architecture/ai-review/README.md)
+**Feature Branch** `codex/003-design-pyramids` · **Created** 2026-12-17 · **Status** 三塔设计 r1，[实体树 r3](../../docs/capabilities/entity-tree-r3.md)已确认，属性关系 r4 待审，[双树整体评审 r5](../../docs/capabilities/review-r5.md)，[MVP 0.1 范围 r6](../../docs/capabilities/mvp-0.1.md) · [比赛详细设计 r7](../../docs/architecture/match-analysis/README.md) · [战术详细设计 r8](../../docs/architecture/tactical-analysis/README.md) · [MVP 设计交接 r9–r12](../../docs/architecture/mvp-0.1/README.md) · [第九阶段 AI 交互式复盘 r13–r14.1](../../docs/architecture/ai-review/README.md) · [第十至十三阶段 r15–r18.1](batch-10-13/README.md)
 
 **Input** 按四阶段连续完成 D01–D12。每阶段交给负责人同步评阅，归档设计和过程。增补 M7 终局结算，系统实体树与功能树、技术树分工。
 

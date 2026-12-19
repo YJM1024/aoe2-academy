@@ -107,3 +107,5 @@ flowchart LR
 **设计 r17**　[游戏 Wiki 与知识数据处理](wiki-data/README.md) · [第十至十三阶段设计目录](../../specs/003-design-pyramids/batch-10-13/README.md)
 
 **设计 r18**　[产品总体设计与交互原型](../product/academy/README.md) · [第十至十三阶段设计目录](../../specs/003-design-pyramids/batch-10-13/README.md)
+
+**当前设计 r18.1**　[跨阶段复审](../../specs/003-design-pyramids/batch-10-13/global-review.md) · [交互设计稿](../product/academy/index.html)

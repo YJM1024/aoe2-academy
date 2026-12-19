@@ -67,10 +67,10 @@ footer{padding:12px 0 25px;border-top:1px solid var(--line);display:flex;justify
 </style>
 </head><body>
 <header><div class="bar"><div class="brand"><svg viewBox="0 0 40 45" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 5v25l17 12 17-12V5L20 2Z"/><path fill="currentColor" d="M9 11h4v4h4V9h6v6h4v-4h4v17l-8 5v-9a3 3 0 0 0-6 0v9l-8-5Z"/></svg>帝国学院</div><nav aria-label="主导航" id="nav"></nav><div class="badge">教学样例　/　离线版</div></div></header>
-<main id="app"></main><footer><span>FG-01　双汊渡口　·　构造数据，仅供设计评审</span><span>帝国学院　/　产品设计　r18</span></footer>
+<main id="app"></main><footer><span>FG-01　双汊渡口　·　构造数据，仅供设计评审</span><span>帝国学院　/　产品设计　r18.1</span></footer>
 <script>
 const el=id=>document.getElementById(id),app=el('app'),pages=['比赛中心','游戏 Wiki','知识图谱','战情室'];
-const data={"kind":"synthetic-design-only","unit":"illustrative_distance","program":"fixed_route_drill","rules":{"speed_u_per_s":2,"preparation_ms":0,"rounding":"ceil_ms","endpoint":"inclusive","party":4,"motion":"same_speed_clear_outer","short_only_if_clear":true},"layouts":{"G1":{"outer_u":84,"short_u":36},"G2":{"outer_u":100,"short_u":36}},"match":{"id":"FG-01","build":"G1","ready_ms":1512000,"deadline_ms":1560000,"closed_ms":1534000,"confirmed_ms":1536000,"started_ms":1540000,"breach_ms":1570000,"arrived_ms":1582000},"vectors":[{"build":"G1","ready_ms":1512000,"outer_ms":42000,"latest_ms":1518000,"margin_ms":6000},{"build":"G1","ready_ms":1518000,"outer_ms":42000,"latest_ms":1518000,"margin_ms":0},{"build":"G1","ready_ms":1522000,"outer_ms":42000,"latest_ms":1518000,"margin_ms":-4000},{"build":"G2","ready_ms":1512000,"outer_ms":50000,"latest_ms":1510000,"margin_ms":-2000}],"cases":[{"when":"insufficient_rights","response":"unavailable"},{"when":"missing_build","response":"build_required"},{"when":"ambiguous_alias","response":"choose_identity"},{"when":"missing_evidence","response":"unverified"},{"when":"incompatible_effects","response":"conflict"},{"when":"predicate_false","response":"inapplicable"},{"when":"old_permitted","response":"historical"},{"when":"reader_changed","response":"refresh_scope"}]};
+const data={"kind":"synthetic-design-only","unit":"illustrative_distance","program":"fixed_route_drill","rules":{"speed_u_per_s":2,"preparation_ms":0,"rounding":"ceil_ms","endpoint":"inclusive","party":4,"motion":"same_speed_clear_outer","short_only_if_clear":true},"layouts":{"G1":{"outer_u":84,"short_u":36},"G2":{"outer_u":100,"short_u":36}},"match":{"id":"FG-01","build":"G1","ready_ms":1512000,"deadline_ms":1560000,"closed_ms":1534000,"confirmed_ms":1536000,"started_ms":1540000,"breach_ms":1570000,"arrived_ms":1582000},"vectors":[{"build":"G1","ready_ms":1512000,"outer_ms":42000,"latest_ms":1518000,"margin_ms":6000,"evaluate":"first_ready"},{"build":"G1","ready_ms":1518000,"outer_ms":42000,"latest_ms":1518000,"margin_ms":0,"evaluate":"first_ready"},{"build":"G1","ready_ms":1522000,"outer_ms":42000,"latest_ms":1518000,"margin_ms":-4000,"evaluate":"first_ready"},{"build":"G2","ready_ms":1512000,"outer_ms":50000,"latest_ms":1510000,"margin_ms":-2000,"evaluate":"first_ready"}],"cases":[{"when":"insufficient_rights","response":"unavailable"},{"when":"missing_build","response":"build_required"},{"when":"ambiguous_alias","response":"choose_identity"},{"when":"missing_evidence","response":"unverified"},{"when":"incompatible_effects","response":"conflict"},{"when":"predicate_false","response":"inapplicable"},{"when":"old_permitted","response":"historical"},{"when":"reader_changed","response":"refresh_scope"}],"branches":[{"build":"G1","ready_ms":1512000,"start_ms":1522000,"initial_slack_ms":6000,"projected_margin_ms":-4000,"eligible":true,"known_adoptions":4,"known_choices":6},{"build":"G1","ready_ms":1522000,"start_ms":1522000,"initial_slack_ms":-4000,"projected_margin_ms":-4000,"eligible":false,"known_adoptions":4,"known_choices":5}]};
 const times=['25:12','25:18','25:36','25:40','26:10','26:22'],events=['收到情报','最晚启动','确认封路','实际出发','东门失守','援军到场'];
 const notes=[
 ['渡口出现威胁','玩家一收到侦察信息，玩家二的三名骑兵正向渡口移动。近路仍通，是否会被封锁尚不确定。','此时四骑可直接从西坡出发。经南外路预计 25:54 抵达，需提前撤去西坡警戒。','E06'],
@@ -81,8 +81,8 @@ const notes=[
 ['四骑抵达东门内侧','玩家一的骑兵经南外路整队到达。相对交接目标晚 22 秒，相对东门失守晚 12 秒。','到达时差可以核实，提前到场能否守住东门仍无法确定。','E08 · E09']];
 const fmt=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
 const signed=n=>(n>0?'+':n<0?'−':'')+Math.abs(n);
-let state={page:0,event:0,build:'G1',ready:1512,topic:0,node:2,search:''},historyStack=[];
-function calc(s=state){let t=Math.ceil(data.layouts[s.build].outer_u/data.rules.speed_u_per_s),end=data.match.deadline_ms/1000;return {t,latest:end-t,margin:end-t-s.ready,arr:s.ready+t}}
+let state={page:0,event:0,build:'G1',start:1512,topic:0,node:2,search:''},historyStack=[];
+function calc(s=state){let t=(Math.ceil(1000*data.layouts[s.build].outer_u/data.rules.speed_u_per_s)+data.rules.preparation_ms)/1000,end=data.match.deadline_ms/1000;return {t,latest:end-t,margin:end-t-s.start,arr:s.start+t}}
 function button(label,cmd,cl=''){return `<button class="${cl}" data-do="${cmd}">${label}</button>`}
 function choice(label,cmd,y,cl=''){return `<button class="${cl}" data-do="${cmd}" aria-pressed="${y}">${label}</button>`}
 function seg(){return `<div class="seg" aria-label="教学构建">${['G1','G2'].map(g=>choice(g,'build:'+g,state.build===g)).join('')}</div>`}
@@ -147,17 +147,17 @@ function graph(){let v=calc(),i=state.node;
 let nodes=[
 ['K0 · 事实与术语','交接条件','东门 · 四骑 · 26:00','任务以整队抵达为准。只下达命令或有一骑先到，都不能计为完成。','原局训练计划 E06。若没有独立目标依据，只能做条件分析。'],
 ['K2 · 战术方法','南外路回援','前提 · 通行与可调动','可调动的四名骑兵经南外路回援。必须核实外路与封锁段相互独立。','留守西坡和全队回援存在人员冲突。没有替班时必须计入警戒减少。'],
-['K3 · 条件判断','能否按期交接','当前余量 '+signed(v.margin)+' 秒',`${state.build} 下，${fmt(state.ready)} 启动，按 ${v.t} 秒行程计算，预计 ${fmt(v.arr)} 抵达。${v.margin>=0?'时间条件满足。':'已无法按期交接。'}`,'时间上可行仍需比较撤防代价、近路风险与补侦价值。对应 X04.d 的位置与行动取舍。'],
+['K3 · 条件判断','能否按期交接','按所选时刻出发的余量 '+signed(v.margin)+' 秒',`${state.build} 下，${fmt(state.start)} 启动，按 ${v.t} 秒行程计算，预计 ${fmt(v.arr)} 抵达。${v.margin>=0?'时间条件满足。':'已无法按期交接。'}`,'启动时刻不改变首次消息。时间上可行仍需比较撤防代价、近路风险与补侦价值。对应 X04.d 的位置与行动取舍。'],
 ['K4 · 描述对照','跨局采用情况','G1 · 6 局 7 次机会','G1 发现集有 4/6 次可判机会采用，另有一次选择未知。按局统计，有采用的局为 3/5。','采用组 2/3 按期，未采用组 1/2 按期。两组只做描述对照，不足以推荐最优路线。'],
 ['42 · 反例','中断与近路开放','FG-02/B · FG-05/A','FG-02/B 提前采用外路，途中受阻晚 3 秒。FG-05/A 未采用外路，近路畅通，早 2 秒。','两个案例分别反驳“提前走就一定赶到”和“不走就一定迟到”。原条件中的通行保证仍需单独核验。']];
 let n=nodes[i],item=k=>choice(`<small>${nodes[k][0]}</small><strong>${nodes[k][1]}</strong><span>${nodes[k][2]}</span>`,'node:'+k,k===i,'item'+(k===2?' full':''));
 return head('知识图谱　/　回援路线','东门换防的判断依据','选择节点查看前提、限制与证据。跨局对照固定为 G1。',seg())+
-`<div class="grid"><section class="panel pad"><h3>外路回援 · 关系视图</h3><div class="nodehead">前提　/　目标与行动</div><div class="nodes">${item(0)}${item(1)}</div><div class="nodehead">↓　联合校验时限</div><div class="nodes">${item(2)}</div><div class="nodehead">↑　经验对照与适用限制</div><div class="nodes">${item(3)}${item(4)}</div><hr><p class="muted">当前情境　${state.build} · ${fmt(state.ready)} 启动。${state.build==='G2'?'G1 的统计不能用于验证 G2。':'改变启动时间不会增加原局样本。'}</p></section>
+`<div class="grid"><section class="panel pad"><h3>外路回援 · 关系视图</h3><div class="nodehead">前提　/　目标与行动</div><div class="nodes">${item(0)}${item(1)}</div><div class="nodehead">↓　联合校验时限</div><div class="nodes">${item(2)}</div><div class="nodehead">↑　经验对照与适用限制</div><div class="nodes">${item(3)}${item(4)}</div><hr><p class="muted">当前情境　${state.build} · ${fmt(state.start)} 启动。${state.build==='G2'?'G1 的统计不能用于验证 G2。':'改变启动时间不会增加原局样本。'}</p></section>
 <aside class="panel pad detail" aria-live="polite"><div class="row"><span class="chip">${n[0]}</span><small>${i>=3?'G1 发现集':state.build+' 条件'}</small></div><h2>${n[1]}</h2><p>${n[3]}</p><p class="note">${n[4]}</p>${i>=3?button(i===3?'核对两条反例 →':'查看统计分母 →','node:'+(i===3?4:3),'text'):button('查阅对应词条 →','wiki:'+(i===0?2:0),'text')}${button('调整条件','go:3','primary') }${button('查看原局信号','source')}</aside></div>`}
-function result(){let v=calc();return `<div class="row"><h2>${v.margin>=0?'可按期交接':'无法按期交接'}</h2><span class="chip ${v.margin<0?'warn':''}">${state.build} · 推演</span></div>${kv([['外路行程',v.t+' 秒'],['最晚启动',fmt(v.latest)],['预计到达',fmt(v.arr)]])}<div class="row"><strong>相对交接期限的余量</strong><span class="big ${v.margin>=0?'teal':'late'}">${signed(v.margin)} 秒</span></div>
-<p class="note">与原局 25:40 出发相比，四骑提前撤出 ${1540-state.ready} 秒，西坡少 ${(1540-state.ready)*4} 骑兵秒的警戒。无法据此估算实际损失。</p>`}
+function result(){let v=calc();return `<div class="row"><h2>${v.margin>=0?'可按期交接':'无法按期交接'}</h2><span class="chip ${v.margin<0?'warn':''}">${state.build} · 推演</span></div>${kv([['外路行程',v.t+' 秒'],['最晚启动',fmt(v.latest)],['首次可动时的余量',signed(v.latest-1512)+' 秒'],['预计到达',fmt(v.arr)]])}<div class="row"><strong>按所选时刻出发的余量</strong><span class="big ${v.margin>=0?'teal':'late'}">${signed(v.margin)} 秒</span></div>
+<p class="note">与原局 25:40 出发相比，四骑提前撤出 ${1540-state.start} 秒，西坡少 ${(1540-state.start)*4} 骑兵秒的警戒。无法据此估算实际损失。</p>`}
 function lab(){return head('战情室　/　情境推演','回援路线推演','固定 26:00 交接，改变构建或启动时刻。假设南外路全程可通。',seg()+button('还原初始条件','reset'))+
-`<div class="grid"><div class="panel"><div class="caption row"><strong>西坡 → 南外路 → 东门</strong><span class="chip">假设分支 · ${state.build}</span></div>${chart(true)}<div class="pad"><div class="row"><label for="ready">四骑启动时刻</label><output class="big" id="stamp" for="ready">${fmt(state.ready)}</output></div><input id="ready" type="range" min="1512" max="1540" value="${state.ready}" step="1"><div class="row muted"><span>25:12　首次消息</span><span>25:40　实际启动</span></div><div class="actions" style="margin-top:14px">${[1512,1518,1522,1540].map(t=>button(fmt(t),'time:'+t)).join('')}</div></div></div>
+`<div class="grid"><div class="panel"><div class="caption row"><strong>西坡 → 南外路 → 东门</strong><span class="chip">假设分支 · ${state.build}</span></div>${chart(true)}<div class="pad"><div class="row"><label for="start">四骑启动时刻</label><output class="big" id="stamp" for="start">${fmt(state.start)}</output></div><input id="start" type="range" min="1512" max="1540" value="${state.start}" step="1"><div class="row muted"><span>25:12　首次消息</span><span>25:40　实际启动</span></div><div class="actions" style="margin-top:14px">${[1512,1518,1522,1540].map(t=>button(fmt(t),'time:'+t)).join('')}</div></div></div>
 <aside class="stack"><section id="answers" class="panel pad detail" aria-live="polite">${result()}</section><section class="panel pad detail"><h3>原局对照 · G1</h3><p>25:40 启动，26:22 到达，晚于交接期限 22 秒。原局记录保持不变。</p><div class="actions">${button('查看判断依据','graph:2','primary')}${button('看实际出发','actual')}</div></section></aside></div>`}
 function render(){
  el('nav').innerHTML=pages.map((p,i)=>`<button data-do="go:${i}" ${i===state.page?'aria-current="page"':''}>${p}</button>`).join('');
@@ -169,7 +169,7 @@ function act(key){let [cmd,x]=key.split(':'),old=state.page;
   let dst=cmd==='go'?+x:cmd==='wiki'?1:cmd==='graph'?2:cmd==='fromMatch'?3:0;
   if(state.page===dst)return;
   historyStack.push({...state,scroll:scrollY});if(historyStack.length>40)historyStack.shift();
-  if(state.page===0){state.build='G1';state.ready=1512}
+  if(state.page===0){state.build='G1';state.start=1512}
   state.page=dst;
   if(cmd==='wiki'){state.topic=+x;state.search=''}
   if(cmd==='graph')state.node=+x;
@@ -177,8 +177,8 @@ function act(key){let [cmd,x]=key.split(':'),old=state.page;
   if(cmd==='source')state.event=0;
  }else if(cmd==='back'&&historyStack.length)state=historyStack.pop();
  else if(cmd==='build')state.build=x;
- else if(cmd==='time')state.ready=+x;
- else if(cmd==='reset'){state.ready=1512;state.build='G1'}
+ else if(cmd==='time')state.start=+x;
+ else if(cmd==='reset'){state.start=1512;state.build='G1'}
  else if(['topic','node','event'].includes(cmd))state[cmd]=+x;
  render();
  if(cmd==='back')scrollTo(0,state.scroll||0);
@@ -187,6 +187,6 @@ function act(key){let [cmd,x]=key.split(':'),old=state.page;
  if(matchMedia('(max-width:790px)').matches){let dest=cmd==='topic'?app.querySelector('article'):['event','node','time'].includes(cmd)?app.querySelector('aside'):null;if(dest)dest.scrollIntoView({block:'nearest'})}}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-do]');if(b)act(b.dataset.do)});
-document.addEventListener('input',e=>{if(e.target.id==='ready'){state.ready=+e.target.value;el('answers').innerHTML=result();el('stamp').textContent=fmt(state.ready)}if(e.target.id==='search'){state.search=e.target.value;el('results').innerHTML=listWiki()}});
+document.addEventListener('input',e=>{if(e.target.id==='start'){state.start=+e.target.value;el('answers').innerHTML=result();el('stamp').textContent=fmt(state.start)}if(e.target.id==='search'){state.search=e.target.value;el('results').innerHTML=listWiki()}});
 render();
 </script></body></html>

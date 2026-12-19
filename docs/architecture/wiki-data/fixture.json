@@ -38,28 +38,32 @@
       "ready_ms": 1512000,
       "outer_ms": 42000,
       "latest_ms": 1518000,
-      "margin_ms": 6000
+      "margin_ms": 6000,
+      "evaluate": "first_ready"
     },
     {
       "build": "G1",
       "ready_ms": 1518000,
       "outer_ms": 42000,
       "latest_ms": 1518000,
-      "margin_ms": 0
+      "margin_ms": 0,
+      "evaluate": "first_ready"
     },
     {
       "build": "G1",
       "ready_ms": 1522000,
       "outer_ms": 42000,
       "latest_ms": 1518000,
-      "margin_ms": -4000
+      "margin_ms": -4000,
+      "evaluate": "first_ready"
     },
     {
       "build": "G2",
       "ready_ms": 1512000,
       "outer_ms": 50000,
       "latest_ms": 1510000,
-      "margin_ms": -2000
+      "margin_ms": -2000,
+      "evaluate": "first_ready"
     }
   ],
   "cases": [
@@ -94,6 +98,28 @@
     {
       "when": "reader_changed",
       "response": "refresh_scope"
+    }
+  ],
+  "branches": [
+    {
+      "build": "G1",
+      "ready_ms": 1512000,
+      "start_ms": 1522000,
+      "initial_slack_ms": 6000,
+      "projected_margin_ms": -4000,
+      "eligible": true,
+      "known_adoptions": 4,
+      "known_choices": 6
+    },
+    {
+      "build": "G1",
+      "ready_ms": 1522000,
+      "start_ms": 1522000,
+      "initial_slack_ms": -4000,
+      "projected_margin_ms": -4000,
+      "eligible": false,
+      "known_adoptions": 4,
+      "known_choices": 5
     }
   ]
 }

@@ -4,7 +4,7 @@
 
 一个主张只回答一个可独立反驳的问题。同一机会可以支持一条计算，限制一条方法，反驳另一条全称判断。用目标、主体、谓词、对象、极性、量词及机制区分问题。证据、适用域和措辞变更保留修订。换目标或量词后需要重新判证。沿用 44–51、42 和 06 的实体语义。
 
-下表每项是一条维度设计。输入列列出直接使用的双塔输出或本专题的中间值，另需本层属性、相应证据与适用范围。链接直达上游生产维度。k 前缀为拟注册的知识特征名，定义受 56 管理，具体值引用 58、65、66，维度结果走 N22。实体属性中的文字、展示标题和责任人不自动成为特征。
+下表每项是一条维度设计。输入列列出直接使用的双塔输出或本专题的中间值，另需本层属性、相应证据与适用范围。链接直达上游生产维度。k 前缀为知识输出端口名。沿用现有类型或值时只绑定引用，新增语义才向 56 申请定义，具体值引用 58、65、66，维度结果走 N22。实体属性中的文字、展示标题和责任人不自动成为特征。
 
 执行沿用 [D11](../pyramids/D11-execution.md)。每项先做 E0 等价复用及权限复核。E1 程序计算，E2 规则裁决，E3 轻量模型，E4 有预算且重要的争议分析，E5 独立复核。斜线依次表示可组合的方法，模型分支按需启用。所有模型结果回程序验引用、范围与数值。表列 E5 是重点检查项，发布均须经过相应准入。
 
@@ -67,7 +67,7 @@
 | --- | --- | --- | --- | --- |
 | 信号裁剪 | [`decision.info`](../tactical-analysis/L3-analysis.md#t1-03)、[`decision.aware_ms`](../tactical-analysis/L3-analysis.md#t1-01) | 只保留截止前可用且未过期的信息，区分观测、收到和推断。越界项拒入 | `k3.visible` 证据集合 | E1 |
 | 备选与否决 | `k2.orders`、[`decision.options`](../tactical-analysis/L3-analysis.md#t1-06) | 加入不改变原计划，按硬约束三值求交。未知不得判可采用 | `k3.admissible` 可行、排除、待核三集 | E2 |
-| 响应余量 | [`decision.deadline`](../tactical-analysis/L3-analysis.md#t1-05)、[`decision.duration`](../tactical-analysis/L3-analysis.md#t1-05)、[`decision.ready_ms`](../tactical-analysis/L3-analysis.md#t1-06) | 同单位下用截止减耗时再减最早可动，闭端点允许相等，区间跨零待核 | `k3.margin` 毫秒区间 | E1 |
+| 响应余量 | [`decision.slack_ms`](../tactical-analysis/L3-analysis.md#t1-06)、[`decision.deadline`](../tactical-analysis/L3-analysis.md#t1-05)、[`decision.duration`](../tactical-analysis/L3-analysis.md#t1-05)、[`decision.ready_ms`](../tactical-analysis/L3-analysis.md#t1-06) | 绑定同一机会、选项、版本及最早可动时点的余量。缺值时按原定义求值，区间跨零待核 | `k3.margin` 引用原毫秒闭界 | E0/E1 |
 | 补侦与改判 | `k3.visible`、`k3.admissible`、`k3.margin` | 加入收报和执行成本，核新信息是否改变分支且仍赶得上。否则列放弃依据 | `k3.branch` 有序分支与再查时刻 | E2/E3 |
 
 **成立示例**　可见信号出现，余量非负，列为候选。　**限制示例**　把事后封路当成先前已知。

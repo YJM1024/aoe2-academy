@@ -199,4 +199,4 @@ T035–040 由设计会话串行完成。每轮依 FR-038 自审，失败即修�
 
 ## US23 · 第十至十三阶段跨阶段复审 · r18.1
 
-- [ ] T085 [US23] FR-081 SC-032 在 specs/003-design-pyramids/batch-10-13/global-review.md 交付「核查全链路」设计或复核。最终同版全部通过，归档可读取，分支仅含核准材料。
+- [x] T085 [US23] FR-081 SC-032 在 specs/003-design-pyramids/batch-10-13/global-review.md 交付「核查全链路」设计或复核。最终同版全部通过，归档可读取，分支仅含核准材料。
