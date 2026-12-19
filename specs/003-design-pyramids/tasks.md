@@ -191,9 +191,9 @@ T035–040 由设计会话串行完成。每轮依 FR-038 自审，失败即修�
 
 ## US22 · 产品总体设计与交互原型 · r18
 
-- [ ] T082 [US22] FR-078 SC-031 在 docs/product/academy/README.md 交付「用户从四个模块完成任务」设计或复核。从四个入口都能完成有结果的操作，明确原型和后续实现范围。
-- [ ] T083 [US22] FR-079 SC-031 在 docs/product/academy/index.html 交付「体验核心操作」设计或复核。更换构建后规则值和适用性同步，推演不能改写比赛事实。
-- [ ] T084 [US22] FR-080 SC-031 在 docs/product/academy/journeys.md 交付「评审产品覆盖」设计或复核。显式列未实现内容，不能用无交互页面代替实际可操作原型。
+- [x] T082 [US22] FR-078 SC-031 在 docs/product/academy/README.md 交付「用户从四个模块完成任务」设计或复核。从四个入口都能完成有结果的操作，明确原型和后续实现范围。
+- [x] T083 [US22] FR-079 SC-031 在 docs/product/academy/index.html 交付「体验核心操作」设计或复核。更换构建后规则值和适用性同步，推演不能改写比赛事实。
+- [x] T084 [US22] FR-080 SC-031 在 docs/product/academy/journeys.md 交付「评审产品覆盖」设计或复核。显式列未实现内容，不能用无交互页面代替实际可操作原型。
 
 阶段全局复审及修复证据记于 specs/003-design-pyramids/batch-10-13/stage-13.md。设计会话负责，按前项顺序完成后归档。
 

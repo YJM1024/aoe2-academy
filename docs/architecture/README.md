@@ -105,3 +105,5 @@ flowchart LR
 **设计 r16**　[知识金字塔详细设计](knowledge-analysis/README.md) · [第十至十三阶段设计目录](../../specs/003-design-pyramids/batch-10-13/README.md)
 
 **设计 r17**　[游戏 Wiki 与知识数据处理](wiki-data/README.md) · [第十至十三阶段设计目录](../../specs/003-design-pyramids/batch-10-13/README.md)
+
+**设计 r18**　[产品总体设计与交互原型](../product/academy/README.md) · [第十至十三阶段设计目录](../../specs/003-design-pyramids/batch-10-13/README.md)

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>帝国学院 · 双汊渡口</title>
+<style>
+:root{--ink:#192f34;--teal:#116657;--muted:#61706c;--paper:#f5f4ee;--line:#dcded4;--gold:#d5b378;--red:#9a4030;--pale:#e5f0e9;--blue:#28587b;--serif:"Songti SC","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#142e33;color:white;border-bottom:2px solid var(--gold)}
+.bar,main,footer{width:min(1210px,93vw);margin:auto}
+.bar,.row,.actions,.controls,nav,.brand,.versus,.seg,.legend{display:flex;align-items:center;gap:12px}
+.row{justify-content:space-between}.actions,.controls,.legend{flex-wrap:wrap}.bar{gap:5%;min-height:70px}
+.brand{font:700 21px var(--serif);letter-spacing:3px;white-space:nowrap}
+.brand svg{width:35px;color:var(--gold)}nav{gap:4px}
+button{border:1px solid #cbd3c9;color:var(--ink);background:white;padding:9px 15px;cursor:pointer;border-radius:7px;font:inherit;font-size:14px;font-weight:550;line-height:1.5}
+button:hover{background:#edf2ec;border-color:#78978c}
+button:focus-visible,input:focus-visible{outline:3px solid #c58628;outline-offset:3px}
+button.primary,.seg button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+button.primary:hover{background:#124e44}
+nav button{background:none;color:#c9d9d7;padding:23px 17px;border:0;border-bottom:3px solid transparent;border-radius:0;font-size:15px}
+nav button:hover{background:#203e42;color:#fff}
+nav button[aria-current=page]{color:#f2d397;border-color:#e4bb78}
+.badge{margin-left:auto;font-size:12px;letter-spacing:1px;color:#dfc598;white-space:nowrap}
+main{padding:31px 0 21px}
+h1,h2,h3,p{margin:0}
+h1{font:700 clamp(27px,3vw,36px)/1.4 var(--serif);letter-spacing:1px;margin:5px 0 7px}
+h2{font:700 23px/1.45 var(--serif)}h3{font-size:16px;font-weight:650}
+p{line-height:1.82}p+p{margin-top:10px}.muted,small,footer,.legend{color:var(--muted);font-size:13px}.kicker{color:var(--teal);font-size:12px;font-weight:650;letter-spacing:1.6px}
+.meta{margin-bottom:24px;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:1px;background:var(--blue);margin-right:7px}.dot.red{background:var(--red)}
+.versus{gap:19px;flex-wrap:wrap}.versus b{font:italic 16px var(--serif);color:#8e8b73}
+.panel{background:#fffefa;border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 3px 8px #142e3305}
+.grid{display:grid;grid-template-columns:minmax(0,1.93fr) minmax(315px,1fr);gap:20px;align-items:start}
+.pad{padding:24px}.stack{display:grid;gap:16px}.stack>*{min-width:0}
+.caption{padding:15px 20px;flex-wrap:wrap}.caption strong{font-size:16px}
+.map{display:block;width:100%;height:auto;background:#ebe6cb}
+.chip{display:inline-block;font-size:12px;line-height:1.6;letter-spacing:.3px;background:var(--pale);color:#195844;padding:4px 9px;border-radius:5px}
+.chip.warn{background:#f8eae2;color:var(--red)}
+.timeline{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:13px 14px 16px;gap:3px}
+.timeline button{padding:10px 0;background:transparent;border:0;font-size:13px}
+.timeline button b{display:block;font:600 17px/1.5 ui-monospace,monospace}
+.timeline button[aria-pressed=true]{background:#173e41;color:#fff}.timeline button:hover{box-shadow:inset 0 0 0 1px #809e93}
+.big{font:600 32px/1.35 ui-monospace,monospace;letter-spacing:-1px}
+.teal{color:var(--teal)}.late{color:var(--red)}
+summary{cursor:pointer;color:var(--teal);font-size:14px;font-weight:600}details p{font-size:14px;padding-top:8px}hr{border:0;border-top:1px solid var(--line);margin:19px 0}
+.note{border-left:3px solid #b69761;background:#f7f3e8;padding:13px 16px;font-size:14px}
+.detail{display:flex;flex-direction:column;gap:14px}
+dl{margin:0}dl>div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e5e6de;padding:10px 0}dt{color:var(--muted)}dd{margin:0;text-align:right;font-weight:600}
+.seg{padding:4px;gap:2px;border:1px solid var(--line);background:#ebece5;border-radius:9px;width:fit-content}
+.seg button{border:none;background:transparent;padding:6px 14px}
+.text{padding:0;background:none;color:var(--teal);border:none}.text:hover{text-decoration:underline;background:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat{display:grid;gap:3px}
+.stat b{font:600 26px/1.4 ui-monospace,monospace}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:500} .selected{background:var(--pale)}.wide{overflow:auto}
+input[type=range]{accent-color:var(--teal);width:100%;cursor:pointer;margin:16px 0 2px}
+input[type=search]{font:inherit;background:white;color:var(--ink);width:100%;padding:12px;border:1px solid #cbd3c9;border-radius:7px}
+.nodes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nodes button,.item{display:grid;gap:4px;text-align:left;background:#fbfaf6;padding:15px;width:100%}
+.nodes button[aria-pressed=true],.item[aria-pressed=true]{background:var(--pale);border-color:var(--teal);box-shadow:inset 3px 0 0 var(--teal)}
+.nodes button strong{font-size:17px}.nodes button span,.item span{font-weight:400;color:var(--muted);font-size:13px}
+.nodehead{font-size:13px;color:var(--teal);margin:17px 0 8px}.full{grid-column:1/-1}
+footer{padding:12px 0 25px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+@media(max-width:940px){.bar{gap:2%}nav button{padding:21px 11px}.grid{grid-template-columns:1fr 325px;gap:13px}.pad{padding:18px}.badge{font-size:11px}.timeline{padding:9px 5px}.timeline button b{font-size:14px}.timeline button{font-size:12px}}
+@media(max-width:790px){.grid{grid-template-columns:100%}.bar{flex-wrap:wrap;padding-top:13px;gap:8px}.brand{font-size:18px}.brand svg{width:28px}nav{order:3;width:100%;display:grid;grid-template-columns:repeat(4,1fr)}nav button{padding:11px 0;font-size:14px}main{padding-top:17px}.meta{margin-bottom:16px;gap:13px}.caption{padding:12px 14px}.timeline{grid-template-columns:repeat(3,1fr)}.versus{gap:10px;font-size:13px}.stats{gap:8px}.stat b{font-size:20px}.legend{font-size:12px}.nodes button{padding:11px}.nodes{gap:8px}.nodes button strong{font-size:15px}td,th{padding:9px 5px}button{padding:9px 12px}.map text{font-size:22px}.review>.stack:first-child{display:contents}.outcome{grid-row:3}.wiki aside{grid-row:1}.wiki .stack{gap:7px}.wiki .item{padding:8px 12px}}
+</style>
+</head><body>
+<header><div class="bar"><div class="brand"><svg viewBox="0 0 40 45" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 5v25l17 12 17-12V5L20 2Z"/><path fill="currentColor" d="M9 11h4v4h4V9h6v6h4v-4h4v17l-8 5v-9a3 3 0 0 0-6 0v9l-8-5Z"/></svg>帝国学院</div><nav aria-label="主导航" id="nav"></nav><div class="badge">教学样例　/　离线版</div></div></header>
+<main id="app"></main><footer><span>FG-01　双汊渡口　·　构造数据，仅供设计评审</span><span>帝国学院　/　产品设计　r18</span></footer>
+<script>
+const el=id=>document.getElementById(id),app=el('app'),pages=['比赛中心','游戏 Wiki','知识图谱','战情室'];
+const data={"kind":"synthetic-design-only","unit":"illustrative_distance","program":"fixed_route_drill","rules":{"speed_u_per_s":2,"preparation_ms":0,"rounding":"ceil_ms","endpoint":"inclusive","party":4,"motion":"same_speed_clear_outer","short_only_if_clear":true},"layouts":{"G1":{"outer_u":84,"short_u":36},"G2":{"outer_u":100,"short_u":36}},"match":{"id":"FG-01","build":"G1","ready_ms":1512000,"deadline_ms":1560000,"closed_ms":1534000,"confirmed_ms":1536000,"started_ms":1540000,"breach_ms":1570000,"arrived_ms":1582000},"vectors":[{"build":"G1","ready_ms":1512000,"outer_ms":42000,"latest_ms":1518000,"margin_ms":6000},{"build":"G1","ready_ms":1518000,"outer_ms":42000,"latest_ms":1518000,"margin_ms":0},{"build":"G1","ready_ms":1522000,"outer_ms":42000,"latest_ms":1518000,"margin_ms":-4000},{"build":"G2","ready_ms":1512000,"outer_ms":50000,"latest_ms":1510000,"margin_ms":-2000}],"cases":[{"when":"insufficient_rights","response":"unavailable"},{"when":"missing_build","response":"build_required"},{"when":"ambiguous_alias","response":"choose_identity"},{"when":"missing_evidence","response":"unverified"},{"when":"incompatible_effects","response":"conflict"},{"when":"predicate_false","response":"inapplicable"},{"when":"old_permitted","response":"historical"},{"when":"reader_changed","response":"refresh_scope"}]};
+const times=['25:12','25:18','25:36','25:40','26:10','26:22'],events=['收到情报','最晚启动','确认封路','实际出发','东门失守','援军到场'];
+const notes=[
+['渡口出现威胁','玩家一收到侦察信息，玩家二的三名骑兵正向渡口移动。近路仍通，是否会被封锁尚不确定。','此时四骑可直接从西坡出发。经南外路预计 25:54 抵达，需提前撤去西坡警戒。','E06'],
+['南外路的时间边界','整队最晚需要在 26:00 抵达东门。按 42 秒行程倒推，25:18 启动可以刚好按期到达。','这是根据任务期限推算的边界。玩家一此时没有下达回援命令。','E06 · E08'],
+['近路封锁得到确认','玩家二于 25:34 控制渡口。玩家一在两秒后收到确认，外路的最晚启动时刻已过。','即使立即改走外路，预计到达时间也是 26:18。','E07 · E08'],
+['四骑转走南外路','玩家一在西坡向四名骑兵下令，命令在同一时刻受理并启动。渡口已无法通行。','距首次收到信号 28 秒，距确认封路 4 秒。整队调动计一次。','E08'],
+['东门控制权改变','玩家二取得东门控制权。交接期限已过 10 秒，玩家一的援军尚未到场。','东门与渡口是两个区域，控制时长分别统计。','E09'],
+['四骑抵达东门内侧','玩家一的骑兵经南外路整队到达。相对交接目标晚 22 秒，相对东门失守晚 12 秒。','到达时差可以核实，提前到场能否守住东门仍无法确定。','E08 · E09']];
+const fmt=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+const signed=n=>(n>0?'+':n<0?'−':'')+Math.abs(n);
+let state={page:0,event:0,build:'G1',ready:1512,topic:0,node:2,search:''},historyStack=[];
+function calc(s=state){let t=Math.ceil(data.layouts[s.build].outer_u/data.rules.speed_u_per_s),end=data.match.deadline_ms/1000;return {t,latest:end-t,margin:end-t-s.ready,arr:s.ready+t}}
+function button(label,cmd,cl=''){return `<button class="${cl}" data-do="${cmd}">${label}</button>`}
+function choice(label,cmd,y,cl=''){return `<button class="${cl}" data-do="${cmd}" aria-pressed="${y}">${label}</button>`}
+function seg(){return `<div class="seg" aria-label="教学构建">${['G1','G2'].map(g=>choice(g,'build:'+g,state.build===g)).join('')}</div>`}
+function head(k,title,sub,actions=''){return `<div class="meta row"><div><div class="kicker">${k}</div><h1>${title}</h1><div class="muted">${sub}</div></div><div class="actions">${actions}${historyStack.length?button('↶ 返回上页','back'):''}</div></div>`}
+function stats(arr){return `<div class="stats">${arr.map(([l,n,c])=>`<div class="stat"><small>${l}</small><b class="${c||''}">${n}</b></div>`).join('')}</div>`}
+function kv(arr){return '<dl>'+arr.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')+'</dl>'}
+
+function chart(sim=false){
+ const closed=!sim&&state.event>=2,alt=sim&&state.build==='G2',t=sim?calc().t:42;
+ const river='M342 -30 Q305 49 370 95 T368 178 Q291 225 325 277 T322 336 Q296 366 339 420';
+ const outer='M145 159 Q175 250 238 275 T350 303 Q470 '+(alt?371:316)+' 533 221 T635 141';
+ const short='M145 159 Q227 112 360 147 T521 154 T635 141';
+ const road=(d,c)=>`<path d="${d}" fill="none" stroke="#fff8de" stroke-width="11"/><path d="${d}" fill="none" stroke="${c}" stroke-linecap="round" stroke-dasharray="11 8" stroke-width="5"/>`;
+ const trees=[[40,45,35],[250,32,25],[477,40,25],[628,32,43],[524,97,15],[70,259,28],[168,340,34],[598,301,35],[708,229,29],[430,223,14]].map(([x,y,n])=>Array.from({length:n},(_,j)=>[x+Math.sin(j*23.7)*Math.sqrt(j)*10,y+Math.cos(j*23.7)*Math.sqrt(j)*6,j])).flat().sort((a,b)=>a[1]-b[1]).map(([x,y,j])=>`<use href="#tree" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${.63+(j%4)*.12})" opacity="${.53+j%3*.16}"/>`).join('');
+ const tag=(x,y,s,c='#243c3b')=>`<g transform="translate(${x},${y})"><rect x="-53" y="-18" width="106" height="34" rx="5" fill="${c}"/><text fill="#fff" y="6" text-anchor="middle" font-weight="600">${s}</text></g>`;
+ return `<svg class="map" viewBox="0 0 760 375" role="img" aria-label="路线示意图。西坡经渡口到东门，或走南外路。外路耗时 ${t} 秒。" font-family="PingFang SC, sans-serif" font-size="18">
+ <defs>
+ <pattern id="mesh" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" stroke="#857f57" opacity=".15" fill="none"/></pattern>
+ <g id="tree"><path d="M0 1v5" stroke="#615331" stroke-width="2"/><path d="M0-20L-6-8H-3L-8 1H8L3-8H6Z" fill="#597950" stroke="#546847" stroke-width=".7"/><path d="M0-19V1H8L3-8H6Z" fill="#324e3f"/></g>
+ <g id="fort" stroke="#423d2c" stroke-width="1.6"><path fill="#b59a70" d="M-26 8v-30h6v5h5v-5h5V8m20 0v-30h5v5h5v-5h6V8Z"/><path fill="#e0c698" d="M-14 8v-25H14V8H6v-9a6 6 0 0 0-12 0v9Z"/><path d="M0-17v-32"/><path fill="currentColor" d="M0-49h21l-5 6 5 6H0Z"/></g>
+ <radialGradient id="land"><stop stop-color="#f0ebd1"/><stop offset="1" stop-color="#dad8b8"/></radialGradient>
+ </defs><rect width="760" height="375" fill="url(#land)"/>
+ ${Array.from({length:10},(_,i)=>`<path d="M-35 ${277-i*8} Q${72+i*8} ${216-i*3} ${84+i*11} 110 T${160+i*10} -24 M${527+i*10} 402 Q${527+i*9} ${217+i*8} 805 ${165+i*13}" fill="none" stroke="#93895e" opacity=".25"/>`).join('')}
+ <path d="${river}" stroke="#a7b7a0" fill="none" stroke-width="64"/><path d="${river}" stroke="#7ca9af" fill="none" stroke-width="47"/><path d="${river}" stroke="#c3ddda" stroke-dasharray="55 25 15 38" fill="none" stroke-width="2"/>
+ <rect width="760" height="375" fill="url(#mesh)"/>${trees}
+ <g stroke="#695b46" stroke-width="2" fill="#b59b74"><path d="M332 291l39 27 12-20-39-27Z"/><path d="M341 295l10-17m0 23 9-17m1 23 9-17"/></g>
+ ${road(short,closed?'#a44d37':'#93723c')}${road(outer,'#116657')}
+ <use href="#fort" x="145" y="157" color="#315d84"/><use href="#fort" x="635" y="141" color="${!sim&&state.event>=4?'#a4503e':'#315d84'}"/>
+ <circle cx="387" cy="152" r="15" stroke="#fff9e6" stroke-width="4" fill="${closed?'#933d2e':'#b98d48'}"/>
+ <path stroke="white" stroke-width="3" d="${closed?'M380 145l14 14m0-14-14 14':'M378 152h18'}"/>
+ ${tag(123,193,'W  西坡','#28587b')}${tag(638,178,'G  东门')}${tag(385,108,'F  渡口',closed?'#933d2e':'#785d2e')}${tag(350,346,'S  外路','#135e52')}
+ <g font-weight="600" stroke="#f5f0d7" stroke-width="5" paint-order="stroke"><text x="190" y="114" fill="${closed?'#933d2e':'#74542d'}">${closed?'近路封锁':sim?'畅通时 18 秒':'近路 18 秒'}</text><text x="380" y="267" fill="#135849">南外路 ${t} 秒</text></g>
+ <g transform="translate(718 54)"><circle r="19" stroke="#263e39" fill="#ebead4"/><path fill="#263e39" d="M0-17L-7 11 0 5 7 11Z"/><text y="-25" text-anchor="middle" font-size="15">N</text></g>
+ </svg>`
+}
+function match(){let e=state.event,q=notes[e];
+return head('比赛中心　/　FG-01　·　赛后复盘','双汊渡口','1 对 1　 /　 征服　 /　 28:00　 /　 教学构建 G1',`<div class="versus"><span><i class="dot"></i>玩家一 · 法兰克</span><b>vs</b><span><i class="dot red"></i>玩家二 · 不列颠</span></div>`)+
+`<div class="grid review"><div class="stack"><div class="panel"><div class="row caption"><strong>渡口封锁与回援</strong><div class="legend">路线示意　·　非等比例</div></div>${chart()}
+<div class="timeline" aria-label="事件时间线">${times.map((t,i)=>choice('<b>'+t+'</b>'+events[i],'event:'+i,e===i)).join('')}</div></div>
+<div class="panel pad detail outcome"><div class="row"><h3>比赛结果</h3><span class="chip">玩家二获胜</span></div><p>玩家二自 26:10 起控制东门。28:00，玩家一认输。现有记录无法确定提前回援是否会改变比赛结果。</p></div></div>
+<aside class="stack"><section class="panel pad detail" aria-live="polite"><div class="row"><div class="big teal">${times[e]}</div><span class="chip">证据 ${q[3]}</span></div><h2>${q[0]}</h2><p>${q[1]}</p><p class="note">${q[2]}</p>
+${kv([['交接期限','26:00'],['南外路行程','42 秒'],['最晚启动','25:18']])}
+<details><summary>核对原始记录 · ${q[3]}</summary><p>${['24:48 的计划要求西坡四骑最晚 26:00 交接。25:10 观察到对方三骑，25:12 信息送达。','25:12 时路线表给出外路 42 秒，可直接启动。25:40 之前未检出四骑回防命令。','全局记录标明渡口受控区间为 25:34 至 26:30，封路确认于 25:36 送达玩家一。','25:40 同一任务根下的四骑完成下令、受理和启动，选择南外路。','26:10 至 28:00，东门持续由玩家二控制，共 110 秒。','26:22 四骑到门内集合点。26:32 发起反击，26:52 退回。'][e]}</p></details>
+<div class="row">${button('查路线规则 ↗','wiki:0','text') }${button('查看判断依据 →','graph:2','text')}</div></section>
+<section class="panel pad detail"><div class="row"><h3>备选方案</h3><span class="muted">战情室</span></div><p>调整四骑的启动时刻或路线条件，比较到达时间和西坡警戒代价。</p>${button('推演回援方案 →','fromMatch','primary')}</section></aside></div>`}
+const articles=[
+['南外路','路线 · W → S → G','外路与渡口分离。四骑整队同时启动，沿途无中断，编队时间已包含在行程中。'],
+['渡口近路','路线 · W → F → G','近路耗时以沿途保持通行为前提。25:12 收到的信号无法证明近路会一直畅通。'],
+['整队交接','目标 · 东门 G','四名骑兵全部到达门内集合点才算完成。期限允许等时。控制权和抵达时刻分别记录。']];
+function listWiki(){return articles.map((x,i)=>x.join(' ').toLowerCase().includes(state.search.trim().toLowerCase())?choice(`<strong>${x[0]}</strong><span>${x[1]}</span>`,'topic:'+i,i===state.topic,'item'):'').join('')||'<p class="muted">没有匹配的条目。试试“渡口”或“交接”。</p>'}
+function wiki(){let q=state.topic,a=articles[q],v=calc(),g=state.build,short=q===1,dist=data.layouts[g][short?'short_u':'outer_u'];
+return head('游戏 Wiki　/　双汊渡口','路线与任务规则','当前构建用于条件查询。切换构建不修改 FG-01。',seg())+
+`<div class="grid wiki"><article class="panel pad detail"><div class="row"><h2>${a[0]}</h2><span class="chip">${g} · 教学设定</span></div><p>${a[2]}</p>
+${q===2?kv([['任务来源','24:48 训练计划'],['到场要求','4 / 4 骑兵'],['最迟交接','26:00']]):stats([['示意距离',dist],['同速行进','2 单位/秒'],['路线耗时',dist/2+' 秒','teal']])}
+<p class="note">${q===2?'任务由原局训练计划提供。没有计划记录时，交接期限只能作为假设。':`${dist} ÷ 2 ＝ ${dist/2} 秒。按 26:00 交接倒推，${short?'仅在近路全程开放时，理论最晚 25:42 启动。':'最晚 '+fmt(v.latest)+' 启动。'}`}</p>
+<h3>构建差异</h3><div class="wide"><table><thead><tr><th>布局</th><th>外路</th><th>近路畅通时</th><th>外路最晚启动</th></tr></thead><tbody>${['G1','G2'].map(b=>`<tr class="${b===g?'selected':''}"><td>${b}</td><td>${data.layouts[b].outer_u/2} 秒</td><td>18 秒</td><td>${fmt(calc({...state,build:b}).latest)}</td></tr>`).join('')}</tbody></table></div>
+<p class="muted">依据　教学数据 / layouts / ${g} · 任务记录 E06。G2 只替换外路布局。距离和速度为示意值，不能用于真实对局。</p>
+<div class="actions">${button('回到原局 25:12','source','text')}${button('查看条件判断','graph:2')}${button('按此构建推演','go:3','primary')}</div></article>
+<aside class="panel pad detail"><h3>本场相关条目</h3><input type="search" id="search" placeholder="检索条目或位置" aria-label="搜索三条教学词条"><div id="results" class="stack" aria-live="polite">${listWiki()}</div></aside></div>`}
+
+function graph(){let v=calc(),i=state.node;
+let nodes=[
+['K0 · 事实与术语','交接条件','东门 · 四骑 · 26:00','任务以整队抵达为准。只下达命令或有一骑先到，都不能计为完成。','原局训练计划 E06。若没有独立目标依据，只能做条件分析。'],
+['K2 · 战术方法','南外路回援','前提 · 通行与可调动','可调动的四名骑兵经南外路回援。必须核实外路与封锁段相互独立。','留守西坡和全队回援存在人员冲突。没有替班时必须计入警戒减少。'],
+['K3 · 条件判断','能否按期交接','当前余量 '+signed(v.margin)+' 秒',`${state.build} 下，${fmt(state.ready)} 启动，按 ${v.t} 秒行程计算，预计 ${fmt(v.arr)} 抵达。${v.margin>=0?'时间条件满足。':'已无法按期交接。'}`,'时间上可行仍需比较撤防代价、近路风险与补侦价值。对应 X04.d 的位置与行动取舍。'],
+['K4 · 描述对照','跨局采用情况','G1 · 6 局 7 次机会','G1 发现集有 4/6 次可判机会采用，另有一次选择未知。按局统计，有采用的局为 3/5。','采用组 2/3 按期，未采用组 1/2 按期。两组只做描述对照，不足以推荐最优路线。'],
+['42 · 反例','中断与近路开放','FG-02/B · FG-05/A','FG-02/B 提前采用外路，途中受阻晚 3 秒。FG-05/A 未采用外路，近路畅通，早 2 秒。','两个案例分别反驳“提前走就一定赶到”和“不走就一定迟到”。原条件中的通行保证仍需单独核验。']];
+let n=nodes[i],item=k=>choice(`<small>${nodes[k][0]}</small><strong>${nodes[k][1]}</strong><span>${nodes[k][2]}</span>`,'node:'+k,k===i,'item'+(k===2?' full':''));
+return head('知识图谱　/　回援路线','东门换防的判断依据','选择节点查看前提、限制与证据。跨局对照固定为 G1。',seg())+
+`<div class="grid"><section class="panel pad"><h3>外路回援 · 关系视图</h3><div class="nodehead">前提　/　目标与行动</div><div class="nodes">${item(0)}${item(1)}</div><div class="nodehead">↓　联合校验时限</div><div class="nodes">${item(2)}</div><div class="nodehead">↑　经验对照与适用限制</div><div class="nodes">${item(3)}${item(4)}</div><hr><p class="muted">当前情境　${state.build} · ${fmt(state.ready)} 启动。${state.build==='G2'?'G1 的统计不能用于验证 G2。':'改变启动时间不会增加原局样本。'}</p></section>
+<aside class="panel pad detail" aria-live="polite"><div class="row"><span class="chip">${n[0]}</span><small>${i>=3?'G1 发现集':state.build+' 条件'}</small></div><h2>${n[1]}</h2><p>${n[3]}</p><p class="note">${n[4]}</p>${i>=3?button(i===3?'核对两条反例 →':'查看统计分母 →','node:'+(i===3?4:3),'text'):button('查阅对应词条 →','wiki:'+(i===0?2:0),'text')}${button('调整条件','go:3','primary') }${button('查看原局信号','source')}</aside></div>`}
+function result(){let v=calc();return `<div class="row"><h2>${v.margin>=0?'可按期交接':'无法按期交接'}</h2><span class="chip ${v.margin<0?'warn':''}">${state.build} · 推演</span></div>${kv([['外路行程',v.t+' 秒'],['最晚启动',fmt(v.latest)],['预计到达',fmt(v.arr)]])}<div class="row"><strong>相对交接期限的余量</strong><span class="big ${v.margin>=0?'teal':'late'}">${signed(v.margin)} 秒</span></div>
+<p class="note">与原局 25:40 出发相比，四骑提前撤出 ${1540-state.ready} 秒，西坡少 ${(1540-state.ready)*4} 骑兵秒的警戒。无法据此估算实际损失。</p>`}
+function lab(){return head('战情室　/　情境推演','回援路线推演','固定 26:00 交接，改变构建或启动时刻。假设南外路全程可通。',seg()+button('还原初始条件','reset'))+
+`<div class="grid"><div class="panel"><div class="caption row"><strong>西坡 → 南外路 → 东门</strong><span class="chip">假设分支 · ${state.build}</span></div>${chart(true)}<div class="pad"><div class="row"><label for="ready">四骑启动时刻</label><output class="big" id="stamp" for="ready">${fmt(state.ready)}</output></div><input id="ready" type="range" min="1512" max="1540" value="${state.ready}" step="1"><div class="row muted"><span>25:12　首次消息</span><span>25:40　实际启动</span></div><div class="actions" style="margin-top:14px">${[1512,1518,1522,1540].map(t=>button(fmt(t),'time:'+t)).join('')}</div></div></div>
+<aside class="stack"><section id="answers" class="panel pad detail" aria-live="polite">${result()}</section><section class="panel pad detail"><h3>原局对照 · G1</h3><p>25:40 启动，26:22 到达，晚于交接期限 22 秒。原局记录保持不变。</p><div class="actions">${button('查看判断依据','graph:2','primary')}${button('看实际出发','actual')}</div></section></aside></div>`}
+function render(){
+ el('nav').innerHTML=pages.map((p,i)=>`<button data-do="go:${i}" ${i===state.page?'aria-current="page"':''}>${p}</button>`).join('');
+ app.innerHTML=[match,wiki,graph,lab][state.page]();document.title=pages[state.page]+' · 帝国学院';
+ if(el('search'))el('search').value=state.search;
+}
+function act(key){let [cmd,x]=key.split(':'),old=state.page;
+ if(['go','source','actual','wiki','graph','fromMatch'].includes(cmd)){
+  let dst=cmd==='go'?+x:cmd==='wiki'?1:cmd==='graph'?2:cmd==='fromMatch'?3:0;
+  if(state.page===dst)return;
+  historyStack.push({...state,scroll:scrollY});if(historyStack.length>40)historyStack.shift();
+  if(state.page===0){state.build='G1';state.ready=1512}
+  state.page=dst;
+  if(cmd==='wiki'){state.topic=+x;state.search=''}
+  if(cmd==='graph')state.node=+x;
+  if(cmd==='actual')state.event=3;
+  if(cmd==='source')state.event=0;
+ }else if(cmd==='back'&&historyStack.length)state=historyStack.pop();
+ else if(cmd==='build')state.build=x;
+ else if(cmd==='time')state.ready=+x;
+ else if(cmd==='reset'){state.ready=1512;state.build='G1'}
+ else if(['topic','node','event'].includes(cmd))state[cmd]=+x;
+ render();
+ if(cmd==='back')scrollTo(0,state.scroll||0);
+ else if(old!==state.page)scrollTo(0,0);
+ else{let b=document.querySelector('[data-do="'+key+'"]');if(b)b.focus({preventScroll:true});
+ if(matchMedia('(max-width:790px)').matches){let dest=cmd==='topic'?app.querySelector('article'):['event','node','time'].includes(cmd)?app.querySelector('aside'):null;if(dest)dest.scrollIntoView({block:'nearest'})}}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-do]');if(b)act(b.dataset.do)});
+document.addEventListener('input',e=>{if(e.target.id==='ready'){state.ready=+e.target.value;el('answers').innerHTML=result();el('stamp').textContent=fmt(state.ready)}if(e.target.id==='search'){state.search=e.target.value;el('results').innerHTML=listWiki()}});
+render();
+</script></body></html>
