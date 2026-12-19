@@ -1,6 +1,6 @@
 # 帝国学院 · V0.1 架构基线
 
-[第九阶段 AI 交互式复盘正式设计 r14](ai-review/README.md) · [完整报告样例](ai-review/sample.md) · [逐章取数与组合](ai-review/chapters.md) · [执行与改判](ai-review/execution.md)
+[第九阶段 AI 交互式复盘正式设计 r14.1](ai-review/README.md) · [完整报告样例](ai-review/sample.md) · [逐章取数与组合](ai-review/chapters.md) · [执行与改判](ai-review/execution.md)
 
 [MVP 0.1 单局双塔设计与交接](mvp-0.1/README.md)汇总冷启动、执行、出版与开发验收。
 

@@ -52,7 +52,9 @@ SC-001 看任务编号，SC-002 看三塔分层，SC-003 看复算案例，SC-00
 
 ## US16–18 · 第九阶段正式交付核对
 
-1. 读[完整报告](../../docs/architecture/ai-review/sample.md)，先分别解释比交接目标晚 22 秒和比破口晚 12 秒。沿[证据册](../../docs/architecture/ai-review/evidence.md#e06)从 E06 查到 E09，再反查第四章。
+1. 读[完整报告](../../docs/architecture/ai-review/sample.md)，先分别解释比交接目标晚 22 秒和比东门被突破晚 12 秒。沿[证据册](../../docs/architecture/ai-review/evidence.md#e06)从 E06 查到 E09，再反查第四章。
 2. 打开[逐章设计](../../docs/architecture/ai-review/chapters.md#u04c)，从 M3.13、T1.05、T1.06 查耗时界、期限和余量。用[反查表](../../docs/architecture/ai-review/sources.md#pT1)找同一输出还用在哪一章。核六章、附录与九方向。
-3. 去掉结算，保留对局过程。只改信号时刻，再看第六章的变式题。两次变化分别检查[判断边界](../../docs/architecture/ai-review/execution.md#choice)和[重算](../../docs/architecture/ai-review/execution.md#talk)。查 E10 的反例是否仍成立。
+3. 去掉结算，保留对局过程。只改信号时刻，再看第六章的条件变化测试。两次变化分别检查[判断边界](../../docs/architecture/ai-review/execution.md#choice)和[重算](../../docs/architecture/ai-review/execution.md#talk)。查 E10 的反例是否仍成立。
 4. 按[检查表](checklists/ai-review-delivery.md)与[复审记录](ai-review-delivery.md)核 r13–r14。这里的演算和作者评审只验设计。产品调用、教练盲比和独立验收须另取真实证据。
+
+**r14.1 复核**　以[正式报告](../../docs/architecture/ai-review/sample.md)和[逐章规范](../../docs/architecture/ai-review/report.md)为当前文本。原版与修订版的范围对照见[全局复审记录](ai-review-editorial-audit.md)。

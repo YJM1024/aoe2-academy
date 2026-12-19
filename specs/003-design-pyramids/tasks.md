@@ -160,3 +160,7 @@ T035–040 由设计会话串行完成。每轮依 FR-038 自审，失败即修�
 - [x] T070 [US18] FR-067 SC-027 写 sample.md 与 evidence.md。固定整局材料，双向复算双方时间线、决定、影响与练习。
 - [x] T071 [US18] FR-068 SC-025 SC-026 SC-027 完成 README.md、direction.md、specs/003-design-pyramids/quickstart.md 和阶段复审，记录专题与修复。
 - [x] T072 [US18] FR-068 SC-027 全局复审 r13–14、上游契约与同版交付物，按 specs/003-design-pyramids/checklists/ai-review-delivery.md 和 ai-review-delivery.md 核验，归档设计。
+
+### r14.1 · 既有任务的表述复核
+
+本次沿用 US15–18 的 T061–T072。按 T062–T064 核对叙述与原需求，T066–T069 对照取数、分工和判断条件，T070–T072 核对同局全文、证据与全局复审。T061、T065 的历史研究及评审保留原记录。结果见[表述修订复审](ai-review-editorial-audit.md)。
