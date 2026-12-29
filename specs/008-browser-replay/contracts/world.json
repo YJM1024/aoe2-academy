@@ -1,0 +1,296 @@
+{
+  "match": "SG-02",
+  "facts": "S1",
+  "rules": "D1",
+  "build": "demo-1",
+  "source": "studio",
+  "revision": 1,
+  "scope": "原创离散合成局。整包是供方内部样例。全图、玩家视角均须另行获准，投影后再交付。",
+  "coverage": {
+    "tracks": ["objects", "players", "views", "events", "signals", "media"],
+    "complete_half_open_ms": [[0, 4000], [5000, 6000]],
+    "terminal_ms": 6000,
+    "gap_half_open_ms": [[4000, 5000]],
+    "independent_bases_ms": [0, 5000],
+    "precision": {"time_ms": 1, "position_tiles": 0.5, "heading_deg": 1, "progress_pct": 1, "order": "source"},
+    "semantics": "全轨同钟，整数游戏毫秒。区间内变化仅发生在事件前缀，下一变化前值保持。帧含该刻全部事件，末点可查。缺窗无状态与事件证据，恢复基帧无前驱。"
+  },
+  "map": {
+    "id": "marsh",
+    "width": 12,
+    "height": 8,
+    "coordinates": "西北角为 [0,0]，x 向东、y 向南。xy 是中心，所属格逐轴向下取整，格域左闭右开。朝向北 0 度，顺时针递增。",
+    "legend": {".": "草甸", "r": "芦苇", "=": "浅滩", "~": "深水"},
+    "rows": [".....r~~r...", "..r..r~~r...", ".....r==....", ".....===....", ".....r==r...", "..r...~~r...", ".....r~~r...", ".....r~~r..."],
+    "height_tiles": ["000000000000", "011000000000", "011000000000", "000000000000", "000000000000", "000000000110", "000000000110", "000000000000"],
+    "walkable_terrain": [".", "r", "="],
+    "nodes": [{"cell": [2, 1], "resource": "reed", "remaining": 30}, {"cell": [8, 4], "resource": "reed", "remaining": 0}],
+    "cell_rule": "行按 y、列按 x 从 0 起。高度每个数字为格高，地表通行另扣工坊、烽台的中心所在一格。行人占中心所在格，不由地形推出实际路径。两处芦苇资源是固定教学读数，单位束，其他格无资源点。当前可见才读余量，末见只保留获准快照。",
+    "sight": {"west": {"visible_x": [0, 6], "explored_x": [0, 7]}, "east": {"visible_x": [4, 12], "explored_x": [3, 12]}},
+    "sight_rule": "每行共用左闭右开列区间。现见格可看地形，已探非现见格仅保留静态地形及获准的末见。未探格未知。对象现见取 views 中的清单。"
+  },
+  "roster": {"A": {"side": "west"}, "B": {"side": "east"}},
+  "observers": {"U": "A", "V": "B", "all": "world"},
+  "projection": {
+    "enemy_fields": ["owner", "kind", "xy", "heading_deg", "hp", "action.kind"],
+    "player": "仅本方资源、己方对象、本观察轨及现见敌方白名单。末见仅用 last_seen 内有时标的历史值。现见与信号不证明注意。玩家名册两方公开，敌方总数及隐蔽变化不公开。",
+    "events": "audience 限定可获事件提示的视角，绝不下发原始 set、其他视角或全局序号。signals 为单独的观察提示，不额外占前缀。media.event 引用事件 id，投影时再核对视角、当前授权和截止。",
+    "lifecycle": "按原号#代次识别。对象表列出本刻所有在场对象，末见不计入现见数。null 表示明确无当前命令。缺证用 unknown，零是实值。",
+    "time": "末见取离开视野前最后一次对象观测的时标，持值不刷新时标。reuse.last_confirmed_ms 仅指全图可证明旧代在场的最后一个整数毫秒。"
+  },
+  "reuse": {"old": "7#1", "last_confirmed_ms": 3999, "end_ms": "unknown", "end_reason": "unknown", "new": "7#2", "first_confirmed_ms": 5000, "birth_ms": "unknown"},
+  "queue_rule": "工坊受理 cart-1 时扣 30 木，启动才开始生产。本例取消时全退。order 是当前指令，改令实际生效前 action 仍可引用原指令。",
+  "frames": [
+    {
+      "at_ms": 0,
+      "prefix": 0,
+      "objects": {
+        "1#1": {"owner": "A", "kind": "worker", "xy": [2.5, 3.5], "heading_deg": 0, "hp": 10, "action": {"kind": "build", "target": "2#1"}},
+        "2#1": {"owner": "A", "kind": "workshop", "xy": [2.5, 2.5], "heading_deg": 180, "hp": 20, "action": {"kind": "building"}, "progress_pct": 25, "queue": [], "order": null},
+        "7#1": {
+          "owner": "B",
+          "kind": "scout",
+          "xy": [4.5, 3.5],
+          "heading_deg": 90,
+          "hp": 12,
+          "action": {"kind": "move", "order": "east"},
+          "order": {"id": "east", "state": "active", "to": [7.5, 3.5]}
+        },
+        "9#1": {"owner": "B", "kind": "beacon", "xy": [9.5, 2.5], "heading_deg": 270, "hp": 50, "action": {"kind": "idle"}}
+      },
+      "players": {"A": {"resources": {"wood": 120, "food": 0}}, "B": {"resources": {"wood": 55, "food": 20}}},
+      "views": {"U": {"sight": "west", "visible": ["1#1", "2#1", "7#1"], "last_seen": {}}, "V": {"sight": "east", "visible": ["7#1", "9#1"], "last_seen": {}}}
+    },
+    {
+      "at_ms": 1000,
+      "prefix": 1,
+      "objects": {
+        "1#1": {"owner": "A", "kind": "worker", "xy": [2.5, 3.5], "heading_deg": 0, "hp": 10, "action": {"kind": "build", "target": "2#1"}},
+        "2#1": {"owner": "A", "kind": "workshop", "xy": [2.5, 2.5], "heading_deg": 180, "hp": 60, "action": {"kind": "building"}, "progress_pct": 75, "queue": [], "order": null},
+        "7#1": {
+          "owner": "B",
+          "kind": "scout",
+          "xy": [5.5, 3.5],
+          "heading_deg": 90,
+          "hp": 12,
+          "action": {"kind": "move", "order": "east"},
+          "order": {"id": "east", "state": "active", "to": [7.5, 3.5]}
+        },
+        "9#1": {"owner": "B", "kind": "beacon", "xy": [9.5, 2.5], "heading_deg": 270, "hp": 50, "action": {"kind": "idle"}}
+      },
+      "players": {"A": {"resources": {"wood": 120, "food": 0}}, "B": {"resources": {"wood": 55, "food": 20}}},
+      "views": {"U": {"sight": "west", "visible": ["1#1", "2#1", "7#1"], "last_seen": {}}, "V": {"sight": "east", "visible": ["7#1", "9#1"], "last_seen": {}}}
+    },
+    {
+      "at_ms": 2000,
+      "prefix": 1,
+      "objects": {
+        "1#1": {"owner": "A", "kind": "worker", "xy": [2.5, 3.5], "heading_deg": 0, "hp": 10, "action": {"kind": "idle"}},
+        "2#1": {"owner": "A", "kind": "workshop", "xy": [2.5, 2.5], "heading_deg": 180, "hp": 80, "action": {"kind": "idle"}, "progress_pct": 100, "queue": [], "order": null},
+        "7#1": {
+          "owner": "B",
+          "kind": "scout",
+          "xy": [6, 3],
+          "heading_deg": 0,
+          "hp": 12,
+          "action": {"kind": "move", "order": "north"},
+          "order": {"id": "north", "state": "active", "to": [6, 2.5]}
+        },
+        "9#1": {"owner": "B", "kind": "beacon", "xy": [9.5, 2.5], "heading_deg": 270, "hp": 50, "action": {"kind": "idle"}}
+      },
+      "players": {"A": {"resources": {"wood": 120, "food": 0}}, "B": {"resources": {"wood": 55, "food": 20}}},
+      "views": {
+        "U": {
+          "sight": "west",
+          "visible": ["1#1", "2#1"],
+          "last_seen": {"7#1": {"at_ms": 1000, "prefix": 1, "owner": "B", "kind": "scout", "xy": [5.5, 3.5], "heading_deg": 90, "hp": 12, "action": {"kind": "move"}}}
+        },
+        "V": {"sight": "east", "visible": ["7#1", "9#1"], "last_seen": {}}
+      }
+    },
+    {
+      "at_ms": 3000,
+      "prefix": 0,
+      "objects": {
+        "1#1": {"owner": "A", "kind": "worker", "xy": [2.5, 3.5], "heading_deg": 0, "hp": 10, "action": {"kind": "idle"}},
+        "2#1": {"owner": "A", "kind": "workshop", "xy": [2.5, 2.5], "heading_deg": 180, "hp": 80, "action": {"kind": "idle"}, "progress_pct": 100, "queue": [], "order": null},
+        "7#1": {"owner": "B", "kind": "scout", "xy": [6, 2.5], "heading_deg": 0, "hp": 12, "action": {"kind": "idle"}, "order": null},
+        "9#1": {"owner": "B", "kind": "beacon", "xy": [9.5, 2.5], "heading_deg": 270, "hp": 50, "action": {"kind": "idle"}}
+      },
+      "players": {"A": {"resources": {"wood": 120, "food": 0}}, "B": {"resources": {"wood": 55, "food": 20}}},
+      "views": {
+        "U": {
+          "sight": "west",
+          "visible": ["1#1", "2#1"],
+          "last_seen": {"7#1": {"at_ms": 1000, "prefix": 1, "owner": "B", "kind": "scout", "xy": [5.5, 3.5], "heading_deg": 90, "hp": 12, "action": {"kind": "move"}}}
+        },
+        "V": {"sight": "east", "visible": ["7#1", "9#1"], "last_seen": {}}
+      }
+    },
+    {
+      "at_ms": 5000,
+      "prefix": 0,
+      "objects": {
+        "1#1": {"owner": "A", "kind": "worker", "xy": [2.5, 3.5], "heading_deg": 0, "hp": 10, "action": {"kind": "idle"}},
+        "2#1": {"owner": "A", "kind": "workshop", "xy": [2.5, 2.5], "heading_deg": 180, "hp": 80, "action": {"kind": "idle"}, "progress_pct": 100, "queue": [], "order": null},
+        "7#2": {"owner": "B", "kind": "scout", "xy": [4.5, 3.5], "heading_deg": 270, "hp": 12, "action": {"kind": "idle"}, "order": null},
+        "9#1": {"owner": "B", "kind": "beacon", "xy": [9.5, 2.5], "heading_deg": 270, "hp": 50, "action": {"kind": "idle"}}
+      },
+      "players": {"A": {"resources": {"wood": 120, "food": 0}}, "B": {"resources": {"wood": 55, "food": 20}}},
+      "views": {"U": {"sight": "west", "visible": ["1#1", "2#1", "7#2"], "last_seen": {}}, "V": {"sight": "east", "visible": ["7#2", "9#1"], "last_seen": {}}}
+    },
+    {
+      "at_ms": 6000,
+      "prefix": 0,
+      "objects": {
+        "1#1": {"owner": "A", "kind": "worker", "xy": [2.5, 3.5], "heading_deg": 0, "hp": 10, "action": {"kind": "idle"}},
+        "2#1": {"owner": "A", "kind": "workshop", "xy": [2.5, 2.5], "heading_deg": 180, "hp": 80, "action": {"kind": "idle"}, "progress_pct": 100, "queue": [], "order": null},
+        "7#2": {"owner": "B", "kind": "scout", "xy": [4.5, 3.5], "heading_deg": 270, "hp": 12, "action": {"kind": "idle"}, "order": null},
+        "9#1": {"owner": "B", "kind": "beacon", "xy": [9.5, 2.5], "heading_deg": 270, "hp": 50, "action": {"kind": "idle"}}
+      },
+      "players": {"A": {"resources": {"wood": 120, "food": 0}}, "B": {"resources": {"wood": 55, "food": 20}}},
+      "views": {"U": {"sight": "west", "visible": ["1#1", "2#1", "7#2"], "last_seen": {}}, "V": {"sight": "east", "visible": ["7#2", "9#1"], "last_seen": {}}}
+    }
+  ],
+  "events": [
+    {
+      "id": "build-1",
+      "at_ms": 400,
+      "prefix": 1,
+      "kind": "progress",
+      "actor": "2#1",
+      "audience": ["U", "all"],
+      "set": {"objects.2#1.progress_pct": 50, "objects.2#1.hp": 40}
+    },
+    {"id": "step-1", "at_ms": 500, "prefix": 1, "kind": "move", "actor": "7#1", "audience": ["U", "V", "all"], "set": {"objects.7#1.xy": [5, 3.5]}},
+    {
+      "id": "build-2",
+      "at_ms": 900,
+      "prefix": 1,
+      "kind": "progress",
+      "actor": "2#1",
+      "audience": ["U", "all"],
+      "set": {"objects.2#1.progress_pct": 75, "objects.2#1.hp": 60}
+    },
+    {"id": "step-2", "at_ms": 1000, "prefix": 1, "kind": "move", "actor": "7#1", "audience": ["U", "V", "all"], "set": {"objects.7#1.xy": [5.5, 3.5]}},
+    {
+      "id": "built",
+      "at_ms": 1450,
+      "prefix": 1,
+      "kind": "complete",
+      "actor": "2#1",
+      "audience": ["U", "all"],
+      "set": {"objects.2#1.progress_pct": 100, "objects.2#1.hp": 80, "objects.2#1.action": {"kind": "idle"}, "objects.1#1.action": {"kind": "idle"}}
+    },
+    {
+      "id": "step-3",
+      "at_ms": 1500,
+      "prefix": 1,
+      "kind": "move",
+      "actor": "7#1",
+      "audience": ["V", "all"],
+      "set": {
+        "objects.7#1.xy": [6, 3.5],
+        "views.U.visible": ["1#1", "2#1"],
+        "views.U.last_seen": {"7#1": {"at_ms": 1000, "prefix": 1, "owner": "B", "kind": "scout", "xy": [5.5, 3.5], "heading_deg": 90, "hp": 12, "action": {"kind": "move"}}}
+      }
+    },
+    {
+      "id": "turn-issue",
+      "at_ms": 1750,
+      "prefix": 1,
+      "kind": "issue",
+      "actor": "7#1",
+      "audience": ["V", "all"],
+      "set": {"objects.7#1.order": {"id": "north", "state": "issued", "to": [6, 2.5]}}
+    },
+    {
+      "id": "turn-accept",
+      "at_ms": 1750,
+      "prefix": 2,
+      "kind": "accept",
+      "actor": "7#1",
+      "audience": ["V", "all"],
+      "set": {"objects.7#1.order": {"id": "north", "state": "accepted", "to": [6, 2.5]}}
+    },
+    {
+      "id": "turn-start",
+      "at_ms": 1750,
+      "prefix": 3,
+      "kind": "start",
+      "actor": "7#1",
+      "audience": ["V", "all"],
+      "set": {"objects.7#1.order": {"id": "north", "state": "active", "to": [6, 2.5]}, "objects.7#1.action": {"kind": "move", "order": "north"}, "objects.7#1.heading_deg": 0}
+    },
+    {"id": "step-4", "at_ms": 2000, "prefix": 1, "kind": "move", "actor": "7#1", "audience": ["V", "all"], "set": {"objects.7#1.xy": [6, 3]}},
+    {
+      "id": "queue-issue",
+      "at_ms": 2100,
+      "prefix": 1,
+      "kind": "issue",
+      "actor": "2#1",
+      "audience": ["U", "all"],
+      "set": {"objects.2#1.order": {"id": "cart-1", "state": "issued", "item": "cart"}}
+    },
+    {
+      "id": "queue-accept",
+      "at_ms": 2100,
+      "prefix": 2,
+      "kind": "accept",
+      "actor": "2#1",
+      "audience": ["U", "all"],
+      "set": {
+        "objects.2#1.order": {"id": "cart-1", "state": "accepted", "item": "cart"},
+        "objects.2#1.queue": [{"id": "cart-1", "item": "cart", "state": "waiting", "progress_pct": 0}],
+        "players.A.resources.wood": 90
+      }
+    },
+    {
+      "id": "queue-start",
+      "at_ms": 2100,
+      "prefix": 3,
+      "kind": "start",
+      "actor": "2#1",
+      "audience": ["U", "all"],
+      "set": {
+        "objects.2#1.order": {"id": "cart-1", "state": "active", "item": "cart"},
+        "objects.2#1.queue": [{"id": "cart-1", "item": "cart", "state": "active", "progress_pct": 0}],
+        "objects.2#1.action": {"kind": "produce", "order": "cart-1"}
+      }
+    },
+    {
+      "id": "queue-progress",
+      "at_ms": 2400,
+      "prefix": 1,
+      "kind": "progress",
+      "actor": "2#1",
+      "audience": ["U", "all"],
+      "set": {"objects.2#1.queue": [{"id": "cart-1", "item": "cart", "state": "active", "progress_pct": 50}]}
+    },
+    {
+      "id": "arrive",
+      "at_ms": 2500,
+      "prefix": 1,
+      "kind": "arrive",
+      "actor": "7#1",
+      "audience": ["V", "all"],
+      "set": {"objects.7#1.xy": [6, 2.5], "objects.7#1.action": {"kind": "idle"}, "objects.7#1.order": null}
+    },
+    {
+      "id": "queue-cancel",
+      "at_ms": 2650,
+      "prefix": 1,
+      "kind": "cancel",
+      "actor": "2#1",
+      "audience": ["U", "all"],
+      "set": {"objects.2#1.order": null, "objects.2#1.queue": [], "objects.2#1.action": {"kind": "idle"}, "players.A.resources.wood": 120}
+    }
+  ],
+  "signals": [{"observer": "U", "at_ms": 1500, "prefix": 1, "kind": "lost", "subject": "7#1"}],
+  "media": [
+    {"id": "m-step", "event": "step-2", "cue": "splash", "caption": "斥候在浅滩踏水", "audience": ["U", "V", "all"]},
+    {"id": "m-built", "event": "built", "cue": "hammer", "caption": "工坊完工", "audience": ["U", "all"]},
+    {"id": "m-turn", "event": "turn-start", "cue": "pivot", "caption": "斥候转向北方", "audience": ["V", "all"]},
+    {"id": "m-stop", "event": "arrive", "cue": "halt", "caption": "斥候停步", "audience": ["V", "all"]}
+  ]
+}

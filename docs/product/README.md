@@ -12,3 +12,13 @@
 回放与 AR 共享比赛时钟。实际轨迹、估计和备选方案分别标识。视角受限时只展示当时能知道的信息。原创画面、动作和声音须对照应出现的对象逐项验收。
 
 继续阅读 [整体体验](PRODUCT-STRATEGY.md)、[画面与动作](REPLAY-FIDELITY.md)、[视觉设计记录](DESIGN.md)、[备战评审](preparation/PREPARATION-REVIEW.md)。历史设计中的进度和工具选择按[当前范围](../imperial-code/SCOPE.md)解释。
+
+## 第十五阶段 · 网页版录像回放
+
+[设计导览](../../specs/008-browser-replay/README.md) · [回放引擎](../../specs/008-browser-replay/engine.md) · [增强与插件](../../specs/008-browser-replay/extensions.md) · [四条验收路径](../../specs/008-browser-replay/quickstart.md) · [开发交接](../../specs/008-browser-replay/handoff.md)
+
+下载仓库后保留 [prototype 目录](../../specs/008-browser-replay/prototype/index.html) 的文件结构，在浏览器中打开 `index.html`。在「芦苇浅滩」查看 00:02.100 同一毫秒内的下令、受理和启动。在「双汊渡口」切换全图与玩家视角，比较 26:22 到场时各自能看到的依据。
+
+008 r1 已完成[设计复审](../../specs/008-browser-replay/reviews/b6.md)和[六岗接手](../../specs/008-browser-replay/reviews/takeover.md)。两局均为合成示例。真实引擎、权限服务、性能与真人体验仍需单独验证。历史试点引用只用于理解本版设计，其他专题的评审状态各自独立。
+
+从仓库根目录运行 `python3 -B specs/008-browser-replay/proof/verify.py --complete` 即可核对交付清单及相对链接。项目管理指令依赖本地 Spec Kit 与 SpecFlow 环境，浏览器复验条件见[走查说明](../../specs/008-browser-replay/proof/browser.md)。
