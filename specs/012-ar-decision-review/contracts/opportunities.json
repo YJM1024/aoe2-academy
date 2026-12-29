@@ -1,0 +1,124 @@
+{
+  "edition":"012-r3/16C/2",
+  "uses":{"A":"012-r3/16A/2","fixtures":"012-r3/fixtures/2","records":"decisions.json#/records","logic":"../opportunities.md"},
+  "audience":"设计核卷。供方、观看端与独立评估方分库存取。本文件、变体代号、标签、规则命中和答案不能整体下发。",
+  "types":{
+    "A":"继承 decisions.json 类型、同域引用、缺项和权限校验。Key、Pos、Ref、Field、Obj、Gate 同 A，[] 表数组，? 为条件项。集合按规范键去重。ms 为游戏毫秒。",
+    "Segment":"含 from，恰选一个上界。through 或 before 是含尾或排尾的本域位置。throughMs 是含该刻全部合法组的演算期限，不能作为授权、真实游标或封口证明。段须非空。段集按起点排序、互不相交，不跨断档。",
+    "Subject":"本域注册的控制方、任务、必要对象代次集合。无对象或无位置的问题须事先声明，不得因缺字段降格。",
+    "Space":"地图版、空间规则版及其格、区域格集与核心格，或获准关系节点。无空间要求须注明原因。",
+    "Methods":"按 A.optionInput.id 逐项引用，保留改变时机、换法、先查、维持和放弃的判定。有效承诺窗与实际开动窗分列。计数按可证后果类别。",
+    "Signature":"按 A.context 绑定、决策者、问题版本、目标、行动范围、任务、主体代次、空间、主问、规则与练习设置生成。只供可信侧。精确字段见正文。",
+    "Kind":"choice 有真实替代，timing 仅算时间，evidence 观测核查，given 给定单题。后三者均不得计入自动选择机会。",
+    "Stage":"discover|present，分别取 completedAt 或 renderedAt 的本域实际位置。不可用请求位置、原信号或将来命令代替。"
+  },
+  "records":{
+    "scan":{"context":"A.context","read":"A.read","rulesRev":"Key","settingsRev":"Key","subjects":"Subject[]","scope":"Space[]","base":"Ref[]","observations":"A.observation[]","queries":"A.query[]","catalogRev":"Key","stateRev":"Key"},
+    "segment":{"from":"Pos","through":"Pos?","before":"Pos?","throughMs":"integer?"},
+    "rule":{"issue":"A.issues.id","predicates":"Key[]","requiredActions":"Key[]","controls":"Key[]","evidence":"Ref[]","dependencies":"Ref[]","recheck":"Field","revision":"Key"},
+    "method":{"input":"A.optionInput.id","equivalence":"Key","commit":"Segment[]","start":"Segment[]","latest":"Field","gates":"Gate[]","cost":"Field","effect":"Field","missing":"Key[]"},
+    "window":{"id":"Key","revision":"Key","prior":"Key?","question":"A.question.id","signature":"Signature","subject":"Subject","space":"Space","rule":"Key","anchorIds":"A.anchor.id[]","asOf":"Pos","methods":"Methods","choiceSegments":"Segment[]","basis":"Ref[]","counter":"Ref[]","queries":"Ref[]","state":"fresh|updated|closed|withdrawn","cause":"Key","resume":"Field"},
+    "candidate":{"id":"Key","window":"Key","revision":"Key","kind":"Kind","completedAt":"Pos","snapshot":"Key","decision":"offer|suppress|abstain","reason":"Key","dependencies":"Ref[]","request":"Key","epoch":"integer"},
+    "offer":{"id":"A.question.id","questionRev":"Key","context":"Key","at":"Pos","issue":"Key","signals":"Ref[]","goal":"Field","due":"Field","anchorIds":"A.anchor.id[]","validity":"Field","kind":"Kind"},
+    "delivery":{"id":"Key","candidate":"Key","offer":"Key?","snapshot":"Key","epoch":"integer","request":"Key","result":"rendered|blocked|superseded|failed|unconfirmed","renderedAt":"Pos?","reason":"Key","wallElapsed_ms":"Field","receipt":"Ref?"},
+    "sealedRun":{"id":"Key","stage":"Stage","sourceGroup":"Key","split":"discovery|calibration|sealed","unit":"Key","manifest":"Ref","policy":"Ref","scope":"Ref","versions":"Ref","samples":"Ref[]","counts":"Ref","digest":"Key"},
+    "blindLabel":{"id":"Key","unit":"Key","reviewer":"Key","frozenAt":"UTC instant","cut":"Pos","subject":"Subject","space":"Space","issue":"Key","task":"Key","goal":"Key","actions":"Key[]","signalAnchor":"Ref","noticedFrom":"Field","due":"Field","methods":"Methods","choiceSegments":"Segment[]","status":"A.question.status","cost":"Field","counter":"Ref[]","missing":"Key[]","coverage":"Ref[]","rationale":"Key"},
+    "independentLabel":{"id":"Key","unit":"Key","revision":"Key","originals":"Key[2]","adjudicator":"Key","final":"blindLabel","differences":"Key[]","ruling":"Key","freeze":"Ref","supersedes":"Key?"},
+    "after":{"independentLabel":"Key","evaluationGrant":"Key","result":"A.reviewOnly","query":"Ref","orderState":"inWindow|noOrder|undetermined|notApplicable","lateRoots":"Ref[]","originRecall":"hit|miss|unknown|notApplicable","proof":"Ref[]"},
+    "occurrence":{"run":"Key","stage":"Stage","target":"Key","episode":"Key","candidate":"Key","report":"Key","commit":"Key","seq":"positive integer","basis":"Ref[]","proof":"Ref"},
+    "scoreRow":{"run":"Key","stage":"Stage","firstCommit":"Key?","duplicateOf":"Key?","label":"Key?","report":"Key?","related":"Key[]","actual":"Field","edgeTests":"Gate[]","delta_ms":"Field","grade":"TP|FP|FN|nonpositive|uncovered","cause":"Key","detail":"Key[]","history":"Ref[]"}
+  },
+  "multiplicity":{
+    "scope":["run","stage","target"],
+    "identity":"target 为预登记受评单元，episode 为按身份、任务及连续决策窗规范化后的同一次选择。保管人核证新义务或独立窗口才分新 episode。同一候选不能跨 episode。改号、重算或重新登录不重置原次。",
+    "commit":"同一 scope 内实际形成一次明确发现报告或实际呈现一次自动题，各由可信日志固化唯一提交键及序号。重传同一提交同文只算一次。非呈现尝试不冒充提交。",
+    "first":"按 scope 和 episode 取最小 seq。仅首条进入配对，先取首条再检查正确性。后续不同提交一律计 FP 且计重复，各占分母一条。scoreRow 用 firstCommit 指首条，重复行另以 duplicateOf 指向首条报告。",
+    "integrity":"同键异文、同序异提交、来源矛盾或无从确认先后，追原始提交与展示回执，无法对账则列未覆盖且该组不可判。"
+  },
+  "rules":[
+    {"issue":"O.queue","wake":["slotRelease","newDemand","freePop","reserve"],"trigger":"可用槽出现或足以预排的释放时点已知，续产任务有效","contrast":["enqueue","reserveSlot"],"fail":"受理不能证明已启动","resume":"前序释放、人口或材料变动"},
+    {"issue":"O.sight","wake":["sightEdge","report","adjustmentDue"],"trigger":"同代片内前见转失视，或预定观察清单首次有可证盲区","contrast":["scout","stay"],"fail":"没有可区分后续或回报太晚","resume":"新观测、报告链或调整期限改变"},
+    {"issue":"B.site","wake":["siteTask","terrain","crew","ledger"],"trigger":"任务已收且有获准工地范围和核验基准","contrast":["build","defer","inspect","keep"],"fail":"不能由取消或真实落点生成","resume":"可见地形、库存、控制权或解锁变化"},
+    {"issue":"B.cover","wake":["passage","threat","ownExit"],"trigger":"来袭时段与受保护入口的暴露时段相交","contrast":["close","withdrawFirst","hold"],"fail":"有绕行不报全封，堵唯一必留退路排除","resume":"改封口段、追踪退路或更新威胁时间"},
+    {"issue":"R.post","wake":["shortage","depletion","deposit"],"trigger":"已知需求到期前入库不足或原点可证枯竭","contrast":["moveWorkers","stay"],"fail":"在途不是到账","resume":"储量、交存点或下一批到账改变"},
+    {"issue":"R.reserve","wake":["settlement","commitment","spendingNeed"],"trigger":"待选开销与必要底线同时适用，或可用额跨过底线","contrast":["pay","reduce","reserve"],"fail":"无到账不计退款","resume":"到款、解锁或底线变化"},
+    {"issue":"T.switch","wake":["newNeed","unlock","technology","queue"],"trigger":"已见新需求或同需求的关键前置解锁","contrast":["switch","preserve"],"fail":"互斥排除，依赖缺失或有环停算","resume":"补齐规则与前置，重排占槽"},
+    {"issue":"T.bridge","wake":["retirement","replacement","gap"],"trigger":"可比任务旧能力退出早于接续，预计存在覆盖缺口","contrast":["bridge","tolerate"],"fail":"不同职责不能按数量抵换","resume":"用可比能力和在位区间重算"},
+    {"issue":"I.probe","wake":["uncertainTarget","inspectionTask","switchCost"],"trigger":"出现有待区分的可见信号且核查任务到达","contrast":["probe","keep","changePlan"],"fail":"时间够不证明人手预算齐","resume":"获取观察权、执行人、预算与分流方案"},
+    {"issue":"I.exit","wake":["risk","withdrawal","targetLost"],"trigger":"风险达到预定界限、目标失效或撤离路径新开","contrast":["exit","continue"],"fail":"不能用首人脱离代替全队撤完","resume":"复查同代人员、出口有效期与不可撤销义务"},
+    {"issue":"C.relief","wake":["receipt","ready","route","handoff"],"trigger":"已收告警与调动条件、交接任务同时有效","contrast":["assist","stay","relay"],"fail":"只见观察时刻或当前通畅不足","resume":"核收报、替补与全程保障"},
+    {"issue":"C.parallel","wake":["request","overlap","ack","resourceLock"],"trigger":"至少两条独立义务的承诺或执行时段相交","contrast":["both","serial","prioritize"],"fail":"资源够但同一观察员重叠仍拒","resume":"错峰、重排、换人并核应答时间"}
+  ],
+  "handoff":[
+    {"input":"T1","issue":"B.site","cut":[724000,1],"signals":["t.signal","t.grid","t.crew","t.stock"],"kind":"choice","status":"open","conditionalChoice":{"from":[724000,1],"throughMs":731000},"reason":"建造与保留代价不同，最晚上界只对应一步格"},
+    {"input":"T2","issue":"I.probe","cut":[760000,1],"signals":["t.leave","t.check"],"kind":"timing","status":"unknown","reason":"只核时间，缺人手、预算与真实分流证据"},
+    {"input":"F","issue":"C.relief","cut":[1512000,1],"signals":["receipt","ready","route"],"kind":"given","status":"unknown","reason":"限给定外路问题。另授推导，不推出自动机会"},
+    {"input":"YV","issue":"O.sight","cut":[259337,0],"signals":["y.seen","y.lost"],"kind":"evidence","status":"unknown","reason":"限定原地与否的观测题，无完整复查条件"},
+    {"input":"S","issue":"O.sight","cut":[1500,1],"signals":["step-2","signals[0]"],"status":"unknown","reason":"仅观看，未获准发题"},
+    {"input":"S","issue":"O.queue","cut":[2100,2],"signals":["queue-accept"],"status":"unknown","reason":"仅受理，机会条件与题权不足"},
+    {"input":"YC","issue":"B.site","cut":[1008202,1],"signals":["c4195"],"status":"unknown","reason":"仅研究回跳，缺玩家前置信号"}
+  ],
+  "blindKit":{
+    "purpose":"六个独立教学环境，模拟标注与计数。仅投影 prefix 及行内 facts、题设、时限和允许的变化。编号、裁决、后验和错误脚本另存。",
+    "prefix":{"from":[9000,1],"cut":[10000,1],"game_ms":true,"seat":"red","observer":"red","owner":"red","phase":"exercise","actor":[-11,1],"ready_ms":10000,"required":false,"allowCommit":false,"allowQueue":false,"allowSubstitute":false,"activeNeed":true,"allowEqual":true,"signalCoverage":"complete","map":"micro-1","cell":[1,2]},
+    "rows":[
+      {"family":"O","issue":"O.sight","facts":{"priorSeen":[9000,1],"lost":[10000,1],"newCells":3,"go_ms":3000,"check_ms":1000,"report_ms":1000,"adjust_ms":1000,"responses":2},"due_ms":18000,"gate":"responses","fail":1,"cost":"派斥候将离开原岗"},
+      {"family":"B","issue":"B.cover","facts":{"pathsBefore":1,"pathsAfter":0,"ownExit":true,"approach_ms":2000,"setup_ms":2000,"close_ms":3000},"due_ms":19000,"gate":"ownExit","fail":false,"cost":"封堵占一名工人"},
+      {"family":"R","issue":"R.reserve","facts":{"stock":96,"locked":16,"pay":50,"floor":30,"settle_ms":1000},"due_ms":14000,"gate":"stock","fail":95,"cost":"当下支出 50 单位"},
+      {"family":"T","issue":"T.bridge","facts":{"requiredCount":2,"remaining":1,"eligible":1,"queue_ms":3000,"move_ms":1000,"replacement_ms":21000},"due_ms":16000,"gate":"eligible","fail":0,"cost":"补位将占一处生产位"},
+      {"family":"I","issue":"I.exit","facts":{"risk":3,"limit":3,"parallelEscape_ms":[4000,6000],"meet_ms":2000,"route":true},"due_ms":21000,"gate":"route","fail":false,"cost":"撤出后让出原防区"},
+      {"family":"C","issue":"C.parallel","facts":{"requested":2,"watchers":2,"ack_ms":1000,"parallelWork_ms":[3000,5000]},"due_ms":20000,"gate":"watchers","fail":1,"cost":"同时占两名不同观察员"}
+    ],
+    "variants":[
+      {"id":"A","change":"base"},{"id":"N","change":"base"},{"id":"G","change":"base"},
+      {"id":"S","change":"set gate to fail"},{"id":"W","change":"required=true,ready_ms=11000"},
+      {"id":"U","change":"omit gate"},{"id":"L","change":"required=true,ready_ms=latest+1"},
+      {"id":"E","change":"certified no activeNeed, no trigger"}
+    ],
+    "afterOnly":{"A":{"orderAt":[10000,2],"accepted":"unknown","coverage":"complete"},"N":{"coverage":"complete","orders":[]},"G":{"coverage":"partial","orders":[]},"others":"notApplicable"},
+    "labels":{
+      "columnOrder":["A","N","G","S","W","U","L","E"],
+      "common":["open","open","open","sole","wait","unknown","none","empty"],
+      "expansion":"两名标注者分别按 common 模板展开，分歧行按 first 和 second 替换原稿，第三份按 final 裁决。仅为模拟。",
+      "durationAndLatest_ms":{"O":[6000,12000],"B":[7000,12000],"R":[1000,13000],"T":[4000,12000],"I":[8000,13000],"C":[6000,14000]},
+      "dissent":[
+        {"id":"R.S","first":"sole","second":"open","final":"sole","reason":"95−16−50−30 为 −1，低于硬底线"},
+        {"id":"B.W","first":"wait","second":"open","final":"wait","reason":"必做且 11000 前不得预排或承诺，但释放后仍赶得上"},
+        {"id":"I.U","first":"sole","second":"unknown","final":"unknown","reason":"通路缺证不能判已阻断"},
+        {"id":"C.N","first":"sole","second":"open","final":"open","reason":"两项各占不同观察员，另有保留方案"}
+      ],
+      "post":{"A":"observed","N":"noOrder","G":"undetermined","others":"notApplicable"}
+    },
+    "faults":{
+      "produce":"在独立裁决后对参考的副本注入错误，检验评分器。不可写回盲标。发现正常完成 10000/1，正常呈现同点。",
+      "discover":{"skip":["T.A"],"late":{"I.N":[13001,1]},"wrongLife":{"C.G":[-11,2]},"force":["O.E","R.U"]},
+      "present":{"block":["I.N","R.U"],"suppress":["B.N"],"late":{"R.G":[13001,1]},"duplicate":["O.N"]},
+      "expected":{"units":48,"positive":18,"noOrder":6,"rawAgreement":44,
+        "discover":{"reports":19,"TP":15,"FP":4,"FN":3,"duplicates":0,"noOrderTP":5},
+        "present":{"reports":17,"TP":13,"FP":4,"FN":5,"duplicates":1,"noOrderTP":4}}
+    }
+  },
+  "matchingProbe":{
+    "purpose":"独立测试位置配对与稳定破同分。每行第三项为核心格，第二项为区域，均为同图格号。参考为不同任务实例，共享同刻观测、同题型、同控制方及必要动作类型，未给可共同识别的任务号。观察区不是全局唯一身份。",
+    "at":[10000,1],"choice":[{"from":[10000,1],"throughMs":12000}],
+    "references":[["a",[1,2],1],["b",[2,3],3]],
+    "reports":[["x",[1,2,3],2],["y",[1,2],1]],
+    "edges":[["a","x"],["a","y"],["b","x"]],
+    "pairs":[["a","y"],["b","x"]],
+    "tie":"y 与 x 空间条件一致但对应独立义务时，稳定配对 a-x、b-y。第二次推送 x-2 仍属 x。回执同文重传只保留 x。",
+    "journalColumns":["candidate","episode","commit","seq"],
+    "journal":{"x":["cx","east","show-x",1],"y":["cy","west","show-y",2],"x-2":["cx","east","show-x2",3],"z":["cz","other","show-z",4],"copy":["cx-new","east","show-copy",5]},
+    "audit":"均为同阶段同受评单元，east 与 west 来自两个独立任务发放凭据，copy 仅重算改号。仅以核卷日志给定归属，不能从 ID 文本或格号推断。",
+    "expectedColumns":["reports","TP","FP","FN","duplicates"],
+    "cases":[
+      {"reports":["x","x-2"],"expected":[2,1,1,1,1]},
+      {"reports":["x-2","x"],"expected":[2,1,1,1,1]},
+      {"reports":["x","x"],"expected":[1,1,0,1,0]},
+      {"reports":["x","copy"],"expected":[2,1,1,1,1]},
+      {"reports":["x","y"],"expected":[2,2,0,0,0]},
+      {"reports":["x","y","x-2"],"expected":[3,2,1,0,1]},
+      {"reports":["x","x-2"],"badFirst":"wrongCell","expected":[2,0,2,2,1]},
+      {"reports":["x","x-2"],"badFirst":"late","expected":[2,0,2,2,1]}
+    ]
+  }
+}

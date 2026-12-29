@@ -1,0 +1,144 @@
+{
+  "edition":"012-r3/16B/2",
+  "scope":"逻辑记录和核卷向量。样例分属独立授权，不可整包交给观看端、答题端或扩展。未给权限的动作一律关闭。",
+  "uses":{
+    "A":"decisions.json#012-r3/16A/2",
+    "C":"opportunities.json / records.offer",
+    "fixtures":"fixtures.json#012-r3/fixtures/2",
+    "extension":"../../008-browser-replay/contracts/extensions.json",
+    "host":"../../008-browser-replay/contracts/session.json",
+    "instructions":"../overlays.md"
+  },
+  "notation":{
+    "A":"复用 A.types 及 A.records。Key、Ref、Obj、Pos、Field、? 和 [] 同原义。所有位置在所属域解释。",
+    "Kind":"C.Kind，choice|timing|evidence|given",
+    "N":"非负安全整数。Pos 的两项同样受限。Rev 为正的 N。",
+    "Point":"同一地图下两个有限格单位坐标 [x,y]，Cell 是图内非负整数格号对。Box 为左上 x,y 和正宽高，单位 CSS px。",
+    "Text":"非空 UTF-8 纯文本。拒重复字段、未知必需类型、无效枚举、非有限数值、悬空或异域引用。",
+    "Visible":"授权记录引用。绑定所有者、空间、读者集合、用途、席位、题版与阶段、来源域、授权链和有效期，每次与当前许可求交。",
+    "KeyMap":"仅宿主保存局部 Key → 本次可读目标，跨交付作废。例中域名、原行、题号和注释键是核卷索引。"
+  },
+  "records":{
+    "window":{"from":"Pos","before":"Pos?","through":"Pos?"},
+    "delivery":{"read":"A.read","windowId":"Key","context":"A.context","at":"Pos","operation":"Key","queryRev":"Rev","layoutRev":"Rev","layerRev":"Rev","scopeRev":"Key","ticket":"Key?","attempt":"Key?","branch":"branch?"},
+    "prompt":{"id":"A.question.id","questionRev":"Key","context":"Key","at":"Pos","issue":"Key","signals":"Ref[]","goal":"Field","due":"Field","anchorIds":"A.anchor.id[]","validity":"Field","kind":"Kind"},
+    "geometry":{"mapRev":"Key","kind":"time|reference|node|edge|cell|position|path|area|footprint|arrow","nodes":"Key[]?","points":"Point[]?","cells":"Cell[]?","reference":"Ref?"},
+    "mark":{"id":"Key","anchor":"Key","shape":"geometry","layer":"signal|fact|memory|trace|sight|reach|effect|forecast|branch|review|annotation","kind":"observation|command|lastSeen|link|rule|inference|hypothesis|human|model|exercise|unknown","valid":"window","display":"map|edgeCard|row|fold","label":"Text","refs":"Ref[]","dependencies":"Ref[]","origin":"Ref","visible":"Visible","annotation":"Key?","revision":"Rev?","branch":"branch?"},
+    "projection":{"mark":"Key","slot":"A|B","layoutRev":"Rev","drawn":"Box?","hit":"Box?","members":"Key[]?","row":"Key","actions":"Key[]"},
+    "proof":{"mark":"Key","anchor":"Key","field":"Field","occurred":"Field","available":"Field","primary":"Ref[]","secondary":"Ref[]","support":"Ref[]","counter":"Ref[]","unknown":"Key[]","claim":"Ref?","call":"Ref?","sourceText":"Ref?"},
+    "trackSample":{"anchor":"Key","at":"Pos","segment":"Key","xy":"Point","type":"observed|lastSeen","breakBefore":"Key[]","refs":"Ref[]"},
+    "edge":{"id":"Key","src":"Cell","dst":"Cell","mode":"Key","duration_ms":"N","from_ms":"N","before_ms":"N","refs":"Ref[]"},
+    "zone":{"kind":"observed|sight|reach|effect|hypothesis","anchor":"Key","valid":"window","cell":"Cell","state":"pass|fail|unknown","entry_ms":"Field","route":"Key[]","evidence":"Ref[]","missing":"Key[]"},
+    "branch":{"root":"Key","node":"Key","parentRev":"Key","revision":"Rev","conditions":"Key","option":"Key","slot":"Key","edit":"N"},
+    "delta":{"branch":"branch","oldFoot":"Cell[]","newFoot":"Cell[]","gain":"Cell[]","loss":"Cell[]","path":"Cell[]","feasible":"A.Gate","score":"Field","next":"Ref[]","refs":"Ref[]"},
+    "station":{"id":"Key","tourRev":"Key","phase":"prepare|execute|effect|context|gap","role":"owner|contributor|opponent|reference","span":"window","at":"Pos?","anchors":"Key[]","A":"Key?","B":"Key?","reason":"Text","support":"Ref[]","counter":"Ref[]","missing":"Key[]"},
+    "returnFrame":{"hostReturn":"Key","source":"Key","target":"Key","context":"Key","at":"Pos","event":"Ref?","cameras":"008.camera[]","selection":"008.selection[]","view":"Key","controls":"Key","focus":"Key","query":"Key?","parent":"Key?","attempt":"Key?"},
+    "annotation":{"clip":"Key","author":"Key","annotation_key":"Key","revision":"Rev","previous":"N","written":"UTC instant","state":"current|withdrawn","anchor":"Key","valid":"window","kind":"arrow|label|narration|objection","source":"human","target":"Ref?","cites":"Ref[]","visible":"Visible","body":"Text?","shape":"geometry?"},
+    "mutation":{"operationKey":"Key","action":"create|revise|withdraw","clip":"Key","annotation_key":"Key?","previous":"N","anchor":"Key","payload":"draft?"},
+    "draft":{"valid":"window","kind":"arrow|label|narration|objection","target":"Ref?","cites":"Ref[]","visible":"Visible","body":"Text","shape":"geometry?"},
+    "receipt":{"operationKey":"Key","state":"pending|accepted|conflict|rejected","annotation_key":"Key?","revision":"Rev?","current":"Key?","action":"inspect|refresh|none"}
+  },
+  "invariants":{
+    "window":"A.bounds，through 与 before 恰一。瞬时点 from=through。windows 仅限本域，游戏窗与授权现实有效期独立。",
+    "binding":"宿主持 delivery。read 与 context 用 A.bounds.join 和引擎回执绑定。at 是最后已提交点。每次查锚或执行前比对请求、版本、窗口、授权和对应的查询、画面、图层、题次、分支与实例。",
+    "anchor":"mark.anchor 解析 A.anchor.id，mark.refs 至少一项。依赖含空查询。几何与证据同地图版，time 无参数，reference 一个引用，node/edge 为 1/2 个节点，cell 为单格，area/footprint 为非空不重复格表，position/path/arrow 各 1/至少2/2 点。不同形态参数互斥。",
+    "proof":"proof 是宿主内记录。原行、模型原文、账本及未知原因仅逐项核权后开放，禁止在无权的界面端交付占位或存在位。",
+    "projection":"每镜每个标记对应一条语义行。hit 仅为可点按钮矩形，不扩充实体实面。折叠时仅组按钮可点，展开后原成员逐条可读。切画面版本重建。",
+    "edit":"创建无 annotation_key、previous=0，后续带服务给出的键及当前前版。撤回无 payload，返回无正文的终止版。其余须给 draft。箭头必须有 arrow 几何，异议必须有目标原版。"
+  },
+  "operations":{
+    "envelope":"内部调用携 delivery，响应沿用 008 request,epoch,status 与适用的 viewKey,snapshot,disposition。下列仅列动作参数和成功结果。说明中的键限定本次交付。",
+    "anchors":{"in":"已授权图层、所选 A.anchor.id 或时间窗及 cell/object/node/event 之一、页键?","out":"mark[],projection[],nextPage?"},
+    "evidence":{"in":"mark.id,refs 中一项,字段","out":"获准 proof 与原文片段、合法锚和可用动作。只读不移钟"},
+    "trace":{"in":"现见对象或已给观测段、window","out":"trackSample[],断点及已授权原因、翻页键?"},
+    "zone":{"in":"anchor,可用主体与规则引用,目标,window,期限,假设引用?","out":"zone[]，分格回传，通行与作用分开"},
+    "compare":{"in":"branch,候选格、朝向、动作方法、预定起点及目标版","out":"delta 与 D/E 的同修订约束、后继和撤销键"},
+    "tour":{"in":"获准分析点与修订,当前站?,方向","out":"获准 station、可用前后动作，改变游标经宿主 seek 确认"},
+    "write":{"in":"mutation","out":"receipt"},
+    "inspect":{"in":"operationKey 或 annotation_key + 版本选择","out":"获准 receipt 或 annotation[]，每版独立重验"},
+    "leave":{"in":"hostReturn","out":"重验 returnFrame，按 008 重发获准结果与键"}
+  },
+  "plugins":{
+    "meaning":"复用 008 catalog 对应 id、revision=1、protocol=1.0 条目，按 samples 的 ticket 定位完整输入与输出。每行独立开关，下列场景并非同一会话。",
+    "columns":["kind","id","slot","after","ticket","required","optional","output","block","recover"],
+    "cases":[
+      ["space","route","map.routes","r04","ta",["paths","terms"],["notice"],"routeNotes","otherRoute 占同槽不得同时启用","关旧项后重新同意。取 r07 用 tb，r09 用 tc"],
+      ["object","detail","inspector.hp","s04","td",["selectedHP"],[],"hpRow","失视、错代或未授权属性撤行","重选仍有该字段的现见对象"],
+      ["timeline","marks","time.phase","f06","te",["phase"],[],"phaseMark","不承认未到的实启","到 f07 领取新凭单"],
+      ["panel","delta","panel.goal","f09","tf",["goalDelta"],[],"differenceRow","无计划参照不算差","取同版两项原证再算"],
+      ["input","pick","list.choose","s03","tg",["choose"],[],"selectOnce","焦点丢失或目标非现见废弃","聚焦合法条目重新点按"],
+      ["control","step","transport.advance","f05","th",["advance"],[],"seekOnce","直接暂停抢先或无 next 时停","重取已提交点可用动作再点"]
+    ]
+  },
+  "cases":{
+    "B01":{"entry":"T1","at":[724000,1],"camera":[4.5,3.5,1],"focus":"prompt","selection":[],"rows":["t.crew","t.grid","t.signal","t.stock"],"cellOrder":"y,x","answerLayers":[],"T2":["t.leave","t.check"],"given":["ready","receipt","route"]},
+    "B02":{"entry":"YV","at":[259337,0],"last":[258336,0],"reference":"P","reveal":"yReview","new":[260338,0],"leftCut":[],"join":false},
+    "B03":{
+      "YC":{"ms":1008202,"walk":[0,1,2,3,4,3,1],"ordered":["c4195","c4196","n3187281","e2604"],"post":[false,false,false,false,true,false,false],"intervals_ms":[806,13,819]},
+      "historyA":{"material":"甲局，世界窗口数 1893，独立纸面例","rows":[["events",1251,868073],["events",1468,920995],["entities",1623267,929995],["entities",1623311,929995],["entities",1625105,930997],["entities",1625149,930997]],"backTo":929995,"remove":[1625105,1625149]}
+    },
+    "B04":{
+      "entry":"S","first":[0,0],"samples":[[0,4.5,3.5],[500,5,3.5],[1000,5.5,3.5]],"lost":[1500,1],"memory":[1000,1],"gap_ms":[4000,5000],"resume":[5000,0],"old":[7,1],"new":[7,2],
+      "sourceToClip":[[[2100,2],[2100,1]],[[2100,3],[2100,2]],[[2400,1],[2400,1]]],
+      "example":{"id":"m2","anchor":"last7","shape":{"mapRev":"marsh","kind":"position","points":[[5.5,3.5]]},"layer":"memory","kind":"lastSeen","valid":{"from":[1500,1],"through":[1500,1]},"display":"map","label":"斥候末见于 1000 毫秒，当前不可见","refs":["step-2","signals[0]"],"dependencies":["U.last_seen"],"origin":"U.last_seen","visible":"S.U"}
+    },
+    "B05":{
+      "grid":{"size":[540,420],"center":[4.5,3.5],"zoom":1,"cell":[5,3],"q":[330,210],"qUp":[330,150],"at2x":[5,3.5],"panDelta":[60,0],"panned":[3.5,3.5],"panTest":"自原中心、1 倍平移"},
+      "marsh":{"size":[560,304],"zoom":1,"foot":[5.5,3.5,0],"A":[5.5,3.5],"B":[2.5,2.5],"qA":[280,152],"qB":[332,204],"heightTest":[2.5,2.5,1],"heightInB":[280,146],"wallP":[554,135],"wallCell":[2,1],"wrongTop":[2,0]},
+      "fold":{"entry":"siteReview","slot":"A","labels":["占地","估算路径","条件作用域","教练意见"],"allBlocked":true,"members":[1,2,3,4],"afterCloseHuman":[1,2,3],"unit":"独立合成布局，另授权一条人工意见"}
+    },
+    "B06":{
+      "source":"独立有向格试题。起点、终点、任务和使用资格均在考察时刻有效，速度一格每秒。仅验一条确定路线的证明。",
+      "edge":{"id":"u","src":[0,0],"dst":[1,0],"mode":"foot","duration_ms":1000,"from_ms":100,"before_ms":1101,"refs":["terrain","speed"]},
+      "depart_ms":100,"arrival_ms":1100,"inclusiveDue_ms":1100,"observe_ms":[99,100,1099,1100,1101,1102],"edgeOpen":[false,true,true,true,false,false],"expiryAtArrival":1100,"canProveWhenShortened":false
+    },
+    "B07":{
+      "entry":"siteReview","move":[[5,3],[5,2]],"steps":[4,5],"finish_ms":[736000,737000],"count":[13,13],"loss":[[3,3],[4,4],[5,5],[6,4],[7,3]],"gain":[[3,2],[4,1],[5,0],[6,1],[7,2]],
+      "reviewBoundary":{"through":[740000,0],"rows":["t.crew","t.grid","t.signal","t.stock","t.order"],"labelSource":"t.grid.jobs","coveredBeforeAndAfter":[[6,3],[5,1]],"changeOutside":{"row":"t.leave","at":[756000,1],"cell":[4,5]}},
+      "forbidden":[6,3],"reason":"job","offBoard":{"origin":[8,6],"offsets":[[0,0],[1,0],[0,1],[1,1]]},"occluded":{"target":[5,2],"worldOccupants":[0,1],"state":"unknown"}
+    },
+    "B08":{"pluginCases":"plugins.cases","replayIntent":["selectOnce","seekOnce"],"maxAcceptedPerTicket":1,"timeoutExample_ms":500},
+    "B09":{
+      "entry":"fAudit","at":[1582000,1],"A":"W","B":"F","selection":{"root":"m1","group":"reserve"},"focus":"late_goal_ms",
+      "firstAvailable":{"plan.target":[1488000,1],"spot.report":[1510000,1],"ready.duty":[1512000,1],"receipt.report":[1512000,1],"route.outer_u":[1512000,1],"block.zone":[1534000,1],"confirm.report":[1536000,1],"order.route":[1540000,1],"accept.of":[1540000,2],"start.route":[1540000,3],"pressure.zone":[1550000,1],"breach.zone":[1570000,1],"arrive.where":[1582000,1]},
+      "cameraOnly":"前两站的 W 仅为副镜构图，不提供职责或驻地证明。每站只可声称当站及此前已获准且仍有效的内容。",
+      "walk":[
+        [[1488000,1],"prepare","I", "W",["plan"]],
+        [[1510000,1],"context","F","W",["spot"]],
+        [[1512000,1],"prepare","W","F",["ready","receipt","route"]],
+        [[1534000,1],"context","F","W",["block"]],
+        [[1536000,1],"context","F","W",["confirm"]],
+        [[1540000,1],"execute","W","I",["order"]],
+        [[1540000,2],"execute","W","I",["accept"]],
+        [[1540000,3],"execute","S","I",["start"]],
+        [[1550000,1],"context","G","S",["pressure"]],
+        [[1570000,1],"context","G","I",["breach"]],
+        [[1582000,1],"effect","I","G",["arrive"]]
+      ],"goal_ms":22000,"breach_ms":12000,"missingAcceptStops":[1540000,1]
+    },
+    "B10":{
+      "entry":"独立、获准持久写入的教学讲评，具备片段、历史与本人导出许可。不得借单题或插件资格写。","author":"教练甲","clip":"演算片1","anchor":"演算点1",
+      "columns":["actor","operationKey","action","previous","body","allow","expected","revision"],
+      "steps":[
+        ["教练甲","a","create",0,"东侧值得试查",true,"accepted",1],
+        ["教练甲","b","revise",1,"先查东侧通路",true,"accepted",2],
+        ["教练甲","b","revise",1,"先查东侧通路",true,"accepted",2],
+        ["教练甲","b","revise",1,"东侧已证通行",true,"conflict",2],
+        ["教练甲","c","revise",1,"直接投入",true,"conflict",2],
+        ["教练甲","d","withdraw",1,null,true,"conflict",2],
+        ["教练甲","c","revise",2,"直接投入",true,"conflict",2],
+        ["教练甲","d","withdraw",2,null,true,"conflict",2],
+        ["教练甲","c","revise",1,"直接投入",true,"conflict",2],
+        ["教练乙","e","revise",2,"换署名",true,"rejected",2],
+        ["教练甲","f","revise",2,"断线改稿",false,"rejected",2],
+        ["教练甲","g","revise",2,"东侧可先查，成本待核",true,"accepted",3],
+        ["教练甲","c","revise",1,"直接投入",true,"conflict",3],
+        ["教练甲","b","revise",1,"先查东侧通路",true,"accepted",3],
+        ["教练甲","h","withdraw",3,null,true,"accepted",4],
+        ["教练甲","i","revise",4,"已撤稿不复活",true,"rejected",4]
+      ],
+      "receiptsAtHead3":{"b":["accepted",2],"c":["conflict",2],"d":["conflict",2],"g":["accepted",3]},
+      "history":[1,2,3,4],"current":[],"afterDelete":[],"meaning":"revision 是验收方读持有方头版的结果，无权者不得取得。null 表示撤回无正文，非传输字段。"
+    }
+  }
+}

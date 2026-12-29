@@ -1,0 +1,119 @@
+{
+  "schema":"012-r3/options/1",
+  "revision":2,
+  "uses":{"A":"012-r3/16A/2","B":"012-r3/16B/2","C":"012-r3/16C/2","fixtures":"012-r3/fixtures/2"},
+  "scope":"T009 设计与核卷。bench 为合成期望，不能当作生成器输入、实局依据或答前载荷。可比性由原前缀独立重建并封存后才接讲评表。",
+  "types":{
+    "base":"A.types 与 A.bounds。Segment 取 C.records.segment。N 为非负安全整数。具体计量和区间用 A.Field，带单位、来源和缺证原因。步骤的毫秒数不可直接作为实际游标。",
+    "Cell":"同图整数格 [x,y]，越界保留失败请求但不吸附。目标不涉及格时改用同域对象、区域、关系节点或任务。",
+    "Phase":"attempt|land|achieved。后两项只能挂在取得新许可的后验记录，不向盲端返回占位。",
+    "compression":"bench 中缩写的状态展开为 A.Gate，数值按字段单位展开为 A.Field，tableKey=null 仅代表核卷行没有可挂接的表项。path 以 U/R/D/L 代表从起点依次上右下左，逐步累加时间。集合比较忽略排列。"
+  },
+  "records":{
+    "run":{"id":"Key","read":"A.read","question":"A.question.id","window":"C.window.id","windowRev":"Key","catalogRev":"Key","goalRev":"Key","rulesRev":"Key","conditions":"Key","loadRev":"Key","ledgerRev":"Key","algorithm":"Key","domain":"Field","inputs":"Ref[]","queries":"Ref[]","coverage":"complete|partial|unknown","missing":"Key[]"},
+    "row":{"id":"Key","run":"Key","input":"A.optionInput.id","method":"C.method.input","family":"same|change|inspect|maintain|abandon","action":"Key","task":"Key","controller":"Key","actorSet":"Field","target":"Field","orientation":"Field","foot":"Field","pathSet":"Field","timing":"timeBand[]","use":"claim[]","commands":"instruction[]","checks":"test[]","attempt":"A.Gate","effectClass":"Key","dependencies":"Ref[]"},
+    "timeBand":{"commit":"Segment[]","start":"Segment[]","relation":"Field","selected_ms":"Field","arrival_ms":"Field","finish_ms":"Field","latest_ms":"Field","slack_ms":"Field","checkAt":"Field","evidence":"Ref[]"},
+    "claim":{"owner":"Key","kind":"actor|area|slot|resource|population|observer|attention","subject":"Field","amount":"Field","interval":"Field","event":"Field","ledger":"Ref","conflicts":"Ref[]","release":"Field"},
+    "instruction":{"who":"Field","action":"Key","from":"Field","to":"Field","when":"Field","prerequisites":"Ref[]","displaced":"Field","verify":"Field","stop":"Field","exit":"Field","fallback":"Field"},
+    "test":{"gate":"Key","scope":"required|excluded","predicate":"Key","observed":"Field","limit":"Field","result":"Gate?","cause":"Key","basis":"Ref[]","counter":"Ref[]","unknowns":"Key[]","fix":"Field","recheck":"Ref"},
+    "seal":{"id":"Key","run":"Key","raw":"Field","accepted":"Field","rejected":"Field","unresolved":"Field","mask":"Field","recipe":"Ref[]","digest":"Key","when":"Key"},
+    "posterior":{"id":"Key","review":"A.reviewOnly.id","seal":"Key","rawMatch":"Field","original":"Field","orderWindow":"Field","rawIssueObserved":"Field","orderState":"inWindow|noOrder|undetermined|notApplicable","lateRoots":"Ref[]","originRecall":"hit|miss|notApplicable|unknown","land":"A.Gate","achieved":"A.Gate","scope":"Field","proof":"Ref[]","counter":"Ref[]"},
+    "assessmentInput":{"run":"Key","seal":"Key","row":"Key","attempt":"A.Gate","band":"timeBand","conditions":"Key","actorSet":"Field","use":"claim[]","checks":"test[]","tableKey":"Key?","reason":"Key","basis":"Ref[]"},
+    "publication":{"read":"A.read","row":"Key","branch":"B.branch?","proof":"Ref[]","assessment":"Ref?","delta":"B.delta?","supersedes":"Key?","dependencies":"Ref[]"}
+  },
+  "operations":{
+    "enumerate":"仅可信侧。A.context + C.scan/window + 同修订 question 与所有 method、optionInput + 完整候选域与生成规则 → run、row[]、seal。缺失必须保留原因与覆盖状态，另封空查询。",
+    "link":"仅练习讲评。重验 G 首答、揭晓和内容许可 + 冻结 seal + A.reviewOnly → posterior。不得写独立核卷库，严禁变更原 run。",
+    "audit":"仅独立核验。以 audit/1 的独立授权、参考题和预封的全量输出清单为入口。用 audit.seal 与 C.after 核真实命令、资格和命中，生成 audit.result。无需练习会话、G 回执或系统题。",
+    "evaluate":"获准推导或讲评，按不可变 seal、row、实际选段、情景、能力和目标重查当前约束 → assessmentInput。未知或失败不得进入无条件排序。教学表仅 siteReview 可接。",
+    "edit":"B.compare 参数 + B.delivery + 原分支版和新 edit → 新条件下的 run、受影响 row、assessmentInput 和 B.delta。E 单独裁决账本与后继。",
+    "reveal":"G 核许可后，按所在域和当前版投影 publication。撤权清场，过期或迟到丢弃，重新开合法域。旧键与改键重试均不可增加读权。"
+  },
+  "audit":{
+    "schema":"012-r3/options/audit/1",
+    "scope":"单独的独立评估库。所有键均属本次 C 核验域。按 C 的顺序分别保存三段承诺，不以系统 run、question、window、seal 或学员身份为主键。",
+    "seal":{"id":"Key","sample":"C.sealedRun.id","referenceUnit":"C.independentLabel.unit","referenceFreeze":"Ref","outputFreeze":"Ref","sourceGroup":"Key","cut":"Pos","independentLabel":"C.independentLabel.id","referenceQuestion":"Key","referenceSet":"Ref","manifest":"Ref","coverage":"Field","output":"catalog|noQuestion|noOptions|uncovered","systemSeal":"Key?","absentQuery":"A.query.id?","digest":"Key","when":"Key"},
+    "result":{"id":"Key","auditSeal":"Key","independentLabel":"C.independentLabel.id","evaluationGrant":"Key","after":"C.after","referenceAction":"Field","eligible":"Gate","rawIssueObserved":"Field","originRecall":"hit|miss|unknown|notApplicable","proof":"Ref[]","reason":"Key"},
+    "invariants":[
+      "先封独立标签与可尝试范围，再封受评程序的发现、呈现、候选输出清单及覆盖。按样本、证据域、版本、主体、任务、行动段和独立裁决题关联。无生成题时 referenceQuestion 为独标库自有键。",
+      "catalog 必须且仅可带已封的 systemSeal。noQuestion 和 noOptions 禁带 systemSeal，必须有全量清单、覆盖完整的 absentQuery 零命中及封存摘要。未生成题与没有候选分别记载。不满足清单完备性时用 uncovered，保留缺口，严禁补建系统题。",
+      "最后另核 C 的 evaluationGrant、真实授权有效期和 A.bounds，不能以 G 的练习许可替代。C.after.independentLabel、evaluationGrant、originRecall 与外层一致。其 result.frozenQuestion 对应 referenceQuestion，允许无 option。评估结果只能入核卷库，不能用于揭晓或评价输入。",
+      "独立参考动作合格且已证未生成系统题、无候选或已封表未命中均记 miss。未查明输出覆盖时登记 unknown 与缺失分母，保留合格项并停报本组比率。归属不清未决，无原动作或确定不合资格另列。"
+    ],
+    "control":{"columns":["output","eligible","matched","originRecall"],"cases":[["catalog","pass",true,"hit"],["catalog","pass",false,"miss"],["noQuestion","pass",false,"miss"],["noOptions","pass",false,"miss"],["uncovered","pass",null,"unknown"],["noQuestion","unknown",false,"unknown"],["noQuestion","fail",false,"notApplicable"]]}
+  },
+  "gateKeys":["scope","rules","age","civilization","technology","task","terrain","footprint","visibility","occupation","identity","authority","staff","prerequisites","route","material","population","slot","concurrency","timing","commit","exit"],
+  "control":{
+    "T1":[
+      ["T1","open",48,48],["T.delay","open",42,42],["T.wait","wait",0,36],["T.exact","wait",0,4],
+      ["T.noPlan","none",0,0],["unlockQueue","open",36,36],["exactQueue","open",4,4],
+      ["T.empty","empty",null,null],["T.unknown","unknown",null,null]
+    ],
+    "columns":["case","question.status","currentCommitCells","onTimeAtEarliestStart"],"null":"不适用或不可计，按题况分开解释",
+    "recallColumns":["case","choice","orderState","rawIssueObserved","originRecall"],
+    "rawIssueObserved":"在建造类总窗内看见可归属的建造令，即使对该格已迟。false 须有完整覆盖，null 指证据不足或归属冲突。另保留总窗外迟令。orderState 始终逐格逐方法判。",
+    "recall":[
+      ["T1","observed","inWindow",true,"hit"],["T.other","observed","inWindow",true,"hit"],["T.late","observed","inWindow",true,"hit"],
+      ["T.noOrder","noOrder","noOrder",false,"notApplicable"],["T.gap","undetermined","undetermined",null,"unknown"],
+      ["T.keep","explicitHold","noOrder",false,"notApplicable"],["lateOrder","noOrder","noOrder",false,"notApplicable"],
+      ["wrongOwner","undetermined","undetermined",null,"unknown"],["shortCoverage","undetermined","undetermined",null,"unknown"],
+      ["dropA","observed","inWindow",true,"miss"],["dropTime","observed","inWindow",true,"miss"],
+      ["lateA","noOrder","noOrder",true,"notApplicable"]
+    ],
+    "faults":{"dropA":"测试副本在封存前删 (3,3) 全格，揭晓补入","dropTime":"测试副本仅删 (3,3) 的 725000 这一开动毫秒","lateA":"独立把 t.order 移至 730001，已过该格期限，在建造类总窗内"}
+  },
+  "independent":{
+    "terms":"独立教学小题，时间为本题相对毫秒，含截止，零准备，人员均同代可调、任务已收。只核明列的硬条件。禁止写入 TWR、F、S 或历史材料。",
+    "exit":{"issue":"I.exit","now":0,"mode":"独立双路，可同时起步，出口需在抵达时开放，时刻区间左闭右开","before_ms":6001,"due_ms":6000,"actors":[["u#1",2,1000,1000],["v#1",4,1000,2000]],"fields":["actor","edges","edge_ms","detach_ms"],"arrivals":[3000,6000],"latest_ms":0,"shortenedBefore_ms":6000,"shortened":"fail","lostEdge":"unknown"},
+    "queue":{"issue":"O.queue","now":0,"release_ms":3000,"train_ms":4000,"readyDue_ms":7000,"slots":1,"actor":"shop#1","unitNeed":1,"popFree":1,"stock":50,"cost":50,"allowQueue":true,"otherOrder":[7000,8000],"finish_ms":7000,"latest_ms":3000,"lossIfOverlap_ms":1},
+    "relay":{"issue":"C.relief","now":0,"actors":["a#1","b#1"],"due_ms":9000,"alarmReceived":true,"mustKeepPost":true,"reliefAt_ms":3000,"travel_ms":6000,"slack_ms":0,"lateReplacement_ms":3001,"lateSlack_ms":-1},
+    "phases":{
+      "issue":"O.queue","rule":"独立试题。本人 s#1 在 0 下令，唯一根 r，按已知条件有理由尝试。目标为该单在 7000 及之前完成。另授后检查真实生产位、材料和人口在整段均具备。审计行间无冲突。终止为不可续的最终取消。单位数一，无重试。",
+      "fields":["case","worldSlot","worldStock","worldPop","finalRecord","at_ms","root","actor","attempt","land","achieved"],
+      "cases":[
+        ["orderOnly",null,null,null,"issue",0,"r","s#1","pass","unknown","unknown"],
+        ["noSlot",false,true,true,"terminal",5,"r","s#1","pass","fail","fail"],
+        ["cancelled",true,true,true,"terminal",6,"r","s#1","pass","pass","fail"],
+        ["done",true,true,true,"complete",7000,"r","s#1","pass","pass","pass"],
+        ["late",true,true,true,"complete",7001,"r","s#1","pass","pass","fail"],
+        ["otherLife",true,true,true,"complete",7000,"r","s#2","pass","pass","unknown"],
+        ["otherRoot",true,true,true,"complete",7000,"t","s#1","pass","pass","unknown"]
+      ]
+    }
+  },
+  "bench":{
+    "T1":{
+      "read":["t.signal","t.grid","t.crew","t.stock"],"cut":[724000,1],"actor":[-7,1],"start_ms":724000,"due_ms":740000,"free":80,
+      "mask":["43456789A","32345JX89","21X345678","1S1234J67","2123XX678","32X4J6789","43456789A"],
+      "legend":{"X":"禁止通行","S":"起点禁建","J":"作业点可过禁建","A":"10 步，非评分标签","1-9":"步数"},
+      "walk":58,"site":54,"bySteps":[4,6,8,8,4,6,6,6,4,2],"onTime":48,"timedCellCount":166048,
+      "equal":[[6,0],[6,6],[7,1],[7,5],[8,2],[8,4]],"late":[[7,0],[7,6],[8,0],[8,1],[8,5],[8,6]],
+      "sites":{
+        "A":{"cell":[3,3],"steps":2,"path":"RR","shortestPaths":1,"arrival_ms":728000,"finish_ms":734000,"slack_ms":6000,"latest_ms":730000,"remaining":20,"area":13,"jobs":[],"attempt":"pass","land":"unknown","achieved":"unknown","tableKey":"A"},
+        "B":{"cell":[4,2],"steps":4,"path":"RRUR","shortestPaths":2,"arrival_ms":730000,"finish_ms":736000,"slack_ms":4000,"latest_ms":728000,"remaining":20,"area":13,"jobs":[[5,1]],"attempt":"pass","land":"unknown","achieved":"unknown","tableKey":"B"},
+        "C":{"cell":[5,3],"steps":4,"path":"RRRR","shortestPaths":1,"arrival_ms":730000,"finish_ms":736000,"slack_ms":4000,"latest_ms":728000,"remaining":20,"area":13,"jobs":[[5,1],[6,3]],"attempt":"pass","land":"unknown","achieved":"unknown","tableKey":"C"},
+        "D":{"cell":[3,5],"steps":4,"path":"RRDD","shortestPaths":3,"arrival_ms":730000,"finish_ms":736000,"slack_ms":4000,"latest_ms":728000,"remaining":20,"area":12,"jobs":[[4,5]],"attempt":"pass","land":"unknown","achieved":"unknown","tableKey":"D"}
+      },
+      "moved":{"cell":[5,2],"steps":5,"path":"RRURR","shortestPaths":3,"arrival_ms":731000,"finish_ms":737000,"slack_ms":3000,"latest_ms":727000,"remaining":20,"area":13,"jobs":[[5,1],[6,3]],"attempt":"pass","land":"unknown","achieved":"unknown","tableKey":null},
+      "other":{"hold":{"attempt":"pass","extra":0,"remaining":80,"reviewBy_ms":731000},"skip":{"attempt":"pass","extra":0,"remaining":80},"probe":{"attempt":"unknown","missing":["observer","travel","report","cost"]},"redirect":{"attempt":"unknown","missing":["method","tasks","rules","budget"]}},
+      "negative":[
+        {"cell":[6,3],"attempt":"fail","cause":"job"},
+        {"cell":[6,0],"at_ms":724001,"attempt":"fail","slack_ms":-1},
+        {"cell":[3,3],"stock":79,"attempt":"fail","deficit":1},
+        {"cell":[3,3],"stock":80,"attempt":"pass","remaining":0},
+        {"cell":[8,6],"size":[2,2],"attempt":"fail","out":[[8,7],[9,6],[9,7]]},
+        {"cell":[5,2],"visibility":"occluded","hiddenOccupants":[0,1],"attempt":"unknown","cause":"occupation"},
+        {"cell":[3,3],"actor":[-7,2],"attempt":"fail","cause":"generation"}
+      ]
+    },
+    "T2":{
+      "read":["t.leave","t.check"],"cut":[760000,1],"target":[5,1],"other":[4,5],"due_ms":776000,
+      "probe":[
+        {"switch_ms":0,"finish_ms":774000,"latest_ms":762000,"slack_ms":2000,"time":"pass","attempt":"unknown"},
+        {"switch_ms":2000,"finish_ms":776000,"latest_ms":760000,"slack_ms":0,"time":"pass","attempt":"unknown"},
+        {"switch_ms":3000,"finish_ms":777000,"latest_ms":759000,"slack_ms":-1000,"time":"fail","attempt":"fail"}
+      ],
+      "missing":["observerAvailable","newBudget","decisionRule"],"land":"unknown","achieved":"unknown","tableKey":null
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "schema": "012-r3/16G/1",
+  "revision": 2,
+  "scope": "012 r3 T014、T015 可信侧逻辑契约与验例。含答案，只供核卷。演示仅合成复习。",
+  "uses": {
+    "fixtures": "012-r3/fixtures/2",
+    "A": "012-r3/16A/2",
+    "B": "012-r3/16B/2",
+    "C": "012-r3/16C/2",
+    "options": "012-r3/options/1",
+    "optionsRevision": 2,
+    "evaluation": "012-r3/evaluation/2",
+    "E": "012-r3/16E/1",
+    "F": "012-r3/16F/1",
+    "host": "../../008-browser-replay/access.md",
+    "logic": "../training.md"
+  },
+  "types": {
+    "Key": "非空不透明键。表中别名仅供核对",
+    "Ref": "同版可解引用，证据用 A.Ref",
+    "Pos": "A.Pos",
+    "Time": "带时区的现实时间，核验到毫秒，转 UTC",
+    "N": "非负安全整数，不接收布尔、文本或小数",
+    "Text": "非空纯文本",
+    "optional": "? 表示有条件省略，[] 为有序列表。禁止用 null 代替缺值",
+    "Mode": "首答|复习|未见迁移",
+    "Choice": "site|check|defer|keep|decline|insufficient|abstain|other|stillHere|hasLeft|unknown|byDue|tooLate",
+    "Result": "pass|fail|unknown|notApplicable"
+  },
+  "records": {
+    "exercise": {
+      "exercise_key": "Key", "questionRev": "Key", "context": "A.context", "prompt": "B.prompt=C.offer",
+      "options": "Choice[]", "skill": "Key[]", "rubric": "Ref", "reveal": "Ref", "hintRule": "Ref",
+      "series": "Key", "sourceGroup": "Key", "terms": "Ref", "published": "Ref"
+    },
+    "round": {
+      "id": "Key", "session": "Key?", "round_no": "N?", "rosterRev": "Key?", "exercise": "Ref",
+      "opens": "Time", "due": "Time", "revision": "N", "stage": "ready|answering|closed|revealed|ended",
+      "rooms": "Key[]?", "closed": "Ref[]?", "hostRelease": "Ref?", "reveal_at": "Time?"
+    },
+    "attempt": {
+      "attempt_key": "Key", "learner": "Key", "principal": "Key", "space": "Key", "round": "Key",
+      "exercise": "Ref", "freeze": "Ref", "at": "Pos", "version": "N", "mode": "Mode",
+      "eligibility": "eligible|seen|unknown|invalid", "opened": "Time", "shown": "C.delivery?",
+      "events": "Ref[]", "status": "open|locked|unanswered|void", "receipt": "Ref?", "previous": "Ref?"
+    },
+    "exposure": {
+      "id": "Key", "learner": "Key", "series": "Key", "sourceGroup": "Key", "source": "Ref",
+      "attempt_key": "Key?", "round": "Key?", "sequence": "N", "when": "Time",
+      "kind": "prompt|hint|derive|review|study|coach|participant|accident",
+      "level": "N?", "origin": "Key", "delivery": "reserved|confirmed|uncertain", "scope": "Ref"
+    },
+    "response": {
+      "goal": "Text", "choice": "Choice", "cell": "B.Cell?", "path": "B.Cell[]?",
+      "signals": "Ref[]", "reason": "Text", "action": "Text", "check": "Text", "exit": "Text",
+      "gap": "Text?", "fallback": "Text?", "otherText": "Text?"
+    },
+    "submit": {
+      "delivery": "B.delivery", "operationKey": "Key", "attempt_key": "Key", "round": "Key",
+      "exercise": "Ref", "expected": "N", "response": "response", "confidencePct": "N"
+    },
+    "request": {
+      "delivery": "B.delivery", "action": "open|hint|lookup|close|requestReview|back|redo|exit",
+      "exercise": "Ref", "round": "Key", "attempt_key": "Key?", "operationKey": "Key?",
+      "expected": "N?", "level": "N?", "lookupKey": "Key?", "receipt": "Ref?"
+    },
+    "reply": {
+      "request": "Key", "result": "accepted|pending|notAccepted|conflict|rejected|unavailable",
+      "ui": "open|pending|locked|review|unanswered|unavailable", "actions": "Key[]",
+      "attempt_key": "Key?", "version": "N?", "receipt": "Ref?", "projection": "Ref?", "feedback": "Text"
+    },
+    "receipt": {
+      "id": "Ref", "operationKey": "Key", "attempt_key": "Key", "learner": "Key", "exercise": "Ref",
+      "round": "Key", "mode": "Mode", "digest": "Key", "submitted": "Time", "locked": "true",
+      "revealed": "false", "assisted": "boolean", "elapsed_ms": "N", "submission": "Ref"
+    },
+    "gate": {
+      "delivery": "B.delivery", "attempt_key": "Key", "round": "Key", "phase": "frozen|review",
+      "receipt": "Ref?", "confirmed": "boolean", "revealAllowed": "boolean", "contentAllowed": "boolean",
+      "exposureRecorded": "boolean", "pathRev": "Key?", "stateRev": "Key?"
+    },
+    "release": {
+      "gate": "gate", "exercise": "Ref", "frozen": "Ref", "exposure": "Ref", "reviewGrant": "N",
+      "reveal_at": "Time", "rule": "Ref", "hostRelease": "Ref?", "allowed": "Key[]"
+    },
+    "assessment": {
+      "attempt_key": "Key", "rubric": "Ref", "revision": "N", "item": "Key", "result": "Result",
+      "basis": "Ref[]", "counter": "Ref[]", "missing": "Text[]", "next": "Text",
+      "reviewers": "Ref[]", "state": "pending|effective|disputed|retired"
+    },
+    "opinion": {
+      "round": "Key", "exercise": "Ref", "attempt_key": "Key?", "decision": "Ref", "stance": "Text",
+      "reason": "Text", "author": "Key", "audience": "Key[]", "when": "Time", "annotation": "B.annotation?"
+    },
+    "retest": {
+      "plan": "Ref", "prior": "Ref", "target": "Key", "protocol": "Ref", "stratum": "Key",
+      "sourceGroup": "Key", "series": "Key", "window": "Key", "eligibility": "Ref",
+      "attempt_key": "Key?", "decision": "Ref?", "execution": "Ref?", "recovery": "Ref?",
+      "result": "pass|fail|unknown|excluded", "reason": "Text"
+    }
+  },
+  "binding": {
+    "host": ["A.bounds.join", "A.read", "B.delivery", "N37", "N38 if shared", "exercise", "round", "attempt_key"],
+    "attemptUnique": ["learner", "exercise", "round"],
+    "independentFirst": ["learner", "exercise_key"],
+    "operationUnique": ["space", "principal", "action", "operationKey"],
+    "digest": ["space", "principal", "learner", "action", "attempt_key", "round", "exercise", "freeze", "opens", "due", "expected", "response", "confidencePct"],
+    "reviewRequires": ["confirmed", "revealAllowed", "contentAllowed", "exposureRecorded"],
+    "branch": ["B.delivery.branch", "pathRev", "stateRev"]
+  },
+  "operations": {
+    "open": "学员请求已获准的轮。新开由可信宿主分配题次，登记曝光，回 B.prompt。重入按持有方状态另投影。",
+    "hint": "题次、前版、操作键及 level 1 或 2。另核 hintAllowed，只回本级和已用提示状态。",
+    "submit": "用 records.submit。response.choice 按本题版获准的 options 单选，原码参与摘要。仅 other 附 otherText 原文。任何未登记选项均拒绝，不作回退映射。学习方按题次只锁一份，成功回 N30 引用。题次版本随有效变更递增。",
+    "lookup": "按本题次及可选原操作 lookupKey 查本人原受理。状态未知不得重送。原设备不可达时按本人当前题次查锁。",
+    "close": "服务端按轮版本核全员或截止，生成本轮或本房关闭回执。学员不得代签。",
+    "requestReview": "学员出示本题次 receipt，课堂另验全局主持裁决。签 release，reply 只给本次新域获准投影。",
+    "back": "宿主重核 B.returnFrame，重取原题，保留锁和曝光。分支回程先按自身层次弹出。",
+    "redo": "从讲评开复习，另轮另号，previous 指原卷。重做不改原答。",
+    "exit": "宿主按合法来源回程。退出不提交或揭晓。"
+  },
+  "ui": {
+    "open": {"phase":"frozen","actions":["inspect","draft","hint","submit","exit"],"feedback":"仅按当前依据作答"},
+    "pending": {"phase":"frozen","actions":["lookup","exit"],"feedback":"尚未确认，查原回执"},
+    "locked": {"phase":"frozen","actions":["inspect","receipt","requestReview","exit"],"feedback":"已锁定，首答不再更改"},
+    "review": {"phase":"review","actions":["inspect","receipt","compare","why","branch","opinion","redo","back","exit"],"feedback":"分开看当时判断和后续证据"},
+    "unanswered": {"phase":"frozen","actions":["exit"],"feedback":"本轮未交"},
+    "unavailable": {"actions":["discover"],"feedback":"当前内容不可用"}
+  },
+  "projections": {
+    "T1": {
+      "kind":"choice","at":[724000,1],"signals":["t.signal","t.grid","t.crew","t.stock"],
+      "title":"要投入吗？若建造，请选位置。","jobLabel":"作业点",
+      "options":["site","check","defer","keep","decline","insufficient","abstain","other"],
+      "labels":["选址建造","先查","缓建","保留","本窗不投","信息不足","明确弃答","另拟方案"],
+      "hints":["先列你能动用的人员和库存。","把准备、行走和建造放入同一时限，再检查已锁库存。"],
+      "review":"siteReview","after":["t.order"],"lesson":"sites"
+    },
+    "T2": {
+      "kind":"timing","at":[760000,1],"signals":["t.leave","t.check"],
+      "title":"追加投入前，时间上来得及先查替代点吗？","options":["check","defer","keep","decline","insufficient","abstain","other","tooLate"],
+      "labels":["时间上来得及先查","推迟判断","保留","本窗不投","时间依据不足","明确弃答","另拟方案","时间上来不及先查"],
+      "hints":["区分题给的期限和已知用时。","把核查、下令、换线逐项计时。哪些条件仍缺证？"],
+      "review":"checkReview","after":["t.seen"]
+    },
+    "YV": {"kind":"evidence","at":[259337,0],"signals":["y.seen","y.lost"],"options":["stillHere","hasLeft","unknown"],"labels":["仍在原地","已离开","当前未知"],"review":"yReview","after":["y.again"]},
+    "F": {"kind":"given","at":[1512000,1],"signals":["receipt","ready","route"],"requiresAnswerGrant":true,"options":["byDue","tooLate","insufficient"],"labels":["按题设可达","按题设超时","依据不足"],"derive":"derive"}
+  },
+  "bench": {
+    "round":{"id":"R1","opens":"2026-12-29T10:00:00+08:00","due":"2026-12-29T10:02:00+08:00","grantEnd":"2026-12-29T10:05:00+08:00","openedAfter_ms":10000},
+    "lockedExample":{"id":"ExerciseAttempt/a1@1","operationKey":"k1","attempt_key":"a1","learner":"L1","exercise":"site@1","round":"R1","mode":"复习","digest":"841ddae5fc19d9ce0c34966a37f236ebd83f224fb310edf88a0857ed01cb30e4","submitted":"2026-12-29T10:00:18+08:00","locked":true,"revealed":false,"assisted":false,"elapsed_ms":8000,"submission":"bench.answers.build"},
+    "freeze":{"space":"格图课","principal":"学员甲","learner":"L1","action":"submit","attempt_key":"a1","round":"R1","exercise":"site@1","freeze":"N17-T1@1","expected":1},
+    "answers":{
+      "build":{"response":{"goal":"按期建造","choice":"site","cell":[4,2],"signals":["t.signal","t.grid","t.crew","t.stock"],"reason":"走四格，锁定后仍有足够库存","action":"工人从起点立即准备","check":"出发前复查通路和库存","exit":"通路失证就保留"},"confidencePct":70},
+      "skip":{"response":{"goal":"保留余地","choice":"abstain","signals":["t.signal","t.grid"],"reason":"不能确定投入收益","action":"暂不选择","check":"查替代用途","exit":"不满足时限不追加","gap":"缺机会成本","fallback":"保留库存"},"confidencePct":30},
+      "time":{"response":{"goal":"核查时间","choice":"check","signals":["t.leave","t.check"],"reason":"不换线按时，需另核人员与预算","action":"若有可用人员，立即核查","check":"先核切换用时","exit":"超时则不追加"},"confidencePct":80}
+    },
+    "choiceProbe":{
+      "YV":{"learner":"LY","attempt_key":"ay","round":"RY","freeze":"N17-YV@1","operationKey":"ky","confidencePct":70,
+        "responseBase":{"goal":"判断原地与否","signals":["y.seen","y.lost"],"reason":"片内先见后失","action":"按原计划复查","check":"查下一次观察","exit":"无法核实时保留"}},
+      "expect":"固定其余字段，每一项单独作首次提交，同键同项取原回执，换任一其他本题选项均冲突。YV 的 other、insufficient、abstain 及缺码拒收。"
+    },
+    "stepsColumns":["event","offset_ms","operationKey","answer","expectedUi","records"],
+    "runs":{
+      "lost":[["lostAck",18000,"k1","build","pending",1],["ask",18001,"-","-","pending",1],["unknown",18002,"k1","-","pending",1],["lookup",18003,"k1","-","locked",1],["same",18004,"k1","build","locked",1],["conflict",18005,"k1","skip","locked",1],["taken",18006,"k2","skip","locked",1],["allow",18007,"-","-","review",1],["back",18008,"-","-","locked",1]],
+      "retry":[["notSent",18000,"k1","build","pending",0],["notAccepted",18001,"k1","-","open",0],["submit",18002,"k1","build","locked",1]],
+      "late":[["notSent",119999,"k1","build","pending",0],["notAccepted",120000,"k1","-","unanswered",0],["late",120001,"k1","build","unanswered",0]],
+      "skip":[["submit",119999,"k1","skip","locked",1],["lookup",120000,"k1","-","locked",1]],
+      "revoked":[["lostAck",18000,"k1","build","pending",1],["revoke",18001,"-","-","unavailable",1],["lookup",18002,"k1","-","unavailable",1]]
+    },
+    "rooms":{"roster":["east","west"],"round_no":2,"session":"class1","rev":3},
+    "survey":[[12,11],[30,28]],
+    "transfer":{"early":["pass","pass"],"delayed":["pass","unknown"],"excluded":["sameSeries","assisted","synthetic"]}
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema":"012-r3/16E/1",
+  "scope":"T012、T015 设计与核卷，非浏览器载荷。bench 是按项取用的独立输入。expect 只供计算后比对。不得向答前接口、模型、真实比赛统计或另一题传递。",
+  "uses":{"fixtures":"012-r3/fixtures/2","A":"012-r3/16A/2","B":"012-r3/16B/2","C":"012-r3/16C/2","D":"012-r3/options/1","Drevision":2,"V":"012-r3/evaluation/2","G":"012-r3/16G/1"},
+  "types":{
+    "base":"A.types 的 Key、Pos、Ref、Obj、Field、Gate、?、[]。Ref 指向同域不可变版。跨域证据须宿主重新投影。N 为非负安全整数。Rev 为正的 N。拒缺项、重键、未知版、无效枚举与悬空引用。",
+    "time":"root.at 是本域冻结游标。clock 是假设域同起点的 Pos，新事件按本域重编号。时长和区间以游戏 ms 计，区间左闭右开，等时按题，绝对 UTC 有效期排尾。",
+    "units":"本组算例金额、人数、道具数均为非负整数。余量和净差可有符号。金额按库存行、主体和品种分账。生产数值按同一规则的确切最小单位计。",
+    "cases":"bench 以键引用树外原输入，短值展开为带单位、依据和适用域的 Field。数组次序按 columns 或正文。unknown 缺证、none 证实没有、notApplicable 有明确排除依据。"
+  },
+  "records":{
+    "session":{"delivery":"B.delivery","attempt_key":"Key","round":"Key","phase":"review","receipt":"Ref","confirmed":"true","revealAllowed":"true","contentAllowed":"true","exposureRecorded":"true","pathRev":"Key?","stateRev":"Key?","release":"G.release","actions":"Key[]","returnFrame":"B.returnFrame"},
+    "base":{"id":"Key","context":"A.context","read":"A.read","at":"Pos","question":"A.question.id","window":"C.window.id","windowRev":"Key","origin":"Ref","scenario":"Ref","ledgerRev":"Key","ruleSet":"Ref","projection":"Ref","state":"state","digest":"Key"},
+    "root":{"id":"Key","base":"base.id","at":"Pos","prefix":"node.id","owner":"Key","target":"Field","option":"A.optionInput.id","run":"D.run.id","seal":"D.seal.id","row":"D.row.id","band":"D.timeBand","conditions":"Key","claims":"D.claim[]","refs":"Ref[]"},
+    "state":{"clock":"Pos","phase":"Key","horizon":"Field","world":"Field","ledger":"account[]","capacity":"Field","objects":"Field","occupancy":"Field","queues":"Field","tasks":"Field","knowledge":"mind[]","policies":"Field","rng":"Field","pending":"Field","goals":"Field","rules":"Ref","assumptions":"Ref[]","precision":"diagram|constraints|scenario|verified","coverage":"Field"},
+    "mind":{"owner":"Key","known":"Ref[]","lastSeen":"Ref[]","unknown":"Key[]","hypotheses":"Ref[]","reports":"signal[]","queries":"Ref[]","memory":"Field"},
+    "account":{"owner":"Key","inventory":"Ref","kind":"Key","unit":"Key","balance":"Field","holds":"Ref[]","transit":"Ref[]","settlements":"Ref[]","available":"Field"},
+    "entry":{"id":"Key","at":"Pos","operation":"Key","owner":"Key","inventory":"Ref","kind":"Key","event":"reserve|release|convert|pay|refund|loss|income|dispatch|receive","amount":"Field","against":"Ref?","peer":"Ref?","rule":"Ref","proof":"Ref[]"},
+    "plan":{"id":"Key","owner":"Key","actors":"Field","instruction":"D.instruction","gates":"D.test[]","claims":"D.claim[]","trigger":"predicate","review":"Field","deadline":"Field","opportunityCost":"Field","cancel":"Field","fallback":"Field"},
+    "signal":{"id":"Key","owner":"Key","from":"Field","occurred":"Field","received":"Field","valid":"Field","visible":"Field","refs":"Ref[]","origin":"premise|assumption|calculation"},
+    "predicate":{"id":"Key","reader":"Key","rule":"Ref","inputs":"Ref[]","asOf":"Pos","value":"true|false|unknown","success":"Key","otherwise":"Key","missing":"Key"},
+    "edge":{"id":"Key","from":"node.id","to":"node.id","roots":"root.id[]","pathRev":"Key","parentRev":"Key","change":"Ref[]","plans":"plan[]","entries":"entry[]","reaction":"V.reaction?","assumptions":"Ref[]","evidence":"Ref[]","undoTo":"Ref"},
+    "node":{"id":"Key","base":"base.id","revision":"Rev","mode":"prefix|one|joint|equal","parents":"edge.id[]","successors":"edge.id[]","state":"state","stateRev":"Key","dependencies":"Ref[]","nextCheck":"Field","exit":"Field","futureDigest":"Key"},
+    "path":{"pathRev":"Key","node":"node.id","via":"edge.id[]","branch":"B.branch","ledgerRev":"Key","previous":"Ref?","undo":"Ref?","status":"live|closed|superseded|deleted"},
+    "mutation":{"operationKey":"Key","action":"fork|advance|copy|edit|joint|equal|undo|close|delete","base":"base.id","parents":"path[]","expected":"Key","assumptions":"Ref[]","payload":"Ref","inputs":"Ref[]"},
+    "receipt":{"operationKey":"Key","state":"pending|accepted|rejected|conflict|unknown","result":"Ref?","reasons":"Key[]","conflicts":"Ref[]","remedy":"Field","nextCheck":"Field"},
+    "export":{"delivery":"B.delivery","branch":"B.branch","pathRev":"Key","stateRev":"Key","refs":"Ref[]","assumptions":"Ref[]","counter":"Ref[]","unknown":"Key[]","nextCheck":"Field","valid":"Field"},
+    "counts":{"domain":"Ref","generated":"N","excluded":"N","estimated":"N","unexpanded":"N","paused":"N","unbounded":"boolean"}
+  },
+  "invariants":{
+    "access":"练习 session 的 G.gate 同名项取自当前门禁，核 G.release 原许可，四条件全真。除首次建支外 pathRev 和 stateRev 必有且匹配，另核操作许可、所有者、当前授权链和实例。独立算题不借练习身份。冻结域不交任何 E 输出。export.delivery.branch 等于 export.branch，核至 edit。valid 含节点可用窗、证据版和授权现实期，各独立检查。",
+    "compatibility":"A.bounds.join 全等且同一合法 base、冻结 at、规则、前缀、账本与权限域。base.at=base.read.at=root.at。新交付的 request 与 viewKey 由宿主另核。联合与汇合还要同 clock、phase。同席同金额不能代替 inventory。新变体不可覆盖旧 base。",
+    "parents":"有向无环图，唯一登记的 prefix 无入边。one 恰一入边，joint 与 equal 至少两条不同入边，均可从同一 prefix 到达。joint 重演承诺并集，equal 分路重演后只共享未来状态。路径不合并。每条入边有独立的退回目标。",
+    "history":"闭包按有序事件与原始条目身份重建，前缀及已共享的同一事件只结一次。派生读数不可再入账。未确认、未知、超额或冲突整笔不提交。历史与未来状态分开核。"
+  },
+  "operations":{
+    "bind":"宿主的 session、合法前缀与 D.seal → base、根索引。按题与操作重验。独立算题用单独试验域提供等义条件。",
+    "preview":"B.compare + D.edit + 条件版 → 不入账的 B.delta、D.assessmentInput、可提交性和阻断依据。旧分同步撤。",
+    "apply":"session、mutation、父状态和当前版 → 原子 receipt。accepted 指向不可变 node、path、账本差、counts 与获准 export。失败不改已提交路径和库存，失效图层仍须立即撤下。",
+    "inspect":"同一主体与域的操作键 → 重验后查原 receipt。重试不得替换 payload。",
+    "expand":"path、分组及所选后继 → 重核范围与上限，续算或返回暂停原因。",
+    "resume":"私有书签、授权与同版可验根 → 全路径重放并重签新交付，失败不回显旧内容。",
+    "leave":"B.leave(hostReturn) → 宿主重建合法锚或退可用入口。撤分支显示与在途请求，保留首答及曝光。"
+  },
+  "bench":{
+    "E01":{"input":"T1","review":"siteReview","rootRows":["t.signal","t.grid","t.crew","t.stock"],"comparison":["t.order"],"sites":"fixtures.json#/lesson/sites/table","move":[5,2],"moveFrom":"C","unchanged":["T.noOrder","T.gap","T.late","T.other","T.keep","T.past"],"delay":"T.delay","laterOnly":{"rows/t.leave/data/cell":[4,5]},"occluded":{"cell":[5,2],"occupants":[0,1]},"conditional":{"target":"C","holdUntil_ms":726000,"dutyAtStartCell_ms":[2000,2001],"cue":["confirmed","clear","unknown"],"due_ms":740000}},
+    "E02":{"input":"T2","review":"checkReview","rootRows":["t.leave","t.check"],"comparison":["t.seen"],"switch_ms":[0,2000,3000],"unchanged":["T.hidden","T.result"]},
+    "E03":{"input":"evaluation.json#/bench/V5","unknown":["received_ms","delay_ms","route"],"noSignal":"confirmedNone","preReceipt_ms":7999},
+    "E04":{
+      "input":"fixtures.json#/lesson/parallel","base":{"match":"budget","facts":"bf1","source":"u","revision":1,"rules":"cash-1","build":"lesson-1","domain":"solo","seat":"red","team":"A","owner":"red","inventory":"stock.1","ledgerRev":"r1","at":[1000,1],"prefix":"P"},
+      "plan":{"prefix":"P","roots":["L","R"],"operation":["l","r"],"at":[1100,1],"replace":"r2","settleAt":[1200,1],"targets":[[1,1],[2,1]],"after":"不可退款，无未决义务、位置变化、记忆和其他副作用。仅余额与共同前缀锁影响下一步。"},
+      "mutate":{"match":"other","facts":"bf2","source":"v","revision":2,"rules":"cash-2","build":"lesson-2","domain":"other","seat":"ally","owner":"ally","inventory":"stock.2","ledgerRev":"r2","at":[1001,1],"prefix":"Q"},
+      "otherCuts":[[1000,0],[1201,1]],"invalidGraphs":[[["P","L"],["L","M"],["M","L"]],[["P","L"],["Z","M"]]],
+      "sequence":["exclusive","joint","replace","equal","undo"],"countsExample":{"places":3,"perPlace":4,"sides":2}
+    },
+    "E05":{"input":"fixtures.json#/lesson/three","lines":["front","home","side"],"watcher":[9,1],"travel_ms":4000,"sideDuration_ms":30000,"deadline_ms":30000,"extension":{"case":"100","allowArrival_ms":34000,"finishBy_ms":64000,"extraIncome":0,"travelCost":0}},
+    "E06":{
+      "input":"独立教学账，单位 u。同一场内可授权转交，收发双边同记，费用为零。假设允许未用解锁及凭原支出部分退款。",
+      "owners":["red","blue"],"initial":[100,15],"columns":["at_ms","id","owner","event","amount","against","peer"],
+      "events":[[0,"p","red","reserve",20,null,null],[1,"h","red","reserve",60,null,null],[2,"s","red","convert",50,"h",null],[3,"u","red","release",10,"h",null],[4,"f","red","refund",15,"s",null],[5,"l","red","loss",5,null,null],[6,"i","red","income",10,null,null],[7,"d","red","dispatch",20,null,"blue"],[9,"a","blue","receive",20,"d","red"]],
+      "unconfirmedIncome":20,"sameGroup":{"initial":5,"income":3,"pay":8}
+    },
+    "E07":{"branch":{"root":"C","node":"C1","parentRev":"p0","revision":1,"conditions":"base","option":"siteC","slot":"copy","edit":0},"pathRev":"p1","stateRev":"s1","change":["root","node","parentRev","revision","conditions","option","slot","edit"],"withdraw":["confirmed","revealAllowed","contentAllowed","exposureRecorded","branchAllowed"],"return":"B.returnFrame"}
+  },
+  "expect":{
+    "E01":{"sites":["A","B","C","D"],"finish_ms":[734000,736000,736000,736000],"remaining":[20,20,20,20],"hold":80,"timely":[48,42],"move_ms":737000,"areaChanges":[5,5],"changedScore":"unavailable","occluded":"unknown","conditional":{"confirmed":[740000,740001],"clear":738000,"unknown":"pause"}},
+    "E02":{"slack_ms":[2000,0,-1000],"attempt":["unknown","unknown","fail"],"claim":false},
+    "E03":{"order":["stay","avoid","counter"],"K":["stay","stay","stay"],"P":["stay","avoid","counter"],"Pwork_ms":[20000,14000,12000],"Pkit":[9,9,2],"late":["stay","stay","stay"],"early":"reject","missing":"unknown"},
+    "E04":{"exclusive":[20,20],"over":40,"jointAfterReplace":0,"equal":20,"undoToOtherOnly":[20,60],"backToPrefix":80,"wrongSum":40,"combinations":[64,4096]},
+    "E05":{"000":[150,7,2],"001":[110,5,1],"010":[130,6,2],"011":[90,4,1],"100":[100,4,2],"101":[60,2,1],"110":[80,3,2],"111":[40,1,1]},
+    "E06":{"available":[[80,15],[20,15],[20,15],[30,15],[45,15],[40,15],[50,15],[30,15],[30,35]],"inTransit":[0,0,0,0,0,0,0,20,0],"sameGroup":[0,8]},
+    "E07":{"late":"discard","undoEdit":2,"expired":"deny","deleted":"deny"}
+  }
+}

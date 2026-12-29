@@ -1,0 +1,167 @@
+{
+  "edition": "012-r3/16A/2",
+  "purpose": "领域数据字典、判例和交接，核卷者使用。不得将本表整体发给答前客户端。",
+  "references": ["../data-model.md", "../decisions.md", "README.md", "fixtures.json"],
+  "types": {
+    "Key": "非空域内标识。不可按字符串猜权限、时间或顺序。",
+    "Pos": "[ms,group]，恰好两个 0 至 9007199254740991 的安全整数，分别是游戏毫秒和获准域内同刻组。布尔、小数、字符串及额外分量均拒绝。按字典序比较。0 为本刻首组前或获准基准。",
+    "Ref": "Key 指向同域不可变行。内部含表、原键、修订和字段路径，向外另投影可用的查证键。",
+    "Obj": "[object,life]，带符号原号或本域别名加代次。切片重新编号。",
+    "Value": "精确值或闭区间 [下界,上界]，缺失须给状态和原因。零是实值。",
+    "Field": "state=known 时 value 与 unit 必填。state=unknown|conflict|expired|notApplicable 时 reason 必填且无值。每项均有 refs、版本、适用域。",
+    "Gate": "pass|fail|unknown，附依据、条件、补证或恢复动作",
+    "grant":"授权代次，与宿主授权链共同校验",
+    "epoch":"窗口请求代次，另核 request、viewKey、snapshot",
+    "Suffix": "[] 表示数组，? 表示条件适用。对象字段其余均必填，枚举由 | 分隔。"
+  },
+  "records": {
+    "context": {
+      "id":"Key", "match":"Key", "facts":"Key", "rules":"Key", "build":"Key", "mapRev":"Key",
+      "principal":"Key", "space":"Key", "seat":"Key", "observer":"Key", "purpose":"Key",
+      "source":"Key", "revision":"positive integer", "domain":"Key", "questionRev":"Key?",
+      "grant":"integer", "epoch":"integer", "validFrom":"UTC instant", "expiresAt":"UTC instant", "from":"Pos", "through":"Pos?", "before":"Pos?",
+      "allowed":"Key[]", "projectionRev":"Key", "snapshot":"Key", "hostReturn":"Key"
+    },
+    "read": {
+      "context":"Key", "request":"Key", "epoch":"integer", "viewKey":"Key", "snapshot":"Key",
+      "action":"Key", "at":"Pos", "event":"Ref?"
+    },
+    "anchor": {
+      "id":"Key", "context":"Key", "at":"Pos", "track":"Key", "where":"Field", "object":"Obj?",
+      "task":"Key?", "refs":"Ref[]", "visibility":"seen|lastSeen|derived|unknown", "validity":"Field"
+    },
+    "query": {
+      "id":"Ref", "context":"Key", "asOf":"Pos", "subject":"Key", "interval":"Field", "coverage":"Field",
+      "sourceFields":"Key[]", "predicateRev":"Key", "filters":"Field", "dependencies":"Ref[]",
+      "result":"Field", "hits":"Ref[]", "affectedConsumers":"Key[]"
+    },
+    "observation": {
+      "id":"Ref", "anchor":"Key", "occurred":"Field", "available":"Field", "sourceRole":"Key",
+      "coverage":"Field", "origin":"record|premise|projection|attestation|hypothesis",
+      "payload":"Field", "dependencies":"Ref[]"
+    },
+    "decision": {
+      "id":"Key", "context":"Key", "question":"Key", "decider":"Key", "at":"Pos", "selected":"Key?",
+      "basis":"Ref[]", "statement":"Ref?", "intent":"Field", "prior":"Key?", "scope":"original|exercise|hypothesis"
+    },
+    "action": {
+      "id":"Key", "context":"Key", "controller":"Key", "actor":"Field", "at":"Pos", "root":"Key?",
+      "stage":"issue|accept|reject|start|effect|replace|cancel|complete", "previous":"Key?", "observed":"Ref[]"
+    },
+    "outcome": {
+      "id":"Key", "context":"Key", "subject":"Key", "interval":"Field", "observed":"Ref[]",
+      "comparison":"Field", "delta":"Field", "counter":"Ref[]", "dependencies":"Ref[]"
+    },
+    "feature": {
+      "id":"Ref", "issue":"Key", "subject":"Key", "context":"Key", "asOf":"Pos",
+      "measure":"Key", "interval":"Field", "result":"Field", "operatorRev":"Key",
+      "support":"Ref[]", "counter":"Ref[]", "missing":"Key[]", "role":"gate|primary|secondary|check",
+      "assumptions":"Ref[]", "expiresOn":"Key[]"
+    },
+    "question": {
+      "id":"Key", "questionRev":"Key", "context":"Key", "at":"Pos", "decider":"Key", "issue":"Key",
+      "signals":"Ref[]", "noticedFrom":"Field", "goal":"Field", "goalRev":"Key", "due":"Field",
+      "equalAllowed":"Field", "horizon":"Field", "scope":"Key", "catalogRev":"Key",
+      "features":"Ref[]", "latestByMethod":"Field", "status":"open|sole|wait|none|unknown|empty",
+      "enumeration":"complete|partial|unknown", "nextCheck":"Field", "reason":"Key[]"
+    },
+    "optionInput": {
+      "id":"Key", "question":"Key", "method":"Key", "target":"Field", "actingFor":"Key", "agents":"Field",
+      "path":"Field", "startSet":"Field", "occupation":"Field", "budget":"Field", "steps":"Field",
+      "gates":"Gate[]", "basis":"Ref[]", "unknowns":"Key[]", "attemptable":"Gate",
+      "landable":"Gate?", "achieved":"Gate?"
+    },
+    "reviewOnly": {
+      "id":"Key", "context":"Key", "frozenQuestion":"Key", "independentLabel":"Key?", "option":"Key?",
+      "choice":"observed|explicitHold|noOrder|undetermined|notApplicable",
+      "attribution":"direct|ambiguous|excluded|unknown", "attempts":"Ref[]", "roots":"Key[]",
+      "coverage":"Ref[]", "intent":"Field", "effects":"Ref[]", "alternatives":"Ref[]", "counter":"Ref[]",
+      "claim":"observation|calculation|interpretation|hypothesis|unknown"
+    },
+    "join": {
+      "id":"Key", "source":"Key", "relation":"Key", "target":"Key", "context":"Key", "revisions":"Key[]",
+      "proof":"Ref[]", "counter":"Ref[]", "role":"owner|contributor|reference|opponent|hypothetical",
+      "scope":"Key", "state":"valid|disputed|withdrawn"
+    }
+  },
+  "bounds": {
+    "record":"context", "oneOf":[
+      {"required":["from","through"],"forbidden":["before"],"valid":"from <= through","accept":"from <= at <= through"},
+      {"required":["from","before"],"forbidden":["through"],"valid":"from < before","accept":"from <= at < before"}
+    ],
+    "pin":"冻结题由可信侧将 read.at 固定为该题冻结点。非冻结题按宿主在本域可解析的锚定位。缺失、越界或非法组不改取邻点。",
+    "join":["principal","space","seat","observer","purpose","match","facts","build","rules","source","revision","mapRev","domain","questionRev","grant","epoch","projectionRev","snapshot","allowed","from","through","before","validFrom","expiresAt","hostReturn"],
+    "policy":"先验证宿主当前绑定、行动权限和现实有效期。客户端不能改许可。只比较同域位置，正组必须可由合法的连续可见前缀解析，组 0 须为可读基准或允许的组前位置。误差整段须在许可内且不超过 at。",
+    "clip":{
+      "source":"S", "requires":"independentClipGrant", "from":[2100,2], "before":[2650,0],
+      "sourceToLocal":[[[2100,2],[2100,1]],[[2100,3],[2100,2]],[[2400,1],[2400,1]]],
+      "local":{"from":[2100,1],"before":[2650,0]},
+      "rejectSource":[[2100,1],[2100,4],[2650,0],[2650,1]], "rejectLocal":[[2100,0],[2100,3],[2650,0],[2650,1]]
+    }
+  },
+  "lockedTask": {
+    "input":"T1","signal":"t.signal","staff":"t.crew","required":true,
+    "blockedNow":{"allowQueue":false,"allowCommit":false,"allowSubstitute":false},
+    "enablingControls":["unlockQueue","exactQueue"],
+    "semantics":"本题若可生效预排或可事先绑定位置，当下就有落点选择。对照同时开启这两项。实际开动仍须等人手释放。仅有释放时刻不能断言当前只能等待。"
+  },
+  "routes": [
+    ["B","anchor","增强及修订","anchor.id + context.snapshot + 锚点有效窗，重验席位与代次"],
+    ["C","question","独立标签","question.id + questionRev，隔离 reviewOnly，按完整可读前缀重算"],
+    ["D","optionInput","候选及约束、评价","question.id + goalRev + catalogRev + 条件与负荷版本"],
+    ["E","optionInput","分支","question.id + 冻结快照 + 父节点 + 假设与主体账本修订"],
+    ["F","feature","讲解与证据","feature.id + operatorRev + 证据集合 + 授权用途，另核模型与复用许可"],
+    ["G","question","尝试与曝光","question.id + questionRev + 主体空间 + 题次，另核确认与揭晓"],
+    ["H","context","返回","hostReturn 留宿主，恢复时重取合法快照和题次"]
+  ],
+  "families": {
+    "O":"开局生产与侦察", "B":"建设与防守", "R":"资源调度", "T":"转型", "I":"投入或撤回", "C":"协同与多线"
+  },
+  "issues": [
+    {"id":"O.queue","ask":"现在续产还是保留生产位","signal":"可见队列将空或已有空位","primary":["slotReady_ms","freePop_n","stockByKind_u"],"secondary":["idle_ms","deferredOrder_ms"],"revoke":"受理未启动，不能按受理时刻计算完工"},
+    {"id":"O.sight","ask":"先探哪一片才赶得上调整","signal":"观察缺口或已知对象失视","primary":["lastConfirmed_ms","newReachable_cells","receiptSlack_ms"],"secondary":["detour_ms","exposure_ms"],"revoke":"左界无前见或回报来不及，撤末见或撤及时性"},
+    {"id":"B.site","ask":"是否建设，何处能按期生效","signal":"任务目标与工地条件到达","primary":["footprint_cells","travel_ms","finishSlack_ms","freeBudget_u"],"secondary":["coveredJobs_n","displacedWorker_ms"],"revoke":"半径不能提供通行依据，挪格撤旧分"},
+    {"id":"B.cover","ask":"封口还是保留己方退路","signal":"可见威胁与受保护通道相交","primary":["remainingPaths_n","exitReachable_bool","closureSlack_ms"],"secondary":["exposedJobs_n"],"revoke":"存在绕行或封住己方出口，撤相应断言"},
+    {"id":"R.post","ask":"是否值得让工人转采","signal":"已知目标资源缺口或原点枯竭","primary":["firstDeposit_ms","netByKind_u"],"secondary":["idleWorker_ms","missedDeposit_u"],"revoke":"在途未交存不能花，替代收入未知不报净增"},
+    {"id":"R.reserve","ask":"当前开销会否挤掉下一笔必要支出","signal":"预留或到账改变可用余额","primary":["minFreeByKind_u","firstDeficit_ms"],"secondary":["release_ms","recovery_ms"],"revoke":"同一预约转支出只扣一次，退款未到不计"},
+    {"id":"T.switch","ask":"转换生产体系还来得及吗","signal":"新需求可见或前置解锁","primary":["criticalReady_ms","firstUseful_ms","transitionSlack_ms"],"secondary":["blockedSlots_ms","legacyLoss_n"],"revoke":"并行前置取较晚端，争用同一队列则重排"},
+    {"id":"T.bridge","ask":"转型期间是否要先补过渡力量","signal":"旧能力将退出且新能力尚未接续","primary":["uncovered_ms","minCoverage_n","bridgeReady_ms"],"secondary":["switchDelay_ms"],"revoke":"不同能力无换算依据，不能按总人数相减"},
+    {"id":"I.probe","ask":"追加投入前先查什么","signal":"已见人员离开原作业点，去向未明，收到核查任务。T2 只见五人离开主金，不能证明作业中止","primary":["distinguishable_n","probeSlack_ms"],"secondary":["lostWindow_ms","unseenSites_n"],"revoke":"只查一处，不外推全图。额外切换可能耗尽时限"},
+    {"id":"I.exit","ask":"继续投入还是保全撤回","signal":"出现撤出通道、目标失效或风险触线","primary":["escapeSlack_ms","recoverable_n","incrementalLoss_u"],"secondary":["nextReady_ms"],"revoke":"沉没支出不重扣，通路失证不报必撤"},
+    {"id":"C.relief","ask":"是否离岗回援，哪条路能按期交接","signal":"已收情报、调动条件与任务同时适用","primary":["reportAge_ms","travel_ms","reliefSlack_ms"],"secondary":["uncoveredPost_ms","handoff_n"],"revoke":"观察不同于收报，近路仅目前开放，破口不是当时参照"},
+    {"id":"C.parallel","ask":"哪些任务可同时承诺","signal":"同一时段出现多个需求或队友请求送达","primary":["peakOverByKind_u","doubleBooked_ids","ackSlack_ms"],"secondary":["switchAndTravel_ms","delayedTasks_n"],"revoke":"跨区赶路要计时，同队库存不得默认共享"}
+  ],
+  "shared": [
+    {"input":"T1","issue":"B.site","read":["t.signal","t.grid","t.crew","t.stock"],"cut":[724000,1],"review":["t.order"],"probe":"一步格最晚开动 731000，八步格 724000"},
+    {"input":"T2","issue":"I.probe","read":["t.leave","t.check"],"cut":[760000,1],"review":["t.seen"],"probe":"核查后下令余量 2000 或 -1000 ms"},
+    {"input":"F","issue":"C.relief","read":["receipt","ready","route"],"cut":[1512000,1],"review":[],"probe":"另授推导才可给出 1518000。仅核外路单题"},
+    {"input":"S","issue":"O.sight","read":["step-2","signals[0]"],"cut":[1500,1],"review":[],"probe":"前见为 1000/1，失视只证当前未知"},
+    {"input":"S","issue":"O.queue","read":["queue-accept"],"cut":[2100,2],"review":["queue-start","queue-progress","queue-cancel"],"probe":"受理时有等待项，木 90"},
+    {"input":"YV","issue":"O.sight","read":["y.seen","y.lost"],"cut":[259337,0],"review":["y.again"],"probe":"纸面失视例，改左界撤末见"},
+    {"input":"YC","issue":"B.site","read":["c4195"],"cut":[1008202,1],"review":["c4196","n3187281","e2604","c4198","x3187281"],"probe":"仅验回跳，无前置不可据取消出题"}
+  ],
+  "panel": {
+    "scope":"六个相互独立的合成小题。每题只有执行所述动作与维持当前计划两个方法。所有时间为从题面信号算起的整数毫秒。",
+    "baseline":{"now":[0,1],"actorReady_ms":0,"allowKeep":true,"coverage":"本题本方下令轨自 0/1 到截止含等时，穷尽","action":"issue","dueInclusive":true},
+    "columns":["issue","inputs","due_ms","expectDuration_ms","expectLatest_ms","solePatch","unknownField"],
+    "rows":[
+      ["O.queue",{"popFree":1,"popNeed":1,"production_ms":4000,"slotFree":true},6000,4000,2000,{"popFree":0},"popFree"],
+      ["B.site",{"walkSteps":3,"msPerStep":1000,"build_ms":5000,"ground":true},10000,8000,2000,{"ground":false},"ground"],
+      ["R.post",{"travel_ms":2000,"collect_ms":3000,"deposit_ms":1000,"stockAtSource":5,"batch":5},9000,6000,3000,{"stockAtSource":4},"stockAtSource"],
+      ["T.switch",{"tech_ms":4000,"workshop_ms":6000,"train_ms":3000,"permitted":true},12000,9000,3000,{"permitted":false},"permitted"],
+      ["I.probe",{"check_ms":12000,"order_ms":2000,"switch_ms":0,"distinctAnswers":2},16000,14000,2000,{"switch_ms":3000},"switch_ms"],
+      ["C.relief",{"length_u":84,"speed_u_s":2,"guaranteed":true,"prep_ms":0},48000,42000,6000,{"length_u":97},"guaranteed"]
+    ],
+    "variants":[
+      {"id":"yes","label":"选择","patch":"baseline","expect":["open","observed"]},
+      {"id":"silent","label":"未选择","patch":"action=absent","expect":["open","noOrder"]},
+      {"id":"one","label":"没有真实选择","patch":"solePatch + action=absent","expect":["sole","notApplicable"]},
+      {"id":"locked","label":"受约束只能等待","patch":"allowKeep=false, actorReady_ms=1000, action=absent","expect":["wait","notApplicable"]},
+      {"id":"missing","label":"证据不足","patch":"omit unknownField, action=absent","expect":["unknown","notApplicable"]},
+      {"id":"impossible","label":"无解","patch":"allowKeep=false, actorReady_ms=latest+1, action=absent","expect":["none","notApplicable"]},
+      {"id":"blank","label":"空窗","patch":"remove triggering need, certified absence, action=absent","expect":["empty","notApplicable"]},
+      {"id":"keep","label":"明示保留","patch":"action=recordedKeep","expect":["open","explicitHold"]},
+      {"id":"gap","label":"命令缺段","patch":"action=absent, coverage=partial","expect":["open","undetermined"]}
+    ]
+  }
+}
