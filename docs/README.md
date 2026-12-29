@@ -1,5 +1,15 @@
 # 文档总索引
 
+[MVP 0.1 双塔范围](capabilities/mvp-0.1.md) · [产品功能树](capabilities/product-tree.md) · [技术能力树](capabilities/capability-tree.md) · [本轮评审](../specs/003-design-pyramids/mvp-review.md)
+
+[上一版双树评审 r5](capabilities/review-r5.md) · [三树索引](capabilities/entity-index.md) · [评审记录](../specs/003-design-pyramids/tree-review.md)
+
+[110 点属性与关系 r4 · 待终审](architecture/entities/README.md) · [双向关系索引](architecture/entities/relations.md) · [属性复审](../specs/003-design-pyramids/detail-review.md)
+
+[系统实体树 r3 · 已确认](capabilities/entity-tree-r3.md) · [核心关系图](capabilities/entity-relations.md) · [上一轮复审](../specs/003-design-pyramids/entity-review.md) · [原树 r1](capabilities/entity-tree.md)
+
+[三塔总体与详细设计](architecture/pyramids/README.md) · [设计过程与阶段规划](../specs/003-design-pyramids/plan.md)
+
 [项目首页](../README.md) · [当前范围](imperial-code/SCOPE.md) · [120 份来源的去向](../archive/register.md)
 
 优先查对应主题的入口。原始分派、旧版方案、复盘记录和研究结论均按当时的时间与样本解读。
@@ -36,13 +46,13 @@
 ## 产品功能与技术能力
 
 - [产品功能与技术能力](capabilities/README.md)
-- [技术能力树 · 从输入到独立验收 最早 `P0.1`](capabilities/capability-tree.md)
+- [技术能力树 · 从输入到独立验收 最早 `P0`](capabilities/capability-tree.md)
 - [capability.csv](capabilities/capability.csv)
 - [计算条件、失败语义与验收契约 · V1.0 附录](capabilities/contracts.md)
 - [双树交叉核对方法](capabilities/crosscheck.md)
 - [用户场景与验收反例 · V1.0 附录](capabilities/journeys.md)
 - [从产品问题查技术依据，从技术能力查使用处](capabilities/mapping.md)
-- [产品功能树 · 从用户问题到可单独核对的结果 最早 `P0.1`](capabilities/product-tree.md)
+- [产品功能树 · 从用户问题到可单独核对的结果 最早 `P0`](capabilities/product-tree.md)
 - [product.csv](capabilities/product.csv)
 
 ## 架构与契约

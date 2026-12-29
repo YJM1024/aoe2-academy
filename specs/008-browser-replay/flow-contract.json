@@ -1,0 +1,157 @@
+{
+  "speckit": {
+    "dir": "specs/008-browser-replay",
+    "tasks": [
+      "T001",
+      "T002",
+      "T003",
+      "T004",
+      "T005",
+      "T006",
+      "T007",
+      "T008",
+      "T009",
+      "T010",
+      "T011",
+      "T012",
+      "T013",
+      "T014",
+      "T015",
+      "T016",
+      "T017",
+      "T018",
+      "T019",
+      "T020",
+      "T021",
+      "T022",
+      "T023",
+      "T024",
+      "T025",
+      "T026"
+    ]
+  },
+  "artifacts": [
+    "specs/008-browser-replay/G2.md",
+    "specs/008-browser-replay/checklists/requirements.md",
+    "specs/008-browser-replay/research.md",
+    "specs/008-browser-replay/data-model.md",
+    "specs/008-browser-replay/contracts/README.md",
+    "specs/008-browser-replay/quickstart.md",
+    "specs/008-browser-replay/history.md",
+    "specs/008-browser-replay/state.md",
+    "specs/008-browser-replay/contracts/world.json",
+    "specs/008-browser-replay/contracts/cases.json",
+    "specs/008-browser-replay/proof/state.md",
+    "specs/008-browser-replay/product.md",
+    "specs/008-browser-replay/interaction.md",
+    "specs/008-browser-replay/engine.md",
+    "specs/008-browser-replay/contracts/session.json",
+    "specs/008-browser-replay/playback.md",
+    "specs/008-browser-replay/scene.md",
+    "specs/008-browser-replay/media.md",
+    "specs/008-browser-replay/prototype/field.svg",
+    "specs/008-browser-replay/extensions.md",
+    "specs/008-browser-replay/contracts/extensions.json",
+    "specs/008-browser-replay/analysis.md",
+    "specs/008-browser-replay/access.md",
+    "specs/008-browser-replay/prototype/index.html",
+    "specs/008-browser-replay/prototype/style.css",
+    "specs/008-browser-replay/prototype/app.js",
+    "specs/008-browser-replay/prototype/scene.js",
+    "specs/008-browser-replay/handoff.md",
+    "specs/008-browser-replay/trace.csv",
+    "specs/008-browser-replay/tests.md",
+    "specs/008-browser-replay/proof/browser.md",
+    "specs/008-browser-replay/proof/walk.js",
+    "specs/008-browser-replay/README.md",
+    "specs/008-browser-replay/proof/check.md",
+    "specs/008-browser-replay/proof/verify.py",
+    "specs/008-browser-replay/reviews/takeover.md",
+    "specs/008-browser-replay/reviews/global.md",
+    "specs/008-browser-replay/reviews/self-A.md",
+    "specs/008-browser-replay/reviews/self-B.md",
+    "specs/008-browser-replay/reviews/self-C.md",
+    "specs/008-browser-replay/reviews/self-D.md",
+    "specs/008-browser-replay/reviews/self-E.md",
+    "specs/008-browser-replay/reviews/self-F.md",
+    "specs/008-browser-replay/reviews/self-G.md",
+    "specs/008-browser-replay/reviews/self-H.md",
+    "specs/008-browser-replay/reviews/b1.md",
+    "specs/008-browser-replay/reviews/b2.md",
+    "specs/008-browser-replay/reviews/b3.md",
+    "specs/008-browser-replay/reviews/b4.md",
+    "specs/008-browser-replay/reviews/b5.md",
+    "specs/008-browser-replay/reviews/b6.md"
+  ],
+  "stages": [
+    {
+      "goal": "15A 理想状态与需求",
+      "method": "独立还原同刻动作与缺窗",
+      "standard": "原始义务可追，观测、推断与未知可区分"
+    },
+    {
+      "goal": "15B 与 15C 产品及引擎",
+      "method": "从空白会话核对读写与回程",
+      "standard": "六种布局和引擎能力可联用"
+    },
+    {
+      "goal": "15D 至 15F 播放、场景与视听",
+      "method": "同刻重放并检查失视与倒查",
+      "standard": "双镜、动作、选择和声音符合获准事实"
+    },
+    {
+      "goal": "15G 扩展与消费",
+      "method": "演算正常、拒绝及恢复路径",
+      "standard": "六类扩展和跨域消费不越权"
+    },
+    {
+      "goal": "15H 原型与交接",
+      "method": "实走宽窄屏并做全包查漏",
+      "standard": "关键操作可用，设计、演示与未验项分列"
+    },
+    {
+      "goal": "六岗接手与全局复审",
+      "method": "冻结版本，非作者重验全范围",
+      "standard": "接手无内部阻断，用户集中验收材料齐备"
+    }
+  ],
+  "checks": [
+    {
+      "id": "R1",
+      "stage": 1,
+      "kind": "judgment",
+      "standard": "三路输入、理想状态、缺证正反例及需求去向齐全"
+    },
+    {
+      "id": "R2",
+      "stage": 2,
+      "kind": "judgment",
+      "standard": "观看路径和引擎契约可从零使用，按修订与视角回程"
+    },
+    {
+      "id": "R3",
+      "stage": 3,
+      "kind": "judgment",
+      "standard": "时间、镜头、视听一致，重入不增造事实"
+    },
+    {
+      "id": "R4",
+      "stage": 4,
+      "kind": "judgment",
+      "standard": "扩展、分析、实况与离线边界可核，受限信息不越界"
+    },
+    {
+      "id": "R5",
+      "stage": 5,
+      "kind": "judgment",
+      "standard": "原创离线原型有实际操作证据，三树与真实引擎对照方法可用"
+    },
+    {
+      "id": "R6",
+      "stage": 6,
+      "kind": "judgment",
+      "standard": "八项自查与联审留证，六岗独立接手及同版全局复验通过，设计阻断为零"
+    }
+  ],
+  "minutes": null
+}

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1522">
+  <title>回放 · 帝国学院</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="scene.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-mode="pro" data-sample="SG">
+  <!-- All symbols are drawn locally on a 24-unit grid. -->
+  <svg class="symbols" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q6-2 10 1 4-3 10-1V5q-5-2-10 1v14"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16m0-8h6"/></symbol>
+      <symbol id="i-text" viewBox="0 0 24 24"><path d="M3 6V4h11v2M8.5 4v16M6 20h5m5-10h5m-7 5h7m-7 5h7"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 12h.1m7.9 0h.1m7.9 0h.1" stroke-width="4"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="i-dual" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16"/></symbol>
+      <symbol id="i-pan" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20M9 5l3-3 3 3m4 4 3 3-3 3m-4 4-3 3-3-3M5 15l-3-3 3-3"/></symbol>
+      <symbol id="i-follow" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m11 6h-5m-6 11v-5M1 12h5"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7Zm10 10-10 5-10-5m20 5-10 5-10-5"/></symbol>
+      <symbol id="i-inspect" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M13 4v16m3-11h2m-2 4h2"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 22V4q3-2 7 0t8 0v10q-4 2-8 0t-7 0"/></symbol>
+      <symbol id="i-object" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10"/></symbol>
+      <symbol id="i-scout" viewBox="0 0 24 24">
+        <path d="M4 21c4-6 2-9 6-13L8 3l5 2 4-2v5l5 6-2 3-6-2-2 6M3 13q0-5 5-7"/>
+        <path d="m16 10 .2.2M6 17l7 2" />
+      </symbol>
+      <symbol id="i-workshop" viewBox="0 0 24 24">
+        <path d="m2 11 8-8 8 8M4 9v12h16V11h-2M7 7h12l3 4h-5m-10 10v-8h6v8m-6-8 6 8"/>
+      </symbol>
+      <symbol id="i-worker" viewBox="0 0 24 24">
+        <path d="m2 18 10-10 4 4L6 22Zm10-10-2-2 3-3 5 2 4 5-4 4-2-2M5 15l4 4"/>
+      </symbol>
+      <symbol id="i-beacon" viewBox="0 0 24 24">
+        <path d="m4 8 8-6 8 6Zm3 0v5l-2 8h14l-2-8V8M6 13h12m-8 8v-4h4v4m-2-11V8"/>
+      </symbol>
+      <symbol id="i-wood" viewBox="0 0 24 24"><path d="M5 9 15 3c5-3 10 7 5 10L10 20"/><ellipse cx="7.5" cy="14.5" rx="5" ry="6" transform="rotate(-25 7.5 14.5)"/><path d="m7 13 1 3m4-5 5-3"/></symbol>
+      <symbol id="i-food" viewBox="0 0 24 24"><path d="M12 8C8 5 3 7 3 12c0 4 3 11 7 9q2-1 4 0c4 2 7-5 7-9 0-5-5-7-9-4Zm0 0q0-6 6-6-1 5-6 6ZM9 3l3 5"/></symbol>
+      <symbol id="i-prevEvent" viewBox="0 0 24 24"><path d="M5 5v14m14-14L9 12l10 7Z"/></symbol>
+      <symbol id="i-nextEvent" viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8Z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+      <symbol id="i-position" viewBox="0 0 24 24"><path d="M4 6V3h16v3M4 18v3h16v-3M12 3v18M2 12h5l-2-2m17 2h-5l2-2"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Zm13-1q4 4 0 8m3-11q6 7 0 14"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Zm13 0 6 6m0-6-6 6"/></symbol>
+    </defs>
+  </svg>
+  <div id="app">
+    <nav class="skip-links" aria-label="快捷导航">
+      <a href="#main">跳到正文</a>
+      <a href="#inspector">跳到检视</a>
+      <a href="#player">跳到时间轨与控制</a>
+    </nav>
+    <header class="masthead">
+      <div class="frame mast-inner">
+        <h1 id="title" tabindex="-1">
+          <svg viewBox="0 0 32 32" aria-hidden="true" class="brand">
+            <path id="gate" d="M3 5h5v4h4V5h3v8C11 14 10 16 10 20v3l-7-3ZM3 23l12 5v3L3 26Z"/>
+            <use href="#gate" transform="translate(32 0) scale(-1 1)"/>
+          </svg>
+          <span>帝国学院</span><span class="sr-only"> · 回放</span>
+        </h1>
+        <div class="source-group">
+          <label class="picker material">
+            <select id="sample" aria-label="切换样例">
+              <option value="SG">SG-02 · 芦苇浅滩</option>
+              <option value="FG">FG-01 · 双汊渡口</option>
+            </select>
+            <svg class="icon down" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </label>
+          <strong class="demo">合成演示</strong>
+          <button data-action="source" class="plain" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>来源</span></button>
+        </div>
+        <div class="view-tools">
+          <label class="picker has-icon">
+            <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>
+            <select id="mode" aria-label="布局">
+              <option value="pro">专业观战</option>
+              <option value="immersive">沉浸观看</option>
+              <option value="data">数据分析</option>
+              <option value="tactical">战术分析</option>
+              <option value="ai">AI 决策复盘</option>
+              <option value="teaching">教学</option>
+            </select>
+            <svg class="icon down" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </label>
+          <label class="picker has-icon">
+            <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
+            <select id="observer" aria-label="视角"></select>
+            <svg class="icon down" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </label>
+          <button data-action="text" class="plain" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-text"/></svg><span>文字版</span></button>
+          <button data-action="more" class="plain" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg><span>更多</span></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="frame workspace">
+      <section class="score" aria-label="对阵与游戏时间">
+        <div id="leftStats" class="stats"></div>
+        <div class="time">
+          <div id="clock" aria-label="游戏时间"></div>
+          <div id="phase"></div>
+        </div>
+        <div id="rightStats" class="stats"></div>
+      </section>
+      <div id="context"></div>
+      <div class="mobile-steps">
+        <button data-action="prev" class="plain" aria-label="上一事件"><svg class="icon" aria-hidden="true"><use href="#i-prevEvent"/></svg><span>上一事件</span></button>
+        <div id="mobileCaption"></div>
+        <button data-action="next" class="plain" aria-label="下一事件"><svg class="icon" aria-hidden="true"><use href="#i-nextEvent"/></svg><span>下一事件</span></button>
+      </div>
+      <main id="main" tabindex="-1" aria-label="回放画面">
+        <div class="stage">
+          <section class="viewer" aria-label="地图与镜头">
+            <div class="scene-tools">
+              <div id="camera">
+                <button class="plain" data-scene="main" aria-pressed="true">主镜</button>
+                <button class="plain" data-scene="second" aria-pressed="false" hidden>副镜</button>
+                <span id="cameraHint">自由观察</span>
+              </div>
+              <div class="camera-tools">
+                <button data-scene="pan" class="plain" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-pan"/></svg><span>平移</span></button>
+                <button data-scene="follow" class="plain" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-follow"/></svg><span>跟随</span></button>
+              </div>
+              <div class="inspect-tools">
+                <button data-action="dual" class="plain" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-dual"/></svg><span>双镜</span></button>
+                <button data-action="tab" data-value="layers" class="plain" aria-controls="inspector"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span>图层</span></button>
+                <button data-action="inspect" class="plain" aria-controls="inspector" aria-expanded="true"><svg class="icon" aria-hidden="true"><use href="#i-inspect"/></svg><span>检视</span></button>
+              </div>
+            </div>
+            <div class="map-wrap">
+              <div id="scene"></div>
+              <div class="zoom-tools" role="group" aria-label="当前镜头缩放">
+                <button data-scene="zoomOut" class="plain" aria-label="缩小" title="缩小"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                <button data-scene="reset" class="plain" title="复位"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg><span>复位</span></button>
+                <button data-scene="zoomIn" class="plain" aria-label="放大" title="放大"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+              </div>
+            </div>
+          </section>
+          <div id="extras"></div>
+        </div>
+
+        <div id="scrim" data-action="inspect" aria-hidden="true"></div>
+        <aside id="inspector" tabindex="-1" aria-label="检视">
+          <div id="inspectSummary"></div>
+          <div class="tab-bar">
+            <div role="tablist" aria-label="检视内容">
+              <button role="tab" data-action="tab" aria-controls="panel" data-value="events" id="tab-events" aria-selected="false" tabindex="-1">事件</button>
+              <button role="tab" data-action="tab" aria-controls="panel" data-value="objects" id="tab-objects" aria-selected="true">对象</button>
+              <button role="tab" data-action="tab" aria-controls="panel" data-value="evidence" id="tab-evidence" aria-selected="false" tabindex="-1">证据</button>
+              <button role="tab" data-action="tab" aria-controls="panel" data-value="layers" id="tab-layers" aria-selected="false" tabindex="-1">图层</button>
+            </div>
+            <button data-action="inspect" class="plain" aria-label="关闭检视" title="关闭检视"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+          </div>
+          <div id="panel" role="tabpanel" aria-labelledby="tab-objects" tabindex="0"></div>
+        </aside>
+      </main>
+
+      <section id="player" aria-label="时间轨与控制" tabindex="-1">
+        <div id="timeline" tabindex="0" role="group" aria-label="事件时间轨，按左右方向键逐事件切换"></div>
+        <div id="transport">
+          <div class="steps">
+            <button data-action="prev" class="plain"><svg class="icon" aria-hidden="true"><use href="#i-prevEvent"/></svg><span>上一事件</span></button>
+            <button data-action="play" class="primary" aria-pressed="false">
+              <svg class="icon off" aria-hidden="true"><use href="#i-play"/></svg>
+              <svg class="icon on" aria-hidden="true"><use href="#i-pause"/></svg><span>播放</span>
+            </button>
+            <button data-action="next" class="plain"><svg class="icon" aria-hidden="true"><use href="#i-nextEvent"/></svg><span>下一事件</span></button>
+          </div>
+          <label class="picker">
+            <select id="speed" aria-label="播放倍率">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+            </select>
+            <svg class="icon down" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </label>
+          <button data-action="seek" class="plain" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>定位</span></button>
+          <div id="caption"></div>
+          <button data-action="mute" class="plain" aria-pressed="true">
+            <svg class="icon off" aria-hidden="true"><use href="#i-sound"/></svg>
+            <svg class="icon on" aria-hidden="true"><use href="#i-mute"/></svg><span>静音</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+  <section id="blocked" class="stack" tabindex="-1" aria-label="回放不可用" hidden></section>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <div class="dialog-head">
+      <h2 id="dialogTitle" tabindex="-1"></h2>
+      <button data-action="close" class="plain" aria-label="关闭" title="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="dialogBody"></div>
+  </dialog>
+  <div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript>本地回放需要浏览器启用 JavaScript。</noscript>
+</body>
+</html>

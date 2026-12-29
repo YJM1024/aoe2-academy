@@ -1,0 +1,361 @@
+{
+  "edition": "008-r1/C",
+  "scope": "离线设计核卷。fg、frozen、sg 各从空客户端独立开始。in 和 out 是请求与回执，push 为订阅通知。每个 branches 例单独恢复到 after 的现场。入口和测试条件仅供核验，禁止把整卷下发给观看端。",
+  "inputs": {
+    "fg": "M03 核卷行在当前查询中签发 rowKey 和父页 returnKey，给出已选曲线点及原页状态。另授 all 及计划、行动和结算。短键仅定位 cases.json 的教学记录。",
+    "frozen": "M03 另一次获准教学入口只开放 U 至受理组。冻结范围由入口签发方约束。越界前缀是测试者刻意输入的数字。",
+    "sg": "文件选择器交付独立状态包，经导入方查验后得到 fileKey。只获 U 的赛后回放许可。供方依据为 world.json。"
+  },
+  "fg": [
+    {
+      "in": {
+        "request":"f01","epoch":1,"action":"discover","versions":["1.0"],
+        "entry":{
+          "from":"M03","to":"M04","rowKey":"curve8","returnKey":"back3",
+          "origin":{"queryKey":"q3","tab":"操作协作","window":[1512000,1590000],"seats":["A","B"],"pageStart":"first","row":"curve8","seat":"A","column":"到场","focus":"curve8.arrive"},
+          "at_ms":1582000,"prefix":1,"event":"arrive"
+        }
+      },
+      "out": {
+        "request":"f01","epoch":1,"status":"ok","version":"1.0","offer":"of1","observers":["all"],
+        "material":{"match":"FG-01","facts":"F1","build":"G1","rules":"G1","source":"ferry","revision":1,"map":"ferry-relations"},
+        "capabilities":{"events":"full","scene":"partial","camera":"partial","stats":"partial","continuous":"unsupported","coordinates":"unsupported","originalMedia":"unsupported"},
+        "limits":{"events":"仅指获准摘录中的事件能逐组查阅，未穷尽全局事件。","scene":"仅区域关系","camera":"区域双镜","stats":"仅有证据的时差"}
+      }
+    },
+    {
+      "in": {"request":"f02","epoch":1,"action":"open","offer":"of1","observer":"all"},
+      "out": {
+        "request":"f02","epoch":1,"status":"ok","viewKey":"vf","snapshot":"p1","returnKey":"back3",
+        "observer":"all","cutoff_ms":1680000,"cutoff_prefix":2,"tracks":["brief","intel","action","opponent","world","result"],
+        "actions":["seek","select","camera","stats","navigate","return","close"],
+        "at_ms":1582000,"prefix":1,"event":"arrive","track":"action","root":"m1","group":"reserve","stage":"completed","where":"东门内侧","proof":["E08"],
+        "prev":{"at_ms":1570000,"prefix":1,"event":"breach"},"next":{"at_ms":1590000,"prefix":1,"event":"release"},
+        "related":[{"at_ms":1540000,"prefix":1,"event":"order","root":"m1"}],
+        "scene":{"kind":"relations","label":"路线示意 · 非实测位置","nodes":{"W":"西坡","F":"渡口","S":"南外路","G":"东门","I":"内侧"},"routes":{"short":["W","F","G"],"outer":["W","S","G"]}},
+        "cameraSlots":["A","B"],"cameras":[{"slot":"A","node":"W","zoom":1}],"selection":[],
+        "metrics":["actual_ms","late_goal_ms","late_breach_ms"],"targets":["M05"],"window":[1512000,1590000],"missing":["位置与朝向","库存和生产队列","声画原轨"]
+      }
+    },
+    {
+      "in": {
+        "request":"f03","epoch":1,"action":"camera","viewKey":"vf","snapshot":"p1",
+        "cameras":[{"slot":"A","node":"W","zoom":1},{"slot":"B","node":"F","zoom":1}]
+      },
+      "out": {
+        "request":"f03","epoch":1,"status":"ok","viewKey":"vf","snapshot":"p2","at_ms":1582000,"prefix":1,"event":"arrive",
+        "cameras":[{"slot":"A","node":"W","zoom":1},{"slot":"B","node":"F","zoom":1}]
+      }
+    },
+    {
+      "in": {"request":"f04","epoch":1,"action":"select","viewKey":"vf","snapshot":"p2","selection":[{"root":"m1","group":"reserve"}]},
+      "out": {
+        "request":"f04","epoch":1,"status":"ok","viewKey":"vf","snapshot":"p3","at_ms":1582000,"prefix":1,"event":"arrive",
+        "selection":[{"root":"m1","group":"reserve"}],"members":["a9","a10","a11","a12"],"proof":["E08"]
+      }
+    },
+    {
+      "in": {"request":"f05","epoch":1,"action":"seek","viewKey":"vf","snapshot":"p3","at_ms":1540000,"prefix":1,"event":"order"},
+      "out": {
+        "request":"f05","epoch":1,"status":"ok","viewKey":"vf","snapshot":"p4","at_ms":1540000,"prefix":1,"event":"order",
+        "root":"m1","stage":"command","route":"outer","proof":["E08"],"selection":[{"root":"m1","group":"reserve"}],
+        "prev":{"at_ms":1536000,"prefix":1,"event":"confirm"},"next":{"at_ms":1540000,"prefix":2,"event":"accept"}
+      }
+    },
+    {
+      "in": {"request":"f06","epoch":1,"action":"seek","viewKey":"vf","snapshot":"p4","at_ms":1540000,"prefix":2,"event":"accept"},
+      "out": {
+        "request":"f06","epoch":1,"status":"ok","viewKey":"vf","snapshot":"p5","at_ms":1540000,"prefix":2,"event":"accept",
+        "root":"m1","stage":"accepted","proof":["E08"],"selection":[{"root":"m1","group":"reserve"}],
+        "prev":{"at_ms":1540000,"prefix":1,"event":"order"},"next":{"at_ms":1540000,"prefix":3,"event":"start"}
+      }
+    },
+    {
+      "in": {"request":"f07","epoch":1,"action":"seek","viewKey":"vf","snapshot":"p5","at_ms":1540000,"prefix":3,"event":"start"},
+      "out": {
+        "request":"f07","epoch":1,"status":"ok","viewKey":"vf","snapshot":"p6","at_ms":1540000,"prefix":3,"event":"start",
+        "root":"m1","stage":"started","proof":["E08"],"selection":[{"root":"m1","group":"reserve"}],
+        "prev":{"at_ms":1540000,"prefix":2,"event":"accept"},"next":{"at_ms":1550000,"prefix":1,"event":"pressure"}
+      }
+    },
+    {
+      "in": {"request":"f08","epoch":1,"action":"seek","viewKey":"vf","snapshot":"p6","at_ms":1582000,"prefix":1,"event":"arrive"},
+      "out": {
+        "request":"f08","epoch":1,"status":"ok","viewKey":"vf","snapshot":"p7","at_ms":1582000,"prefix":1,"event":"arrive",
+        "root":"m1","group":"reserve","stage":"completed","where":"东门内侧","proof":["E08"],"selection":[{"root":"m1","group":"reserve"}],
+        "cameras":[{"slot":"A","node":"W","zoom":1},{"slot":"B","node":"F","zoom":1}],
+        "prev":{"at_ms":1570000,"prefix":1,"event":"breach"},"next":{"at_ms":1590000,"prefix":1,"event":"release"}
+      }
+    },
+    {
+      "in": {"request":"f09","epoch":1,"action":"stats","viewKey":"vf","snapshot":"p7","root":"m1","metrics":["actual_ms","late_goal_ms","late_breach_ms"]},
+      "out": {
+        "request":"f09","epoch":1,"status":"ok","viewKey":"vf","snapshot":"p7","at_ms":1582000,"prefix":1,"event":"arrive",
+        "nature":"计算","unit":"ms","direction":"到场减参照","root":"m1",
+        "metrics":[
+          {"name":"actual_ms","value":42000,"reference":{"event":"start","at_ms":1540000,"prefix":3},"proof":["E08"]},
+          {"name":"late_goal_ms","value":22000,"reference":{"event":"plan","at_ms":1488000,"prefix":1,"due_ms":1560000,"allow_equal":true},"proof":["E08","E06.a"]},
+          {"name":"late_breach_ms","value":12000,"reference":{"event":"breach","at_ms":1570000,"prefix":1},"proof":["E08","E09"]}
+        ]
+      }
+    },
+    {
+      "in": {"request":"f10","epoch":2,"action":"navigate","viewKey":"vf","snapshot":"p7","from":"M04","to":"M05","event":"arrive","metric":"late_goal_ms","tab":"证据","focus":"计划交接 · 晚 22 秒"},
+      "out": {
+        "request":"f10","epoch":2,"status":"ok","viewKey":"v5","snapshot":"n1","returnKey":"back4","to":"M05",
+        "anchor":{"match":"FG-01","facts":"F1","observer":"all","at_ms":1582000,"prefix":1,"event":"arrive","metric":"late_goal_ms","proof":["E08","E06.a"]},
+        "actions":["return"]
+      }
+    },
+    {
+      "in": {"request":"f11","epoch":3,"action":"return","viewKey":"v5","snapshot":"n1","from":"M05","to":"M04","returnKey":"back4"},
+      "out": {
+        "request":"f11","epoch":3,"status":"ok","viewKey":"vf2","snapshot":"r1","to":"M04","returnKey":"back3",
+        "material":{"match":"FG-01","facts":"F1","build":"G1","rules":"G1","source":"ferry","revision":1,"map":"ferry-relations"},
+        "observer":"all","cutoff_ms":1680000,"cutoff_prefix":2,"tracks":["brief","intel","action","opponent","world","result"],
+        "actions":["seek","select","camera","stats","navigate","return","close"],
+        "at_ms":1582000,"prefix":1,"event":"arrive","track":"action","root":"m1","group":"reserve","stage":"completed","where":"东门内侧","proof":["E08"],
+        "members":["a9","a10","a11","a12"],
+        "prev":{"at_ms":1570000,"prefix":1,"event":"breach"},"next":{"at_ms":1590000,"prefix":1,"event":"release"},
+        "scene":{"kind":"relations","label":"路线示意 · 非实测位置","nodes":{"W":"西坡","F":"渡口","S":"南外路","G":"东门","I":"内侧"},"routes":{"short":["W","F","G"],"outer":["W","S","G"]}},
+        "related":[{"at_ms":1540000,"prefix":1,"event":"order","root":"m1"}],
+        "targets":["M05"],"cameraSlots":["A","B"],"missing":["位置与朝向","库存和生产队列","声画原轨"],
+        "selection":[{"root":"m1","group":"reserve"}],"cameras":[{"slot":"A","node":"W","zoom":1},{"slot":"B","node":"F","zoom":1}],
+        "metrics":["actual_ms","late_goal_ms","late_breach_ms"],
+        "focusedMetric":{"name":"late_goal_ms","value":22000,"unit":"ms","nature":"计算","reference":{"event":"plan","at_ms":1488000,"prefix":1,"due_ms":1560000,"allow_equal":true},"proof":["E08","E06.a"]},
+        "tab":"证据","focus":"计划交接 · 晚 22 秒","window":[1512000,1590000]
+      }
+    },
+    {
+      "in": {"request":"f12","epoch":4,"action":"return","viewKey":"vf2","snapshot":"r1","from":"M04","to":"M03","returnKey":"back3"},
+      "out": {
+        "request":"f12","epoch":4,"status":"ok","to":"M03",
+        "origin":{"queryKey":"q3","tab":"操作协作","window":[1512000,1590000],"seats":["A","B"],"pageStart":"first","row":"curve8","seat":"A","column":"到场","focus":"curve8.arrive"},
+        "anchor":{"match":"FG-01","facts":"F1","observer":"all","at_ms":1582000,"prefix":1,"event":"arrive"}
+      }
+    }
+  ],
+  "frozen": [
+    {
+      "in": {"request":"u01","epoch":1,"action":"discover","versions":["1.0"],"entry":{"from":"M03","to":"M04","rowKey":"lesson6","returnKey":"back6","at_ms":1540000,"prefix":1}},
+      "out": {
+        "request":"u01","epoch":1,"status":"ok","version":"1.0","offer":"of2","observers":["U"],
+        "material":{"match":"FG-01","facts":"F1","build":"G1","rules":"G1","source":"ferry","revision":1,"map":"ferry-relations"},
+        "capabilities":{"events":"partial","scene":"partial","continuous":"unsupported"},
+        "limits":{"events":"仅获准的 U 教学前缀","scene":"仅区域关系"}
+      }
+    },
+    {
+      "in": {"request":"u02","epoch":1,"action":"open","offer":"of2","observer":"U"},
+      "out": {
+        "request":"u02","epoch":1,"status":"ok","viewKey":"vu","snapshot":"u1","returnKey":"back6",
+        "observer":"U","tracks":["brief","intel","action"],"cutoff_ms":1540000,"cutoff_prefix":2,"actions":["seek","return","close"],
+        "at_ms":1540000,"prefix":1,"event":"order","root":"m1","stage":"command","proof":["E08"],
+        "prev":{"at_ms":1536000,"prefix":1,"event":"confirm"},"next":{"at_ms":1540000,"prefix":2,"event":"accept"}
+      }
+    },
+    {
+      "in": {"request":"u03","epoch":1,"action":"seek","viewKey":"vu","snapshot":"u1","at_ms":1540000,"prefix":3},
+      "out": {"request":"u03","epoch":1,"status":"outside","viewKey":"vu","snapshot":"u1","retry":{"at_ms":1540000,"prefix":2}}
+    },
+    {
+      "in": {"request":"u04","epoch":1,"action":"seek","viewKey":"vu","snapshot":"u1","at_ms":1540000,"prefix":2},
+      "out": {
+        "request":"u04","epoch":1,"status":"ok","viewKey":"vu","snapshot":"u2","at_ms":1540000,"prefix":2,"event":"accept",
+        "root":"m1","stage":"accepted","proof":["E08"],"prev":{"at_ms":1540000,"prefix":1,"event":"order"},"next":null
+      }
+    }
+  ],
+  "sg": [
+    {
+      "in": {"request":"s01","epoch":1,"action":"discover","versions":["1.0"],"entry":{"to":"M04","fileKey":"file8","at_ms":0,"prefix":0}},
+      "out": {
+        "request":"s01","epoch":1,"status":"ok","version":"1.0","offer":"os1","observers":["U"],
+        "material":{"match":"SG-02","facts":"S1","build":"demo-1","rules":"D1","source":"studio","revision":1,"map":"marsh"},
+        "capabilities":{"events":"full","scene":"full","camera":"full","stats":"partial","continuous":"partial","media":"partial","devicePerformance":"unverified"},
+        "limits":{"events":"仅可读段内 U 获准的事件组","scene":"U 视野和允许的末见","camera":"独立自由双镜","stats":"仅可证的本方读数","continuous":"分段播放","media":"获准的提示与字幕","devicePerformance":"待真机验证"},
+        "complete_half_open_ms":[[0,4000],[5000,6000]],"gap_half_open_ms":[[4000,5000]],"terminal_ms":6000
+      }
+    },
+    {
+      "in": {"request":"s02","epoch":1,"action":"open","offer":"os1","observer":"U"},
+      "out": {
+        "request":"s02","epoch":1,"status":"ok","viewKey":"vs","snapshot":"d1","observer":"U","cutoff_ms":6000,"cutoff_prefix":0,
+        "tracks":["objects","players","views","events","signals","media"],"actions":["seek","select","camera","stats","subscribe","unsubscribe","play","pause","close"],
+        "rates":[0.5,1,2],"cameraSlots":["A","B"],"anchors":[{"at_ms":1000,"prefix":1,"kind":"move"},{"at_ms":2100,"prefix":2,"kind":"accept"}],
+        "channels":["clock","scene","selection","media"],"at_ms":0,"prefix":0,"prev":null,"next":{"at_ms":400,"prefix":1},
+        "scene":{
+          "kind":"grid","width":12,"height":8,"visible_x":[0,6],"explored_x":[0,7],
+          "objects":{
+            "1#1":{"owner":"A","kind":"worker","xy":[2.5,3.5]},
+            "2#1":{"owner":"A","kind":"workshop","xy":[2.5,2.5],"progress_pct":25},
+            "7#1":{"owner":"B","kind":"scout","xy":[4.5,3.5],"heading_deg":90,"hp":12,"action":{"kind":"move"}}
+          }
+        },
+        "selection":[],"cameras":[{"slot":"A","xy":[4.5,3.5],"zoom":1,"follow":null}],"playing":false
+      }
+    },
+    {
+      "in": {"request":"s03","epoch":1,"action":"seek","viewKey":"vs","snapshot":"d1","at_ms":1000},
+      "out": {
+        "request":"s03","epoch":1,"status":"ok","viewKey":"vs","snapshot":"d2","at_ms":1000,"prefix":1,
+        "prev":{"at_ms":900,"prefix":1},"next":{"at_ms":1450,"prefix":1},"media":[],"playing":false,"caption":"斥候在浅滩踏水",
+        "scene":{"objects":{
+          "1#1":{"owner":"A","kind":"worker","xy":[2.5,3.5]},
+          "2#1":{"owner":"A","kind":"workshop","xy":[2.5,2.5],"progress_pct":75},
+          "7#1":{"owner":"B","kind":"scout","xy":[5.5,3.5],"heading_deg":90,"hp":12,"action":{"kind":"move"}}
+        }}
+      }
+    },
+    {
+      "in": {"request":"s04","epoch":1,"action":"select","viewKey":"vs","snapshot":"d2","selection":[{"object":"7#1"}]},
+      "out": {"request":"s04","epoch":1,"status":"ok","viewKey":"vs","snapshot":"d3","at_ms":1000,"prefix":1,"selection":[{"object":"7#1"}]}
+    },
+    {
+      "in": {
+        "request":"s05","epoch":1,"action":"camera","viewKey":"vs","snapshot":"d3",
+        "cameras":[{"slot":"A","xy":[5.5,3.5],"zoom":1,"follow":"7#1"},{"slot":"B","xy":[2.5,2.5],"zoom":1,"follow":null}]
+      },
+      "out": {
+        "request":"s05","epoch":1,"status":"ok","viewKey":"vs","snapshot":"d4","at_ms":1000,"prefix":1,
+        "cameras":[{"slot":"A","xy":[5.5,3.5],"zoom":1,"follow":"7#1"},{"slot":"B","xy":[2.5,2.5],"zoom":1,"follow":null}]
+      }
+    },
+    {
+      "in": {"request":"s06","epoch":1,"action":"subscribe","viewKey":"vs","snapshot":"d4","channels":["clock","scene","selection","media"]},
+      "out": {"request":"s06","epoch":1,"status":"ok","viewKey":"vs","snapshot":"d4","subscription":"subU","channels":["clock","scene","selection","media"],"seq":0}
+    },
+    {
+      "in": {"request":"s07","epoch":1,"action":"play","viewKey":"vs","snapshot":"d4","rate":1},
+      "out": {"request":"s07","epoch":1,"status":"ok","viewKey":"vs","snapshot":"d5","at_ms":1000,"prefix":1,"playing":true,"rate":1}
+    },
+    {
+      "push": {
+        "request":"s06","epoch":1,"status":"ok","viewKey":"vs","subscription":"subU","seq":1,"base":"d5","snapshot":"d6",
+        "at_ms":1450,"prefix":1,"playing":true,"selection":[{"object":"7#1"}],
+        "cameras":[{"slot":"A","xy":[5.5,3.5],"zoom":1,"follow":"7#1"},{"slot":"B","xy":[2.5,2.5],"zoom":1,"follow":null}],
+        "scene":{"objects":{
+          "1#1":{"owner":"A","kind":"worker","xy":[2.5,3.5],"action":{"kind":"idle"}},
+          "2#1":{"owner":"A","kind":"workshop","xy":[2.5,2.5],"progress_pct":100,"action":{"kind":"idle"}},
+          "7#1":{"owner":"B","kind":"scout","xy":[5.5,3.5],"heading_deg":90,"hp":12,"action":{"kind":"move"}}
+        }},
+        "media":[{"cue":"hammer","caption":"工坊完工"}]
+      }
+    },
+    {
+      "push": {
+        "request":"s06","epoch":1,"status":"ok","viewKey":"vs","subscription":"subU","seq":2,"base":"d6","snapshot":"d7",
+        "at_ms":1500,"prefix":1,"playing":true,"signals":[{"kind":"lost","subject":"7#1"}],"selection":[],"media":[],
+        "cameras":[{"slot":"A","xy":[5.5,3.5],"zoom":1,"follow":null},{"slot":"B","xy":[2.5,2.5],"zoom":1,"follow":null}],
+        "scene":{
+          "objects":{
+            "1#1":{"owner":"A","kind":"worker","xy":[2.5,3.5],"action":{"kind":"idle"}},
+            "2#1":{"owner":"A","kind":"workshop","xy":[2.5,2.5],"progress_pct":100,"action":{"kind":"idle"}}
+          },
+          "last_seen":{"7#1":{"at_ms":1000,"prefix":1,"owner":"B","kind":"scout","xy":[5.5,3.5],"heading_deg":90,"hp":12,"action":{"kind":"move"}}}
+        }
+      }
+    },
+    {
+      "in": {"request":"s08","epoch":1,"action":"seek","viewKey":"vs","snapshot":"d7","at_ms":2100,"prefix":2},
+      "out": {
+        "request":"s08","epoch":1,"status":"ok","viewKey":"vs","snapshot":"d8","at_ms":2100,"prefix":2,
+        "stopped":["subU"],"playing":false,"selection":[],"media":[],"prev":{"at_ms":2100,"prefix":1},"next":{"at_ms":2100,"prefix":3},
+        "scene":{"objects":{
+          "1#1":{"owner":"A","kind":"worker","xy":[2.5,3.5]},
+          "2#1":{"owner":"A","kind":"workshop","xy":[2.5,2.5],"order":{"id":"cart-1","state":"accepted","item":"cart"},"queue":[{"id":"cart-1","item":"cart","state":"waiting","progress_pct":0}]}
+        }},
+        "players":{"A":{"resources":{"wood":90,"food":0}}}
+      }
+    },
+    {
+      "in": {"request":"s09","epoch":1,"action":"select","viewKey":"vs","snapshot":"d8","selection":[{"object":"2#1"}]},
+      "out": {
+        "request":"s09","epoch":1,"status":"ok","viewKey":"vs","snapshot":"d9","at_ms":2100,"prefix":2,
+        "selection":[{"object":"2#1"}],"metrics":["wood","queue"]
+      }
+    },
+    {
+      "in": {"request":"s10","epoch":1,"action":"stats","viewKey":"vs","snapshot":"d9","object":"2#1","metrics":["wood","queue"]},
+      "out": {
+        "request":"s10","epoch":1,"status":"ok","viewKey":"vs","snapshot":"d9","at_ms":2100,"prefix":2,"nature":"合成观测",
+        "metrics":[
+          {"name":"wood","subject":"A","value":90,"unit":"木","proof":["players.A.resources.wood"]},
+          {"name":"queue","subject":"2#1","value":[{"id":"cart-1","item":"cart","state":"waiting","progress_pct":0}],"proof":["objects.2#1.queue"]}
+        ]
+      }
+    },
+    {
+      "in": {"request":"s11","epoch":1,"action":"seek","viewKey":"vs","snapshot":"d9","at_ms":4000},
+      "out": {
+        "request":"s11","epoch":1,"status":"gap","viewKey":"vs","snapshot":"d10","at_ms":4000,
+        "scene":{"status":"unknown"},"selection":[],"media":[],"playing":false,"retry":{"at_ms":5000,"prefix":0}
+      }
+    },
+    {
+      "in": {"request":"s12","epoch":1,"action":"seek","viewKey":"vs","snapshot":"d10","at_ms":5000,"prefix":0},
+      "out": {
+        "request":"s12","epoch":1,"status":"ok","viewKey":"vs","snapshot":"d11","at_ms":5000,"prefix":0,
+        "playing":false,"selection":[],"media":[],"cameras":[{"slot":"A","xy":[5.5,3.5],"zoom":1,"follow":null},{"slot":"B","xy":[2.5,2.5],"zoom":1,"follow":null}],
+        "scene":{"objects":{
+          "1#1":{"owner":"A","kind":"worker","xy":[2.5,3.5]},
+          "2#1":{"owner":"A","kind":"workshop","xy":[2.5,2.5],"queue":[]},
+          "7#2":{"owner":"B","kind":"scout","xy":[4.5,3.5],"heading_deg":270,"hp":12,"action":{"kind":"idle"}}
+        },"last_seen":{}}
+      }
+    },
+    {
+      "in": {"request":"s13","epoch":1,"action":"close","viewKey":"vs","snapshot":"d11"},
+      "out": {"request":"s13","epoch":1,"status":"closed"}
+    }
+  ],
+  "branches": [
+    {
+      "after":"f10","given":"F14。仍有权核本局且发现入口已换 F2，未选择历史版。",
+      "in": {"request":"b01","epoch":3,"action":"return","viewKey":"v5","snapshot":"n1","from":"M05","to":"M04","returnKey":"back4"},
+      "out": {"request":"b01","epoch":3,"status":"revisionMismatch","actions":["discover"]},
+      "expect":"不恢复旧画面、镜头、选区、统计或标注。由获准入口重选版本和锚。"
+    },
+    {
+      "after":"f10","given":"返回前已撤权，即使同时发现新修订也不披露。",
+      "in": {"request":"b02","epoch":3,"action":"return","viewKey":"v5","snapshot":"n1","from":"M05","to":"M04","returnKey":"back4"},
+      "out": {"request":"b02","epoch":3,"status":"unavailable"},
+      "expect":"抹去旧内容、各层返回态和辅助文字。重新核权前不恢复。"
+    },
+    {
+      "after":"f04","given":"用户在关系图要求实测坐标镜头。",
+      "in": {"request":"b03","epoch":1,"action":"camera","viewKey":"vf","snapshot":"p3","cameras":[{"slot":"A","xy":[1,1],"zoom":1}]},
+      "out": {"request":"b03","epoch":1,"status":"unsupported","viewKey":"vf","snapshot":"p3"},
+      "expect":"不把格坐标投到关系图。保持 W、F 两镜，可改用区域。"
+    },
+    {
+      "after":"f07","given":"迟发的旧读取仍带受理时的基准。",
+      "in": {"request":"b04","epoch":1,"action":"stats","viewKey":"vf","snapshot":"p5","root":"m1","metrics":["actual_ms"]},
+      "out": {"request":"b04","epoch":1,"status":"stale"},
+      "expect":"不覆盖实启。仍有权且仍需要时在最新合法快照重新请求。"
+    },
+    {
+      "after":"s08","given":"传递层再次投递已经停订的原通知。",
+      "replay":{"subscription":"subU","seq":1},
+      "expect":"按原通知整包拒收。新快照 d8 不变。工坊完工音不重放，旧斥候不恢复。"
+    },
+    {
+      "after":"s12","given":"重新打开新段后用早先选择过的旧代申请选中。",
+      "in": {"request":"b05","epoch":1,"action":"select","viewKey":"vs","snapshot":"d11","selection":[{"object":"7#1"}]},
+      "out": {"request":"b05","epoch":1,"status":"unavailable","disposition":"keep","viewKey":"vs","snapshot":"d11"},
+      "expect":"可信方重验当前视图有效。只拒绝本次选择，保留 d11 原清单和原选区，不提示旧代是否在场，也不替换成新代。"
+    },
+    {
+      "after":"s12","given":"改为猜一个从未列出的对象标识。",
+      "in": {"request":"b06","epoch":1,"action":"select","viewKey":"vs","snapshot":"d11","selection":[{"object":"99#1"}]},
+      "out": {"request":"b06","epoch":1,"status":"unavailable","disposition":"keep","viewKey":"vs","snapshot":"d11"},
+      "expect":"除请求关联号外与 b05 的回执完全相同。"
+    },
+    {
+      "after":"s12","given":"同 b05 的选择到达前整域已失权，客户端尚未收到撤权通知。无法确认整域资格时作相同处置。",
+      "in": {"request":"b07","epoch":1,"action":"select","viewKey":"vs","snapshot":"d11","selection":[{"object":"7#1"}]},
+      "out": {"request":"b07","epoch":1,"status":"unavailable"},
+      "expect":"只有请求关联和通用不可用。立即清空整个旧域及返回预览，不能保留 d11、对象清单或选区。无须等待单独的撤权通知。"
+    }
+  ]
+}

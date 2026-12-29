@@ -1,0 +1,149 @@
+{
+  "edition":"008-r1/G",
+  "scope":"离线核验用合成样例。目录是六个注册请求。ar 为另授权的宿主链。samples 各从 after 独立开始，只有 send 给所指插件，reply 是它的完整回传。branches 各只改一项。不得把核验卷交给插件或受限观看端。",
+  "catalogSource":{"publisher":"008 合成示例","names":{"route":"路线","detail":"选中对象生命值","marks":"事件阶段","delta":"交接差","pick":"选此项","step":"下一事件"}},
+  "catalog":[
+    {"id":"route","revision":1,"protocol":["1.0"],"kind":"space","purpose":"查路线条件","slot":"map.routes","required":["paths","terms"],"optional":["notice"],"emit":["routeNotes"]},
+    {"id":"detail","revision":1,"protocol":["1.0"],"kind":"object","purpose":"核现见选中对象的生命值","slot":"inspector.hp","required":["selectedHP"],"optional":[],"emit":["hpRow"]},
+    {"id":"marks","revision":1,"protocol":["1.0"],"kind":"timeline","purpose":"标出本刻记录阶段","slot":"time.phase","required":["phase"],"optional":[],"emit":["phaseMark"]},
+    {"id":"delta","revision":1,"protocol":["1.0"],"kind":"panel","purpose":"查到场相对交接的差值","slot":"panel.goal","required":["goalDelta"],"optional":[],"emit":["differenceRow"]},
+    {"id":"pick","revision":1,"protocol":["1.0"],"kind":"input","purpose":"选择聚焦的现见项","slot":"list.choose","required":["choose"],"optional":[],"emit":["selectOnce"]},
+    {"id":"step","revision":1,"protocol":["1.0"],"kind":"control","purpose":"前往下一获准事件","slot":"transport.advance","required":["advance"],"optional":[],"emit":["seekOnce"]}
+  ],
+  "source":"与 f01 不同，导入方签发 fileRoute 与获准到场锚 [1582000,1,arrive]，核准 FG-01 赛后 all 与 U 各自的证据，另授计划、条件表、行动和 all 世界连续记录。此入口只开列明的指标和动作。用户从材料选到场事件，建立双镜并选编队。短证据名在本观察域解析到 cases.json 行。routeEvidence 为本次获准的场景附项。",
+  "ar":[
+    {
+      "in":{"request":"r01","epoch":1,"action":"discover","versions":["1.0"],"entry":{"fileKey":"fileRoute","to":"M04","at_ms":1582000,"prefix":1,"event":"arrive"}},
+      "out":{"request":"r01","epoch":1,"status":"ok","version":"1.0","offer":"ro1","observers":["all","U"],"material":{"match":"FG-01","facts":"F1","build":"G1","rules":"G1","source":"ferry","revision":1,"map":"ferry-relations"},"capabilities":{"events":"partial","scene":"partial","camera":"partial","stats":"partial"},"limits":{"events":"获准摘录","scene":"关系与有据路线条件","camera":"区域双镜","stats":"交接差"}}
+    },
+    {
+      "in":{"request":"r02","epoch":1,"action":"open","offer":"ro1","observer":"all"},
+      "out":{"request":"r02","epoch":1,"status":"ok","viewKey":"va","snapshot":"a1","observer":"all","tracks":["brief","intel","action","world"],"actions":["seek","select","camera","stats","navigate","close"],"targets":["M05"],"at_ms":1582000,"prefix":1,"event":"arrive","root":"m1","group":"reserve","proof":["E08"],"metrics":["late_goal_ms"],"cameraSlots":["A","B"],"cameras":[{"slot":"A","node":"W","zoom":1}],"selection":[],
+        "scene":{"kind":"relations","label":"路线示意 · 非实测位置","nodes":{"W":"西坡","F":"渡口","S":"南外路","G":"东门","I":"内侧"},"routes":{"short":["W","F","G"],"outer":["W","S","G"]}},
+        "routeEvidence":{
+          "terms":{"at_ms":1512000,"prefix":1,"event":"route","short_u":36,"outer_u":84,"speed_u_s":2,"prep_ms":0,"short_requires_clear":true,"outer_guaranteed_to_due":true,"proof":["E06.b + layout.G1"]},
+          "limit":{"at_ms":1488000,"prefix":1,"event":"plan","due_ms":1560000,"proof":["E06.a"]},
+          "notice":{"kind":"continuousBlock","zone":"F","at_ms":1534000,"prefix":1,"event":"block","through":[1582000,1],"proof":["E07"]}
+        }
+      }
+    },
+    {
+      "in":{"request":"r03","epoch":1,"action":"camera","viewKey":"va","snapshot":"a1","cameras":[{"slot":"A","node":"W","zoom":1},{"slot":"B","node":"F","zoom":1}]},
+      "out":{"request":"r03","epoch":1,"status":"ok","viewKey":"va","snapshot":"a2","at_ms":1582000,"prefix":1,"event":"arrive","cameras":[{"slot":"A","node":"W","zoom":1},{"slot":"B","node":"F","zoom":1}]}
+    },
+    {
+      "in":{"request":"r04","epoch":1,"action":"select","viewKey":"va","snapshot":"a2","selection":[{"root":"m1","group":"reserve"}]},
+      "out":{"request":"r04","epoch":1,"status":"ok","viewKey":"va","snapshot":"a3","at_ms":1582000,"prefix":1,"event":"arrive","selection":[{"root":"m1","group":"reserve"}],"proof":["E08"]}
+    },
+    {
+      "in":{"request":"r05","epoch":1,"action":"stats","viewKey":"va","snapshot":"a3","root":"m1","metrics":["late_goal_ms"]},
+      "out":{"request":"r05","epoch":1,"status":"ok","viewKey":"va","snapshot":"a3","at_ms":1582000,"prefix":1,"event":"arrive","root":"m1","nature":"计算","unit":"ms","direction":"到场减参照","metrics":[{"name":"late_goal_ms","value":22000,"reference":{"event":"plan","at_ms":1488000,"prefix":1,"due_ms":1560000,"allow_equal":true},"proof":["E08","E06.a"]}]}
+    },
+    {
+      "in":{"request":"r06","epoch":2,"action":"navigate","viewKey":"va","snapshot":"a3","from":"M04","to":"M05","event":"arrive","metric":"late_goal_ms","tab":"证据","focus":"计划交接 · 晚 22 秒"},
+      "out":{"request":"r06","epoch":2,"status":"ok","viewKey":"vm","snapshot":"m0","to":"M05","returnKey":"bk","actions":["return"],"anchor":{"match":"FG-01","facts":"F1","observer":"all","at_ms":1582000,"prefix":1,"event":"arrive","metric":"late_goal_ms","proof":["E08","E06.a"]}}
+    },
+    {
+      "in":{"request":"r07","epoch":3,"action":"return","viewKey":"vm","snapshot":"m0","from":"M05","to":"M04","returnKey":"bk"},
+      "out":{"request":"r07","epoch":3,"status":"ok","viewKey":"va2","snapshot":"a4","to":"M04","observer":"all","material":{"match":"FG-01","facts":"F1","build":"G1","rules":"G1","source":"ferry","revision":1,"map":"ferry-relations"},"tracks":["brief","intel","action","world"],"actions":["seek","select","camera","stats","navigate","close"],"targets":["M05"],"at_ms":1582000,"prefix":1,"event":"arrive","root":"m1","group":"reserve","proof":["E08"],"cameraSlots":["A","B"],"cameras":[{"slot":"A","node":"W","zoom":1},{"slot":"B","node":"F","zoom":1}],"selection":[{"root":"m1","group":"reserve"}],"metrics":["late_goal_ms"],"tab":"证据","focus":"计划交接 · 晚 22 秒","focusedMetric":{"name":"late_goal_ms","value":22000,"unit":"ms","nature":"计算","reference":{"event":"plan","at_ms":1488000,"prefix":1,"due_ms":1560000,"allow_equal":true},"proof":["E08","E06.a"]},
+        "scene":{"kind":"relations","label":"路线示意 · 非实测位置","nodes":{"W":"西坡","F":"渡口","S":"南外路","G":"东门","I":"内侧"},"routes":{"short":["W","F","G"],"outer":["W","S","G"]}},
+        "routeEvidence":{
+          "terms":{"at_ms":1512000,"prefix":1,"event":"route","short_u":36,"outer_u":84,"speed_u_s":2,"prep_ms":0,"short_requires_clear":true,"outer_guaranteed_to_due":true,"proof":["E06.b + layout.G1"]},
+          "limit":{"at_ms":1488000,"prefix":1,"event":"plan","due_ms":1560000,"proof":["E06.a"]},
+          "notice":{"kind":"continuousBlock","zone":"F","at_ms":1534000,"prefix":1,"event":"block","through":[1582000,1],"proof":["E07"]}
+        }
+      }
+    },
+    {
+      "in":{"request":"r08","epoch":4,"action":"discover","versions":["1.0"],"entry":{"fileKey":"fileRoute","to":"M04","resume":{"viewKey":"va2","snapshot":"a4"}}},
+      "out":{"request":"r08","epoch":4,"status":"ok","version":"1.0","offer":"ro2","observers":["all","U"],"material":{"match":"FG-01","facts":"F1","build":"G1","rules":"G1","source":"ferry","revision":1,"map":"ferry-relations"},"capabilities":{"events":"partial","scene":"partial","camera":"partial","stats":"partial"},"limits":{"events":"获准摘录","scene":"关系与有据路线条件","camera":"区域双镜","stats":"交接差"}}
+    },
+    {
+      "in":{"request":"r09","epoch":4,"action":"open","offer":"ro2","observer":"U"},
+      "out":{"request":"r09","epoch":4,"status":"ok","viewKey":"vu2","snapshot":"a5","observer":"U","tracks":["brief","intel","action"],"actions":["seek","select","camera","stats","close"],"at_ms":1582000,"prefix":1,"event":"arrive","root":"m1","group":"reserve","proof":["E08"],"cameraSlots":["A","B"],"cameras":[{"slot":"A","node":"W","zoom":1}],"selection":[],"metrics":["late_goal_ms"],
+        "scene":{"kind":"relations","label":"路线示意 · 非实测位置","nodes":{"W":"西坡","F":"渡口","S":"南外路","G":"东门","I":"内侧"},"routes":{"short":["W","F","G"],"outer":["W","S","G"]}},
+        "routeEvidence":{
+          "terms":{"at_ms":1512000,"prefix":1,"event":"route","short_u":36,"outer_u":84,"speed_u_s":2,"prep_ms":0,"short_requires_clear":true,"outer_guaranteed_to_due":true,"proof":["E06.b + layout.G1"]},
+          "limit":{"at_ms":1488000,"prefix":1,"event":"plan","due_ms":1560000,"proof":["E06.a"]},
+          "notice":{"kind":"received","zone":"F","at_ms":1536000,"prefix":1,"event":"confirm","proof":["E07"]}
+        }
+      }
+    },
+    {
+      "in":{"request":"r10","epoch":4,"action":"stats","viewKey":"vu2","snapshot":"a5","root":"m1","metrics":["late_goal_ms"]},
+      "out":{"request":"r10","epoch":4,"status":"ok","viewKey":"vu2","snapshot":"a5","at_ms":1582000,"prefix":1,"event":"arrive","root":"m1","nature":"计算","unit":"ms","direction":"到场减参照","metrics":[{"name":"late_goal_ms","value":22000,"reference":{"event":"plan","at_ms":1488000,"prefix":1,"due_ms":1560000,"allow_equal":true},"proof":["E08","E06.a"]}]}
+    }
+  ],
+  "samples":[
+    {
+      "id":"route","after":"r04","grant":["paths","terms","notice"],
+      "send":{"ticket":"ta","at":[1582000,1],"paths":["short","outer"],"terms":{"short_u":36,"outer_u":84,"speed_u_s":2,"prep_ms":0,"short_requires_clear":true,"outer_guaranteed_to_due":true,"due_ms":1560000,"ref":"c"},"notice":{"kind":"continuousBlock","zone":"F","at":[1534000,1],"ref":"n"}},
+      "reply":{"ticket":"ta","routeNotes":[{"path":"short","ms":18000,"condition":"clear","ref":"c"},{"path":"outer","ms":42000,"condition":"toDue","ref":"c"},{"zone":"F","style":"blocked","ref":"n"}]},
+      "host":"点外路查两行条件，另点到场与计划比较 r05，再选证据行 r06，按 bk 返回 r07。"
+    },
+    {
+      "id":"route","after":"r07","grant":["paths","terms","notice"],
+      "send":{"ticket":"tb","at":[1582000,1],"paths":["short","outer"],"terms":{"short_u":36,"outer_u":84,"speed_u_s":2,"prep_ms":0,"short_requires_clear":true,"outer_guaranteed_to_due":true,"due_ms":1560000,"ref":"c"},"notice":{"kind":"continuousBlock","zone":"F","at":[1534000,1],"ref":"n"}},
+      "reply":{"ticket":"tb","routeNotes":[{"path":"short","ms":18000,"condition":"clear","ref":"c"},{"path":"outer","ms":42000,"condition":"toDue","ref":"c"},{"zone":"F","style":"blocked","ref":"n"}]},
+      "host":"重验后新建实例，焦点仍在交接行。关图层，切 U，执行 r08、r09。"
+    },
+    {
+      "id":"route","after":"r09","grant":["paths","terms","notice"],
+      "send":{"ticket":"tc","at":[1582000,1],"paths":["short","outer"],"terms":{"short_u":36,"outer_u":84,"speed_u_s":2,"prep_ms":0,"short_requires_clear":true,"outer_guaranteed_to_due":true,"due_ms":1560000,"ref":"c"},"notice":{"kind":"received","zone":"F","at":[1536000,1],"ref":"n"}},
+      "reply":{"ticket":"tc","routeNotes":[{"path":"short","ms":18000,"condition":"clear","ref":"c"},{"path":"outer","ms":42000,"condition":"toDue","ref":"c"},{"zone":"F","style":"report","ref":"n"}]},
+      "host":"用户再开层。查依据只到 U 的 25:36 收报，重查差值走 r10。"
+    },
+    {
+      "id":"detail","after":"s04","grant":["selectedHP"],
+      "send":{"ticket":"td","at":[1000,1],"selectedHP":{"value":12,"ref":"h"}},
+      "reply":{"ticket":"td","hpRow":{"value":12,"ref":"h"}},
+      "host":"h 绑定 s03 中 7#1.hp，s04 同点现选。显示生命值 12。"
+    },
+    {
+      "id":"marks","after":"f06","grant":["phase"],
+      "send":{"ticket":"te","at":[1540000,2],"phase":{"stage":"accepted","ref":"e"}},
+      "reply":{"ticket":"te","phaseMark":{"label":"accepted","ref":"e"}},
+      "host":"e 绑定 f06 的受理及 E08 对应行，选标记只查本组。"
+    },
+    {
+      "id":"delta","after":"f09","grant":["goalDelta"],
+      "send":{"ticket":"tf","at":[1582000,1],"goalDelta":{"name":"late_goal_ms","value":22000,"unit":"ms","due_ms":1560000,"ref":"g"}},
+      "reply":{"ticket":"tf","differenceRow":{"value":22000,"ref":"g"}},
+      "host":"g 绑定 f09 的 m1 交接差、到场、计划及两条 proof。用户查依据后另选 M05 才走 f10，f11、f12 逐层回。"
+    },
+    {
+      "id":"pick","after":"s03","grant":["choose"],
+      "send":{"ticket":"tg","choose":"item"},
+      "reply":{"ticket":"tg","selectOnce":"item"},
+      "host":"用户在现见斥候行点扩展按钮。item 只代表这一行，宿主重核后送 s04。"
+    },
+    {
+      "id":"step","after":"f05","grant":["advance"],
+      "send":{"ticket":"th","advance":"next"},
+      "reply":{"ticket":"th","seekOnce":"next"},
+      "host":"用户点扩展的下一事件。宿主取 f05 的 next 送 f06，暂停于受理。"
+    }
+  ],
+  "lifecycle":[
+    {"op":"register","id":"route","revision":1,"status":"ok","protocol":"1.0"},
+    {"op":"enable","after":"r04","id":"route","status":"ok","instance":"i1","ticket":"ta"},
+    {"op":"enable","id":"otherRoute","slot":"map.routes","status":"conflict","keep":"i1","sends":0},
+    {"op":"leave","before":"r06","drop":"i1"},
+    {"op":"restore","after":"r07","id":"route","status":"ok","instance":"i2","ticket":"tb"},
+    {"op":"disable","before":"r08","drop":"i2"},
+    {"op":"enable","after":"r09","id":"route","status":"ok","instance":"i3","ticket":"tc"},
+    {"op":"disable","after":"r10","drop":"i3"},
+    {"op":"remove","id":"route","status":"ok"}
+  ],
+  "branches":[
+    {"after":"r04","change":"unsupportedProtocol","protocol":["2.0"],"status":"incompatible","sends":0,"keep":"a3","retry":"1.0"},
+    {"after":"r04","change":"noTerms","status":"unsupported","sends":0,"keep":"a3","retry":"baseMap"},
+    {"after":"r04","change":"timeout","drop":"i1","keep":"a3","retry":"newInstance"},
+    {"after":"r09","change":"lateReply","ticket":"ta","status":"stale","keep":"a5","accept":false},
+    {"after":"r09","change":"wrongStyle","ticket":"tc","style":"blocked","drop":"i3","keep":"a5","accept":false},
+    {"after":"u04","change":"advance","sends":0,"keep":"u2","retry":"previous"},
+    {"after":"s12","change":"selectOld","check":"b05","expect":"keep d11"},
+    {"after":"s12","change":"selectGuessed","check":"b06","expect":"keep d11"},
+    {"after":"s12","change":"authorityLost","check":"b07","expect":"clear domain"}
+  ]
+}

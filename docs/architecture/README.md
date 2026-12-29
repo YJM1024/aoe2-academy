@@ -1,5 +1,15 @@
 # 帝国学院 · V0.1 架构基线
 
+[第九阶段 AI 交互式复盘正式设计 r14.1](ai-review/README.md) · [完整报告样例](ai-review/sample.md) · [逐章取数与组合](ai-review/chapters.md) · [执行与改判](ai-review/execution.md)
+
+[MVP 0.1 单局双塔设计与交接](mvp-0.1/README.md)汇总冷启动、执行、出版与开发验收。
+
+[战术金字塔 L0–L7 详细设计 r8](tactical-analysis/README.md)以 [L3 独立选择](tactical-analysis/L3.md)为核心，附[十四问推演](tactical-analysis/cases.md)。
+
+[比赛金字塔 M0–M7 详细设计 r7](match-analysis/README.md)提供逐层程序算法、[特征索引](match-analysis/features.md)与[完整复算例](match-analysis/coverage.md)。
+
+新增设计见[110 点属性与关系 r4](entities/README.md)和[系统实体树与三塔专题](pyramids/README.md)。专题增加 M7 终局结算。下列历史架构和验收范围保持原编号。
+
 > **架构设计**　架构设计稿。实现描述仅对应历史候选，当前仓库只交付文档。 [查看说明](../imperial-code/SCOPE.md)
 
 2026-12-15 · 本版按 [现行范围](../imperial-code/SCOPE.md) 核验六项设计。[交付基准](../imperial-code/DELIVERY.md)定义最终目标，[建设总表](../../archive/decisions/early/BUILD-PLAN.md)保留原始编号。本目录给出候选契约与迁移方案。[facts/1](FACTS-V1.md) 保持原义，旧实现的实测边界见[离线分析器](../../archive/decisions/early/ANALYZER.md)。本版不签收任何产品能力。
@@ -89,3 +99,13 @@ flowchart LR
 当前只处理可信本机输入。在线化前先增加租户隔离、来源许可、上传资源限制、后台任务取消、访问与删除审计。私有原件、玩家标识、语音及未脱敏提示不得进入公开样例。训练结果归用户，队伍计划按成员和教练授权。删除来源后撤销可定位至原件的派生内容，已发布结论重新核验证据数量。
 
 同一版本内部可分工。各版按 [建设顺序](../roadmap/versions.md) 串行。仅引擎可在隔离端口用明确标识的替身验证调用方，真实重演与续演仍缺证。V2.0 交互回放、V2.1 AR 与 AI 决策复盘、V2.2 手工原创媒体分别复核。
+
+**设计 r15**　[跨比赛分析与战术持续演化](cross-match/README.md) · [第十至十三阶段设计目录](../../specs/003-design-pyramids/batch-10-13/README.md)
+
+**设计 r16**　[知识金字塔详细设计](knowledge-analysis/README.md) · [第十至十三阶段设计目录](../../specs/003-design-pyramids/batch-10-13/README.md)
+
+**设计 r17**　[游戏 Wiki 与知识数据处理](wiki-data/README.md) · [第十至十三阶段设计目录](../../specs/003-design-pyramids/batch-10-13/README.md)
+
+**设计 r18**　[产品总体设计与交互原型](../product/academy/README.md) · [第十至十三阶段设计目录](../../specs/003-design-pyramids/batch-10-13/README.md)
+
+**当前设计 r18.1**　[跨阶段复审](../../specs/003-design-pyramids/batch-10-13/global-review.md) · [交互设计稿](../product/academy/index.html)

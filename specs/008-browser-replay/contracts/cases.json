@@ -1,0 +1,74 @@
+{
+  "edition":"008-r1/A",
+  "match":"FG-01","facts":"F1","build":"G1","rules":"G1","source":"ferry","revision":1,
+  "nature":"教学摘录，仅供离线设计核算。以下全表属于获准核卷者，受限消费需另行投影。",
+  "clock":{"unit":"s","scale_ms":1000,"origin":[0,0],"offset_ms":0,"drift":0,"error_ms":[0,0],"precision":"题设秒点精确，段左闭右开，终点事件另列"},
+  "map":{"id":"ferry-relations","name":"双汊渡口","kind":"relations","nodes":{"W":"西坡","F":"渡口","S":"南外路","G":"东门","I":"内侧"},"routes":{"short":["W","F","G"],"outer":["W","S","G"]},"assembly":"东门内侧","coordinates":"unavailable"},
+  "seats":{"A":{"observer":"U","side":"蓝","civ":"法兰克"},"B":{"observer":"V","side":"红","civ":"不列颠"}},
+  "groups":{"reserve":["a9","a10","a11","a12"],"detachment":["b4","b5","b6"],"attack":["r3","r4","h"]},
+  "tracks":{
+    "brief":"A 的训练计划、可动条件与路线表",
+    "intel":"侦察单位观测与 A 的收报是不同事件",
+    "action":"A 整队回援根 m1",
+    "opponent":"B 自身调动",
+    "world":"获准复核的全局过程",
+    "result":"获准揭晓的独立结算记录"
+  },
+  "coverage":{
+    "default":"只认所列瞬时正证。未列不能判无，未收报不能当作已知。",
+    "exhaustive":[
+      {"track":"action","root":"m1","query":"整队回援下令","from":[1512000,1],"through":[1540000,3],"proof":"E08"},
+      {"track":"action","root":"m1","query":"行军中断","from":[1540000,3],"through":[1582000,1],"hits":0,"proof":"E08"}
+    ],
+    "intervals":[
+      {"track":"world","quality":"continuous","fact":"F被B控制且阻断近路","start":"block","end":"release","audience":["all"],"proof":"E07"},
+      {"track":"world","quality":"continuous","fact":"attack持续压门","start":"pressure","end":"breach","audience":["all"],"proof":"E09"}
+    ],
+    "missing":["全量帧","实测位置与朝向","连续视野","本时段库存和生产队列","声画原轨"]
+  },
+  "events":[
+    {"id":"plan","at_ms":1488000,"prefix":1,"track":"brief","kind":"goal","group":"reserve","due_ms":1560000,"allow_equal":true,"target":"东门内侧","audience":["U","all"],"proof":"E06.a"},
+    {"id":"split","at_ms":1496000,"prefix":1,"track":"opponent","kind":"dispatch","group":"detachment","target":"F","audience":["V","all"],"proof":"E07"},
+    {"id":"spot","at_ms":1510000,"prefix":1,"track":"intel","kind":"scoutObservation","report":"敌方三骑向渡口移动","audience":["all"],"proof":"E06.d"},
+    {"id":"receipt","at_ms":1512000,"prefix":1,"track":"intel","kind":"delivered","observed_ms":1510000,"report":"敌方三骑向渡口移动","valid_on_receipt":true,"audience":["U","all"],"proof":"E06.d"},
+    {"id":"ready","at_ms":1512000,"prefix":1,"track":"brief","kind":"available","group":"reserve","duty":"W警戒","hard_lock":false,"audience":["U","all"],"proof":"E06.c"},
+    {"id":"route","at_ms":1512000,"prefix":1,"track":"brief","kind":"routeTable","outer_u":84,"short_u":36,"speed_u_s":2,"prep_ms":0,"outer_guaranteed_to_due":true,"short_open_now":true,"short_requires_clear":true,"audience":["U","all"],"proof":"E06.b + layout.G1"},
+    {"id":"block","at_ms":1534000,"prefix":1,"track":"world","kind":"control","zone":"F","owner":"B","short_blocked":true,"audience":["all"],"proof":"E07"},
+    {"id":"confirm","at_ms":1536000,"prefix":1,"track":"intel","kind":"delivered","report":"渡口近路已阻断","audience":["U","all"],"proof":"E07"},
+    {"id":"order","at_ms":1540000,"prefix":1,"track":"action","root":"m1","kind":"command","group":"reserve","route":"outer","to":"东门内侧","audience":["U","all"],"proof":"E08"},
+    {"id":"accept","at_ms":1540000,"prefix":2,"track":"action","root":"m1","kind":"accepted","of":"order","audience":["U","all"],"proof":"E08"},
+    {"id":"start","at_ms":1540000,"prefix":3,"track":"action","root":"m1","kind":"started","of":"accept","route":"outer","audience":["U","all"],"proof":"E08"},
+    {"id":"pressure","at_ms":1550000,"prefix":1,"track":"world","kind":"contact","group":"attack","zone":"G","audience":["all"],"proof":"E09"},
+    {"id":"breach","at_ms":1570000,"prefix":1,"track":"world","kind":"breached","zone":"G","audience":["all"],"proof":"E09"},
+    {"id":"arrive","at_ms":1582000,"prefix":1,"track":"action","root":"m1","kind":"completed","of":"start","group":"reserve","where":"东门内侧","audience":["U","all"],"proof":"E08"},
+    {"id":"release","at_ms":1590000,"prefix":1,"track":"world","kind":"controlIntervalEnded","zone":"F","audience":["all"],"proof":"E07"},
+    {"id":"resign","at_ms":1680000,"prefix":1,"track":"result","kind":"resign","actor":"A","audience":["all"],"proof":"E11"},
+    {"id":"end","at_ms":1680000,"prefix":2,"track":"result","kind":"settled","winner":"B","audience":["all"],"proof":"E11"}
+  ],
+  "checks":[
+    {"id":"F01","observer":"U","at":[1512000,1],"cutoff":[1512000,1],"expect":{"age_ms":2000,"travel_ms":42000,"latest_ms":1518000,"slack_ms":6000,"hidden":["split","spot","block","confirm","start","end"]}},
+    {"id":"F02","observer":"all","at":[1534000,1],"expect":{"blocked":true}},
+    {"id":"F03","observer":"U","at_ms":1534000,"expect":{"blocked":"unknown","report_age_ms":24000,"last_receipt":"receipt"}},
+    {"id":"F04","observer":"U","at":[1536000,1],"expect":{"last_receipt":"confirm","since_latest_ms":18000,"global_start_disclosed":false}},
+    {"id":"F05","observer":"U","at":[1540000,3],"walk":[0,1,2,3,2,1,0],"expect":{"stages":["未下令","下令","受理","实启","受理","下令","未下令"],"roots_at_start":1}},
+    {"id":"F06","observer":"all","at":[1582000,1],"expect":{"actual_ms":42000,"late_goal_ms":22000,"late_breach_ms":12000}},
+    {"id":"F07","observer":"all","at":[1582000,1],"remove":["breach"],"expect":{"late_goal_ms":22000,"late_breach_ms":"unknown","pressure_end":"unknown"}},
+    {"id":"F08","observer":"V","at":[1496000,1],"expect":{"visible":["split"],"hidden":["plan"]}},
+    {"id":"F09","observer":"U","at":[1540000,3],"cutoff":[1540000,2],"expect":{"status":"outside","retry":[1540000,2],"stage_after_retry":"受理"}},
+    {"id":"F10","observer":"U","at":[1540000,3],"arrival_order":["start","order","accept","order"],"expect":{"consecutive_prefixes":[0,1,3,3],"roots":1}},
+    {"id":"F11","observer":"U","at":[1540000,3],"conflict":{"copy":"order","route":"short"},"expect":{"root":"conflict","last_clean_prefix":0}},
+    {"id":"F12","observer":"U","at":[1512000,1],"cutoff":[1512000,1],"error_override":{"receipt":[1511900,1512100]},"expect":{"receipt":"withheld","slack_ms":"unknown"}},
+    {"id":"F13","observer":"all","at":[1582000,1],"clock_unaligned":["world"],"expect":{"late_goal_ms":22000,"late_breach_ms":"unknown"}},
+    {"id":"F14","observer":"all","at":[1582000,1],"return_with":{"facts":"F2"},"expect":{"status":"revisionMismatch","old_selection":"cleared"}},
+    {"id":"F15","observer":"U","at":[1512000,1],"try_split_group":["receipt","ready","route"],"expect":{"prefixes":[0,1],"internal_order":"unknown"}},
+    {"id":"F16","observer":"U","at":[1540000,3],"remove":["accept"],"expect":{"accepted":"unknown","last_clean_prefix":1,"start":"isolatedRecord"}},
+    {"id":"F17","observer":"U","at":[1582000,1],"expect":{"late_goal_ms":22000,"late_breach_ms":"unavailable"}},
+    {"id":"F18","observer":"all","at":[1680000,1],"expect":{"winner":"unknown","resign":"A"}},
+    {"id":"F19","observer":"all","at":[1680000,2],"expect":{"winner":"B","duration_ms":1680000}},
+    {"id":"S01","match":"SG-02","observer":"U","at_ms":1000,"expect":{"visible":"7#1","xy":[5.5,3.5]}},
+    {"id":"S02","match":"SG-02","observer":"U","at_ms":1500,"expect":{"hidden":"7#1","remembered_ms":1000,"follow":"stopped"}},
+    {"id":"S03","match":"SG-02","observer":"U","at_ms":4000,"expect":{"status":"gap","live_objects":"unknown"}},
+    {"id":"S04","match":"SG-02","observer":"U","at_ms":5000,"expect":{"visible":"7#2","xy":[4.5,3.5],"follow":"off","old_end_ms":"unknown"}},
+    {"id":"S05","match":"SG-02","observer":"U","at_ms":6000,"expect":{"status":"lastPoint","next":"none"}}
+  ]
+}
