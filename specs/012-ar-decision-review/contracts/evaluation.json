@@ -1,0 +1,82 @@
+{
+  "schema":"012-r3/evaluation/2",
+  "scope":"16D T010。设计与核卷。V1 至 V3 对照共同题。V4、V5、V6 分别是独立算题，不能给共同题补证。expect 不得进入计算或答前投影。",
+  "uses":{"A":"012-r3/16A/2","B":"012-r3/16B/2","C":"012-r3/16C/2","options":"012-r3/options/1","fixtures":"012-r3/fixtures/2","spec":"../evaluation.md"},
+  "types":{
+    "A":"继承 decisions.json 的类型、同域引用、版本与授权。记录内 Key 关联同域有版本对象。Field 有状态、依据和单位或缺失原因。? 为条件字段。",
+    "N":"非负安全整数。时间为游戏毫秒。时段 [始,终)，演算截止按题设。数值内部用精确有理数，闭区间两端同单位且有序。",
+    "Five":"五项顺序固定为 deny, margin, safe, growth, next。恰好五个非负整数基点，和 10000，无默认权重。",
+    "Scope":"sites 仅比较四点教学值。all 比较同题全部做法。group 为明确列出的其他子集。不同 scope 不传递首选。",
+    "Mode":"lesson 手设分。measured 带原量证据。conditional 条件推演。三者分域，后者的结论带条件。",
+    "Load":"low|medium|high 对应低|中|高，按此序递增，仅 V1 使用。无依据为 unknown。一般能力用逐项需求和供给对照。",
+    "Test":"bench 是紧凑试题或对上游的索引。expect 是按相同键存放的核卷向量，分数为精确十进制。null 只用在试题或核卷缩写中表示缺输入或无关联。V5 的 world 简写为同名策略键。无收报或未执行新动作的 null 展开为 notApplicable 并附原因。"
+  },
+  "keys":{
+    "row":"(job,option,world) 唯一。reaction 逐行一份，三键须与父行一致。world 共同定义策略和情景，不能用实际响应作分组键。",
+    "regret":"每个 result 属于同一 job 的一个 population。每个 (result.id,result.rev,row) 恰有一条 regrets 记录。population 与父结果一致。competitors 是同一情景、同一范围、同一评价对象的可行行键，含自身时才可对本行计算。",
+    "series":"reference.series 是 A.Field。known 时只接有完备清单依据的 N，单位 series。unknown 时必有缺失原因，不带值。无完整系列信息禁止 reported。"
+  },
+  "records":{
+    "job":{"id":"Key","context":"A.context","read":"A.read","frozen":"A.question.id","window":"Key","optionsRev":"Key","independentSet":"Ref","gateRefs":"Ref[]","scope":"Scope","members":"Key[]","goalRev":"Key","weightsBp":"Five","baseline":"Field","horizon":"Field","mode":"Mode","scaleRev":"Key","worlds":"Key[]","profileRev":"Key","styleRev":"Key","branch":"Field","dependencies":"Ref[]"},
+    "profile":{"id":"Key","owner":"Key","asOf":"Pos","source":"sample|trial|mixed|unknown","period":"Field","cohort":"Field","tasks":"Field","judgment_ms":"Field","recovery_ms":"Field","focus_ms":"Field","stability":"Field","proficiency":"Field","team":"Field","device":"Field","lessonCap":"Field","method":"Key","sampleRefs":"Ref[]","counts":"Field","assumptions":"Ref[]"},
+    "world":{"id":"Key","revision":"Key","policy":"Key","policyRev":"Key","rule":"Ref","conditions":"Ref[]","assumptions":"Ref[]","coverage":"Field"},
+    "reaction":{"job":"Key","option":"Key","world":"Key","response":"stay|avoid|counter|unknown|notApplicable","signal":"Field","received":"Field","delay":"Field","window":"Field","resources":"Gate[]","route":"Gate?","firstAct":"Field","observations":"Ref[]","assumptions":"Ref[]","counter":"Ref[]","reason":"Key"},
+    "term":{"job":"Key","option":"Key","world":"Key","measure":"deny|margin|safe|growth|next","base":"Field","raw":"Field","scale":"Key","bad":"Field","good":"Field","direction":"up|down","normalized":"Field","weightBp":"N","contribution":"Field","origin":"lesson|feature|assumption","evidence":"Ref[]","costOwners":"Key[]","error":"Field","counter":"Ref[]","missing":"Key[]"},
+    "row":{"id":"Key","job":"Key","option":"Key","assessment":"Ref","world":"Key","reaction":"reaction","attempt":"Gate","land":"Gate?","achieved":"Gate?","demand":"Field","personalGates":"Gate[]","execution":"Gate","terms":"term[]","value":"Field","exit":"Field","steps":"Field","training":"Field","dependencies":"Ref[]"},
+    "regret":{"population":"value|personal","row":"Key","competitors":"Key[]","best":"Field","amount":"Field"},
+    "result":{"id":"Key","job":"Key","rev":"Key","population":"value|personal","rows":"Key[]","regrets":"regret[]","covered":"Key[]","unrated":"Key[]","excluded":"Key[]","ranges":"Field","worstWorlds":"Field","maxRegret":"Field","dominance":"Field","crossings":"Field","state":"single|group|abstain|noFeasible|unavailable","leaders":"Key[]","reason":"Key[]","nextCheck":"Field","counter":"Ref[]","source":"Ref[]"},
+    "reference":{"pool":"Key","ratingSystem":"Key","range":"Field","version":"Key","mode":"Key","period":"Field","events":"Ref[]","players":"N","series":"Field","matches":"N","opportunities":"N","missing":"N","weightRev":"Key","effectiveN":"Field","rates":"Field","intervals":"Field","status":"reported|insufficient|unknown"}
+  },
+  "rules":{
+    "transferBp":100,
+    "lesson":{"scale":"T1.lesson.1","features":"fixtures.json#/lesson/sites/features","weights":"fixtures.json#/lesson/sites/weights_pct","scores":"fixtures.json#/lesson/sites/table","review":"siteReview","min":0,"max":100},
+    "raw":{"scale":"V5.raw.1","columns":["measure","unit","bad","good"],"rows":[["deny","person_ms",0,10000],["margin","ms",0,10000],["safe","kit",10,0],["growth","ms",10000,0],["next","class",0,4]]},
+    "bands":[1400,1600,1800,2000,2200,2400,2600,2800,3000]
+  },
+  "bench":{
+    "V1":{"base":"T1","check":"options.json#/bench/T1/sites","order":["A","B","C","D"],"caps":["高","中","低","unknown"],"trialBp":[[830,830,1610,5120,1610],[829,830,1610,5121,1610]],"invalidBp":[[2000,2000,2000,2000],[2000,2000,2000,2000,2001],[-1,2001,2000,2000,4000],[true,1999,2000,2000,4000]]},
+    "V2":{"base":"T1","moveFrom":"C","moveTo":[5,2],"collision":[6,3],"delay":"T.delay","unknown":"T.unknown","checks":"options.json#/bench/T1/negative","unchanged":["T.noOrder","T.gap","T.late","T.other","T.keep","T.past"]},
+    "V3":{"base":"T2","switch_ms":[0,2000,3000],"unchanged":["T.hidden","T.result"],"check":"options.json#/bench/T2/probe"},
+    "V4":{"sense":"min","first":[2,8],"second":[8,2],"weights":["0","1/2","1","49999/100000"],"replaceSecond":{"parallel":[3,9],"equal":[2,8],"left":[4,9],"right":[3,10],"boundary":[2,9],"missing":[8,null]}},
+    "V5":{
+      "source":"独立条件题。以本题列出的退路、互斥条件和事件为穷尽假设。与 TWR 无共用状态。",
+      "cut":[0,1],"horizon_ms":[0,30000],"crew":1,"kit":10,"deadline_ms":20000,"work_ms":[10000,20000],"productionBase_ms":18000,
+      "nextClasses":["relay","screen","survey","return"],
+      "methods":{"K":{"crew":0,"issued":0,"ready_ms":16000,"trigger":"none"},"P":{"crew":1,"issued":10,"ready_ms":11000,"trigger":"approach"}},
+      "signal":{"event":"approach","received_ms":8000,"delay_ms":3000,"slot_ms":11000,"capacity":1,"route":true},
+      "tests":{"lateDelay_ms":3001,"earlyAct_ms":10999,"shortKit":9,"uncertainReturn":[4,9],"extraPlan":"relay","missingField":"P.avoid.returned"},
+      "weightsBp":{"balanced":[2000,2000,2000,2000,2000],"growth":[500,500,1500,6000,1500]},
+      "baseline":"K","policies":["stay","avoid","counter"],
+      "rows":{
+        "K.any":{"workFrom_ms":10000,"returned":0,"production_ms":18000,"plans":["relay","screen"]},
+        "P.stay":{"workFrom_ms":20000,"returned":9,"production_ms":20000,"plans":["relay","screen","survey"]},
+        "P.avoid":{"resumeAfter_ms":3000,"returned":9,"production_ms":20000,"plans":["relay"]},
+        "P.counter":{"resumeAfter_ms":1000,"returned":2,"production_ms":24000,"plans":["return"]}
+      }
+    },
+    "V6":{
+      "source":"独立能力与分母例，日期均为虚构。第一部分是某学员同设备的可比练习。第二部分是另一组参照样本。",
+      "profile":{"period":["2026-11-01","2026-12-01"],"tasks":2,"device":"M","judgment_ms":[100,200,150,100,200,250,150,150,200,800],"recovery_ms":[700,800,900,900,700,900,1000,1000,1200,1800],"stable":8,"familiar":9,"completed":10},
+      "demand":{"tasks":2,"device":"M","stableMinPct":80,"familiarMinPct":90,"time_ms":1500,"switches":1,"requiresTeam":false},
+      "reference":{"band":1800,"labels":["player","match","opportunity","action"],"events":[["u","m1",1,"invest"],["u","m1",2,"invest"],["u","m1",2,"invest"],["u","m2",1,"hold"],["v","m3",1,"hold"],["w","m4",1,"unknown"]]}
+    }
+  },
+  "expect":{
+    "V1":{"mediumBalancedRegrets":{"value":{"A":15,"B":4,"C":0,"D":11},"personal":{"A":11,"B":0,"C":"notApplicable","D":7}},"balanced":[80,91,95,84],"growth":[77.7,87.5,90.15,93.25],"personal":{"balanced":["C","B","D",null],"growth":["D","D","D",null]},"dominance":{"value":["B>A","C>A","C>B"],"withLoad":["B>A"]},"trialCD":[[91.217,91.215],[91.2156,91.2185]],"trialGroup":["C","D"],"crossover":{"high":"110/141","medium":"28/51"},"all":"abstain"},
+    "V2":{"move":"unrated","collision":"fail","delay":"unrated","unknown":"unknown","restore":"C","eligibleOnTime":48,"unratedCells":44},
+    "V3":{"slack_ms":[2000,0,-1000],"attempt":["unknown","unknown","fail"],"all":"abstain"},
+    "V4":{"leaders":["second","equal","first","second"],"costs":[[8,2],[5,5],[2,8],[5.00006,4.99994]],"replaceSecond":{"parallel":"parallel","equal":"equal","left":"-1","right":"2","boundary":"1","missing":"unknown"}},
+    "V5":{
+      "reactionColumns":["world","option","signal","received_ms","response","firstAct_ms"],
+      "reactions":[["stay","K","none",null,"stay",null],["stay","P","approach",8000,"stay",null],["avoid","K","none",null,"stay",null],["avoid","P","approach",8000,"avoid",11000],["counter","K","none",null,"stay",null],["counter","P","approach",8000,"counter",11000]],
+      "order":["K.any","P.stay","P.avoid","P.counter"],
+      "raw":[[0,4000,0,0,2],[10000,9000,1,2000,3],[4000,9000,1,2000,1],[2000,9000,8,6000,1]],
+      "normalized":[[0,40,100,100,50],[100,90,90,80,75],[40,90,90,80,25],[20,90,20,40,25]],
+      "balanced":[58,87,65,39],"growth":[84.5,82.25,71.75,36.25],
+      "balancedRegret":{"K":[29,7,0],"P":[0,0,19]},"growthRegret":{"K":[0,0,0],"P":[2.25,12.75,48.25]},
+      "range":{"K":[58,58],"P":[39,87]},"uncertainAvoid":{"P":[55,65],"regretK":[0,7],"regretP":[0,3]},
+      "leaders":{"balanced":["K","P"],"growth":["K"],"balancedNoCounter":["P"],"lateSignal":["P"],"shortKit":["K"]},"missing":"abstain"
+    },
+    "V6":{"judgment_ms":250,"recovery_ms":1200,"slack_ms":50,"reference":{"series":{"state":"unknown","reason":"noSeriesKey","refs":["bench.V6.reference.labels"],"version":"V6.1","scope":"V6.reference"},"known":4,"missing":1,"knownPlayers":2,"invest":2,"frequency":"1/2","playerBalanced":"1/3","effectiveN":"3","status":"insufficient"}}
+  }
+}

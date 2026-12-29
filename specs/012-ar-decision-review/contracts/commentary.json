@@ -1,0 +1,91 @@
+{
+  "schema":"012-r3/16F/1",
+  "uses":{"A":"012-r3/16A/2","B":"012-r3/16B/2","C":"012-r3/16C/2","options":"012-r3/options/1","optionsRevision":2,"evaluation":"012-r3/evaluation/2","fixtures":"012-r3/fixtures/2","E":"012-r3/16E/1","G":"012-r3/16G/1","design":"../commentary.md"},
+  "audience":"设计与核卷。cards 为定值样例，每项附渲染前提。不得把全表、原键或测试条件发送到作答端。无真实模型结果、用量或账单。",
+  "types":{
+    "common":"Key, Pos, Ref, Field, Gate 沿 A。N 为非负安全整数。Rev 为不可变修订键。[] 是数组，? 为条件字段。主张与来源须在同一获准投影内解析。",
+    "Domain":"frozen|review|branch|watch|analysis。前三项由 G 核当前题次。watch 仅普通观看获准原证和程序说明。analysis 为所有者另授的正式分析域。",
+    "Source":"observation|rule|hypothesis|human|simulate|live|unknown。引用模型必须有对应同模式任务和调用或复用凭证，引用人工须另核 B 修订。推演结论始终带假设。",
+    "Status":"known|no_hit|unknown|conflict|not_applicable|pending|unsupported|expired。保留供方原状态。known 才有实值。no_hit 须有完整覆盖及空查询。未请求不生成记录。",
+    "Money":"Field。known 时含币种、最小计价单位与整数额。unknown 要有待核原因。试算不入实账。",
+    "Scope":"A.bounds.join 全部适用键 + A.read + B.delivery。题次取 G.gate。分支加 E.export 的版本与条件。浏览器只交本域操作和局部键。"
+  },
+  "records":{
+    "request":{"id":"Key","domain":"Domain","delivery":"B.delivery","gate":"G.gate?","branchExport":"E.export?","action":"auto|ask|expand|locate|usage|cancel","topic":"Key","intent":"Key","point":"Ref?","prior":"Ref?","settingsRev":"Rev","questionDigest":"Key","analysisTask":"Key?"},
+    "answer":{"id":"Key","rev":"Rev","request":"Key","scope":"Scope","state":"shown|partial|abstain|blocked|superseded","claims":"claim[]","next":"Key[]","resume":"B.returnFrame?","reason":"Key","more":"Key?"},
+    "claim":{"id":"Key","rev":"Rev","source":"Source","assertion":"Key","text":"Key","context":"Key","asOf":"Pos","anchor":"A.anchor.id","validity":"Field","subject":"Key","predicateRev":"Rev","scope":"Key","conditions":"Ref[]","support":"edge[]","counter":"edge[]","features":"measure[]","alternatives":"Key[]","flip":"Key[]","missing":"Key[]","authorRev":"Ref?","task":"Key?","use":"Key?","dependencies":"Ref[]","withdrawOn":"Key[]"},
+    "edge":{"id":"Key","claim":"Key","claimRev":"Rev","polarity":"support|counter","source":"Ref","field":"Key","at":"Pos","available":"Field","anchor":"A.anchor.id","subject":"Key","predicateRev":"Rev","checked":"Field","why":"Key"},
+    "measure":{"feature":"A.feature.id","definition":"Key","FeatureVersion":"Rev","FeatureDigest":"Key","DependencyDigest":"Key","layer":"Key","priority":"P0|P1|P2|P3|P4","role":"gate|primary|secondary|check","class":"Field","subject":"Key","interval":"Field","asOf":"Pos","status":"Status","raw":"Field","normalized":"Field","transformRev":"Field","denominator":"Field","weight":"Field","timeWeight":"Field","operatorRev":"Rev","params":"Key","query":"Ref[]","sources":"Ref[]","support":"Ref[]","counter":"Ref[]","missing":"Key[]","expiresOn":"Key[]"},
+    "subscription":{"id":"Key","rev":"Rev","scope":"Scope","owner":"Key","subject":"Key","track":"Key","region":"Field","window":"Field","fields":"Key[]","predicateRev":"Rev","coverage":"Field","dependencies":"Ref[]","status":"Status","hits":"Ref[]","empty":"Gate","beforeAfter":"Field"},
+    "delta":{"parent":"Ref","target":"Ref","change":"Ref[]","read":"Ref[]","visited":"Key[]","changed":"Key[]","reused":"Key[]","invalidated":"Ref[]","pending":"Key[]","proof":"Ref","firstDiff":"Field","commit":"Gate"},
+    "task":{"id":"Key","lineage":"Key","scope":"Scope","mode":"simulate|live","stage":"preread|global|deep|review","point":"Key","purpose":"Key","versions":"Ref[]","policyRev":"Rev","routeRev":"Rev","modelRev":"Rev","promptRev":"Rev","questionDigest":"Key","before":"Ref[]","rounds":"round[]","attempts":"Key[]","uses":"Key[]","status":"Key","pending":"Key[]"},
+    "round":{"lineage":"Key","index":"N","issue":"Key","inputDigest":"Key","queries":"Ref[]","newEvidence":"Ref[]","changes":"Key[]","route":"Key","read":"Gate","reason":"Key"},
+    "attempt":{"id":"Key","task":"Key","lineage":"Key","round":"N","ordinal":"N","mode":"simulate|live","previous":"Key?","requestedRoute":"Key","actualRoute":"Field","provider":"Field","modelRev":"Rev","promptRev":"Rev","inputDigest":"Key","requestRef":"Ref","responseRef":"Ref?","acceptance":"notSent|rejected|accepted|uncertain|simulated","result":"pending|timeout|refused|invalid|cancelled|failed|ok|discarded","started":"Key","elapsed_ms":"Field","inBytes":"N","outBytes":"Field","settlement":"Key?"},
+    "settlement":{"id":"Key","attempt":"Key","reservation":"Money","priceRev":"Rev","priceAt":"Key","input":"Field","cachedInput":"Field","output":"Field","reasoning":"Field","inclusion":"Key","meterRef":"Ref?","calculated":"Money","billed":"Money","reconcile":"reserved|released|pending|matched|disputed","external":"Ref?","batch":"Ref?"},
+    "use":{"id":"Key","task":"Key","claims":"Ref[]","kind":"fresh|local|rebound","attempt":"Key","originTask":"Key","originRev":"Rev","originUse":"Key?","keyDigest":"Key","proof":"Ref","inputDigest":"Key","outputDigest":"Key","valid":"Gate"}
+  },
+  "gates":{
+    "both":["confirmed","revealAllowed","contentAllowed","exposureRecorded"],
+    "branch":["root","node","parentRev","revision","conditions","option","slot","edit"],
+    "T1":{"question":"site@1","start":[724000,1],"review":"siteReview","grant":3,"through":[740000,0],"prefix":["t.crew","t.grid","t.signal","t.stock"],"later":["t.order"]},
+    "T2":{"question":"check@1","start":[760000,1],"review":"checkReview","grant":4,"through":[772000,1],"prefix":["t.check","t.leave"],"later":["t.seen"]},
+    "refusal":"本次不能回答这个问题。可回看当前题面。"
+  },
+  "cards":{
+    "pre1":{"domain":"frozen","base":"T1","kind":"rule","refs":["t.signal"],"ask":"恰在截止时完成算按时吗？","text":"题设允许在 12:20 整完成。"},
+    "pre2":{"domain":"frozen","base":"T2","kind":"rule","refs":["t.check"],"ask":"题目给的核查耗时是多少？","text":"题设给出的核查时间为 12 秒。"},
+    "site":{"domain":"review","base":"T1","kind":"rule","refs":["t.crew","t.grid","t.signal","t.stock"],"calc":["options.bench.T1","evaluation.V1","lesson.sites"],"when":"原题，均衡，试用高负荷上限，比较四点","text":"若现在建，四个有教学分的点中，C（5,3）以 95 分居首。它需要高负荷。另有 44 格按时可试，但没有同口径评分，仍可保留资源。"},
+    "order":{"domain":"review","base":"T1","kind":"observation","refs":["t.order"],"min":[725000,1],"ask":"原局选了哪里？","text":"12:05，红方向（3,3）下达建造令。是否开工或建成，现有记录无法确认。"},
+    "cap":{"domain":"review","base":"T1","kind":"rule","refs":["t.crew","t.grid","t.signal","t.stock"],"calc":["options.bench.T1","evaluation.V1","lesson.sites"],"when":"原题，均衡，试用中负荷上限，个人四点表","ask":"为什么不选分数更高的 C？","text":"C 的要求超过这次设定的中负荷上限。均衡目标下，四点中能承担的方案以 B（4,2）的 91 分最高。"},
+    "growth":{"domain":"review","base":"T1","kind":"rule","refs":["t.crew","t.grid","t.signal","t.stock"],"calc":["options.bench.T1","evaluation.V1","lesson.sites"],"when":"原题，发展优先，四点价值表","text":"发展一项占 60% 时，D（3,5）得 93.25 分，在这四点中居首。"},
+    "delay":{"domain":"branch","base":"T1","kind":"hypothesis","refs":["t.crew","t.grid","t.signal","t.stock"],"when":"E01，T.delay","ask":"晚一秒开动有什么代价？","text":"假设 12:05 才开始，原先刚好按时的 6 格都会迟 1 秒，按时格从 48 减到 42。原教学分在这个条件下失效。"},
+    "time":{"domain":"review","base":"T2","kind":"rule","refs":["t.check"],"calc":["options.bench.T2","evaluation.V3"],"when":"原题，切换 0 秒","text":"到 12:56 还剩 16 秒。核查用 12 秒，下令用 2 秒，切换最多可用 2 秒。人员和预算仍待确认。"},
+    "seen":{"domain":"review","base":"T2","kind":"observation","refs":["t.seen"],"min":[772000,1],"when":"人数为零","ask":"查到的地方还有人吗？","text":"12:52 看到（5,1）当时无人。这一眼无法确定另一处的情况或五人的去向。","contextRefs":["t.leave","t.check"]},
+    "switch":{"domain":"branch","base":"T2","kind":"hypothesis","refs":["t.check"],"when":"E02，T.switch","ask":"切换要 3 秒还来得及吗？","text":"按这个假设，12＋2＋3＝17 秒，会晚 1 秒。先保留。改查近点前，要重新核实所需时间。"}
+  },
+  "edges":{
+    "one":{"assertion":"（5,1）在 772000/1 有人","base":"T2","requires":"checkReview","field":"t.seen/data/people","when":[772000,1],"operator":"gt(0)","baseValue":0,"basePolarity":"counter","variant":"T.result","altValue":3,"altPolarity":"support","notEvidence":["t.leave","t.hidden","t.order"]},
+    "two":{"assertion":"原题按相同起点和时刻开动，C 比 A 更早完工","requires":"siteReview","operator":"lt(C.finish_ms,A.finish_ms)","left":736000,"right":734000,"polarity":"counter","derivation":["t.signal","t.grid","t.crew","t.stock","options.bench.T1.sites.C","options.bench.T1.sites.A"],"notEvidence":["t.order","lesson.sites.table.C.values.1"]}
+  },
+  "sup":{
+    "scope":{"space":"核验","principal":"演算甲","seat":"independent","purpose":"特征复算","rules":"lab","snapshot":"S-wood","subject":"store#1","track":"ledger","window":[[1000,1],[1001,0]],"end":"exclusive","coverage":"列明的 wood、aux、tag、extra 字段完整。yield 未采集。","precision":"有理数，无取整"},
+    "rows":{"w":{"at":[1000,1],"wood":90,"unit":"木材单位"},"a":{"at":[1000,1],"aux":4,"unit":"项"},"u":{"at":[1000,1],"tag":"未分类样本","unit":"条"}},
+    "editions":[{"report":"R1","ratioRev":"r30","denominator":30},{"report":"R2","ratioRev":"r50","denominator":50}],
+    "columns":["key","inputs","priority","role","unit","field","operator","class"],
+    "definitions":[
+      ["ratio",["w","divisor"],"P0","primary","1","wood","divide","known"],
+      ["low",["ratio"],"P4","check","次","wood","lt2","known"],
+      ["high",["ratio"],"P1","secondary","次","wood","ge2","known"],
+      ["judge",["low","high"],"P1","primary","布尔","wood","under2","known"],
+      ["detail",["judge"],"P3","secondary","布尔","wood","copy","known"],
+      ["aux",["a"],"P4","secondary","项","aux","identity","known"],
+      ["uncat",["u"],"P3","check","条","tag","count","unclassified"],
+      ["missing",["yield"],"P2","check","项","yield","noCoverage","unknown"],
+      ["empty",["extra"],"P4","check","次","extra","scan","known"]
+    ],
+    "plans":{"program":["ratio","low","high","judge","detail","aux","uncat","missing","empty"],"details":"program","modelInput":"program","AR":"program"},
+    "expect":{
+      "R1":{"ratio":"3","low":[],"high":["w"],"judge":false,"detail":false,"aux":4,"uncat":1,"missing":"unknown","empty":[]},
+      "R2":{"ratio":"9/5","low":["w"],"high":[],"judge":true,"detail":true,"aux":4,"uncat":1,"missing":"unknown","empty":[]},
+      "work":["ratio","low","high","judge","detail"],"reuse":["aux","uncat","missing","empty"],
+      "onInsert":{"source":"v","field":"extra","at":[1000,1],"unit":"项","value":1,"work":["empty"],"result":["v"]}
+    }
+  },
+  "provenanceProbe":{
+    "scope":"独立 SUP 演练，原程序判断每版都可复读。旧模型原句只在原任务 R1 历史范围内可核。此为缩写判例，不给学员。",
+    "task":{"id":"sim1","mode":"simulate","stage":"preread","point":"@all","lineage":"test1","report":"R1","item":"judge","source":"w","feature":"ratio","version":"r30","at":[1000,1],"unit":"1","input":"ratio=3","support":["high"],"counter":[],"assertion":"比值大于等于 2"},
+    "uses":[["first","fresh","sim1","sim1/0/2","judgeText"],["second","local","sim1","sim1/0/2","detailText"]],
+    "negative":{"mode":"live","id":"sim2","at":[1000,0],"source":"a","unit":"木材单位","version":"r50","report":"R2","input":"ratio=1.8","support":[],"counter":["high"]},
+    "rebind":{"from":"R1/aux","to":"R2/aux","definition":"aux@1","field":"a/aux","value":4,"status":"known","unit":"项","newAttempts":[]}
+  },
+  "route":{
+    "readCap":3,"queryCap":2,"retryCeilingPerRead":1,
+    "simulated":{"route":"fixture-light@1","promptRev":"p1","input":"ratio=3","reply":"ratio>=2","attempts":[[0,1,"timeout","notAccepted"],[0,2,"ok","accepted"]],"distinctReads":1,"requestBytes":[7,7],"replyBytes":[null,8],"localReuse":1},
+    "probe":[
+      ["initial","gapChangesDecision","conflictChangesDecision","deepAgain",3,2,"stop"],
+      ["initial","unchanged","stop","stop",1,1,"stop"],
+      ["initial","unknownAcceptance","stop","stop",1,0,"hold"]
+    ],
+    "arithmeticOnly":{"unit":"虚拟计价单位/千单位用量","rates":{"input":2,"cached":1,"output":5},"maximum":{"input":2000,"output":400},"receipt":{"input":1500,"cached":500,"output":300,"reasoningIncluded":100},"reserve":6,"calculated":"4","doubleCountWrong":"4.5","currency":"无","billed":"未验"}
+  }
+}
