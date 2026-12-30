@@ -1,0 +1,13 @@
+PASS T01 map state has exactly one verified child segment
+PASS T02 loop semantics from bank: root loop 0 (infinite), child loop 1, Single continuous
+PASS T03 segment length 117,251.9 ms = media 118,153.9 ms minus 901.9 ms tail (MUS-03)
+PASS T04 container static Volume -2 dB and all four music-chain buses static 0 dB
+PASS T05 default RTPC 100/100 -> 0 dB on both curves (proven endpoints), total -2 dB, amp 10^(-2/20)
+PASS T06 global_volume 0 -> -96.3 dB (linear part of the dB_96_3 curve)
+PASS T07 music_volume interior (Exp1) is REFUSED, not approximated; endpoints only
+PASS T08 option value path: option 100 integer -> 0..1 -> RTPC 100; option 0 -> RTPC 0
+PASS T09 dbToAmp definition: 0 dB -> 1, -6.0206 dB -> 0.5
+PASS T10 media file exists in snapshot and its FLAC STREAMINFO gives 5,671,385 samples @ 48 kHz = 118.153854 s
+PASS T11 all public assets of the old preview still present; new engine module present
+PASS T12 lifecycle (no gesture -> one loop source -> disable -> enable)
+{"pass":12,"fail":0,"schema":"r33-audio-selftest/1"}

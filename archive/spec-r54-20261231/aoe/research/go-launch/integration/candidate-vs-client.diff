@@ -1,0 +1,604 @@
+--- client/cmd/gocade/main.go
++++ research/go-launch/integration/overlay/cmd/gocade/main.go
+@@ -61,11 +61,24 @@
+ 	}
+ 	cmd := os.Args[1]
+ 	args := os.Args[2:]
++	// One-command form: gocade <replay.aoe2record> --out <dir> [...]
++	// Anything that is not a known subcommand and does not start with "-" is
++	// treated as the replay path and routed to the capture command.
++	switch cmd {
++	case "info", "capture", "run", "verify", "decode", "summary", "speed-probe", "ps",
++		"version", "--version", "-version", "help", "--help", "-h":
++	default:
++		if !strings.HasPrefix(cmd, "-") {
++			os.Exit(cmdCapture(append([]string{"--replay", cmd}, args...)))
++		}
++	}
+ 	var code int
+ 	switch cmd {
+ 	case "info":
+ 		code = cmdInfo(args)
+ 	case "capture":
++		code = cmdCapture(args)
++	case "run":
+ 		code = cmdCapture(args)
+ 	case "verify":
+ 		code = cmdVerify(args)
+@@ -95,9 +108,12 @@
+ 	fmt.Fprintf(os.Stderr, `gocade %s - AoE2 DE engine RPC client and raw capture tool
+ 
+ Usage:
++  gocade <replay.aoe2record> --out <new-dir> [--engine-addr 127.0.0.1:4341] [--speed extra-fast]
++                 [--engine auto|attach|launch|restart] [--runtime-settings <path>]
++  gocade run     <replay.aoe2record> --out <new-dir> [...same flags as capture...]
+   gocade info    --runtime-settings <path> [--target 127.0.0.1:4341] [--omit-client-cert] [--probe-unimplemented]
+   gocade capture --out <new-dir> [--replay <aoe2record>] [--runtime-settings <path>] [--engine auto|attach|launch|restart]
+-                 [--target 127.0.0.1:4341] [--chunk-size 33554432] [--quiet-timeout 180s] [--drain-after-done 15s]
++                 [--target 127.0.0.1:4341] [--engine-addr 127.0.0.1:4341] [--chunk-size 33554432] [--quiet-timeout 180s] [--drain-after-done 15s]
+                  [--smoke-seconds 0] [--skip-load] [--stop-file <path>] [--max-duration 0] [--progress-interval 15s]
+                  [--load-timeout 180s] [--frames-open-delay 500ms] [--post-listen-delay 2s] [--run-label <text>]
+                  [--speed extra-fast|fast|normal|slow|none] [--speed-retry-delay 2s] [--speed-attempts 2]
+@@ -288,6 +304,7 @@
+ 	replayPath := fs.String("replay", envDefault("CADE_REPLAY", defaultReplayPath), "absolute path to the .aoe2record replay")
+ 	outDir := fs.String("out", "", "new capture output directory")
+ 	target := fs.String("target", envDefault("CADE_TARGET", "127.0.0.1:4341"), "engine gRPC endpoint")
++	engineAddr := fs.String("engine-addr", "", "alias for --target (host:port of the engine gRPC endpoint)")
+ 	engineMode := fs.String("engine", "auto", "engine handling: auto|attach|launch|restart")
+ 	chunkSize := fs.Int64("chunk-size", 32<<20, "maximum bytes per raw chunk file")
+ 	quietTimeout := fs.Duration("quiet-timeout", 180*time.Second, "fallback: stop after this long without a Frames message")
+@@ -310,6 +327,9 @@
+ 	faultInject := fs.String("fault-inject", "", "TEST ONLY: inject a capture failure (frames_record|oracle_record|frames_decode|oracle_decode|frames_stream_error|oracle_stream_error|manifest_write|manifest_sha_write) to exercise error propagation")
+ 	if err := fs.Parse(args); err != nil {
+ 		return 2
++	}
++	if *engineAddr != "" {
++		*target = *engineAddr
+ 	}
+ 	cfg := session.Config{
+ 		RuntimeSettingsPath:   *settingsPath,
+--- client/internal/session/session.go
++++ research/go-launch/integration/overlay/internal/session/session.go
+@@ -785,6 +785,9 @@
+ 		_ = conn.Close()
+ 	}()
+ 
++	if err := s.waitEngineReady(ctx); err != nil {
++		return s.setFailure("engine", "engine_not_ready", err)
++	}
+ 	if err := s.doInfo(ctx); err != nil {
+ 		return s.setFailure("info", "info_failed", err)
+ 	}
+@@ -804,6 +807,46 @@
+ 		s.notes = append(s.notes, fmt.Sprintf("apiversion=%d < 11: Oracle not supported by Capture Age", s.info.GetApiversion()))
+ 	}
+ 	return s.doLoadAndFrames(ctx)
++}
++
++// waitEngineReady retries an unrecorded, read-only Info RPC on the main
++// connection after a pure-Go launch. It does not touch the recorder: the first
++// recorded message remains the c2s Info request in doInfo. Attach mode skips
++// this because the engine is already established.
++func (s *session) waitEngineReady(ctx context.Context) error {
++	if s.lifecycle.ResolvedMode != "launch" {
++		return nil
++	}
++	deadline := time.Now().Add(60 * time.Second)
++	if s.cfg.StartTimeout > 0 && s.cfg.StartTimeout < 60*time.Second {
++		deadline = time.Now().Add(s.cfg.StartTimeout)
++	}
++	attempt := 0
++	for {
++		attempt++
++		pctx, cancel := context.WithTimeout(ctx, 3*time.Second)
++		var resp []byte
++		err := s.conn.Invoke(pctx, wire.PathInfo, []byte{}, &resp, grpc.ForceCodec(wire.RawCodec{}), grpc.MaxCallRecvMsgSize(maxRecvMsgSize))
++		cancel()
++		if err == nil {
++			s.logf("engine: readiness Info RPC succeeded after %d attempt(s) (%d response bytes)", attempt, len(resp))
++			return nil
++		}
++		if ctx.Err() != nil {
++			return ctx.Err()
++		}
++		if time.Now().After(deadline) {
++			return fmt.Errorf("engine listener is up but Info did not succeed within the readiness window (%d attempt(s)): %v", attempt, err)
++		}
++		if attempt == 1 || attempt%5 == 0 {
++			s.logf("engine: waiting for mTLS Info readiness (attempt %d): %v", attempt, err)
++		}
++		select {
++		case <-ctx.Done():
++			return ctx.Err()
++		case <-time.After(500 * time.Millisecond):
++		}
++	}
+ }
+ 
+ func (s *session) tlsCredentials() (credentials.TransportCredentials, error) {
+@@ -949,31 +992,38 @@
+ 		lc.LaunchCommand = engine.LaunchSteamCommand()
+ 		launchAt := time.Now().UTC()
+ 		lc.LaunchedUTC = utc(launchAt)
+-		s.lifecycleEvent(&lc, "launching engine via Steam URL: %s", strings.Join(lc.LaunchCommand, " "))
+-		if err := engine.LaunchViaSteam(s.logf); err != nil {
+-			return err
+-		}
+-		procs, appearedAt, err := engine.WaitForGameProcesses(25 * time.Second)
+-		if err != nil {
+-			s.lifecycleEvent(&lc, "cmd start produced no AoE2DE_s.exe within 25s; falling back to rundll32 URL handler: %v", err)
+-			if err2 := engine.LaunchRundll(s.logf); err2 != nil {
+-				return err2
+-			}
+-			procs, appearedAt, err = engine.WaitForGameProcesses(30 * time.Second)
+-			if err != nil {
+-				return fmt.Errorf("engine did not start via Steam URL: %w", err)
+-			}
+-		}
+-		lc.NewPIDs = engine.PIDs(procs)
+-		s.lifecycleEvent(&lc, "new engine process(es) appeared: %v", lc.NewPIDs)
++		s.lifecycleEvent(&lc, "launching engine via pure-Go ShellExecuteExW: %s", strings.Join(lc.LaunchCommand, " "))
++		launchErr := engine.LaunchViaSteam(s.logf)
++		if launchErr != nil {
++			// Only a failed ShellExecuteExW call triggers the fallback. A
++			// successful call is never retried, because a second URL/applaunch
++			// could start a second game instance.
++			lc.LaunchCommand = append(lc.LaunchCommand, "fallback=CreateProcess(steam.exe -applaunch 813780)")
++			s.lifecycleEvent(&lc, "ShellExecuteExW failed: %v; falling back to CreateProcessW steam.exe -applaunch 813780", launchErr)
++			if err := engine.LaunchSteamAppLaunch(s.logf); err != nil {
++				return fmt.Errorf("both pure-Go Steam launch methods failed: ShellExecuteExW: %v; steam.exe -applaunch: %v", launchErr, err)
++			}
++		}
++		// Readiness is the listener plus the mTLS Info retry in
++		// waitEngineReady. Process visibility is not required: a Low-integrity
++		// process cannot enumerate the engine, and a slow start may not show a
++		// process for several seconds.
+ 		reach, err := engine.WaitForTarget(s.cfg.Target, s.cfg.StartTimeout)
+ 		if err != nil {
+-			return err
++			return fmt.Errorf("no engine listener after pure-Go Steam launch: %w", err)
+ 		}
+ 		lc.TargetReachableUTC = utc(reach)
+ 		lc.TargetWaitMS = float64(reach.Sub(launchAt).Nanoseconds()) / 1e6
+ 		s.lifecycleEvent(&lc, "target %s reachable after %.0f ms", s.cfg.Target, lc.TargetWaitMS)
+-		_ = appearedAt
++		procs, perr := engine.GameProcesses()
++		if perr == nil {
++			lc.NewPIDs = engine.PIDs(procs)
++		}
++		if len(lc.NewPIDs) == 0 {
++			s.lifecycleEvent(&lc, "engine process not visible in this context; listener owner PID comes from the TCP table")
++		} else {
++			s.lifecycleEvent(&lc, "new engine process(es) observed: %v", lc.NewPIDs)
++		}
+ 		return nil
+ 	}
+ 
+@@ -1000,14 +1050,14 @@
+ 			orig, cmd, stoppedAt, err := engine.StopGameProcesses(s.logf)
+ 			lc.OriginalPIDs = engine.PIDs(orig)
+ 			lc.StopCommand = cmd
+-			lc.StopMethod = "taskkill /F /T /IM AoE2DE_s.exe"
++			lc.StopMethod = engine.StopMethod
+ 			lc.StoppedUTC = stoppedAt
+ 			if err != nil {
+ 				return lc, fmt.Errorf("stopping original engine: %w", err)
+ 			}
+ 			s.lifecycleEvent(&lc, "stopped original engine pid(s) %v at %s via %s", lc.OriginalPIDs, stoppedAt, lc.StopMethod)
+ 			if err := engine.WaitForTargetClosed(s.cfg.Target, 15*time.Second); err != nil {
+-				s.logf("engine: warning: %v", err)
++				return lc, fmt.Errorf("old engine listener still open after stop: %w", err)
+ 			}
+ 			time.Sleep(2 * time.Second)
+ 		} else {
+--- client/internal/engine/engine.go
++++ research/go-launch/integration/overlay/internal/engine/engine.go
+@@ -1,67 +1,50 @@
+ // Package engine contains the Windows process/TCP helpers used to inspect,
+-// stop and launch the AoE2 DE engine. All child processes are started with
+-// CREATE_NO_WINDOW so the capture never flashes console windows.
++// stop and launch the AoE2 DE engine.
++//
++// CANDIDATE (research only): every helper talks to Win32 directly through
++// golang.org/x/sys/windows or cadeclient/internal/winproc. No tasklist,
++// netstat, taskkill, cmd.exe or rundll32 child process is started. This file
++// exists only in the research candidate tree; the frozen client/ tree is
++// untouched.
+ package engine
+ 
+ import (
+-	"encoding/csv"
+ 	"fmt"
+-	"io"
+ 	"net"
+-	"os/exec"
++	"path/filepath"
+ 	"sort"
+-	"strconv"
+ 	"strings"
+-	"syscall"
+ 	"time"
+ 
+ 	"cadeclient/internal/capture"
++	"cadeclient/internal/winproc"
++
++	"golang.org/x/sys/windows"
+ )
+ 
+ const (
+-	createNoWindow = 0x08000000
+-	steamURL       = "steam://rungameid/813780"
++	// EngineExe is the image name of the AoE2 DE replay engine.
++	EngineExe = winproc.EngineExe
++	// SteamURL is the registered URL for the engine (app 813780).
++	SteamURL = winproc.SteamURL
++	// StopMethod is recorded in the manifest.
++	StopMethod = "pure-go: OpenProcess(PROCESS_TERMINATE|SYNCHRONIZE|PROCESS_QUERY_LIMITED_INFORMATION)+TerminateProcess on image-verified AoE2DE_s.exe / 4341 listener owner"
+ )
+ 
+-// runHidden executes a program without opening a console window.
+-func runHidden(name string, args ...string) ([]byte, error) {
+-	cmd := exec.Command(name, args...)
+-	cmd.SysProcAttr = &syscall.SysProcAttr{HideWindow: true, CreationFlags: createNoWindow}
+-	out, err := cmd.CombinedOutput()
+-	if err != nil {
+-		return out, fmt.Errorf("%s %s: %v: %s", name, strings.Join(args, " "), err, strings.TrimSpace(string(out)))
+-	}
++// ListProcesses returns the processes visible to this process through
++// CreateToolhelp32Snapshot. Under a Low-integrity token this view is limited to
++// same-or-lower integrity processes; see research/go-launch/README.md.
++func ListProcesses() ([]capture.ProcessInfo, error) {
++	procs, err := winproc.EnumerateToolhelp()
++	if err != nil {
++		return nil, err
++	}
++	out := make([]capture.ProcessInfo, 0, len(procs))
++	for _, p := range procs {
++		out = append(out, capture.ProcessInfo{Name: p.Name, PID: int(p.PID)})
++	}
++	sort.Slice(out, func(i, j int) bool { return out[i].PID < out[j].PID })
+ 	return out, nil
+-}
+-
+-// ListProcesses returns all visible processes from tasklist.
+-func ListProcesses() ([]capture.ProcessInfo, error) {
+-	out, err := runHidden("tasklist", "/FO", "CSV", "/NH")
+-	if err != nil {
+-		return nil, err
+-	}
+-	r := csv.NewReader(strings.NewReader(string(out)))
+-	r.FieldsPerRecord = -1
+-	var procs []capture.ProcessInfo
+-	for {
+-		rec, err := r.Read()
+-		if err == io.EOF {
+-			break
+-		}
+-		if err != nil {
+-			continue
+-		}
+-		if len(rec) < 2 {
+-			continue
+-		}
+-		pid, err := strconv.Atoi(strings.TrimSpace(rec[1]))
+-		if err != nil {
+-			continue
+-		}
+-		procs = append(procs, capture.ProcessInfo{Name: strings.TrimSpace(rec[0]), PID: pid})
+-	}
+-	sort.Slice(procs, func(i, j int) bool { return procs[i].PID < procs[j].PID })
+-	return procs, nil
+ }
+ 
+ // FindProcesses returns processes whose image name matches one of the given
+@@ -84,23 +67,30 @@
+ 	return out, nil
+ }
+ 
+-// GameProcesses returns running AoE2DE_s.exe processes. It merges tasklist
+-// output with the PIDs owning the 4341 listeners from netstat: in sandboxed
+-// child contexts tasklist can see only a subset of processes, while netstat
+-// still reports the real listener owner.
++// GameProcesses returns AoE2DE_s.exe processes. Toolhelp output is merged with
++// the 4341 listener owner from GetExtendedTcpTable, so a Low-integrity capture
++// process can still identify the engine PID even though Toolhelp cannot see it.
+ func GameProcesses() ([]capture.ProcessInfo, error) {
+ 	all, listErr := ListProcesses()
+ 	seen := map[int]bool{}
+ 	var out []capture.ProcessInfo
+ 	for _, p := range all {
+-		if strings.EqualFold(p.Name, "AoE2DE_s.exe") {
++		if strings.EqualFold(p.Name, EngineExe) {
+ 			out = append(out, p)
+ 			seen[p.PID] = true
+ 		}
+ 	}
+ 	for _, l := range Listeners(4341) {
+ 		if l.PID > 0 && !seen[l.PID] {
+-			out = append(out, capture.ProcessInfo{Name: "AoE2DE_s.exe", PID: l.PID})
++			// Verify the image path when the OS allows it (OpenProcess +
++			// QueryFullProcessImageName works by PID even at Low integrity).
++			name := EngineExe
++			if path, perr := winproc.ProcessPath(uint32(l.PID)); perr == nil {
++				if !strings.EqualFold(filepath.Base(path), EngineExe) {
++					name = filepath.Base(path)
++				}
++			}
++			out = append(out, capture.ProcessInfo{Name: name, PID: l.PID})
+ 			seen[l.PID] = true
+ 		}
+ 	}
+@@ -111,12 +101,14 @@
+ 	return out, nil
+ }
+ 
+-// CaptureAgeProcesses returns running Capture Age processes.
++// CaptureAgeProcesses returns running Capture Age processes visible to
++// Toolhelp. A Low-integrity process cannot see the Medium-integrity Capture
++// Age; the 4341 client-connection check covers a connected Capture Age.
+ func CaptureAgeProcesses() ([]capture.ProcessInfo, error) {
+ 	return FindProcesses("captureage")
+ }
+ 
+-// PIDs extracts the PID list from process info.
++// PIDs extracts PIDs from process info.
+ func PIDs(procs []capture.ProcessInfo) []int {
+ 	out := make([]int, 0, len(procs))
+ 	for _, p := range procs {
+@@ -135,68 +127,53 @@
+ 	return true
+ }
+ 
+-type netRow struct {
+-	localAddr, remoteAddr, state string
+-	localPort, remotePort, pid   int
+-}
+-
+-func netstatRows() []netRow {
+-	out, err := runHidden("netstat", "-ano", "-p", "tcp")
++// Listeners returns TCP listeners on the given local port from
++// iphlpapi!GetExtendedTcpTable. It replaces netstat -ano -p tcp, which was
++// IPv4-only and required a child process.
++func Listeners(port int) []capture.ListenerInfo {
++	rows, err := winproc.TCPRows()
+ 	if err != nil {
+ 		return nil
+ 	}
+-	var rows []netRow
+-	for _, line := range strings.Split(string(out), "\n") {
+-		f := strings.Fields(strings.TrimSpace(line))
+-		if len(f) < 5 || !strings.EqualFold(f[0], "TCP") {
++	var list []capture.ListenerInfo
++	for _, r := range winproc.ListenersForPort(rows, port) {
++		list = append(list, capture.ListenerInfo{LocalAddress: r.LocalAddr, LocalPort: r.LocalPort, State: r.State, PID: int(r.PID)})
++	}
++	sort.Slice(list, func(i, j int) bool {
++		if list[i].PID != list[j].PID {
++			return list[i].PID < list[j].PID
++		}
++		return list[i].LocalAddress < list[j].LocalAddress
++	})
++	return list
++}
++
++// ClientConnections returns ESTABLISHED connections whose remote port is the
++// engine port. They are used to refuse capture while another client (usually
++// Capture Age) is attached.
++func ClientConnections(port int) []capture.ConnInfo {
++	rows, err := winproc.TCPRows()
++	if err != nil {
++		return nil
++	}
++	var list []capture.ConnInfo
++	for _, r := range winproc.ClientsForPort(rows, port) {
++		if r.PID <= 0 {
+ 			continue
+ 		}
+-		lh, lpStr, err1 := net.SplitHostPort(f[1])
+-		rh, rpStr, err2 := net.SplitHostPort(f[2])
+-		if err1 != nil || err2 != nil {
+-			continue
+-		}
+-		lp, _ := strconv.Atoi(lpStr)
+-		rp, _ := strconv.Atoi(rpStr)
+-		pid, _ := strconv.Atoi(f[len(f)-1])
+-		rows = append(rows, netRow{localAddr: lh, remoteAddr: rh, state: f[3], localPort: lp, remotePort: rp, pid: pid})
+-	}
+-	return rows
+-}
+-
+-// Listeners returns TCP listeners on the given local port from netstat.
+-func Listeners(port int) []capture.ListenerInfo {
+-	var list []capture.ListenerInfo
+-	for _, r := range netstatRows() {
+-		if r.localPort != port || r.state != "LISTENING" {
+-			continue
+-		}
+-		list = append(list, capture.ListenerInfo{LocalAddress: r.localAddr, LocalPort: r.localPort, State: r.state, PID: r.pid})
++		list = append(list, capture.ConnInfo{
++			LocalAddress: r.LocalAddr, LocalPort: r.LocalPort,
++			RemoteAddress: r.RemoteAddr, RemotePort: r.RemotePort,
++			State: r.State, PID: int(r.PID),
++		})
+ 	}
+ 	return list
+ }
+ 
+-// ClientConnections returns established client-side connections to the given
+-// engine port. When Capture Age is connected, its two connections show up here
+-// with the Capture Age PID, even in a sandboxed child context where tasklist
+-// cannot see those processes.
+-func ClientConnections(port int) []capture.ConnInfo {
+-	var list []capture.ConnInfo
+-	for _, r := range netstatRows() {
+-		if r.remotePort != port || r.state != "ESTABLISHED" || r.pid <= 0 {
+-			continue
+-		}
+-		list = append(list, capture.ConnInfo{
+-			LocalAddress: r.localAddr, LocalPort: r.localPort,
+-			RemoteAddress: r.remoteAddr, RemotePort: r.remotePort,
+-			State: r.state, PID: r.pid,
+-		})
+-	}
+-	return list
+-}
+-
+-// StopGameProcesses force-stops all AoE2DE_s.exe processes and waits for them
+-// to disappear. It returns the PIDs that were running before the stop.
++// StopGameProcesses force-stops AoE2DE_s.exe with OpenProcess +
++// TerminateProcess. The PID comes from Toolhelp (Medium integrity) or the 4341
++// listener owner (works at Low integrity). The image path is verified before
++// terminating when the OS allows the query, which guards against PID reuse.
+ func StopGameProcesses(logf func(string, ...any)) (orig []capture.ProcessInfo, stopCmd []string, stoppedUTC string, err error) {
+ 	orig, err = GameProcesses()
+ 	if err != nil {
+@@ -205,58 +182,104 @@
+ 	if len(orig) == 0 {
+ 		return nil, nil, "", nil
+ 	}
+-	stopCmd = []string{"taskkill", "/F", "/T", "/IM", "AoE2DE_s.exe"}
+-	_, tkErr := runHidden(stopCmd[0], stopCmd[1:]...)
+-	if tkErr != nil {
+-		// A sandboxed child context may be unable to see the engine process by
+-		// name; try the listener owner PID explicitly as a second route.
+-		for _, p := range orig {
+-			_, _ = runHidden("taskkill", "/F", "/T", "/PID", strconv.Itoa(p.PID))
+-		}
++	stopCmd = []string{"OpenProcess+TerminateProcess", "image-verified EngineExe / 4341 listener-owner PIDs"}
++	var problems []string
++	for _, p := range orig {
++		pid := uint32(p.PID)
++		if path, perr := winproc.ProcessPath(pid); perr == nil {
++			if !strings.EqualFold(filepath.Base(path), EngineExe) {
++				msg := fmt.Sprintf("pid %d image is %s, not %s; refusing to terminate", pid, path, EngineExe)
++				logf("engine: %s", msg)
++				problems = append(problems, msg)
++				continue
++			}
++		} else {
++			logf("engine: warning: cannot query image path for pid %d (%v); PID came from Toolhelp exact-name match or the 4341 listener owner", pid, perr)
++		}
++		h, oerr := windows.OpenProcess(windows.PROCESS_TERMINATE|windows.SYNCHRONIZE|windows.PROCESS_QUERY_LIMITED_INFORMATION, false, pid)
++		if oerr != nil {
++			msg := fmt.Sprintf("OpenProcess(PROCESS_TERMINATE, pid=%d): %v", pid, oerr)
++			logf("engine: %s", msg)
++			problems = append(problems, msg)
++			continue
++		}
++		if terr := windows.TerminateProcess(h, 1); terr != nil {
++			msg := fmt.Sprintf("TerminateProcess(pid=%d): %v", pid, terr)
++			logf("engine: %s", msg)
++			problems = append(problems, msg)
++		} else {
++			ev, werr := windows.WaitForSingleObject(h, 5000)
++			code := uint32(0)
++			_ = windows.GetExitCodeProcess(h, &code)
++			logf("engine: TerminateProcess(pid=%d) sent; wait_event=0x%x wait_err=%v exit_code=%d", pid, ev, werr, code)
++		}
++		_ = windows.CloseHandle(h)
+ 	}
+ 	deadline := time.Now().Add(20 * time.Second)
+-	for time.Now().Before(deadline) {
++	for {
+ 		cur, _ := GameProcesses()
+ 		if len(cur) == 0 {
+ 			return orig, stopCmd, time.Now().UTC().Format(time.RFC3339Nano), nil
+ 		}
++		if time.Now().After(deadline) {
++			if len(problems) > 0 {
++				return orig, stopCmd, "", fmt.Errorf("engine process(es) %v still running after pure-Go termination: %s", PIDs(cur), strings.Join(problems, "; "))
++			}
++			return orig, stopCmd, "", fmt.Errorf("engine process(es) %v still running after pure-Go termination", PIDs(cur))
++		}
+ 		time.Sleep(500 * time.Millisecond)
+ 	}
+-	cur, _ := GameProcesses()
+-	return orig, stopCmd, "", fmt.Errorf("engine process(es) %v are still running after taskkill (taskkill: %v). This process context may not be allowed to see or stop them: in the sandboxed capture environment tasklist/taskkill see only a subset of processes while netstat still reports the listener. Stop the engine externally from a host shell (e.g. PowerShell: Stop-Process -Name AoE2DE_s -Force), then rerun with --engine attach or --engine launch", PIDs(cur), tkErr)
+ }
+ 
+ // LaunchSteamCommand is the command line recorded in the manifest.
+ func LaunchSteamCommand() []string {
+-	return []string{"cmd.exe", "/c", "start", "", steamURL}
+-}
+-
+-// LaunchViaSteam asks Steam to start AoE2 DE through its registered URL
+-// handler (directly starting AoE2DE_s.exe crashed in tier0_s64.dll in the
+-// task-3 baseline).
++	return []string{"ShellExecuteExW(open)", SteamURL}
++}
++
++// LaunchViaSteam asks Steam to start AoE2 DE through the registered steam://
++// URL handler, using ShellExecuteExW inside this process. A nil error means the
++// shell accepted the request, not that the engine is ready; the caller must
++// wait for the 4341 listener and a successful Info call.
+ func LaunchViaSteam(logf func(string, ...any)) error {
+-	args := LaunchSteamCommand()
+-	logf("engine: launching via Steam URL: %s", strings.Join(args, " "))
+-	if _, err := runHidden(args[0], args[1:]...); err != nil {
+-		logf("engine: cmd start failed: %v; trying rundll32 URL handler", err)
+-		fallback := []string{"rundll32.exe", "url.dll,FileProtocolHandler", steamURL}
+-		if _, err2 := runHidden(fallback[0], fallback[1:]...); err2 != nil {
+-			return fmt.Errorf("both Steam URL launchers failed: %v / %v", err, err2)
+-		}
++	logf("engine: launching via pure-Go ShellExecuteExW: open %s", SteamURL)
++	res, err := winproc.ShellExecuteURL(SteamURL, "open", int32(windows.SW_SHOWNORMAL), 3*time.Second, false)
++	logf("engine: ShellExecuteExW success=%v last_error=%d last_error_text=%q hinst=0x%x hprocess=%v pid=%d process_exited=%v exit_code=%d err=%v",
++		res.Success, res.LastError, res.LastErrorTxt, res.HInstApp, res.HasProcess, res.PID, res.ProcessExited, res.ExitCode, err)
++	if err != nil {
++		return err
+ 	}
+ 	return nil
+ }
+ 
+-// LaunchRundll is a secondary launcher used as a fallback if Steam does not
+-// pick up the URL via cmd start.
++// LaunchSteamAppLaunch is the fallback: CreateProcessW steam.exe -applaunch
++// 813780. It still depends on the running Steam client's single-instance IPC.
++func LaunchSteamAppLaunch(logf func(string, ...any)) error {
++	info, err := winproc.ResolveSteamExe("")
++	if err != nil {
++		return fmt.Errorf("resolve steam.exe: %w", err)
++	}
++	logf("engine: fallback CreateProcessW %q -applaunch %s (steam path from %s)", info.Path, winproc.SteamApp, info.Source)
++	res, child, lerr := winproc.LaunchSteamAppLaunch(info.Path, winproc.SteamApp, 5*time.Second, false)
++	if child != nil {
++		// Closing the handle does not kill the helper. If it is still alive
++		// after 5s it may be a stuck child (sandbox/IL) or the primary Steam
++		// client (Steam was not running); the caller's port polling decides.
++		logf("engine: steam.exe helper pid=%d still running after wait; handle closed (not killed)", child.PID)
++		child.Close()
++	}
++	logf("engine: steam.exe -applaunch result: pid=%d wait_event=%s exited=%v exit_code=%d err=%v", res.PID, res.WaitEvent, res.Exited, res.ExitCode, lerr)
++	return lerr
++}
++
++// LaunchRundll is kept as the historical fallback name; it now runs the
++// pure-Go steam.exe -applaunch path instead of spawning rundll32.
+ func LaunchRundll(logf func(string, ...any)) error {
+-	args := []string{"rundll32.exe", "url.dll,FileProtocolHandler", steamURL}
+-	logf("engine: launching via rundll32 URL handler: %s", strings.Join(args, " "))
+-	_, err := runHidden(args[0], args[1:]...)
+-	return err
+-}
+-
+-// WaitForGameProcesses waits until at least one AoE2DE_s.exe process exists.
++	return LaunchSteamAppLaunch(logf)
++}
++
++// WaitForGameProcesses waits until at least one AoE2DE_s.exe is visible or a
++// 4341 listener names it. It is retained for diagnostics; launch readiness no
++// longer depends on process visibility.
+ func WaitForGameProcesses(timeout time.Duration) ([]capture.ProcessInfo, time.Time, error) {
+ 	deadline := time.Now().Add(timeout)
+ 	for time.Now().Before(deadline) {
+@@ -269,7 +292,9 @@
+ 	return nil, time.Time{}, fmt.Errorf("no AoE2DE_s.exe process appeared within %s", timeout)
+ }
+ 
+-// WaitForTarget waits until a TCP connection to addr succeeds.
++// WaitForTarget waits until a TCP connection to addr succeeds. A successful
++// TCP connect only means something is listening; the caller still waits for
++// the mTLS Info RPC to succeed before recording the session.
+ func WaitForTarget(addr string, timeout time.Duration) (time.Time, error) {
+ 	deadline := time.Now().Add(timeout)
+ 	for time.Now().Before(deadline) {

@@ -1,0 +1,352 @@
+0x102b01f80: stp      x24, x23, [sp, #-0x40]!
+0x102b01f84: stp      x22, x21, [sp, #0x10]
+0x102b01f88: stp      x20, x19, [sp, #0x20]
+0x102b01f8c: stp      x29, x30, [sp, #0x30]
+0x102b01f90: add      x29, sp, #0x30
+0x102b01f94: sub      sp, sp, #0x3c0
+0x102b01f98: mov      x19, x0
+0x102b01f9c: adrp     x21, #0x105708000
+0x102b01fa0: add      x21, x21, #0x7a8
+0x102b01fa4: ldrb     w8, [x21, #2]
+0x102b01fa8: cbz      w8, #0x102b01fd0
+0x102b01fac: adrp     x8, #0x105708000
+0x102b01fb0: add      x8, x8, #0x788
+0x102b01fb4: ldr      x0, [x8]
+0x102b01fb8: adrp     x2, #0x10418b000
+0x102b01fbc: add      x2, x2, #0xb44   ; -> 0x10418bb44 "Initializing sound system..."
+0x102b01fc0: mov      w1, #2
+0x102b01fc4: mov      w3, #0
+0x102b01fc8: mov      x4, #0
+0x102b01fcc: bl       #0x102f8de48
+0x102b01fd0: add      x0, sp, #0x1f8
+0x102b01fd4: bl       #0x1010f5420
+0x102b01fd8: add      x0, sp, #0x1f8
+0x102b01fdc: bl       #0x1010f4f6c
+0x102b01fe0: ldrb     w8, [x21, #2]
+0x102b01fe4: cmp      w0, #1
+0x102b01fe8: b.ne     #0x102b02370
+0x102b01fec: cmp      w8, #2
+0x102b01ff0: b.lo     #0x102b02018
+0x102b01ff4: adrp     x8, #0x105708000
+0x102b01ff8: add      x8, x8, #0x788
+0x102b01ffc: ldr      x0, [x8]
+0x102b02000: adrp     x2, #0x10418b000
+0x102b02004: add      x2, x2, #0xb86   ; -> 0x10418bb86 "Memory manager initialized"
+0x102b02008: mov      w1, #2
+0x102b0200c: mov      w3, #0
+0x102b02010: mov      x4, #0
+0x102b02014: bl       #0x102f8de48
+0x102b02018: add      x0, sp, #0x1f7
+0x102b0201c: bl       #0x1012d7bc8
+0x102b02020: add      x0, sp, #0x1f7
+0x102b02024: bl       #0x1012d7b44
+0x102b02028: ldrb     w8, [x21, #2]
+0x102b0202c: cmp      w8, #2
+0x102b02030: cbz      x0, #0x102b02390
+0x102b02034: b.lo     #0x102b0205c
+0x102b02038: adrp     x8, #0x105708000
+0x102b0203c: add      x8, x8, #0x788
+0x102b02040: ldr      x0, [x8]
+0x102b02044: adrp     x2, #0x10418b000
+0x102b02048: add      x2, x2, #0xbc9   ; -> 0x10418bbc9 "Streaming manager initialized"
+0x102b0204c: mov      w1, #2
+0x102b02050: mov      w3, #0
+0x102b02054: mov      x4, #0
+0x102b02058: bl       #0x102f8de48
+0x102b0205c: add      x0, sp, #0x1b0
+0x102b02060: bl       #0x1012d7bcc
+0x102b02064: add      x1, sp, #0x1b0
+0x102b02068: mov      x0, x19
+0x102b0206c: mov      x2, #0
+0x102b02070: bl       #0x1028406a8
+0x102b02074: ldrb     w8, [x21, #2]
+0x102b02078: cmp      w0, #1
+0x102b0207c: b.ne     #0x102b023ac
+0x102b02080: cmp      w8, #2
+0x102b02084: b.lo     #0x102b020ac
+0x102b02088: adrp     x8, #0x105708000
+0x102b0208c: add      x8, x8, #0x788
+0x102b02090: ldr      x0, [x8]
+0x102b02094: adrp     x2, #0x10418b000
+0x102b02098: add      x2, x2, #0xc0e   ; -> 0x10418bc0e "Streaming device initialized"
+0x102b0209c: mov      w1, #2
+0x102b020a0: mov      w3, #0
+0x102b020a4: mov      x4, #0
+0x102b020a8: bl       #0x102f8de48
+0x102b020ac: adrp     x23, #0x105696000
+0x102b020b0: add      x23, x23, #0x53
+0x102b020b4: add      x22, sp, #0xd0
+0x102b020b8: stp      x23, xzr, [sp, #0xd8]
+0x102b020bc: stp      xzr, x23, [sp, #0xe8]
+0x102b020c0: stp      xzr, xzr, [sp, #0xf8]
+0x102b020c4: adrp     x20, #0x10410e000
+0x102b020c8: add      x20, x20, #0x5b8
+0x102b020cc: add      x0, x22, #8
+0x102b020d0: mov      x1, x20
+0x102b020d4: bl       #0x10299ca9c
+0x102b020d8: adrp     x8, #0x10461c000
+0x102b020dc: ldr      d0, [x8, #0xa88]
+0x102b020e0: str      d0, [sp, #0xd0]
+0x102b020e4: add      x0, x22, #0x20
+0x102b020e8: mov      x1, x20
+0x102b020ec: bl       #0x10299ca9c
+0x102b020f0: mov      w8, #0x100
+0x102b020f4: strh     w8, [sp, #0x108]
+0x102b020f8: strb     wzr, [sp, #0x10a]
+0x102b020fc: stp      xzr, xzr, [sp, #0x60]
+0x102b02100: str      x23, [sp, #0x58]
+0x102b02104: add      x8, sp, #0x198
+0x102b02108: add      x0, sp, #0xd0
+0x102b0210c: add      x5, sp, #0x58
+0x102b02110: mov      w1, #0
+0x102b02114: mov      w2, #0
+0x102b02118: mov      w3, #-1
+0x102b0211c: mov      w4, #1
+0x102b02120: bl       #0x1028a3cd4
+0x102b02124: add      x0, sp, #0x58
+0x102b02128: bl       #0x10299c954
+0x102b0212c: add      x0, x22, #0x20
+0x102b02130: bl       #0x10299c954
+0x102b02134: add      x0, x22, #8
+0x102b02138: bl       #0x10299c954
+0x102b0213c: ldr      x1, [sp, #0x198]
+0x102b02140: add      x0, sp, #0x58
+0x102b02144: bl       #0x1002cc5f8
+0x102b02148: add      x20, sp, #0xd0
+0x102b0214c: add      x8, sp, #0xd0
+0x102b02150: add      x0, sp, #0x58
+0x102b02154: bl       #0x100c9b7f4
+0x102b02158: ldrsb    w8, [sp, #0xe7]
+0x102b0215c: ldr      x9, [sp, #0xd0]
+0x102b02160: cmp      w8, #0
+0x102b02164: csel     x20, x9, x20, lt
+0x102b02168: mov      x0, x20
+0x102b0216c: bl       #0x103dc4c60
+0x102b02170: mov      x1, x0
+0x102b02174: add      x22, sp, #0x180
+0x102b02178: add      x8, sp, #0x180
+0x102b0217c: mov      x0, x20
+0x102b02180: mov      w2, #0x2f
+0x102b02184: bl       #0x10289918c
+0x102b02188: add      x0, sp, #0xd0
+0x102b0218c: bl       #0x10027d298
+0x102b02190: add      x0, sp, #0x58
+0x102b02194: bl       #0x10027d298
+0x102b02198: ldrsb    w8, [sp, #0x197]
+0x102b0219c: ldr      x9, [sp, #0x180]
+0x102b021a0: cmp      w8, #0
+0x102b021a4: csel     x1, x9, x22, lt
+0x102b021a8: add      x0, x19, #0x10
+0x102b021ac: bl       #0x102b00368
+0x102b021b0: ldrb     w8, [x21, #2]
+0x102b021b4: cbz      w8, #0x102b021dc
+0x102b021b8: adrp     x8, #0x105708000
+0x102b021bc: add      x8, x8, #0x788
+0x102b021c0: ldr      x0, [x8]
+0x102b021c4: adrp     x2, #0x10418b000
+0x102b021c8: add      x2, x2, #0xc2b   ; -> 0x10418bc2b "Audio base path set"
+0x102b021cc: mov      w1, #2
+0x102b021d0: mov      w3, #0
+0x102b021d4: mov      x4, #0
+0x102b021d8: bl       #0x102f8de48
+0x102b021dc: stp      xzr, xzr, [sp, #0xf8]
+0x102b021e0: add      x0, sp, #0xd0
+0x102b021e4: bl       #0x10115a710
+0x102b021e8: add      x0, sp, #0x58
+0x102b021ec: bl       #0x10115b284
+0x102b021f0: add      x0, sp, #0xd0
+0x102b021f4: add      x1, sp, #0x58
+0x102b021f8: bl       #0x10115a450
+0x102b021fc: ldrb     w8, [x21, #2]
+0x102b02200: cmp      w0, #1
+0x102b02204: b.ne     #0x102b023f8
+0x102b02208: cmp      w8, #2
+0x102b0220c: b.lo     #0x102b02234
+0x102b02210: adrp     x8, #0x105708000
+0x102b02214: add      x8, x8, #0x788
+0x102b02218: ldr      x0, [x8]
+0x102b0221c: adrp     x2, #0x10418b000
+0x102b02220: add      x2, x2, #0xc61   ; -> 0x10418bc61 "Sound engine initialized"
+0x102b02224: mov      w1, #2
+0x102b02228: mov      w3, #0
+0x102b0222c: mov      x4, #0
+0x102b02230: bl       #0x102f8de48
+0x102b02234: mov      x8, #8
+0x102b02238: movk     x8, #0x3e80, lsl #48
+0x102b0223c: str      x8, [sp, #8]
+0x102b02240: adrp     x8, #0x10461c000
+0x102b02244: ldr      q0, [x8, #0xad0]
+0x102b02248: stur     q0, [sp, #0x10]
+0x102b0224c: adrp     x8, #0x104293000
+0x102b02250: ldr      d0, [x8, #0xf90]
+0x102b02254: str      d0, [sp, #0x20]
+0x102b02258: mov      w8, #2
+0x102b0225c: str      w8, [sp, #0x28]
+0x102b02260: adrp     x8, #0x10461c000
+0x102b02264: ldr      d0, [x8, #0xa90]
+0x102b02268: stur     d0, [sp, #0x2c]
+0x102b0226c: mov      x8, #0x100000000
+0x102b02270: stur     x8, [sp, #0x34]
+0x102b02274: adrp     x8, #0x1042b4000
+0x102b02278: ldr      d0, [x8, #0x3f8]
+0x102b0227c: stur     d0, [sp, #0x3c]
+0x102b02280: mov      w8, #0x101
+0x102b02284: strh     w8, [sp, #0x44]
+0x102b02288: adrp     x8, #0x104293000
+0x102b0228c: ldr      d0, [x8, #0xfe0]
+0x102b02290: adrp     x8, #0x10461c000
+0x102b02294: ldr      d1, [x8, #0xa98]
+0x102b02298: stp      d0, d1, [sp, #0x48]
+0x102b0229c: add      x0, sp, #8
+0x102b022a0: bl       #0x1012a0b7c
+0x102b022a4: ldrb     w8, [x21, #2]
+0x102b022a8: cmp      w0, #1
+0x102b022ac: cset     w20, eq
+0x102b022b0: b.ne     #0x102b02444
+0x102b022b4: cmp      w8, #2
+0x102b022b8: b.lo     #0x102b022e0
+0x102b022bc: adrp     x8, #0x105708000
+0x102b022c0: add      x8, x8, #0x788
+0x102b022c4: ldr      x0, [x8]
+0x102b022c8: adrp     x2, #0x10418b000
+0x102b022cc: add      x2, x2, #0xca8   ; -> 0x10418bca8 "Spatial audio component initialized"
+0x102b022d0: mov      w1, #2
+0x102b022d4: mov      w3, #0
+0x102b022d8: mov      x4, #0
+0x102b022dc: bl       #0x102f8de48
+0x102b022e0: mov      w8, #0xc
+0x102b022e4: str      x8, [sp]
+0x102b022e8: mov      w0, #0xc
+0x102b022ec: bl       #0x1011616cc
+0x102b022f0: mov      x0, sp
+0x102b022f4: mov      w1, #1
+0x102b022f8: bl       #0x10115bfc8
+0x102b022fc: ldrb     w8, [x21, #2]
+0x102b02300: cmp      w8, #2
+0x102b02304: b.lo     #0x102b0232c
+0x102b02308: adrp     x8, #0x105708000
+0x102b0230c: add      x8, x8, #0x788
+0x102b02310: ldr      x0, [x8]
+0x102b02314: adrp     x2, #0x10418b000
+0x102b02318: add      x2, x2, #0xccc   ; -> 0x10418bccc "Default listener object registered"
+0x102b0231c: mov      w1, #2
+0x102b02320: mov      w3, #0
+0x102b02324: mov      x4, #0
+0x102b02328: bl       #0x102f8de48
+0x102b0232c: mov      x0, x19
+0x102b02330: mov      x1, #0
+0x102b02334: bl       #0x102b02500
+0x102b02338: mov      w8, #1
+0x102b0233c: strb     w8, [x19, #0x88]
+0x102b02340: ldrb     w8, [x21, #2]
+0x102b02344: cbz      w8, #0x102b02428
+0x102b02348: adrp     x8, #0x105708000
+0x102b0234c: add      x8, x8, #0x788
+0x102b02350: ldr      x0, [x8]
+0x102b02354: adrp     x2, #0x10418b000
+0x102b02358: add      x2, x2, #0xcef   ; -> 0x10418bcef "Sound system initialized"
+0x102b0235c: mov      w1, #2
+0x102b02360: mov      w3, #0
+0x102b02364: mov      x4, #0
+0x102b02368: bl       #0x102f8de48
+0x102b0236c: b        #0x102b02428
+0x102b02370: cmp      w8, #2
+0x102b02374: b.lo     #0x102b023d8
+0x102b02378: adrp     x8, #0x105708000
+0x102b0237c: add      x8, x8, #0x788
+0x102b02380: ldr      x0, [x8]
+0x102b02384: adrp     x2, #0x10418b000
+0x102b02388: add      x2, x2, #0xb61   ; -> 0x10418bb61 "Memory manager initialization failed"
+0x102b0238c: b        #0x102b023c8
+0x102b02390: b.lo     #0x102b023d8
+0x102b02394: adrp     x8, #0x105708000
+0x102b02398: add      x8, x8, #0x788
+0x102b0239c: ldr      x0, [x8]
+0x102b023a0: adrp     x2, #0x10418b000
+0x102b023a4: add      x2, x2, #0xba1   ; -> 0x10418bba1 "Streaming manager initialization failed"
+0x102b023a8: b        #0x102b023c8
+0x102b023ac: cmp      w8, #2
+0x102b023b0: b.lo     #0x102b023d8
+0x102b023b4: adrp     x8, #0x105708000
+0x102b023b8: add      x8, x8, #0x788
+0x102b023bc: ldr      x0, [x8]
+0x102b023c0: adrp     x2, #0x10418b000
+0x102b023c4: add      x2, x2, #0xbe7   ; -> 0x10418bbe7 "Streaming device initialization failed"
+0x102b023c8: mov      w1, #2
+0x102b023cc: mov      w3, #0
+0x102b023d0: mov      x4, #0
+0x102b023d4: bl       #0x102f8de48
+0x102b023d8: mov      w20, #0
+0x102b023dc: mov      x0, x20
+0x102b023e0: add      sp, sp, #0x3c0
+0x102b023e4: ldp      x29, x30, [sp, #0x30]
+0x102b023e8: ldp      x20, x19, [sp, #0x20]
+0x102b023ec: ldp      x22, x21, [sp, #0x10]
+0x102b023f0: ldp      x24, x23, [sp], #0x40
+0x102b023f4: ret      
+0x102b023f8: cmp      w8, #2
+0x102b023fc: b.lo     #0x102b02424
+0x102b02400: adrp     x8, #0x105708000
+0x102b02404: add      x8, x8, #0x788
+0x102b02408: ldr      x0, [x8]
+0x102b0240c: adrp     x2, #0x10418b000
+0x102b02410: add      x2, x2, #0xc3f   ; -> 0x10418bc3f "Sound engine initialization faild"
+0x102b02414: mov      w1, #2
+0x102b02418: mov      w3, #0
+0x102b0241c: mov      x4, #0
+0x102b02420: bl       #0x102f8de48
+0x102b02424: mov      w20, #0
+0x102b02428: ldrsb    w8, [sp, #0x197]
+0x102b0242c: tbz      w8, #0x1f, #0x102b02438
+0x102b02430: ldr      x0, [sp, #0x180]
+0x102b02434: bl       #0x103dc2c68
+0x102b02438: add      x0, sp, #0x198
+0x102b0243c: bl       #0x10299c954
+0x102b02440: b        #0x102b023dc
+0x102b02444: cmp      w8, #2
+0x102b02448: b.lo     #0x102b02428
+0x102b0244c: adrp     x8, #0x105708000
+0x102b02450: add      x8, x8, #0x788
+0x102b02454: ldr      x0, [x8]
+0x102b02458: adrp     x2, #0x10418b000
+0x102b0245c: add      x2, x2, #0xc7a   ; -> 0x10418bc7a "Spatial audio component initialization failed"
+0x102b02460: mov      w1, #2
+0x102b02464: mov      w3, #0
+0x102b02468: mov      x4, #0
+0x102b0246c: bl       #0x102f8de48
+0x102b02470: b        #0x102b02428
+0x102b02474: b        #0x102b024d8
+0x102b02478: bl       #0x100017258
+0x102b0247c: mov      x19, x0
+0x102b02480: add      x0, sp, #0xd0
+0x102b02484: bl       #0x10027d298
+0x102b02488: b        #0x102b02490
+0x102b0248c: mov      x19, x0
+0x102b02490: add      x0, sp, #0x58
+0x102b02494: bl       #0x10027d298
+0x102b02498: b        #0x102b024ec
+0x102b0249c: mov      x19, x0
+0x102b024a0: b        #0x102b024ec
+0x102b024a4: bl       #0x100017258
+0x102b024a8: bl       #0x100017258
+0x102b024ac: bl       #0x100017258
+0x102b024b0: mov      x19, x0
+0x102b024b4: add      x0, sp, #0x58
+0x102b024b8: bl       #0x10299c954
+0x102b024bc: add      x0, sp, #0xd0
+0x102b024c0: bl       #0x102836e08
+0x102b024c4: mov      x0, x19
+0x102b024c8: bl       #0x103dc1954
+0x102b024cc: bl       #0x100017258
+0x102b024d0: b        #0x102b024d8
+0x102b024d4: b        #0x102b024d8
+0x102b024d8: mov      x19, x0
+0x102b024dc: ldrsb    w8, [sp, #0x197]
+0x102b024e0: tbz      w8, #0x1f, #0x102b024ec
+0x102b024e4: ldr      x0, [sp, #0x180]
+0x102b024e8: bl       #0x103dc2c68
+0x102b024ec: add      x0, sp, #0x198
+0x102b024f0: bl       #0x10299c954
+0x102b024f4: mov      x0, x19
+0x102b024f8: bl       #0x103dc1954
+0x102b024fc: bl       #0x100017258

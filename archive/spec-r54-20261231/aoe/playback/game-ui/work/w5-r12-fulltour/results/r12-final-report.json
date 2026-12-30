@@ -1,0 +1,331 @@
+{
+  "schema": "aoe-w5-r12-fulltour-final/1",
+  "generatedAt": "2026-12-22T06:42:42Z",
+  "report": {
+    "path": "playback/engine-spec/W5-R12-FULLTOUR-2026-12-22.md",
+    "sha256": "b62922d549bffa427b2345e30be663739ed00bf1a23784846bd19d791264c8ba",
+    "bytes": 22193
+  },
+  "work": "playback/game-ui/work/w5-r12-fulltour",
+  "target": {
+    "app": "public/app.js",
+    "sha256": "361046e87df3f679c6730624afa7963b100bc1906ab813ae09167064e69f344a",
+    "bytes": 248284,
+    "servedFrom": "frozen snapshot copy through in-process proxy; upstream game-ui server on ephemeral port for every other path",
+    "expectation": "R12 HUD-enhanced default (no query; hudfix on by default), frozen snapshot 361046e8… / 248284 B; replaces stale R10 d5 full-tour evidence"
+  },
+  "result": {
+    "path": "playback/game-ui/work/w5-r12-fulltour/results/full-tour.json",
+    "sha256": "80dbe00567059f813247805bb36d104a2521897426e63766aa61cd0c9c9b0791",
+    "bytes": 19275,
+    "ok": true,
+    "checksPassed": 8,
+    "checksTotal": 8,
+    "generatedAt": "2026-12-22T06:40:06.305Z",
+    "finalizedAt": "2026-12-22T06:40:06.319Z"
+  },
+  "coverage": {
+    "requested": 9487,
+    "attempted": 9487,
+    "firstIndex": 0,
+    "lastIndex": 9486,
+    "completedInOrder": true,
+    "dataOk": 9487,
+    "failed": 0,
+    "gaps": 0,
+    "drawObservedFrames": 9487,
+    "drawObservedPct": 100
+  },
+  "timing": {
+    "wallMs": 3170135,
+    "sumSeekMs": 2386933,
+    "avgMs": 251.6,
+    "p50Ms": 256,
+    "p90Ms": 407.1,
+    "p95Ms": 429.8,
+    "p99Ms": 489.5,
+    "maxMs": 617.1,
+    "maxFrame": 9024,
+    "sumLastFetchMs": 400516,
+    "fetchP50": 9,
+    "fetchP95": 155,
+    "fetchMax": 520,
+    "resumedSegments": 1,
+    "calendarElapsedMs": null
+  },
+  "liveness": {
+    "rafCallbacksDuringTour": 38164,
+    "renders0": 7,
+    "rendersEnd": 24866,
+    "rendersDuringTour": 24859
+  },
+  "rows": {
+    "min": 2140,
+    "max": 5811,
+    "sum": 36650584,
+    "zero": 0
+  },
+  "timingOuter": {
+    "wrapperStartUtc": "2026-12-22T05:42:26Z",
+    "segmentStartUtc": "2026-12-22T05:42:26.699Z",
+    "firstFrameRecordUtc": "2026-12-22T05:42:30.589Z",
+    "lastFrameRecordUtc": "2026-12-22T06:40:05.928Z",
+    "segmentEndedUtc": "2026-12-22T06:40:06.098Z",
+    "nodeExitUtc": "2026-12-22T06:40:06Z",
+    "nodeExitRc": 0,
+    "wrapperInvocations": 1,
+    "outerElapsedSec": 3459.3,
+    "firstToLastFrameSec": 3455.339,
+    "framesPerMinInPage": 179.6,
+    "framesPerMinOuter": 164.6
+  },
+  "hostLoad": {
+    "loadavgAtStartFromSegments": [
+      3.3623046875,
+      4.29150390625,
+      4.76318359375
+    ],
+    "loadavgAtEnd": [
+      9.24658203125,
+      8.84521484375,
+      8.6259765625
+    ],
+    "note": "non-quiet shared host; timing not a perf baseline"
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "windowErrors": [],
+    "unhandledRejections": [],
+    "networkFailuresCount": 0,
+    "logEntries": [
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:64507/ui-afri/civ/incas.png"
+      }
+    ],
+    "logEntryCount": 1,
+    "eventsJsonlLines": 162,
+    "eventsBreakdown": {
+      "logEntry": 1,
+      "Media_canceled_ERR_ABORTED": 161
+    },
+    "proxyErrorsFilePresent": false,
+    "note": "networkFailuresCount=0 excludes Media events because inherited addEvent spreads type over event type; events.jsonl has 161 Media net::ERR_ABORTED canceled=true; only logEntry is pre-existing /ui-afri/civ/incas.png 404"
+  },
+  "afterAp": {
+    "failedImgs": 0,
+    "failedMeta": 0,
+    "loadedMeta": 324,
+    "loadedImgs": 56800,
+    "loadedCount": 155,
+    "admissionViolations": 0
+  },
+  "after": {
+    "spritesLoaded": 62,
+    "spritesFailed": 0,
+    "fontMissing": [
+      "缆"
+    ],
+    "missingUi": [],
+    "rows": 5152,
+    "frame": 9486,
+    "dataFrame": 9486,
+    "playing": false,
+    "preset": "native",
+    "debug": false
+  },
+  "endPromptAtFinal": {
+    "open": true,
+    "hover": null,
+    "note": "",
+    "drawn": true,
+    "drawMs": 3.9,
+    "title": "游戏回放已完成。",
+    "buttons": [
+      "返回地图",
+      "离开地图"
+    ],
+    "frame": 9486
+  },
+  "initial": {
+    "ready": true,
+    "frame": 0,
+    "frameCount": 9487,
+    "preset": "native",
+    "debug": false,
+    "rows": 3877,
+    "renders": 7,
+    "loadMs": 1562,
+    "errors": null,
+    "apLoaded": 70,
+    "heapMB": 128
+  },
+  "resumability": {
+    "schema": "aoe-w5-current-fulltour-journal/1",
+    "segmentsStarted": 1,
+    "segmentsCompleted": 1,
+    "traverseSegments": [
+      {
+        "seg": 1,
+        "startIndex": 0,
+        "endIndex": 9486,
+        "loopWallMs": 3170135,
+        "badThisSegment": 0
+      }
+    ],
+    "finalVerifySegments": [],
+    "uncleanTerminations": [],
+    "uncleanCount": 0,
+    "duplicateFrameRecords": 0,
+    "badJournalLines": 0,
+    "journalRecords": 9487,
+    "archivedBeforeStart": true
+  },
+  "integrity": {
+    "snapshotUnchangedAtFinalize": true,
+    "snapshotProblems": [],
+    "diskEqualsSnapshotAtCapture": true,
+    "diskAppEqualsSnapshotAtFinalize": true,
+    "allServedAssetHashesMatchSnapshot": true
+  },
+  "hashes": {
+    "snapshot/app.js": {
+      "sha256": "361046e87df3f679c6730624afa7963b100bc1906ab813ae09167064e69f344a",
+      "bytes": 248284
+    },
+    "snapshot/index.html": {
+      "sha256": "a89aaf07c6815d57bba07a6dd41b1a42b5445072c98507e8c18040f0569ec2dd",
+      "bytes": 13338
+    },
+    "snapshot/app.css": {
+      "sha256": "0bf0da725a79a3fe6283ad93ff19b1d8997b80a1cf7bb826cd9b99045a9ed835",
+      "bytes": 22176
+    },
+    "snapshot/ui-fonts.js": {
+      "sha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+      "bytes": 14378
+    },
+    "public/app.js": {
+      "sha256": "361046e87df3f679c6730624afa7963b100bc1906ab813ae09167064e69f344a",
+      "bytes": 248284
+    },
+    "public/index.html": {
+      "sha256": "a89aaf07c6815d57bba07a6dd41b1a42b5445072c98507e8c18040f0569ec2dd",
+      "bytes": 13338,
+      "equalsSnapshot": true
+    },
+    "public/app.css": {
+      "sha256": "0bf0da725a79a3fe6283ad93ff19b1d8997b80a1cf7bb826cd9b99045a9ed835",
+      "bytes": 22176,
+      "equalsSnapshot": true
+    },
+    "public/ui-fonts.js": {
+      "sha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+      "bytes": 14378,
+      "equalsSnapshot": true
+    },
+    "public/app.js@finalize": {
+      "sha256": "361046e87df3f679c6730624afa7963b100bc1906ab813ae09167064e69f344a",
+      "bytes": 248284
+    },
+    "public/index.html@finalize": {
+      "sha256": "a89aaf07c6815d57bba07a6dd41b1a42b5445072c98507e8c18040f0569ec2dd",
+      "bytes": 13338
+    },
+    "public/app.css@finalize": {
+      "sha256": "0bf0da725a79a3fe6283ad93ff19b1d8997b80a1cf7bb826cd9b99045a9ed835",
+      "bytes": 22176
+    },
+    "public/ui-fonts.js@finalize": {
+      "sha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+      "bytes": 14378
+    },
+    "server.mjs@finalize": {
+      "sha256": "8f03040b2b5fdde6fab3fc526b6232a06b1b4ba9aaa4659382e5a10e7d307c49",
+      "bytes": 18940
+    },
+    "data/timeline.json@finalize": {
+      "sha256": "9e406e46fb9b16c9548ba16fd7fde79724335e7a70aaa715b33880c561999fed",
+      "bytes": 159704
+    },
+    "served:/app.js": {
+      "sha256": "361046e87df3f679c6730624afa7963b100bc1906ab813ae09167064e69f344a",
+      "bytes": 248284
+    }
+  },
+  "snapshotManifest": {
+    "sha256": "0f72a63cb0b40aab0723b700464ba9b46a9ca81af746433df4cc5bbf1c6d7bf6",
+    "bytes": 2229
+  },
+  "productionPostCheck": {
+    "file": "playback/game-ui/work/w5-r12-fulltour/results/final-prod-state.txt",
+    "sha256": "f4c29961fc79de04b1c30f7c2b664f1fc7868b8c050ab129b85a6a39d65e0ac2",
+    "bytes": 856,
+    "checkedAt": "2026-12-22T06:40:58Z",
+    "port54420Pid": 36892,
+    "curlAppJsHttp": 200,
+    "curlAppJsSha256": "361046e87df3f679c6730624afa7963b100bc1906ab813ae09167064e69f344a",
+    "ownProcessesLeft": 0
+  },
+  "artifacts": {
+    "results/full-tour.json": {
+      "sha256": "80dbe00567059f813247805bb36d104a2521897426e63766aa61cd0c9c9b0791",
+      "bytes": 19275
+    },
+    "results/full-tour-perframe.json": {
+      "sha256": "3b52992039309466ae18cf81caba617910018c02c2ba4cc5ff28c5069563aabe",
+      "bytes": 191199
+    },
+    "results/journal/frames.jsonl": {
+      "sha256": "f9b2f96bc21f813c039a302e0b0fee8279042d2afd1439631aad0c36bcd0f69d",
+      "bytes": 1640381
+    },
+    "results/journal/segments.jsonl": {
+      "sha256": "7133eccb64f71421702a1ab163773413884c4c6dd9ef984ee0a8ff3644d26cd9",
+      "bytes": 1343
+    },
+    "results/journal/events.jsonl": {
+      "sha256": "4321aea0ffdffbedc2e80d62732b7baf788cbf2a48b8603b4ea9cca02498a913",
+      "bytes": 16961
+    },
+    "results/final-endstate.json": {
+      "sha256": "5375e1e23d49746f944e0d0f51e6476c3f34d47539c01769a7af8cab4bfeb054",
+      "bytes": 5711
+    },
+    "results/snapshot-manifest.json": {
+      "sha256": "0f72a63cb0b40aab0723b700464ba9b46a9ca81af746433df4cc5bbf1c6d7bf6",
+      "bytes": 2229
+    },
+    "results/final-prod-state.txt": {
+      "sha256": "f4c29961fc79de04b1c30f7c2b664f1fc7868b8c050ab129b85a6a39d65e0ac2",
+      "bytes": 856
+    },
+    "logs/tour-node.log": {
+      "sha256": "8632c4f993ca4ee4e1ece0bc56418fb6165a9e0885bdeee0902ab1f6e871b62b",
+      "bytes": 38060
+    },
+    "logs/tour-progress.log": {
+      "sha256": "932df3527929c72d33d0ce67832550b964a19f132be986828b65df1fb4349717",
+      "bytes": 40464
+    },
+    "logs/fulltour-summary.log": {
+      "sha256": "afc5094533c12662ed28f42ea8dde02165e45a0d999d2d2c726f849c482fb692",
+      "bytes": 8049
+    },
+    "logs/static-check.log": {
+      "sha256": "665d716554e8f987e36c447fac34ca1bb15a6f523d39b98e28410d657abe2de5",
+      "bytes": 331
+    },
+    "logs/snapshot-hashes.txt": {
+      "sha256": "4f28c4d9cd2a3c5be7752ba6b2b1bc3959c3ab2e7a2345bbbc8e8bcd5deedb72",
+      "bytes": 1099
+    },
+    "logs/fulltour-script-hashes.txt": {
+      "sha256": "ff7356e2637f8ade759781473707a4a8c4399c8381eed6395df28e2b679c0413",
+      "bytes": 357
+    }
+  },
+  "scope": "E1a frame-state coverage / traversal liveness only; no per-frame screenshots or pixel oracle; no perf/A1/A6/run29/audio claims; production untouched"
+}

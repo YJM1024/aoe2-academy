@@ -1,0 +1,53 @@
+; ---- 0x1034d1830 (0xd0 bytes) ----
+1034d1830: sub      sp, sp, #0x50
+1034d1834: stp      d11, d10, [sp, #0x10]
+1034d1838: stp      d9, d8, [sp, #0x20]
+1034d183c: stp      x20, x19, [sp, #0x30]
+1034d1840: stp      x29, x30, [sp, #0x40]
+1034d1844: add      x29, sp, #0x40
+1034d1848: mov      v8.16b, v1.16b
+1034d184c: mov      v9.16b, v0.16b
+1034d1850: adrp     x20, #0x105708000
+1034d1854: add      x20, x20, #0x280
+1034d1858: cmn      w0, #1
+1034d185c: b.eq     #0x1034d1880
+1034d1860: mov      x19, x0
+1034d1864: ldr      x0, [x20]
+1034d1868: bl       #0x102c9edb4
+1034d186c: add      x8, sp, #0xc
+1034d1870: bl       #0x103378904
+1034d1874: ldr      w8, [sp, #0xc]
+1034d1878: cmp      w19, w8
+1034d187c: b.ne     #0x1034d18e4
+1034d1880: mov      w0, #0
+1034d1884: bl       #0x1032becf8
+1034d1888: mov      v10.16b, v0.16b
+1034d188c: mov      w0, #0
+1034d1890: bl       #0x1032bed08
+1034d1894: fcmp     s9, s0
+1034d1898: fcsel    s0, s0, s9, gt
+1034d189c: fcmp     s9, s10
+1034d18a0: fcsel    s0, s10, s0, mi
+1034d18a4: ldr      x0, [x20]
+1034d18a8: fcmp     s8, #0.0
+1034d18ac: cset     w1, eq
+1034d18b0: mov      w8, #0x2400
+1034d18b4: movk     w8, #0x4974, lsl #16
+1034d18b8: fmov     s1, w8
+1034d18bc: fmul     s1, s8, s1
+1034d18c0: fcvtzu   x2, s1
+1034d18c4: bl       #0x102ca9818
+1034d18c8: mov      w0, #1
+1034d18cc: ldp      x29, x30, [sp, #0x40]
+1034d18d0: ldp      x20, x19, [sp, #0x30]
+1034d18d4: ldp      d9, d8, [sp, #0x20]
+1034d18d8: ldp      d11, d10, [sp, #0x10]
+1034d18dc: add      sp, sp, #0x50
+1034d18e0: ret      
+1034d18e4: mov      w0, #0
+1034d18e8: ldp      x29, x30, [sp, #0x40]
+1034d18ec: ldp      x20, x19, [sp, #0x30]
+1034d18f0: ldp      d9, d8, [sp, #0x20]
+1034d18f4: ldp      d11, d10, [sp, #0x10]
+1034d18f8: add      sp, sp, #0x50
+1034d18fc: ret      

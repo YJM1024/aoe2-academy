@@ -1,0 +1,3972 @@
+{
+ "schema": "aoe-w5-r21-perf-summary/1",
+ "generatedAt": "2026-12-23T06:56:27+08:00",
+ "design": {
+  "pairs": 6,
+  "runsTotal": 12,
+  "order": "pair i odd: prod85 then stockc6; even: stockc6 then prod85 (interleaved A/B to control drift)",
+  "flags": "headless=new (forced + asserted in bench-gpu.mjs), GPU on (ANGLE Metal), no --disable-gpu; viewport 1920x1080@1; gotoFrame(1200); play 30s at 1x; steady window skips first 5s; memory sampled every 10s; fresh private upstream server + fresh Chrome profile per run",
+  "products": {
+   "prod85": "playback/game-ui/public/app.js sha256 85d7aa84… (253211 B)",
+   "stockc6": "R14/R19 stock bytes sha256 c6b32502… (250927 B) from work/w5-r19-fps/snapshot/app.js"
+  },
+  "pixelsNote": "only r21-prod-1 and r21-stock-1 ran with --pixels 1200,1800 (a post-measurement screenshot step). On this host the first post-pause full-page GPU screenshot took ~5 extra minutes per run; the remaining 10 runs omit it. Perf flags/window are identical. Pixel parity evidence: 18-anchor run + r21-prod-1 pixels == R20 default-clean pixels."
+ },
+ "completed": {
+  "prod85": [
+   "r21-prod-1",
+   "r21-prod-2",
+   "r21-prod-3",
+   "r21-prod-4",
+   "r21-prod-5",
+   "r21-prod-6"
+  ],
+  "stockc6": [
+   "r21-stock-1",
+   "r21-stock-2",
+   "r21-stock-3",
+   "r21-stock-4",
+   "r21-stock-5",
+   "r21-stock-6"
+  ],
+  "nProd": 6,
+  "nStock": 6,
+  "nTotal": 12
+ },
+ "runs": [
+  {
+   "label": "r21-prod-1",
+   "variant": "prod85",
+   "pair": 1,
+   "appSha256": "85d7aa842841e0106cff9e216fcf30910d533312155aa36afe1463d24b56b97e",
+   "app": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/public/app.js",
+   "generatedAt": "2026-12-22T22:22:47.946Z",
+   "finishedAt": "2026-12-22T22:30:02.122Z",
+   "chromeVersion": "Google Chrome 159.0.8154.108",
+   "gpu": {
+    "model": "MacBookPro",
+    "deviceId": null,
+    "webglUnmaskedRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)"
+   },
+   "mode": "headless",
+   "headless": true,
+   "disableGpu": false,
+   "extraFlags": [],
+   "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1
+   },
+   "query": "",
+   "frame": 1200,
+   "playMs": 30000,
+   "steadySkipMs": 5000,
+   "sampleMs": 10000,
+   "fontWait": {
+    "waitedMs": 17034,
+    "pages": 6,
+    "decodes": 6
+   },
+   "gotoFrameMs": 10812,
+   "windowMs": 30344,
+   "pageWindowMs": 30235.8,
+   "raf": {
+    "callbacksInWindow": 1814,
+    "playingCallbacks": 1814,
+    "n": 1513,
+    "min": 16.5,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "mean": 16.67,
+    "sd": 0.06,
+    "over50": 0,
+    "over100": 0,
+    "over250": 0,
+    "observedFpsOverall": 60,
+    "observedFpsSteady": 60,
+    "steadyFpsFromP50": 59.88,
+    "intervalsAll_n": 1813
+   },
+   "drawsInWindow": 1814,
+   "drawsPerSec": 60,
+   "trueDrawMsPerDraw": 1.383,
+   "minimapMsPerDraw": 0.097,
+   "renderTotalMsAvgAtPause": null,
+   "rendersBefore": 89,
+   "rendersAtPause": 1903,
+   "hostCpuPercentWindow": 28.9,
+   "processCpuPlayWindow": {
+    "deltas": [
+     {
+      "id": 82071,
+      "type": "renderer",
+      "cpuSec": 10.332
+     },
+     {
+      "id": 82061,
+      "type": "GPU",
+      "cpuSec": 9.637
+     },
+     {
+      "id": 82055,
+      "type": "browser",
+      "cpuSec": 0.68
+     },
+     {
+      "id": 82062,
+      "type": "network.mojom.NetworkService",
+      "cpuSec": 0.329
+     }
+    ],
+    "byType": {
+     "renderer": 10.332,
+     "GPU": 9.637,
+     "browser": 0.68,
+     "network.mojom.NetworkService": 0.329
+    },
+    "windowSec": 30.34,
+    "coresByType": {
+     "renderer": 0.34,
+     "GPU": 0.32,
+     "browser": 0.02,
+     "network.mojom.NetworkService": 0.01
+    }
+   },
+   "loadavgAtStart": [
+    3.83,
+    4.12,
+    4.1
+   ],
+   "loadavgBeforePlay": [
+    5.38,
+    4.61,
+    4.29
+   ],
+   "loadavgAtEnd": [
+    3.99,
+    4.2,
+    4.2
+   ],
+   "memory": {
+    "afterLoad": {
+     "at": "2026-12-22T22:23:57.773Z",
+     "rssMB": 1214.5,
+     "rendererRssMB": 718.3,
+     "gpuRssMB": 171.8,
+     "heapUsedMB": 33.79,
+     "loadavg": [
+      4.88,
+      4.49,
+      4.25
+     ]
+    },
+    "afterSeek": {
+     "at": "2026-12-22T22:24:08.833Z",
+     "rssMB": 1265.1,
+     "rendererRssMB": 766.1,
+     "gpuRssMB": 173.7,
+     "heapUsedMB": 38.81,
+     "loadavg": [
+      5.38,
+      4.61,
+      4.29
+     ]
+    },
+    "prePlay": {
+     "at": "2026-12-22T22:24:08.880Z",
+     "rssMB": 1265.1,
+     "rendererRssMB": 766.1,
+     "gpuRssMB": 173.7,
+     "heapUsedMB": 39.33,
+     "loadavg": [
+      5.38,
+      4.61,
+      4.29
+     ]
+    },
+    "play_10s": {
+     "at": "2026-12-22T22:24:19.162Z",
+     "rssMB": 1329.8,
+     "rendererRssMB": 827.3,
+     "gpuRssMB": 163.5,
+     "heapUsedMB": 44.28,
+     "loadavg": [
+      5.01,
+      4.56,
+      4.27
+     ]
+    },
+    "play_20s": {
+     "at": "2026-12-22T22:24:29.164Z",
+     "rssMB": 1426.7,
+     "rendererRssMB": 901.5,
+     "gpuRssMB": 168.5,
+     "heapUsedMB": 52.76,
+     "loadavg": [
+      4.62,
+      4.49,
+      4.25
+     ]
+    },
+    "afterPause": {
+     "at": "2026-12-22T22:24:39.906Z",
+     "rssMB": 1473.3,
+     "rendererRssMB": 928.1,
+     "gpuRssMB": 169.1,
+     "heapUsedMB": 51.05,
+     "loadavg": [
+      4.46,
+      4.46,
+      4.25
+     ]
+    },
+    "afterGc": {
+     "at": "2026-12-22T22:24:40.589Z",
+     "rssMB": 1399.2,
+     "rendererRssMB": 861.1,
+     "gpuRssMB": 161.5,
+     "heapUsedMB": 36.91,
+     "loadavg": [
+      4.46,
+      4.46,
+      4.25
+     ]
+    }
+   },
+   "rssAfterGcMB": 1399.2,
+   "rssPlay10sMB": 1329.8,
+   "rssPlay20sMB": 1426.7,
+   "rssAfterPauseMB": 1473.3,
+   "rssAfterLoadMB": 1214.5,
+   "rssPrePlayMB": 1265.1,
+   "heapAfterGcMB": 36.91,
+   "consoleErrors": 0,
+   "gcError": null,
+   "pixels": [
+    {
+     "frame": 1200,
+     "shotSha256": "548ef2d399b2d6dfeb579dfec57c87013ed8c8e507c238d44c0455102dad1025",
+     "mapHash": "72bede8fdec13505253628895e9be1a3b323a28c9f8805cf3a3fd0cfd177785e",
+     "miniHash": "7be0909a6d6d834915c6daf0de7173f5f441d05a82b7071733ef846a3c64f2ad"
+    },
+    {
+     "frame": 1800,
+     "shotSha256": "44516d685d62386f838fc05f512566b4b71f2dd30da26198d528addc1455b958",
+     "mapHash": "34373edc5a1414a63935c3f7cfc0a899c35b0b4b6ba459e775e692c9f8c1da20",
+     "miniHash": "11cd98b8ba9c76825dc44efea8e0fd020f3b96d5e49e644826b3b4839acc4278"
+    }
+   ],
+   "transport": {
+    "staticHits": 326,
+    "staticGz": 66,
+    "staticRawBytes": 84810327,
+    "staticSentBytes": 56673488,
+    "apiForwarded": 1248,
+    "apiGz": 613,
+    "apiRawBytes": 197233802,
+    "apiSentBytes": 38780415,
+    "staticMisses": [
+     "/ui-afri/civ/incas.png"
+    ]
+   },
+   "file": "results/r21-prod-1.json"
+  },
+  {
+   "label": "r21-stock-1",
+   "variant": "stockc6",
+   "pair": 1,
+   "appSha256": "c6b3250278ccae2afc9d4492c81f04f8142cb67ab3bf2a48915c4985aeac723b",
+   "app": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r19-fps/snapshot/app.js",
+   "generatedAt": "2026-12-22T22:30:02.796Z",
+   "finishedAt": "2026-12-22T22:37:21.611Z",
+   "chromeVersion": "Google Chrome 159.0.8154.108",
+   "gpu": {
+    "model": "MacBookPro",
+    "deviceId": null,
+    "webglUnmaskedRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)"
+   },
+   "mode": "headless",
+   "headless": true,
+   "disableGpu": false,
+   "extraFlags": [],
+   "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1
+   },
+   "query": "",
+   "frame": 1200,
+   "playMs": 30000,
+   "steadySkipMs": 5000,
+   "sampleMs": 10000,
+   "fontWait": {
+    "waitedMs": 16479,
+    "pages": 6,
+    "decodes": 6
+   },
+   "gotoFrameMs": 12458,
+   "windowMs": 30329,
+   "pageWindowMs": 30236.7,
+   "raf": {
+    "callbacksInWindow": 1815,
+    "playingCallbacks": 1815,
+    "n": 1514,
+    "min": 16.5,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "mean": 16.67,
+    "sd": 0.06,
+    "over50": 0,
+    "over100": 0,
+    "over250": 0,
+    "observedFpsOverall": 60.03,
+    "observedFpsSteady": 60,
+    "steadyFpsFromP50": 59.88,
+    "intervalsAll_n": 1814
+   },
+   "drawsInWindow": 1814,
+   "drawsPerSec": 59.99,
+   "trueDrawMsPerDraw": 1.416,
+   "minimapMsPerDraw": 0.096,
+   "renderTotalMsAvgAtPause": null,
+   "rendersBefore": 79,
+   "rendersAtPause": 1893,
+   "hostCpuPercentWindow": 29.4,
+   "processCpuPlayWindow": {
+    "deltas": [
+     {
+      "id": 83825,
+      "type": "renderer",
+      "cpuSec": 10.391
+     },
+     {
+      "id": 83818,
+      "type": "GPU",
+      "cpuSec": 9.738
+     },
+     {
+      "id": 83811,
+      "type": "browser",
+      "cpuSec": 0.672
+     },
+     {
+      "id": 83819,
+      "type": "network.mojom.NetworkService",
+      "cpuSec": 0.329
+     }
+    ],
+    "byType": {
+     "renderer": 10.391,
+     "GPU": 9.738,
+     "browser": 0.672,
+     "network.mojom.NetworkService": 0.329
+    },
+    "windowSec": 30.33,
+    "coresByType": {
+     "renderer": 0.34,
+     "GPU": 0.32,
+     "browser": 0.02,
+     "network.mojom.NetworkService": 0.01
+    }
+   },
+   "loadavgAtStart": [
+    3.99,
+    4.2,
+    4.2
+   ],
+   "loadavgBeforePlay": [
+    4.57,
+    4.29,
+    4.23
+   ],
+   "loadavgAtEnd": [
+    4.02,
+    4.27,
+    4.25
+   ],
+   "memory": {
+    "afterLoad": {
+     "at": "2026-12-22T22:31:12.201Z",
+     "rssMB": 1161.4,
+     "rendererRssMB": 684.7,
+     "gpuRssMB": 147.7,
+     "heapUsedMB": 33.21,
+     "loadavg": [
+      3.44,
+      4.07,
+      4.15
+     ]
+    },
+    "afterSeek": {
+     "at": "2026-12-22T22:31:25.037Z",
+     "rssMB": 1234.6,
+     "rendererRssMB": 743.5,
+     "gpuRssMB": 163.1,
+     "heapUsedMB": 36.76,
+     "loadavg": [
+      4.57,
+      4.29,
+      4.23
+     ]
+    },
+    "prePlay": {
+     "at": "2026-12-22T22:31:25.089Z",
+     "rssMB": 1234.6,
+     "rendererRssMB": 743.5,
+     "gpuRssMB": 163.1,
+     "heapUsedMB": 37.29,
+     "loadavg": [
+      4.57,
+      4.29,
+      4.23
+     ]
+    },
+    "play_10s": {
+     "at": "2026-12-22T22:31:35.374Z",
+     "rssMB": 1338.2,
+     "rendererRssMB": 837.4,
+     "gpuRssMB": 159.5,
+     "heapUsedMB": 50.94,
+     "loadavg": [
+      4.98,
+      4.38,
+      4.26
+     ]
+    },
+    "play_20s": {
+     "at": "2026-12-22T22:31:45.372Z",
+     "rssMB": 1413.4,
+     "rendererRssMB": 893.1,
+     "gpuRssMB": 160.9,
+     "heapUsedMB": 57.65,
+     "loadavg": [
+      4.9,
+      4.39,
+      4.26
+     ]
+    },
+    "afterPause": {
+     "at": "2026-12-22T22:31:56.005Z",
+     "rssMB": 1461,
+     "rendererRssMB": 920.1,
+     "gpuRssMB": 161.7,
+     "heapUsedMB": 60.41,
+     "loadavg": [
+      4.86,
+      4.39,
+      4.27
+     ]
+    },
+    "afterGc": {
+     "at": "2026-12-22T22:31:56.704Z",
+     "rssMB": 1396.6,
+     "rendererRssMB": 855.5,
+     "gpuRssMB": 161.7,
+     "heapUsedMB": 36.91,
+     "loadavg": [
+      4.86,
+      4.39,
+      4.27
+     ]
+    }
+   },
+   "rssAfterGcMB": 1396.6,
+   "rssPlay10sMB": 1338.2,
+   "rssPlay20sMB": 1413.4,
+   "rssAfterPauseMB": 1461,
+   "rssAfterLoadMB": 1161.4,
+   "rssPrePlayMB": 1234.6,
+   "heapAfterGcMB": 36.91,
+   "consoleErrors": 0,
+   "gcError": null,
+   "pixels": [
+    {
+     "frame": 1200,
+     "shotSha256": "e928c894af6b26f6d67be95897c43b32f22a86e2d44995ffeb4544a9d24c9d3e",
+     "mapHash": "b43b67afc4780add98ce7a73bd8abec9c3a3dd85930a132c90ceb78ffd80a87e",
+     "miniHash": "7be0909a6d6d834915c6daf0de7173f5f441d05a82b7071733ef846a3c64f2ad"
+    },
+    {
+     "frame": 1800,
+     "shotSha256": "d729e8c4b855a27cbabd259f4b9ca50e13b4493bdbd8ef44bd498f446008b06a",
+     "mapHash": "6eba441b628f0fcdef728ecec03d564758427f8a649e0a93a48ec27bc69fdfc1",
+     "miniHash": "11cd98b8ba9c76825dc44efea8e0fd020f3b96d5e49e644826b3b4839acc4278"
+    }
+   ],
+   "transport": {
+    "staticHits": 309,
+    "staticGz": 66,
+    "staticRawBytes": 83885353,
+    "staticSentBytes": 55748514,
+    "apiForwarded": 1248,
+    "apiGz": 613,
+    "apiRawBytes": 197233794,
+    "apiSentBytes": 38780436,
+    "staticMisses": [
+     "/ui-afri/civ/incas.png"
+    ]
+   },
+   "file": "results/r21-stock-1.json"
+  },
+  {
+   "label": "r21-prod-2",
+   "variant": "prod85",
+   "pair": 2,
+   "appSha256": "85d7aa842841e0106cff9e216fcf30910d533312155aa36afe1463d24b56b97e",
+   "app": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/public/app.js",
+   "generatedAt": "2026-12-22T22:39:19.158Z",
+   "finishedAt": "2026-12-22T22:41:11.646Z",
+   "chromeVersion": "Google Chrome 159.0.8154.108",
+   "gpu": {
+    "model": "MacBookPro",
+    "deviceId": null,
+    "webglUnmaskedRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)"
+   },
+   "mode": "headless",
+   "headless": true,
+   "disableGpu": false,
+   "extraFlags": [],
+   "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1
+   },
+   "query": "",
+   "frame": 1200,
+   "playMs": 30000,
+   "steadySkipMs": 5000,
+   "sampleMs": 10000,
+   "fontWait": {
+    "waitedMs": 16738,
+    "pages": 6,
+    "decodes": 6
+   },
+   "gotoFrameMs": 11272,
+   "windowMs": 30325,
+   "pageWindowMs": 30234.3,
+   "raf": {
+    "callbacksInWindow": 1814,
+    "playingCallbacks": 1814,
+    "n": 1513,
+    "min": 16.5,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "mean": 16.67,
+    "sd": 0.06,
+    "over50": 0,
+    "over100": 0,
+    "over250": 0,
+    "observedFpsOverall": 60,
+    "observedFpsSteady": 60,
+    "steadyFpsFromP50": 59.88,
+    "intervalsAll_n": 1813
+   },
+   "drawsInWindow": 1813,
+   "drawsPerSec": 59.97,
+   "trueDrawMsPerDraw": 1.353,
+   "minimapMsPerDraw": 0.094,
+   "renderTotalMsAvgAtPause": null,
+   "rendersBefore": 76,
+   "rendersAtPause": 1889,
+   "hostCpuPercentWindow": 28.6,
+   "processCpuPlayWindow": {
+    "deltas": [
+     {
+      "id": 86127,
+      "type": "renderer",
+      "cpuSec": 10.595
+     },
+     {
+      "id": 86121,
+      "type": "GPU",
+      "cpuSec": 9.577
+     },
+     {
+      "id": 86115,
+      "type": "browser",
+      "cpuSec": 0.682
+     },
+     {
+      "id": 86122,
+      "type": "network.mojom.NetworkService",
+      "cpuSec": 0.336
+     }
+    ],
+    "byType": {
+     "renderer": 10.595,
+     "GPU": 9.577,
+     "browser": 0.682,
+     "network.mojom.NetworkService": 0.336
+    },
+    "windowSec": 30.33,
+    "coresByType": {
+     "renderer": 0.35,
+     "GPU": 0.32,
+     "browser": 0.02,
+     "network.mojom.NetworkService": 0.01
+    }
+   },
+   "loadavgAtStart": [
+    5.17,
+    4.69,
+    4.43
+   ],
+   "loadavgBeforePlay": [
+    6.09,
+    5.07,
+    4.6
+   ],
+   "loadavgAtEnd": [
+    4.87,
+    4.89,
+    4.55
+   ],
+   "memory": {
+    "afterLoad": {
+     "at": "2026-12-22T22:40:28.290Z",
+     "rssMB": 1124.2,
+     "rendererRssMB": 647.5,
+     "gpuRssMB": 150.8,
+     "heapUsedMB": 33.77,
+     "loadavg": [
+      4.71,
+      4.79,
+      4.49
+     ]
+    },
+    "afterSeek": {
+     "at": "2026-12-22T22:40:39.813Z",
+     "rssMB": 1207.8,
+     "rendererRssMB": 706.4,
+     "gpuRssMB": 177.6,
+     "heapUsedMB": 37.01,
+     "loadavg": [
+      6.09,
+      5.07,
+      4.6
+     ]
+    },
+    "prePlay": {
+     "at": "2026-12-22T22:40:39.861Z",
+     "rssMB": 1207.8,
+     "rendererRssMB": 706.4,
+     "gpuRssMB": 177.6,
+     "heapUsedMB": 37.53,
+     "loadavg": [
+      6.09,
+      5.07,
+      4.6
+     ]
+    },
+    "play_10s": {
+     "at": "2026-12-22T22:40:50.144Z",
+     "rssMB": 1345.5,
+     "rendererRssMB": 842.3,
+     "gpuRssMB": 163.7,
+     "heapUsedMB": 37.26,
+     "loadavg": [
+      5.7,
+      5.04,
+      4.59
+     ]
+    },
+    "play_20s": {
+     "at": "2026-12-22T22:41:00.143Z",
+     "rssMB": 1408.9,
+     "rendererRssMB": 884.6,
+     "gpuRssMB": 167.1,
+     "heapUsedMB": 56.66,
+     "loadavg": [
+      5.05,
+      4.92,
+      4.55
+     ]
+    },
+    "afterPause": {
+     "at": "2026-12-22T22:41:10.772Z",
+     "rssMB": 1461.6,
+     "rendererRssMB": 917.4,
+     "gpuRssMB": 167.5,
+     "heapUsedMB": 65.08,
+     "loadavg": [
+      4.87,
+      4.89,
+      4.55
+     ]
+    },
+    "afterGc": {
+     "at": "2026-12-22T22:41:11.641Z",
+     "rssMB": 1387.7,
+     "rendererRssMB": 851.4,
+     "gpuRssMB": 159.9,
+     "heapUsedMB": 37.22,
+     "loadavg": [
+      4.87,
+      4.89,
+      4.55
+     ]
+    }
+   },
+   "rssAfterGcMB": 1387.7,
+   "rssPlay10sMB": 1345.5,
+   "rssPlay20sMB": 1408.9,
+   "rssAfterPauseMB": 1461.6,
+   "rssAfterLoadMB": 1124.2,
+   "rssPrePlayMB": 1207.8,
+   "heapAfterGcMB": 37.22,
+   "consoleErrors": 0,
+   "gcError": null,
+   "pixels": null,
+   "transport": {
+    "staticHits": 265,
+    "staticGz": 55,
+    "staticRawBytes": 83063393,
+    "staticSentBytes": 54951957,
+    "apiForwarded": 164,
+    "apiGz": 71,
+    "apiRawBytes": 20786152,
+    "apiSentBytes": 2881484,
+    "staticMisses": [
+     "/ui-afri/civ/incas.png"
+    ]
+   },
+   "file": "results/r21-prod-2.json"
+  },
+  {
+   "label": "r21-stock-2",
+   "variant": "stockc6",
+   "pair": 2,
+   "appSha256": "c6b3250278ccae2afc9d4492c81f04f8142cb67ab3bf2a48915c4985aeac723b",
+   "app": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r19-fps/snapshot/app.js",
+   "generatedAt": "2026-12-22T22:37:24.010Z",
+   "finishedAt": "2026-12-22T22:39:18.500Z",
+   "chromeVersion": "Google Chrome 159.0.8154.108",
+   "gpu": {
+    "model": "MacBookPro",
+    "deviceId": null,
+    "webglUnmaskedRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)"
+   },
+   "mode": "headless",
+   "headless": true,
+   "disableGpu": false,
+   "extraFlags": [],
+   "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1
+   },
+   "query": "",
+   "frame": 1200,
+   "playMs": 30000,
+   "steadySkipMs": 5000,
+   "sampleMs": 10000,
+   "fontWait": {
+    "waitedMs": 18653,
+    "pages": 6,
+    "decodes": 6
+   },
+   "gotoFrameMs": 10609,
+   "windowMs": 30343,
+   "pageWindowMs": 30233.8,
+   "raf": {
+    "callbacksInWindow": 1814,
+    "playingCallbacks": 1814,
+    "n": 1513,
+    "min": 16.5,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "mean": 16.67,
+    "sd": 0.06,
+    "over50": 0,
+    "over100": 0,
+    "over250": 0,
+    "observedFpsOverall": 60,
+    "observedFpsSteady": 60,
+    "steadyFpsFromP50": 59.88,
+    "intervalsAll_n": 1813
+   },
+   "drawsInWindow": 1813,
+   "drawsPerSec": 59.97,
+   "trueDrawMsPerDraw": 1.44,
+   "minimapMsPerDraw": 0.097,
+   "renderTotalMsAvgAtPause": null,
+   "rendersBefore": 90,
+   "rendersAtPause": 1903,
+   "hostCpuPercentWindow": 29.2,
+   "processCpuPlayWindow": {
+    "deltas": [
+     {
+      "id": 85591,
+      "type": "renderer",
+      "cpuSec": 10.219
+     },
+     {
+      "id": 85584,
+      "type": "GPU",
+      "cpuSec": 9.812
+     },
+     {
+      "id": 85578,
+      "type": "browser",
+      "cpuSec": 0.646
+     },
+     {
+      "id": 85585,
+      "type": "network.mojom.NetworkService",
+      "cpuSec": 0.326
+     }
+    ],
+    "byType": {
+     "renderer": 10.219,
+     "GPU": 9.812,
+     "browser": 0.646,
+     "network.mojom.NetworkService": 0.326
+    },
+    "windowSec": 30.34,
+    "coresByType": {
+     "renderer": 0.34,
+     "GPU": 0.32,
+     "browser": 0.02,
+     "network.mojom.NetworkService": 0.01
+    }
+   },
+   "loadavgAtStart": [
+    4.02,
+    4.27,
+    4.25
+   ],
+   "loadavgBeforePlay": [
+    4.6,
+    4.54,
+    4.37
+   ],
+   "loadavgAtEnd": [
+    5.17,
+    4.69,
+    4.43
+   ],
+   "memory": {
+    "afterLoad": {
+     "at": "2026-12-22T22:38:35.830Z",
+     "rssMB": 1187.2,
+     "rendererRssMB": 701.4,
+     "gpuRssMB": 158.3,
+     "heapUsedMB": 33.86,
+     "loadavg": [
+      4.92,
+      4.59,
+      4.38
+     ]
+    },
+    "afterSeek": {
+     "at": "2026-12-22T22:38:46.653Z",
+     "rssMB": 1237.3,
+     "rendererRssMB": 734.9,
+     "gpuRssMB": 177.5,
+     "heapUsedMB": 33.4,
+     "loadavg": [
+      4.6,
+      4.54,
+      4.37
+     ]
+    },
+    "prePlay": {
+     "at": "2026-12-22T22:38:46.703Z",
+     "rssMB": 1237.3,
+     "rendererRssMB": 734.9,
+     "gpuRssMB": 177.5,
+     "heapUsedMB": 33.92,
+     "loadavg": [
+      4.6,
+      4.54,
+      4.37
+     ]
+    },
+    "play_10s": {
+     "at": "2026-12-22T22:38:56.989Z",
+     "rssMB": 1340.9,
+     "rendererRssMB": 831.9,
+     "gpuRssMB": 168.5,
+     "heapUsedMB": 44.22,
+     "loadavg": [
+      4.6,
+      4.54,
+      4.37
+     ]
+    },
+    "play_20s": {
+     "at": "2026-12-22T22:39:06.989Z",
+     "rssMB": 1431.6,
+     "rendererRssMB": 903.4,
+     "gpuRssMB": 170,
+     "heapUsedMB": 62.46,
+     "loadavg": [
+      5.49,
+      4.73,
+      4.44
+     ]
+    },
+    "afterPause": {
+     "at": "2026-12-22T22:39:17.642Z",
+     "rssMB": 1472,
+     "rendererRssMB": 923.7,
+     "gpuRssMB": 170.6,
+     "heapUsedMB": 39.93,
+     "loadavg": [
+      5.17,
+      4.69,
+      4.43
+     ]
+    },
+    "afterGc": {
+     "at": "2026-12-22T22:39:18.494Z",
+     "rssMB": 1402.9,
+     "rendererRssMB": 862.3,
+     "gpuRssMB": 162.7,
+     "heapUsedMB": 38.15,
+     "loadavg": [
+      5.17,
+      4.69,
+      4.43
+     ]
+    }
+   },
+   "rssAfterGcMB": 1402.9,
+   "rssPlay10sMB": 1340.9,
+   "rssPlay20sMB": 1431.6,
+   "rssAfterPauseMB": 1472,
+   "rssAfterLoadMB": 1187.2,
+   "rssPrePlayMB": 1237.3,
+   "heapAfterGcMB": 38.15,
+   "consoleErrors": 0,
+   "gcError": null,
+   "pixels": null,
+   "transport": {
+    "staticHits": 260,
+    "staticGz": 55,
+    "staticRawBytes": 83029474,
+    "staticSentBytes": 54918038,
+    "apiForwarded": 166,
+    "apiGz": 73,
+    "apiRawBytes": 21367010,
+    "apiSentBytes": 2957820,
+    "staticMisses": [
+     "/ui-afri/civ/incas.png"
+    ]
+   },
+   "file": "results/r21-stock-2.json"
+  },
+  {
+   "label": "r21-prod-3",
+   "variant": "prod85",
+   "pair": 3,
+   "appSha256": "85d7aa842841e0106cff9e216fcf30910d533312155aa36afe1463d24b56b97e",
+   "app": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/public/app.js",
+   "generatedAt": "2026-12-22T22:41:12.326Z",
+   "finishedAt": "2026-12-22T22:43:04.641Z",
+   "chromeVersion": "Google Chrome 159.0.8154.108",
+   "gpu": {
+    "model": "MacBookPro",
+    "deviceId": null,
+    "webglUnmaskedRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)"
+   },
+   "mode": "headless",
+   "headless": true,
+   "disableGpu": false,
+   "extraFlags": [],
+   "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1
+   },
+   "query": "",
+   "frame": 1200,
+   "playMs": 30000,
+   "steadySkipMs": 5000,
+   "sampleMs": 10000,
+   "fontWait": {
+    "waitedMs": 16479,
+    "pages": 6,
+    "decodes": 6
+   },
+   "gotoFrameMs": 11263,
+   "windowMs": 30222,
+   "pageWindowMs": 30112,
+   "raf": {
+    "callbacksInWindow": 1781,
+    "playingCallbacks": 1780,
+    "n": 1506,
+    "min": 16.5,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "mean": 16.67,
+    "sd": 0.06,
+    "over50": 0,
+    "over100": 0,
+    "over250": 0,
+    "observedFpsOverall": 59.15,
+    "observedFpsSteady": 60,
+    "steadyFpsFromP50": 59.88,
+    "intervalsAll_n": 1780
+   },
+   "drawsInWindow": 1780,
+   "drawsPerSec": 59.11,
+   "trueDrawMsPerDraw": 1.618,
+   "minimapMsPerDraw": 0.347,
+   "renderTotalMsAvgAtPause": null,
+   "rendersBefore": 77,
+   "rendersAtPause": 1857,
+   "hostCpuPercentWindow": 32.6,
+   "processCpuPlayWindow": {
+    "deltas": [
+     {
+      "id": 86672,
+      "type": "renderer",
+      "cpuSec": 10.41
+     },
+     {
+      "id": 86665,
+      "type": "GPU",
+      "cpuSec": 9.414
+     },
+     {
+      "id": 86659,
+      "type": "browser",
+      "cpuSec": 0.637
+     },
+     {
+      "id": 86666,
+      "type": "network.mojom.NetworkService",
+      "cpuSec": 0.318
+     }
+    ],
+    "byType": {
+     "renderer": 10.41,
+     "GPU": 9.414,
+     "browser": 0.637,
+     "network.mojom.NetworkService": 0.318
+    },
+    "windowSec": 30.22,
+    "coresByType": {
+     "renderer": 0.34,
+     "GPU": 0.31,
+     "browser": 0.02,
+     "network.mojom.NetworkService": 0.01
+    }
+   },
+   "loadavgAtStart": [
+    4.87,
+    4.89,
+    4.55
+   ],
+   "loadavgBeforePlay": [
+    4.68,
+    4.78,
+    4.53
+   ],
+   "loadavgAtEnd": [
+    4.74,
+    4.78,
+    4.54
+   ],
+   "memory": {
+    "afterLoad": {
+     "at": "2026-12-22T22:42:21.635Z",
+     "rssMB": 1124.3,
+     "rendererRssMB": 648.8,
+     "gpuRssMB": 148.2,
+     "heapUsedMB": 32.99,
+     "loadavg": [
+      3.48,
+      4.56,
+      4.45
+     ]
+    },
+    "afterSeek": {
+     "at": "2026-12-22T22:42:33.077Z",
+     "rssMB": 1222.1,
+     "rendererRssMB": 723.9,
+     "gpuRssMB": 173,
+     "heapUsedMB": 35.83,
+     "loadavg": [
+      4.68,
+      4.78,
+      4.53
+     ]
+    },
+    "prePlay": {
+     "at": "2026-12-22T22:42:33.127Z",
+     "rssMB": 1222.1,
+     "rendererRssMB": 723.9,
+     "gpuRssMB": 173,
+     "heapUsedMB": 36.35,
+     "loadavg": [
+      4.68,
+      4.78,
+      4.53
+     ]
+    },
+    "play_10s": {
+     "at": "2026-12-22T22:42:43.286Z",
+     "rssMB": 1320.7,
+     "rendererRssMB": 823.6,
+     "gpuRssMB": 157.3,
+     "heapUsedMB": 45.19,
+     "loadavg": [
+      4.42,
+      4.73,
+      4.52
+     ]
+    },
+    "play_20s": {
+     "at": "2026-12-22T22:42:53.287Z",
+     "rssMB": 1418.4,
+     "rendererRssMB": 896.2,
+     "gpuRssMB": 164.2,
+     "heapUsedMB": 61.76,
+     "loadavg": [
+      4.43,
+      4.72,
+      4.51
+     ]
+    },
+    "afterPause": {
+     "at": "2026-12-22T22:43:03.938Z",
+     "rssMB": 1466,
+     "rendererRssMB": 922.8,
+     "gpuRssMB": 165.6,
+     "heapUsedMB": 68.5,
+     "loadavg": [
+      4.74,
+      4.78,
+      4.54
+     ]
+    },
+    "afterGc": {
+     "at": "2026-12-22T22:43:04.635Z",
+     "rssMB": 1391,
+     "rendererRssMB": 855.3,
+     "gpuRssMB": 158.1,
+     "heapUsedMB": 37.21,
+     "loadavg": [
+      4.74,
+      4.78,
+      4.54
+     ]
+    }
+   },
+   "rssAfterGcMB": 1391,
+   "rssPlay10sMB": 1320.7,
+   "rssPlay20sMB": 1418.4,
+   "rssAfterPauseMB": 1466,
+   "rssAfterLoadMB": 1124.3,
+   "rssPrePlayMB": 1222.1,
+   "heapAfterGcMB": 37.21,
+   "consoleErrors": 0,
+   "gcError": null,
+   "pixels": null,
+   "transport": {
+    "staticHits": 256,
+    "staticGz": 55,
+    "staticRawBytes": 82882077,
+    "staticSentBytes": 54770641,
+    "apiForwarded": 157,
+    "apiGz": 65,
+    "apiRawBytes": 19054689,
+    "apiSentBytes": 2657511,
+    "staticMisses": [
+     "/ui-afri/civ/incas.png"
+    ]
+   },
+   "file": "results/r21-prod-3.json"
+  },
+  {
+   "label": "r21-stock-3",
+   "variant": "stockc6",
+   "pair": 3,
+   "appSha256": "c6b3250278ccae2afc9d4492c81f04f8142cb67ab3bf2a48915c4985aeac723b",
+   "app": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r19-fps/snapshot/app.js",
+   "generatedAt": "2026-12-22T22:43:05.303Z",
+   "finishedAt": "2026-12-22T22:44:58.122Z",
+   "chromeVersion": "Google Chrome 159.0.8154.108",
+   "gpu": {
+    "model": "MacBookPro",
+    "deviceId": null,
+    "webglUnmaskedRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)"
+   },
+   "mode": "headless",
+   "headless": true,
+   "disableGpu": false,
+   "extraFlags": [],
+   "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1
+   },
+   "query": "",
+   "frame": 1200,
+   "playMs": 30000,
+   "steadySkipMs": 5000,
+   "sampleMs": 10000,
+   "fontWait": {
+    "waitedMs": 16842,
+    "pages": 6,
+    "decodes": 6
+   },
+   "gotoFrameMs": 11188,
+   "windowMs": 30240,
+   "pageWindowMs": 30233.6,
+   "raf": {
+    "callbacksInWindow": 1815,
+    "playingCallbacks": 1814,
+    "n": 1514,
+    "min": 16.5,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "mean": 16.67,
+    "sd": 0.06,
+    "over50": 0,
+    "over100": 0,
+    "over250": 0,
+    "observedFpsOverall": 60.03,
+    "observedFpsSteady": 60,
+    "steadyFpsFromP50": 59.88,
+    "intervalsAll_n": 1814
+   },
+   "drawsInWindow": 1813,
+   "drawsPerSec": 59.97,
+   "trueDrawMsPerDraw": 1.421,
+   "minimapMsPerDraw": 0.098,
+   "renderTotalMsAvgAtPause": null,
+   "rendersBefore": 81,
+   "rendersAtPause": 1894,
+   "hostCpuPercentWindow": 33.2,
+   "processCpuPlayWindow": {
+    "deltas": [
+     {
+      "id": 87217,
+      "type": "renderer",
+      "cpuSec": 10.339
+     },
+     {
+      "id": 87210,
+      "type": "GPU",
+      "cpuSec": 9.797
+     },
+     {
+      "id": 87196,
+      "type": "browser",
+      "cpuSec": 0.674
+     },
+     {
+      "id": 87211,
+      "type": "network.mojom.NetworkService",
+      "cpuSec": 0.342
+     }
+    ],
+    "byType": {
+     "renderer": 10.339,
+     "GPU": 9.797,
+     "browser": 0.674,
+     "network.mojom.NetworkService": 0.342
+    },
+    "windowSec": 30.24,
+    "coresByType": {
+     "renderer": 0.34,
+     "GPU": 0.32,
+     "browser": 0.02,
+     "network.mojom.NetworkService": 0.01
+    }
+   },
+   "loadavgAtStart": [
+    5.72,
+    4.98,
+    4.61
+   ],
+   "loadavgBeforePlay": [
+    4.86,
+    4.92,
+    4.62
+   ],
+   "loadavgAtEnd": [
+    5.43,
+    5.04,
+    4.68
+   ],
+   "memory": {
+    "afterLoad": {
+     "at": "2026-12-22T22:44:14.423Z",
+     "rssMB": 1190.1,
+     "rendererRssMB": 703,
+     "gpuRssMB": 157.4,
+     "heapUsedMB": 34.18,
+     "loadavg": [
+      5.11,
+      4.97,
+      4.63
+     ]
+    },
+    "afterSeek": {
+     "at": "2026-12-22T22:44:26.195Z",
+     "rssMB": 1246.3,
+     "rendererRssMB": 736.1,
+     "gpuRssMB": 182.3,
+     "heapUsedMB": 34.86,
+     "loadavg": [
+      4.86,
+      4.92,
+      4.62
+     ]
+    },
+    "prePlay": {
+     "at": "2026-12-22T22:44:26.247Z",
+     "rssMB": 1246.3,
+     "rendererRssMB": 736.1,
+     "gpuRssMB": 182.3,
+     "heapUsedMB": 35.39,
+     "loadavg": [
+      4.86,
+      4.92,
+      4.62
+     ]
+    },
+    "play_10s": {
+     "at": "2026-12-22T22:44:36.527Z",
+     "rssMB": 1371.4,
+     "rendererRssMB": 856.8,
+     "gpuRssMB": 171.7,
+     "heapUsedMB": 47.57,
+     "loadavg": [
+      4.88,
+      4.92,
+      4.63
+     ]
+    },
+    "play_20s": {
+     "at": "2026-12-22T22:44:46.528Z",
+     "rssMB": 1439.9,
+     "rendererRssMB": 906.7,
+     "gpuRssMB": 172.7,
+     "heapUsedMB": 42.42,
+     "loadavg": [
+      4.81,
+      4.91,
+      4.62
+     ]
+    },
+    "afterPause": {
+     "at": "2026-12-22T22:44:57.073Z",
+     "rssMB": 1481.1,
+     "rendererRssMB": 927.5,
+     "gpuRssMB": 173.4,
+     "heapUsedMB": 50.6,
+     "loadavg": [
+      5.43,
+      5.04,
+      4.68
+     ]
+    },
+    "afterGc": {
+     "at": "2026-12-22T22:44:57.770Z",
+     "rssMB": 1410.2,
+     "rendererRssMB": 864,
+     "gpuRssMB": 165.8,
+     "heapUsedMB": 37.21,
+     "loadavg": [
+      5.43,
+      5.04,
+      4.68
+     ]
+    }
+   },
+   "rssAfterGcMB": 1410.2,
+   "rssPlay10sMB": 1371.4,
+   "rssPlay20sMB": 1439.9,
+   "rssAfterPauseMB": 1481.1,
+   "rssAfterLoadMB": 1190.1,
+   "rssPrePlayMB": 1246.3,
+   "heapAfterGcMB": 37.21,
+   "consoleErrors": 0,
+   "gcError": null,
+   "pixels": null,
+   "transport": {
+    "staticHits": 255,
+    "staticGz": 55,
+    "staticRawBytes": 82534054,
+    "staticSentBytes": 54422618,
+    "apiForwarded": 166,
+    "apiGz": 73,
+    "apiRawBytes": 21367016,
+    "apiSentBytes": 2957837,
+    "staticMisses": [
+     "/ui-afri/civ/incas.png"
+    ]
+   },
+   "file": "results/r21-stock-3.json"
+  },
+  {
+   "label": "r21-prod-4",
+   "variant": "prod85",
+   "pair": 4,
+   "appSha256": "85d7aa842841e0106cff9e216fcf30910d533312155aa36afe1463d24b56b97e",
+   "app": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/public/app.js",
+   "generatedAt": "2026-12-22T22:46:54.740Z",
+   "finishedAt": "2026-12-22T22:48:48.480Z",
+   "chromeVersion": "Google Chrome 159.0.8154.108",
+   "gpu": {
+    "model": "MacBookPro",
+    "deviceId": null,
+    "webglUnmaskedRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)"
+   },
+   "mode": "headless",
+   "headless": true,
+   "disableGpu": false,
+   "extraFlags": [],
+   "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1
+   },
+   "query": "",
+   "frame": 1200,
+   "playMs": 30000,
+   "steadySkipMs": 5000,
+   "sampleMs": 10000,
+   "fontWait": {
+    "waitedMs": 16770,
+    "pages": 6,
+    "decodes": 6
+   },
+   "gotoFrameMs": 10856,
+   "windowMs": 30341,
+   "pageWindowMs": 30231.9,
+   "raf": {
+    "callbacksInWindow": 1814,
+    "playingCallbacks": 1814,
+    "n": 1513,
+    "min": 16.5,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "mean": 16.67,
+    "sd": 0.06,
+    "over50": 0,
+    "over100": 0,
+    "over250": 0,
+    "observedFpsOverall": 60,
+    "observedFpsSteady": 60,
+    "steadyFpsFromP50": 59.88,
+    "intervalsAll_n": 1813
+   },
+   "drawsInWindow": 1813,
+   "drawsPerSec": 59.97,
+   "trueDrawMsPerDraw": 1.349,
+   "minimapMsPerDraw": 0.096,
+   "renderTotalMsAvgAtPause": null,
+   "rendersBefore": 81,
+   "rendersAtPause": 1894,
+   "hostCpuPercentWindow": 32.2,
+   "processCpuPlayWindow": {
+    "deltas": [
+     {
+      "id": 88385,
+      "type": "renderer",
+      "cpuSec": 10.537
+     },
+     {
+      "id": 88379,
+      "type": "GPU",
+      "cpuSec": 9.605
+     },
+     {
+      "id": 88372,
+      "type": "browser",
+      "cpuSec": 0.68
+     },
+     {
+      "id": 88380,
+      "type": "network.mojom.NetworkService",
+      "cpuSec": 0.339
+     }
+    ],
+    "byType": {
+     "renderer": 10.537,
+     "GPU": 9.605,
+     "browser": 0.68,
+     "network.mojom.NetworkService": 0.339
+    },
+    "windowSec": 30.34,
+    "coresByType": {
+     "renderer": 0.35,
+     "GPU": 0.32,
+     "browser": 0.02,
+     "network.mojom.NetworkService": 0.01
+    }
+   },
+   "loadavgAtStart": [
+    6.87,
+    5.76,
+    5.01
+   ],
+   "loadavgBeforePlay": [
+    6.49,
+    5.99,
+    5.17
+   ],
+   "loadavgAtEnd": [
+    5.61,
+    5.83,
+    5.14
+   ],
+   "memory": {
+    "afterLoad": {
+     "at": "2026-12-22T22:48:05.493Z",
+     "rssMB": 1171.6,
+     "rendererRssMB": 695.3,
+     "gpuRssMB": 150.2,
+     "heapUsedMB": 33.73,
+     "loadavg": [
+      6.77,
+      6.02,
+      5.17
+     ]
+    },
+    "afterSeek": {
+     "at": "2026-12-22T22:48:16.601Z",
+     "rssMB": 1283.3,
+     "rendererRssMB": 778.6,
+     "gpuRssMB": 181.3,
+     "heapUsedMB": 36.96,
+     "loadavg": [
+      6.49,
+      5.99,
+      5.17
+     ]
+    },
+    "prePlay": {
+     "at": "2026-12-22T22:48:16.649Z",
+     "rssMB": 1283.3,
+     "rendererRssMB": 778.6,
+     "gpuRssMB": 181.3,
+     "heapUsedMB": 37.48,
+     "loadavg": [
+      6.49,
+      5.99,
+      5.17
+     ]
+    },
+    "play_10s": {
+     "at": "2026-12-22T22:48:26.930Z",
+     "rssMB": 1338.8,
+     "rendererRssMB": 831.6,
+     "gpuRssMB": 168.3,
+     "heapUsedMB": 40.89,
+     "loadavg": [
+      6.11,
+      5.92,
+      5.16
+     ]
+    },
+    "play_20s": {
+     "at": "2026-12-22T22:48:36.929Z",
+     "rssMB": 1417.7,
+     "rendererRssMB": 890.5,
+     "gpuRssMB": 170.6,
+     "heapUsedMB": 45.81,
+     "loadavg": [
+      6.01,
+      5.91,
+      5.16
+     ]
+    },
+    "afterPause": {
+     "at": "2026-12-22T22:48:47.772Z",
+     "rssMB": 1460.9,
+     "rendererRssMB": 913,
+     "gpuRssMB": 171.4,
+     "heapUsedMB": 63.83,
+     "loadavg": [
+      5.61,
+      5.83,
+      5.14
+     ]
+    },
+    "afterGc": {
+     "at": "2026-12-22T22:48:48.474Z",
+     "rssMB": 1396.2,
+     "rendererRssMB": 848.5,
+     "gpuRssMB": 171.4,
+     "heapUsedMB": 37.21,
+     "loadavg": [
+      5.61,
+      5.83,
+      5.14
+     ]
+    }
+   },
+   "rssAfterGcMB": 1396.2,
+   "rssPlay10sMB": 1338.8,
+   "rssPlay20sMB": 1417.7,
+   "rssAfterPauseMB": 1460.9,
+   "rssAfterLoadMB": 1171.6,
+   "rssPrePlayMB": 1283.3,
+   "heapAfterGcMB": 37.21,
+   "consoleErrors": 0,
+   "gcError": null,
+   "pixels": null,
+   "transport": {
+    "staticHits": 252,
+    "staticGz": 55,
+    "staticRawBytes": 82758685,
+    "staticSentBytes": 54647249,
+    "apiForwarded": 162,
+    "apiGz": 70,
+    "apiRawBytes": 20494143,
+    "apiSentBytes": 2841564,
+    "staticMisses": [
+     "/ui-afri/civ/incas.png"
+    ]
+   },
+   "file": "results/r21-prod-4.json"
+  },
+  {
+   "label": "r21-stock-4",
+   "variant": "stockc6",
+   "pair": 4,
+   "appSha256": "c6b3250278ccae2afc9d4492c81f04f8142cb67ab3bf2a48915c4985aeac723b",
+   "app": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r19-fps/snapshot/app.js",
+   "generatedAt": "2026-12-22T22:44:58.789Z",
+   "finishedAt": "2026-12-22T22:46:54.071Z",
+   "chromeVersion": "Google Chrome 159.0.8154.108",
+   "gpu": {
+    "model": "MacBookPro",
+    "deviceId": null,
+    "webglUnmaskedRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)"
+   },
+   "mode": "headless",
+   "headless": true,
+   "disableGpu": false,
+   "extraFlags": [],
+   "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1
+   },
+   "query": "",
+   "frame": 1200,
+   "playMs": 30000,
+   "steadySkipMs": 5000,
+   "sampleMs": 10000,
+   "fontWait": {
+    "waitedMs": 19198,
+    "pages": 6,
+    "decodes": 6
+   },
+   "gotoFrameMs": 10973,
+   "windowMs": 30397,
+   "pageWindowMs": 30235.9,
+   "raf": {
+    "callbacksInWindow": 1814,
+    "playingCallbacks": 1814,
+    "n": 1513,
+    "min": 16.5,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "mean": 16.67,
+    "sd": 0.06,
+    "over50": 0,
+    "over100": 0,
+    "over250": 0,
+    "observedFpsOverall": 59.99,
+    "observedFpsSteady": 60,
+    "steadyFpsFromP50": 59.88,
+    "intervalsAll_n": 1813
+   },
+   "drawsInWindow": 1814,
+   "drawsPerSec": 59.99,
+   "trueDrawMsPerDraw": 1.425,
+   "minimapMsPerDraw": 0.097,
+   "renderTotalMsAvgAtPause": null,
+   "rendersBefore": 97,
+   "rendersAtPause": 1911,
+   "hostCpuPercentWindow": 32.6,
+   "processCpuPlayWindow": {
+    "deltas": [
+     {
+      "id": 87806,
+      "type": "renderer",
+      "cpuSec": 10.444
+     },
+     {
+      "id": 87799,
+      "type": "GPU",
+      "cpuSec": 9.868
+     },
+     {
+      "id": 87772,
+      "type": "browser",
+      "cpuSec": 0.666
+     },
+     {
+      "id": 87800,
+      "type": "network.mojom.NetworkService",
+      "cpuSec": 0.339
+     }
+    ],
+    "byType": {
+     "renderer": 10.444,
+     "GPU": 9.868,
+     "browser": 0.666,
+     "network.mojom.NetworkService": 0.339
+    },
+    "windowSec": 30.4,
+    "coresByType": {
+     "renderer": 0.34,
+     "GPU": 0.32,
+     "browser": 0.02,
+     "network.mojom.NetworkService": 0.01
+    }
+   },
+   "loadavgAtStart": [
+    5.43,
+    5.04,
+    4.68
+   ],
+   "loadavgBeforePlay": [
+    7.03,
+    5.7,
+    4.96
+   ],
+   "loadavgAtEnd": [
+    6.87,
+    5.76,
+    5.01
+   ],
+   "memory": {
+    "afterLoad": {
+     "at": "2026-12-22T22:46:10.791Z",
+     "rssMB": 1173.8,
+     "rendererRssMB": 689.7,
+     "gpuRssMB": 159.3,
+     "heapUsedMB": 35.16,
+     "loadavg": [
+      6.78,
+      5.6,
+      4.92
+     ]
+    },
+    "afterSeek": {
+     "at": "2026-12-22T22:46:22.031Z",
+     "rssMB": 1278,
+     "rendererRssMB": 781.3,
+     "gpuRssMB": 173.7,
+     "heapUsedMB": 37.12,
+     "loadavg": [
+      7.03,
+      5.7,
+      4.96
+     ]
+    },
+    "prePlay": {
+     "at": "2026-12-22T22:46:22.081Z",
+     "rssMB": 1278,
+     "rendererRssMB": 781.3,
+     "gpuRssMB": 173.7,
+     "heapUsedMB": 37.65,
+     "loadavg": [
+      7.03,
+      5.7,
+      4.96
+     ]
+    },
+    "play_10s": {
+     "at": "2026-12-22T22:46:32.363Z",
+     "rssMB": 1364.8,
+     "rendererRssMB": 861.3,
+     "gpuRssMB": 164.7,
+     "heapUsedMB": 55.62,
+     "loadavg": [
+      6.49,
+      5.62,
+      4.95
+     ]
+    },
+    "play_20s": {
+     "at": "2026-12-22T22:46:42.364Z",
+     "rssMB": 1426.8,
+     "rendererRssMB": 904.5,
+     "gpuRssMB": 165.9,
+     "heapUsedMB": 55.95,
+     "loadavg": [
+      6.53,
+      5.67,
+      4.97
+     ]
+    },
+    "afterPause": {
+     "at": "2026-12-22T22:46:53.071Z",
+     "rssMB": 1479.5,
+     "rendererRssMB": 936.7,
+     "gpuRssMB": 166.7,
+     "heapUsedMB": 43.54,
+     "loadavg": [
+      6.87,
+      5.76,
+      5.01
+     ]
+    },
+    "afterGc": {
+     "at": "2026-12-22T22:46:53.959Z",
+     "rssMB": 1406.8,
+     "rendererRssMB": 871.3,
+     "gpuRssMB": 159.1,
+     "heapUsedMB": 37.84,
+     "loadavg": [
+      6.87,
+      5.76,
+      5.01
+     ]
+    }
+   },
+   "rssAfterGcMB": 1406.8,
+   "rssPlay10sMB": 1364.8,
+   "rssPlay20sMB": 1426.8,
+   "rssAfterPauseMB": 1479.5,
+   "rssAfterLoadMB": 1173.8,
+   "rssPrePlayMB": 1278,
+   "heapAfterGcMB": 37.84,
+   "consoleErrors": 0,
+   "gcError": null,
+   "pixels": null,
+   "transport": {
+    "staticHits": 268,
+    "staticGz": 55,
+    "staticRawBytes": 83107434,
+    "staticSentBytes": 54995998,
+    "apiForwarded": 166,
+    "apiGz": 73,
+    "apiRawBytes": 21367012,
+    "apiSentBytes": 2957824,
+    "staticMisses": [
+     "/ui-afri/civ/incas.png"
+    ]
+   },
+   "file": "results/r21-stock-4.json"
+  },
+  {
+   "label": "r21-prod-5",
+   "variant": "prod85",
+   "pair": 5,
+   "appSha256": "85d7aa842841e0106cff9e216fcf30910d533312155aa36afe1463d24b56b97e",
+   "app": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/public/app.js",
+   "generatedAt": "2026-12-22T22:48:49.153Z",
+   "finishedAt": "2026-12-22T22:50:41.873Z",
+   "chromeVersion": "Google Chrome 159.0.8154.108",
+   "gpu": {
+    "model": "MacBookPro",
+    "deviceId": null,
+    "webglUnmaskedRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)"
+   },
+   "mode": "headless",
+   "headless": true,
+   "disableGpu": false,
+   "extraFlags": [],
+   "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1
+   },
+   "query": "",
+   "frame": 1200,
+   "playMs": 30000,
+   "steadySkipMs": 5000,
+   "sampleMs": 10000,
+   "fontWait": {
+    "waitedMs": 16806,
+    "pages": 6,
+    "decodes": 6
+   },
+   "gotoFrameMs": 11306,
+   "windowMs": 30312,
+   "pageWindowMs": 30235.2,
+   "raf": {
+    "callbacksInWindow": 1814,
+    "playingCallbacks": 1814,
+    "n": 1513,
+    "min": 16.5,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "mean": 16.67,
+    "sd": 0.06,
+    "over50": 0,
+    "over100": 0,
+    "over250": 0,
+    "observedFpsOverall": 60,
+    "observedFpsSteady": 60,
+    "steadyFpsFromP50": 59.88,
+    "intervalsAll_n": 1813
+   },
+   "drawsInWindow": 1813,
+   "drawsPerSec": 59.96,
+   "trueDrawMsPerDraw": 1.349,
+   "minimapMsPerDraw": 0.093,
+   "renderTotalMsAvgAtPause": null,
+   "rendersBefore": 84,
+   "rendersAtPause": 1897,
+   "hostCpuPercentWindow": 32.2,
+   "processCpuPlayWindow": {
+    "deltas": [
+     {
+      "id": 88969,
+      "type": "renderer",
+      "cpuSec": 10.466
+     },
+     {
+      "id": 88962,
+      "type": "GPU",
+      "cpuSec": 9.608
+     },
+     {
+      "id": 88958,
+      "type": "browser",
+      "cpuSec": 0.683
+     },
+     {
+      "id": 88963,
+      "type": "network.mojom.NetworkService",
+      "cpuSec": 0.343
+     }
+    ],
+    "byType": {
+     "renderer": 10.466,
+     "GPU": 9.608,
+     "browser": 0.683,
+     "network.mojom.NetworkService": 0.343
+    },
+    "windowSec": 30.31,
+    "coresByType": {
+     "renderer": 0.35,
+     "GPU": 0.32,
+     "browser": 0.02,
+     "network.mojom.NetworkService": 0.01
+    }
+   },
+   "loadavgAtStart": [
+    5.61,
+    5.83,
+    5.14
+   ],
+   "loadavgBeforePlay": [
+    5.04,
+    5.69,
+    5.15
+   ],
+   "loadavgAtEnd": [
+    5.1,
+    5.67,
+    5.17
+   ],
+   "memory": {
+    "afterLoad": {
+     "at": "2026-12-22T22:49:58.290Z",
+     "rssMB": 1178.1,
+     "rendererRssMB": 698.3,
+     "gpuRssMB": 153.3,
+     "heapUsedMB": 33.54,
+     "loadavg": [
+      5.15,
+      5.73,
+      5.16
+     ]
+    },
+    "afterSeek": {
+     "at": "2026-12-22T22:50:09.837Z",
+     "rssMB": 1339,
+     "rendererRssMB": 790.1,
+     "gpuRssMB": 177.8,
+     "heapUsedMB": 37.59,
+     "loadavg": [
+      5.04,
+      5.69,
+      5.15
+     ]
+    },
+    "prePlay": {
+     "at": "2026-12-22T22:50:09.884Z",
+     "rssMB": 1339,
+     "rendererRssMB": 790.1,
+     "gpuRssMB": 177.8,
+     "heapUsedMB": 38.11,
+     "loadavg": [
+      5.04,
+      5.69,
+      5.15
+     ]
+    },
+    "play_10s": {
+     "at": "2026-12-22T22:50:20.164Z",
+     "rssMB": 1386.8,
+     "rendererRssMB": 836.6,
+     "gpuRssMB": 164.3,
+     "heapUsedMB": 42.72,
+     "loadavg": [
+      6.02,
+      5.87,
+      5.22
+     ]
+    },
+    "play_20s": {
+     "at": "2026-12-22T22:50:30.172Z",
+     "rssMB": 1468.2,
+     "rendererRssMB": 896.4,
+     "gpuRssMB": 167.8,
+     "heapUsedMB": 46.51,
+     "loadavg": [
+      5.71,
+      5.8,
+      5.21
+     ]
+    },
+    "afterPause": {
+     "at": "2026-12-22T22:50:40.785Z",
+     "rssMB": 1513.4,
+     "rendererRssMB": 921.8,
+     "gpuRssMB": 168.1,
+     "heapUsedMB": 52.52,
+     "loadavg": [
+      5.1,
+      5.67,
+      5.17
+     ]
+    },
+    "afterGc": {
+     "at": "2026-12-22T22:50:41.469Z",
+     "rssMB": 1448.1,
+     "rendererRssMB": 856.2,
+     "gpuRssMB": 168.1,
+     "heapUsedMB": 36.91,
+     "loadavg": [
+      5.1,
+      5.67,
+      5.17
+     ]
+    }
+   },
+   "rssAfterGcMB": 1448.1,
+   "rssPlay10sMB": 1386.8,
+   "rssPlay20sMB": 1468.2,
+   "rssAfterPauseMB": 1513.4,
+   "rssAfterLoadMB": 1178.1,
+   "rssPrePlayMB": 1339,
+   "heapAfterGcMB": 36.91,
+   "consoleErrors": 0,
+   "gcError": null,
+   "pixels": null,
+   "transport": {
+    "staticHits": 254,
+    "staticGz": 55,
+    "staticRawBytes": 82779308,
+    "staticSentBytes": 54667872,
+    "apiForwarded": 160,
+    "apiGz": 69,
+    "apiRawBytes": 20202096,
+    "apiSentBytes": 2801612,
+    "staticMisses": [
+     "/ui-afri/civ/incas.png"
+    ]
+   },
+   "file": "results/r21-prod-5.json"
+  },
+  {
+   "label": "r21-stock-5",
+   "variant": "stockc6",
+   "pair": 5,
+   "appSha256": "c6b3250278ccae2afc9d4492c81f04f8142cb67ab3bf2a48915c4985aeac723b",
+   "app": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r19-fps/snapshot/app.js",
+   "generatedAt": "2026-12-22T22:50:42.546Z",
+   "finishedAt": "2026-12-22T22:52:36.728Z",
+   "chromeVersion": "Google Chrome 159.0.8154.108",
+   "gpu": {
+    "model": "MacBookPro",
+    "deviceId": null,
+    "webglUnmaskedRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)"
+   },
+   "mode": "headless",
+   "headless": true,
+   "disableGpu": false,
+   "extraFlags": [],
+   "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1
+   },
+   "query": "",
+   "frame": 1200,
+   "playMs": 30000,
+   "steadySkipMs": 5000,
+   "sampleMs": 10000,
+   "fontWait": {
+    "waitedMs": 18646,
+    "pages": 6,
+    "decodes": 6
+   },
+   "gotoFrameMs": 10455,
+   "windowMs": 30443,
+   "pageWindowMs": 30237,
+   "raf": {
+    "callbacksInWindow": 1815,
+    "playingCallbacks": 1815,
+    "n": 1513,
+    "min": 16.5,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "mean": 16.67,
+    "sd": 0.06,
+    "over50": 0,
+    "over100": 0,
+    "over250": 0,
+    "observedFpsOverall": 60.03,
+    "observedFpsSteady": 60,
+    "steadyFpsFromP50": 59.88,
+    "intervalsAll_n": 1814
+   },
+   "drawsInWindow": 1814,
+   "drawsPerSec": 59.99,
+   "trueDrawMsPerDraw": 1.416,
+   "minimapMsPerDraw": 0.094,
+   "renderTotalMsAvgAtPause": null,
+   "rendersBefore": 92,
+   "rendersAtPause": 1906,
+   "hostCpuPercentWindow": 32.8,
+   "processCpuPlayWindow": {
+    "deltas": [
+     {
+      "id": 89527,
+      "type": "renderer",
+      "cpuSec": 10.476
+     },
+     {
+      "id": 89521,
+      "type": "GPU",
+      "cpuSec": 9.805
+     },
+     {
+      "id": 89515,
+      "type": "browser",
+      "cpuSec": 0.679
+     },
+     {
+      "id": 89522,
+      "type": "network.mojom.NetworkService",
+      "cpuSec": 0.338
+     }
+    ],
+    "byType": {
+     "renderer": 10.476,
+     "GPU": 9.805,
+     "browser": 0.679,
+     "network.mojom.NetworkService": 0.338
+    },
+    "windowSec": 30.44,
+    "coresByType": {
+     "renderer": 0.34,
+     "GPU": 0.32,
+     "browser": 0.02,
+     "network.mojom.NetworkService": 0.01
+    }
+   },
+   "loadavgAtStart": [
+    5.1,
+    5.67,
+    5.17
+   ],
+   "loadavgBeforePlay": [
+    5.58,
+    5.62,
+    5.19
+   ],
+   "loadavgAtEnd": [
+    5.5,
+    5.61,
+    5.2
+   ],
+   "memory": {
+    "afterLoad": {
+     "at": "2026-12-22T22:51:53.091Z",
+     "rssMB": 1201.2,
+     "rendererRssMB": 713.6,
+     "gpuRssMB": 159.2,
+     "heapUsedMB": 34.59,
+     "loadavg": [
+      5.03,
+      5.52,
+      5.15
+     ]
+    },
+    "afterSeek": {
+     "at": "2026-12-22T22:52:03.790Z",
+     "rssMB": 1274.5,
+     "rendererRssMB": 772,
+     "gpuRssMB": 176.4,
+     "heapUsedMB": 38.91,
+     "loadavg": [
+      5.58,
+      5.62,
+      5.19
+     ]
+    },
+    "prePlay": {
+     "at": "2026-12-22T22:52:03.837Z",
+     "rssMB": 1274.5,
+     "rendererRssMB": 772.1,
+     "gpuRssMB": 176.4,
+     "heapUsedMB": 39.43,
+     "loadavg": [
+      5.58,
+      5.62,
+      5.19
+     ]
+    },
+    "play_10s": {
+     "at": "2026-12-22T22:52:14.119Z",
+     "rssMB": 1367.5,
+     "rendererRssMB": 860.9,
+     "gpuRssMB": 165.3,
+     "heapUsedMB": 48.54,
+     "loadavg": [
+      6.03,
+      5.72,
+      5.23
+     ]
+    },
+    "play_20s": {
+     "at": "2026-12-22T22:52:24.119Z",
+     "rssMB": 1440.6,
+     "rendererRssMB": 914.3,
+     "gpuRssMB": 167.1,
+     "heapUsedMB": 44.14,
+     "loadavg": [
+      5.62,
+      5.64,
+      5.21
+     ]
+    },
+    "afterPause": {
+     "at": "2026-12-22T22:52:36.021Z",
+     "rssMB": 1474.7,
+     "rendererRssMB": 935.9,
+     "gpuRssMB": 159.7,
+     "heapUsedMB": 61.99,
+     "loadavg": [
+      5.5,
+      5.61,
+      5.2
+     ]
+    },
+    "afterGc": {
+     "at": "2026-12-22T22:52:36.722Z",
+     "rssMB": 1407.8,
+     "rendererRssMB": 869,
+     "gpuRssMB": 159.7,
+     "heapUsedMB": 37.2,
+     "loadavg": [
+      5.5,
+      5.61,
+      5.2
+     ]
+    }
+   },
+   "rssAfterGcMB": 1407.8,
+   "rssPlay10sMB": 1367.5,
+   "rssPlay20sMB": 1440.6,
+   "rssAfterPauseMB": 1474.7,
+   "rssAfterLoadMB": 1201.2,
+   "rssPrePlayMB": 1274.5,
+   "heapAfterGcMB": 37.2,
+   "consoleErrors": 0,
+   "gcError": null,
+   "pixels": null,
+   "transport": {
+    "staticHits": 287,
+    "staticGz": 55,
+    "staticRawBytes": 84108525,
+    "staticSentBytes": 55997089,
+    "apiForwarded": 166,
+    "apiGz": 72,
+    "apiRawBytes": 21078262,
+    "apiSentBytes": 2921471,
+    "staticMisses": [
+     "/ui-afri/civ/incas.png"
+    ]
+   },
+   "file": "results/r21-stock-5.json"
+  },
+  {
+   "label": "r21-prod-6",
+   "variant": "prod85",
+   "pair": 6,
+   "appSha256": "85d7aa842841e0106cff9e216fcf30910d533312155aa36afe1463d24b56b97e",
+   "app": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/public/app.js",
+   "generatedAt": "2026-12-22T22:54:29.170Z",
+   "finishedAt": "2026-12-22T22:56:23.220Z",
+   "chromeVersion": "Google Chrome 159.0.8154.108",
+   "gpu": {
+    "model": "MacBookPro",
+    "deviceId": null,
+    "webglUnmaskedRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)"
+   },
+   "mode": "headless",
+   "headless": true,
+   "disableGpu": false,
+   "extraFlags": [],
+   "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1
+   },
+   "query": "",
+   "frame": 1200,
+   "playMs": 30000,
+   "steadySkipMs": 5000,
+   "sampleMs": 10000,
+   "fontWait": {
+    "waitedMs": 17028,
+    "pages": 6,
+    "decodes": 6
+   },
+   "gotoFrameMs": 11491,
+   "windowMs": 30237,
+   "pageWindowMs": 30232.1,
+   "raf": {
+    "callbacksInWindow": 1814,
+    "playingCallbacks": 1814,
+    "n": 1513,
+    "min": 16.5,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "mean": 16.67,
+    "sd": 0.06,
+    "over50": 0,
+    "over100": 0,
+    "over250": 0,
+    "observedFpsOverall": 60,
+    "observedFpsSteady": 60,
+    "steadyFpsFromP50": 59.88,
+    "intervalsAll_n": 1813
+   },
+   "drawsInWindow": 1813,
+   "drawsPerSec": 59.97,
+   "trueDrawMsPerDraw": 1.344,
+   "minimapMsPerDraw": 0.096,
+   "renderTotalMsAvgAtPause": null,
+   "rendersBefore": 81,
+   "rendersAtPause": 1894,
+   "hostCpuPercentWindow": 32,
+   "processCpuPlayWindow": {
+    "deltas": [
+     {
+      "id": 90661,
+      "type": "renderer",
+      "cpuSec": 10.574
+     },
+     {
+      "id": 90654,
+      "type": "GPU",
+      "cpuSec": 9.628
+     },
+     {
+      "id": 90646,
+      "type": "browser",
+      "cpuSec": 0.687
+     },
+     {
+      "id": 90655,
+      "type": "network.mojom.NetworkService",
+      "cpuSec": 0.338
+     }
+    ],
+    "byType": {
+     "renderer": 10.574,
+     "GPU": 9.628,
+     "browser": 0.687,
+     "network.mojom.NetworkService": 0.338
+    },
+    "windowSec": 30.24,
+    "coresByType": {
+     "renderer": 0.35,
+     "GPU": 0.32,
+     "browser": 0.02,
+     "network.mojom.NetworkService": 0.01
+    }
+   },
+   "loadavgAtStart": [
+    5.72,
+    5.73,
+    5.3
+   ],
+   "loadavgBeforePlay": [
+    4.53,
+    5.46,
+    5.25
+   ],
+   "loadavgAtEnd": [
+    4.4,
+    5.31,
+    5.2
+   ],
+   "memory": {
+    "afterLoad": {
+     "at": "2026-12-22T22:55:39.150Z",
+     "rssMB": 1150.3,
+     "rendererRssMB": 671.5,
+     "gpuRssMB": 153.4,
+     "heapUsedMB": 33.83,
+     "loadavg": [
+      4.8,
+      5.55,
+      5.28
+     ]
+    },
+    "afterSeek": {
+     "at": "2026-12-22T22:55:50.882Z",
+     "rssMB": 1247.7,
+     "rendererRssMB": 750.8,
+     "gpuRssMB": 173.7,
+     "heapUsedMB": 36.84,
+     "loadavg": [
+      4.53,
+      5.46,
+      5.25
+     ]
+    },
+    "prePlay": {
+     "at": "2026-12-22T22:55:50.928Z",
+     "rssMB": 1247.7,
+     "rendererRssMB": 750.8,
+     "gpuRssMB": 173.7,
+     "heapUsedMB": 37.36,
+     "loadavg": [
+      4.53,
+      5.46,
+      5.25
+     ]
+    },
+    "play_10s": {
+     "at": "2026-12-22T22:56:01.208Z",
+     "rssMB": 1328.2,
+     "rendererRssMB": 830.5,
+     "gpuRssMB": 159.4,
+     "heapUsedMB": 40.28,
+     "loadavg": [
+      4.06,
+      5.33,
+      5.2
+     ]
+    },
+    "play_20s": {
+     "at": "2026-12-22T22:56:11.207Z",
+     "rssMB": 1406.8,
+     "rendererRssMB": 884.9,
+     "gpuRssMB": 165.6,
+     "heapUsedMB": 44.22,
+     "loadavg": [
+      3.74,
+      5.22,
+      5.17
+     ]
+    },
+    "afterPause": {
+     "at": "2026-12-22T22:56:22.529Z",
+     "rssMB": 1464.9,
+     "rendererRssMB": 922.3,
+     "gpuRssMB": 166.5,
+     "heapUsedMB": 64.58,
+     "loadavg": [
+      4.4,
+      5.31,
+      5.2
+     ]
+    },
+    "afterGc": {
+     "at": "2026-12-22T22:56:23.213Z",
+     "rssMB": 1391.3,
+     "rendererRssMB": 856.8,
+     "gpuRssMB": 158.4,
+     "heapUsedMB": 37.21,
+     "loadavg": [
+      4.4,
+      5.31,
+      5.2
+     ]
+    }
+   },
+   "rssAfterGcMB": 1391.3,
+   "rssPlay10sMB": 1328.2,
+   "rssPlay20sMB": 1406.8,
+   "rssAfterPauseMB": 1464.9,
+   "rssAfterLoadMB": 1150.3,
+   "rssPrePlayMB": 1247.7,
+   "heapAfterGcMB": 37.21,
+   "consoleErrors": 0,
+   "gcError": null,
+   "pixels": null,
+   "transport": {
+    "staticHits": 267,
+    "staticGz": 55,
+    "staticRawBytes": 83599406,
+    "staticSentBytes": 55487970,
+    "apiForwarded": 162,
+    "apiGz": 70,
+    "apiRawBytes": 20494143,
+    "apiSentBytes": 2841555,
+    "staticMisses": [
+     "/ui-afri/civ/incas.png"
+    ]
+   },
+   "file": "results/r21-prod-6.json"
+  },
+  {
+   "label": "r21-stock-6",
+   "variant": "stockc6",
+   "pair": 6,
+   "appSha256": "c6b3250278ccae2afc9d4492c81f04f8142cb67ab3bf2a48915c4985aeac723b",
+   "app": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r19-fps/snapshot/app.js",
+   "generatedAt": "2026-12-22T22:52:37.401Z",
+   "finishedAt": "2026-12-22T22:54:28.496Z",
+   "chromeVersion": "Google Chrome 159.0.8154.108",
+   "gpu": {
+    "model": "MacBookPro",
+    "deviceId": null,
+    "webglUnmaskedRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)"
+   },
+   "mode": "headless",
+   "headless": true,
+   "disableGpu": false,
+   "extraFlags": [],
+   "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1
+   },
+   "query": "",
+   "frame": 1200,
+   "playMs": 30000,
+   "steadySkipMs": 5000,
+   "sampleMs": 10000,
+   "fontWait": {
+    "waitedMs": 14668,
+    "pages": 6,
+    "decodes": 6
+   },
+   "gotoFrameMs": 12294,
+   "windowMs": 30246,
+   "pageWindowMs": 30109.1,
+   "raf": {
+    "callbacksInWindow": 1780,
+    "playingCallbacks": 1780,
+    "n": 1505,
+    "min": 16.5,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "mean": 16.67,
+    "sd": 0.06,
+    "over50": 0,
+    "over100": 0,
+    "over250": 0,
+    "observedFpsOverall": 59.12,
+    "observedFpsSteady": 60,
+    "steadyFpsFromP50": 59.88,
+    "intervalsAll_n": 1779
+   },
+   "drawsInWindow": 1780,
+   "drawsPerSec": 59.12,
+   "trueDrawMsPerDraw": 1.607,
+   "minimapMsPerDraw": 0.346,
+   "renderTotalMsAvgAtPause": null,
+   "rendersBefore": 78,
+   "rendersAtPause": 1858,
+   "hostCpuPercentWindow": 33.3,
+   "processCpuPlayWindow": {
+    "deltas": [
+     {
+      "id": 90077,
+      "type": "renderer",
+      "cpuSec": 10.457
+     },
+     {
+      "id": 90071,
+      "type": "GPU",
+      "cpuSec": 9.541
+     },
+     {
+      "id": 90065,
+      "type": "browser",
+      "cpuSec": 0.709
+     },
+     {
+      "id": 90072,
+      "type": "network.mojom.NetworkService",
+      "cpuSec": 0.327
+     }
+    ],
+    "byType": {
+     "renderer": 10.457,
+     "GPU": 9.541,
+     "browser": 0.709,
+     "network.mojom.NetworkService": 0.327
+    },
+    "windowSec": 30.25,
+    "coresByType": {
+     "renderer": 0.35,
+     "GPU": 0.32,
+     "browser": 0.02,
+     "network.mojom.NetworkService": 0.01
+    }
+   },
+   "loadavgAtStart": [
+    5.5,
+    5.61,
+    5.2
+   ],
+   "loadavgBeforePlay": [
+    5.59,
+    5.71,
+    5.29
+   ],
+   "loadavgAtEnd": [
+    5.72,
+    5.73,
+    5.3
+   ],
+   "memory": {
+    "afterLoad": {
+     "at": "2026-12-22T22:53:44.383Z",
+     "rssMB": 1198.8,
+     "rendererRssMB": 714.3,
+     "gpuRssMB": 159.2,
+     "heapUsedMB": 33.03,
+     "loadavg": [
+      5.99,
+      5.79,
+      5.3
+     ]
+    },
+    "afterSeek": {
+     "at": "2026-12-22T22:53:56.909Z",
+     "rssMB": 1277.8,
+     "rendererRssMB": 774.8,
+     "gpuRssMB": 177.1,
+     "heapUsedMB": 36.48,
+     "loadavg": [
+      5.59,
+      5.71,
+      5.29
+     ]
+    },
+    "prePlay": {
+     "at": "2026-12-22T22:53:56.960Z",
+     "rssMB": 1277.8,
+     "rendererRssMB": 774.8,
+     "gpuRssMB": 177.1,
+     "heapUsedMB": 37.01,
+     "loadavg": [
+      5.59,
+      5.71,
+      5.29
+     ]
+    },
+    "play_10s": {
+     "at": "2026-12-22T22:54:07.119Z",
+     "rssMB": 1346.3,
+     "rendererRssMB": 842.9,
+     "gpuRssMB": 165,
+     "heapUsedMB": 45.35,
+     "loadavg": [
+      5.28,
+      5.64,
+      5.26
+     ]
+    },
+    "play_20s": {
+     "at": "2026-12-22T22:54:17.123Z",
+     "rssMB": 1415.3,
+     "rendererRssMB": 892.6,
+     "gpuRssMB": 166.4,
+     "heapUsedMB": 59.43,
+     "loadavg": [
+      5.61,
+      5.7,
+      5.29
+     ]
+    },
+    "afterPause": {
+     "at": "2026-12-22T22:54:27.796Z",
+     "rssMB": 1469,
+     "rendererRssMB": 926.2,
+     "gpuRssMB": 166.8,
+     "heapUsedMB": 47.33,
+     "loadavg": [
+      5.72,
+      5.73,
+      5.3
+     ]
+    },
+    "afterGc": {
+     "at": "2026-12-22T22:54:28.490Z",
+     "rssMB": 1400.2,
+     "rendererRssMB": 857.5,
+     "gpuRssMB": 166.8,
+     "heapUsedMB": 36.88,
+     "loadavg": [
+      5.72,
+      5.73,
+      5.3
+     ]
+    }
+   },
+   "rssAfterGcMB": 1400.2,
+   "rssPlay10sMB": 1346.3,
+   "rssPlay20sMB": 1415.3,
+   "rssAfterPauseMB": 1469,
+   "rssAfterLoadMB": 1198.8,
+   "rssPrePlayMB": 1277.8,
+   "heapAfterGcMB": 36.88,
+   "consoleErrors": 0,
+   "gcError": null,
+   "pixels": null,
+   "transport": {
+    "staticHits": 249,
+    "staticGz": 55,
+    "staticRawBytes": 82261318,
+    "staticSentBytes": 54149882,
+    "apiForwarded": 161,
+    "apiGz": 68,
+    "apiRawBytes": 19926724,
+    "apiSentBytes": 2773653,
+    "staticMisses": [
+     "/ui-afri/civ/incas.png"
+    ]
+   },
+   "file": "results/r21-stock-6.json"
+  }
+ ],
+ "aggregate": {
+  "prod85": {
+   "raf.n": {
+    "n": 6,
+    "values": [
+     1513,
+     1513,
+     1506,
+     1513,
+     1513,
+     1513
+    ],
+    "median": 1513.0,
+    "mean": 1511.833,
+    "min": 1506,
+    "max": 1513,
+    "sd": 2.858
+   },
+   "raf.p50": {
+    "n": 6,
+    "values": [
+     16.7,
+     16.7,
+     16.7,
+     16.7,
+     16.7,
+     16.7
+    ],
+    "median": 16.7,
+    "mean": 16.7,
+    "min": 16.7,
+    "max": 16.7,
+    "sd": 0.0
+   },
+   "raf.p90": {
+    "n": 6,
+    "values": [
+     16.7,
+     16.7,
+     16.7,
+     16.7,
+     16.7,
+     16.7
+    ],
+    "median": 16.7,
+    "mean": 16.7,
+    "min": 16.7,
+    "max": 16.7,
+    "sd": 0.0
+   },
+   "raf.p99": {
+    "n": 6,
+    "values": [
+     16.8,
+     16.8,
+     16.8,
+     16.8,
+     16.8,
+     16.8
+    ],
+    "median": 16.8,
+    "mean": 16.8,
+    "min": 16.8,
+    "max": 16.8,
+    "sd": 0.0
+   },
+   "raf.max": {
+    "n": 6,
+    "values": [
+     16.8,
+     16.8,
+     16.8,
+     16.8,
+     16.8,
+     16.8
+    ],
+    "median": 16.8,
+    "mean": 16.8,
+    "min": 16.8,
+    "max": 16.8,
+    "sd": 0.0
+   },
+   "raf.mean": {
+    "n": 6,
+    "values": [
+     16.67,
+     16.67,
+     16.67,
+     16.67,
+     16.67,
+     16.67
+    ],
+    "median": 16.67,
+    "mean": 16.67,
+    "min": 16.67,
+    "max": 16.67,
+    "sd": 0.0
+   },
+   "raf.sd": {
+    "n": 6,
+    "values": [
+     0.06,
+     0.06,
+     0.06,
+     0.06,
+     0.06,
+     0.06
+    ],
+    "median": 0.06,
+    "mean": 0.06,
+    "min": 0.06,
+    "max": 0.06,
+    "sd": 0.0
+   },
+   "raf.over50": {
+    "n": 6,
+    "values": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "median": 0.0,
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "sd": 0.0
+   },
+   "raf.over100": {
+    "n": 6,
+    "values": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "median": 0.0,
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "sd": 0.0
+   },
+   "raf.over250": {
+    "n": 6,
+    "values": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "median": 0.0,
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "sd": 0.0
+   },
+   "raf.callbacksInWindow": {
+    "n": 6,
+    "values": [
+     1814,
+     1814,
+     1781,
+     1814,
+     1814,
+     1814
+    ],
+    "median": 1814.0,
+    "mean": 1808.5,
+    "min": 1781,
+    "max": 1814,
+    "sd": 13.472
+   },
+   "raf.observedFpsSteady": {
+    "n": 6,
+    "values": [
+     60,
+     60,
+     60,
+     60,
+     60,
+     60
+    ],
+    "median": 60.0,
+    "mean": 60,
+    "min": 60,
+    "max": 60,
+    "sd": 0.0
+   },
+   "drawsInWindow": {
+    "n": 6,
+    "values": [
+     1814,
+     1813,
+     1780,
+     1813,
+     1813,
+     1813
+    ],
+    "median": 1813.0,
+    "mean": 1807.667,
+    "min": 1780,
+    "max": 1814,
+    "sd": 13.56
+   },
+   "drawsPerSec": {
+    "n": 6,
+    "values": [
+     60,
+     59.97,
+     59.11,
+     59.97,
+     59.96,
+     59.97
+    ],
+    "median": 59.97,
+    "mean": 59.83,
+    "min": 59.11,
+    "max": 60,
+    "sd": 0.353
+   },
+   "trueDrawMsPerDraw": {
+    "n": 6,
+    "values": [
+     1.383,
+     1.353,
+     1.618,
+     1.349,
+     1.349,
+     1.344
+    ],
+    "median": 1.351,
+    "mean": 1.399,
+    "min": 1.344,
+    "max": 1.618,
+    "sd": 0.108
+   },
+   "minimapMsPerDraw": {
+    "n": 6,
+    "values": [
+     0.097,
+     0.094,
+     0.347,
+     0.096,
+     0.093,
+     0.096
+    ],
+    "median": 0.096,
+    "mean": 0.137,
+    "min": 0.093,
+    "max": 0.347,
+    "sd": 0.103
+   },
+   "windowMs": {
+    "n": 6,
+    "values": [
+     30344,
+     30325,
+     30222,
+     30341,
+     30312,
+     30237
+    ],
+    "median": 30318.5,
+    "mean": 30296.833,
+    "min": 30222,
+    "max": 30344,
+    "sd": 53.626
+   },
+   "gotoFrameMs": {
+    "n": 6,
+    "values": [
+     10812,
+     11272,
+     11263,
+     10856,
+     11306,
+     11491
+    ],
+    "median": 11267.5,
+    "mean": 11166.667,
+    "min": 10812,
+    "max": 11491,
+    "sd": 271.029
+   },
+   "hostCpuPercentWindow": {
+    "n": 6,
+    "values": [
+     28.9,
+     28.6,
+     32.6,
+     32.2,
+     32.2,
+     32
+    ],
+    "median": 32.1,
+    "mean": 31.083,
+    "min": 28.6,
+    "max": 32.6,
+    "sd": 1.82
+   },
+   "rssAfterLoadMB": {
+    "n": 6,
+    "values": [
+     1214.5,
+     1124.2,
+     1124.3,
+     1171.6,
+     1178.1,
+     1150.3
+    ],
+    "median": 1160.95,
+    "mean": 1160.5,
+    "min": 1124.2,
+    "max": 1214.5,
+    "sd": 34.874
+   },
+   "rssPrePlayMB": {
+    "n": 6,
+    "values": [
+     1265.1,
+     1207.8,
+     1222.1,
+     1283.3,
+     1339,
+     1247.7
+    ],
+    "median": 1256.4,
+    "mean": 1260.833,
+    "min": 1207.8,
+    "max": 1339,
+    "sd": 47.156
+   },
+   "rssPlay10sMB": {
+    "n": 6,
+    "values": [
+     1329.8,
+     1345.5,
+     1320.7,
+     1338.8,
+     1386.8,
+     1328.2
+    ],
+    "median": 1334.3,
+    "mean": 1341.633,
+    "min": 1320.7,
+    "max": 1386.8,
+    "sd": 23.756
+   },
+   "rssPlay20sMB": {
+    "n": 6,
+    "values": [
+     1426.7,
+     1408.9,
+     1418.4,
+     1417.7,
+     1468.2,
+     1406.8
+    ],
+    "median": 1418.05,
+    "mean": 1424.45,
+    "min": 1406.8,
+    "max": 1468.2,
+    "sd": 22.604
+   },
+   "rssAfterPauseMB": {
+    "n": 6,
+    "values": [
+     1473.3,
+     1461.6,
+     1466,
+     1460.9,
+     1513.4,
+     1464.9
+    ],
+    "median": 1465.45,
+    "mean": 1473.35,
+    "min": 1460.9,
+    "max": 1513.4,
+    "sd": 20.112
+   },
+   "rssAfterGcMB": {
+    "n": 6,
+    "values": [
+     1399.2,
+     1387.7,
+     1391,
+     1396.2,
+     1448.1,
+     1391.3
+    ],
+    "median": 1393.75,
+    "mean": 1402.25,
+    "min": 1387.7,
+    "max": 1448.1,
+    "sd": 22.831
+   },
+   "heapAfterGcMB": {
+    "n": 6,
+    "values": [
+     36.91,
+     37.22,
+     37.21,
+     37.21,
+     36.91,
+     37.21
+    ],
+    "median": 37.21,
+    "mean": 37.112,
+    "min": 36.91,
+    "max": 37.22,
+    "sd": 0.156
+   },
+   "loadavgBeforePlay": [
+    [
+     5.38,
+     4.61,
+     4.29
+    ],
+    [
+     6.09,
+     5.07,
+     4.6
+    ],
+    [
+     4.68,
+     4.78,
+     4.53
+    ],
+    [
+     6.49,
+     5.99,
+     5.17
+    ],
+    [
+     5.04,
+     5.69,
+     5.15
+    ],
+    [
+     4.53,
+     5.46,
+     5.25
+    ]
+   ],
+   "loadavgAtEnd": [
+    [
+     3.99,
+     4.2,
+     4.2
+    ],
+    [
+     4.87,
+     4.89,
+     4.55
+    ],
+    [
+     4.74,
+     4.78,
+     4.54
+    ],
+    [
+     5.61,
+     5.83,
+     5.14
+    ],
+    [
+     5.1,
+     5.67,
+     5.17
+    ],
+    [
+     4.4,
+     5.31,
+     5.2
+    ]
+   ],
+   "fontWaitMs": [
+    17034,
+    16738,
+    16479,
+    16770,
+    16806,
+    17028
+   ]
+  },
+  "stockc6": {
+   "raf.n": {
+    "n": 6,
+    "values": [
+     1514,
+     1513,
+     1514,
+     1513,
+     1513,
+     1505
+    ],
+    "median": 1513.0,
+    "mean": 1512,
+    "min": 1505,
+    "max": 1514,
+    "sd": 3.464
+   },
+   "raf.p50": {
+    "n": 6,
+    "values": [
+     16.7,
+     16.7,
+     16.7,
+     16.7,
+     16.7,
+     16.7
+    ],
+    "median": 16.7,
+    "mean": 16.7,
+    "min": 16.7,
+    "max": 16.7,
+    "sd": 0.0
+   },
+   "raf.p90": {
+    "n": 6,
+    "values": [
+     16.7,
+     16.7,
+     16.7,
+     16.7,
+     16.7,
+     16.7
+    ],
+    "median": 16.7,
+    "mean": 16.7,
+    "min": 16.7,
+    "max": 16.7,
+    "sd": 0.0
+   },
+   "raf.p99": {
+    "n": 6,
+    "values": [
+     16.8,
+     16.8,
+     16.8,
+     16.8,
+     16.8,
+     16.8
+    ],
+    "median": 16.8,
+    "mean": 16.8,
+    "min": 16.8,
+    "max": 16.8,
+    "sd": 0.0
+   },
+   "raf.max": {
+    "n": 6,
+    "values": [
+     16.8,
+     16.8,
+     16.8,
+     16.8,
+     16.8,
+     16.8
+    ],
+    "median": 16.8,
+    "mean": 16.8,
+    "min": 16.8,
+    "max": 16.8,
+    "sd": 0.0
+   },
+   "raf.mean": {
+    "n": 6,
+    "values": [
+     16.67,
+     16.67,
+     16.67,
+     16.67,
+     16.67,
+     16.67
+    ],
+    "median": 16.67,
+    "mean": 16.67,
+    "min": 16.67,
+    "max": 16.67,
+    "sd": 0.0
+   },
+   "raf.sd": {
+    "n": 6,
+    "values": [
+     0.06,
+     0.06,
+     0.06,
+     0.06,
+     0.06,
+     0.06
+    ],
+    "median": 0.06,
+    "mean": 0.06,
+    "min": 0.06,
+    "max": 0.06,
+    "sd": 0.0
+   },
+   "raf.over50": {
+    "n": 6,
+    "values": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "median": 0.0,
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "sd": 0.0
+   },
+   "raf.over100": {
+    "n": 6,
+    "values": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "median": 0.0,
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "sd": 0.0
+   },
+   "raf.over250": {
+    "n": 6,
+    "values": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "median": 0.0,
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "sd": 0.0
+   },
+   "raf.callbacksInWindow": {
+    "n": 6,
+    "values": [
+     1815,
+     1814,
+     1815,
+     1814,
+     1815,
+     1780
+    ],
+    "median": 1814.5,
+    "mean": 1808.833,
+    "min": 1780,
+    "max": 1815,
+    "sd": 14.134
+   },
+   "raf.observedFpsSteady": {
+    "n": 6,
+    "values": [
+     60,
+     60,
+     60,
+     60,
+     60,
+     60
+    ],
+    "median": 60.0,
+    "mean": 60,
+    "min": 60,
+    "max": 60,
+    "sd": 0.0
+   },
+   "drawsInWindow": {
+    "n": 6,
+    "values": [
+     1814,
+     1813,
+     1813,
+     1814,
+     1814,
+     1780
+    ],
+    "median": 1813.5,
+    "mean": 1808,
+    "min": 1780,
+    "max": 1814,
+    "sd": 13.726
+   },
+   "drawsPerSec": {
+    "n": 6,
+    "values": [
+     59.99,
+     59.97,
+     59.97,
+     59.99,
+     59.99,
+     59.12
+    ],
+    "median": 59.98,
+    "mean": 59.838,
+    "min": 59.12,
+    "max": 59.99,
+    "sd": 0.352
+   },
+   "trueDrawMsPerDraw": {
+    "n": 6,
+    "values": [
+     1.416,
+     1.44,
+     1.421,
+     1.425,
+     1.416,
+     1.607
+    ],
+    "median": 1.423,
+    "mean": 1.454,
+    "min": 1.416,
+    "max": 1.607,
+    "sd": 0.075
+   },
+   "minimapMsPerDraw": {
+    "n": 6,
+    "values": [
+     0.096,
+     0.097,
+     0.098,
+     0.097,
+     0.094,
+     0.346
+    ],
+    "median": 0.097,
+    "mean": 0.138,
+    "min": 0.094,
+    "max": 0.346,
+    "sd": 0.102
+   },
+   "windowMs": {
+    "n": 6,
+    "values": [
+     30329,
+     30343,
+     30240,
+     30397,
+     30443,
+     30246
+    ],
+    "median": 30336.0,
+    "mean": 30333,
+    "min": 30240,
+    "max": 30443,
+    "sd": 80.66
+   },
+   "gotoFrameMs": {
+    "n": 6,
+    "values": [
+     12458,
+     10609,
+     11188,
+     10973,
+     10455,
+     12294
+    ],
+    "median": 11080.5,
+    "mean": 11329.5,
+    "min": 10455,
+    "max": 12458,
+    "sd": 852.615
+   },
+   "hostCpuPercentWindow": {
+    "n": 6,
+    "values": [
+     29.4,
+     29.2,
+     33.2,
+     32.6,
+     32.8,
+     33.3
+    ],
+    "median": 32.7,
+    "mean": 31.75,
+    "min": 29.2,
+    "max": 33.3,
+    "sd": 1.916
+   },
+   "rssAfterLoadMB": {
+    "n": 6,
+    "values": [
+     1161.4,
+     1187.2,
+     1190.1,
+     1173.8,
+     1201.2,
+     1198.8
+    ],
+    "median": 1188.65,
+    "mean": 1185.417,
+    "min": 1161.4,
+    "max": 1201.2,
+    "sd": 15.265
+   },
+   "rssPrePlayMB": {
+    "n": 6,
+    "values": [
+     1234.6,
+     1237.3,
+     1246.3,
+     1278,
+     1274.5,
+     1277.8
+    ],
+    "median": 1260.4,
+    "mean": 1258.083,
+    "min": 1234.6,
+    "max": 1278,
+    "sd": 20.867
+   },
+   "rssPlay10sMB": {
+    "n": 6,
+    "values": [
+     1338.2,
+     1340.9,
+     1371.4,
+     1364.8,
+     1367.5,
+     1346.3
+    ],
+    "median": 1355.55,
+    "mean": 1354.85,
+    "min": 1338.2,
+    "max": 1371.4,
+    "sd": 14.682
+   },
+   "rssPlay20sMB": {
+    "n": 6,
+    "values": [
+     1413.4,
+     1431.6,
+     1439.9,
+     1426.8,
+     1440.6,
+     1415.3
+    ],
+    "median": 1429.2,
+    "mean": 1427.933,
+    "min": 1413.4,
+    "max": 1440.6,
+    "sd": 11.74
+   },
+   "rssAfterPauseMB": {
+    "n": 6,
+    "values": [
+     1461,
+     1472,
+     1481.1,
+     1479.5,
+     1474.7,
+     1469
+    ],
+    "median": 1473.35,
+    "mean": 1472.883,
+    "min": 1461,
+    "max": 1481.1,
+    "sd": 7.371
+   },
+   "rssAfterGcMB": {
+    "n": 6,
+    "values": [
+     1396.6,
+     1402.9,
+     1410.2,
+     1406.8,
+     1407.8,
+     1400.2
+    ],
+    "median": 1404.85,
+    "mean": 1404.083,
+    "min": 1396.6,
+    "max": 1410.2,
+    "sd": 5.12
+   },
+   "heapAfterGcMB": {
+    "n": 6,
+    "values": [
+     36.91,
+     38.15,
+     37.21,
+     37.84,
+     37.2,
+     36.88
+    ],
+    "median": 37.205,
+    "mean": 37.365,
+    "min": 36.88,
+    "max": 38.15,
+    "sd": 0.517
+   },
+   "loadavgBeforePlay": [
+    [
+     4.57,
+     4.29,
+     4.23
+    ],
+    [
+     4.6,
+     4.54,
+     4.37
+    ],
+    [
+     4.86,
+     4.92,
+     4.62
+    ],
+    [
+     7.03,
+     5.7,
+     4.96
+    ],
+    [
+     5.58,
+     5.62,
+     5.19
+    ],
+    [
+     5.59,
+     5.71,
+     5.29
+    ]
+   ],
+   "loadavgAtEnd": [
+    [
+     4.02,
+     4.27,
+     4.25
+    ],
+    [
+     5.17,
+     4.69,
+     4.43
+    ],
+    [
+     5.43,
+     5.04,
+     4.68
+    ],
+    [
+     6.87,
+     5.76,
+     5.01
+    ],
+    [
+     5.5,
+     5.61,
+     5.2
+    ],
+    [
+     5.72,
+     5.73,
+     5.3
+    ]
+   ],
+   "fontWaitMs": [
+    16479,
+    18653,
+    16842,
+    19198,
+    18646,
+    14668
+   ]
+  }
+ },
+ "pairs": [
+  {
+   "pair": 1,
+   "runOrder": [
+    "r21-prod-1",
+    "r21-stock-1"
+   ],
+   "prod_drawsPerSec": 60,
+   "stock_drawsPerSec": 59.99,
+   "prod_rafP50": 16.7,
+   "stock_rafP50": 16.7,
+   "prod_rafP90": 16.7,
+   "stock_rafP90": 16.7,
+   "prod_trueDrawMsPerDraw": 1.383,
+   "stock_trueDrawMsPerDraw": 1.416,
+   "prod_rssAfterGcMB": 1399.2,
+   "stock_rssAfterGcMB": 1396.6
+  },
+  {
+   "pair": 2,
+   "runOrder": [
+    "r21-prod-2",
+    "r21-stock-2"
+   ],
+   "prod_drawsPerSec": 59.97,
+   "stock_drawsPerSec": 59.97,
+   "prod_rafP50": 16.7,
+   "stock_rafP50": 16.7,
+   "prod_rafP90": 16.7,
+   "stock_rafP90": 16.7,
+   "prod_trueDrawMsPerDraw": 1.353,
+   "stock_trueDrawMsPerDraw": 1.44,
+   "prod_rssAfterGcMB": 1387.7,
+   "stock_rssAfterGcMB": 1402.9
+  },
+  {
+   "pair": 3,
+   "runOrder": [
+    "r21-prod-3",
+    "r21-stock-3"
+   ],
+   "prod_drawsPerSec": 59.11,
+   "stock_drawsPerSec": 59.97,
+   "prod_rafP50": 16.7,
+   "stock_rafP50": 16.7,
+   "prod_rafP90": 16.7,
+   "stock_rafP90": 16.7,
+   "prod_trueDrawMsPerDraw": 1.618,
+   "stock_trueDrawMsPerDraw": 1.421,
+   "prod_rssAfterGcMB": 1391,
+   "stock_rssAfterGcMB": 1410.2
+  },
+  {
+   "pair": 4,
+   "runOrder": [
+    "r21-prod-4",
+    "r21-stock-4"
+   ],
+   "prod_drawsPerSec": 59.97,
+   "stock_drawsPerSec": 59.99,
+   "prod_rafP50": 16.7,
+   "stock_rafP50": 16.7,
+   "prod_rafP90": 16.7,
+   "stock_rafP90": 16.7,
+   "prod_trueDrawMsPerDraw": 1.349,
+   "stock_trueDrawMsPerDraw": 1.425,
+   "prod_rssAfterGcMB": 1396.2,
+   "stock_rssAfterGcMB": 1406.8
+  },
+  {
+   "pair": 5,
+   "runOrder": [
+    "r21-prod-5",
+    "r21-stock-5"
+   ],
+   "prod_drawsPerSec": 59.96,
+   "stock_drawsPerSec": 59.99,
+   "prod_rafP50": 16.7,
+   "stock_rafP50": 16.7,
+   "prod_rafP90": 16.7,
+   "stock_rafP90": 16.7,
+   "prod_trueDrawMsPerDraw": 1.349,
+   "stock_trueDrawMsPerDraw": 1.416,
+   "prod_rssAfterGcMB": 1448.1,
+   "stock_rssAfterGcMB": 1407.8
+  },
+  {
+   "pair": 6,
+   "runOrder": [
+    "r21-prod-6",
+    "r21-stock-6"
+   ],
+   "prod_drawsPerSec": 59.97,
+   "stock_drawsPerSec": 59.12,
+   "prod_rafP50": 16.7,
+   "stock_rafP50": 16.7,
+   "prod_rafP90": 16.7,
+   "stock_rafP90": 16.7,
+   "prod_trueDrawMsPerDraw": 1.344,
+   "stock_trueDrawMsPerDraw": 1.607,
+   "prod_rssAfterGcMB": 1391.3,
+   "stock_rssAfterGcMB": 1400.2
+  }
+ ],
+ "references": {
+  "r20_default_clean": {
+   "file": "../w5-r19-fps/results/r20-default-clean.json",
+   "appSha256": "85d7aa842841e0106cff9e216fcf30910d533312155aa36afe1463d24b56b97e",
+   "rafSteady": {
+    "n": 1513,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "over50": 0
+   },
+   "callbacksInWindow": 1814,
+   "drawsInWindow": 1813,
+   "drawsPerSec": 59.96,
+   "trueDrawMsPerDraw": 1.372,
+   "loadavgBeforePlay": [
+    5.5244140625,
+    4.44482421875,
+    4.00341796875
+   ],
+   "gotoFrameMs": 26295,
+   "pixels": [
+    {
+     "frame": 1200,
+     "shotSha256": "548ef2d399b2d6dfeb579dfec57c87013ed8c8e507c238d44c0455102dad1025",
+     "mapHash": "72bede8fdec13505253628895e9be1a3b323a28c9f8805cf3a3fd0cfd177785e",
+     "miniHash": "7be0909a6d6d834915c6daf0de7173f5f441d05a82b7071733ef846a3c64f2ad"
+    },
+    {
+     "frame": 1800,
+     "shotSha256": "44516d685d62386f838fc05f512566b4b71f2dd30da26198d528addc1455b958",
+     "mapHash": "34373edc5a1414a63935c3f7cfc0a899c35b0b4b6ba459e775e692c9f8c1da20",
+     "miniHash": "11cd98b8ba9c76825dc44efea8e0fd020f3b96d5e49e644826b3b4839acc4278"
+    }
+   ]
+  },
+  "r19_base_clean_stock": {
+   "file": "../w5-r19-fps/results/r19-base-clean.json",
+   "appSha256": "c6b3250278ccae2afc9d4492c81f04f8142cb67ab3bf2a48915c4985aeac723b",
+   "rafSteady": {
+    "n": 729,
+    "p50": 33.3,
+    "p90": 50,
+    "p99": 50.1,
+    "max": 66.8,
+    "over50": 30
+   },
+   "callbacksInWindow": 898,
+   "drawsInWindow": 898,
+   "drawsPerSec": 29.91,
+   "trueDrawMsPerDraw": 23.562,
+   "loadavgBeforePlay": [
+    26.61572265625,
+    63.28662109375,
+    77.28955078125
+   ],
+   "gotoFrameMs": 1314,
+   "pixels": [
+    {
+     "frame": 1200,
+     "shotSha256": "e928c894af6b26f6d67be95897c43b32f22a86e2d44995ffeb4544a9d24c9d3e",
+     "mapHash": "b43b67afc4780add98ce7a73bd8abec9c3a3dd85930a132c90ceb78ffd80a87e",
+     "miniHash": "7be0909a6d6d834915c6daf0de7173f5f441d05a82b7071733ef846a3c64f2ad"
+    },
+    {
+     "frame": 1800,
+     "shotSha256": "36d5bbe3abc743ded5f019282f39fced297e21b54791a025c37ffbb74264e46e",
+     "mapHash": "6eba441b628f0fcdef728ecec03d564758427f8a649e0a93a48ec27bc69fdfc1",
+     "miniHash": "11cd98b8ba9c76825dc44efea8e0fd020f3b96d5e49e644826b3b4839acc4278"
+    }
+   ]
+  },
+  "r19_opt2_clean": {
+   "file": "../w5-r19-fps/results/r19-opt2-clean.json",
+   "appSha256": "85d7aa842841e0106cff9e216fcf30910d533312155aa36afe1463d24b56b97e",
+   "rafSteady": {
+    "n": 1495,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 33.4,
+    "over50": 0
+   },
+   "callbacksInWindow": 1796,
+   "drawsInWindow": 1794,
+   "drawsPerSec": 59.77,
+   "trueDrawMsPerDraw": 4.32,
+   "loadavgBeforePlay": [
+    21.6220703125,
+    56.3310546875,
+    73.91796875
+   ],
+   "gotoFrameMs": 1286,
+   "pixels": [
+    {
+     "frame": 1200,
+     "shotSha256": "548ef2d399b2d6dfeb579dfec57c87013ed8c8e507c238d44c0455102dad1025",
+     "mapHash": "72bede8fdec13505253628895e9be1a3b323a28c9f8805cf3a3fd0cfd177785e",
+     "miniHash": "7be0909a6d6d834915c6daf0de7173f5f441d05a82b7071733ef846a3c64f2ad"
+    },
+    {
+     "frame": 1800,
+     "shotSha256": "3e0c01c957c9ebff6eb8ba11fb75fb4e21a8ec0d81718a656a3952f297b37758",
+     "mapHash": "34373edc5a1414a63935c3f7cfc0a899c35b0b4b6ba459e775e692c9f8c1da20",
+     "miniHash": "11cd98b8ba9c76825dc44efea8e0fd020f3b96d5e49e644826b3b4839acc4278"
+    }
+   ]
+  }
+ }
+}

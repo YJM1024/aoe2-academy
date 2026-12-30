@@ -1,0 +1,128 @@
+{
+ "schema": "aoe2de-w4-bgm-bed-fit/1",
+ "generated_by": "playback/engine-spec/sound/tools/w4_bgm_bed_fit.py",
+ "inputs": {
+  "reference": "playback/reference/audio-supplement/wav/reference-normal-20261219-1106-full.wav",
+  "reference_sr": 48000,
+  "reference_channels": 2,
+  "reference_samples": 34597061,
+  "reference_duration_s": 720.772,
+  "music_files": [
+   "music-A-0x2cd9895e.wav",
+   "music-B-0x0f1dfb66.wav",
+   "music-C-0x095726ac.wav",
+   "music-D-0x35d9fe5d.wav"
+  ],
+  "segments_source": "playback/audio/round2/analysis/REFERENCE-AUDIO-FOLLOWUP.md §1 (measured audio clock)"
+ },
+ "segments": [
+  {
+   "key": "A",
+   "file": "music-A-0x2cd9895e.wav",
+   "music_duration_s": 35.3,
+   "music_channels": 2,
+   "audio_interval_s": [
+    6.0,
+    41.3
+   ],
+   "ref_start_sample": 288000,
+   "ref_end_sample": 1982400,
+   "aligned_music_start_sample": 287464,
+   "lag_ms": -11.167,
+   "fit_gain_linear": 0.28585,
+   "fit_gain_db": -10.877,
+   "ncc": 0.4828,
+   "ref_rms_dbfs": -28.25,
+   "music_rms_dbfs": -23.7,
+   "estimated_music_rms_dbfs": -34.57,
+   "residual_rms_dbfs": -29.4,
+   "energy_explained_fraction": 0.2331,
+   "energy_reduction_db": 1.15
+  },
+  {
+   "key": "B",
+   "file": "music-B-0x0f1dfb66.wav",
+   "music_duration_s": 282.0,
+   "music_channels": 2,
+   "audio_interval_s": [
+    41.3,
+    323.3
+   ],
+   "ref_start_sample": 1982400,
+   "ref_end_sample": 15518400,
+   "aligned_music_start_sample": 1983464,
+   "lag_ms": 22.167,
+   "fit_gain_linear": 0.43579,
+   "fit_gain_db": -7.214,
+   "ncc": 0.5748,
+   "ref_rms_dbfs": -27.22,
+   "music_rms_dbfs": -24.82,
+   "estimated_music_rms_dbfs": -32.03,
+   "residual_rms_dbfs": -28.96,
+   "energy_explained_fraction": 0.3303,
+   "energy_reduction_db": 1.74
+  },
+  {
+   "key": "C",
+   "file": "music-C-0x095726ac.wav",
+   "music_duration_s": 247.742,
+   "music_channels": 2,
+   "audio_interval_s": [
+    323.3,
+    571.1
+   ],
+   "ref_start_sample": 15518400,
+   "ref_end_sample": 27412800,
+   "aligned_music_start_sample": 15519459,
+   "lag_ms": 22.062,
+   "fit_gain_linear": 0.37628,
+   "fit_gain_db": -8.49,
+   "ncc": 0.4527,
+   "ref_rms_dbfs": -26.96,
+   "music_rms_dbfs": -25.36,
+   "estimated_music_rms_dbfs": -33.85,
+   "residual_rms_dbfs": -27.96,
+   "energy_explained_fraction": 0.2049,
+   "energy_reduction_db": 1.0
+  },
+  {
+   "key": "D",
+   "file": "music-D-0x35d9fe5d.wav",
+   "music_duration_s": 149.672,
+   "music_channels": 2,
+   "audio_interval_s": [
+    571.1,
+    720.772
+   ],
+   "ref_start_sample": 27412800,
+   "ref_end_sample": 34597061,
+   "aligned_music_start_sample": 27411090,
+   "lag_ms": -35.625,
+   "fit_gain_linear": 0.39445,
+   "fit_gain_db": -8.08,
+   "ncc": 0.6207,
+   "ref_rms_dbfs": -27.98,
+   "music_rms_dbfs": -24.04,
+   "estimated_music_rms_dbfs": -32.13,
+   "residual_rms_dbfs": -30.1,
+   "energy_explained_fraction": 0.3852,
+   "energy_reduction_db": 2.11
+  }
+ ],
+ "overall": {
+  "modeled_span_s": [
+   6.0,
+   720.772
+  ],
+  "ref_rms_dbfs": -27.32,
+  "residual_rms_dbfs": -28.8,
+  "energy_explained_fraction": 0.2891,
+  "energy_reduction_db": 1.48
+ },
+ "lead_in_0_6s": {
+  "ref_rms_dbfs": -26.94,
+  "note": "no confirmed BGM; not modeled"
+ },
+ "verdict": "four BGM segments were independently re-aligned and least-squares fitted to the reference; this is a waveform/model measurement of the music bed, not a listening test, not SFX verification, and not 1:1 acceptance. Residual contains SFX/ambience plus any gain/eQ/mix mismatch.",
+ "elapsed_s": 1.1
+}

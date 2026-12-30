@@ -1,0 +1,17 @@
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import { launchLive } from './cdplib_fast.mjs';
+const WORK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'); const OUT = path.join(WORK, 'tmp/debug-mm'); fs.mkdirSync(OUT, { recursive: true });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const live = await launchLive('http://127.0.0.1:54512/');
+await live.ev('(async()=>{ await window.__GAME_UI__.api.waitAssets(20000); return 1; })()', true); await sleep(500);
+const spec = { frame: 6306, u: 204.58287867197785, v: -10.395887679807455, s: 1.0000110678108556 };
+await live.ev(`window.__GAME_UI__.api.seekFrame(${spec.frame})`); await sleep(120);
+await live.ev(`window.__GAME_UI__.api.setManualCamera(${spec.u},${spec.v},${spec.s})`); await sleep(900);
+await live.shot(path.join(OUT, 'H0-default.png'));
+await live.ev(`(()=>{ for (const el of document.querySelectorAll('.mini-btn')) el.style.visibility='hidden'; return 1; })()`); await sleep(800);
+await live.shot(path.join(OUT, 'H1-visibility-hidden.png'));
+await live.ev(`(()=>{ for (const el of document.querySelectorAll('.mini-btn')) { el.style.visibility=''; el.style.opacity='0'; } return 1; })()`); await sleep(800);
+await live.shot(path.join(OUT, 'H2-opacity-zero.png'));
+await live.ev(`(()=>{ for (const el of document.querySelectorAll('.mini-btn')) el.remove(); return 1; })()`); await sleep(800);
+await live.shot(path.join(OUT, 'H3-removed.png'));
+await live.close();

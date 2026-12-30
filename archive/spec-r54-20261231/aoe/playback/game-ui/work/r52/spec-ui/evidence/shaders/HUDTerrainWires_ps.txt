@@ -1,0 +1,62 @@
+ISGN:
+| Stream | Semantic                   | Reg | Mask | Used | Type         | Sysval                           |
+|--------|----------------------------|-----|------|------|--------------|----------------------------------|
+|      0 | SV_POSITION                |   0 | xyzw |      | f32x4        | Position                         | 
+|      0 | COLOR                      |   1 | xyzw | xyzw | f32x4        | None                             | 
+|      0 | COLOR1                     |   2 | xyzw | xy w | f32x4        | None                             | 
+|      0 | COLOR2                     |   3 | xyzw | xy   | f32x4        | None                             | 
+
+OSGN:
+| Stream | Semantic                   | Reg | Mask | Used | Type         | Sysval                           |
+|--------|----------------------------|-----|------|------|--------------|----------------------------------|
+|      0 | SV_TARGET                  |   0 | xyzw |      | f32x4        | None                             | 
+
+ps_4_0 (305 tok):
+     1: dcl_sampler s0
+     2: dcl_resource t0, texture2d(float,float,float,float)
+     3: dcl_input (linear) v1.xyzw
+     4: dcl_input (linear) v2.xyw
+     5: dcl_input (linear) v3.xy
+     6: dcl_output o0.xyzw
+     7: dcl_temps 2
+     8: eq r0.xy, v2.wwww, (50.000000f, 51.000000f, 0.000000f, 0.000000f)
+     9: or r0.y, r0.y, r0.x
+    10: if_nz r0.y
+    11:   mul r0.y, v2.x, 50.000000f
+    12:   ge r0.y, r0.y, -r0.y
+    13:   movc r0.yz, r0.yyyy, (0, 50.000000f, 0.020000f, 0), (0, -50.000000f, -0.020000f, 0)
+    14:   mul r0.z, r0.z, v2.x
+    15:   frc r0.z, r0.z
+    16:   mul r0.y, r0.z, r0.y
+    17:   lt r0.z, r0.y, 25.000000f
+    18:   lt r0.w, v2.x, 150.000000f
+    19:   or r0.x, r0.w, r0.x
+    20:   and r0.x, r0.x, r0.z
+    21:   not r0.z, r0.x
+    22:   discard_nz r0.z
+    23:   mad r0.zw, v3.xxxy, (0.000000f, 0.000000f, 0.500000f, -0.500000f), (0.000000f, 0.000000f, 0.500000f, 0.500000f)
+    24:   sample r1.xyzw, r0.zwzz, t0.xyzw, s0
+    25:   dp4 r0.z, r1.xyzw, r1.xyzw
+    26:   ge r0.w, 0.250000f, v2.y
+    27:   and r0.w, r0.w, 0x3f800000
+    28:   ge r1.x, v2.y, 0.750000f
+    29:   and r1.x, r1.x, 0x3f800000
+    30:   add r0.w, r0.w, r1.x
+    31:   add r0.w, -r0.w, 1.000000f
+    32:   ge r1.x, 22.500000f, r0.y
+    33:   and r1.x, r1.x, 0x3f800000
+    34:   mul r0.w, r0.w, r1.x
+    35:   ge r0.y, r0.y, 2.500000f
+    36:   and r0.y, r0.y, 0x3f800000
+    37:   mul r0.y, r0.y, r0.w
+    38:   ne r0.z, r0.z, 0.000000f
+    39:   add r1.xyz, -v1.xyzx, (1.000000f, 1.000000f, 1.000000f, 0.000000f)
+    40:   movc r1.xyz, r0.zzzz, r1.xyzx, v1.xyzx
+    41:   movc r0.xzw, r0.xxxx, r1.xxyz, v1.xxyz
+    42:   mul r0.xyz, r0.yyyy, r0.xzwx
+    43: else
+    44:   mov r0.xyz, v1.xyzx
+    45: endif
+    46: mov r0.w, v1.w
+    47: mov o0.xyzw, r0.xyzw
+    48: ret

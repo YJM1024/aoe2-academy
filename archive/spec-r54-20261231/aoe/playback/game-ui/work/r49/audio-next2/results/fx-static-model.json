@@ -1,0 +1,1076 @@
+{
+ "schema": "r49-audio-next2/fx-static-model-1",
+ "compressor": {
+  "shareId": "2652646462",
+  "fxId": "7077891",
+  "objectType": "inherited (bShareSet=0)",
+  "paramBlockBytes": 31,
+  "paramBlockHex": "0000e0c100004040cdcccc3dcdcccc3d000040400000000001010100000000",
+  "rawFloats": [
+   -28.0,
+   3.0,
+   0.10000000149011612,
+   0.10000000149011612,
+   3.0
+  ],
+  "candidateFields": [
+   {
+    "name": "fThresholdDb",
+    "value": -28.0,
+    "note": "candidate: Wwise Compressor Threshold (range -96.3..0)"
+   },
+   {
+    "name": "fRatio",
+    "value": 3.0,
+    "note": "candidate: Ratio (range 1..50)"
+   },
+   {
+    "name": "fAttackSeconds",
+    "value": 0.10000000149011612,
+    "note": "candidate: Attack time; unit (s/ms) not proven"
+   },
+   {
+    "name": "fReleaseSeconds",
+    "value": 0.10000000149011612,
+    "note": "candidate: Release time; unit not proven"
+   },
+   {
+    "name": "fMakeUpGainDb",
+    "value": 3.0,
+    "note": "candidate: Output Gain dB; or 3.0 may be another field"
+   }
+  ],
+  "fieldNamesProven": false,
+  "attachedBuses": [
+   "3569007248 (FX index 0)",
+   "3569408380 (FX index 0)"
+  ],
+  "rtpcOnPlugin": "none (uNumCurves=0 in param block; bus-level RTPC applies to BusVolume only)"
+ },
+ "eq": {
+  "shareId": "1531465071",
+  "fxId": "6881283",
+  "paramBlockBytes": 122,
+  "fOutputGain": 0.0,
+  "bProcessLFE": 0,
+  "uNumBands": 3,
+  "uBandEnabledBitfield": "6 (binary 110 → band0 off, band1 on, band2 on)",
+  "uBandDynamicsEnabledBitfield": "0",
+  "bands": [
+   {
+    "uBandRolloff": 12,
+    "fBandFrequency": 100.0,
+    "fBandQFactor": 1.0
+   },
+   {
+    "uBandRolloff": 12,
+    "fBandFrequency": 1500.0,
+    "fBandQFactor": 0.5
+   },
+   {
+    "uBandRolloff": null,
+    "fBandFrequency": 3500.0,
+    "fBandQFactor": 10.0
+   }
+  ],
+  "rtpc": [
+   {
+    "rtpc": "3703330106",
+    "param": "303",
+    "accum": "2",
+    "scaling": "2",
+    "points": [
+     [
+      -48.0,
+      0.0,
+      4
+     ],
+     [
+      0.0,
+      -0.4988127648830414,
+      4
+     ]
+    ]
+   },
+   {
+    "rtpc": "3703330106",
+    "param": "203",
+    "accum": "2",
+    "scaling": "2",
+    "points": [
+     [
+      -48.0,
+      0.0,
+      4
+     ],
+     [
+      0.0,
+      -0.4988127648830414,
+      4
+     ]
+    ]
+   }
+  ],
+  "propertyValues": [
+   {
+    "propertyId": "203",
+    "rtpcAccum": "2",
+    "fValue": 0.0
+   },
+   {
+    "propertyId": "303",
+    "rtpcAccum": "2",
+    "fValue": 0.0
+   }
+  ],
+  "rtpcSemanticsProven": false,
+  "note": "ParamID 203/303 in plugin RTPC likely index GainBand N; mapping not provable from public SDK docs"
+ },
+ "meter": {
+  "shares": {
+   "203100604": {
+    "shareId": "203100604",
+    "fxId": 8454147,
+    "fxName": "Wwise Meter",
+    "paramBlockSize": 32,
+    "paramBlockOffset": 5065,
+    "paramBlockHex": "01000000000000001d136cdecdcccc3d0000803e0000803e000040c200000000",
+    "fields": [
+     {
+      "off": 5065,
+      "type": "u16",
+      "name": "MeterParams.gap4",
+      "value": "1"
+     },
+     {
+      "off": 5067,
+      "type": "u32",
+      "name": "MeterParams.mixdownCfg.uFullCfg",
+      "value": "0"
+     },
+     {
+      "off": 5071,
+      "type": "u8",
+      "name": "MeterParams.bApplyDownstreamVolume",
+      "value": "0"
+     },
+     {
+      "off": 5072,
+      "type": "u8",
+      "name": "MeterParams.bInfiniteHold",
+      "value": "0"
+     },
+     {
+      "off": 5073,
+      "type": "u32",
+      "name": "BallisticParams.uGameParamID",
+      "value": "3731624733"
+     },
+     {
+      "off": 5077,
+      "type": "f32",
+      "name": "BallisticParams.fAttack",
+      "value": "0.10000000149011612"
+     },
+     {
+      "off": 5081,
+      "type": "f32",
+      "name": "BallisticParams.fHold",
+      "value": "0.25"
+     },
+     {
+      "off": 5085,
+      "type": "f32",
+      "name": "BallisticParams.fRelease",
+      "value": "0.25"
+     },
+     {
+      "off": 5089,
+      "type": "f32",
+      "name": "BallisticParams.fMin",
+      "value": "-48.0"
+     },
+     {
+      "off": 5093,
+      "type": "f32",
+      "name": "BallisticParams.fMax",
+      "value": "0.0"
+     },
+     {
+      "off": 5097,
+      "type": "u8",
+      "name": "uNumBankData",
+      "value": "0"
+     },
+     {
+      "off": 5098,
+      "type": "u16",
+      "name": "uNumCurves",
+      "value": "0"
+     },
+     {
+      "off": 5100,
+      "type": "var",
+      "name": "ulNumStateProps",
+      "value": "0"
+     },
+     {
+      "off": 5101,
+      "type": "var",
+      "name": "ulNumStateGroups",
+      "value": "0"
+     },
+     {
+      "off": 5102,
+      "type": "u16",
+      "name": "numValues",
+      "value": "0"
+     }
+    ],
+    "rtpc": [],
+    "propertyValues": []
+   },
+   "553160187": {
+    "shareId": "553160187",
+    "fxId": 8454147,
+    "fxName": "Wwise Meter",
+    "paramBlockSize": 32,
+    "paramBlockOffset": 5121,
+    "paramBlockHex": "01000000000000005204e8ee0000803e0000803e0000803e000040c200000000",
+    "fields": [
+     {
+      "off": 5121,
+      "type": "u16",
+      "name": "MeterParams.gap4",
+      "value": "1"
+     },
+     {
+      "off": 5123,
+      "type": "u32",
+      "name": "MeterParams.mixdownCfg.uFullCfg",
+      "value": "0"
+     },
+     {
+      "off": 5127,
+      "type": "u8",
+      "name": "MeterParams.bApplyDownstreamVolume",
+      "value": "0"
+     },
+     {
+      "off": 5128,
+      "type": "u8",
+      "name": "MeterParams.bInfiniteHold",
+      "value": "0"
+     },
+     {
+      "off": 5129,
+      "type": "u32",
+      "name": "BallisticParams.uGameParamID",
+      "value": "4008182866"
+     },
+     {
+      "off": 5133,
+      "type": "f32",
+      "name": "BallisticParams.fAttack",
+      "value": "0.25"
+     },
+     {
+      "off": 5137,
+      "type": "f32",
+      "name": "BallisticParams.fHold",
+      "value": "0.25"
+     },
+     {
+      "off": 5141,
+      "type": "f32",
+      "name": "BallisticParams.fRelease",
+      "value": "0.25"
+     },
+     {
+      "off": 5145,
+      "type": "f32",
+      "name": "BallisticParams.fMin",
+      "value": "-48.0"
+     },
+     {
+      "off": 5149,
+      "type": "f32",
+      "name": "BallisticParams.fMax",
+      "value": "0.0"
+     },
+     {
+      "off": 5153,
+      "type": "u8",
+      "name": "uNumBankData",
+      "value": "0"
+     },
+     {
+      "off": 5154,
+      "type": "u16",
+      "name": "uNumCurves",
+      "value": "0"
+     },
+     {
+      "off": 5156,
+      "type": "var",
+      "name": "ulNumStateProps",
+      "value": "0"
+     },
+     {
+      "off": 5157,
+      "type": "var",
+      "name": "ulNumStateGroups",
+      "value": "0"
+     },
+     {
+      "off": 5158,
+      "type": "u16",
+      "name": "numValues",
+      "value": "0"
+     }
+    ],
+    "rtpc": [],
+    "propertyValues": []
+   },
+   "721991581": {
+    "shareId": "721991581",
+    "fxId": 8454147,
+    "fxName": "Wwise Meter",
+    "paramBlockSize": 32,
+    "paramBlockOffset": 5177,
+    "paramBlockHex": "010000000000000034a54b0fcdcccc3d0000803e0000803e000040c200000000",
+    "fields": [
+     {
+      "off": 5177,
+      "type": "u16",
+      "name": "MeterParams.gap4",
+      "value": "1"
+     },
+     {
+      "off": 5179,
+      "type": "u32",
+      "name": "MeterParams.mixdownCfg.uFullCfg",
+      "value": "0"
+     },
+     {
+      "off": 5183,
+      "type": "u8",
+      "name": "MeterParams.bApplyDownstreamVolume",
+      "value": "0"
+     },
+     {
+      "off": 5184,
+      "type": "u8",
+      "name": "MeterParams.bInfiniteHold",
+      "value": "0"
+     },
+     {
+      "off": 5185,
+      "type": "u32",
+      "name": "BallisticParams.uGameParamID",
+      "value": "256615732"
+     },
+     {
+      "off": 5189,
+      "type": "f32",
+      "name": "BallisticParams.fAttack",
+      "value": "0.10000000149011612"
+     },
+     {
+      "off": 5193,
+      "type": "f32",
+      "name": "BallisticParams.fHold",
+      "value": "0.25"
+     },
+     {
+      "off": 5197,
+      "type": "f32",
+      "name": "BallisticParams.fRelease",
+      "value": "0.25"
+     },
+     {
+      "off": 5201,
+      "type": "f32",
+      "name": "BallisticParams.fMin",
+      "value": "-48.0"
+     },
+     {
+      "off": 5205,
+      "type": "f32",
+      "name": "BallisticParams.fMax",
+      "value": "0.0"
+     },
+     {
+      "off": 5209,
+      "type": "u8",
+      "name": "uNumBankData",
+      "value": "0"
+     },
+     {
+      "off": 5210,
+      "type": "u16",
+      "name": "uNumCurves",
+      "value": "0"
+     },
+     {
+      "off": 5212,
+      "type": "var",
+      "name": "ulNumStateProps",
+      "value": "0"
+     },
+     {
+      "off": 5213,
+      "type": "var",
+      "name": "ulNumStateGroups",
+      "value": "0"
+     },
+     {
+      "off": 5214,
+      "type": "u16",
+      "name": "numValues",
+      "value": "0"
+     }
+    ],
+    "rtpc": [],
+    "propertyValues": []
+   },
+   "1332396139": {
+    "shareId": "1332396139",
+    "fxId": 8454147,
+    "fxName": "Wwise Meter",
+    "paramBlockSize": 32,
+    "paramBlockOffset": 5233,
+    "paramBlockHex": "01000000000000002edaff70cdcccc3d0000803e0000003f000040c200000000",
+    "fields": [
+     {
+      "off": 5233,
+      "type": "u16",
+      "name": "MeterParams.gap4",
+      "value": "1"
+     },
+     {
+      "off": 5235,
+      "type": "u32",
+      "name": "MeterParams.mixdownCfg.uFullCfg",
+      "value": "0"
+     },
+     {
+      "off": 5239,
+      "type": "u8",
+      "name": "MeterParams.bApplyDownstreamVolume",
+      "value": "0"
+     },
+     {
+      "off": 5240,
+      "type": "u8",
+      "name": "MeterParams.bInfiniteHold",
+      "value": "0"
+     },
+     {
+      "off": 5241,
+      "type": "u32",
+      "name": "BallisticParams.uGameParamID",
+      "value": "1895815726"
+     },
+     {
+      "off": 5245,
+      "type": "f32",
+      "name": "BallisticParams.fAttack",
+      "value": "0.10000000149011612"
+     },
+     {
+      "off": 5249,
+      "type": "f32",
+      "name": "BallisticParams.fHold",
+      "value": "0.25"
+     },
+     {
+      "off": 5253,
+      "type": "f32",
+      "name": "BallisticParams.fRelease",
+      "value": "0.5"
+     },
+     {
+      "off": 5257,
+      "type": "f32",
+      "name": "BallisticParams.fMin",
+      "value": "-48.0"
+     },
+     {
+      "off": 5261,
+      "type": "f32",
+      "name": "BallisticParams.fMax",
+      "value": "0.0"
+     },
+     {
+      "off": 5265,
+      "type": "u8",
+      "name": "uNumBankData",
+      "value": "0"
+     },
+     {
+      "off": 5266,
+      "type": "u16",
+      "name": "uNumCurves",
+      "value": "0"
+     },
+     {
+      "off": 5268,
+      "type": "var",
+      "name": "ulNumStateProps",
+      "value": "0"
+     },
+     {
+      "off": 5269,
+      "type": "var",
+      "name": "ulNumStateGroups",
+      "value": "0"
+     },
+     {
+      "off": 5270,
+      "type": "u16",
+      "name": "numValues",
+      "value": "0"
+     }
+    ],
+    "rtpc": [],
+    "propertyValues": []
+   },
+   "1562825682": {
+    "shareId": "1562825682",
+    "fxId": 8454147,
+    "fxName": "Wwise Meter",
+    "paramBlockSize": 32,
+    "paramBlockOffset": 5466,
+    "paramBlockHex": "0100000000000000b7ce83990000803e0000003f0000803e0000c0c200000000",
+    "fields": [
+     {
+      "off": 5466,
+      "type": "u16",
+      "name": "MeterParams.gap4",
+      "value": "1"
+     },
+     {
+      "off": 5468,
+      "type": "u32",
+      "name": "MeterParams.mixdownCfg.uFullCfg",
+      "value": "0"
+     },
+     {
+      "off": 5472,
+      "type": "u8",
+      "name": "MeterParams.bApplyDownstreamVolume",
+      "value": "0"
+     },
+     {
+      "off": 5473,
+      "type": "u8",
+      "name": "MeterParams.bInfiniteHold",
+      "value": "0"
+     },
+     {
+      "off": 5474,
+      "type": "u32",
+      "name": "BallisticParams.uGameParamID",
+      "value": "2575552183"
+     },
+     {
+      "off": 5478,
+      "type": "f32",
+      "name": "BallisticParams.fAttack",
+      "value": "0.25"
+     },
+     {
+      "off": 5482,
+      "type": "f32",
+      "name": "BallisticParams.fHold",
+      "value": "0.5"
+     },
+     {
+      "off": 5486,
+      "type": "f32",
+      "name": "BallisticParams.fRelease",
+      "value": "0.25"
+     },
+     {
+      "off": 5490,
+      "type": "f32",
+      "name": "BallisticParams.fMin",
+      "value": "-96.0"
+     },
+     {
+      "off": 5494,
+      "type": "f32",
+      "name": "BallisticParams.fMax",
+      "value": "0.0"
+     },
+     {
+      "off": 5498,
+      "type": "u8",
+      "name": "uNumBankData",
+      "value": "0"
+     },
+     {
+      "off": 5499,
+      "type": "u16",
+      "name": "uNumCurves",
+      "value": "0"
+     },
+     {
+      "off": 5501,
+      "type": "var",
+      "name": "ulNumStateProps",
+      "value": "0"
+     },
+     {
+      "off": 5502,
+      "type": "var",
+      "name": "ulNumStateGroups",
+      "value": "0"
+     },
+     {
+      "off": 5503,
+      "type": "u16",
+      "name": "numValues",
+      "value": "0"
+     }
+    ],
+    "rtpc": [],
+    "propertyValues": []
+   },
+   "1782908757": {
+    "shareId": "1782908757",
+    "fxId": 8454147,
+    "fxName": "Wwise Meter",
+    "paramBlockSize": 32,
+    "paramBlockOffset": 5522,
+    "paramBlockHex": "0100000000000000a976ddcdcdcccc3d0000803e0000803e000040c200000000",
+    "fields": [
+     {
+      "off": 5522,
+      "type": "u16",
+      "name": "MeterParams.gap4",
+      "value": "1"
+     },
+     {
+      "off": 5524,
+      "type": "u32",
+      "name": "MeterParams.mixdownCfg.uFullCfg",
+      "value": "0"
+     },
+     {
+      "off": 5528,
+      "type": "u8",
+      "name": "MeterParams.bApplyDownstreamVolume",
+      "value": "0"
+     },
+     {
+      "off": 5529,
+      "type": "u8",
+      "name": "MeterParams.bInfiniteHold",
+      "value": "0"
+     },
+     {
+      "off": 5530,
+      "type": "u32",
+      "name": "BallisticParams.uGameParamID",
+      "value": "3453843113"
+     },
+     {
+      "off": 5534,
+      "type": "f32",
+      "name": "BallisticParams.fAttack",
+      "value": "0.10000000149011612"
+     },
+     {
+      "off": 5538,
+      "type": "f32",
+      "name": "BallisticParams.fHold",
+      "value": "0.25"
+     },
+     {
+      "off": 5542,
+      "type": "f32",
+      "name": "BallisticParams.fRelease",
+      "value": "0.25"
+     },
+     {
+      "off": 5546,
+      "type": "f32",
+      "name": "BallisticParams.fMin",
+      "value": "-48.0"
+     },
+     {
+      "off": 5550,
+      "type": "f32",
+      "name": "BallisticParams.fMax",
+      "value": "0.0"
+     },
+     {
+      "off": 5554,
+      "type": "u8",
+      "name": "uNumBankData",
+      "value": "0"
+     },
+     {
+      "off": 5555,
+      "type": "u16",
+      "name": "uNumCurves",
+      "value": "0"
+     },
+     {
+      "off": 5557,
+      "type": "var",
+      "name": "ulNumStateProps",
+      "value": "0"
+     },
+     {
+      "off": 5558,
+      "type": "var",
+      "name": "ulNumStateGroups",
+      "value": "0"
+     },
+     {
+      "off": 5559,
+      "type": "u16",
+      "name": "numValues",
+      "value": "0"
+     }
+    ],
+    "rtpc": [],
+    "propertyValues": []
+   },
+   "3552257263": {
+    "shareId": "3552257263",
+    "fxId": 8454147,
+    "fxName": "Wwise Meter",
+    "paramBlockSize": 32,
+    "paramBlockOffset": 5633,
+    "paramBlockHex": "01000000000000007abc15400000803e0000803e0000003f000040c200000000",
+    "fields": [
+     {
+      "off": 5633,
+      "type": "u16",
+      "name": "MeterParams.gap4",
+      "value": "1"
+     },
+     {
+      "off": 5635,
+      "type": "u32",
+      "name": "MeterParams.mixdownCfg.uFullCfg",
+      "value": "0"
+     },
+     {
+      "off": 5639,
+      "type": "u8",
+      "name": "MeterParams.bApplyDownstreamVolume",
+      "value": "0"
+     },
+     {
+      "off": 5640,
+      "type": "u8",
+      "name": "MeterParams.bInfiniteHold",
+      "value": "0"
+     },
+     {
+      "off": 5641,
+      "type": "u32",
+      "name": "BallisticParams.uGameParamID",
+      "value": "1075166330"
+     },
+     {
+      "off": 5645,
+      "type": "f32",
+      "name": "BallisticParams.fAttack",
+      "value": "0.25"
+     },
+     {
+      "off": 5649,
+      "type": "f32",
+      "name": "BallisticParams.fHold",
+      "value": "0.25"
+     },
+     {
+      "off": 5653,
+      "type": "f32",
+      "name": "BallisticParams.fRelease",
+      "value": "0.5"
+     },
+     {
+      "off": 5657,
+      "type": "f32",
+      "name": "BallisticParams.fMin",
+      "value": "-48.0"
+     },
+     {
+      "off": 5661,
+      "type": "f32",
+      "name": "BallisticParams.fMax",
+      "value": "0.0"
+     },
+     {
+      "off": 5665,
+      "type": "u8",
+      "name": "uNumBankData",
+      "value": "0"
+     },
+     {
+      "off": 5666,
+      "type": "u16",
+      "name": "uNumCurves",
+      "value": "0"
+     },
+     {
+      "off": 5668,
+      "type": "var",
+      "name": "ulNumStateProps",
+      "value": "0"
+     },
+     {
+      "off": 5669,
+      "type": "var",
+      "name": "ulNumStateGroups",
+      "value": "0"
+     },
+     {
+      "off": 5670,
+      "type": "u16",
+      "name": "numValues",
+      "value": "0"
+     }
+    ],
+    "rtpc": [],
+    "propertyValues": []
+   },
+   "3824137899": {
+    "shareId": "3824137899",
+    "fxId": 8454147,
+    "fxName": "Wwise Meter",
+    "paramBlockSize": 32,
+    "paramBlockOffset": 5689,
+    "paramBlockHex": "01000000000000003a55bcdc0000803e0000803e0000803e000040c200000000",
+    "fields": [
+     {
+      "off": 5689,
+      "type": "u16",
+      "name": "MeterParams.gap4",
+      "value": "1"
+     },
+     {
+      "off": 5691,
+      "type": "u32",
+      "name": "MeterParams.mixdownCfg.uFullCfg",
+      "value": "0"
+     },
+     {
+      "off": 5695,
+      "type": "u8",
+      "name": "MeterParams.bApplyDownstreamVolume",
+      "value": "0"
+     },
+     {
+      "off": 5696,
+      "type": "u8",
+      "name": "MeterParams.bInfiniteHold",
+      "value": "0"
+     },
+     {
+      "off": 5697,
+      "type": "u32",
+      "name": "BallisticParams.uGameParamID",
+      "value": "3703330106"
+     },
+     {
+      "off": 5701,
+      "type": "f32",
+      "name": "BallisticParams.fAttack",
+      "value": "0.25"
+     },
+     {
+      "off": 5705,
+      "type": "f32",
+      "name": "BallisticParams.fHold",
+      "value": "0.25"
+     },
+     {
+      "off": 5709,
+      "type": "f32",
+      "name": "BallisticParams.fRelease",
+      "value": "0.25"
+     },
+     {
+      "off": 5713,
+      "type": "f32",
+      "name": "BallisticParams.fMin",
+      "value": "-48.0"
+     },
+     {
+      "off": 5717,
+      "type": "f32",
+      "name": "BallisticParams.fMax",
+      "value": "0.0"
+     },
+     {
+      "off": 5721,
+      "type": "u8",
+      "name": "uNumBankData",
+      "value": "0"
+     },
+     {
+      "off": 5722,
+      "type": "u16",
+      "name": "uNumCurves",
+      "value": "0"
+     },
+     {
+      "off": 5724,
+      "type": "var",
+      "name": "ulNumStateProps",
+      "value": "0"
+     },
+     {
+      "off": 5725,
+      "type": "var",
+      "name": "ulNumStateGroups",
+      "value": "0"
+     },
+     {
+      "off": 5726,
+      "type": "u16",
+      "name": "numValues",
+      "value": "0"
+     }
+    ],
+    "rtpc": [],
+    "propertyValues": []
+   },
+   "4270912791": {
+    "shareId": "4270912791",
+    "fxId": 8454147,
+    "fxName": "Wwise Meter",
+    "paramBlockSize": 32,
+    "paramBlockOffset": 5745,
+    "paramBlockHex": "01000000000000006c0e7365cdcccc3d0000803e0000003f000040c200000000",
+    "fields": [
+     {
+      "off": 5745,
+      "type": "u16",
+      "name": "MeterParams.gap4",
+      "value": "1"
+     },
+     {
+      "off": 5747,
+      "type": "u32",
+      "name": "MeterParams.mixdownCfg.uFullCfg",
+      "value": "0"
+     },
+     {
+      "off": 5751,
+      "type": "u8",
+      "name": "MeterParams.bApplyDownstreamVolume",
+      "value": "0"
+     },
+     {
+      "off": 5752,
+      "type": "u8",
+      "name": "MeterParams.bInfiniteHold",
+      "value": "0"
+     },
+     {
+      "off": 5753,
+      "type": "u32",
+      "name": "BallisticParams.uGameParamID",
+      "value": "1702039148"
+     },
+     {
+      "off": 5757,
+      "type": "f32",
+      "name": "BallisticParams.fAttack",
+      "value": "0.10000000149011612"
+     },
+     {
+      "off": 5761,
+      "type": "f32",
+      "name": "BallisticParams.fHold",
+      "value": "0.25"
+     },
+     {
+      "off": 5765,
+      "type": "f32",
+      "name": "BallisticParams.fRelease",
+      "value": "0.5"
+     },
+     {
+      "off": 5769,
+      "type": "f32",
+      "name": "BallisticParams.fMin",
+      "value": "-48.0"
+     },
+     {
+      "off": 5773,
+      "type": "f32",
+      "name": "BallisticParams.fMax",
+      "value": "0.0"
+     },
+     {
+      "off": 5777,
+      "type": "u8",
+      "name": "uNumBankData",
+      "value": "0"
+     },
+     {
+      "off": 5778,
+      "type": "u16",
+      "name": "uNumCurves",
+      "value": "0"
+     },
+     {
+      "off": 5780,
+      "type": "var",
+      "name": "ulNumStateProps",
+      "value": "0"
+     },
+     {
+      "off": 5781,
+      "type": "var",
+      "name": "ulNumStateGroups",
+      "value": "0"
+     },
+     {
+      "off": 5782,
+      "type": "u16",
+      "name": "numValues",
+      "value": "0"
+     },
+     {
+      "off": 5788,
+      "type": "u32",
+      "name": "dwChunkSize",
+      "value": "4"
+     },
+     {
+      "off": 5792,
+      "type": "tid",
+      "name": "attenuationID",
+      "value": "340447432"
+     },
+     {
+      "off": 5800,
+      "type": "u32",
+      "name": "dwChunkSize",
+      "value": "8"
+     }
+    ],
+    "rtpc": [],
+    "propertyValues": []
+   }
+  },
+  "model": "results/meter-ballistic-model.json"
+ },
+ "roomVerb": {
+  "shareId": "48620415",
+  "fxId": "7733251",
+  "paramBlockBytes": 372,
+  "note": "all 45 fields parsed (init-fx-static.json); DSP (algorithm) not provable statically without symbols"
+ }
+}

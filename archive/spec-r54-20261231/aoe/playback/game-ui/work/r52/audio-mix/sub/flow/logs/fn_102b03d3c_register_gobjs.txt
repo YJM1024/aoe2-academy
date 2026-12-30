@@ -1,0 +1,75 @@
+0x102b03d3c: stp      x20, x19, [sp, #-0x20]!
+0x102b03d40: stp      x29, x30, [sp, #0x10]
+0x102b03d44: add      x29, sp, #0x10
+0x102b03d48: bl       #0x101158e8c
+0x102b03d4c: cbz      w0, #0x102b03e5c
+0x102b03d50: adrp     x20, #0x105708000
+0x102b03d54: add      x20, x20, #0x7a8
+0x102b03d58: ldrb     w8, [x20, #2]
+0x102b03d5c: adrp     x19, #0x105708000
+0x102b03d60: add      x19, x19, #0x788
+0x102b03d64: cbz      w8, #0x102b03d84
+0x102b03d68: ldr      x0, [x19]
+0x102b03d6c: adrp     x2, #0x10418b000
+0x102b03d70: add      x2, x2, #0xef6   ; -> 0x10418bef6 "Registering game objects..."
+0x102b03d74: mov      w1, #2
+0x102b03d78: mov      w3, #0
+0x102b03d7c: mov      x4, #0
+0x102b03d80: bl       #0x102f8de48
+0x102b03d84: mov      w0, #1
+0x102b03d88: bl       #0x1011616cc
+0x102b03d8c: mov      w0, #2
+0x102b03d90: bl       #0x1011616cc
+0x102b03d94: mov      w0, #3
+0x102b03d98: bl       #0x1011616cc
+0x102b03d9c: mov      w0, #4
+0x102b03da0: bl       #0x1011616cc
+0x102b03da4: mov      w0, #5
+0x102b03da8: bl       #0x1011616cc
+0x102b03dac: mov      w0, #6
+0x102b03db0: bl       #0x1011616cc
+0x102b03db4: mov      w0, #7
+0x102b03db8: bl       #0x1011616cc
+0x102b03dbc: mov      w0, #8
+0x102b03dc0: bl       #0x1011616cc
+0x102b03dc4: mov      w0, #9
+0x102b03dc8: bl       #0x1011616cc
+0x102b03dcc: mov      w0, #0xb
+0x102b03dd0: bl       #0x1011616cc
+0x102b03dd4: mov      w0, #0xa
+0x102b03dd8: bl       #0x1011616cc
+0x102b03ddc: adrp     x8, #0x1047df000
+0x102b03de0: ldr      x8, [x8, #0x10]
+0x102b03de4: ldr      x0, [x8]
+0x102b03de8: mov      w1, #0x94
+0x102b03dec: bl       #0x1028ebf54
+0x102b03df0: cmp      w0, #2
+0x102b03df4: b.hi     #0x102b03e40
+0x102b03df8: adrp     x8, #0x10461c000
+0x102b03dfc: add      x8, x8, #0xde8
+0x102b03e00: ldr      w1, [x8, w0, uxtw #2]
+0x102b03e04: mov      w0, #0x3b27
+0x102b03e08: movk     w0, #0xd6c1, lsl #16
+0x102b03e0c: mov      w2, #2
+0x102b03e10: bl       #0x10115c830
+0x102b03e14: ldrb     w8, [x20, #2]
+0x102b03e18: cbz      w8, #0x102b03e5c
+0x102b03e1c: adrp     x2, #0x10418b000
+0x102b03e20: add      x2, x2, #0xf12   ; -> 0x10418bf12 "Game objects registered"
+0x102b03e24: ldr      x0, [x19]
+0x102b03e28: mov      w1, #2
+0x102b03e2c: mov      w3, #0
+0x102b03e30: mov      x4, #0
+0x102b03e34: ldp      x29, x30, [sp, #0x10]
+0x102b03e38: ldp      x20, x19, [sp], #0x20
+0x102b03e3c: b        #0x102f8de48
+0x102b03e40: mov      w1, #0
+0x102b03e44: mov      w0, #0x3b27
+0x102b03e48: movk     w0, #0xd6c1, lsl #16
+0x102b03e4c: mov      w2, #2
+0x102b03e50: bl       #0x10115c830
+0x102b03e54: ldrb     w8, [x20, #2]
+0x102b03e58: cbnz     w8, #0x102b03e1c
+0x102b03e5c: ldp      x29, x30, [sp, #0x10]
+0x102b03e60: ldp      x20, x19, [sp], #0x20
+0x102b03e64: ret      

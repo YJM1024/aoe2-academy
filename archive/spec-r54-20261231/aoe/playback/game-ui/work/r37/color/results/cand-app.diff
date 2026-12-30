@@ -1,0 +1,20 @@
+--- base/app.js	2026-12-27 15:01:31
++++ snap/app.js	2026-12-27 15:10:01
+@@ -32,6 +32,8 @@
+ // Preset choice: Default only — the map/scenario selection rule is unread (COL-U-07), never guessed here.
+ // Gamma exponent: menu 1.00 <-> float option is unread (COL-U-02); 1.0 is the identity value of exp(log|c|*g).
+ const COLORPIPE = new URLSearchParams(location.search).get('colorpipe') === '1';
++// R37-DISTFOG: engine distance fog (COL-01 :65-71) on by default inside the color pipeline; ?distfog=0 rolls it back.
++const R37_DISTFOG = new URLSearchParams(location.search).get('distfog') !== '0';
+ // R33-COL: original world light pipeline (COL-02/07/08/24/25) on the terrain layer, default ON.
+ // ?colorlight=0 restores the previous default; ?colorpipe=1 (old R30 experiment) forces it off.
+ const R33_LIGHT_ON = !COLORPIPE && new URLSearchParams(location.search).get('colorlight') !== '0';
+@@ -1874,7 +1876,7 @@
+   // (terrain + sprites + shadows), after all world drawing and before HP bars / minimap / DOM HUD (COL-09/21).
+   // ?colorlight=0 turns it off together with the terrain lightmap. Never combined with the old ?colorpipe=1 experiment.
+   if (R33_LIGHT_ON && window.R33_LIGHT && window.R33_LIGHT.applyPost) {
+-    try { const r = window.R33_LIGHT.applyPost(ctx, { W: 1920, H: 1080 }); ST.r33Post = r; ST.r33PostCalls = (ST.r33PostCalls || 0) + 1; } catch (e) { ST.r33PostError = String(e && e.message || e); }
++    try { const r = window.R33_LIGHT.applyPost(ctx, { W: 1920, H: 1080, distanceFog: R37_DISTFOG }); ST.r33Post = r; ST.r33PostCalls = (ST.r33PostCalls || 0) + 1; } catch (e) { ST.r33PostError = String(e && e.message || e); }
+   }
+   // W1 world-gap opt-in post-grade: out_c = clip(g_c * in_c + b, 0, 255) on the world canvas only (DOM HUD untouched).
+   // Default off; rollback = drop ?grade= (or ?grade=off), or delete this block + the GRADE_* consts at top of file.

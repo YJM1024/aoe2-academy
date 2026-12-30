@@ -1,0 +1,156 @@
+{
+  "command": "enum",
+  "enumprocesses": {
+    "count": 28
+  },
+  "interesting_pids": {
+    "AoE2DE_s.exe": [],
+    "CaptureAge.exe": [],
+    "cmd.exe": [],
+    "explorer.exe": [],
+    "gocade-repro.exe": [],
+    "gocade.exe": [],
+    "powershell.exe": [],
+    "pwsh.exe": [],
+    "steam.exe": [],
+    "steamwebhelper.exe": [
+      566264,
+      571400,
+      572432,
+      572988
+    ],
+    "tasklist.exe": []
+  },
+  "is_process_in_job": {
+    "in_job": true
+  },
+  "note": "enum is read-only: OpenProcess probes open and close handles; TerminateProcess is never called",
+  "open_process_probes": [
+    {
+      "label": "engine-listener-owner",
+      "name": "",
+      "path": "E:\\Steam\\steamapps\\common\\AoE2DE\\AoE2DE_s.exe",
+      "pid": 13116,
+      "probes": [
+        {
+          "access": "PROCESS_QUERY_LIMITED_INFORMATION",
+          "ok": true
+        },
+        {
+          "access": "PROCESS_QUERY_LIMITED_INFORMATION|SYNCHRONIZE",
+          "ok": true
+        },
+        {
+          "access": "PROCESS_TERMINATE",
+          "ok": true
+        },
+        {
+          "access": "PROCESS_TERMINATE|SYNCHRONIZE|PROCESS_QUERY_LIMITED_INFORMATION",
+          "ok": true
+        }
+      ],
+      "source": "GetExtendedTcpTable"
+    },
+    {
+      "label": "self",
+      "name": "golaunch.exe",
+      "path": "E:\\dsh_home\\workspaces\\aoe\\.tmp\\go-launch\\golaunch.exe",
+      "pid": 352944,
+      "probes": [
+        {
+          "access": "PROCESS_QUERY_LIMITED_INFORMATION",
+          "ok": true
+        },
+        {
+          "access": "PROCESS_QUERY_LIMITED_INFORMATION|SYNCHRONIZE",
+          "ok": true
+        },
+        {
+          "access": "PROCESS_TERMINATE",
+          "ok": true
+        },
+        {
+          "access": "PROCESS_TERMINATE|SYNCHRONIZE|PROCESS_QUERY_LIMITED_INFORMATION",
+          "ok": true
+        }
+      ],
+      "source": "GetCurrentProcessId"
+    }
+  ],
+  "self": {
+    "pid": 352944
+  },
+  "tcp_table": {
+    "clients_4341": null,
+    "listeners_4341": [
+      {
+        "local_addr": "127.0.0.1",
+        "local_port": 4341,
+        "remote_addr": "0.0.0.0",
+        "remote_port": 0,
+        "state": "LISTENING",
+        "state_code": 2,
+        "pid": 13116
+      }
+    ],
+    "rows": 775
+  },
+  "token_and_job": {
+    "elevated": false,
+    "elevation_type": {
+      "code": 3,
+      "name": "Unknown"
+    },
+    "has_restrictions": true,
+    "integrity_level": "Low",
+    "integrity_sid": "S-1-16-4096",
+    "is_appcontainer": false,
+    "is_less_privileged_appcontainer": false,
+    "is_token_restricted": false,
+    "job": {
+      "assigned_processes": 3,
+      "pid_list": [
+        337452,
+        401068,
+        352944
+      ],
+      "pid_list_count": 3,
+      "pid_list_truncated": false
+    }
+  },
+  "tool": "golaunch 0.1.0-prototype",
+  "toolhelp": {
+    "count": 28,
+    "pids": [
+      0,
+      13828,
+      20516,
+      20604,
+      34108,
+      34320,
+      69692,
+      95936,
+      100212,
+      219688,
+      263696,
+      265196,
+      283032,
+      309152,
+      327692,
+      334096,
+      346752,
+      352944,
+      428368,
+      430672,
+      481472,
+      505468,
+      548340,
+      566264,
+      568460,
+      571400,
+      572432,
+      572988
+    ]
+  },
+  "utc": "2026-12-17T13:18:11.6843319Z"
+}

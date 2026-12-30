@@ -1,0 +1,14 @@
+10343b2a8: cbz      x2, #0x10343b2dc
+10343b2ac: stp      x20, x19, [sp, #-0x20]!
+10343b2b0: stp      x29, x30, [sp, #0x10]
+10343b2b4: add      x29, sp, #0x10
+10343b2b8: mov      x19, x0
+10343b2bc: mov      x0, x2
+10343b2c0: mov      x20, x1
+10343b2c4: bl       #0x103434bc4
+10343b2c8: mov      x1, x20
+10343b2cc: mov      x2, x0
+10343b2d0: mov      x0, x19
+10343b2d4: ldp      x29, x30, [sp, #0x10]
+10343b2d8: ldp      x20, x19, [sp], #0x20
+10343b2dc: b        #0x10343af8c

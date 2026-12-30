@@ -1,0 +1,11 @@
+[assistant • bash]
+{"description":"Disassemble widget manager creation region","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts; python3 - <<'EOF'\nimport sys; sys.path.insert(0,'.')\nfrom q import *\nfrom dis2 import dis\nprint(\"=== 0x102ab7700 region (manager created)\")\nprint(dis(0x102ab7700, 120))\nEOF"}
+
+[assistant • bash]
+{"description":"Find callers of UI widget manager init/term","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts; python3 - <<'EOF'\nfrom q import *\ndef show(a):\n    cs=callers(a)\n    print(hex(a), 'callers:', [(hex(x),'bl' if k else 'b') for x,k in cs][:30])\nfor a in [0x102ac6250,0x102ac62b0,0x102ab6f00,0x102ab6f0c]:\n    show(a)\n# list functions in 0x102a6xxxx-0x102ac4xxx ordered by size=target sorted\ntg=sorted(t for t in CG if 0x102a6a000<=t<=0x102ad0000)\nprint(len(tg))\n# which are called from outside range (i.e., interface entry points)\nout=[(hex(t),[(hex(v),k) for v,k in callers(t) if not(0x102a6a000<=v<0x102ad0000)][:6]) for t in tg]\nfor o in out:\n    if o[1]: print(o)\nEOF"}
+
+[assistant • bash]
+{"description":"Look for existing UI-related documents","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui; ls work | grep -iE \"hud|spec|ui\" | head -40; echo ---; ls scripts | head -60; echo ---; ls evidence | head -30; du -sh evidence"}
+
+[assistant • bash]
+{"description":"Locate existing 原版游戏逻辑规范 documents","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui; find . -maxdepth 3 -type d -name \"*spec*\" -o -maxdepth 3 -type d -name \"*规范*\" | head; echo ---; ls work | wc -l; ls work | grep -E \"^r3[0-9]|^r4[0-9]\" | wc -l; find . -maxdepth 2 -name \"*.md\" | head -30"}

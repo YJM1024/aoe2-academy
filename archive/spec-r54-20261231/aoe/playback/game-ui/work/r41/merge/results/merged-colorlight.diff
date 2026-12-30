@@ -1,0 +1,34 @@
+--- ../../../public/colorlight.js	2026-12-27 07:40:40
++++ cand/colorlight.js	2026-12-28 06:18:06
+@@ -138,9 +138,10 @@
+     '  float r = s.r, g = s.g, b = s.b;\n' +
+     '  if (uCC == 1) {\n' +
+     '    float luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;\n' +
+-    '    r = 0.99 * (r - luma) + luma; g = 0.99 * (g - luma) + luma; b = 0.99 * (b - luma) + luma;\n' +
+-    '    r = 1.01 * (r - 0.5) + 0.5; g = 1.01 * (g - 0.5) + 0.5; b = 1.01 * (b - 0.5) + 0.5;\n' +
+-    '    r = r * 0.95; g = g * 0.95; b = b * 0.95;\n' +
++    // R41-COL COL-07: the engine clamps after EACH step (mad_sat :577, mad_sat :579, mul_sat :580, mad_sat :583).
++    '    r = clamp(0.99 * (r - luma) + luma, 0.0, 1.0); g = clamp(0.99 * (g - luma) + luma, 0.0, 1.0); b = clamp(0.99 * (b - luma) + luma, 0.0, 1.0);\n' +
++    '    r = clamp(1.01 * (r - 0.5) + 0.5, 0.0, 1.0); g = clamp(1.01 * (g - 0.5) + 0.5, 0.0, 1.0); b = clamp(1.01 * (b - 0.5) + 0.5, 0.0, 1.0);\n' +
++    '    r = clamp(r * 0.95, 0.0, 1.0); g = clamp(g * 0.95, 0.0, 1.0); b = clamp(b * 0.95, 0.0, 1.0);\n' +
+     '    r = clamp(r, 0.0, 1.0); g = clamp(g, 0.0, 1.0); b = clamp(b, 0.0, 1.0);\n' +
+     '  }\n' +
+     '  if (uGI != 1.0) { r = exp(log(max(abs(r), 1e-30)) * uGI); g = exp(log(max(abs(g), 1e-30)) * uGI); b = exp(log(max(abs(b), 1e-30)) * uGI); }\n' +
+@@ -286,11 +287,12 @@
+       var r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255;
+       if (cc) {
+         var luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+-        r = P.saturation * (r - luma) + luma; g = P.saturation * (g - luma) + luma; b = P.saturation * (b - luma) + luma;
+-        r = P.contrast * (r - 0.5) + 0.5; g = P.contrast * (g - 0.5) + 0.5; b = P.contrast * (b - 0.5) + 0.5;
+-        r = r * P.brightness; g = g * P.brightness; b = b * P.brightness;
+-        var tf = P.tint_factor; r = (1 - tf) * (r - 1) + 1; g = (1 - tf) * (g - 1) + 1; b = (1 - tf) * (b - 1) + 1;
+-        r = r < 0 ? 0 : r > 1 ? 1 : r; g = g < 0 ? 0 : g > 1 ? 1 : g; b = b < 0 ? 0 : b > 1 ? 1 : b;
++        // R41-COL COL-07: per-step saturate (engine mad_sat/mul_sat on each of the four steps).
++        r = sat(P.saturation * (r - luma) + luma); g = sat(P.saturation * (g - luma) + luma); b = sat(P.saturation * (b - luma) + luma);
++        r = sat(P.contrast * (r - 0.5) + 0.5); g = sat(P.contrast * (g - 0.5) + 0.5); b = sat(P.contrast * (b - 0.5) + 0.5);
++        r = sat(r * P.brightness); g = sat(g * P.brightness); b = sat(b * P.brightness);
++        var tf = P.tint_factor, tc = P.tint_color || [1, 1, 1];
++        r = sat((1 - tf) * (r - tc[0]) + tc[0]); g = sat((1 - tf) * (g - tc[1]) + tc[1]); b = sat((1 - tf) * (b - tc[2]) + tc[2]);
+       }
+       // COL-08 gamma segment exp(log|c|*g) with g=1.0 is the identity on c in [0,1] (COL-U-02: menu 1.00 -> g not
+       // proven; 1.0 is the identity exponent) — skipped exactly, no approximation. If a non-identity exponent is

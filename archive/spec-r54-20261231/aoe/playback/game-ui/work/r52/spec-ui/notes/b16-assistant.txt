@@ -1,0 +1,44 @@
+[assistant • bash]
+{"description":"List spec-ui directory and scripts","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui 2>/dev/null && ls -la && ls -la scripts evidence | head -60; echo ---; cd /Users/yangjunmin/dsh-workspaces/aoe; ls playback/game-ui/work/r52/ ; pwd"}
+
+[assistant • bash]
+{"description":"Read helper scripts and ROUND-PLAN","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52; ls spec-flow spec-inventory spec-fx spec-state 2>/dev/null; echo ---; cat spec-ui/scripts/q.py; echo ---; sed -n 1,80p spec-ui/scripts/dis2.py; echo ---; sed -n 1,60p spec-ui/scripts/aoe.py; echo ---; head -50 ROUND-PLAN.md"}
+
+[assistant • bash]
+{"description":"Inspect sibling spec directories contents","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52; for d in spec-flow spec-inventory spec-fx spec-state spec-ui; do echo \"=== $d\"; find $d -maxdepth 2 -type f | head -40; done"}
+
+[assistant • bash]
+{"description":"Peek at widget classes and string tables","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui; head -30 evidence/widget_classes.txt; echo ...; wc -l evidence/*; echo; sed -n 1,40p evidence/uistrings_104188000.txt"}
+
+[assistant • bash]
+{"description":"Probe widgetui RTTI names from inventory","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52; grep -i \"widgetui\" spec-inventory/data/rtti-types.txt | head -80; echo; wc -l spec-inventory/data/rtti-types.txt spec-inventory/data/symbols-demangled.txt"}
+
+[assistant • bash]
+{"description":"Check RTTI and symbols sources for widgetui","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52; cat spec-inventory/data/rtti-types.txt; echo ---; grep -ci widgetui spec-inventory/data/symbols-demangled.txt; grep -i widgetui spec-inventory/data/symbols-demangled.txt | head -20; echo ---; sed -n 1,120p spec-inventory/scripts/macho.py"}
+
+[assistant • bash]
+{"description":"Locate existing spec documents in workspace","command":"cd /Users/yangjunmin/dsh-workspaces/aoe; ls; ls playback/game-ui | head; ls playback/game-ui/work | head -50; echo ---; find . -maxdepth 4 -iname \"*规范*\" -not -path \"*/node_modules/*\" | head -40"}
+
+[assistant • bash]
+{"description":"Find existing spec files","command":"cd /Users/yangjunmin/dsh-workspaces/aoe; find playback/game-ui/work -maxdepth 3 -iname \"*SPEC*\" -o -maxdepth 3 -iname \"*规范*\" | head -40; echo ---; ls playback/game-ui/work/r52/spec-flow/scripts; ls playback/game-ui/work/r50 2>/dev/null | head; ls playback/game-ui/work | grep -E \"r4[4-9]|r5\" | head"}
+
+[assistant • bash]
+{"description":"Check recent spec docs and existing UI knowledge","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52; ls -la spec-*; find spec-* -newer spec-ui/scripts/q.py -type f | head -30; echo ---; ls -la ../r50 ../r49 2>/dev/null | head -30; grep -rl \"共同约定\\|SPEC-HUB\\|总册\" --include=*.md ../r52 ../r5* 2>/dev/null | head"}
+
+[assistant • bash]
+{"description":"Read hpraw spec entry for expected format","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52; sed -n 1,80p hpraw/SPEC-ENTRY-hp-int.md; echo ----; sed -n 1,60p hpraw/SUMMARY-TO-LEAD.md"}
+
+[assistant • bash]
+{"description":"Grep UI strings for manager/screen-related entries","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui; grep -n -i -E \"widget manager|widgetui|screen|Creating|Loading\" evidence/uistrings_104188000.txt | head -80"}
+
+[assistant • bash]
+{"description":"Disassemble widget manager creation site","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui; sed -n 1,5p evidence/disasm_103636160.txt; echo ...; python3 - <<'EOF'\nimport sys; sys.path.insert(0,'scripts')\nfrom q import *\nfor a in [0x102ab77ec,0x102ab82b4,0x102ac6278]:\n    print(\"== callers of\",hex(a), [(hex(x),k) for x,k in callers(a)])\nEOF"}
+
+[assistant • bash]
+{"description":"Read index and scanrefs scripts","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts; cat mkindex.py; echo ---; cat index.py | head -60; echo ---; cat scanrefs.py | head -40"}
+
+[assistant • bash]
+{"description":"Find string references for manager log strings","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts; python3 - <<'EOF'\nfrom q import *\ndef r(a): return [(hex(v),k) for v,k in refs(a)]\nfor a in [0x10418a479,0x10418a490,0x10418a4a9,0x10418a8f0,0x10418a90f,0x10418a6b8,0x10418a62d,0x10418a673,0x10418a6a1]:\n    print(hex(a), r(a))\nEOF"}
+
+[assistant • bash]
+{"description":"Inspect inventory data files for UI functions","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-inventory; ls -la data; head -3 data/fn_strings.tsv; grep -ci \"widget\" data/fn_strings.tsv; grep -i \"widget\" data/fn_strings.tsv | head -40"}

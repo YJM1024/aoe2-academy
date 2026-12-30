@@ -1,0 +1,11 @@
+--- ../../../public/app.css	2026-12-27 14:18:59
++++ cand/app.css	2026-12-27 15:24:28
+@@ -179,7 +179,7 @@
+    Text is painted on #hudtext by drawRecordTable() with the game MSDF font; DOM rows hold only
+    the real age shield / civ emblem icons and the player-colour number box. */
+ /* R28-C6: z 8 so the JSON-width BackgroundLeft (0..330) is painted UNDER the record panel (x 258..942); at z4 the restored 330px art covered the "得分" header. */
+-#record-table { position: absolute; left: 258px; top: 873px; width: 684px; height: 206.5px; z-index: 8; pointer-events: none; }
++#record-table { position: absolute; left: 258px; top: 873px; width: 684px; height: 206.5px; z-index: 6; pointer-events: none; }
+ #record-table .rt-bg { left: 0; top: 0; width: 684px; height: 206.5px; }
+ #record-rows { position: absolute; left: 0; top: 0; width: 684px; height: 206.5px; }
+ /* commandpanel.json ListBox TopLeft(33,116,1190x262) linesize 30 linespacer 1.5 -> rows 15px pitch 15.75; columns 30,30,30,30,330,154,... -> x 16.5/31.5/46.5/61.5/76.5 then 77-wide value columns. */

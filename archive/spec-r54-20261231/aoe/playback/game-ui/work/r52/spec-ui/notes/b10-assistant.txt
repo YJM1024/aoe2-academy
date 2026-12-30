@@ -1,0 +1,74 @@
+[assistant • bash]
+{"description":"Scan meter disasm for counter writes","command":"cd playback/game-ui/work/r49/audio-next2/logs; grep -n \"str.*\\[x2\\]$\\|str.*\\[x2, #0\\]\\|str.*\\[x2\\]\" meterfx-disasm-full.txt | head -30; echo ===; grep -n \"#0x1010f7900\\|#0x1010f7a4\\|#0x1010f767c\\|#0x1010f7a74\\|#0x1010f7810\" meterfx-disasm-full.txt | head -20; echo ===; wc -l meterfx-disasm-full.txt; head -3 meterfx-disasm-full.txt; tail -3 meterfx-disasm-full.txt"}
+
+[assistant • bash]
+{"description":"Inspect presence recheck JSON structure","command":"cd playback/game-ui/work/r51/audio-b/results; python3 - <<'EOF'\nimport json\nd=json.load(open('r51-presence-bgm-recheck.json'))\nprint(list(d.keys()))\ndef show(x,depth=0):\n    if isinstance(x,dict):\n        for k,v in list(x.items())[:40]:\n            if isinstance(v,(dict,list)): print(' '*depth+k, type(v).__name__, len(v))\n            else: print(' '*depth+k, '=', str(v)[:100])\nshow(d)\npe=d.get('per_event') or d.get('presence',{}).get('per_event')\nprint(type(pe), len(pe) if pe else None)\nprint(json.dumps(pe[0] if isinstance(pe,list) else list(pe.items())[0], ensure_ascii=False, indent=1)[:1200])\nEOF"}
+
+[assistant • bash]
+{"description":"Dump presence per-event rows","command":"cd playback/game-ui/work/r51/audio-b/results; python3 - <<'EOF'\nimport json\nd=json.load(open('r51-presence-bgm-recheck.json'))\np=d['presence']\nprint({k:(v if not isinstance(v,(list,dict)) else type(v).__name__) for k,v in p.items()})\npe=p['per_event']\nfor e in pe:\n    print(e['event_id_hex'], e['candidates'], e['max_score_8k'], e['present_ge_0.20'], e['has_exclusive_candidate_ge_0.20'], e.get('ledger_present'))\nEOF"}
+
+[assistant • bash]
+{"description":"Inspect public sfx event table","command":"cd playback/game-ui/public; sed -n 1,60p audio-sfx-events.js; echo ...; grep -o \"0x[0-9a-f]\\{8\\}\" audio-sfx-events.js | sort -u | head -60"}
+
+[assistant • bash]
+{"description":"List existing audio spec documents","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/work/p1-spec; ls; echo ===; ls p1-music p1-sfx p1-voice 2>/dev/null | head -60; echo ===; wc -l p1-music/SPEC.md p1-sfx/SPEC.md p1-voice/SPEC.md 2>/dev/null"}
+
+[assistant • bash]
+{"description":"Check bank XML and engine rules source","command":"cd playback/game-ui/work; ls r46/bgm-mix/ r46/bgm-mix/results r46/bgm-mix/banks 2>/dev/null | head -30; ls r46/bgm-mix/banks/x_50c63a23 2>/dev/null | head; python3 - <<'EOF'\nimport json\np='r46/bgm-mix/results/r46-engine-rules.json'\nimport os\nif os.path.exists(p):\n    d=json.load(open(p)); print(list(d.keys()))\n    b=d['buses']; k=list(b)[0]; print(k, json.dumps(b[k])[:500])\n    print('source', d.get('source'))\nEOF"}
+
+[assistant • bash]
+{"description":"Check meter counter init disasm region","command":"cd playback/game-ui/work/r49/audio-next2/logs; sed -n 3415,3470p meterfx-disasm-full.txt; echo ====; sed -n 2150,2185p meterfx-disasm-full.txt"}
+
+[assistant • bash]
+{"description":"Find audio rule ledger entries","command":"cd playback/game-ui/work; ls r44/audit-rebase 2>/dev/null | head; ls r52/audit-rebase 2>/dev/null | head; grep -rln \"MUS-17\\|SFX-29\\|VOI-09\" --include=*.json --include=*.md . 2>/dev/null | head -20"}
+
+[assistant • bash]
+{"description":"Read music spec headings and rule IDs","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/work/p1-spec; grep -n \"^#\\|^##\\|^### \" p1-music/SPEC-FINAL.md | head -40; echo ====; grep -n \"MUS-[0-9]\" p1-music/SPEC-FINAL.md | head -40"}
+
+[assistant • bash]
+{"description":"Read ExecuteA measurement dB conversion disasm","command":"cd playback/game-ui/work/r49/audio-next2/logs; awk '$1>=\"1010f7900\" && $1<=\"1010f7a50\"' meterfx-disasm-full.txt | head -120"}
+
+[assistant • bash]
+{"description":"Check disasm coverage for measurement helper","command":"cd playback/game-ui/work/r49/audio-next2/logs; grep -n \"^1010f6e74\\|^1010f6e[0-9a-f]0\" meterfx-disasm-full.txt | head -5; awk '$1>=\"1010f6d00\" && $1<=\"1010f7200\"' meterfx-disasm-full.txt | head -5; echo; grep -n \"1010f6e74\" meterfx-disasm-full.txt | head"}
+
+[assistant • bash]
+{"description":"Disassemble measurement helper at 0x1010f6e74","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/audio-mix; PYTHONPATH=/private/tmp/pycam python3 - <<'EOF'\nfrom capstone import *\nBIN='/Users/yangjunmin/Library/Application Support/Steam/steamapps/common/AoE2DE/Age Of Empires II.app/Contents/MacOS/Age Of Empires II'\nd=open(BIN,'rb').read()\nTEXT=0x100000000\ndef dis(va,n):\n    md=Cs(CS_ARCH_ARM64, CS_MODE_ARM)\n    for i in md.disasm(d[va-TEXT:va-TEXT+n],va):\n        print(f\"{i.address:x}\\t{i.mnemonic}\\t{i.op_str}\")\ndis(0x1010f6e74, 0x190)\nEOF"}
+
+[assistant • bash]
+{"description":"Disassemble meter measurement stat computation","command":"cd /Users/yangjunmin/dsh-workspaces/aoe; PYTHONPATH=/private/tmp/pycam python3 - <<'EOF'\nfrom capstone import *\nBIN='/Users/yangjunmin/Library/Application Support/Steam/steamapps/common/AoE2DE/Age Of Empires II.app/Contents/MacOS/Age Of Empires II'\nd=open(BIN,'rb').read(); TEXT=0x100000000\ndef dis(va,n):\n    md=Cs(CS_ARCH_ARM64, CS_MODE_ARM)\n    for i in md.disasm(d[va-TEXT:va-TEXT+n],va): print(f\"{i.address:x}\\t{i.mnemonic}\\t{i.op_str}\")\ndis(0x1010f7050, 0x340)\nEOF"}
+
+[assistant • bash]
+{"description":"Read ExecuteA entry logic","command":"cd playback/game-ui/work/r49/audio-next2/logs; awk '$1>=\"1010f76e0\" && $1<=\"1010f7900\"' meterfx-disasm-full.txt | sed -n 1,200p"}
+
+[assistant • bash]
+{"description":"Dump MeterParams fields for all meter shares","command":"cd playback/game-ui/work/r49/audio-next2/results; python3 - <<'EOF'\nimport json\nfx=json.load(open('init-fx-static.json'))\nprint(list(fx.keys()))\nfor sid,s in fx['fxShareSets'].items():\n    if str(s['fxId'])=='8454147':\n        print('==',sid)\n        for f in s['fields']:\n            print('  ', f['name'], f['value'], f.get('type',''))\n        break\nEOF"}
+
+[assistant • bash]
+{"description":"Check meter mixdown/flags and bus fx attachments","command":"cd playback/game-ui/work/r49/audio-next2/results; python3 - <<'EOF'\nimport json\nfx=json.load(open('init-fx-static.json'))\nf={x['name']:x['value'] for x in fx['fxShareSets']['203100604']['fields']}\nprint(f)\nprint(json.dumps(fx['busFx'], indent=1)[:2000])\nEOF"}
+
+[assistant • bash]
+{"description":"Inspect pointer tables for meter measurement object","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/audio-mix; PYTHONPATH=/private/tmp/pycam python3 - <<'EOF'\nimport struct\nfrom capstone import *\nBIN='/Users/yangjunmin/Library/Application Support/Steam/steamapps/common/AoE2DE/Age Of Empires II.app/Contents/MacOS/Age Of Empires II'\nd=open(BIN,'rb').read(); TEXT=0x100000000\ndef rd(va,n): return d[va-TEXT:va-TEXT+n]\ndef f32(va): return struct.unpack('<f', rd(va,4))[0]\ndef u32(va): return struct.unpack('<I', rd(va,4))[0]\ndef u64(va): return struct.unpack('<Q', rd(va,8))[0]\nfor va in (0x1010f79e8,0x1010f79f8,0x1010f7a1c):\n    print(hex(va), hex(struct.unpack('<I', rd(va,4))[0]))\nprint('consts', struct.unpack('<f',bytes.fromhex('3b3d943f'))[0], struct.unpack('<f',bytes.fromhex('3b3d94bf'))[0], struct.unpack('<f',bytes.fromhex('9b209a3e'))[0])\n# global obj at 0x105669570\ng=0x105669570\nprint('global ptr', hex(u64(g)))\nobj=u64(g)\nprint('obj', hex(obj))\nvt=u64(obj)\nprint('vtable?', hex(vt))\nfor off in (0x10,0x18,0x28,0x30,0x50):\n    try: print(hex(off), hex(u64(vt+off)))\n    except Exception as e: print(e)\nEOF"}
+
+[assistant • bash]
+{"description":"Check text segment bounds and constants","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/audio-mix; PYTHONPATH=/private/tmp/pycam python3 - <<'EOF'\nimport struct\nBIN='/Users/yangjunmin/Library/Application Support/Steam/steamapps/common/AoE2DE/Age Of Empires II.app/Contents/MacOS/Age Of Empires II'\nd=open(BIN,'rb').read(); TEXT=0x100000000\ndef rd(va,n): return d[va-TEXT:va-TEXT+n]\nfor a in (0x1010f79e8,0x1010f79ec,0x1010f79f8,0x1010f79fc,0x1010f7a1c,0x1010f7a20):\n    print(hex(a), rd(a,4).hex(), hex(struct.unpack('<I', rd(a,4))[0]), struct.unpack('<f', rd(a,4))[0])\nEOF"}
+
+[assistant • bash]
+{"description":"Check whether template-present equals presence set","command":"cd /Users/yangjunmin/dsh-workspaces/aoe; python3 - <<'EOF'\nimport json\nd=json.load(open('playback/engine-spec/sound/data/events44-enriched.json'))\np=set(d['summary']['present_events']); t=set(e['event_id_hex'] for e in d['events'] if e.get('candidate_template_present_ge_0.20'))\nprint(len(p),len(t),len(p&t))\nr=json.load(open('playback/game-ui/work/r51/audio-b/results/r51-presence-bgm-recheck.json'))\npe=set(e['event_id_hex'] for e in r['presence']['per_event'] if e['present_ge_0.20'])\nprint('recheck present', len(pe), 'same as enriched', pe==p)\nEOF"}
+
+[assistant • bash]
+{"description":"Find ledger B3b definition","command":"cd playback/game-ui/work; ls r51/ledger-v224 | head; grep -rn \"B3b\" r51/ledger-v224/*.md r44/audit-rebase/tracks/audio.md 2>/dev/null | head -20; grep -rn \"B3b\\|B5b\" --include=*.json -l . 2>/dev/null | head -5"}
+
+[assistant • bash]
+{"description":"Check r52 audit-rebase progress files","command":"cd playback/game-ui/work/r52/audit-rebase; ls -la; ls results tracks 2>/dev/null | head -20"}
+
+[assistant • bash]
+{"description":"Read R47 mixrules report","command":"cd playback/game-ui/work/r47/audio-mixrules; sed -n 1,120p REPORT.md"}
+
+[assistant • bash]
+{"description":"List SFX rule IDs","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/work/p1-spec; grep -n \"^- \\*\\*SFX-[0-9]*\\*\\*\\|^### \\|^## \" p1-sfx/SPEC.md | cut -c1-240 | head -90"}
+
+[assistant • bash]
+{"description":"Disassemble meter reset area 0x1010fa3d8","command":"cd /Users/yangjunmin/dsh-workspaces/aoe; PYTHONPATH=/private/tmp/pycam python3 - <<'EOF'\nfrom capstone import *\nBIN='/Users/yangjunmin/Library/Application Support/Steam/steamapps/common/AoE2DE/Age Of Empires II.app/Contents/MacOS/Age Of Empires II'\nd=open(BIN,'rb').read(); TEXT=0x100000000\ndef dis(va,n):\n    md=Cs(CS_ARCH_ARM64, CS_MODE_ARM)\n    for i in md.disasm(d[va-TEXT:va-TEXT+n],va): print(f\"{i.address:x}\\t{i.mnemonic}\\t{i.op_str}\")\ndis(0x1010fa380, 0x80)\nprint('----')\ndis(0x1010faa00, 0x80)\nEOF"}
+
+[assistant • bash]
+{"description":"Disassemble post-step game param write path","command":"cd /Users/yangjunmin/dsh-workspaces/aoe; PYTHONPATH=/private/tmp/pycam python3 - <<'EOF'\nfrom capstone import *\nBIN='/Users/yangjunmin/Library/Application Support/Steam/steamapps/common/AoE2DE/Age Of Empires II.app/Contents/MacOS/Age Of Empires II'\nd=open(BIN,'rb').read(); TEXT=0x100000000\ndef dis(va,n):\n    md=Cs(CS_ARCH_ARM64, CS_MODE_ARM)\n    for i in md.disasm(d[va-TEXT:va-TEXT+n],va): print(f\"{i.address:x}\\t{i.mnemonic}\\t{i.op_str}\")\ndis(0x1010f7a78, 0x1a0)\nEOF"}

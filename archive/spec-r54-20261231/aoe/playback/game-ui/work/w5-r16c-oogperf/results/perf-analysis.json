@@ -1,0 +1,2803 @@
+{
+ "schema": "aoe-w5-r16c-oogperf-analysis/1",
+ "generated_at": "2026-12-22T19:40:17+08:00",
+ "prereg_file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/results/perf-preregistration.json",
+ "prereg_sha256": "ecf611c070d146f62667c54560f004337b39a63235adb92303b060d6ee204e2c",
+ "candidate_app_sha256": "6519863fca706dd707ff22c5b68be7ad1f6517e7b5bfd040523adf3f4109a10b",
+ "baseline_app_sha256": "c6b3250278ccae2afc9d4492c81f04f8142cb67ab3bf2a48915c4985aeac723b",
+ "r14_default_golden_047d6317": "047d63173954723f6a56094aed3a93fa06454cc2175fd37cfb5e76dfb59f047e",
+ "design": {
+  "N": 7,
+  "quiet_threshold_load1_start": 5.5,
+  "quiet_threshold_load1_end": 6.5,
+  "load_gate_threshold_load1": 5.0,
+  "labels_candidate": [
+   "r16c-cand-r1",
+   "r16c-cand-r2",
+   "r16c-cand-r3",
+   "r16c-cand-r4",
+   "r16c-cand-r5",
+   "r16c-cand-r6",
+   "r16c-cand-r7"
+  ],
+  "labels_baseline": [
+   "r16c-base-r1",
+   "r16c-base-r2",
+   "r16c-base-r3",
+   "r16c-base-r4",
+   "r16c-base-r5",
+   "r16c-base-r6",
+   "r16c-base-r7"
+  ]
+ },
+ "rounds_cand_ITT": [
+  {
+   "arm": "cand",
+   "block": 1,
+   "label": "r16c-cand-r1",
+   "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/results/perf/r16c-cand-r1.json",
+   "file_exists": true,
+   "file_sha256": "5c7909646f6b2e9d5983c1b7a8bc439b5cbfc84d76366056cfdf66ed8281f539",
+   "gate": {
+    "wait_started": "2026-12-22T19:17:56+0800",
+    "launch_time": "2026-12-22T19:25:44+0800",
+    "gate_load1": 4.67,
+    "gate_load5": 6.58,
+    "gate_load15": 6.54,
+    "waited_seconds": 468.0,
+    "busy_at_launch": 0.0,
+    "gate_timeout": false,
+    "rc": 0.0,
+    "done_time": "2026-12-22T19:26:04+0800",
+    "done_load1": 4.4,
+    "done_load5": 6.42,
+    "done_load15": 6.48,
+    "gate_row_present": true
+   },
+   "missing": false,
+   "generated_at": "2026-12-22T11:25:44.576Z",
+   "finished_at": "2026-12-22T11:26:04.937Z",
+   "inputs_app_sha256": "6519863fca706dd707ff22c5b68be7ad1f6517e7b5bfd040523adf3f4109a10b",
+   "inputs_query": "",
+   "inputs_frame": 1200,
+   "inputs_playMs": 6000,
+   "inputs_disableGpu": true,
+   "url": "http://127.0.0.1:54092/",
+   "windowMs": 6483,
+   "draws_rAF_playing_interp": 73,
+   "draws_rAF_active_interp": 73,
+   "drawCountInWindow": 76,
+   "activePaintRate": 1,
+   "rafActiveRate": 0.9865,
+   "rafPlayingFrames": 74,
+   "rafActiveFrames": 73,
+   "raf_totalFrames": 89,
+   "p50": 83.3,
+   "p90": 83.4,
+   "p99": 100,
+   "max": 100,
+   "mean": 81.73,
+   "trueDrawMsPerDraw": 10.73,
+   "trueDrawMsInWindow": 815.8,
+   "legacyRenderMsPerDraw": 10.58,
+   "minimapMsPerDraw": 0.16,
+   "tintMs": 118.9,
+   "loadStart": [
+    4.38,
+    6.49,
+    6.51
+   ],
+   "loadEnd": [
+    4.4,
+    6.42,
+    6.48
+   ],
+   "load1Start": 4.38,
+   "load1End": 4.4,
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "shot": {
+    "sha256": "0dc6d5f6743b02d19b68632aa7816aa8c19ebef6ec34b733fd830da61ae0e1b8",
+    "bytes": 3366629,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/shots/perf/r16c-cand-r1-frame1200.png",
+    "exists": true,
+    "sha256_on_disk": "0dc6d5f6743b02d19b68632aa7816aa8c19ebef6ec34b733fd830da61ae0e1b8"
+   },
+   "inputs_ok": true,
+   "shot_sha256_equals_disk": true,
+   "shot_equals_r14_default_golden": false,
+   "gate_timeout": false,
+   "gate_ok": true,
+   "not_quiet": false,
+   "quiet": true,
+   "kept_in_ITT": true,
+   "outlier_by_magnitude": false,
+   "rel_playingDraws_vs_arm_median_pct": 2.82,
+   "rel_trueDraw_vs_arm_median_pct": -4.03
+  },
+  {
+   "arm": "cand",
+   "block": 2,
+   "label": "r16c-cand-r2",
+   "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/results/perf/r16c-cand-r2.json",
+   "file_exists": true,
+   "file_sha256": "1a08e671f0e566d7f64d9d4ad8e861ec908d8fcb474951eee56e1978bf71e586",
+   "gate": {
+    "wait_started": "2026-12-22T19:27:13+0800",
+    "launch_time": "2026-12-22T19:27:13+0800",
+    "gate_load1": 3.89,
+    "gate_load5": 5.94,
+    "gate_load15": 6.3,
+    "waited_seconds": 0.0,
+    "busy_at_launch": 0.0,
+    "gate_timeout": false,
+    "rc": 0.0,
+    "done_time": "2026-12-22T19:27:33+0800",
+    "done_load1": 3.27,
+    "done_load5": 5.7,
+    "done_load15": 6.2,
+    "gate_row_present": true
+   },
+   "missing": false,
+   "generated_at": "2026-12-22T11:27:13.460Z",
+   "finished_at": "2026-12-22T11:27:33.361Z",
+   "inputs_app_sha256": "6519863fca706dd707ff22c5b68be7ad1f6517e7b5bfd040523adf3f4109a10b",
+   "inputs_query": "",
+   "inputs_frame": 1200,
+   "inputs_playMs": 6000,
+   "inputs_disableGpu": true,
+   "url": "http://127.0.0.1:54276/",
+   "windowMs": 6415,
+   "draws_rAF_playing_interp": 71,
+   "draws_rAF_active_interp": 71,
+   "drawCountInWindow": 75,
+   "activePaintRate": 1,
+   "rafActiveRate": 0.9861,
+   "rafPlayingFrames": 72,
+   "rafActiveFrames": 71,
+   "raf_totalFrames": 83,
+   "p50": 83.3,
+   "p90": 100,
+   "p99": 100,
+   "max": 100.1,
+   "mean": 83.09,
+   "trueDrawMsPerDraw": 11.18,
+   "trueDrawMsInWindow": 838.7,
+   "legacyRenderMsPerDraw": 11,
+   "minimapMsPerDraw": 0.18,
+   "tintMs": 128.4,
+   "loadStart": [
+    3.89,
+    5.94,
+    6.3
+   ],
+   "loadEnd": [
+    3.27,
+    5.7,
+    6.2
+   ],
+   "load1Start": 3.89,
+   "load1End": 3.27,
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "shot": {
+    "sha256": "0dc6d5f6743b02d19b68632aa7816aa8c19ebef6ec34b733fd830da61ae0e1b8",
+    "bytes": 3366629,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/shots/perf/r16c-cand-r2-frame1200.png",
+    "exists": true,
+    "sha256_on_disk": "0dc6d5f6743b02d19b68632aa7816aa8c19ebef6ec34b733fd830da61ae0e1b8"
+   },
+   "inputs_ok": true,
+   "shot_sha256_equals_disk": true,
+   "shot_equals_r14_default_golden": false,
+   "gate_timeout": false,
+   "gate_ok": true,
+   "not_quiet": false,
+   "quiet": true,
+   "kept_in_ITT": true,
+   "outlier_by_magnitude": false,
+   "rel_playingDraws_vs_arm_median_pct": 0.0,
+   "rel_trueDraw_vs_arm_median_pct": 0.0
+  },
+  {
+   "arm": "cand",
+   "block": 3,
+   "label": "r16c-cand-r3",
+   "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/results/perf/r16c-cand-r3.json",
+   "file_exists": true,
+   "file_sha256": "3628def14ba5d72a49c818c697a6bee62bb5e907459ba285d523026b960eeb34",
+   "gate": {
+    "wait_started": "2026-12-22T19:27:49+0800",
+    "launch_time": "2026-12-22T19:27:49+0800",
+    "gate_load1": 3.08,
+    "gate_load5": 5.62,
+    "gate_load15": 6.17,
+    "waited_seconds": 0.0,
+    "busy_at_launch": 0.0,
+    "gate_timeout": false,
+    "rc": 0.0,
+    "done_time": "2026-12-22T19:28:06+0800",
+    "done_load1": 3.0,
+    "done_load5": 5.52,
+    "done_load15": 6.13,
+    "gate_row_present": true
+   },
+   "missing": false,
+   "generated_at": "2026-12-22T11:27:49.448Z",
+   "finished_at": "2026-12-22T11:28:06.580Z",
+   "inputs_app_sha256": "6519863fca706dd707ff22c5b68be7ad1f6517e7b5bfd040523adf3f4109a10b",
+   "inputs_query": "",
+   "inputs_frame": 1200,
+   "inputs_playMs": 6000,
+   "inputs_disableGpu": true,
+   "url": "http://127.0.0.1:54351/",
+   "windowMs": 11285,
+   "draws_rAF_playing_interp": 34,
+   "draws_rAF_active_interp": 34,
+   "drawCountInWindow": 37,
+   "activePaintRate": 1,
+   "rafActiveRate": 0.9714,
+   "rafPlayingFrames": 35,
+   "rafActiveFrames": 34,
+   "raf_totalFrames": 48,
+   "p50": 83.3,
+   "p90": 83.4,
+   "p99": 100,
+   "max": 100.1,
+   "mean": 82.35,
+   "trueDrawMsPerDraw": 11.67,
+   "trueDrawMsInWindow": 431.9,
+   "legacyRenderMsPerDraw": 11.53,
+   "minimapMsPerDraw": 0.14,
+   "tintMs": 69.9,
+   "loadStart": [
+    3.0,
+    5.56,
+    6.15
+   ],
+   "loadEnd": [
+    3.0,
+    5.52,
+    6.13
+   ],
+   "load1Start": 3.0,
+   "load1End": 3.0,
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "shot": {
+    "sha256": "0dc6d5f6743b02d19b68632aa7816aa8c19ebef6ec34b733fd830da61ae0e1b8",
+    "bytes": 3366629,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/shots/perf/r16c-cand-r3-frame1200.png",
+    "exists": true,
+    "sha256_on_disk": "0dc6d5f6743b02d19b68632aa7816aa8c19ebef6ec34b733fd830da61ae0e1b8"
+   },
+   "inputs_ok": true,
+   "shot_sha256_equals_disk": true,
+   "shot_equals_r14_default_golden": false,
+   "gate_timeout": false,
+   "gate_ok": true,
+   "not_quiet": false,
+   "quiet": true,
+   "kept_in_ITT": true,
+   "outlier_by_magnitude": true,
+   "rel_playingDraws_vs_arm_median_pct": -52.11,
+   "rel_trueDraw_vs_arm_median_pct": 4.38
+  },
+  {
+   "arm": "cand",
+   "block": 4,
+   "label": "r16c-cand-r4",
+   "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/results/perf/r16c-cand-r4.json",
+   "file_exists": true,
+   "file_sha256": "bba4125897e00bfb76d0c8cfcf29a4c682b2a2788d5c3be853f4232e24bc2b52",
+   "gate": {
+    "wait_started": "2026-12-22T19:29:14+0800",
+    "launch_time": "2026-12-22T19:29:14+0800",
+    "gate_load1": 4.6,
+    "gate_load5": 5.55,
+    "gate_load15": 6.1,
+    "waited_seconds": 0.0,
+    "busy_at_launch": 0.0,
+    "gate_timeout": false,
+    "rc": 0.0,
+    "done_time": "2026-12-22T19:29:28+0800",
+    "done_load1": 5.9,
+    "done_load5": 5.81,
+    "done_load15": 6.19,
+    "gate_row_present": true
+   },
+   "missing": false,
+   "generated_at": "2026-12-22T11:29:14.757Z",
+   "finished_at": "2026-12-22T11:29:28.806Z",
+   "inputs_app_sha256": "6519863fca706dd707ff22c5b68be7ad1f6517e7b5bfd040523adf3f4109a10b",
+   "inputs_query": "",
+   "inputs_frame": 1200,
+   "inputs_playMs": 6000,
+   "inputs_disableGpu": true,
+   "url": "http://127.0.0.1:54523/",
+   "windowMs": 6491,
+   "draws_rAF_playing_interp": 72,
+   "draws_rAF_active_interp": 72,
+   "drawCountInWindow": 75,
+   "activePaintRate": 1,
+   "rafActiveRate": 0.9863,
+   "rafPlayingFrames": 73,
+   "rafActiveFrames": 72,
+   "raf_totalFrames": 87,
+   "p50": 83.3,
+   "p90": 83.4,
+   "p99": 100,
+   "max": 100,
+   "mean": 83.1,
+   "trueDrawMsPerDraw": 11.17,
+   "trueDrawMsInWindow": 837.7,
+   "legacyRenderMsPerDraw": 11.02,
+   "minimapMsPerDraw": 0.15,
+   "tintMs": 129.3,
+   "loadStart": [
+    4.6,
+    5.55,
+    6.1
+   ],
+   "loadEnd": [
+    5.9,
+    5.81,
+    6.19
+   ],
+   "load1Start": 4.6,
+   "load1End": 5.9,
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "shot": {
+    "sha256": "0dc6d5f6743b02d19b68632aa7816aa8c19ebef6ec34b733fd830da61ae0e1b8",
+    "bytes": 3366629,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/shots/perf/r16c-cand-r4-frame1200.png",
+    "exists": true,
+    "sha256_on_disk": "0dc6d5f6743b02d19b68632aa7816aa8c19ebef6ec34b733fd830da61ae0e1b8"
+   },
+   "inputs_ok": true,
+   "shot_sha256_equals_disk": true,
+   "shot_equals_r14_default_golden": false,
+   "gate_timeout": false,
+   "gate_ok": true,
+   "not_quiet": false,
+   "quiet": true,
+   "kept_in_ITT": true,
+   "outlier_by_magnitude": false,
+   "rel_playingDraws_vs_arm_median_pct": 1.41,
+   "rel_trueDraw_vs_arm_median_pct": -0.09
+  },
+  {
+   "arm": "cand",
+   "block": 5,
+   "label": "r16c-cand-r5",
+   "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/results/perf/r16c-cand-r5.json",
+   "file_exists": true,
+   "file_sha256": "3b6d9b40cbec0b0359bb3cc699e7557c6611a9b0790de52475764101ac40a7ad",
+   "gate": {
+    "wait_started": "2026-12-22T19:29:40+0800",
+    "launch_time": "2026-12-22T19:30:16+0800",
+    "gate_load1": 4.91,
+    "gate_load5": 5.6,
+    "gate_load15": 6.1,
+    "waited_seconds": 36.0,
+    "busy_at_launch": 0.0,
+    "gate_timeout": false,
+    "rc": 0.0,
+    "done_time": "2026-12-22T19:30:28+0800",
+    "done_load1": 5.19,
+    "done_load5": 5.62,
+    "done_load15": 6.1,
+    "gate_row_present": true
+   },
+   "missing": false,
+   "generated_at": "2026-12-22T11:30:16.370Z",
+   "finished_at": "2026-12-22T11:30:28.743Z",
+   "inputs_app_sha256": "6519863fca706dd707ff22c5b68be7ad1f6517e7b5bfd040523adf3f4109a10b",
+   "inputs_query": "",
+   "inputs_frame": 1200,
+   "inputs_playMs": 6000,
+   "inputs_disableGpu": true,
+   "url": "http://127.0.0.1:54605/",
+   "windowMs": 6426,
+   "draws_rAF_playing_interp": 69,
+   "draws_rAF_active_interp": 67,
+   "drawCountInWindow": 74,
+   "activePaintRate": 0.971,
+   "rafActiveRate": 0.9571,
+   "rafPlayingFrames": 70,
+   "rafActiveFrames": 67,
+   "raf_totalFrames": 77,
+   "p50": 83.3,
+   "p90": 83.4,
+   "p99": 100.1,
+   "max": 200,
+   "mean": 84.78,
+   "trueDrawMsPerDraw": 10.91,
+   "trueDrawMsInWindow": 807.2,
+   "legacyRenderMsPerDraw": 10.75,
+   "minimapMsPerDraw": 0.16,
+   "tintMs": 109.1,
+   "loadStart": [
+    4.91,
+    5.6,
+    6.1
+   ],
+   "loadEnd": [
+    5.19,
+    5.62,
+    6.1
+   ],
+   "load1Start": 4.91,
+   "load1End": 5.19,
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "shot": {
+    "sha256": "0dc6d5f6743b02d19b68632aa7816aa8c19ebef6ec34b733fd830da61ae0e1b8",
+    "bytes": 3366629,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/shots/perf/r16c-cand-r5-frame1200.png",
+    "exists": true,
+    "sha256_on_disk": "0dc6d5f6743b02d19b68632aa7816aa8c19ebef6ec34b733fd830da61ae0e1b8"
+   },
+   "inputs_ok": true,
+   "shot_sha256_equals_disk": true,
+   "shot_equals_r14_default_golden": false,
+   "gate_timeout": false,
+   "gate_ok": true,
+   "not_quiet": false,
+   "quiet": true,
+   "kept_in_ITT": true,
+   "outlier_by_magnitude": false,
+   "rel_playingDraws_vs_arm_median_pct": -2.82,
+   "rel_trueDraw_vs_arm_median_pct": -2.42
+  },
+  {
+   "arm": "cand",
+   "block": 6,
+   "label": "r16c-cand-r6",
+   "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/results/perf/r16c-cand-r6.json",
+   "file_exists": true,
+   "file_sha256": "f7193e41974f05d618356d8f03ed65cf8c3399fd1a530c8e54953f79448487f1",
+   "gate": {
+    "wait_started": "2026-12-22T19:31:39+0800",
+    "launch_time": "2026-12-22T19:34:42+0800",
+    "gate_load1": 4.97,
+    "gate_load5": 5.82,
+    "gate_load15": 6.12,
+    "waited_seconds": 183.0,
+    "busy_at_launch": 0.0,
+    "gate_timeout": false,
+    "rc": 0.0,
+    "done_time": "2026-12-22T19:35:02+0800",
+    "done_load1": 7.06,
+    "done_load5": 6.27,
+    "done_load15": 6.28,
+    "gate_row_present": true
+   },
+   "missing": false,
+   "generated_at": "2026-12-22T11:34:42.246Z",
+   "finished_at": "2026-12-22T11:35:02.688Z",
+   "inputs_app_sha256": "6519863fca706dd707ff22c5b68be7ad1f6517e7b5bfd040523adf3f4109a10b",
+   "inputs_query": "",
+   "inputs_frame": 1200,
+   "inputs_playMs": 6000,
+   "inputs_disableGpu": true,
+   "url": "http://127.0.0.1:55001/",
+   "windowMs": 6448,
+   "draws_rAF_playing_interp": 71,
+   "draws_rAF_active_interp": 71,
+   "drawCountInWindow": 75,
+   "activePaintRate": 1,
+   "rafActiveRate": 0.9861,
+   "rafPlayingFrames": 72,
+   "rafActiveFrames": 71,
+   "raf_totalFrames": 82,
+   "p50": 83.3,
+   "p90": 83.4,
+   "p99": 100.1,
+   "max": 100.1,
+   "mean": 83.8,
+   "trueDrawMsPerDraw": 11.28,
+   "trueDrawMsInWindow": 846,
+   "legacyRenderMsPerDraw": 11.05,
+   "minimapMsPerDraw": 0.23,
+   "tintMs": 126.8,
+   "loadStart": [
+    4.97,
+    5.82,
+    6.12
+   ],
+   "loadEnd": [
+    7.06,
+    6.27,
+    6.28
+   ],
+   "load1Start": 4.97,
+   "load1End": 7.06,
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "shot": {
+    "sha256": "0dc6d5f6743b02d19b68632aa7816aa8c19ebef6ec34b733fd830da61ae0e1b8",
+    "bytes": 3366629,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/shots/perf/r16c-cand-r6-frame1200.png",
+    "exists": true,
+    "sha256_on_disk": "0dc6d5f6743b02d19b68632aa7816aa8c19ebef6ec34b733fd830da61ae0e1b8"
+   },
+   "inputs_ok": true,
+   "shot_sha256_equals_disk": true,
+   "shot_equals_r14_default_golden": false,
+   "gate_timeout": false,
+   "gate_ok": true,
+   "not_quiet": true,
+   "quiet": false,
+   "kept_in_ITT": true,
+   "outlier_by_magnitude": false,
+   "rel_playingDraws_vs_arm_median_pct": 0.0,
+   "rel_trueDraw_vs_arm_median_pct": 0.89
+  },
+  {
+   "arm": "cand",
+   "block": 7,
+   "label": "r16c-cand-r7",
+   "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/results/perf/r16c-cand-r7.json",
+   "file_exists": true,
+   "file_sha256": "318032fc003a5f02860b9969341b588273c10cdd900e519102b1023a276f4321",
+   "gate": {
+    "wait_started": "2026-12-22T19:35:18+0800",
+    "launch_time": "2026-12-22T19:38:21+0800",
+    "gate_load1": 4.84,
+    "gate_load5": 5.67,
+    "gate_load15": 6.03,
+    "waited_seconds": 183.0,
+    "busy_at_launch": 0.0,
+    "gate_timeout": false,
+    "rc": 0.0,
+    "done_time": "2026-12-22T19:38:36+0800",
+    "done_load1": 4.93,
+    "done_load5": 5.68,
+    "done_load15": 6.03,
+    "gate_row_present": true
+   },
+   "missing": false,
+   "generated_at": "2026-12-22T11:38:21.386Z",
+   "finished_at": "2026-12-22T11:38:36.964Z",
+   "inputs_app_sha256": "6519863fca706dd707ff22c5b68be7ad1f6517e7b5bfd040523adf3f4109a10b",
+   "inputs_query": "",
+   "inputs_frame": 1200,
+   "inputs_playMs": 6000,
+   "inputs_disableGpu": true,
+   "url": "http://127.0.0.1:55424/",
+   "windowMs": 9336,
+   "draws_rAF_playing_interp": 11,
+   "draws_rAF_active_interp": 11,
+   "drawCountInWindow": 14,
+   "activePaintRate": 1,
+   "rafActiveRate": 0.9167,
+   "rafPlayingFrames": 12,
+   "rafActiveFrames": 11,
+   "raf_totalFrames": 27,
+   "p50": 83.3,
+   "p90": 83.4,
+   "p99": 83.4,
+   "max": 83.4,
+   "mean": 77.27,
+   "trueDrawMsPerDraw": 22.41,
+   "trueDrawMsInWindow": 313.8,
+   "legacyRenderMsPerDraw": 22.26,
+   "minimapMsPerDraw": 0.16,
+   "tintMs": 32.8,
+   "loadStart": [
+    4.84,
+    5.67,
+    6.03
+   ],
+   "loadEnd": [
+    4.93,
+    5.68,
+    6.03
+   ],
+   "load1Start": 4.84,
+   "load1End": 4.93,
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "shot": {
+    "sha256": "0dc6d5f6743b02d19b68632aa7816aa8c19ebef6ec34b733fd830da61ae0e1b8",
+    "bytes": 3366629,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/shots/perf/r16c-cand-r7-frame1200.png",
+    "exists": true,
+    "sha256_on_disk": "0dc6d5f6743b02d19b68632aa7816aa8c19ebef6ec34b733fd830da61ae0e1b8"
+   },
+   "inputs_ok": true,
+   "shot_sha256_equals_disk": true,
+   "shot_equals_r14_default_golden": false,
+   "gate_timeout": false,
+   "gate_ok": true,
+   "not_quiet": false,
+   "quiet": true,
+   "kept_in_ITT": true,
+   "outlier_by_magnitude": true,
+   "rel_playingDraws_vs_arm_median_pct": -84.51,
+   "rel_trueDraw_vs_arm_median_pct": 100.45
+  }
+ ],
+ "rounds_base_ITT": [
+  {
+   "arm": "base",
+   "block": 1,
+   "label": "r16c-base-r1",
+   "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/results/perf/r16c-base-r1.json",
+   "file_exists": true,
+   "file_sha256": "9d796d61f97d2229acc688b349b01fcf6fd519ea97eb84e4f737d022d23f1843",
+   "gate": {
+    "wait_started": "2026-12-22T19:26:16+0800",
+    "launch_time": "2026-12-22T19:26:16+0800",
+    "gate_load1": 3.96,
+    "gate_load5": 6.26,
+    "gate_load15": 6.42,
+    "waited_seconds": 0.0,
+    "busy_at_launch": 0.0,
+    "gate_timeout": false,
+    "rc": 0.0,
+    "done_time": "2026-12-22T19:26:28+0800",
+    "done_load1": 3.51,
+    "done_load5": 6.09,
+    "done_load15": 6.36,
+    "gate_row_present": true
+   },
+   "missing": false,
+   "generated_at": "2026-12-22T11:26:16.564Z",
+   "finished_at": "2026-12-22T11:26:28.920Z",
+   "inputs_app_sha256": "c6b3250278ccae2afc9d4492c81f04f8142cb67ab3bf2a48915c4985aeac723b",
+   "inputs_query": "",
+   "inputs_frame": 1200,
+   "inputs_playMs": 6000,
+   "inputs_disableGpu": true,
+   "url": "http://127.0.0.1:54163/",
+   "windowMs": 6457,
+   "draws_rAF_playing_interp": 43,
+   "draws_rAF_active_interp": 41,
+   "drawCountInWindow": 47,
+   "activePaintRate": 0.9535,
+   "rafActiveRate": 0.9318,
+   "rafPlayingFrames": 44,
+   "rafActiveFrames": 41,
+   "raf_totalFrames": 55,
+   "p50": 83.4,
+   "p90": 100,
+   "p99": 116.8,
+   "max": 199.9,
+   "mean": 89.53,
+   "trueDrawMsPerDraw": 10.65,
+   "trueDrawMsInWindow": 500.6,
+   "legacyRenderMsPerDraw": 10.49,
+   "minimapMsPerDraw": 0.16,
+   "tintMs": 69.6,
+   "loadStart": [
+    3.96,
+    6.26,
+    6.42
+   ],
+   "loadEnd": [
+    3.51,
+    6.09,
+    6.36
+   ],
+   "load1Start": 3.96,
+   "load1End": 3.51,
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "shot": {
+    "sha256": "047d63173954723f6a56094aed3a93fa06454cc2175fd37cfb5e76dfb59f047e",
+    "bytes": 3365347,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/shots/perf/r16c-base-r1-frame1200.png",
+    "exists": true,
+    "sha256_on_disk": "047d63173954723f6a56094aed3a93fa06454cc2175fd37cfb5e76dfb59f047e"
+   },
+   "inputs_ok": true,
+   "shot_sha256_equals_disk": true,
+   "shot_equals_r14_default_golden": true,
+   "gate_timeout": false,
+   "gate_ok": true,
+   "not_quiet": false,
+   "quiet": true,
+   "kept_in_ITT": true,
+   "outlier_by_magnitude": true,
+   "rel_playingDraws_vs_arm_median_pct": -35.82,
+   "rel_trueDraw_vs_arm_median_pct": -3.88
+  },
+  {
+   "arm": "base",
+   "block": 2,
+   "label": "r16c-base-r2",
+   "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/results/perf/r16c-base-r2.json",
+   "file_exists": true,
+   "file_sha256": "2d2098a896718407bb2cb8491c0e107bd06f074047a00f2e2117d9f5778dbc2d",
+   "gate": {
+    "wait_started": "2026-12-22T19:26:36+0800",
+    "launch_time": "2026-12-22T19:26:37+0800",
+    "gate_load1": 3.31,
+    "gate_load5": 6.0,
+    "gate_load15": 6.33,
+    "waited_seconds": 1.0,
+    "busy_at_launch": 0.0,
+    "gate_timeout": false,
+    "rc": 0.0,
+    "done_time": "2026-12-22T19:26:57+0800",
+    "done_load1": 3.19,
+    "done_load5": 5.84,
+    "done_load15": 6.26,
+    "gate_row_present": true
+   },
+   "missing": false,
+   "generated_at": "2026-12-22T11:26:37.096Z",
+   "finished_at": "2026-12-22T11:26:57.445Z",
+   "inputs_app_sha256": "c6b3250278ccae2afc9d4492c81f04f8142cb67ab3bf2a48915c4985aeac723b",
+   "inputs_query": "",
+   "inputs_frame": 1200,
+   "inputs_playMs": 6000,
+   "inputs_disableGpu": true,
+   "url": "http://127.0.0.1:54201/",
+   "windowMs": 6445,
+   "draws_rAF_playing_interp": 67,
+   "draws_rAF_active_interp": 67,
+   "drawCountInWindow": 71,
+   "activePaintRate": 1,
+   "rafActiveRate": 0.9853,
+   "rafPlayingFrames": 68,
+   "rafActiveFrames": 67,
+   "raf_totalFrames": 78,
+   "p50": 83.4,
+   "p90": 100,
+   "p99": 100.1,
+   "max": 100.1,
+   "mean": 88.55,
+   "trueDrawMsPerDraw": 10.92,
+   "trueDrawMsInWindow": 775.3,
+   "legacyRenderMsPerDraw": 10.78,
+   "minimapMsPerDraw": 0.14,
+   "tintMs": 114.9,
+   "loadStart": [
+    3.31,
+    6.0,
+    6.33
+   ],
+   "loadEnd": [
+    3.19,
+    5.84,
+    6.26
+   ],
+   "load1Start": 3.31,
+   "load1End": 3.19,
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "shot": {
+    "sha256": "047d63173954723f6a56094aed3a93fa06454cc2175fd37cfb5e76dfb59f047e",
+    "bytes": 3365347,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/shots/perf/r16c-base-r2-frame1200.png",
+    "exists": true,
+    "sha256_on_disk": "047d63173954723f6a56094aed3a93fa06454cc2175fd37cfb5e76dfb59f047e"
+   },
+   "inputs_ok": true,
+   "shot_sha256_equals_disk": true,
+   "shot_equals_r14_default_golden": true,
+   "gate_timeout": false,
+   "gate_ok": true,
+   "not_quiet": false,
+   "quiet": true,
+   "kept_in_ITT": true,
+   "outlier_by_magnitude": false,
+   "rel_playingDraws_vs_arm_median_pct": 0.0,
+   "rel_trueDraw_vs_arm_median_pct": -1.44
+  },
+  {
+   "arm": "base",
+   "block": 3,
+   "label": "r16c-base-r3",
+   "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/results/perf/r16c-base-r3.json",
+   "file_exists": true,
+   "file_sha256": "263fe080f7fba7ef5ce9c35a46816b0d8c6baf5281d2bbaf6b98d869a2b3aeda",
+   "gate": {
+    "wait_started": "2026-12-22T19:28:14+0800",
+    "launch_time": "2026-12-22T19:28:14+0800",
+    "gate_load1": 2.69,
+    "gate_load5": 5.37,
+    "gate_load15": 6.07,
+    "waited_seconds": 0.0,
+    "busy_at_launch": 0.0,
+    "gate_timeout": false,
+    "rc": 0.0,
+    "done_time": "2026-12-22T19:28:35+0800",
+    "done_load1": 2.9,
+    "done_load5": 5.32,
+    "done_load15": 6.04,
+    "gate_row_present": true
+   },
+   "missing": false,
+   "generated_at": "2026-12-22T11:28:14.763Z",
+   "finished_at": "2026-12-22T11:28:35.082Z",
+   "inputs_app_sha256": "c6b3250278ccae2afc9d4492c81f04f8142cb67ab3bf2a48915c4985aeac723b",
+   "inputs_query": "",
+   "inputs_frame": 1200,
+   "inputs_playMs": 6000,
+   "inputs_disableGpu": true,
+   "url": "http://127.0.0.1:54398/",
+   "windowMs": 6424,
+   "draws_rAF_playing_interp": 67,
+   "draws_rAF_active_interp": 67,
+   "drawCountInWindow": 71,
+   "activePaintRate": 1,
+   "rafActiveRate": 0.9853,
+   "rafPlayingFrames": 68,
+   "rafActiveFrames": 67,
+   "raf_totalFrames": 78,
+   "p50": 83.4,
+   "p90": 100,
+   "p99": 100.1,
+   "max": 100.1,
+   "mean": 88.3,
+   "trueDrawMsPerDraw": 10.88,
+   "trueDrawMsInWindow": 772.3,
+   "legacyRenderMsPerDraw": 10.74,
+   "minimapMsPerDraw": 0.14,
+   "tintMs": 106.9,
+   "loadStart": [
+    2.69,
+    5.37,
+    6.07
+   ],
+   "loadEnd": [
+    2.9,
+    5.32,
+    6.04
+   ],
+   "load1Start": 2.69,
+   "load1End": 2.9,
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "shot": {
+    "sha256": "047d63173954723f6a56094aed3a93fa06454cc2175fd37cfb5e76dfb59f047e",
+    "bytes": 3365347,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/shots/perf/r16c-base-r3-frame1200.png",
+    "exists": true,
+    "sha256_on_disk": "047d63173954723f6a56094aed3a93fa06454cc2175fd37cfb5e76dfb59f047e"
+   },
+   "inputs_ok": true,
+   "shot_sha256_equals_disk": true,
+   "shot_equals_r14_default_golden": true,
+   "gate_timeout": false,
+   "gate_ok": true,
+   "not_quiet": false,
+   "quiet": true,
+   "kept_in_ITT": true,
+   "outlier_by_magnitude": false,
+   "rel_playingDraws_vs_arm_median_pct": 0.0,
+   "rel_trueDraw_vs_arm_median_pct": -1.81
+  },
+  {
+   "arm": "base",
+   "block": 4,
+   "label": "r16c-base-r4",
+   "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/results/perf/r16c-base-r4.json",
+   "file_exists": true,
+   "file_sha256": "7a471a9d76380fe5192ee6be5f33435935a67e3181478957bb293ad44ee57002",
+   "gate": {
+    "wait_started": "2026-12-22T19:28:50+0800",
+    "launch_time": "2026-12-22T19:28:51+0800",
+    "gate_load1": 3.34,
+    "gate_load5": 5.34,
+    "gate_load15": 6.04,
+    "waited_seconds": 1.0,
+    "busy_at_launch": 0.0,
+    "gate_timeout": false,
+    "rc": 0.0,
+    "done_time": "2026-12-22T19:29:06+0800",
+    "done_load1": 4.82,
+    "done_load5": 5.61,
+    "done_load15": 6.13,
+    "gate_row_present": true
+   },
+   "missing": false,
+   "generated_at": "2026-12-22T11:28:51.088Z",
+   "finished_at": "2026-12-22T11:29:06.570Z",
+   "inputs_app_sha256": "c6b3250278ccae2afc9d4492c81f04f8142cb67ab3bf2a48915c4985aeac723b",
+   "inputs_query": "",
+   "inputs_frame": 1200,
+   "inputs_playMs": 6000,
+   "inputs_disableGpu": true,
+   "url": "http://127.0.0.1:54470/",
+   "windowMs": 9639,
+   "draws_rAF_playing_interp": 14,
+   "draws_rAF_active_interp": 14,
+   "drawCountInWindow": 18,
+   "activePaintRate": 1,
+   "rafActiveRate": 0.9333,
+   "rafPlayingFrames": 15,
+   "rafActiveFrames": 14,
+   "raf_totalFrames": 24,
+   "p50": 83.3,
+   "p90": 100,
+   "p99": 100,
+   "max": 100,
+   "mean": 84.52,
+   "trueDrawMsPerDraw": 12.72,
+   "trueDrawMsInWindow": 229,
+   "legacyRenderMsPerDraw": 12.56,
+   "minimapMsPerDraw": 0.16,
+   "tintMs": 45.6,
+   "loadStart": [
+    3.34,
+    5.34,
+    6.04
+   ],
+   "loadEnd": [
+    4.82,
+    5.61,
+    6.13
+   ],
+   "load1Start": 3.34,
+   "load1End": 4.82,
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "shot": {
+    "sha256": "047d63173954723f6a56094aed3a93fa06454cc2175fd37cfb5e76dfb59f047e",
+    "bytes": 3365347,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/shots/perf/r16c-base-r4-frame1200.png",
+    "exists": true,
+    "sha256_on_disk": "047d63173954723f6a56094aed3a93fa06454cc2175fd37cfb5e76dfb59f047e"
+   },
+   "inputs_ok": true,
+   "shot_sha256_equals_disk": true,
+   "shot_equals_r14_default_golden": true,
+   "gate_timeout": false,
+   "gate_ok": true,
+   "not_quiet": false,
+   "quiet": true,
+   "kept_in_ITT": true,
+   "outlier_by_magnitude": true,
+   "rel_playingDraws_vs_arm_median_pct": -79.1,
+   "rel_trueDraw_vs_arm_median_pct": 14.8
+  },
+  {
+   "arm": "base",
+   "block": 5,
+   "label": "r16c-base-r5",
+   "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/results/perf/r16c-base-r5.json",
+   "file_exists": true,
+   "file_sha256": "748eb79a24397576573a1b7df04aac4b23056928522c5b557fdeb24d82e2f069",
+   "gate": {
+    "wait_started": "2026-12-22T19:30:36+0800",
+    "launch_time": "2026-12-22T19:30:36+0800",
+    "gate_load1": 4.85,
+    "gate_load5": 5.53,
+    "gate_load15": 6.06,
+    "waited_seconds": 0.0,
+    "busy_at_launch": 0.0,
+    "gate_timeout": false,
+    "rc": 0.0,
+    "done_time": "2026-12-22T19:30:57+0800",
+    "done_load1": 4.35,
+    "done_load5": 5.4,
+    "done_load15": 6.01,
+    "gate_row_present": true
+   },
+   "missing": false,
+   "generated_at": "2026-12-22T11:30:36.927Z",
+   "finished_at": "2026-12-22T11:30:57.060Z",
+   "inputs_app_sha256": "c6b3250278ccae2afc9d4492c81f04f8142cb67ab3bf2a48915c4985aeac723b",
+   "inputs_query": "",
+   "inputs_frame": 1200,
+   "inputs_playMs": 6000,
+   "inputs_disableGpu": true,
+   "url": "http://127.0.0.1:54648/",
+   "windowMs": 6450,
+   "draws_rAF_playing_interp": 67,
+   "draws_rAF_active_interp": 67,
+   "drawCountInWindow": 71,
+   "activePaintRate": 1,
+   "rafActiveRate": 0.9853,
+   "rafPlayingFrames": 68,
+   "rafActiveFrames": 67,
+   "raf_totalFrames": 77,
+   "p50": 83.4,
+   "p90": 100,
+   "p99": 100.1,
+   "max": 100.1,
+   "mean": 88.55,
+   "trueDrawMsPerDraw": 11.1,
+   "trueDrawMsInWindow": 788.1,
+   "legacyRenderMsPerDraw": 10.87,
+   "minimapMsPerDraw": 0.23,
+   "tintMs": 116.5,
+   "loadStart": [
+    4.85,
+    5.53,
+    6.06
+   ],
+   "loadEnd": [
+    4.35,
+    5.4,
+    6.01
+   ],
+   "load1Start": 4.85,
+   "load1End": 4.35,
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "shot": {
+    "sha256": "047d63173954723f6a56094aed3a93fa06454cc2175fd37cfb5e76dfb59f047e",
+    "bytes": 3365347,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/shots/perf/r16c-base-r5-frame1200.png",
+    "exists": true,
+    "sha256_on_disk": "047d63173954723f6a56094aed3a93fa06454cc2175fd37cfb5e76dfb59f047e"
+   },
+   "inputs_ok": true,
+   "shot_sha256_equals_disk": true,
+   "shot_equals_r14_default_golden": true,
+   "gate_timeout": false,
+   "gate_ok": true,
+   "not_quiet": false,
+   "quiet": true,
+   "kept_in_ITT": true,
+   "outlier_by_magnitude": false,
+   "rel_playingDraws_vs_arm_median_pct": 0.0,
+   "rel_trueDraw_vs_arm_median_pct": 0.18
+  },
+  {
+   "arm": "base",
+   "block": 6,
+   "label": "r16c-base-r6",
+   "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/results/perf/r16c-base-r6.json",
+   "file_exists": true,
+   "file_sha256": "581e233bb91e2d8fa2c42994e32d7fcbe5ac4f515b040e1a3e3a28ba5fab3beb",
+   "gate": {
+    "wait_started": "2026-12-22T19:31:10+0800",
+    "launch_time": "2026-12-22T19:31:10+0800",
+    "gate_load1": 4.57,
+    "gate_load5": 5.42,
+    "gate_load15": 6.01,
+    "waited_seconds": 0.0,
+    "busy_at_launch": 0.0,
+    "gate_timeout": false,
+    "rc": 0.0,
+    "done_time": "2026-12-22T19:31:23+0800",
+    "done_load1": 4.82,
+    "done_load5": 5.44,
+    "done_load15": 6.0,
+    "gate_row_present": true
+   },
+   "missing": false,
+   "generated_at": "2026-12-22T11:31:10.680Z",
+   "finished_at": "2026-12-22T11:31:23.464Z",
+   "inputs_app_sha256": "c6b3250278ccae2afc9d4492c81f04f8142cb67ab3bf2a48915c4985aeac723b",
+   "inputs_query": "",
+   "inputs_frame": 1200,
+   "inputs_playMs": 6000,
+   "inputs_disableGpu": true,
+   "url": "http://127.0.0.1:54712/",
+   "windowMs": 6450,
+   "draws_rAF_playing_interp": 67,
+   "draws_rAF_active_interp": 67,
+   "drawCountInWindow": 71,
+   "activePaintRate": 1,
+   "rafActiveRate": 0.9853,
+   "rafPlayingFrames": 68,
+   "rafActiveFrames": 67,
+   "raf_totalFrames": 78,
+   "p50": 83.4,
+   "p90": 100,
+   "p99": 100.1,
+   "max": 100.1,
+   "mean": 88.8,
+   "trueDrawMsPerDraw": 11.08,
+   "trueDrawMsInWindow": 786.7,
+   "legacyRenderMsPerDraw": 10.86,
+   "minimapMsPerDraw": 0.22,
+   "tintMs": 110.1,
+   "loadStart": [
+    4.57,
+    5.42,
+    6.01
+   ],
+   "loadEnd": [
+    4.82,
+    5.44,
+    6.0
+   ],
+   "load1Start": 4.57,
+   "load1End": 4.82,
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "shot": {
+    "sha256": "047d63173954723f6a56094aed3a93fa06454cc2175fd37cfb5e76dfb59f047e",
+    "bytes": 3365347,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/shots/perf/r16c-base-r6-frame1200.png",
+    "exists": true,
+    "sha256_on_disk": "047d63173954723f6a56094aed3a93fa06454cc2175fd37cfb5e76dfb59f047e"
+   },
+   "inputs_ok": true,
+   "shot_sha256_equals_disk": true,
+   "shot_equals_r14_default_golden": true,
+   "gate_timeout": false,
+   "gate_ok": true,
+   "not_quiet": false,
+   "quiet": true,
+   "kept_in_ITT": true,
+   "outlier_by_magnitude": false,
+   "rel_playingDraws_vs_arm_median_pct": 0.0,
+   "rel_trueDraw_vs_arm_median_pct": 0.0
+  },
+  {
+   "arm": "base",
+   "block": 7,
+   "label": "r16c-base-r7",
+   "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/results/perf/r16c-base-r7.json",
+   "file_exists": true,
+   "file_sha256": "c79098e82646601f9e5dd24a7b67b0611e93a892140c5c5399e2930a1f996572",
+   "gate": {
+    "wait_started": "2026-12-22T19:38:45+0800",
+    "launch_time": "2026-12-22T19:39:26+0800",
+    "gate_load1": 4.97,
+    "gate_load5": 5.68,
+    "gate_load15": 6.02,
+    "waited_seconds": 41.0,
+    "busy_at_launch": 0.0,
+    "gate_timeout": false,
+    "rc": 0.0,
+    "done_time": "2026-12-22T19:39:40+0800",
+    "done_load1": 8.05,
+    "done_load5": 6.32,
+    "done_load15": 6.24,
+    "gate_row_present": true
+   },
+   "missing": false,
+   "generated_at": "2026-12-22T11:39:26.299Z",
+   "finished_at": "2026-12-22T11:39:40.464Z",
+   "inputs_app_sha256": "c6b3250278ccae2afc9d4492c81f04f8142cb67ab3bf2a48915c4985aeac723b",
+   "inputs_query": "",
+   "inputs_frame": 1200,
+   "inputs_playMs": 6000,
+   "inputs_disableGpu": true,
+   "url": "http://127.0.0.1:55568/",
+   "windowMs": 6499,
+   "draws_rAF_playing_interp": 67,
+   "draws_rAF_active_interp": 67,
+   "drawCountInWindow": 70,
+   "activePaintRate": 1,
+   "rafActiveRate": 0.9853,
+   "rafPlayingFrames": 68,
+   "rafActiveFrames": 67,
+   "raf_totalFrames": 81,
+   "p50": 83.4,
+   "p90": 100,
+   "p99": 100.1,
+   "max": 100.1,
+   "mean": 89.3,
+   "trueDrawMsPerDraw": 11.11,
+   "trueDrawMsInWindow": 777.9,
+   "legacyRenderMsPerDraw": 10.96,
+   "minimapMsPerDraw": 0.16,
+   "tintMs": 108.9,
+   "loadStart": [
+    4.97,
+    5.68,
+    6.02
+   ],
+   "loadEnd": [
+    8.05,
+    6.32,
+    6.24
+   ],
+   "load1Start": 4.97,
+   "load1End": 8.05,
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "shot": {
+    "sha256": "047d63173954723f6a56094aed3a93fa06454cc2175fd37cfb5e76dfb59f047e",
+    "bytes": 3365347,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/shots/perf/r16c-base-r7-frame1200.png",
+    "exists": true,
+    "sha256_on_disk": "047d63173954723f6a56094aed3a93fa06454cc2175fd37cfb5e76dfb59f047e"
+   },
+   "inputs_ok": true,
+   "shot_sha256_equals_disk": true,
+   "shot_equals_r14_default_golden": true,
+   "gate_timeout": false,
+   "gate_ok": true,
+   "not_quiet": true,
+   "quiet": false,
+   "kept_in_ITT": true,
+   "outlier_by_magnitude": false,
+   "rel_playingDraws_vs_arm_median_pct": 0.0,
+   "rel_trueDraw_vs_arm_median_pct": 0.27
+  }
+ ],
+ "cand_all_n_ITT": {
+  "n": 7,
+  "labels": [
+   "r16c-cand-r1",
+   "r16c-cand-r2",
+   "r16c-cand-r3",
+   "r16c-cand-r4",
+   "r16c-cand-r5",
+   "r16c-cand-r6",
+   "r16c-cand-r7"
+  ],
+  "drawCountInWindow": {
+   "median": 75,
+   "min": 14,
+   "max": 76,
+   "values_in_label_order": [
+    76,
+    75,
+    37,
+    75,
+    74,
+    75,
+    14
+   ]
+  },
+  "draws_rAF_playing_interp": {
+   "median": 71,
+   "min": 11,
+   "max": 73,
+   "values_in_label_order": [
+    73,
+    71,
+    34,
+    72,
+    69,
+    71,
+    11
+   ]
+  },
+  "draws_rAF_active_interp": {
+   "median": 71,
+   "min": 11,
+   "max": 73,
+   "values_in_label_order": [
+    73,
+    71,
+    34,
+    72,
+    67,
+    71,
+    11
+   ]
+  },
+  "activePaintRate": {
+   "median": 1,
+   "min": 0.971,
+   "max": 1,
+   "values_in_label_order": [
+    1,
+    1,
+    1,
+    1,
+    0.971,
+    1,
+    1
+   ]
+  },
+  "rafActiveRate": {
+   "median": 0.9861,
+   "min": 0.9167,
+   "max": 0.9865,
+   "values_in_label_order": [
+    0.9865,
+    0.9861,
+    0.9714,
+    0.9863,
+    0.9571,
+    0.9861,
+    0.9167
+   ]
+  },
+  "rafPlayingFrames": {
+   "median": 72,
+   "min": 12,
+   "max": 74,
+   "values_in_label_order": [
+    74,
+    72,
+    35,
+    73,
+    70,
+    72,
+    12
+   ]
+  },
+  "p50": {
+   "median": 83.3,
+   "min": 83.3,
+   "max": 83.3,
+   "values_in_label_order": [
+    83.3,
+    83.3,
+    83.3,
+    83.3,
+    83.3,
+    83.3,
+    83.3
+   ]
+  },
+  "p90": {
+   "median": 83.4,
+   "min": 83.4,
+   "max": 100,
+   "values_in_label_order": [
+    83.4,
+    100,
+    83.4,
+    83.4,
+    83.4,
+    83.4,
+    83.4
+   ]
+  },
+  "p99": {
+   "median": 100,
+   "min": 83.4,
+   "max": 100.1,
+   "values_in_label_order": [
+    100,
+    100,
+    100,
+    100,
+    100.1,
+    100.1,
+    83.4
+   ]
+  },
+  "max": {
+   "median": 100.1,
+   "min": 83.4,
+   "max": 200,
+   "values_in_label_order": [
+    100,
+    100.1,
+    100.1,
+    100,
+    200,
+    100.1,
+    83.4
+   ]
+  },
+  "mean": {
+   "median": 83.09,
+   "min": 77.27,
+   "max": 84.78,
+   "values_in_label_order": [
+    81.73,
+    83.09,
+    82.35,
+    83.1,
+    84.78,
+    83.8,
+    77.27
+   ]
+  },
+  "trueDrawMsPerDraw": {
+   "median": 11.18,
+   "min": 10.73,
+   "max": 22.41,
+   "values_in_label_order": [
+    10.73,
+    11.18,
+    11.67,
+    11.17,
+    10.91,
+    11.28,
+    22.41
+   ]
+  },
+  "legacyRenderMsPerDraw": {
+   "median": 11.02,
+   "min": 10.58,
+   "max": 22.26,
+   "values_in_label_order": [
+    10.58,
+    11,
+    11.53,
+    11.02,
+    10.75,
+    11.05,
+    22.26
+   ]
+  },
+  "minimapMsPerDraw": {
+   "median": 0.16,
+   "min": 0.14,
+   "max": 0.23,
+   "values_in_label_order": [
+    0.16,
+    0.18,
+    0.14,
+    0.15,
+    0.16,
+    0.23,
+    0.16
+   ]
+  },
+  "windowMs": {
+   "median": 6483,
+   "min": 6415,
+   "max": 11285,
+   "values_in_label_order": [
+    6483,
+    6415,
+    11285,
+    6491,
+    6426,
+    6448,
+    9336
+   ]
+  },
+  "tintMs": {
+   "median": 118.9,
+   "min": 32.8,
+   "max": 129.3,
+   "values_in_label_order": [
+    118.9,
+    128.4,
+    69.9,
+    129.3,
+    109.1,
+    126.8,
+    32.8
+   ]
+  },
+  "load1Start": {
+   "median": 4.6,
+   "min": 3.0,
+   "max": 4.97,
+   "values_in_label_order": [
+    4.38,
+    3.89,
+    3.0,
+    4.6,
+    4.91,
+    4.97,
+    4.84
+   ]
+  },
+  "load1End": {
+   "median": 4.93,
+   "min": 3.0,
+   "max": 7.06,
+   "values_in_label_order": [
+    4.4,
+    3.27,
+    3.0,
+    5.9,
+    5.19,
+    7.06,
+    4.93
+   ]
+  },
+  "total_consoleErrors": 0,
+  "fatal_count": 0,
+  "missing_count": 0,
+  "shot_sha_values": [
+   "0dc6d5f6743b02d19b68632aa7816aa8c19ebef6ec34b733fd830da61ae0e1b8"
+  ],
+  "inputs_ok_count": 7,
+  "quiet_count": 6,
+  "not_quiet_labels": [
+   "r16c-cand-r6"
+  ]
+ },
+ "base_all_n_ITT": {
+  "n": 7,
+  "labels": [
+   "r16c-base-r1",
+   "r16c-base-r2",
+   "r16c-base-r3",
+   "r16c-base-r4",
+   "r16c-base-r5",
+   "r16c-base-r6",
+   "r16c-base-r7"
+  ],
+  "drawCountInWindow": {
+   "median": 71,
+   "min": 18,
+   "max": 71,
+   "values_in_label_order": [
+    47,
+    71,
+    71,
+    18,
+    71,
+    71,
+    70
+   ]
+  },
+  "draws_rAF_playing_interp": {
+   "median": 67,
+   "min": 14,
+   "max": 67,
+   "values_in_label_order": [
+    43,
+    67,
+    67,
+    14,
+    67,
+    67,
+    67
+   ]
+  },
+  "draws_rAF_active_interp": {
+   "median": 67,
+   "min": 14,
+   "max": 67,
+   "values_in_label_order": [
+    41,
+    67,
+    67,
+    14,
+    67,
+    67,
+    67
+   ]
+  },
+  "activePaintRate": {
+   "median": 1,
+   "min": 0.9535,
+   "max": 1,
+   "values_in_label_order": [
+    0.9535,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "rafActiveRate": {
+   "median": 0.9853,
+   "min": 0.9318,
+   "max": 0.9853,
+   "values_in_label_order": [
+    0.9318,
+    0.9853,
+    0.9853,
+    0.9333,
+    0.9853,
+    0.9853,
+    0.9853
+   ]
+  },
+  "rafPlayingFrames": {
+   "median": 68,
+   "min": 15,
+   "max": 68,
+   "values_in_label_order": [
+    44,
+    68,
+    68,
+    15,
+    68,
+    68,
+    68
+   ]
+  },
+  "p50": {
+   "median": 83.4,
+   "min": 83.3,
+   "max": 83.4,
+   "values_in_label_order": [
+    83.4,
+    83.4,
+    83.4,
+    83.3,
+    83.4,
+    83.4,
+    83.4
+   ]
+  },
+  "p90": {
+   "median": 100,
+   "min": 100,
+   "max": 100,
+   "values_in_label_order": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+   ]
+  },
+  "p99": {
+   "median": 100.1,
+   "min": 100,
+   "max": 116.8,
+   "values_in_label_order": [
+    116.8,
+    100.1,
+    100.1,
+    100,
+    100.1,
+    100.1,
+    100.1
+   ]
+  },
+  "max": {
+   "median": 100.1,
+   "min": 100,
+   "max": 199.9,
+   "values_in_label_order": [
+    199.9,
+    100.1,
+    100.1,
+    100,
+    100.1,
+    100.1,
+    100.1
+   ]
+  },
+  "mean": {
+   "median": 88.55,
+   "min": 84.52,
+   "max": 89.53,
+   "values_in_label_order": [
+    89.53,
+    88.55,
+    88.3,
+    84.52,
+    88.55,
+    88.8,
+    89.3
+   ]
+  },
+  "trueDrawMsPerDraw": {
+   "median": 11.08,
+   "min": 10.65,
+   "max": 12.72,
+   "values_in_label_order": [
+    10.65,
+    10.92,
+    10.88,
+    12.72,
+    11.1,
+    11.08,
+    11.11
+   ]
+  },
+  "legacyRenderMsPerDraw": {
+   "median": 10.86,
+   "min": 10.49,
+   "max": 12.56,
+   "values_in_label_order": [
+    10.49,
+    10.78,
+    10.74,
+    12.56,
+    10.87,
+    10.86,
+    10.96
+   ]
+  },
+  "minimapMsPerDraw": {
+   "median": 0.16,
+   "min": 0.14,
+   "max": 0.23,
+   "values_in_label_order": [
+    0.16,
+    0.14,
+    0.14,
+    0.16,
+    0.23,
+    0.22,
+    0.16
+   ]
+  },
+  "windowMs": {
+   "median": 6450,
+   "min": 6424,
+   "max": 9639,
+   "values_in_label_order": [
+    6457,
+    6445,
+    6424,
+    9639,
+    6450,
+    6450,
+    6499
+   ]
+  },
+  "tintMs": {
+   "median": 108.9,
+   "min": 45.6,
+   "max": 116.5,
+   "values_in_label_order": [
+    69.6,
+    114.9,
+    106.9,
+    45.6,
+    116.5,
+    110.1,
+    108.9
+   ]
+  },
+  "load1Start": {
+   "median": 3.96,
+   "min": 2.69,
+   "max": 4.97,
+   "values_in_label_order": [
+    3.96,
+    3.31,
+    2.69,
+    3.34,
+    4.85,
+    4.57,
+    4.97
+   ]
+  },
+  "load1End": {
+   "median": 4.35,
+   "min": 2.9,
+   "max": 8.05,
+   "values_in_label_order": [
+    3.51,
+    3.19,
+    2.9,
+    4.82,
+    4.35,
+    4.82,
+    8.05
+   ]
+  },
+  "total_consoleErrors": 0,
+  "fatal_count": 0,
+  "missing_count": 0,
+  "shot_sha_values": [
+   "047d63173954723f6a56094aed3a93fa06454cc2175fd37cfb5e76dfb59f047e"
+  ],
+  "inputs_ok_count": 7,
+  "quiet_count": 6,
+  "not_quiet_labels": [
+   "r16c-base-r7"
+  ]
+ },
+ "cand_quiet_count": 6,
+ "cand_all_quiet": false,
+ "cand_gate_ok_count": 7,
+ "cand_gate_timeout_count": 0,
+ "base_quiet_count": 6,
+ "base_all_quiet": false,
+ "outliers": [
+  {
+   "arm": "cand",
+   "label": "r16c-cand-r1",
+   "is_outlier_by_magnitude": false,
+   "playingDraws_rel_pct": 2.82,
+   "trueDraw_rel_pct": -4.03,
+   "kept_in_ITT": true
+  },
+  {
+   "arm": "cand",
+   "label": "r16c-cand-r2",
+   "is_outlier_by_magnitude": false,
+   "playingDraws_rel_pct": 0.0,
+   "trueDraw_rel_pct": 0.0,
+   "kept_in_ITT": true
+  },
+  {
+   "arm": "cand",
+   "label": "r16c-cand-r3",
+   "is_outlier_by_magnitude": true,
+   "playingDraws_rel_pct": -52.11,
+   "trueDraw_rel_pct": 4.38,
+   "kept_in_ITT": true
+  },
+  {
+   "arm": "cand",
+   "label": "r16c-cand-r4",
+   "is_outlier_by_magnitude": false,
+   "playingDraws_rel_pct": 1.41,
+   "trueDraw_rel_pct": -0.09,
+   "kept_in_ITT": true
+  },
+  {
+   "arm": "cand",
+   "label": "r16c-cand-r5",
+   "is_outlier_by_magnitude": false,
+   "playingDraws_rel_pct": -2.82,
+   "trueDraw_rel_pct": -2.42,
+   "kept_in_ITT": true
+  },
+  {
+   "arm": "cand",
+   "label": "r16c-cand-r6",
+   "is_outlier_by_magnitude": false,
+   "playingDraws_rel_pct": 0.0,
+   "trueDraw_rel_pct": 0.89,
+   "kept_in_ITT": true
+  },
+  {
+   "arm": "cand",
+   "label": "r16c-cand-r7",
+   "is_outlier_by_magnitude": true,
+   "playingDraws_rel_pct": -84.51,
+   "trueDraw_rel_pct": 100.45,
+   "kept_in_ITT": true
+  },
+  {
+   "arm": "base",
+   "label": "r16c-base-r1",
+   "is_outlier_by_magnitude": true,
+   "playingDraws_rel_pct": -35.82,
+   "trueDraw_rel_pct": -3.88,
+   "kept_in_ITT": true
+  },
+  {
+   "arm": "base",
+   "label": "r16c-base-r2",
+   "is_outlier_by_magnitude": false,
+   "playingDraws_rel_pct": 0.0,
+   "trueDraw_rel_pct": -1.44,
+   "kept_in_ITT": true
+  },
+  {
+   "arm": "base",
+   "label": "r16c-base-r3",
+   "is_outlier_by_magnitude": false,
+   "playingDraws_rel_pct": 0.0,
+   "trueDraw_rel_pct": -1.81,
+   "kept_in_ITT": true
+  },
+  {
+   "arm": "base",
+   "label": "r16c-base-r4",
+   "is_outlier_by_magnitude": true,
+   "playingDraws_rel_pct": -79.1,
+   "trueDraw_rel_pct": 14.8,
+   "kept_in_ITT": true
+  },
+  {
+   "arm": "base",
+   "label": "r16c-base-r5",
+   "is_outlier_by_magnitude": false,
+   "playingDraws_rel_pct": 0.0,
+   "trueDraw_rel_pct": 0.18,
+   "kept_in_ITT": true
+  },
+  {
+   "arm": "base",
+   "label": "r16c-base-r6",
+   "is_outlier_by_magnitude": false,
+   "playingDraws_rel_pct": 0.0,
+   "trueDraw_rel_pct": 0.0,
+   "kept_in_ITT": true
+  },
+  {
+   "arm": "base",
+   "label": "r16c-base-r7",
+   "is_outlier_by_magnitude": false,
+   "playingDraws_rel_pct": 0.0,
+   "trueDraw_rel_pct": 0.27,
+   "kept_in_ITT": true
+  }
+ ],
+ "prereg_criteria_eval_candidate_ITT": [
+  {
+   "id": "C1",
+   "rule": "7/7 rounds present, consoleErrors empty, fatal null",
+   "actual": "n=7 missing=0 consoleErrors=0 fatal=0",
+   "pass": true
+  },
+  {
+   "id": "C2",
+   "rule": "7/7 shot PNG 1920x1080 non-empty and on-disk sha matches JSON; one unique sha across all 7",
+   "actual": "1 unique sha: ['0dc6d5f6743b02d19b68632aa7816aa8c19ebef6ec34b733fd830da61ae0e1b8']; file_ok=True",
+   "pass": true
+  },
+  {
+   "id": "C3",
+   "rule": "7/7 inputs: app 6519863f…, query \"\", frame 1200, playMs 6000, disableGpu true",
+   "actual": "7/7",
+   "pass": true
+  },
+  {
+   "id": "C4",
+   "rule": "median playingDraws >= 65",
+   "actual": 71,
+   "pass": true
+  },
+  {
+   "id": "C5",
+   "rule": "median raf p50 <= 83.5 ms",
+   "actual": 83.3,
+   "pass": true
+  },
+  {
+   "id": "C6",
+   "rule": "median raf p90 <= 100.2 ms",
+   "actual": 83.4,
+   "pass": true
+  },
+  {
+   "id": "C7",
+   "rule": "median activePaintRate >= 0.999",
+   "actual": 1,
+   "pass": true
+  },
+  {
+   "id": "C8",
+   "rule": "median rafActiveRate >= 0.98",
+   "actual": 0.9861,
+   "pass": true
+  },
+  {
+   "id": "C9",
+   "rule": "median trueDraw within [10.27, 11.35] ms (R10 10.81 ±5%; >11.35 = perf regression)",
+   "actual": 11.18,
+   "pass": true
+  },
+  {
+   "id": "C10",
+   "rule": "(informational, not a gate) shot differs from R14 HUD-NEXT baseline golden 047d6317…",
+   "actual": "equals_r14_default_golden=False",
+   "pass": true,
+   "informational": true
+  }
+ ],
+ "cand_criteria_passed_ITT": 9,
+ "cand_criteria_total_gates": 9,
+ "cand_itt_all_gates_pass": true,
+ "cand_itt_verdict": "MET all 9/9 gates",
+ "prereg_criteria_eval_baseline_ITT_diagnostic": [
+  {
+   "id": "C1",
+   "rule": "7/7 rounds present, consoleErrors empty, fatal null",
+   "actual": "n=7 missing=0 consoleErrors=0 fatal=0",
+   "pass": true
+  },
+  {
+   "id": "C2",
+   "rule": "7/7 shot PNG 1920x1080 non-empty and on-disk sha matches JSON; one unique sha across all 7",
+   "actual": "1 unique sha: ['047d63173954723f6a56094aed3a93fa06454cc2175fd37cfb5e76dfb59f047e']; file_ok=True",
+   "pass": true
+  },
+  {
+   "id": "C3",
+   "rule": "7/7 inputs: app c6b32502…, query \"\", frame 1200, playMs 6000, disableGpu true",
+   "actual": "7/7",
+   "pass": true
+  },
+  {
+   "id": "C4",
+   "rule": "median playingDraws >= 65",
+   "actual": 67,
+   "pass": true
+  },
+  {
+   "id": "C5",
+   "rule": "median raf p50 <= 83.5 ms",
+   "actual": 83.4,
+   "pass": true
+  },
+  {
+   "id": "C6",
+   "rule": "median raf p90 <= 100.2 ms",
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "id": "C7",
+   "rule": "median activePaintRate >= 0.999",
+   "actual": 1,
+   "pass": true
+  },
+  {
+   "id": "C8",
+   "rule": "median rafActiveRate >= 0.98",
+   "actual": 0.9853,
+   "pass": true
+  },
+  {
+   "id": "C9",
+   "rule": "median trueDraw within [10.27, 11.35] ms (R10 10.81 ±5%; >11.35 = perf regression)",
+   "actual": 11.08,
+   "pass": true
+  },
+  {
+   "id": "C10",
+   "rule": "(informational, not a gate) shot differs from R14 HUD-NEXT baseline golden 047d6317…",
+   "actual": "equals_r14_default_golden=True",
+   "pass": false,
+   "informational": true
+  }
+ ],
+ "baseline_itt_verdict": "MET all 9/9 gates",
+ "quiet_subset_diagnostic": {
+  "cand": {
+   "quiet_n": 6,
+   "quiet_labels": [
+    "r16c-cand-r1",
+    "r16c-cand-r2",
+    "r16c-cand-r3",
+    "r16c-cand-r4",
+    "r16c-cand-r5",
+    "r16c-cand-r7"
+   ],
+   "quiet_stats": {
+    "n": 6,
+    "labels": [
+     "r16c-cand-r1",
+     "r16c-cand-r2",
+     "r16c-cand-r3",
+     "r16c-cand-r4",
+     "r16c-cand-r5",
+     "r16c-cand-r7"
+    ],
+    "drawCountInWindow": {
+     "median": 74.5,
+     "min": 14,
+     "max": 76,
+     "values_in_label_order": [
+      76,
+      75,
+      37,
+      75,
+      74,
+      14
+     ]
+    },
+    "draws_rAF_playing_interp": {
+     "median": 70.0,
+     "min": 11,
+     "max": 73,
+     "values_in_label_order": [
+      73,
+      71,
+      34,
+      72,
+      69,
+      11
+     ]
+    },
+    "draws_rAF_active_interp": {
+     "median": 69.0,
+     "min": 11,
+     "max": 73,
+     "values_in_label_order": [
+      73,
+      71,
+      34,
+      72,
+      67,
+      11
+     ]
+    },
+    "activePaintRate": {
+     "median": 1.0,
+     "min": 0.971,
+     "max": 1,
+     "values_in_label_order": [
+      1,
+      1,
+      1,
+      1,
+      0.971,
+      1
+     ]
+    },
+    "rafActiveRate": {
+     "median": 0.9788,
+     "min": 0.9167,
+     "max": 0.9865,
+     "values_in_label_order": [
+      0.9865,
+      0.9861,
+      0.9714,
+      0.9863,
+      0.9571,
+      0.9167
+     ]
+    },
+    "rafPlayingFrames": {
+     "median": 71.0,
+     "min": 12,
+     "max": 74,
+     "values_in_label_order": [
+      74,
+      72,
+      35,
+      73,
+      70,
+      12
+     ]
+    },
+    "p50": {
+     "median": 83.3,
+     "min": 83.3,
+     "max": 83.3,
+     "values_in_label_order": [
+      83.3,
+      83.3,
+      83.3,
+      83.3,
+      83.3,
+      83.3
+     ]
+    },
+    "p90": {
+     "median": 83.4,
+     "min": 83.4,
+     "max": 100,
+     "values_in_label_order": [
+      83.4,
+      100,
+      83.4,
+      83.4,
+      83.4,
+      83.4
+     ]
+    },
+    "p99": {
+     "median": 100.0,
+     "min": 83.4,
+     "max": 100.1,
+     "values_in_label_order": [
+      100,
+      100,
+      100,
+      100,
+      100.1,
+      83.4
+     ]
+    },
+    "max": {
+     "median": 100.05,
+     "min": 83.4,
+     "max": 200,
+     "values_in_label_order": [
+      100,
+      100.1,
+      100.1,
+      100,
+      200,
+      83.4
+     ]
+    },
+    "mean": {
+     "median": 82.72,
+     "min": 77.27,
+     "max": 84.78,
+     "values_in_label_order": [
+      81.73,
+      83.09,
+      82.35,
+      83.1,
+      84.78,
+      77.27
+     ]
+    },
+    "trueDrawMsPerDraw": {
+     "median": 11.175,
+     "min": 10.73,
+     "max": 22.41,
+     "values_in_label_order": [
+      10.73,
+      11.18,
+      11.67,
+      11.17,
+      10.91,
+      22.41
+     ]
+    },
+    "legacyRenderMsPerDraw": {
+     "median": 11.01,
+     "min": 10.58,
+     "max": 22.26,
+     "values_in_label_order": [
+      10.58,
+      11,
+      11.53,
+      11.02,
+      10.75,
+      22.26
+     ]
+    },
+    "minimapMsPerDraw": {
+     "median": 0.16,
+     "min": 0.14,
+     "max": 0.18,
+     "values_in_label_order": [
+      0.16,
+      0.18,
+      0.14,
+      0.15,
+      0.16,
+      0.16
+     ]
+    },
+    "windowMs": {
+     "median": 6487.0,
+     "min": 6415,
+     "max": 11285,
+     "values_in_label_order": [
+      6483,
+      6415,
+      11285,
+      6491,
+      6426,
+      9336
+     ]
+    },
+    "tintMs": {
+     "median": 114.0,
+     "min": 32.8,
+     "max": 129.3,
+     "values_in_label_order": [
+      118.9,
+      128.4,
+      69.9,
+      129.3,
+      109.1,
+      32.8
+     ]
+    },
+    "load1Start": {
+     "median": 4.49,
+     "min": 3.0,
+     "max": 4.91,
+     "values_in_label_order": [
+      4.38,
+      3.89,
+      3.0,
+      4.6,
+      4.91,
+      4.84
+     ]
+    },
+    "load1End": {
+     "median": 4.665,
+     "min": 3.0,
+     "max": 5.9,
+     "values_in_label_order": [
+      4.4,
+      3.27,
+      3.0,
+      5.9,
+      5.19,
+      4.93
+     ]
+    },
+    "total_consoleErrors": 0,
+    "fatal_count": 0,
+    "missing_count": 0,
+    "shot_sha_values": [
+     "0dc6d5f6743b02d19b68632aa7816aa8c19ebef6ec34b733fd830da61ae0e1b8"
+    ],
+    "inputs_ok_count": 6,
+    "quiet_count": 6,
+    "not_quiet_labels": []
+   },
+   "quiet_criteria": [
+    {
+     "id": "C1",
+     "rule": "6/6 rounds present, consoleErrors empty, fatal null",
+     "actual": "n=6 missing=0 consoleErrors=0 fatal=0",
+     "pass": true
+    },
+    {
+     "id": "C2",
+     "rule": "6/6 shot PNG 1920x1080 non-empty and on-disk sha matches JSON; one unique sha across all 6",
+     "actual": "1 unique sha: ['0dc6d5f6743b02d19b68632aa7816aa8c19ebef6ec34b733fd830da61ae0e1b8']; file_ok=True",
+     "pass": true
+    },
+    {
+     "id": "C3",
+     "rule": "6/6 inputs: app 6519863f…, query \"\", frame 1200, playMs 6000, disableGpu true",
+     "actual": "6/6",
+     "pass": true
+    },
+    {
+     "id": "C4",
+     "rule": "median playingDraws >= 65",
+     "actual": 70.0,
+     "pass": true
+    },
+    {
+     "id": "C5",
+     "rule": "median raf p50 <= 83.5 ms",
+     "actual": 83.3,
+     "pass": true
+    },
+    {
+     "id": "C6",
+     "rule": "median raf p90 <= 100.2 ms",
+     "actual": 83.4,
+     "pass": true
+    },
+    {
+     "id": "C7",
+     "rule": "median activePaintRate >= 0.999",
+     "actual": 1.0,
+     "pass": true
+    },
+    {
+     "id": "C8",
+     "rule": "median rafActiveRate >= 0.98",
+     "actual": 0.9788,
+     "pass": false
+    },
+    {
+     "id": "C9",
+     "rule": "median trueDraw within [10.27, 11.35] ms (R10 10.81 ±5%; >11.35 = perf regression)",
+     "actual": 11.175,
+     "pass": true
+    },
+    {
+     "id": "C10",
+     "rule": "(informational, not a gate) shot differs from R14 HUD-NEXT baseline golden 047d6317…",
+     "actual": "equals_r14_default_golden=False",
+     "pass": true,
+     "informational": true
+    }
+   ]
+  },
+  "base": {
+   "quiet_n": 6,
+   "quiet_labels": [
+    "r16c-base-r1",
+    "r16c-base-r2",
+    "r16c-base-r3",
+    "r16c-base-r4",
+    "r16c-base-r5",
+    "r16c-base-r6"
+   ],
+   "quiet_stats": {
+    "n": 6,
+    "labels": [
+     "r16c-base-r1",
+     "r16c-base-r2",
+     "r16c-base-r3",
+     "r16c-base-r4",
+     "r16c-base-r5",
+     "r16c-base-r6"
+    ],
+    "drawCountInWindow": {
+     "median": 71.0,
+     "min": 18,
+     "max": 71,
+     "values_in_label_order": [
+      47,
+      71,
+      71,
+      18,
+      71,
+      71
+     ]
+    },
+    "draws_rAF_playing_interp": {
+     "median": 67.0,
+     "min": 14,
+     "max": 67,
+     "values_in_label_order": [
+      43,
+      67,
+      67,
+      14,
+      67,
+      67
+     ]
+    },
+    "draws_rAF_active_interp": {
+     "median": 67.0,
+     "min": 14,
+     "max": 67,
+     "values_in_label_order": [
+      41,
+      67,
+      67,
+      14,
+      67,
+      67
+     ]
+    },
+    "activePaintRate": {
+     "median": 1.0,
+     "min": 0.9535,
+     "max": 1,
+     "values_in_label_order": [
+      0.9535,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "rafActiveRate": {
+     "median": 0.9853,
+     "min": 0.9318,
+     "max": 0.9853,
+     "values_in_label_order": [
+      0.9318,
+      0.9853,
+      0.9853,
+      0.9333,
+      0.9853,
+      0.9853
+     ]
+    },
+    "rafPlayingFrames": {
+     "median": 68.0,
+     "min": 15,
+     "max": 68,
+     "values_in_label_order": [
+      44,
+      68,
+      68,
+      15,
+      68,
+      68
+     ]
+    },
+    "p50": {
+     "median": 83.4,
+     "min": 83.3,
+     "max": 83.4,
+     "values_in_label_order": [
+      83.4,
+      83.4,
+      83.4,
+      83.3,
+      83.4,
+      83.4
+     ]
+    },
+    "p90": {
+     "median": 100.0,
+     "min": 100,
+     "max": 100,
+     "values_in_label_order": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ]
+    },
+    "p99": {
+     "median": 100.1,
+     "min": 100,
+     "max": 116.8,
+     "values_in_label_order": [
+      116.8,
+      100.1,
+      100.1,
+      100,
+      100.1,
+      100.1
+     ]
+    },
+    "max": {
+     "median": 100.1,
+     "min": 100,
+     "max": 199.9,
+     "values_in_label_order": [
+      199.9,
+      100.1,
+      100.1,
+      100,
+      100.1,
+      100.1
+     ]
+    },
+    "mean": {
+     "median": 88.55,
+     "min": 84.52,
+     "max": 89.53,
+     "values_in_label_order": [
+      89.53,
+      88.55,
+      88.3,
+      84.52,
+      88.55,
+      88.8
+     ]
+    },
+    "trueDrawMsPerDraw": {
+     "median": 11.0,
+     "min": 10.65,
+     "max": 12.72,
+     "values_in_label_order": [
+      10.65,
+      10.92,
+      10.88,
+      12.72,
+      11.1,
+      11.08
+     ]
+    },
+    "legacyRenderMsPerDraw": {
+     "median": 10.82,
+     "min": 10.49,
+     "max": 12.56,
+     "values_in_label_order": [
+      10.49,
+      10.78,
+      10.74,
+      12.56,
+      10.87,
+      10.86
+     ]
+    },
+    "minimapMsPerDraw": {
+     "median": 0.16,
+     "min": 0.14,
+     "max": 0.23,
+     "values_in_label_order": [
+      0.16,
+      0.14,
+      0.14,
+      0.16,
+      0.23,
+      0.22
+     ]
+    },
+    "windowMs": {
+     "median": 6450.0,
+     "min": 6424,
+     "max": 9639,
+     "values_in_label_order": [
+      6457,
+      6445,
+      6424,
+      9639,
+      6450,
+      6450
+     ]
+    },
+    "tintMs": {
+     "median": 108.5,
+     "min": 45.6,
+     "max": 116.5,
+     "values_in_label_order": [
+      69.6,
+      114.9,
+      106.9,
+      45.6,
+      116.5,
+      110.1
+     ]
+    },
+    "load1Start": {
+     "median": 3.65,
+     "min": 2.69,
+     "max": 4.85,
+     "values_in_label_order": [
+      3.96,
+      3.31,
+      2.69,
+      3.34,
+      4.85,
+      4.57
+     ]
+    },
+    "load1End": {
+     "median": 3.93,
+     "min": 2.9,
+     "max": 4.82,
+     "values_in_label_order": [
+      3.51,
+      3.19,
+      2.9,
+      4.82,
+      4.35,
+      4.82
+     ]
+    },
+    "total_consoleErrors": 0,
+    "fatal_count": 0,
+    "missing_count": 0,
+    "shot_sha_values": [
+     "047d63173954723f6a56094aed3a93fa06454cc2175fd37cfb5e76dfb59f047e"
+    ],
+    "inputs_ok_count": 6,
+    "quiet_count": 6,
+    "not_quiet_labels": []
+   },
+   "quiet_criteria": [
+    {
+     "id": "C1",
+     "rule": "6/6 rounds present, consoleErrors empty, fatal null",
+     "actual": "n=6 missing=0 consoleErrors=0 fatal=0",
+     "pass": true
+    },
+    {
+     "id": "C2",
+     "rule": "6/6 shot PNG 1920x1080 non-empty and on-disk sha matches JSON; one unique sha across all 6",
+     "actual": "1 unique sha: ['047d63173954723f6a56094aed3a93fa06454cc2175fd37cfb5e76dfb59f047e']; file_ok=True",
+     "pass": true
+    },
+    {
+     "id": "C3",
+     "rule": "6/6 inputs: app c6b32502…, query \"\", frame 1200, playMs 6000, disableGpu true",
+     "actual": "6/6",
+     "pass": true
+    },
+    {
+     "id": "C4",
+     "rule": "median playingDraws >= 65",
+     "actual": 67.0,
+     "pass": true
+    },
+    {
+     "id": "C5",
+     "rule": "median raf p50 <= 83.5 ms",
+     "actual": 83.4,
+     "pass": true
+    },
+    {
+     "id": "C6",
+     "rule": "median raf p90 <= 100.2 ms",
+     "actual": 100.0,
+     "pass": true
+    },
+    {
+     "id": "C7",
+     "rule": "median activePaintRate >= 0.999",
+     "actual": 1.0,
+     "pass": true
+    },
+    {
+     "id": "C8",
+     "rule": "median rafActiveRate >= 0.98",
+     "actual": 0.9853,
+     "pass": true
+    },
+    {
+     "id": "C9",
+     "rule": "median trueDraw within [10.27, 11.35] ms (R10 10.81 ±5%; >11.35 = perf regression)",
+     "actual": 11.0,
+     "pass": true
+    },
+    {
+     "id": "C10",
+     "rule": "(informational, not a gate) shot differs from R14 HUD-NEXT baseline golden 047d6317…",
+     "actual": "equals_r14_default_golden=True",
+     "pass": false,
+     "informational": true
+    }
+   ]
+  }
+ },
+ "paired_contrast_diagnostic": {
+  "n_blocks": 7,
+  "median_delta_trueDraw_cand_minus_base_ms": 0.2,
+  "median_delta_playingDraws_cand_minus_base": 4,
+  "note": "diagnostic only; does not enter the pre-registered gate"
+ },
+ "paired_blocks": [
+  {
+   "block": 1,
+   "cand_label": "r16c-cand-r1",
+   "base_label": "r16c-base-r1",
+   "cand_trueDraw": 10.73,
+   "base_trueDraw": 10.65,
+   "delta_trueDraw_cand_minus_base": 0.08,
+   "cand_playingDraws": 73,
+   "base_playingDraws": 43,
+   "delta_playingDraws_cand_minus_base": 30
+  },
+  {
+   "block": 2,
+   "cand_label": "r16c-cand-r2",
+   "base_label": "r16c-base-r2",
+   "cand_trueDraw": 11.18,
+   "base_trueDraw": 10.92,
+   "delta_trueDraw_cand_minus_base": 0.26,
+   "cand_playingDraws": 71,
+   "base_playingDraws": 67,
+   "delta_playingDraws_cand_minus_base": 4
+  },
+  {
+   "block": 3,
+   "cand_label": "r16c-cand-r3",
+   "base_label": "r16c-base-r3",
+   "cand_trueDraw": 11.67,
+   "base_trueDraw": 10.88,
+   "delta_trueDraw_cand_minus_base": 0.79,
+   "cand_playingDraws": 34,
+   "base_playingDraws": 67,
+   "delta_playingDraws_cand_minus_base": -33
+  },
+  {
+   "block": 4,
+   "cand_label": "r16c-cand-r4",
+   "base_label": "r16c-base-r4",
+   "cand_trueDraw": 11.17,
+   "base_trueDraw": 12.72,
+   "delta_trueDraw_cand_minus_base": -1.55,
+   "cand_playingDraws": 72,
+   "base_playingDraws": 14,
+   "delta_playingDraws_cand_minus_base": 58
+  },
+  {
+   "block": 5,
+   "cand_label": "r16c-cand-r5",
+   "base_label": "r16c-base-r5",
+   "cand_trueDraw": 10.91,
+   "base_trueDraw": 11.1,
+   "delta_trueDraw_cand_minus_base": -0.19,
+   "cand_playingDraws": 69,
+   "base_playingDraws": 67,
+   "delta_playingDraws_cand_minus_base": 2
+  },
+  {
+   "block": 6,
+   "cand_label": "r16c-cand-r6",
+   "base_label": "r16c-base-r6",
+   "cand_trueDraw": 11.28,
+   "base_trueDraw": 11.08,
+   "delta_trueDraw_cand_minus_base": 0.2,
+   "cand_playingDraws": 71,
+   "base_playingDraws": 67,
+   "delta_playingDraws_cand_minus_base": 4
+  },
+  {
+   "block": 7,
+   "cand_label": "r16c-cand-r7",
+   "base_label": "r16c-base-r7",
+   "cand_trueDraw": 22.41,
+   "base_trueDraw": 11.11,
+   "delta_trueDraw_cand_minus_base": 11.3,
+   "cand_playingDraws": 11,
+   "base_playingDraws": 67,
+   "delta_playingDraws_cand_minus_base": -56
+  }
+ ],
+ "verdict": "INCONCLUSIVE",
+ "promote_recommended": false,
+ "verdict_text": "INCONCLUSIVE — candidate C1..C9 passed on ITT N=7 but only 6/7 candidate rounds are quiet (gate_ok, load1Start <= 5.50 and load1End <= 6.50), so the pre-registered clean-low-load condition is not met → do NOT promote on this evidence",
+ "verdict_rule": "PRIMARY (pre-registered, candidate ITT N=7, all 7 labels kept): (1) If any of C1–C9 fails on candidate ITT => verdict FAIL => do NOT promote; default remains c6b32502…. (2) Else if fewer than 7/7 candidate rounds are quiet (gate_ok AND load1Start<=5.5 AND load1End<=6.5) => INCONCLUSIVE => no promotion on this evidence (not a claim that candidate is slow). (3) Else (C1–C9 all pass AND 7/7 candidate rounds quiet) => PROMOTE recommendation. No rule may be changed after the first round. Quiet-subset medians, paired cand−base differences and baseline-arm criteria are diagnostic only and never replace ITT."
+}

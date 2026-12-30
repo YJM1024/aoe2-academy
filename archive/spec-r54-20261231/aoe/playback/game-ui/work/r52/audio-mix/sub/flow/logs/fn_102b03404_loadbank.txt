@@ -1,0 +1,143 @@
+0x102b03404: sub      sp, sp, #0xb0
+0x102b03408: stp      x28, x27, [sp, #0x50]
+0x102b0340c: stp      x26, x25, [sp, #0x60]
+0x102b03410: stp      x24, x23, [sp, #0x70]
+0x102b03414: stp      x22, x21, [sp, #0x80]
+0x102b03418: stp      x20, x19, [sp, #0x90]
+0x102b0341c: stp      x29, x30, [sp, #0xa0]
+0x102b03420: add      x29, sp, #0xa0
+0x102b03424: str      w2, [sp, #4]
+0x102b03428: str      x1, [sp, #8]
+0x102b0342c: mov      x24, #0
+0x102b03430: adrp     x8, #0x1047da000
+0x102b03434: ldr      x8, [x8, #0xb78]
+0x102b03438: ldr      x8, [x8]
+0x102b0343c: str      x8, [sp, #0x48]
+0x102b03440: adrp     x26, #0x105708000
+0x102b03444: add      x26, x26, #0x788
+0x102b03448: mov      w28, #0xf
+0x102b0344c: adrp     x27, #0x105708000
+0x102b03450: add      x27, x27, #0x7a8
+0x102b03454: adrp     x21, #0x10418b000
+0x102b03458: add      x21, x21, #0xe81   ; -> 0x10418be81 "Loaded sound bank %s"
+0x102b0345c: add      x19, sp, #0x38
+0x102b03460: mov      w22, #2
+0x102b03464: b        #0x102b03474
+0x102b03468: add      x24, x24, #1
+0x102b0346c: cmp      x24, #0xc
+0x102b03470: b.eq     #0x102b03620
+0x102b03474: adrp     x8, #0x10461c000
+0x102b03478: add      x8, x8, #0xb4c
+0x102b0347c: ldr      w23, [x8, x24, lsl #2]
+0x102b03480: mov      x0, x23
+0x102b03484: bl       #0x102ef7b38
+0x102b03488: cbz      w0, #0x102b03468
+0x102b0348c: ldr      x8, [sp, #8]
+0x102b03490: mov      w9, #0x18
+0x102b03494: madd     x8, x24, x9, x8
+0x102b03498: ldp      x25, x20, [x8]
+0x102b0349c: cmp      x25, x20
+0x102b034a0: b.eq     #0x102b03468
+0x102b034a4: ldr      w8, [sp, #4]
+0x102b034a8: cbz      w8, #0x102b03530
+0x102b034ac: cmp      w23, #1
+0x102b034b0: b.eq     #0x102b034c4
+0x102b034b4: b        #0x102b03530
+0x102b034b8: add      x25, x25, #0x10
+0x102b034bc: cmp      x25, x20
+0x102b034c0: b.eq     #0x102b03468
+0x102b034c4: ldr      x0, [x25]
+0x102b034c8: add      x1, sp, #0x24
+0x102b034cc: mov      w2, #0
+0x102b034d0: bl       #0x101161cc8
+0x102b034d4: cmp      w0, #0x45
+0x102b034d8: ccmp     w0, #1, #4, ne
+0x102b034dc: b.ne     #0x102b035e4
+0x102b034e0: ldr      w8, [sp, #0x24]
+0x102b034e4: str      w8, [x25, #8]
+0x102b034e8: ldr      x0, [x26]
+0x102b034ec: ldr      x8, [x25]
+0x102b034f0: str      w28, [sp, #0x40]
+0x102b034f4: str      x8, [sp, #0x38]
+0x102b034f8: ldrb     w8, [x27, #2]
+0x102b034fc: cmp      w8, #2
+0x102b03500: b.lo     #0x102b034b8
+0x102b03504: str      x19, [sp, #0x28]
+0x102b03508: add      x4, sp, #0x28
+0x102b0350c: mov      w1, #2
+0x102b03510: mov      x2, x21
+0x102b03514: mov      w3, #1
+0x102b03518: bl       #0x102f8de48
+0x102b0351c: b        #0x102b034b8
+0x102b03520: str      wzr, [x25, #8]
+0x102b03524: add      x25, x25, #0x10
+0x102b03528: cmp      x25, x20
+0x102b0352c: b.eq     #0x102b03468
+0x102b03530: ldr      x0, [x25]
+0x102b03534: add      x1, sp, #0x24
+0x102b03538: mov      w2, #0
+0x102b0353c: bl       #0x101161cc8
+0x102b03540: cmp      w0, #1
+0x102b03544: b.eq     #0x102b03550
+0x102b03548: cmp      w0, #0x45
+0x102b0354c: b.ne     #0x102b03590
+0x102b03550: ldr      w8, [sp, #0x24]
+0x102b03554: str      w8, [x25, #8]
+0x102b03558: ldr      x0, [x26]
+0x102b0355c: ldr      x8, [x25]
+0x102b03560: str      w28, [sp, #0x40]
+0x102b03564: str      x8, [sp, #0x38]
+0x102b03568: ldrb     w8, [x27, #2]
+0x102b0356c: cmp      w8, #2
+0x102b03570: b.lo     #0x102b03524
+0x102b03574: str      x19, [sp, #0x28]
+0x102b03578: add      x4, sp, #0x28
+0x102b0357c: mov      w1, #2
+0x102b03580: mov      x2, x21
+0x102b03584: mov      w3, #1
+0x102b03588: bl       #0x102f8de48
+0x102b0358c: b        #0x102b03524
+0x102b03590: mov      x8, x0
+0x102b03594: ldr      x0, [x26]
+0x102b03598: ldr      x9, [x25]
+0x102b0359c: str      w28, [sp, #0x30]
+0x102b035a0: str      x9, [sp, #0x28]
+0x102b035a4: str      w22, [sp, #0x18]
+0x102b035a8: str      w8, [sp, #0x10]
+0x102b035ac: ldrb     w8, [x27, #2]
+0x102b035b0: cmp      w8, #2
+0x102b035b4: b.lo     #0x102b03520
+0x102b035b8: add      x8, sp, #0x28
+0x102b035bc: str      x8, [sp, #0x38]
+0x102b035c0: add      x8, sp, #0x10
+0x102b035c4: str      x8, [sp, #0x40]
+0x102b035c8: add      x4, sp, #0x38
+0x102b035cc: mov      w1, #2
+0x102b035d0: adrp     x2, #0x10418b000
+0x102b035d4: add      x2, x2, #0xe5b   ; -> 0x10418be5b "Failed to load sound bank %s! Code %d"
+0x102b035d8: mov      w3, #2
+0x102b035dc: bl       #0x102f8de48
+0x102b035e0: b        #0x102b03520
+0x102b035e4: mov      w0, #0
+0x102b035e8: ldr      x8, [sp, #0x48]
+0x102b035ec: adrp     x9, #0x1047da000
+0x102b035f0: ldr      x9, [x9, #0xb78]
+0x102b035f4: ldr      x9, [x9]
+0x102b035f8: cmp      x9, x8
+0x102b035fc: b.ne     #0x102b0363c
+0x102b03600: ldp      x29, x30, [sp, #0xa0]
+0x102b03604: ldp      x20, x19, [sp, #0x90]
+0x102b03608: ldp      x22, x21, [sp, #0x80]
+0x102b0360c: ldp      x24, x23, [sp, #0x70]
+0x102b03610: ldp      x26, x25, [sp, #0x60]
+0x102b03614: ldp      x28, x27, [sp, #0x50]
+0x102b03618: add      sp, sp, #0xb0
+0x102b0361c: ret      
+0x102b03620: mov      w0, #1
+0x102b03624: ldr      x8, [sp, #0x48]
+0x102b03628: adrp     x9, #0x1047da000
+0x102b0362c: ldr      x9, [x9, #0xb78]
+0x102b03630: ldr      x9, [x9]
+0x102b03634: cmp      x9, x8
+0x102b03638: b.eq     #0x102b03600
+0x102b0363c: bl       #0x103dc2e24

@@ -1,0 +1,17 @@
+./scripts/run_one.sh base variants/base.js "" "" 54448
+./scripts/run_one.sh oogfix variants/oogfix.js "" "" 54449
+./scripts/run_one.sh fogshift variants/fog-shift.js "" "" 54450
+./scripts/run_one.sh fogshifttone variants/fog-shift-tone.js "" "" 54451
+./scripts/run_one.sh fogshifttonesmooth variants/fog-shift-tone-smooth.js "" "" 54452
+./scripts/run_one.sh oogsmooth variants/fog-oog-smooth.js "" "" 54453
+./scripts/run_one.sh oogtonesmooth variants/fog-oog-tone-smooth.js "" "" 54454
+./scripts/run_one.sh oogshiftsmooth variants/fog-oog-shift-smooth.js "" "" 54455
+./scripts/run_one.sh gatedsmooth variants/fog-gated-smooth.js "" "" 54456
+./scripts/run_one.sh gatedtone variants/fog-gated-tone.js "" "" 54457
+./scripts/run_one.sh gatedtonesmooth variants/fog-gated-tone-smooth.js "" "" 54458
+./scripts/run_one.sh fogtonesmooth variants/fog-tone-smooth.js "" "" 54459
+./scripts/run_one.sh fogsmooth variants/fog-smooth.js "" "" 54460
+./scripts/run_one.sh gated variants/fog-gated.js "" "" 54461
+./scripts/run_one.sh fogshiftsmooth variants/fog-shift-smooth.js "" "" 54462
+./scripts/run_one.sh fogp1 variants/base.js "fogp=p1" "" 54463
+./scripts/run_one.sh gatedtonesmoothp1 variants/fog-gated-tone-smooth.js "fogp=p1" "" 54464

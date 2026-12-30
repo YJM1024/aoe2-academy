@@ -1,0 +1,85 @@
+{
+  "schema": "aoe-w5-r7-clean-window-preregistration/1",
+  "registered_at": "2026-12-22T09:35:17+08:00",
+  "registered_before_first_run": true,
+  "owner": "w5-r5-regression (lead follow-up m00381)",
+  "purpose": "Quiet-window clean retest of candidate 419 performance after w5-current-fulltour's 9487-frame run ended (2026-12-22T01:32:27Z); N>=5 pre-registered, same bench script and same 54420 bytes.",
+  "artifact": {
+    "app": "game-ui/work/w5-r7-finalregression/snapshot/app.js",
+    "app_sha256": "419c943ac7c5426df4feb1fac8689144d4cafd46a3e1d3a78eb8e7b88424328f",
+    "app_bytes": 244654,
+    "public_app_sha256": "419c943ac7c5426df4feb1fac8689144d4cafd46a3e1d3a78eb8e7b88424328f",
+    "live_54420_app_sha256": "419c943ac7c5426df4feb1fac8689144d4cafd46a3e1d3a78eb8e7b88424328f",
+    "live_54420_pid": 36892,
+    "snapshot_equals_public_equals_live": true,
+    "index_html_sha256": "569febf67a6c4c8b1a8143788e15dffbb537a2dc5ee73c06345585020a5f129e",
+    "app_css_sha256": "43e0fcdb7b8b5322a427bbb9d7098ba98f059378bc6e28b5462793bccef31521",
+    "ui_fonts_js_sha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+    "server_mjs_sha256": "8f03040b2b5fdde6fab3fc526b6232a06b1b4ba9aaa4659382e5a10e7d307c49"
+  },
+  "bench": {
+    "script": "game-ui/work/w5-r7-finalregression/scripts/bench-final.mjs",
+    "script_sha256": "c037c5fa6fc055095530fa01ec9ac625ae5be4f0213465e2bea48a15d6924cb9",
+    "unchanged_from_first_pass": true,
+    "command_template": "node scripts/bench-final.mjs --label r7-419-clean-rN --app <WORK>/snapshot/app.js --frame 1200 --playMs 6000 --shot <WORK>/shots/perf/r7-419-clean-rN-frame1200.png",
+    "flags": "defaults only: headless Chrome, --disable-gpu (no --gpu), query empty, traceId 2959, frame 1200, playMs 6000",
+    "cwd_requirements": "run from WORK so relative log/shot paths match the first pass"
+  },
+  "design": {
+    "N": 7,
+    "sequential": true,
+    "labels": ["r7-419-clean-r1", "r7-419-clean-r2", "r7-419-clean-r3", "r7-419-clean-r4", "r7-419-clean-r5", "r7-419-clean-r6", "r7-419-clean-r7"],
+    "all_runs_included_in_primary_analysis": true,
+    "no_post_hoc_exclusion": "All 7 planned runs are reported and included in the primary median/min/max. An attempt may be abandoned before a result is produced only for bench/infrastructure failure or an observed gate violation; any such attempt is recorded with reason and timestamp. Contaminated runs that still produce a JSON are NOT dropped from primary; a separately-labelled clean-sensitivity subset is also reported.",
+    "environment_gate": {
+      "host_loadavg_1min_max_before_launch": 8.0,
+      "also_record": "loadavg 1/5/15 at start/end (bench JSON) plus observer loadavg before each run",
+      "wait_rule": "Before each launch, poll uptime/loadavg and competing processes. Defer if loadavg 1-min > 8.0 or if any other perf/smoke/run29/cold-verify/bench process is visibly active; re-check after 10 s. w5-current-fulltour short cold checks (~6-20 s each) are expected to finish; wait them out rather than run against them. Record any wait.",
+      "known_background": "macOS mds/mdworker indexing may remain; recorded as-is, not controllable. fulltour 9487 run ended 09:32:27 CST; its 8 short cold checks were still finishing at registration (approx 09:35)."
+    },
+    "clean_subset_criteria_same_as_first_pass": {
+      "raf_p50_ms_le": 83.5,
+      "raf_p90_ms_le": 100.2,
+      "activeRafRate_ge": 0.98,
+      "playingDraws_ge": 50
+    }
+  },
+  "w1_expected_previous_538_n10_reference": {
+    "note": "Reference only, from W1 report/lead: previous 538 default, N=10. This retest runs 419c943a and its frame1200 golden is f74397a7..., not W1's 538 bd82cca0....",
+    "playingDraws": 67,
+    "raf_p50_ms": 83.4,
+    "raf_p90_ms": 100.0,
+    "activePaintRate": 1.0,
+    "trueDrawMsPerDraw_approx": 10.81,
+    "consoleErrors": 0,
+    "shot_sha256_538": "bd82cca02b77017d1d5d45d8b7da387d1e9a570e989c9f4efbe8ed1d53090d74"
+  },
+  "endpoints": [
+    "interp.playingDraws (rAF callbacks while playing) and render.drawCountInWindow",
+    "interp.activeDraws / interp.playingDraws / interp.activePaintRate",
+    "raf.intervalsMs.p50 / p90 / mean and raf.activeRafRate",
+    "render.trueDrawMsPerDraw (and legacyRenderMsPerDraw for context)",
+    "windowMs, loadavgAtStart/End, consoleErrors, fatal, shot.sha256"
+  ],
+  "success_rule_at_least_as_good_as_w1_expected": {
+    "all_7": [
+      "no fatal and consoleErrors empty (0 errors on 7/7)",
+      "shot.sha256 equals R7 golden f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91 on 7/7",
+      "median playingDraws in [65, 69] (W1 67 +/- 2 draws)",
+      "median raf p50 <= 83.5 ms (W1 83.4)",
+      "median raf p90 <= 100.2 ms (W1 100)",
+      "median interp.activePaintRate >= 0.999 (W1 1.0)",
+      "median raf.activeRafRate >= 0.98",
+      "median render.trueDrawMsPerDraw in [10.31, 11.31] ms (W1 approx 10.81 +/- 0.5 ms)"
+    ],
+    "interpretation": "If all hold, report 'clean-window 419 reaches W1 expected within pre-registered tolerance'. If some fail, report each endpoint's actual median and whether it is better/worse than W1, without relaxing the rule. Also report the clean-sensitivity subset separately."
+  },
+  "outlier_reporting": [
+    "Every round listed raw; outlier = playingDraws differs from N=7 median by >10%, or trueDrawMsPerDraw differs from median by >20%, or fails clean-subset criteria; label, do not hide."
+  ],
+  "constraints": [
+    "Read-only for public/, server, data, metrics, manifest, 54420 service and fulltour work; only write under work/w5-r7-finalregression/ and the R7 report.",
+    "Close own server/proxy/Chrome after each run (bench script does this in finally); verify no leftover bench processes at end.",
+    "Prior first-pass 13 loaded runs + 6 controls remain as historical/contaminated evidence; not replaced or deleted."
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "schema": "r40-audio-volume-unit/1",
+  "generatedAt": "2026-12-28T01:14:56.034Z",
+  "ok": true,
+  "pass": 37,
+  "total": 37,
+  "checks": [
+    {
+      "name": "module exports",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "widgetui table counts",
+      "ok": true,
+      "detail": "{\"?button_tab\":73,\"?button_ui\":117,\"?button_select\":22,\"?button_gfx\":65,\"no sound\":7}"
+    },
+    {
+      "name": "widgetui entry lookup",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "normalizeClickSound default/no sound",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "play button -> ?button_ui (widgetui Pause)",
+      "ok": true,
+      "detail": "{\"key\":\"?button_ui\",\"silent\":false,\"source\":\"field\",\"widget\":\"commandpanel.json:Pause\",\"widgetSource\":\"widgetui\"}"
+    },
+    {
+      "name": "speed-btn slow/normal/fast/faster all -> ?button_ui",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "stat view -> ?button_ui",
+      "ok": true,
+      "detail": "{\"key\":\"?button_ui\",\"silent\":false,\"source\":\"field\",\"widget\":\"commandpanel.json:ButtonSwitchStatView\",\"widgetSource\":\"widgetui\"}"
+    },
+    {
+      "name": "checkbox rg-check -> base default ?button_select (widgetui CheckBox has no ClickSound)",
+      "ok": true,
+      "detail": "{\"key\":\"?button_select\",\"silent\":false,\"source\":\"default\",\"widget\":\"commandpanel.json:FogOfWar\",\"widgetSource\":\"widgetui\"}"
+    },
+    {
+      "name": "stats tab -> ?button_tab",
+      "ok": true,
+      "detail": "{\"key\":\"?button_tab\",\"silent\":false,\"source\":\"field\",\"widget\":\"screenachievements.json:ButtonMilitaryTab\",\"widgetSource\":\"widgetui\"}"
+    },
+    {
+      "name": "stats footer -> base default ?button_select",
+      "ok": true,
+      "detail": "{\"key\":\"?button_select\",\"silent\":false,\"source\":\"default\",\"widget\":\"screenachievements.json:ButtonMainMenu\",\"widgetSource\":\"widgetui\"}"
+    },
+    {
+      "name": "menu-open -> ?button_ui (menupanel Menu)",
+      "ok": true,
+      "detail": "{\"key\":\"?button_ui\",\"silent\":false,\"source\":\"field\",\"widget\":\"menupanel.json:Menu\",\"widgetSource\":\"widgetui\"}"
+    },
+    {
+      "name": "end buttons -> base default ?button_select",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "restart confirm yes/no -> base default ?button_select",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mm-close -> base default ?button_select",
+      "ok": true,
+      "detail": "{\"key\":\"?button_select\",\"silent\":false,\"source\":\"default\",\"widget\":\"dialogingamemenu.json:ButtonClose\",\"widgetSource\":\"widgetui\"}"
+    },
+    {
+      "name": "unknown plain button -> default ?button_select; unknown non-button -> silent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "data-click-sound override (no sound) -> silent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "missing widget ref -> source widgetui-missing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "button_gfx resolves through manifest (existing voice manifest)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "button_mouseover manifest = zero actions (VOI-04) -> silent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "defaults: four options 100, five rtpc 100",
+      "ok": true,
+      "detail": "{\"music\":100,\"sound\":100,\"voice\":100,\"narrator\":100}"
+    },
+    {
+      "name": "option ids {4,5,9,53}",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "slider names",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MUS-16 applyOptions calls four setters with option/100",
+      "ok": true,
+      "detail": "[[\"music\",100],[\"sound\",100],[\"voice\",100],[\"narrator\",100]]"
+    },
+    {
+      "name": "MUS-19 setSlider(0.45): option 45, internal 0.45, rtpc 45.0, rtpc id music",
+      "ok": true,
+      "detail": "{\"channel\":\"music\",\"internal\":0.45,\"field\":45,\"rtpc\":1006694123,\"rtpcName\":\"music_volume\",\"rtpcValue\":45,\"rtpcInt\":45,\"gain\":{\"applied\":false,\"graph\":false,\"reason\":\"rtpc-curve-interior-unsupported\"},\"option\":45,\"via\":\"slider-writeback\"}"
+    },
+    {
+      "name": "MUS-19 clamp: -2 -> 0, 9 -> 1 -> option 100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MUS-19 trunc 0.999 -> 99; 0.579 -> 57",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "readSlider option /100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sound setter: field 30, rtpc 30 (float), graph false (no SFX bus graph)",
+      "ok": true,
+      "detail": "{\"channel\":\"sound\",\"internal\":0.3,\"field\":30,\"rtpc\":1564184899,\"rtpcName\":\"sfx_volume\",\"rtpcValue\":30,\"rtpcInt\":30,\"gain\":{\"applied\":true,\"graph\":false,\"db\":null,\"reason\":\"no-bus-graph-for-channel\"}}"
+    },
+    {
+      "name": "global setter: 50 -> applied with mix",
+      "ok": true,
+      "detail": "{\"channel\":\"global\",\"internal\":0.5,\"field\":50,\"rtpc\":2115185289,\"rtpcName\":\"global_volume\",\"rtpcValue\":50,\"rtpcInt\":50,\"gain\":{\"applied\":true,\"graph\":true,\"db\":-1}}"
+    },
+    {
+      "name": "music 50: RTPC recorded, gain refused (Exp1 interior unverified)",
+      "ok": true,
+      "detail": "{\"channel\":\"music\",\"internal\":0.5,\"field\":50,\"rtpc\":1006694123,\"rtpcName\":\"music_volume\",\"rtpcValue\":50,\"rtpcInt\":50,\"gain\":{\"applied\":false,\"graph\":false,\"reason\":\"rtpc-curve-interior-unsupported\"}}"
+    },
+    {
+      "name": "persist round-trip of option integers",
+      "ok": true,
+      "detail": "{\"music\":45,\"sound\":100,\"voice\":57,\"narrator\":100}"
+    },
+    {
+      "name": "resetToDefaults back to 100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "GameMusicAudio.setRtpc sound/voice/narrator accepted (no throw), graph false recorded",
+      "ok": true,
+      "detail": "{\"applied\":true,\"graph\":false,\"reason\":\"no-bus-graph-for-channel\",\"rtpc\":{\"global\":100,\"music\":100,\"sound\":25,\"voice\":100,\"narrator\":100}}"
+    },
+    {
+      "name": "GameMusicAudio.setRtpc music 40: value recorded, gain refused",
+      "ok": true,
+      "detail": "{\"applied\":false,\"graph\":true,\"reason\":\"rtpc-curve-interior-unsupported\",\"rtpc\":{\"global\":100,\"music\":40,\"sound\":25,\"voice\":100,\"narrator\":100}}"
+    },
+    {
+      "name": "GameMusicAudio.setRtpc global 40: applied + mix",
+      "ok": true,
+      "detail": "{\"applied\":true,\"graph\":true,\"mix\":{\"ok\":true,\"rtpc\":{\"music\":100,\"global\":40},\"stateDb\":-2,\"stateAmp\":0.7943282347242815,\"musicDb\":0,\"masterDb\":-57.779999999999994,\"buses\":[{\"id\":\"1053990387\",\"name\":\"music-switch\",\"staticDb\":0,\"curveDb\":0,\"db\":0,\"amp\":1},{\"id\":\"2222654536\",\"name\":\"music-parent\",\"staticDb\":0,\"curveDb\":0,\"db\":0,\"amp\":1},{\"id\":\"3991942870\",\"name\":\"music\",\"staticDb\":0,\"curveDb\":0,\"db\":0,\"amp\":1},{\"id\":\"3803692087\",\"name\":\"master\",\"staticDb\":0,\"curveDb\":-57.779999999999994,\"db\":-57.779999999999994,\"amp\":0.0012912192736135347}],\"totalDb\":-59.779999999999994,\"amp\":0.0010256519262514079},\"rtpc\":{\"global\":40,\"music\":100,\"sound\":25,\"voice\":100,\"narrator\":100}}"
+    },
+    {
+      "name": "music 60 refused, gain unchanged; global 40 still applies",
+      "ok": true,
+      "detail": "{\"global\":40,\"music\":100}"
+    },
+    {
+      "name": "unknown channel throws",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

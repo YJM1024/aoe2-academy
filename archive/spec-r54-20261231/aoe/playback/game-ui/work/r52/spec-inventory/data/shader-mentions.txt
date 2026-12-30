@@ -1,0 +1,60 @@
+==================== HUDStatusBars
+world:214: - 数据目录 `_common/shaders/d3d11/` 87 文件（46 ps + 41 vs），全部 DXBC；两端（Windows/Mac）86/87 同名逐字节相同，唯一差异 `HUDStatusBars_vs.so`（无关）。清单与每文件常量/资源绑定见 `work/p1-spec/p1-engine/evidence/shader-inventory.md / .json`、`w
+==================== MouseIcon
+world:208: | 界面/血条/文字 | HUD*, font*, widgetui*, MouseIcon 等 | 各自独立常量与着色器，不经合成后处理 | COL-09 |
+==================== Particles
+world:205: | 粒子/火星 | Particles_vs/ps、ember_vs/ps | 图集×顶点色、深度比较；ember 距离平方衰减 | FX-01/02/11/12/13/17/18/20/21 |
+world:215: - 只能由本册（世界合成/光照/可见度/雾）解释的着色器：`CombineTerrainSpriteSMP_ps/vs`、`CombineCheapNoise_ps`、`TerrainAttributes_ps`（及各自配对 vs）、`TerrainSolid*/TerrainBlend*`、`Water*`、`antialias_ps/vs`、`downsample4`、`bloomfilter
+==================== SpriteShadows
+world:215: - 只能由本册（世界合成/光照/可见度/雾）解释的着色器：`CombineTerrainSpriteSMP_ps/vs`、`CombineCheapNoise_ps`、`TerrainAttributes_ps`（及各自配对 vs）、`TerrainSolid*/TerrainBlend*`、`Water*`、`antialias_ps/vs`、`downsample4`、`bloomfilter
+==================== WaterBlend
+world:288: - 着色器归属（r52-spec-inventory）：合成仅 `CombineTerrainSpriteSMP`；世界阶段其它程序为地形类（TerrainBlend/Solid/SolidLayer/Attributes/LightmapDebug/Select/Wireframe）、水体类（Water/WaterBlend/WaveAnim）；抗锯齿 `antialias`；辉光 `bloom
+==================== WaveAnim
+world:288: - 着色器归属（r52-spec-inventory）：合成仅 `CombineTerrainSpriteSMP`；世界阶段其它程序为地形类（TerrainBlend/Solid/SolidLayer/Attributes/LightmapDebug/Select/Wireframe）、水体类（Water/WaterBlend/WaveAnim）；抗锯齿 `antialias`；辉光 `bloom
+==================== TerrainLightmapDebug
+world:215: - 只能由本册（世界合成/光照/可见度/雾）解释的着色器：`CombineTerrainSpriteSMP_ps/vs`、`CombineCheapNoise_ps`、`TerrainAttributes_ps`（及各自配对 vs）、`TerrainSolid*/TerrainBlend*`、`Water*`、`antialias_ps/vs`、`downsample4`、`bloomfilter
+==================== TerrainBlend
+world:201: | 地形颜色 | TerrainSolid / TerrainBlend / CombineTerrainSpriteSMP_ps | 高度场、混合纹理 → `+0x6c0` | TER-01..20、COL-01 |
+world:215: - 只能由本册（世界合成/光照/可见度/雾）解释的着色器：`CombineTerrainSpriteSMP_ps/vs`、`CombineCheapNoise_ps`、`TerrainAttributes_ps`（及各自配对 vs）、`TerrainSolid*/TerrainBlend*`、`Water*`、`antialias_ps/vs`、`downsample4`、`bloomfilter
+world:288: - 着色器归属（r52-spec-inventory）：合成仅 `CombineTerrainSpriteSMP`；世界阶段其它程序为地形类（TerrainBlend/Solid/SolidLayer/Attributes/LightmapDebug/Select/Wireframe）、水体类（Water/WaterBlend/WaveAnim）；抗锯齿 `antialias`；辉光 `bloom
+==================== ember
+world:205: | 粒子/火星 | Particles_vs/ps、ember_vs/ps | 图集×顶点色、深度比较；ember 距离平方衰减 | FX-01/02/11/12/13/17/18/20/21 |
+world:215: - 只能由本册（世界合成/光照/可见度/雾）解释的着色器：`CombineTerrainSpriteSMP_ps/vs`、`CombineCheapNoise_ps`、`TerrainAttributes_ps`（及各自配对 vs）、`TerrainSolid*/TerrainBlend*`、`Water*`、`antialias_ps/vs`、`downsample4`、`bloomfilter
+==================== font
+world:208: | 界面/血条/文字 | HUD*, font*, widgetui*, MouseIcon 等 | 各自独立常量与着色器，不经合成后处理 | COL-09 |
+==================== widgetui
+world:208: | 界面/血条/文字 | HUD*, font*, widgetui*, MouseIcon 等 | 各自独立常量与着色器，不经合成后处理 | COL-09 |
+==================== Sprites
+world:139: - `Sprites_ps` / `SpritesSLD_ps`：采样地形属性纹理 t11（SLD 为 t15）取第三分量 z：`k = 1 − 0.05·sat(light.z + 0.25)²`，`v3.x` 取整小于 2 时 k 取 1；乘入精灵颜色。系数范围 0.95–1。
+world:204: | 精灵/建筑 | Sprites_ps / SpritesSLD_ps | 地形属性光照系数 → Scene RGB `+0x698`、元数据 `+0x6a8`、阴影 `+0x6a0` | COL-03、SP-xx |
+world:215: - 只能由本册（世界合成/光照/可见度/雾）解释的着色器：`CombineTerrainSpriteSMP_ps/vs`、`CombineCheapNoise_ps`、`TerrainAttributes_ps`（及各自配对 vs）、`TerrainSolid*/TerrainBlend*`、`Water*`、`antialias_ps/vs`、`downsample4`、`bloomfilter
+==================== SpritesSLD
+world:139: - `Sprites_ps` / `SpritesSLD_ps`：采样地形属性纹理 t11（SLD 为 t15）取第三分量 z：`k = 1 − 0.05·sat(light.z + 0.25)²`，`v3.x` 取整小于 2 时 k 取 1；乘入精灵颜色。系数范围 0.95–1。
+world:204: | 精灵/建筑 | Sprites_ps / SpritesSLD_ps | 地形属性光照系数 → Scene RGB `+0x698`、元数据 `+0x6a8`、阴影 `+0x6a0` | COL-03、SP-xx |
+==================== TerrainSolid
+world:172: - 采样坐标 = 地形顶点格坐标 ÷ 地图宽高（`TerrainSolid_vs_vs` 中 `div o1.zw, v0.xxxy, cb0[4].xxxy`）；`TerrainAttributes_ps` 用 `sample r1, v1.zw, t0, s1`（双线性）。
+world:201: | 地形颜色 | TerrainSolid / TerrainBlend / CombineTerrainSpriteSMP_ps | 高度场、混合纹理 → `+0x6c0` | TER-01..20、COL-01 |
+world:202: | 地形属性 | TerrainAttributes_ps；TerrainSolid_vs 等 | 可见度纹理、光照贴图 → `+0x6c8` | COL-01、FOG-3.1/3.2 |
+world:215: - 只能由本册（世界合成/光照/可见度/雾）解释的着色器：`CombineTerrainSpriteSMP_ps/vs`、`CombineCheapNoise_ps`、`TerrainAttributes_ps`（及各自配对 vs）、`TerrainSolid*/TerrainBlend*`、`Water*`、`antialias_ps/vs`、`downsample4`、`bloomfilter
+==================== Water
+world:57: | +0x6d0 | WaterBeach Blend Strength Surface | 屏幕 | A8_UNORM | 水面岸滩混合强度 |
+world:203: | 水面 | Water_* | 法线三采样→海底+天空+高光按深度 α 合成、岸滩混合 | COL-13..15、TER |
+world:215: - 只能由本册（世界合成/光照/可见度/雾）解释的着色器：`CombineTerrainSpriteSMP_ps/vs`、`CombineCheapNoise_ps`、`TerrainAttributes_ps`（及各自配对 vs）、`TerrainSolid*/TerrainBlend*`、`Water*`、`antialias_ps/vs`、`downsample4`、`bloomfilter
+world:217: - 外部资源：地形 134 类型、85 张贴图、9 张混合纹理（0 WaterWater、1 WaterShore、2 LandLand、3 FarmLand、4 snowland、5 IceWater、6 RoadLand、7 ShallowsWater、8 Reserved），地形条目 +0x38 名字、+0x390 贴图缓存、+0x3d8 遮罩缓存（TER-04..06）；`colorcor
+world:288: - 着色器归属（r52-spec-inventory）：合成仅 `CombineTerrainSpriteSMP`；世界阶段其它程序为地形类（TerrainBlend/Solid/SolidLayer/Attributes/LightmapDebug/Select/Wireframe）、水体类（Water/WaterBlend/WaveAnim）；抗锯齿 `antialias`；辉光 `bloom
+==================== TerrainAttributes
+world:147: 5. 生成的通道被属性着色器采到 `o0.zw`（`TerrainAttributes_ps:14–15 sample r0, v1.zw, t1; mov o0.zw, r0.xy`），合成程序用 `attr.z` 作漫射项系数（COL-02）。
+world:171: ### 5.2 渲染阶段两条曲线（FOG-3.1/3.2；着色器 `TerrainAttributes_ps:10–15,22`）
+world:172: - 采样坐标 = 地形顶点格坐标 ÷ 地图宽高（`TerrainSolid_vs_vs` 中 `div o1.zw, v0.xxxy, cb0[4].xxxy`）；`TerrainAttributes_ps` 用 `sample r1, v1.zw, t0, s1`（双线性）。
+world:202: | 地形属性 | TerrainAttributes_ps；TerrainSolid_vs 等 | 可见度纹理、光照贴图 → `+0x6c8` | COL-01、FOG-3.1/3.2 |
+world:215: - 只能由本册（世界合成/光照/可见度/雾）解释的着色器：`CombineTerrainSpriteSMP_ps/vs`、`CombineCheapNoise_ps`、`TerrainAttributes_ps`（及各自配对 vs）、`TerrainSolid*/TerrainBlend*`、`Water*`、`antialias_ps/vs`、`downsample4`、`bloomfilter
+==================== antialias
+world:37: | 12 | 条件块 0x10290ced0–0x10290d120 | 若 `[this+0x2a7]` 位0 或 抗锯齿/边缘模糊/锐化任一开启：绑 `+0x6b8`（AntiAlias Surface），用 `+0x1cf8`（antialias 程序）写 `g_OptionAntiAlias`、`g_OptionEdgeBlur`、`g_OptionEdgeBlurIntensity`、`
+world:206: | 抗锯齿/锐化 | antialias_ps（`+0x1cf8`） | 采中心与四对角，边缘强度映射；模糊/锐化按开关强度选择 | COL-12、W-01 第 12 步 |
+world:215: - 只能由本册（世界合成/光照/可见度/雾）解释的着色器：`CombineTerrainSpriteSMP_ps/vs`、`CombineCheapNoise_ps`、`TerrainAttributes_ps`（及各自配对 vs）、`TerrainSolid*/TerrainBlend*`、`Water*`、`antialias_ps/vs`、`downsample4`、`bloomfilter
+world:288: - 着色器归属（r52-spec-inventory）：合成仅 `CombineTerrainSpriteSMP`；世界阶段其它程序为地形类（TerrainBlend/Solid/SolidLayer/Attributes/LightmapDebug/Select/Wireframe）、水体类（Water/WaterBlend/WaveAnim）；抗锯齿 `antialias`；辉光 `bloom
+==================== downsample4
+world:39: | 14 | 条件 `[this+0x2a7]位0` 或 `[this+0x12c]≠0`：`0x10290e7b0` | 辉光/画面后处理段：downsample4 → 4 级水平+垂直带权模糊 → CopyDirect 相加（见 §6） |
+world:207: | 辉光 | downsample4 → bloomfilterhorz/vert{4,8,12,16} → CopyDirect | 降采样4取平均×场景强度、减阈值取零下限、饱和度；每档 horz/vert 各 4 抽样，权重由高斯核累计分布换算；垂直末乘 `gBloomTintColor`；CopyDirect 相加回主表面 | COL-11/26/29、W-01 第 14 步 |
+world:215: - 只能由本册（世界合成/光照/可见度/雾）解释的着色器：`CombineTerrainSpriteSMP_ps/vs`、`CombineCheapNoise_ps`、`TerrainAttributes_ps`（及各自配对 vs）、`TerrainSolid*/TerrainBlend*`、`Water*`、`antialias_ps/vs`、`downsample4`、`bloomfilter
+world:288: - 着色器归属（r52-spec-inventory）：合成仅 `CombineTerrainSpriteSMP`；世界阶段其它程序为地形类（TerrainBlend/Solid/SolidLayer/Attributes/LightmapDebug/Select/Wireframe）、水体类（Water/WaterBlend/WaveAnim）；抗锯齿 `antialias`；辉光 `bloom

@@ -1,0 +1,38 @@
+{
+  "snapshotAt": "2026-12-20T15:52:00+08:00",
+  "sourceWorkspace": "E:\\dsh_home\\workspaces\\aoe",
+  "targetWorkspace": "/Users/yangjunmin/dsh-workspaces/aoe",
+  "goal": {
+    "id": "goal-6590dbde-97b5-44d9-a20f-717686beda91",
+    "objective": "把 AoE2 DE 游戏内回放（当前 short-extra-fast 短录像）的 1:1 复刻做完整并通过验收：范围包含画面、音乐、音效、界面四部分；基准为 1920×1080、简体中文、已确认的参考 UI 缩放与镜头状态；9,487 个真实帧锚点可达且只停真实帧，暂停显示精确帧状态，播放可做显示插值；逐项按约定验收标准交付并经用户确认。无头游戏引擎与可定制网页组件化排在 1:1 完成并经用户确认之后，不提前实施。",
+    "phase": "paused",
+    "roundsStarted": 6,
+    "maxGoalRounds": 40,
+    "note": "2026-12-20 用户要求暂停；迁往 Mac 后由新会话建立新的任务树继续。"
+  },
+  "tree": {
+    "id": "tree-37eb30375dd18ed9",
+    "title": "1:1 游戏内回放界面实施",
+    "status": "paused",
+    "progress": 0.5444444444444445
+  },
+  "tasks": [
+    {"id": "t76", "parent": "t75", "title": "锁定交付基准与参考对拍集", "status": "paused", "note": "统计页 5 个已有参考的标签中，得分 .980826、社会 .980238 已过整屏 .98+四区 .95 并经独立复核；军事 .979297、经济 .976188 四区过但整屏未过；科技 .973850 缺研究%不完整不可签收。其余实时画面/参考状态尚无有效锚点。"},
+    {"id": "t80", "parent": "t75", "title": "还原 HUD 与交互", "status": "paused", "note": "CivAfri、默认得分表、隐藏附加物、整数格式完成；R2-04 双分/队伍/删除线已做，R2-06 选中对象卡最小真实版（TC/兵营）已做，R2-03 部分完成（时钟后缀）；Workers/idle/产兵带/AgeBar 无证实数据源。run29 22/22。"},
+    {"id": "t81", "parent": "t75", "title": "补齐日志、通知与结束统计", "status": "paused", "note": "得分 .980826、社会 .980238 过独立数值门；军事 .979297、经济 .976188 四区过/整屏未过；科技 .973850（研究% 8/8无公式，仍—，不可签收）；终局结束提示已实现（run29 28/28，11图；对参考01 SSIM .613845，受相机/世界层影响；返回地图→终局HUD→统计仍通）；缺终局HUD构图/时间表。"},
+    {"id": "t82", "parent": "t75", "title": "补数据语义与音频底层（运行时字段与触发映射）", "status": "paused", "note": "B1 全量运行时 SoundEvent、参考WAV采集、四段音乐识别完成；world↔audio对齐仍约±秒级、候选音效触发未确证；B2 PostEvent hook 未批准未做。"},
+    {"id": "t88", "parent": null, "title": "渲染合成第二阶段：damage/FLM/粒子/雾/光照/遮挡与校准", "status": "paused", "note": "native 不绘调试标记；预算提升48MiB/60页/240图，AP 152/189/360/348→当前 run26 lite layers AP 150/186/339/328（renderer峰值559–595MB），297 lite 单mask玩家色+阴影已默认；damage/FLM/雾/地形高分辨率等大量未做。"},
+    {"id": "t89", "parent": null, "title": "音乐：回放音乐状态与 1:1 还原", "status": "paused", "note": "4 首音乐 WAV 已生成并接入网页预览（Range/206 流式、按 world 近似映射选曲/seek/暂停/切段；verify 46/46）。world↔audio 仍是 preliminary（rms~10.2s），仅 4 首音乐无 SFX/环境，UI 标 PREVIEW/非1:1；1:1 验收仍需更准确的 world 对齐与音乐边界验证。"},
+    {"id": "t90", "parent": null, "title": "音效：事件、动作与界面音效的 1:1 还原", "status": "paused", "note": "候选音效在场（23/44事件至少一候选，模板相关≥.20），唯一候选0/2、无可靠触发归因；需要声学标记重录或 PostEvent 观测才能逐事件验收。"},
+    {"id": "t92", "parent": "t75", "title": "播放性能与显示插值激活率优化", "status": "paused", "note": "线性位置插值已实现，播放重绘慢、激活率低，性能待优化。"},
+    {"id": "t93", "parent": null, "title": "覆盖与内存优化：素材缺口、准入与加载器", "status": "paused", "note": "decay-lite 48精灵/1,121 PNG（19.75MB）被旧扫描漏 drawList 叶子发现；viewer 多 lite 源已接但默认关闭、未浏览器A/B。新增无损 alpha-tight：48精灵/512 PNG/18.0MB，三层像素相等，解码860.9→149.7MB(-82.6%)；离线预测默认预算 AP 339→657@6000、328→699@7419，decay marker 417→73、490→75（未浏览器实测，待接 tight）。旧297抽样并集紧裁可省54.7%，值得pilot。"}
+  ],
+  "pendingRound6DispatchesNotCompleted": [
+    "viewer-dev：把 decay-lite-tight 接入 ?decay-lite=1 实验分支（默认 OFF），静态/HTTP 契约验证",
+    "asset-research：旧 297 assetpack-lite 精灵全量 alpha-tight 评估，收益成立则建 tight 包",
+    "ui-research：军事/经济统计页整屏 SSIM < .98 差异归因",
+    "pixel-baseline：独立复核 decay-lite-tight 无损声明 + 社会页 SSIM 复测",
+    "audio-research：四首音乐切换边界细化与 world↔audio 误差评估",
+    "go-implementer：R2-03 Workers/idle/AgeBar/产兵带数据可行性"
+  ]
+}

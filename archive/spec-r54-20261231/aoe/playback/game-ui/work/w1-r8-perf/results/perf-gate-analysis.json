@@ -1,0 +1,2720 @@
+{
+ "schema": "aoe-w1-r8-perf-gate-analysis/1",
+ "generated_at": "2026-12-22T02:00:58.574Z",
+ "registration": {
+  "file": "results/perf-gate-preregistration.json",
+  "sha256": "9c66ef55b6af077d123b333977d3cf74de8803d8c0a3e645eeb8a289c32af401",
+  "registered_at": "2026-12-22T01:52:26.609Z"
+ },
+ "input_hashes": {
+  "baseline_app_sha256": "419c943ac7c5426df4feb1fac8689144d4cafd46a3e1d3a78eb8e7b88424328f",
+  "candidate_app_sha256": "f8918738ed5578273f5dae87ba66dfa69d23be6ccf109594c62f7be587d59618",
+  "snapshot_app_sha256_on_disk": "419c943ac7c5426df4feb1fac8689144d4cafd46a3e1d3a78eb8e7b88424328f",
+  "candidate_app_sha256_on_disk": "f8918738ed5578273f5dae87ba66dfa69d23be6ccf109594c62f7be587d59618",
+  "prereg_golden_baseline": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91"
+ },
+ "analysis_rule": "R8-PERF-GATE = PASS iff G0..G5 all pass; otherwise FAIL. On FAIL: do NOT recommend promoting R8 to default; recommend keeping it opt-in (current default 419c943a unchanged). On PASS: qualified PASS (headless --disable-gpu, frame1200, 6s, this Mac only) with raw data retained.",
+ "main": {
+  "baseline": {
+   "n_expected": 7,
+   "n_loaded": 7,
+   "labels": [
+    "r8-base-r1",
+    "r8-base-r2",
+    "r8-base-r3",
+    "r8-base-r4",
+    "r8-base-r5",
+    "r8-base-r6",
+    "r8-base-r7"
+   ],
+   "appSha256_unique": [
+    "419c943ac7c5426df4feb1fac8689144d4cafd46a3e1d3a78eb8e7b88424328f"
+   ],
+   "shotSha256_unique": [
+    "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91"
+   ],
+   "shotBytes_unique": [
+    3429125
+   ],
+   "trueDrawMsPerDraw": {
+    "values": [
+     10.65,
+     10.73,
+     13.3,
+     12.58,
+     10.79,
+     9.96,
+     12.96
+    ],
+    "median": 10.79,
+    "medianRaw": 10.79,
+    "min": 9.96,
+    "max": 13.3
+   },
+   "legacyRenderMsPerDraw": {
+    "values": [
+     10.5,
+     10.54,
+     13.17,
+     12.37,
+     10.63,
+     9.81,
+     12.82
+    ],
+    "median": 10.63,
+    "medianRaw": 10.63,
+    "min": 9.81,
+    "max": 13.17
+   },
+   "minimapMsPerDraw": {
+    "values": [
+     0.15,
+     0.19,
+     0.13,
+     0.21,
+     0.15,
+     0.15,
+     0.14
+    ],
+    "median": 0.15,
+    "medianRaw": 0.15,
+    "min": 0.13,
+    "max": 0.21
+   },
+   "playingDraws": {
+    "values": [
+     22,
+     62,
+     60,
+     65,
+     64,
+     63,
+     61
+    ],
+    "median": 62,
+    "medianRaw": 62,
+    "min": 22,
+    "max": 65
+   },
+   "activeDraws": {
+    "values": [
+     22,
+     62,
+     60,
+     65,
+     64,
+     62,
+     61
+    ],
+    "median": 62,
+    "medianRaw": 62,
+    "min": 22,
+    "max": 65
+   },
+   "drawCountInWindow": {
+    "values": [
+     28,
+     65,
+     65,
+     69,
+     70,
+     70,
+     65
+    ],
+    "median": 65,
+    "medianRaw": 65,
+    "min": 28,
+    "max": 70
+   },
+   "activePaintRate": {
+    "values": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0.984,
+     1
+    ],
+    "median": 1,
+    "medianRaw": 1,
+    "min": 0.984,
+    "max": 1
+   },
+   "rafP50": {
+    "values": [
+     83.4,
+     83.3,
+     83.4,
+     83.3,
+     83.4,
+     83.3,
+     83.4
+    ],
+    "median": 83.4,
+    "medianRaw": 83.39999999999964,
+    "min": 83.3,
+    "max": 83.4
+   },
+   "rafP90": {
+    "values": [
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100
+    ],
+    "median": 100,
+    "medianRaw": 100,
+    "min": 100,
+    "max": 100
+   },
+   "rafMean": {
+    "values": [
+     90.9,
+     86.02,
+     90,
+     85.89,
+     90.1,
+     87.56,
+     87.7
+    ],
+    "median": 87.7,
+    "medianRaw": 87.7,
+    "min": 85.89,
+    "max": 90.9
+   },
+   "rafActiveRafRate": {
+    "values": [
+     0.957,
+     0.984,
+     0.984,
+     0.985,
+     0.985,
+     0.984,
+     0.984
+    ],
+    "median": 0.984,
+    "medianRaw": 0.9841,
+    "min": 0.957,
+    "max": 0.985
+   },
+   "rafPlayingFrames": {
+    "values": [
+     23,
+     63,
+     61,
+     66,
+     65,
+     64,
+     62
+    ],
+    "median": 63,
+    "medianRaw": 63,
+    "min": 23,
+    "max": 66
+   },
+   "windowMs": {
+    "values": [
+     10569,
+     14018,
+     14028,
+     14074,
+     14157,
+     14067,
+     13874
+    ],
+    "median": 14028,
+    "medianRaw": 14028,
+    "min": 10569,
+    "max": 14157
+   },
+   "consoleErrors_total": 0,
+   "fatal_count": 0,
+   "loadavgStart": [
+    [
+     9.23,
+     6.92,
+     6.23
+    ],
+    [
+     11.35,
+     7.63,
+     6.5
+    ],
+    [
+     10.24,
+     7.51,
+     6.48
+    ],
+    [
+     13.09,
+     8.55,
+     6.9
+    ],
+    [
+     12,
+     8.46,
+     6.89
+    ],
+    [
+     12.11,
+     8.88,
+     7.11
+    ],
+    [
+     10.58,
+     8.69,
+     7.07
+    ]
+   ],
+   "loadavgEnd": [
+    [
+     9.05,
+     6.96,
+     6.25
+    ],
+    [
+     10.24,
+     7.51,
+     6.48
+    ],
+    [
+     10.51,
+     7.72,
+     6.57
+    ],
+    [
+     12,
+     8.46,
+     6.89
+    ],
+    [
+     12.44,
+     8.71,
+     7
+    ],
+    [
+     10.58,
+     8.69,
+     7.07
+    ],
+    [
+     9.69,
+     8.57,
+     7.04
+    ]
+   ],
+   "raws": [
+    {
+     "label": "r8-base-r1",
+     "arm": "baseline",
+     "exists": true,
+     "file": "results/perf/r8-base-r1.json",
+     "generated_at": "2026-12-22T01:53:41.564Z",
+     "finishedAt": "2026-12-22T01:53:58.110Z",
+     "appSha256": "419c943ac7c5426df4feb1fac8689144d4cafd46a3e1d3a78eb8e7b88424328f",
+     "query": "",
+     "inputs": {
+      "frame": 1200,
+      "traceId": 2959,
+      "playMs": 6000,
+      "chromeHeadless": true,
+      "disableGpu": true,
+      "indexHtmlSha256": "569febf67a6c4c8b1a8143788e15dffbb537a2dc5ee73c06345585020a5f129e",
+      "appCssSha256": "43e0fcdb7b8b5322a427bbb9d7098ba98f059378bc6e28b5462793bccef31521",
+      "uiFontsJsSha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+      "serverMjsSha256": "8f03040b2b5fdde6fab3fc526b6232a06b1b4ba9aaa4659382e5a10e7d307c49"
+     },
+     "shot": {
+      "sha256": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91",
+      "bytes": 3429125,
+      "width": 1920,
+      "height": 1080,
+      "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-r8-perf/shots/perf/r8-base-r1-frame1200.png"
+     },
+     "trueDrawMsPerDraw": 10.65,
+     "legacyRenderMsPerDraw": 10.5,
+     "estDrawMsPerDraw": 10.53,
+     "drawCountInWindow": 28,
+     "renderTotalMsAvgBefore": 45,
+     "renderTotalMsAvgAfter": 21.6,
+     "minimapMsPerDraw": 0.15,
+     "playingDraws": 22,
+     "activeDraws": 22,
+     "activePaintRate": 1,
+     "fallbackReasons": {
+      "noLook": 0,
+      "tZero": 0,
+      "active": 22
+     },
+     "rafP50": 83.39999999999964,
+     "rafP90": 100,
+     "rafMean": 90.9,
+     "rafN": 22,
+     "rafMin": 16.699999999999818,
+     "rafMax": 216.59999999999945,
+     "rafTotalFrames": 35,
+     "rafPlayingFrames": 23,
+     "rafActiveFrames": 22,
+     "rafActiveRafRate": 0.9565,
+     "windowMs": 10569,
+     "pauseMs": 6946,
+     "consoleErrors": 0,
+     "consoleErrorsList": [],
+     "fatal": null,
+     "loadavgAtStart": [
+      9.23193359375,
+      6.9208984375,
+      6.22509765625
+     ],
+     "loadavgAtEnd": [
+      9.0546875,
+      6.95654296875,
+      6.24560546875
+     ],
+     "url": "http://127.0.0.1:57228/"
+    },
+    {
+     "label": "r8-base-r2",
+     "arm": "baseline",
+     "exists": true,
+     "file": "results/perf/r8-base-r2.json",
+     "generated_at": "2026-12-22T01:54:37.985Z",
+     "finishedAt": "2026-12-22T01:54:57.985Z",
+     "appSha256": "419c943ac7c5426df4feb1fac8689144d4cafd46a3e1d3a78eb8e7b88424328f",
+     "query": "",
+     "inputs": {
+      "frame": 1200,
+      "traceId": 2959,
+      "playMs": 6000,
+      "chromeHeadless": true,
+      "disableGpu": true,
+      "indexHtmlSha256": "569febf67a6c4c8b1a8143788e15dffbb537a2dc5ee73c06345585020a5f129e",
+      "appCssSha256": "43e0fcdb7b8b5322a427bbb9d7098ba98f059378bc6e28b5462793bccef31521",
+      "uiFontsJsSha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+      "serverMjsSha256": "8f03040b2b5fdde6fab3fc526b6232a06b1b4ba9aaa4659382e5a10e7d307c49"
+     },
+     "shot": {
+      "sha256": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91",
+      "bytes": 3429125,
+      "width": 1920,
+      "height": 1080,
+      "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-r8-perf/shots/perf/r8-base-r2-frame1200.png"
+     },
+     "trueDrawMsPerDraw": 10.73,
+     "legacyRenderMsPerDraw": 10.54,
+     "estDrawMsPerDraw": 10.48,
+     "drawCountInWindow": 65,
+     "renderTotalMsAvgBefore": 43.1,
+     "renderTotalMsAvgAfter": 16.5,
+     "minimapMsPerDraw": 0.19,
+     "playingDraws": 62,
+     "activeDraws": 62,
+     "activePaintRate": 1,
+     "fallbackReasons": {
+      "noLook": 0,
+      "tZero": 0,
+      "active": 62
+     },
+     "rafP50": 83.30000000000018,
+     "rafP90": 100,
+     "rafMean": 86.02,
+     "rafN": 62,
+     "rafMin": 16.699999999999818,
+     "rafMax": 100.10000000000036,
+     "rafTotalFrames": 76,
+     "rafPlayingFrames": 63,
+     "rafActiveFrames": 62,
+     "rafActiveRafRate": 0.9841,
+     "windowMs": 14018,
+     "pauseMs": 10485.699999988079,
+     "consoleErrors": 0,
+     "consoleErrorsList": [],
+     "fatal": null,
+     "loadavgAtStart": [
+      11.349609375,
+      7.6259765625,
+      6.5048828125
+     ],
+     "loadavgAtEnd": [
+      10.23828125,
+      7.5068359375,
+      6.47509765625
+     ],
+     "url": "http://127.0.0.1:57400/"
+    },
+    {
+     "label": "r8-base-r3",
+     "arm": "baseline",
+     "exists": true,
+     "file": "results/perf/r8-base-r3.json",
+     "generated_at": "2026-12-22T01:54:58.076Z",
+     "finishedAt": "2026-12-22T01:55:18.034Z",
+     "appSha256": "419c943ac7c5426df4feb1fac8689144d4cafd46a3e1d3a78eb8e7b88424328f",
+     "query": "",
+     "inputs": {
+      "frame": 1200,
+      "traceId": 2959,
+      "playMs": 6000,
+      "chromeHeadless": true,
+      "disableGpu": true,
+      "indexHtmlSha256": "569febf67a6c4c8b1a8143788e15dffbb537a2dc5ee73c06345585020a5f129e",
+      "appCssSha256": "43e0fcdb7b8b5322a427bbb9d7098ba98f059378bc6e28b5462793bccef31521",
+      "uiFontsJsSha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+      "serverMjsSha256": "8f03040b2b5fdde6fab3fc526b6232a06b1b4ba9aaa4659382e5a10e7d307c49"
+     },
+     "shot": {
+      "sha256": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91",
+      "bytes": 3429125,
+      "width": 1920,
+      "height": 1080,
+      "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-r8-perf/shots/perf/r8-base-r3-frame1200.png"
+     },
+     "trueDrawMsPerDraw": 13.3,
+     "legacyRenderMsPerDraw": 13.17,
+     "estDrawMsPerDraw": 13.16,
+     "drawCountInWindow": 65,
+     "renderTotalMsAvgBefore": 43.5,
+     "renderTotalMsAvgAfter": 18.7,
+     "minimapMsPerDraw": 0.13,
+     "playingDraws": 60,
+     "activeDraws": 60,
+     "activePaintRate": 1,
+     "fallbackReasons": {
+      "noLook": 0,
+      "tZero": 0,
+      "active": 60
+     },
+     "rafP50": 83.40000000000055,
+     "rafP90": 100,
+     "rafMean": 90,
+     "rafN": 60,
+     "rafMin": 16.699999999999818,
+     "rafMax": 100.10000000000036,
+     "rafTotalFrames": 68,
+     "rafPlayingFrames": 61,
+     "rafActiveFrames": 60,
+     "rafActiveRafRate": 0.9836,
+     "windowMs": 14028,
+     "pauseMs": 10621.5,
+     "consoleErrors": 0,
+     "consoleErrorsList": [],
+     "fatal": null,
+     "loadavgAtStart": [
+      10.23828125,
+      7.5068359375,
+      6.47509765625
+     ],
+     "loadavgAtEnd": [
+      10.5068359375,
+      7.720703125,
+      6.5703125
+     ],
+     "url": "http://127.0.0.1:57465/"
+    },
+    {
+     "label": "r8-base-r4",
+     "arm": "baseline",
+     "exists": true,
+     "file": "results/perf/r8-base-r4.json",
+     "generated_at": "2026-12-22T01:55:58.205Z",
+     "finishedAt": "2026-12-22T01:56:18.003Z",
+     "appSha256": "419c943ac7c5426df4feb1fac8689144d4cafd46a3e1d3a78eb8e7b88424328f",
+     "query": "",
+     "inputs": {
+      "frame": 1200,
+      "traceId": 2959,
+      "playMs": 6000,
+      "chromeHeadless": true,
+      "disableGpu": true,
+      "indexHtmlSha256": "569febf67a6c4c8b1a8143788e15dffbb537a2dc5ee73c06345585020a5f129e",
+      "appCssSha256": "43e0fcdb7b8b5322a427bbb9d7098ba98f059378bc6e28b5462793bccef31521",
+      "uiFontsJsSha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+      "serverMjsSha256": "8f03040b2b5fdde6fab3fc526b6232a06b1b4ba9aaa4659382e5a10e7d307c49"
+     },
+     "shot": {
+      "sha256": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91",
+      "bytes": 3429125,
+      "width": 1920,
+      "height": 1080,
+      "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-r8-perf/shots/perf/r8-base-r4-frame1200.png"
+     },
+     "trueDrawMsPerDraw": 12.58,
+     "legacyRenderMsPerDraw": 12.37,
+     "estDrawMsPerDraw": 12.38,
+     "drawCountInWindow": 69,
+     "renderTotalMsAvgBefore": 46.2,
+     "renderTotalMsAvgAfter": 17.9,
+     "minimapMsPerDraw": 0.21,
+     "playingDraws": 65,
+     "activeDraws": 65,
+     "activePaintRate": 1,
+     "fallbackReasons": {
+      "noLook": 0,
+      "tZero": 0,
+      "active": 65
+     },
+     "rafP50": 83.30000000000109,
+     "rafP90": 100,
+     "rafMean": 85.89,
+     "rafN": 65,
+     "rafMin": 16.699999999999818,
+     "rafMax": 100.10000000000036,
+     "rafTotalFrames": 76,
+     "rafPlayingFrames": 66,
+     "rafActiveFrames": 65,
+     "rafActiveRafRate": 0.9848,
+     "windowMs": 14074,
+     "pauseMs": 10643.300000011921,
+     "consoleErrors": 0,
+     "consoleErrorsList": [],
+     "fatal": null,
+     "loadavgAtStart": [
+      13.0888671875,
+      8.5458984375,
+      6.900390625
+     ],
+     "loadavgAtEnd": [
+      11.99853515625,
+      8.46142578125,
+      6.8896484375
+     ],
+     "url": "http://127.0.0.1:57706/"
+    },
+    {
+     "label": "r8-base-r5",
+     "arm": "baseline",
+     "exists": true,
+     "file": "results/perf/r8-base-r5.json",
+     "generated_at": "2026-12-22T01:56:18.092Z",
+     "finishedAt": "2026-12-22T01:56:38.413Z",
+     "appSha256": "419c943ac7c5426df4feb1fac8689144d4cafd46a3e1d3a78eb8e7b88424328f",
+     "query": "",
+     "inputs": {
+      "frame": 1200,
+      "traceId": 2959,
+      "playMs": 6000,
+      "chromeHeadless": true,
+      "disableGpu": true,
+      "indexHtmlSha256": "569febf67a6c4c8b1a8143788e15dffbb537a2dc5ee73c06345585020a5f129e",
+      "appCssSha256": "43e0fcdb7b8b5322a427bbb9d7098ba98f059378bc6e28b5462793bccef31521",
+      "uiFontsJsSha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+      "serverMjsSha256": "8f03040b2b5fdde6fab3fc526b6232a06b1b4ba9aaa4659382e5a10e7d307c49"
+     },
+     "shot": {
+      "sha256": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91",
+      "bytes": 3429125,
+      "width": 1920,
+      "height": 1080,
+      "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-r8-perf/shots/perf/r8-base-r5-frame1200.png"
+     },
+     "trueDrawMsPerDraw": 10.79,
+     "legacyRenderMsPerDraw": 10.63,
+     "estDrawMsPerDraw": 10.66,
+     "drawCountInWindow": 70,
+     "renderTotalMsAvgBefore": 45.5,
+     "renderTotalMsAvgAfter": 16.2,
+     "minimapMsPerDraw": 0.15,
+     "playingDraws": 64,
+     "activeDraws": 64,
+     "activePaintRate": 1,
+     "fallbackReasons": {
+      "noLook": 0,
+      "tZero": 0,
+      "active": 64
+     },
+     "rafP50": 83.39999999999964,
+     "rafP90": 100,
+     "rafMean": 90.1,
+     "rafN": 64,
+     "rafMin": 16.600000000000364,
+     "rafMax": 233.3000000000011,
+     "rafTotalFrames": 78,
+     "rafPlayingFrames": 65,
+     "rafActiveFrames": 64,
+     "rafActiveRafRate": 0.9846,
+     "windowMs": 14157,
+     "pauseMs": 10760.700000047684,
+     "consoleErrors": 0,
+     "consoleErrorsList": [],
+     "fatal": null,
+     "loadavgAtStart": [
+      11.99853515625,
+      8.46142578125,
+      6.8896484375
+     ],
+     "loadavgAtEnd": [
+      12.443359375,
+      8.7060546875,
+      7.00244140625
+     ],
+     "url": "http://127.0.0.1:57765/"
+    },
+    {
+     "label": "r8-base-r6",
+     "arm": "baseline",
+     "exists": true,
+     "file": "results/perf/r8-base-r6.json",
+     "generated_at": "2026-12-22T01:57:18.311Z",
+     "finishedAt": "2026-12-22T01:57:38.333Z",
+     "appSha256": "419c943ac7c5426df4feb1fac8689144d4cafd46a3e1d3a78eb8e7b88424328f",
+     "query": "",
+     "inputs": {
+      "frame": 1200,
+      "traceId": 2959,
+      "playMs": 6000,
+      "chromeHeadless": true,
+      "disableGpu": true,
+      "indexHtmlSha256": "569febf67a6c4c8b1a8143788e15dffbb537a2dc5ee73c06345585020a5f129e",
+      "appCssSha256": "43e0fcdb7b8b5322a427bbb9d7098ba98f059378bc6e28b5462793bccef31521",
+      "uiFontsJsSha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+      "serverMjsSha256": "8f03040b2b5fdde6fab3fc526b6232a06b1b4ba9aaa4659382e5a10e7d307c49"
+     },
+     "shot": {
+      "sha256": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91",
+      "bytes": 3429125,
+      "width": 1920,
+      "height": 1080,
+      "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-r8-perf/shots/perf/r8-base-r6-frame1200.png"
+     },
+     "trueDrawMsPerDraw": 9.96,
+     "legacyRenderMsPerDraw": 9.81,
+     "estDrawMsPerDraw": 9.83,
+     "drawCountInWindow": 70,
+     "renderTotalMsAvgBefore": 45.6,
+     "renderTotalMsAvgAfter": 15.5,
+     "minimapMsPerDraw": 0.15,
+     "playingDraws": 63,
+     "activeDraws": 62,
+     "activePaintRate": 0.9841,
+     "fallbackReasons": {
+      "noLook": 0,
+      "tZero": 1,
+      "active": 62
+     },
+     "rafP50": 83.30000000000109,
+     "rafP90": 100,
+     "rafMean": 87.56,
+     "rafN": 63,
+     "rafMin": 16.699999999999818,
+     "rafMax": 200,
+     "rafTotalFrames": 75,
+     "rafPlayingFrames": 64,
+     "rafActiveFrames": 63,
+     "rafActiveRafRate": 0.9844,
+     "windowMs": 14067,
+     "pauseMs": 10438.600000023842,
+     "consoleErrors": 0,
+     "consoleErrorsList": [],
+     "fatal": null,
+     "loadavgAtStart": [
+      12.109375,
+      8.88330078125,
+      7.10546875
+     ],
+     "loadavgAtEnd": [
+      10.57763671875,
+      8.6943359375,
+      7.068359375
+     ],
+     "url": "http://127.0.0.1:57966/"
+    },
+    {
+     "label": "r8-base-r7",
+     "arm": "baseline",
+     "exists": true,
+     "file": "results/perf/r8-base-r7.json",
+     "generated_at": "2026-12-22T01:57:38.412Z",
+     "finishedAt": "2026-12-22T01:57:58.060Z",
+     "appSha256": "419c943ac7c5426df4feb1fac8689144d4cafd46a3e1d3a78eb8e7b88424328f",
+     "query": "",
+     "inputs": {
+      "frame": 1200,
+      "traceId": 2959,
+      "playMs": 6000,
+      "chromeHeadless": true,
+      "disableGpu": true,
+      "indexHtmlSha256": "569febf67a6c4c8b1a8143788e15dffbb537a2dc5ee73c06345585020a5f129e",
+      "appCssSha256": "43e0fcdb7b8b5322a427bbb9d7098ba98f059378bc6e28b5462793bccef31521",
+      "uiFontsJsSha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+      "serverMjsSha256": "8f03040b2b5fdde6fab3fc526b6232a06b1b4ba9aaa4659382e5a10e7d307c49"
+     },
+     "shot": {
+      "sha256": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91",
+      "bytes": 3429125,
+      "width": 1920,
+      "height": 1080,
+      "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-r8-perf/shots/perf/r8-base-r7-frame1200.png"
+     },
+     "trueDrawMsPerDraw": 12.96,
+     "legacyRenderMsPerDraw": 12.82,
+     "estDrawMsPerDraw": 12.78,
+     "drawCountInWindow": 65,
+     "renderTotalMsAvgBefore": 45.8,
+     "renderTotalMsAvgAfter": 18.4,
+     "minimapMsPerDraw": 0.14,
+     "playingDraws": 61,
+     "activeDraws": 61,
+     "activePaintRate": 1,
+     "fallbackReasons": {
+      "noLook": 0,
+      "tZero": 0,
+      "active": 61
+     },
+     "rafP50": 83.39999999999964,
+     "rafP90": 100,
+     "rafMean": 87.7,
+     "rafN": 61,
+     "rafMin": 16.600000000000364,
+     "rafMax": 100.10000000000036,
+     "rafTotalFrames": 71,
+     "rafPlayingFrames": 62,
+     "rafActiveFrames": 61,
+     "rafActiveRafRate": 0.9839,
+     "windowMs": 13874,
+     "pauseMs": 10420.800000011921,
+     "consoleErrors": 0,
+     "consoleErrorsList": [],
+     "fatal": null,
+     "loadavgAtStart": [
+      10.57763671875,
+      8.6943359375,
+      7.068359375
+     ],
+     "loadavgAtEnd": [
+      9.6943359375,
+      8.5712890625,
+      7.0439453125
+     ],
+     "url": "http://127.0.0.1:58027/"
+    }
+   ]
+  },
+  "candidate": {
+   "n_expected": 7,
+   "n_loaded": 7,
+   "labels": [
+    "r8-cand-r1",
+    "r8-cand-r2",
+    "r8-cand-r3",
+    "r8-cand-r4",
+    "r8-cand-r5",
+    "r8-cand-r6",
+    "r8-cand-r7"
+   ],
+   "appSha256_unique": [
+    "f8918738ed5578273f5dae87ba66dfa69d23be6ccf109594c62f7be587d59618"
+   ],
+   "shotSha256_unique": [
+    "4d44d93cf6420e901bc08d9f11015b82341d786729d7812fdc21b774c2729c84"
+   ],
+   "shotBytes_unique": [
+    3410972
+   ],
+   "trueDrawMsPerDraw": {
+    "values": [
+     83.78,
+     82.29,
+     83.53,
+     82.71,
+     80.97,
+     81.28,
+     84.72
+    ],
+    "median": 82.71,
+    "medianRaw": 82.71,
+    "min": 80.97,
+    "max": 84.72
+   },
+   "legacyRenderMsPerDraw": {
+    "values": [
+     83.61,
+     82.11,
+     83.38,
+     82.57,
+     80.81,
+     81.12,
+     84.56
+    ],
+    "median": 82.57,
+    "medianRaw": 82.57,
+    "min": 80.81,
+    "max": 84.56
+   },
+   "minimapMsPerDraw": {
+    "values": [
+     0.17,
+     0.17,
+     0.15,
+     0.14,
+     0.16,
+     0.16,
+     0.15
+    ],
+    "median": 0.16,
+    "medianRaw": 0.16,
+    "min": 0.14,
+    "max": 0.17
+   },
+   "playingDraws": {
+    "values": [
+     48,
+     51,
+     57,
+     50,
+     46,
+     48,
+     50
+    ],
+    "median": 50,
+    "medianRaw": 50,
+    "min": 46,
+    "max": 57
+   },
+   "activeDraws": {
+    "values": [
+     29,
+     37,
+     37,
+     37,
+     33,
+     33,
+     30
+    ],
+    "median": 33,
+    "medianRaw": 33,
+    "min": 29,
+    "max": 37
+   },
+   "drawCountInWindow": {
+    "values": [
+     52,
+     55,
+     59,
+     54,
+     52,
+     52,
+     53
+    ],
+    "median": 53,
+    "medianRaw": 53,
+    "min": 52,
+    "max": 59
+   },
+   "activePaintRate": {
+    "values": [
+     0.604,
+     0.726,
+     0.649,
+     0.74,
+     0.717,
+     0.688,
+     0.6
+    ],
+    "median": 0.688,
+    "medianRaw": 0.6875,
+    "min": 0.6,
+    "max": 0.74
+   },
+   "rafP50": {
+    "values": [
+     100.1,
+     100,
+     100.1,
+     100,
+     116.6,
+     116.6,
+     100
+    ],
+    "median": 100.1,
+    "medianRaw": 100.09999999999945,
+    "min": 100,
+    "max": 116.6
+   },
+   "rafP90": {
+    "values": [
+     116.7,
+     116.7,
+     116.7,
+     116.7,
+     116.7,
+     116.7,
+     116.8
+    ],
+    "median": 116.7,
+    "medianRaw": 116.70000000000073,
+    "min": 116.7,
+    "max": 116.8
+   },
+   "rafMean": {
+    "values": [
+     104.86,
+     102.94,
+     104.67,
+     105.66,
+     109.42,
+     105.55,
+     105.99
+    ],
+    "median": 105.55,
+    "medianRaw": 105.55,
+    "min": 102.94,
+    "max": 109.42
+   },
+   "rafActiveRafRate": {
+    "values": [
+     0.592,
+     0.712,
+     0.638,
+     0.726,
+     0.702,
+     0.673,
+     0.588
+    ],
+    "median": 0.673,
+    "medianRaw": 0.6735,
+    "min": 0.588,
+    "max": 0.726
+   },
+   "rafPlayingFrames": {
+    "values": [
+     49,
+     52,
+     58,
+     51,
+     47,
+     49,
+     51
+    ],
+    "median": 51,
+    "medianRaw": 51,
+    "min": 47,
+    "max": 58
+   },
+   "windowMs": {
+    "values": [
+     13573,
+     13815,
+     13330,
+     13939,
+     13572,
+     13510,
+     13965
+    ],
+    "median": 13573,
+    "medianRaw": 13573,
+    "min": 13330,
+    "max": 13965
+   },
+   "consoleErrors_total": 0,
+   "fatal_count": 0,
+   "loadavgStart": [
+    [
+     9.05,
+     6.96,
+     6.25
+    ],
+    [
+     10.2,
+     7.3,
+     6.38
+    ],
+    [
+     10.51,
+     7.72,
+     6.57
+    ],
+    [
+     11.55,
+     8.04,
+     6.7
+    ],
+    [
+     12.44,
+     8.71,
+     7
+    ],
+    [
+     12.97,
+     8.93,
+     7.1
+    ],
+    [
+     9.69,
+     8.57,
+     7.04
+    ]
+   ],
+   "loadavgEnd": [
+    [
+     9.08,
+     7.04,
+     6.28
+    ],
+    [
+     11.35,
+     7.63,
+     6.5
+    ],
+    [
+     11.55,
+     8.04,
+     6.7
+    ],
+    [
+     13.09,
+     8.55,
+     6.9
+    ],
+    [
+     12.97,
+     8.93,
+     7.1
+    ],
+    [
+     12.11,
+     8.88,
+     7.11
+    ],
+    [
+     10.4,
+     8.81,
+     7.16
+    ]
+   ],
+   "raws": [
+    {
+     "label": "r8-cand-r1",
+     "arm": "candidate",
+     "exists": true,
+     "file": "results/perf/r8-cand-r1.json",
+     "generated_at": "2026-12-22T01:53:58.190Z",
+     "finishedAt": "2026-12-22T01:54:17.890Z",
+     "appSha256": "f8918738ed5578273f5dae87ba66dfa69d23be6ccf109594c62f7be587d59618",
+     "query": "",
+     "inputs": {
+      "frame": 1200,
+      "traceId": 2959,
+      "playMs": 6000,
+      "chromeHeadless": true,
+      "disableGpu": true,
+      "indexHtmlSha256": "569febf67a6c4c8b1a8143788e15dffbb537a2dc5ee73c06345585020a5f129e",
+      "appCssSha256": "43e0fcdb7b8b5322a427bbb9d7098ba98f059378bc6e28b5462793bccef31521",
+      "uiFontsJsSha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+      "serverMjsSha256": "8f03040b2b5fdde6fab3fc526b6232a06b1b4ba9aaa4659382e5a10e7d307c49"
+     },
+     "shot": {
+      "sha256": "4d44d93cf6420e901bc08d9f11015b82341d786729d7812fdc21b774c2729c84",
+      "bytes": 3410972,
+      "width": 1920,
+      "height": 1080,
+      "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-r8-perf/shots/perf/r8-cand-r1-frame1200.png"
+     },
+     "trueDrawMsPerDraw": 83.78,
+     "legacyRenderMsPerDraw": 83.61,
+     "estDrawMsPerDraw": 83.63,
+     "drawCountInWindow": 52,
+     "renderTotalMsAvgBefore": 114.7,
+     "renderTotalMsAvgAfter": 90.3,
+     "minimapMsPerDraw": 0.17,
+     "playingDraws": 48,
+     "activeDraws": 29,
+     "activePaintRate": 0.6042,
+     "fallbackReasons": {
+      "noLook": 19,
+      "tZero": 0,
+      "active": 29
+     },
+     "rafP50": 100.09999999999945,
+     "rafP90": 116.70000000000073,
+     "rafMean": 104.86,
+     "rafN": 48,
+     "rafMin": 16.600000000000364,
+     "rafMax": 133.3000000000011,
+     "rafTotalFrames": 56,
+     "rafPlayingFrames": 49,
+     "rafActiveFrames": 29,
+     "rafActiveRafRate": 0.5918,
+     "windowMs": 13573,
+     "pauseMs": 10379.600000023842,
+     "consoleErrors": 0,
+     "consoleErrorsList": [],
+     "fatal": null,
+     "loadavgAtStart": [
+      9.0546875,
+      6.95654296875,
+      6.24560546875
+     ],
+     "loadavgAtEnd": [
+      9.0810546875,
+      7.0380859375,
+      6.283203125
+     ],
+     "url": "http://127.0.0.1:57284/"
+    },
+    {
+     "label": "r8-cand-r2",
+     "arm": "candidate",
+     "exists": true,
+     "file": "results/perf/r8-cand-r2.json",
+     "generated_at": "2026-12-22T01:54:17.974Z",
+     "finishedAt": "2026-12-22T01:54:37.889Z",
+     "appSha256": "f8918738ed5578273f5dae87ba66dfa69d23be6ccf109594c62f7be587d59618",
+     "query": "",
+     "inputs": {
+      "frame": 1200,
+      "traceId": 2959,
+      "playMs": 6000,
+      "chromeHeadless": true,
+      "disableGpu": true,
+      "indexHtmlSha256": "569febf67a6c4c8b1a8143788e15dffbb537a2dc5ee73c06345585020a5f129e",
+      "appCssSha256": "43e0fcdb7b8b5322a427bbb9d7098ba98f059378bc6e28b5462793bccef31521",
+      "uiFontsJsSha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+      "serverMjsSha256": "8f03040b2b5fdde6fab3fc526b6232a06b1b4ba9aaa4659382e5a10e7d307c49"
+     },
+     "shot": {
+      "sha256": "4d44d93cf6420e901bc08d9f11015b82341d786729d7812fdc21b774c2729c84",
+      "bytes": 3410972,
+      "width": 1920,
+      "height": 1080,
+      "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-r8-perf/shots/perf/r8-cand-r2-frame1200.png"
+     },
+     "trueDrawMsPerDraw": 82.29,
+     "legacyRenderMsPerDraw": 82.11,
+     "estDrawMsPerDraw": 82.13,
+     "drawCountInWindow": 55,
+     "renderTotalMsAvgBefore": 111.7,
+     "renderTotalMsAvgAfter": 88.3,
+     "minimapMsPerDraw": 0.17,
+     "playingDraws": 51,
+     "activeDraws": 37,
+     "activePaintRate": 0.7255,
+     "fallbackReasons": {
+      "noLook": 14,
+      "tZero": 0,
+      "active": 37
+     },
+     "rafP50": 100,
+     "rafP90": 116.70000000000073,
+     "rafMean": 102.94,
+     "rafN": 51,
+     "rafMin": 16.700000000000728,
+     "rafMax": 116.79999999999927,
+     "rafTotalFrames": 59,
+     "rafPlayingFrames": 52,
+     "rafActiveFrames": 37,
+     "rafActiveRafRate": 0.7115,
+     "windowMs": 13815,
+     "pauseMs": 10629.300000011921,
+     "consoleErrors": 0,
+     "consoleErrorsList": [],
+     "fatal": null,
+     "loadavgAtStart": [
+      10.1953125,
+      7.302734375,
+      6.380859375
+     ],
+     "loadavgAtEnd": [
+      11.349609375,
+      7.6259765625,
+      6.5048828125
+     ],
+     "url": "http://127.0.0.1:57345/"
+    },
+    {
+     "label": "r8-cand-r3",
+     "arm": "candidate",
+     "exists": true,
+     "file": "results/perf/r8-cand-r3.json",
+     "generated_at": "2026-12-22T01:55:18.116Z",
+     "finishedAt": "2026-12-22T01:55:37.999Z",
+     "appSha256": "f8918738ed5578273f5dae87ba66dfa69d23be6ccf109594c62f7be587d59618",
+     "query": "",
+     "inputs": {
+      "frame": 1200,
+      "traceId": 2959,
+      "playMs": 6000,
+      "chromeHeadless": true,
+      "disableGpu": true,
+      "indexHtmlSha256": "569febf67a6c4c8b1a8143788e15dffbb537a2dc5ee73c06345585020a5f129e",
+      "appCssSha256": "43e0fcdb7b8b5322a427bbb9d7098ba98f059378bc6e28b5462793bccef31521",
+      "uiFontsJsSha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+      "serverMjsSha256": "8f03040b2b5fdde6fab3fc526b6232a06b1b4ba9aaa4659382e5a10e7d307c49"
+     },
+     "shot": {
+      "sha256": "4d44d93cf6420e901bc08d9f11015b82341d786729d7812fdc21b774c2729c84",
+      "bytes": 3410972,
+      "width": 1920,
+      "height": 1080,
+      "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-r8-perf/shots/perf/r8-cand-r3-frame1200.png"
+     },
+     "trueDrawMsPerDraw": 83.53,
+     "legacyRenderMsPerDraw": 83.38,
+     "estDrawMsPerDraw": 83.35,
+     "drawCountInWindow": 59,
+     "renderTotalMsAvgBefore": 114,
+     "renderTotalMsAvgAfter": 89.4,
+     "minimapMsPerDraw": 0.15,
+     "playingDraws": 57,
+     "activeDraws": 37,
+     "activePaintRate": 0.6491,
+     "fallbackReasons": {
+      "noLook": 20,
+      "tZero": 0,
+      "active": 37
+     },
+     "rafP50": 100.10000000000036,
+     "rafP90": 116.70000000000073,
+     "rafMean": 104.67,
+     "rafN": 57,
+     "rafMin": 16.699999999999818,
+     "rafMax": 133.39999999999964,
+     "rafTotalFrames": 62,
+     "rafPlayingFrames": 58,
+     "rafActiveFrames": 37,
+     "rafActiveRafRate": 0.6379,
+     "windowMs": 13330,
+     "pauseMs": 11211.200000047684,
+     "consoleErrors": 0,
+     "consoleErrorsList": [],
+     "fatal": null,
+     "loadavgAtStart": [
+      10.5068359375,
+      7.720703125,
+      6.5703125
+     ],
+     "loadavgAtEnd": [
+      11.552734375,
+      8.041015625,
+      6.69775390625
+     ],
+     "url": "http://127.0.0.1:57525/"
+    },
+    {
+     "label": "r8-cand-r4",
+     "arm": "candidate",
+     "exists": true,
+     "file": "results/perf/r8-cand-r4.json",
+     "generated_at": "2026-12-22T01:55:38.084Z",
+     "finishedAt": "2026-12-22T01:55:58.115Z",
+     "appSha256": "f8918738ed5578273f5dae87ba66dfa69d23be6ccf109594c62f7be587d59618",
+     "query": "",
+     "inputs": {
+      "frame": 1200,
+      "traceId": 2959,
+      "playMs": 6000,
+      "chromeHeadless": true,
+      "disableGpu": true,
+      "indexHtmlSha256": "569febf67a6c4c8b1a8143788e15dffbb537a2dc5ee73c06345585020a5f129e",
+      "appCssSha256": "43e0fcdb7b8b5322a427bbb9d7098ba98f059378bc6e28b5462793bccef31521",
+      "uiFontsJsSha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+      "serverMjsSha256": "8f03040b2b5fdde6fab3fc526b6232a06b1b4ba9aaa4659382e5a10e7d307c49"
+     },
+     "shot": {
+      "sha256": "4d44d93cf6420e901bc08d9f11015b82341d786729d7812fdc21b774c2729c84",
+      "bytes": 3410972,
+      "width": 1920,
+      "height": 1080,
+      "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-r8-perf/shots/perf/r8-cand-r4-frame1200.png"
+     },
+     "trueDrawMsPerDraw": 82.71,
+     "legacyRenderMsPerDraw": 82.57,
+     "estDrawMsPerDraw": 82.53,
+     "drawCountInWindow": 54,
+     "renderTotalMsAvgBefore": 112.7,
+     "renderTotalMsAvgAfter": 88.9,
+     "minimapMsPerDraw": 0.14,
+     "playingDraws": 50,
+     "activeDraws": 37,
+     "activePaintRate": 0.74,
+     "fallbackReasons": {
+      "noLook": 13,
+      "tZero": 0,
+      "active": 37
+     },
+     "rafP50": 100,
+     "rafP90": 116.69999999999982,
+     "rafMean": 105.66,
+     "rafN": 50,
+     "rafMin": 16.699999999999818,
+     "rafMax": 200,
+     "rafTotalFrames": 58,
+     "rafPlayingFrames": 51,
+     "rafActiveFrames": 37,
+     "rafActiveRafRate": 0.7255,
+     "windowMs": 13939,
+     "pauseMs": 10648.300000011921,
+     "consoleErrors": 0,
+     "consoleErrorsList": [],
+     "fatal": null,
+     "loadavgAtStart": [
+      11.552734375,
+      8.041015625,
+      6.69775390625
+     ],
+     "loadavgAtEnd": [
+      13.0888671875,
+      8.5458984375,
+      6.900390625
+     ],
+     "url": "http://127.0.0.1:57641/"
+    },
+    {
+     "label": "r8-cand-r5",
+     "arm": "candidate",
+     "exists": true,
+     "file": "results/perf/r8-cand-r5.json",
+     "generated_at": "2026-12-22T01:56:38.495Z",
+     "finishedAt": "2026-12-22T01:56:58.332Z",
+     "appSha256": "f8918738ed5578273f5dae87ba66dfa69d23be6ccf109594c62f7be587d59618",
+     "query": "",
+     "inputs": {
+      "frame": 1200,
+      "traceId": 2959,
+      "playMs": 6000,
+      "chromeHeadless": true,
+      "disableGpu": true,
+      "indexHtmlSha256": "569febf67a6c4c8b1a8143788e15dffbb537a2dc5ee73c06345585020a5f129e",
+      "appCssSha256": "43e0fcdb7b8b5322a427bbb9d7098ba98f059378bc6e28b5462793bccef31521",
+      "uiFontsJsSha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+      "serverMjsSha256": "8f03040b2b5fdde6fab3fc526b6232a06b1b4ba9aaa4659382e5a10e7d307c49"
+     },
+     "shot": {
+      "sha256": "4d44d93cf6420e901bc08d9f11015b82341d786729d7812fdc21b774c2729c84",
+      "bytes": 3410972,
+      "width": 1920,
+      "height": 1080,
+      "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-r8-perf/shots/perf/r8-cand-r5-frame1200.png"
+     },
+     "trueDrawMsPerDraw": 80.97,
+     "legacyRenderMsPerDraw": 80.81,
+     "estDrawMsPerDraw": 80.81,
+     "drawCountInWindow": 52,
+     "renderTotalMsAvgBefore": 112.5,
+     "renderTotalMsAvgAfter": 87.7,
+     "minimapMsPerDraw": 0.16,
+     "playingDraws": 46,
+     "activeDraws": 33,
+     "activePaintRate": 0.7174,
+     "fallbackReasons": {
+      "noLook": 13,
+      "tZero": 0,
+      "active": 33
+     },
+     "rafP50": 116.60000000000036,
+     "rafP90": 116.69999999999982,
+     "rafMean": 109.42,
+     "rafN": 46,
+     "rafMin": 16.699999999999818,
+     "rafMax": 266.6999999999989,
+     "rafTotalFrames": 58,
+     "rafPlayingFrames": 47,
+     "rafActiveFrames": 33,
+     "rafActiveRafRate": 0.7021,
+     "windowMs": 13572,
+     "pauseMs": 10272.099999964237,
+     "consoleErrors": 0,
+     "consoleErrorsList": [],
+     "fatal": null,
+     "loadavgAtStart": [
+      12.443359375,
+      8.7060546875,
+      7.00244140625
+     ],
+     "loadavgAtEnd": [
+      12.9736328125,
+      8.931640625,
+      7.1015625
+     ],
+     "url": "http://127.0.0.1:57823/"
+    },
+    {
+     "label": "r8-cand-r6",
+     "arm": "candidate",
+     "exists": true,
+     "file": "results/perf/r8-cand-r6.json",
+     "generated_at": "2026-12-22T01:56:58.417Z",
+     "finishedAt": "2026-12-22T01:57:18.232Z",
+     "appSha256": "f8918738ed5578273f5dae87ba66dfa69d23be6ccf109594c62f7be587d59618",
+     "query": "",
+     "inputs": {
+      "frame": 1200,
+      "traceId": 2959,
+      "playMs": 6000,
+      "chromeHeadless": true,
+      "disableGpu": true,
+      "indexHtmlSha256": "569febf67a6c4c8b1a8143788e15dffbb537a2dc5ee73c06345585020a5f129e",
+      "appCssSha256": "43e0fcdb7b8b5322a427bbb9d7098ba98f059378bc6e28b5462793bccef31521",
+      "uiFontsJsSha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+      "serverMjsSha256": "8f03040b2b5fdde6fab3fc526b6232a06b1b4ba9aaa4659382e5a10e7d307c49"
+     },
+     "shot": {
+      "sha256": "4d44d93cf6420e901bc08d9f11015b82341d786729d7812fdc21b774c2729c84",
+      "bytes": 3410972,
+      "width": 1920,
+      "height": 1080,
+      "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-r8-perf/shots/perf/r8-cand-r6-frame1200.png"
+     },
+     "trueDrawMsPerDraw": 81.28,
+     "legacyRenderMsPerDraw": 81.12,
+     "estDrawMsPerDraw": 81.08,
+     "drawCountInWindow": 52,
+     "renderTotalMsAvgBefore": 115.6,
+     "renderTotalMsAvgAfter": 88.5,
+     "minimapMsPerDraw": 0.16,
+     "playingDraws": 48,
+     "activeDraws": 33,
+     "activePaintRate": 0.6875,
+     "fallbackReasons": {
+      "noLook": 15,
+      "tZero": 0,
+      "active": 33
+     },
+     "rafP50": 116.59999999999854,
+     "rafP90": 116.70000000000073,
+     "rafMean": 105.55,
+     "rafN": 48,
+     "rafMin": 16.600000000000364,
+     "rafMax": 133.29999999999927,
+     "rafTotalFrames": 62,
+     "rafPlayingFrames": 49,
+     "rafActiveFrames": 33,
+     "rafActiveRafRate": 0.6735,
+     "windowMs": 13510,
+     "pauseMs": 10445.699999988079,
+     "consoleErrors": 0,
+     "consoleErrorsList": [],
+     "fatal": null,
+     "loadavgAtStart": [
+      12.9736328125,
+      8.931640625,
+      7.1015625
+     ],
+     "loadavgAtEnd": [
+      12.109375,
+      8.88330078125,
+      7.10546875
+     ],
+     "url": "http://127.0.0.1:57879/"
+    },
+    {
+     "label": "r8-cand-r7",
+     "arm": "candidate",
+     "exists": true,
+     "file": "results/perf/r8-cand-r7.json",
+     "generated_at": "2026-12-22T01:57:58.149Z",
+     "finishedAt": "2026-12-22T01:58:18.101Z",
+     "appSha256": "f8918738ed5578273f5dae87ba66dfa69d23be6ccf109594c62f7be587d59618",
+     "query": "",
+     "inputs": {
+      "frame": 1200,
+      "traceId": 2959,
+      "playMs": 6000,
+      "chromeHeadless": true,
+      "disableGpu": true,
+      "indexHtmlSha256": "569febf67a6c4c8b1a8143788e15dffbb537a2dc5ee73c06345585020a5f129e",
+      "appCssSha256": "43e0fcdb7b8b5322a427bbb9d7098ba98f059378bc6e28b5462793bccef31521",
+      "uiFontsJsSha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+      "serverMjsSha256": "8f03040b2b5fdde6fab3fc526b6232a06b1b4ba9aaa4659382e5a10e7d307c49"
+     },
+     "shot": {
+      "sha256": "4d44d93cf6420e901bc08d9f11015b82341d786729d7812fdc21b774c2729c84",
+      "bytes": 3410972,
+      "width": 1920,
+      "height": 1080,
+      "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-r8-perf/shots/perf/r8-cand-r7-frame1200.png"
+     },
+     "trueDrawMsPerDraw": 84.72,
+     "legacyRenderMsPerDraw": 84.56,
+     "estDrawMsPerDraw": 84.53,
+     "drawCountInWindow": 53,
+     "renderTotalMsAvgBefore": 112.9,
+     "renderTotalMsAvgAfter": 90.6,
+     "minimapMsPerDraw": 0.15,
+     "playingDraws": 50,
+     "activeDraws": 30,
+     "activePaintRate": 0.6,
+     "fallbackReasons": {
+      "noLook": 20,
+      "tZero": 0,
+      "active": 30
+     },
+     "rafP50": 100,
+     "rafP90": 116.79999999999927,
+     "rafMean": 105.99,
+     "rafN": 50,
+     "rafMin": 16.600000000000364,
+     "rafMax": 216.69999999999982,
+     "rafTotalFrames": 60,
+     "rafPlayingFrames": 51,
+     "rafActiveFrames": 30,
+     "rafActiveRafRate": 0.5882,
+     "windowMs": 13965,
+     "pauseMs": 10600.599999964237,
+     "consoleErrors": 0,
+     "consoleErrorsList": [],
+     "fatal": null,
+     "loadavgAtStart": [
+      9.6943359375,
+      8.5712890625,
+      7.0439453125
+     ],
+     "loadavgAtEnd": [
+      10.40380859375,
+      8.8125,
+      7.15771484375
+     ],
+     "url": "http://127.0.0.1:58092/"
+    }
+   ]
+  },
+  "medians": {
+   "baseline": {
+    "trueDraw": 10.79,
+    "draws": 62,
+    "p50": 83.4,
+    "p90": 100,
+    "active": 1
+   },
+   "candidate": {
+    "trueDraw": 82.71,
+    "draws": 50,
+    "p50": 100.1,
+    "p90": 116.7,
+    "active": 0.6875
+   }
+  },
+  "ratio_cand_over_base": {
+   "trueDraw": 7.665,
+   "playingDraws": 0.806,
+   "rafP50": 1.2,
+   "rafP90": 1.167
+  },
+  "pairs": [
+   {
+    "round": 1,
+    "order": [
+     "baseline",
+     "candidate"
+    ],
+    "base": "r8-base-r1",
+    "cand": "r8-cand-r1",
+    "trueDraw": {
+     "base": 10.65,
+     "cand": 83.78,
+     "delta": 73.13,
+     "ratio": 7.867
+    },
+    "playingDraws": {
+     "base": 22,
+     "cand": 48,
+     "delta": 26,
+     "ratio": 2.182
+    },
+    "rafP50": {
+     "base": 83.4,
+     "cand": 100.1,
+     "delta": 16.7
+    },
+    "rafP90": {
+     "base": 100,
+     "cand": 116.7,
+     "delta": 16.7
+    },
+    "activePaintRate": {
+     "base": 1,
+     "cand": 0.6042
+    },
+    "loadStart": {
+     "base": [
+      9.23,
+      6.92,
+      6.23
+     ],
+     "cand": [
+      9.05,
+      6.96,
+      6.25
+     ]
+    },
+    "loadEnd": {
+     "base": [
+      9.05,
+      6.96,
+      6.25
+     ],
+     "cand": [
+      9.08,
+      7.04,
+      6.28
+     ]
+    }
+   },
+   {
+    "round": 2,
+    "order": [
+     "candidate",
+     "baseline"
+    ],
+    "base": "r8-base-r2",
+    "cand": "r8-cand-r2",
+    "trueDraw": {
+     "base": 10.73,
+     "cand": 82.29,
+     "delta": 71.56,
+     "ratio": 7.669
+    },
+    "playingDraws": {
+     "base": 62,
+     "cand": 51,
+     "delta": -11,
+     "ratio": 0.823
+    },
+    "rafP50": {
+     "base": 83.3,
+     "cand": 100,
+     "delta": 16.7
+    },
+    "rafP90": {
+     "base": 100,
+     "cand": 116.7,
+     "delta": 16.7
+    },
+    "activePaintRate": {
+     "base": 1,
+     "cand": 0.7255
+    },
+    "loadStart": {
+     "base": [
+      11.35,
+      7.63,
+      6.5
+     ],
+     "cand": [
+      10.2,
+      7.3,
+      6.38
+     ]
+    },
+    "loadEnd": {
+     "base": [
+      10.24,
+      7.51,
+      6.48
+     ],
+     "cand": [
+      11.35,
+      7.63,
+      6.5
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "order": [
+     "baseline",
+     "candidate"
+    ],
+    "base": "r8-base-r3",
+    "cand": "r8-cand-r3",
+    "trueDraw": {
+     "base": 13.3,
+     "cand": 83.53,
+     "delta": 70.23,
+     "ratio": 6.28
+    },
+    "playingDraws": {
+     "base": 60,
+     "cand": 57,
+     "delta": -3,
+     "ratio": 0.95
+    },
+    "rafP50": {
+     "base": 83.4,
+     "cand": 100.1,
+     "delta": 16.7
+    },
+    "rafP90": {
+     "base": 100,
+     "cand": 116.7,
+     "delta": 16.7
+    },
+    "activePaintRate": {
+     "base": 1,
+     "cand": 0.6491
+    },
+    "loadStart": {
+     "base": [
+      10.24,
+      7.51,
+      6.48
+     ],
+     "cand": [
+      10.51,
+      7.72,
+      6.57
+     ]
+    },
+    "loadEnd": {
+     "base": [
+      10.51,
+      7.72,
+      6.57
+     ],
+     "cand": [
+      11.55,
+      8.04,
+      6.7
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "order": [
+     "candidate",
+     "baseline"
+    ],
+    "base": "r8-base-r4",
+    "cand": "r8-cand-r4",
+    "trueDraw": {
+     "base": 12.58,
+     "cand": 82.71,
+     "delta": 70.13,
+     "ratio": 6.575
+    },
+    "playingDraws": {
+     "base": 65,
+     "cand": 50,
+     "delta": -15,
+     "ratio": 0.769
+    },
+    "rafP50": {
+     "base": 83.3,
+     "cand": 100,
+     "delta": 16.7
+    },
+    "rafP90": {
+     "base": 100,
+     "cand": 116.7,
+     "delta": 16.7
+    },
+    "activePaintRate": {
+     "base": 1,
+     "cand": 0.74
+    },
+    "loadStart": {
+     "base": [
+      13.09,
+      8.55,
+      6.9
+     ],
+     "cand": [
+      11.55,
+      8.04,
+      6.7
+     ]
+    },
+    "loadEnd": {
+     "base": [
+      12,
+      8.46,
+      6.89
+     ],
+     "cand": [
+      13.09,
+      8.55,
+      6.9
+     ]
+    }
+   },
+   {
+    "round": 5,
+    "order": [
+     "baseline",
+     "candidate"
+    ],
+    "base": "r8-base-r5",
+    "cand": "r8-cand-r5",
+    "trueDraw": {
+     "base": 10.79,
+     "cand": 80.97,
+     "delta": 70.18,
+     "ratio": 7.504
+    },
+    "playingDraws": {
+     "base": 64,
+     "cand": 46,
+     "delta": -18,
+     "ratio": 0.719
+    },
+    "rafP50": {
+     "base": 83.4,
+     "cand": 116.6,
+     "delta": 33.2
+    },
+    "rafP90": {
+     "base": 100,
+     "cand": 116.7,
+     "delta": 16.7
+    },
+    "activePaintRate": {
+     "base": 1,
+     "cand": 0.7174
+    },
+    "loadStart": {
+     "base": [
+      12,
+      8.46,
+      6.89
+     ],
+     "cand": [
+      12.44,
+      8.71,
+      7
+     ]
+    },
+    "loadEnd": {
+     "base": [
+      12.44,
+      8.71,
+      7
+     ],
+     "cand": [
+      12.97,
+      8.93,
+      7.1
+     ]
+    }
+   },
+   {
+    "round": 6,
+    "order": [
+     "candidate",
+     "baseline"
+    ],
+    "base": "r8-base-r6",
+    "cand": "r8-cand-r6",
+    "trueDraw": {
+     "base": 9.96,
+     "cand": 81.28,
+     "delta": 71.32,
+     "ratio": 8.161
+    },
+    "playingDraws": {
+     "base": 63,
+     "cand": 48,
+     "delta": -15,
+     "ratio": 0.762
+    },
+    "rafP50": {
+     "base": 83.3,
+     "cand": 116.6,
+     "delta": 33.3
+    },
+    "rafP90": {
+     "base": 100,
+     "cand": 116.7,
+     "delta": 16.7
+    },
+    "activePaintRate": {
+     "base": 0.9841,
+     "cand": 0.6875
+    },
+    "loadStart": {
+     "base": [
+      12.11,
+      8.88,
+      7.11
+     ],
+     "cand": [
+      12.97,
+      8.93,
+      7.1
+     ]
+    },
+    "loadEnd": {
+     "base": [
+      10.58,
+      8.69,
+      7.07
+     ],
+     "cand": [
+      12.11,
+      8.88,
+      7.11
+     ]
+    }
+   },
+   {
+    "round": 7,
+    "order": [
+     "baseline",
+     "candidate"
+    ],
+    "base": "r8-base-r7",
+    "cand": "r8-cand-r7",
+    "trueDraw": {
+     "base": 12.96,
+     "cand": 84.72,
+     "delta": 71.76,
+     "ratio": 6.537
+    },
+    "playingDraws": {
+     "base": 61,
+     "cand": 50,
+     "delta": -11,
+     "ratio": 0.82
+    },
+    "rafP50": {
+     "base": 83.4,
+     "cand": 100,
+     "delta": 16.6
+    },
+    "rafP90": {
+     "base": 100,
+     "cand": 116.8,
+     "delta": 16.8
+    },
+    "activePaintRate": {
+     "base": 1,
+     "cand": 0.6
+    },
+    "loadStart": {
+     "base": [
+      10.58,
+      8.69,
+      7.07
+     ],
+     "cand": [
+      9.69,
+      8.57,
+      7.04
+     ]
+    },
+    "loadEnd": {
+     "base": [
+      9.69,
+      8.57,
+      7.04
+     ],
+     "cand": [
+      10.4,
+      8.81,
+      7.16
+     ]
+    }
+   }
+  ],
+  "paired_deltas": {
+   "trueDraw_worse_if_positive": {
+    "worse": 7,
+    "better": 0,
+    "equal": 0
+   },
+   "playingDraws_worse_if_negative": {
+    "worse": 6,
+    "better": 1,
+    "equal": 0
+   }
+  }
+ },
+ "gates": {
+  "G0_inputs": {
+   "ok": true,
+   "checks": [
+    {
+     "label": "r8-base-r1",
+     "ok": true,
+     "why": []
+    },
+    {
+     "label": "r8-base-r2",
+     "ok": true,
+     "why": []
+    },
+    {
+     "label": "r8-base-r3",
+     "ok": true,
+     "why": []
+    },
+    {
+     "label": "r8-base-r4",
+     "ok": true,
+     "why": []
+    },
+    {
+     "label": "r8-base-r5",
+     "ok": true,
+     "why": []
+    },
+    {
+     "label": "r8-base-r6",
+     "ok": true,
+     "why": []
+    },
+    {
+     "label": "r8-base-r7",
+     "ok": true,
+     "why": []
+    },
+    {
+     "label": "r8-cand-r1",
+     "ok": true,
+     "why": []
+    },
+    {
+     "label": "r8-cand-r2",
+     "ok": true,
+     "why": []
+    },
+    {
+     "label": "r8-cand-r3",
+     "ok": true,
+     "why": []
+    },
+    {
+     "label": "r8-cand-r4",
+     "ok": true,
+     "why": []
+    },
+    {
+     "label": "r8-cand-r5",
+     "ok": true,
+     "why": []
+    },
+    {
+     "label": "r8-cand-r6",
+     "ok": true,
+     "why": []
+    },
+    {
+     "label": "r8-cand-r7",
+     "ok": true,
+     "why": []
+    }
+   ],
+   "sharedInputs": {
+    "indexHtmlSha256": [
+     "569febf67a6c4c8b1a8143788e15dffbb537a2dc5ee73c06345585020a5f129e"
+    ],
+    "appCssSha256": [
+     "43e0fcdb7b8b5322a427bbb9d7098ba98f059378bc6e28b5462793bccef31521"
+    ],
+    "uiFontsJsSha256": [
+     "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b"
+    ],
+    "serverMjsSha256": [
+     "8f03040b2b5fdde6fab3fc526b6232a06b1b4ba9aaa4659382e5a10e7d307c49"
+    ],
+    "chromeHeadless": [
+     true
+    ],
+    "disableGpu": [
+     true
+    ],
+    "traceId": [
+     2959
+    ]
+   }
+  },
+  "G1_hygiene": {
+   "ok": true,
+   "checks": [
+    {
+     "label": "r8-base-r1",
+     "exists": true,
+     "fatal": null,
+     "consoleErrors": 0,
+     "ok": true
+    },
+    {
+     "label": "r8-base-r2",
+     "exists": true,
+     "fatal": null,
+     "consoleErrors": 0,
+     "ok": true
+    },
+    {
+     "label": "r8-base-r3",
+     "exists": true,
+     "fatal": null,
+     "consoleErrors": 0,
+     "ok": true
+    },
+    {
+     "label": "r8-base-r4",
+     "exists": true,
+     "fatal": null,
+     "consoleErrors": 0,
+     "ok": true
+    },
+    {
+     "label": "r8-base-r5",
+     "exists": true,
+     "fatal": null,
+     "consoleErrors": 0,
+     "ok": true
+    },
+    {
+     "label": "r8-base-r6",
+     "exists": true,
+     "fatal": null,
+     "consoleErrors": 0,
+     "ok": true
+    },
+    {
+     "label": "r8-base-r7",
+     "exists": true,
+     "fatal": null,
+     "consoleErrors": 0,
+     "ok": true
+    },
+    {
+     "label": "r8-cand-r1",
+     "exists": true,
+     "fatal": null,
+     "consoleErrors": 0,
+     "ok": true
+    },
+    {
+     "label": "r8-cand-r2",
+     "exists": true,
+     "fatal": null,
+     "consoleErrors": 0,
+     "ok": true
+    },
+    {
+     "label": "r8-cand-r3",
+     "exists": true,
+     "fatal": null,
+     "consoleErrors": 0,
+     "ok": true
+    },
+    {
+     "label": "r8-cand-r4",
+     "exists": true,
+     "fatal": null,
+     "consoleErrors": 0,
+     "ok": true
+    },
+    {
+     "label": "r8-cand-r5",
+     "exists": true,
+     "fatal": null,
+     "consoleErrors": 0,
+     "ok": true
+    },
+    {
+     "label": "r8-cand-r6",
+     "exists": true,
+     "fatal": null,
+     "consoleErrors": 0,
+     "ok": true
+    },
+    {
+     "label": "r8-cand-r7",
+     "exists": true,
+     "fatal": null,
+     "consoleErrors": 0,
+     "ok": true
+    }
+   ]
+  },
+  "G2_baseline_golden": {
+   "ok": true,
+   "expected_sha256": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91",
+   "expected_bytes": 3429125,
+   "got_sha256": [
+    "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91",
+    "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91",
+    "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91",
+    "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91",
+    "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91",
+    "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91",
+    "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91"
+   ],
+   "got_bytes": [
+    3429125,
+    3429125,
+    3429125,
+    3429125,
+    3429125,
+    3429125,
+    3429125
+   ]
+  },
+  "G3_candidate_determinism": {
+   "ok": true,
+   "candidate_sha256_unique": [
+    "4d44d93cf6420e901bc08d9f11015b82341d786729d7812fdc21b774c2729c84"
+   ],
+   "candidate_bytes_unique": [
+    3410972
+   ],
+   "differs_from_baseline_golden": true
+  },
+  "G4_candidate_W5_P0_budget": {
+   "ok": false,
+   "checks": [
+    {
+     "id": "trueDrawMsPerDraw<=16.7",
+     "value": 82.71,
+     "threshold": 16.7,
+     "ok": false
+    },
+    {
+     "id": "playingDraws>=60",
+     "value": 50,
+     "threshold": 60,
+     "ok": false
+    },
+    {
+     "id": "rafP50<=100",
+     "value": 100.1,
+     "threshold": 100,
+     "ok": false
+    },
+    {
+     "id": "activePaintRate>=0.50",
+     "value": 0.6875,
+     "threshold": 0.5,
+     "ok": true
+    }
+   ]
+  },
+  "G5_relative_no_regression": {
+   "ok": false,
+   "checks": [
+    {
+     "id": "cand trueDraw <= 1.25*base trueDraw",
+     "base": 10.79,
+     "cand": 82.71,
+     "limit": 13.487,
+     "ok": false
+    },
+    {
+     "id": "cand playingDraws >= 0.85*base playingDraws",
+     "base": 62,
+     "cand": 50,
+     "limit": 52.7,
+     "ok": false
+    },
+    {
+     "id": "cand rafP50 <= base rafP50 + 16.7",
+     "base": 83.4,
+     "cand": 100.1,
+     "limit": 100.1,
+     "delta": 16.7,
+     "boundary": true,
+     "ok": true
+    },
+    {
+     "id": "cand rafP90 <= base rafP90 + 16.7",
+     "base": 100,
+     "cand": 116.7,
+     "limit": 116.7,
+     "delta": 16.7,
+     "boundary": true,
+     "ok": true
+    }
+   ]
+  }
+ },
+ "failed_gates": [
+  "G4_candidate_W5_P0_budget",
+  "G5_relative_no_regression"
+ ],
+ "pass": false,
+ "verdict": "FAIL",
+ "recommendation": "FAIL — do NOT recommend promoting R8 to default; keep opt-in / keep default on 419c943a.",
+ "clean_subset_secondary": {
+  "rule": "p50<=83.5 && p90<=100.2 && rafActiveRafRate>=0.98 && playingDraws>=50",
+  "baseline": [
+   "r8-base-r2",
+   "r8-base-r3",
+   "r8-base-r4",
+   "r8-base-r5",
+   "r8-base-r6",
+   "r8-base-r7"
+  ],
+  "candidate": [],
+  "agg": {
+   "baseline": {
+    "n": 6,
+    "playingDraws": {
+     "values": [
+      62,
+      60,
+      65,
+      64,
+      63,
+      61
+     ],
+     "median": 62.5,
+     "medianRaw": 62.5,
+     "min": 60,
+     "max": 65
+    },
+    "trueDrawMsPerDraw": {
+     "values": [
+      10.73,
+      13.3,
+      12.58,
+      10.79,
+      9.96,
+      12.96
+     ],
+     "median": 11.685,
+     "medianRaw": 11.684999999999999,
+     "min": 9.96,
+     "max": 13.3
+    },
+    "rafP50": {
+     "values": [
+      83.3,
+      83.4,
+      83.3,
+      83.4,
+      83.3,
+      83.4
+     ],
+     "median": 83.35,
+     "medianRaw": 83.35000000000036,
+     "min": 83.3,
+     "max": 83.4
+    },
+    "rafP90": {
+     "values": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+     ],
+     "median": 100,
+     "medianRaw": 100,
+     "min": 100,
+     "max": 100
+    },
+    "activePaintRate": {
+     "values": [
+      1,
+      1,
+      1,
+      1,
+      0.984,
+      1
+     ],
+     "median": 1,
+     "medianRaw": 1,
+     "min": 0.984,
+     "max": 1
+    },
+    "rafActiveRafRate": {
+     "values": [
+      0.984,
+      0.984,
+      0.985,
+      0.985,
+      0.984,
+      0.984
+     ],
+     "median": 0.984,
+     "medianRaw": 0.9842500000000001,
+     "min": 0.984,
+     "max": 0.985
+    }
+   },
+   "candidate": {
+    "n": 0,
+    "playingDraws": {
+     "values": [],
+     "median": null,
+     "medianRaw": null,
+     "min": null,
+     "max": null
+    },
+    "trueDrawMsPerDraw": {
+     "values": [],
+     "median": null,
+     "medianRaw": null,
+     "min": null,
+     "max": null
+    },
+    "rafP50": {
+     "values": [],
+     "median": null,
+     "medianRaw": null,
+     "min": null,
+     "max": null
+    },
+    "rafP90": {
+     "values": [],
+     "median": null,
+     "medianRaw": null,
+     "min": null,
+     "max": null
+    },
+    "activePaintRate": {
+     "values": [],
+     "median": null,
+     "medianRaw": null,
+     "min": null,
+     "max": null
+    },
+    "rafActiveRafRate": {
+     "values": [],
+     "median": null,
+     "medianRaw": null,
+     "min": null,
+     "max": null
+    }
+   }
+  }
+ },
+ "outlier_flags_descriptive": [
+  {
+   "arm": "baseline",
+   "label": "r8-base-r1",
+   "trueDraw": 10.65,
+   "playingDraws": 22,
+   "drawCountInWindow": 28,
+   "flags": [
+    "playingDraws >10% from arm median",
+    "drawCountInWindow >10% from arm median"
+   ]
+  },
+  {
+   "arm": "baseline",
+   "label": "r8-base-r3",
+   "trueDraw": 13.3,
+   "playingDraws": 60,
+   "drawCountInWindow": 65,
+   "flags": [
+    "trueDraw >20% from arm median"
+   ]
+  },
+  {
+   "arm": "baseline",
+   "label": "r8-base-r7",
+   "trueDraw": 12.96,
+   "playingDraws": 61,
+   "drawCountInWindow": 65,
+   "flags": [
+    "trueDraw >20% from arm median"
+   ]
+  },
+  {
+   "arm": "candidate",
+   "label": "r8-cand-r3",
+   "trueDraw": 83.53,
+   "playingDraws": 57,
+   "drawCountInWindow": 59,
+   "flags": [
+    "playingDraws >10% from arm median",
+    "drawCountInWindow >10% from arm median"
+   ]
+  }
+ ],
+ "diagnostics_exploratory": [
+  {
+   "label": "r8-diag-softonly-r1",
+   "query": "?grade=off",
+   "meaning": "soft fog edge only (blur 8px, grade off)",
+   "exists": true,
+   "generated_at": "2026-12-22T01:59:29.936Z",
+   "queryActual": "?grade=off",
+   "appSha256": "f8918738ed5578273f5dae87ba66dfa69d23be6ccf109594c62f7be587d59618",
+   "trueDrawMsPerDraw": 10.99,
+   "legacyRenderMsPerDraw": 10.8,
+   "minimapMsPerDraw": 0.19,
+   "playingDraws": 40,
+   "activeDraws": 40,
+   "activePaintRate": 1,
+   "drawCountInWindow": 44,
+   "rafP50": 100,
+   "rafP90": 116.7,
+   "rafActiveRafRate": 0.9756,
+   "windowMs": 12130,
+   "shot": {
+    "sha256": "c5780abe0aeeeac0fec43e73f77a2ecd4f83680dfe9cdaee9f165050e2226ac6",
+    "bytes": 3431871,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-r8-perf/shots/perf/r8-diag-softonly-r1-frame1200.png"
+   },
+   "consoleErrors": 0,
+   "fatal": null,
+   "loadavgAtStart": [
+    6.08,
+    7.9,
+    6.91
+   ],
+   "loadavgAtEnd": [
+    5.67,
+    7.75,
+    6.87
+   ]
+  },
+  {
+   "label": "r8-diag-softonly-r2",
+   "query": "?grade=off",
+   "meaning": "soft fog edge only (blur 8px, grade off)",
+   "exists": true,
+   "generated_at": "2026-12-22T01:59:48.257Z",
+   "queryActual": "?grade=off",
+   "appSha256": "f8918738ed5578273f5dae87ba66dfa69d23be6ccf109594c62f7be587d59618",
+   "trueDrawMsPerDraw": 11.23,
+   "legacyRenderMsPerDraw": 11.09,
+   "minimapMsPerDraw": 0.14,
+   "playingDraws": 54,
+   "activeDraws": 52,
+   "activePaintRate": 0.963,
+   "drawCountInWindow": 57,
+   "rafP50": 100,
+   "rafP90": 116.6,
+   "rafActiveRafRate": 0.9455,
+   "windowMs": 13974,
+   "shot": {
+    "sha256": "c5780abe0aeeeac0fec43e73f77a2ecd4f83680dfe9cdaee9f165050e2226ac6",
+    "bytes": 3431871,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-r8-perf/shots/perf/r8-diag-softonly-r2-frame1200.png"
+   },
+   "consoleErrors": 0,
+   "fatal": null,
+   "loadavgAtStart": [
+    5.67,
+    7.75,
+    6.87
+   ],
+   "loadavgAtEnd": [
+    6.09,
+    7.77,
+    6.89
+   ]
+  },
+  {
+   "label": "r8-diag-gradeonly-r1",
+   "query": "?soft=0",
+   "meaning": "warmR8 grade only (getImageData loop, blur off)",
+   "exists": true,
+   "generated_at": "2026-12-22T02:00:08.406Z",
+   "queryActual": "?soft=0",
+   "appSha256": "f8918738ed5578273f5dae87ba66dfa69d23be6ccf109594c62f7be587d59618",
+   "trueDrawMsPerDraw": 81,
+   "legacyRenderMsPerDraw": 80.85,
+   "minimapMsPerDraw": 0.16,
+   "playingDraws": 56,
+   "activeDraws": 54,
+   "activePaintRate": 0.9643,
+   "drawCountInWindow": 60,
+   "rafP50": 100,
+   "rafP90": 100.1,
+   "rafActiveRafRate": 0.9474,
+   "windowMs": 7628,
+   "shot": {
+    "sha256": "a976859d7bcdb727e393bf81e0c56073d74deb2fc1d0a55998176f5bf4335733",
+    "bytes": 3408311,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-r8-perf/shots/perf/r8-diag-gradeonly-r1-frame1200.png"
+   },
+   "consoleErrors": 0,
+   "fatal": null,
+   "loadavgAtStart": [
+    6.09,
+    7.77,
+    6.89
+   ],
+   "loadavgAtEnd": [
+    8.04,
+    8.14,
+    7.04
+   ]
+  },
+  {
+   "label": "r8-diag-gradeonly-r2",
+   "query": "?soft=0",
+   "meaning": "warmR8 grade only (getImageData loop, blur off)",
+   "exists": true,
+   "generated_at": "2026-12-22T02:00:22.126Z",
+   "queryActual": "?soft=0",
+   "appSha256": "f8918738ed5578273f5dae87ba66dfa69d23be6ccf109594c62f7be587d59618",
+   "trueDrawMsPerDraw": 82.09,
+   "legacyRenderMsPerDraw": 81.94,
+   "minimapMsPerDraw": 0.15,
+   "playingDraws": 57,
+   "activeDraws": 55,
+   "activePaintRate": 0.9649,
+   "drawCountInWindow": 62,
+   "rafP50": 100,
+   "rafP90": 100.1,
+   "rafActiveRafRate": 0.9483,
+   "windowMs": 9353,
+   "shot": {
+    "sha256": "a976859d7bcdb727e393bf81e0c56073d74deb2fc1d0a55998176f5bf4335733",
+    "bytes": 3408311,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-r8-perf/shots/perf/r8-diag-gradeonly-r2-frame1200.png"
+   },
+   "consoleErrors": 0,
+   "fatal": null,
+   "loadavgAtStart": [
+    8.04,
+    8.14,
+    7.04
+   ],
+   "loadavgAtEnd": [
+    7.42,
+    8,
+    7
+   ]
+  },
+  {
+   "label": "r8-diag-rollback-r1",
+   "query": "?grade=off&soft=0",
+   "meaning": "both R8 effects off (rollback)",
+   "exists": true,
+   "generated_at": "2026-12-22T02:00:37.580Z",
+   "queryActual": "?grade=off&soft=0",
+   "appSha256": "f8918738ed5578273f5dae87ba66dfa69d23be6ccf109594c62f7be587d59618",
+   "trueDrawMsPerDraw": 10.69,
+   "legacyRenderMsPerDraw": 10.55,
+   "minimapMsPerDraw": 0.14,
+   "playingDraws": 65,
+   "activeDraws": 64,
+   "activePaintRate": 0.9846,
+   "drawCountInWindow": 70,
+   "rafP50": 83.4,
+   "rafP90": 100,
+   "rafActiveRafRate": 0.9697,
+   "windowMs": 6418,
+   "shot": {
+    "sha256": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91",
+    "bytes": 3429125,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-r8-perf/shots/perf/r8-diag-rollback-r1-frame1200.png"
+   },
+   "consoleErrors": 0,
+   "fatal": null,
+   "loadavgAtStart": [
+    7.42,
+    8,
+    7
+   ],
+   "loadavgAtEnd": [
+    7.18,
+    7.93,
+    6.99
+   ]
+  }
+ ]
+}

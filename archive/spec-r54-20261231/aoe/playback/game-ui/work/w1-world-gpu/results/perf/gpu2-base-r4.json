@@ -1,0 +1,2054 @@
+{
+ "schema": "aoe-w5-perf-bench/1",
+ "generated_at": "2026-12-22T02:54:50.823Z",
+ "label": "gpu2-base-r4",
+ "loadavgAtStart": [
+  5.28515625,
+  6.77734375,
+  6.869140625
+ ],
+ "inputs": {
+  "app": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-world-gpu/snapshot/app.js",
+  "appSha256": "419c943ac7c5426df4feb1fac8689144d4cafd46a3e1d3a78eb8e7b88424328f",
+  "frozenSnapshot": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-world-gpu/snapshot",
+  "indexHtml": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-world-gpu/snapshot/index.html",
+  "indexHtmlSha256": "569febf67a6c4c8b1a8143788e15dffbb537a2dc5ee73c06345585020a5f129e",
+  "appCssSha256": "43e0fcdb7b8b5322a427bbb9d7098ba98f059378bc6e28b5462793bccef31521",
+  "uiFontsJsSha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+  "serverMjs": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/server.mjs",
+  "serverMjsSha256": "8f03040b2b5fdde6fab3fc526b6232a06b1b4ba9aaa4659382e5a10e7d307c49",
+  "query": "",
+  "frame": 1200,
+  "traceId": 2959,
+  "playMs": 6000,
+  "chromeHeadless": true,
+  "disableGpu": true
+ },
+ "consoleErrors": [],
+ "upstream": {
+  "port": 64028,
+  "pid": 89308
+ },
+ "url": "http://127.0.0.1:64030/",
+ "gotoFrameMs": 1320,
+ "shot": {
+  "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-world-gpu/shots/perf/gpu2-base-r4-frame1200.png",
+  "bytes": 3429125,
+  "width": 1920,
+  "height": 1080,
+  "sha256": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91"
+ },
+ "before": {
+  "frame": 1200,
+  "playing": false,
+  "rows": 2354,
+  "renders": 13,
+  "renderMsAvg": 12.3,
+  "lastRenderMs": 11.8,
+  "renderMsTotal": 159.30000007152557,
+  "renderTotalMs": 592.5999999642372,
+  "renderTotalMsAvg": 45.6,
+  "lastRenderTotalMs": 11.9,
+  "minimapMs": 433.29999989271164,
+  "minimapMsAvg": 33.3,
+  "lastMinimapMs": 0.1,
+  "heapMB": 142.1,
+  "liteEnabled": true,
+  "maxImgs": 240,
+  "pageSlots": 60,
+  "budgetMB": 48,
+  "liteLayers": {
+   "enabled": true,
+   "query": null,
+   "error": null,
+   "playerDraws": 96,
+   "shadowDraws": 126,
+   "tintCalls": 96,
+   "tintPixels": 130448,
+   "tintMs": 14.6,
+   "tintScratchPeakMB": 0.7,
+   "manifestLoaded": true,
+   "masksLoaded": true
+  },
+  "liteDrawCalls": 180,
+  "decayLite": {
+   "pack": "decay-lite-tight",
+   "requested": false,
+   "enabled": false,
+   "query": null,
+   "summaryLoaded": true,
+   "sprites": 48,
+   "merged": 0,
+   "error": null,
+   "drawables": 0,
+   "shadowDraws": 0,
+   "playerDraws": 0,
+   "tintCalls": 0
+  },
+  "layerDraws": {
+   "shadow": 816,
+   "player": 194
+  },
+  "layerWanted": {
+   "shadow": 1149,
+   "player": 280
+  },
+  "layerNotReady": {
+   "shadow": 333,
+   "player": 86
+  }
+ },
+ "beforeFrameStats": {
+  "frame": 1200,
+  "source": "GOSCENE2 actor blocks",
+  "rows": 2354,
+  "frameActiveRows": 559,
+  "frameActiveItems": 559,
+  "candidates": 197,
+  "visibleActiveRows": 103,
+  "visibleActiveItems": 103,
+  "drawables": 277,
+  "entitiesWithSample": 3,
+  "entitiesWithAssetpack": 183,
+  "entitiesDrawnTotal": 186,
+  "apDrawables": 183,
+  "apLiteDrawables": 36,
+  "apBaseDrawables": 147,
+  "apDecayDrawables": 0,
+  "decayLiteEnabled": false,
+  "decayViewportDrawables": 0,
+  "decayDrawnDrawables": 0,
+  "decayBlank": 0,
+  "decayMarkers": 0,
+  "decayMarkersByCause": {},
+  "decayMarkersNoArt": 0,
+  "apDecayShadowUsed": 0,
+  "apDecayPlayerUsed": 0,
+  "apDecayTintCalls": 0,
+  "apPlanSkippedCalls": 11,
+  "apPendingMeta": 0,
+  "apPendingImg": 0,
+  "apBlank": 0,
+  "apUnsupportedCalls": 83,
+  "apMetaFailedCalls": 0,
+  "apUsableCalls": 194,
+  "apFrameNullCalls": 0,
+  "apLiteUnusedFrameCalls": 0,
+  "apImgStartedCalls": 0,
+  "apDeferredCalls": 0,
+  "apShadowWanted": 183,
+  "apShadowUsed": 183,
+  "apShadowPending": 0,
+  "apPlayerWanted": 64,
+  "apPlayerUsed": 64,
+  "apPlayerPending": 0,
+  "apShadowSkipped": 0,
+  "apPlayerSkipped": 0,
+  "apLiteShadowWanted": 36,
+  "apLiteShadowUsed": 36,
+  "apLiteShadowPending": 0,
+  "apLiteShadowSkipped": 0,
+  "apLitePlayerWanted": 30,
+  "apLitePlayerUsed": 30,
+  "apLitePlayerPending": 0,
+  "apLitePlayerSkipped": 0,
+  "apLitePlayerTintCalls": 30,
+  "apLitePlayerTintPixels": 50128,
+  "apLitePlayerTintMs": 1.5,
+  "liteLayers": true,
+  "apLayerCompositeCalls": 64,
+  "liteEnabled": true,
+  "scheduler": {
+   "active": true,
+   "frame": 1200,
+   "budgetMB": 48,
+   "auxReserveMB": 0,
+   "mainBudgetMB": 48,
+   "demandPages": 41,
+   "demandBasePages": 19,
+   "demandLitePages": 22,
+   "demandDecayPages": 0,
+   "selectedPages": 30,
+   "selectedBasePages": 18,
+   "selectedLitePages": 12,
+   "selectedDecayPages": 0,
+   "selectedMainBytesMB": 37.5,
+   "selectedAuxCount": 51,
+   "selectedAuxBytesMB": 9.1,
+   "selectedEffectiveBytesMB": 46.6,
+   "selectedImages": 81,
+   "maxPages": 60,
+   "selectedShadow": 30,
+   "selectedPlayer": 21,
+   "selectedEntities": 183,
+   "selectedDrawables": 183,
+   "selectedBaseDrawables": 147,
+   "selectedLiteDrawables": 36,
+   "skippedPages": 11,
+   "pendingMeta": 0,
+   "baseBoost": 1.2,
+   "liteBoost": 1,
+   "alpha": 0.08,
+   "maxImgs": 240,
+   "effectiveCost": true
+  },
+  "layerMode": {
+   "requested": null,
+   "player": true,
+   "shadow": true,
+   "damage": false,
+   "atlasAvailable": true
+  },
+  "apNotDrawnTop": [
+   {
+    "slot": 12284,
+    "pict": "None",
+    "why": "not-usable:unsupported/none",
+    "n": 52
+   },
+   {
+    "slot": 12276,
+    "pict": "None",
+    "why": "not-usable:unsupported/none",
+    "n": 14
+   },
+   {
+    "slot": 12212,
+    "pict": "BEXP3_NN_x1",
+    "why": "not-usable:missing/none",
+    "n": 8
+   },
+   {
+    "slot": 12213,
+    "pict": "BEXP3_NN_x1",
+    "why": "not-usable:missing/none",
+    "n": 4
+   },
+   {
+    "slot": 1102,
+    "pict": "u_inf_militia_idleA_x1",
+    "why": "plan-skipped",
+    "n": 2
+   },
+   {
+    "slot": 1976,
+    "pict": "u_cav_scout_walkA_x1",
+    "why": "plan-skipped",
+    "n": 2
+   },
+   {
+    "slot": 1096,
+    "pict": "u_inf_militia_attackA_x1",
+    "why": "plan-skipped",
+    "n": 2
+   },
+   {
+    "slot": 1951,
+    "pict": "u_vil_female_builder_taskA_x1",
+    "why": "plan-skipped",
+    "n": 2
+   },
+   {
+    "slot": 9288,
+    "pict": "a_bird_falcon_hoverA_shadow_x1",
+    "why": "not-usable:ok/sld_atlas",
+    "n": 1
+   },
+   {
+    "slot": 12285,
+    "pict": "None",
+    "why": "not-usable:unsupported/none",
+    "n": 1
+   },
+   {
+    "slot": 3188,
+    "pict": "u_vil_female_shepherd_walkA_x1",
+    "why": "plan-skipped",
+    "n": 1
+   },
+   {
+    "slot": 1249,
+    "pict": "u_vil_female_lumberjack_walkA_x1",
+    "why": "plan-skipped",
+    "n": 1
+   },
+   {
+    "slot": 1297,
+    "pict": "u_vil_male_builder_idleA_x1",
+    "why": "plan-skipped",
+    "n": 1
+   },
+   {
+    "slot": 360,
+    "pict": "s_town_center_extra_x1",
+    "why": "not-usable:missing/none",
+    "n": 1
+   },
+   {
+    "slot": 1751,
+    "pict": "None",
+    "why": "not-usable:unsupported/none",
+    "n": 1
+   },
+   {
+    "slot": 9289,
+    "pict": "a_bird_falcon_hoverA_x1",
+    "why": "not-usable:ok/sld_atlas",
+    "n": 1
+   }
+  ],
+  "sampleCalls": 3,
+  "markers": 11,
+  "markersDrawn": 0,
+  "markersSuppressed": 11,
+  "markersSuppressedNoArt": 3,
+  "markersSuppressedRuntime": 8,
+  "markersByCause": {
+   "unsupported": 2,
+   "runtimeNotSelected": 8,
+   "unpacked": 1
+  },
+  "withoutArt": 3,
+  "markersMode": "native",
+  "markersBuilding": 1,
+  "markersUnit": 9,
+  "markersOther": 1,
+  "missingCalls": 91,
+  "bySource": {
+   "master:spriteId": 151,
+   "assetpack:master:spriteId": 91,
+   "activeSprite": 124,
+   "assetpack:activeSprite": 90,
+   "master:deathSpriteId": 2,
+   "assetpack:master:deathSpriteId": 2
+  },
+  "missingCallsBySource": {
+   "master:spriteId": 60,
+   "activeSprite": 31
+  },
+  "distinctMissingPicts": 42,
+  "topMissingPicts": [
+   {
+    "pict": "None",
+    "count": 947
+   },
+   {
+    "pict": "BEXP3_NN_x1",
+    "count": 100
+   },
+   {
+    "pict": "u_inf_militia_walkA_x1",
+    "count": 78
+   },
+   {
+    "pict": "n_plant_dead_x1",
+    "count": 63
+   },
+   {
+    "pict": "n_tree_dragon_x1",
+    "count": 53
+   },
+   {
+    "pict": "n_tree_dead_x1",
+    "count": 30
+   },
+   {
+    "pict": "n_mine_stone_x1",
+    "count": 30
+   },
+   {
+    "pict": "b_dark_house_age1_x1",
+    "count": 30
+   },
+   {
+    "pict": "u_vil_male_builder_walkA_x1",
+    "count": 26
+   },
+   {
+    "pict": "b_misc_foundation_house_x1",
+    "count": 24
+   },
+   {
+    "pict": "u_cav_scout_walkA_x1",
+    "count": 18
+   },
+   {
+    "pict": "n_mine_gold_x1",
+    "count": 18
+   },
+   {
+    "pict": "b_misc_foundation_barracks_x1",
+    "count": 15
+   },
+   {
+    "pict": "u_vil_female_builder_taskA_x1",
+    "count": 15
+   },
+   {
+    "pict": "u_vil_female_builder_walkA_x1",
+    "count": 15
+   },
+   {
+    "pict": "s_town_center_extra_x1",
+    "count": 13
+   },
+   {
+    "pict": "u_vil_male_villager_idleA_x1",
+    "count": 12
+   },
+   {
+    "pict": "u_inf_militia_attackA_x1",
+    "count": 12
+   },
+   {
+    "pict": "b_misc_foundation_mill_x1",
+    "count": 9
+   },
+   {
+    "pict": "b_dark_mill_age1_x1",
+    "count": 9
+   },
+   {
+    "pict": "n_tree_felled_generic_x1",
+    "count": 9
+   },
+   {
+    "pict": "a_bird_vulture_flyA_shadow_x1",
+    "count": 7
+   },
+   {
+    "pict": "n_tree_bush_b_x1",
+    "count": 7
+   },
+   {
+    "pict": "a_bird_vulture_flyA_x1",
+    "count": 7
+   },
+   {
+    "pict": "n_tree_bush_a_x1",
+    "count": 6
+   }
+  ],
+  "assetpack": {
+   "loading": 0,
+   "loadedMeta": 35,
+   "failedMeta": 0,
+   "loadedImgs": 151,
+   "failedImgs": 0,
+   "pixelsMB": 46.6,
+   "budgetMB": 48,
+   "evicted": 0,
+   "deferred": 0
+  }
+ },
+ "fonts": {
+  "before": {
+   "loaded": true,
+   "stats": {
+    "loaded": true,
+    "pages": 6,
+    "totalPages": 6,
+    "decodes": 6,
+    "pageDecodeMs": 4110,
+    "draws": 0,
+    "glyphs": 0
+   },
+   "ready": true,
+   "err": null
+  },
+  "after": {
+   "loaded": true,
+   "stats": {
+    "loaded": true,
+    "pages": 6,
+    "totalPages": 6,
+    "decodes": 6,
+    "pageDecodeMs": 4110,
+    "draws": 0,
+    "glyphs": 0
+   },
+   "ready": true,
+   "err": null
+  }
+ },
+ "windowMs": 13986,
+ "pause": {
+  "pauseMs": 10641.300000011921,
+  "state": {
+   "enabled": true,
+   "query": null,
+   "playing": false,
+   "frame": 1311,
+   "dataFrame": 1311,
+   "t": 0,
+   "active": false,
+   "lookFrame": null,
+   "lookRows": 0,
+   "fetching": 0,
+   "displayRows": 0
+  }
+ },
+ "interp": {
+  "traceN": 69,
+  "playingDraws": 65,
+  "activeDraws": 65,
+  "activePaintRate": 1,
+  "activeFrames": [
+   1200,
+   1202,
+   1203,
+   1205,
+   1206,
+   1208,
+   1210,
+   1212,
+   1214,
+   1215,
+   1217,
+   1219,
+   1220,
+   1222,
+   1224,
+   1226,
+   1227,
+   1229,
+   1231,
+   1233,
+   1234,
+   1236,
+   1238,
+   1239,
+   1241,
+   1243,
+   1245,
+   1246,
+   1248,
+   1250,
+   1251,
+   1253,
+   1255,
+   1257,
+   1258,
+   1260,
+   1262,
+   1264,
+   1266,
+   1267,
+   1269,
+   1271,
+   1272,
+   1274,
+   1276,
+   1278,
+   1280,
+   1281,
+   1283,
+   1284,
+   1286,
+   1288,
+   1290,
+   1292,
+   1293,
+   1295,
+   1296,
+   1298,
+   1300,
+   1302,
+   1304,
+   1305,
+   1307,
+   1308
+  ],
+  "fallbackReasons": {
+   "noLook": 0,
+   "tZero": 0,
+   "active": 65
+  },
+  "trace": [
+   {
+    "ms": 4885,
+    "frame": 1200,
+    "t": 0.192647,
+    "active": true,
+    "look": 1201,
+    "x": 63.13155882352941,
+    "y": 55.852661764705886
+   },
+   {
+    "ms": 4968,
+    "frame": 1200,
+    "t": 0.438235,
+    "active": true,
+    "look": 1201,
+    "x": 63.14629411764706,
+    "y": 55.83055882352941
+   },
+   {
+    "ms": 5057,
+    "frame": 1202,
+    "t": 0.173437,
+    "active": true,
+    "look": 1203,
+    "x": 63.208671875,
+    "y": 55.724390625000005
+   },
+   {
+    "ms": 5145,
+    "frame": 1203,
+    "t": 0.95,
+    "active": true,
+    "look": 1204,
+    "x": 63.2785,
+    "y": 55.611999999999995
+   },
+   {
+    "ms": 5231,
+    "frame": 1205,
+    "t": 0.461765,
+    "active": true,
+    "look": 1206,
+    "x": 63.343852941176465,
+    "y": 55.496911764705885
+   },
+   {
+    "ms": 5318,
+    "frame": 1206,
+    "t": 0.986364,
+    "active": true,
+    "look": 1207,
+    "x": 63.40931818181818,
+    "y": 55.39109090909091
+   },
+   {
+    "ms": 5405,
+    "frame": 1208,
+    "t": 0.733333,
+    "active": true,
+    "look": 1209,
+    "x": 63.474000000000004,
+    "y": 55.274
+   },
+   {
+    "ms": 5492,
+    "frame": 1210,
+    "t": 0.741176,
+    "active": true,
+    "look": 1211,
+    "x": 63.5544705882353,
+    "y": 55.14329411764705
+   },
+   {
+    "ms": 5582,
+    "frame": 1212,
+    "t": 0.452857,
+    "active": true,
+    "look": 1213,
+    "x": 63.617171428571424,
+    "y": 55.02924285714286
+   },
+   {
+    "ms": 5670,
+    "frame": 1214,
+    "t": 0.166667,
+    "active": true,
+    "look": 1215,
+    "x": 63.68,
+    "y": 54.916666666666664
+   },
+   {
+    "ms": 5757,
+    "frame": 1215,
+    "t": 0.835294,
+    "active": true,
+    "look": 1216,
+    "x": 63.74670588235294,
+    "y": 54.808235294117644
+   },
+   {
+    "ms": 5849,
+    "frame": 1217,
+    "t": 0.884375,
+    "active": true,
+    "look": 1218,
+    "x": 63.82653125,
+    "y": 54.674625
+   },
+   {
+    "ms": 5935,
+    "frame": 1219,
+    "t": 0.380556,
+    "active": true,
+    "look": 1220,
+    "x": 63.891416666666665,
+    "y": 54.560972222222226
+   },
+   {
+    "ms": 6023,
+    "frame": 1220,
+    "t": 0.924242,
+    "active": true,
+    "look": 1221,
+    "x": 63.95621212121212,
+    "y": 54.45606060606061
+   },
+   {
+    "ms": 6107,
+    "frame": 1222,
+    "t": 0.953125,
+    "active": true,
+    "look": 1223,
+    "x": 64.03765625000001,
+    "y": 54.32375
+   },
+   {
+    "ms": 6193,
+    "frame": 1224,
+    "t": 0.691429,
+    "active": true,
+    "look": 1225,
+    "x": 64.10148571428572,
+    "y": 54.20777142857143
+   },
+   {
+    "ms": 6278,
+    "frame": 1226,
+    "t": 0.337805,
+    "active": true,
+    "look": 1227,
+    "x": 64.17026829268292,
+    "y": 54.09284146341464
+   },
+   {
+    "ms": 6361,
+    "frame": 1227,
+    "t": 0.852941,
+    "active": true,
+    "look": 1228,
+    "x": 64.23558823529412,
+    "y": 53.985882352941175
+   },
+   {
+    "ms": 6448,
+    "frame": 1229,
+    "t": 0.692188,
+    "active": true,
+    "look": 1230,
+    "x": 64.29460937500001,
+    "y": 53.874624999999995
+   },
+   {
+    "ms": 6532,
+    "frame": 1231,
+    "t": 0.45,
+    "active": true,
+    "look": 1232,
+    "x": 64.3625,
+    "y": 53.7595
+   },
+   {
+    "ms": 6621,
+    "frame": 1233,
+    "t": 0.161765,
+    "active": true,
+    "look": 1234,
+    "x": 64.42970588235295,
+    "y": 53.65544117647059
+   },
+   {
+    "ms": 6707,
+    "frame": 1234,
+    "t": 0.876667,
+    "active": true,
+    "look": 1235,
+    "x": 64.49753333333334,
+    "y": 53.544933333333326
+   },
+   {
+    "ms": 6794,
+    "frame": 1236,
+    "t": 0.821875,
+    "active": true,
+    "look": 1237,
+    "x": 64.57465625,
+    "y": 53.40712499999999
+   },
+   {
+    "ms": 6879,
+    "frame": 1238,
+    "t": 0.344118,
+    "active": true,
+    "look": 1239,
+    "x": 64.64032352941176,
+    "y": 53.29623529411765
+   },
+   {
+    "ms": 6966,
+    "frame": 1239,
+    "t": 0.924242,
+    "active": true,
+    "look": 1240,
+    "x": 64.70621212121212,
+    "y": 53.18681818181818
+   },
+   {
+    "ms": 7048,
+    "frame": 1241,
+    "t": 0.660938,
+    "active": true,
+    "look": 1242,
+    "x": 64.773046875,
+    "y": 53.070515625
+   },
+   {
+    "ms": 7133,
+    "frame": 1243,
+    "t": 0.418182,
+    "active": true,
+    "look": 1244,
+    "x": 64.83672727272727,
+    "y": 52.970727272727274
+   },
+   {
+    "ms": 7221,
+    "frame": 1245,
+    "t": 0.140625,
+    "active": true,
+    "look": 1246,
+    "x": 64.89703125,
+    "y": 52.86734375
+   },
+   {
+    "ms": 7306,
+    "frame": 1246,
+    "t": 0.829412,
+    "active": true,
+    "look": 1247,
+    "x": 64.9565882352941,
+    "y": 52.75682352941177
+   },
+   {
+    "ms": 7394,
+    "frame": 1248,
+    "t": 0.821875,
+    "active": true,
+    "look": 1249,
+    "x": 65.0364375,
+    "y": 52.62712499999999
+   },
+   {
+    "ms": 7479,
+    "frame": 1250,
+    "t": 0.223529,
+    "active": true,
+    "look": 1251,
+    "x": 65.10447058823529,
+    "y": 52.51105882352942
+   },
+   {
+    "ms": 7566,
+    "frame": 1251,
+    "t": 0.836765,
+    "active": true,
+    "look": 1252,
+    "x": 65.17020588235295,
+    "y": 52.404691176470585
+   },
+   {
+    "ms": 7650,
+    "frame": 1253,
+    "t": 0.610606,
+    "active": true,
+    "look": 1254,
+    "x": 65.2305303030303,
+    "y": 52.285045454545454
+   },
+   {
+    "ms": 7740,
+    "frame": 1255,
+    "t": 0.586667,
+    "active": true,
+    "look": 1256,
+    "x": 65.30173333333333,
+    "y": 52.17653333333333
+   },
+   {
+    "ms": 7827,
+    "frame": 1257,
+    "t": 0.6,
+    "active": true,
+    "look": 1258,
+    "x": 65.378,
+    "y": 52.046
+   },
+   {
+    "ms": 7916,
+    "frame": 1258,
+    "t": 0.984286,
+    "active": true,
+    "look": 1259,
+    "x": 65.43921428571429,
+    "y": 51.931571428571424
+   },
+   {
+    "ms": 8003,
+    "frame": 1260,
+    "t": 0.762121,
+    "active": true,
+    "look": 1261,
+    "x": 65.50810606060605,
+    "y": 51.821409090909086
+   },
+   {
+    "ms": 8088,
+    "frame": 1262,
+    "t": 0.767647,
+    "active": true,
+    "look": 1263,
+    "x": 65.58838235294117,
+    "y": 51.69091176470589
+   },
+   {
+    "ms": 8171,
+    "frame": 1264,
+    "t": 0.509091,
+    "active": true,
+    "look": 1265,
+    "x": 65.65545454545455,
+    "y": 51.57418181818182
+   },
+   {
+    "ms": 8254,
+    "frame": 1266,
+    "t": 0.234722,
+    "active": true,
+    "look": 1267,
+    "x": 65.72173611111111,
+    "y": 51.46652777777778
+   },
+   {
+    "ms": 8339,
+    "frame": 1267,
+    "t": 0.386667,
+    "active": true,
+    "look": 1268,
+    "x": 65.7716,
+    "y": 51.37453333333334
+   },
+   {
+    "ms": 8427,
+    "frame": 1269,
+    "t": 0.458824,
+    "active": true,
+    "look": 1270,
+    "x": 65.84917647058823,
+    "y": 51.24164705882353
+   },
+   {
+    "ms": 8513,
+    "frame": 1271,
+    "t": 0.026471,
+    "active": true,
+    "look": 1272,
+    "x": 65.91079411764706,
+    "y": 51.12894117647059
+   },
+   {
+    "ms": 8599,
+    "frame": 1272,
+    "t": 0.760606,
+    "active": true,
+    "look": 1273,
+    "x": 65.9780303030303,
+    "y": 51.02154545454546
+   },
+   {
+    "ms": 8686,
+    "frame": 1274,
+    "t": 0.509091,
+    "active": true,
+    "look": 1275,
+    "x": 66.04545454545453,
+    "y": 50.90927272727273
+   },
+   {
+    "ms": 8775,
+    "frame": 1276,
+    "t": 0.256061,
+    "active": true,
+    "look": 1277,
+    "x": 66.11280303030303,
+    "y": 50.79695454545454
+   },
+   {
+    "ms": 8859,
+    "frame": 1278,
+    "t": 0.277941,
+    "active": true,
+    "look": 1279,
+    "x": 66.19389705882354,
+    "y": 50.66498529411764
+   },
+   {
+    "ms": 8943,
+    "frame": 1280,
+    "t": 0.002941,
+    "active": true,
+    "look": 1281,
+    "x": 66.26014705882353,
+    "y": 50.549735294117646
+   },
+   {
+    "ms": 9030,
+    "frame": 1281,
+    "t": 0.455882,
+    "active": true,
+    "look": 1282,
+    "x": 66.32367647058824,
+    "y": 50.441764705882356
+   },
+   {
+    "ms": 9121,
+    "frame": 1283,
+    "t": 0.026471,
+    "active": true,
+    "look": 1284,
+    "x": 66.3905294117647,
+    "y": 50.328941176470586
+   },
+   {
+    "ms": 9208,
+    "frame": 1284,
+    "t": 0.983824,
+    "active": true,
+    "look": 1285,
+    "x": 66.46902941176471,
+    "y": 50.201455882352946
+   },
+   {
+    "ms": 9299,
+    "frame": 1286,
+    "t": 0.730303,
+    "active": true,
+    "look": 1287,
+    "x": 66.53381818181818,
+    "y": 50.08427272727273
+   },
+   {
+    "ms": 9387,
+    "frame": 1288,
+    "t": 0.478571,
+    "active": true,
+    "look": 1289,
+    "x": 66.59871428571428,
+    "y": 49.97692857142857
+   },
+   {
+    "ms": 9470,
+    "frame": 1290,
+    "t": 0.23125,
+    "active": true,
+    "look": 1291,
+    "x": 66.6615625,
+    "y": 49.8615
+   },
+   {
+    "ms": 9556,
+    "frame": 1292,
+    "t": 0.002778,
+    "active": true,
+    "look": 1293,
+    "x": 66.73016666666666,
+    "y": 49.749750000000006
+   },
+   {
+    "ms": 9638,
+    "frame": 1293,
+    "t": 0.94,
+    "active": true,
+    "look": 1294,
+    "x": 66.8088,
+    "y": 49.6224
+   },
+   {
+    "ms": 9720,
+    "frame": 1295,
+    "t": 0.359375,
+    "active": true,
+    "look": 1296,
+    "x": 66.87078125,
+    "y": 49.505625
+   },
+   {
+    "ms": 9809,
+    "frame": 1296,
+    "t": 0.897143,
+    "active": true,
+    "look": 1297,
+    "x": 66.93485714285714,
+    "y": 49.39925714285714
+   },
+   {
+    "ms": 9894,
+    "frame": 1298,
+    "t": 0.65,
+    "active": true,
+    "look": 1299,
+    "x": 67.0025,
+    "y": 49.28150000000001
+   },
+   {
+    "ms": 9984,
+    "frame": 1300,
+    "t": 0.404412,
+    "active": true,
+    "look": 1301,
+    "x": 67.07022058823529,
+    "y": 49.17360294117647
+   },
+   {
+    "ms": 10074,
+    "frame": 1302,
+    "t": 0.1,
+    "active": true,
+    "look": 1303,
+    "x": 67.135,
+    "y": 49.06099999999999
+   },
+   {
+    "ms": 10161,
+    "frame": 1304,
+    "t": 0.144118,
+    "active": true,
+    "look": 1305,
+    "x": 67.21432352941176,
+    "y": 48.92279411764706
+   },
+   {
+    "ms": 10247,
+    "frame": 1305,
+    "t": 0.845312,
+    "active": true,
+    "look": 1306,
+    "x": 67.28226562500001,
+    "y": 48.812375
+   },
+   {
+    "ms": 10333,
+    "frame": 1307,
+    "t": 0.208333,
+    "active": true,
+    "look": 1308,
+    "x": 67.35624999999999,
+    "y": 48.69958333333334
+   },
+   {
+    "ms": 10424,
+    "frame": 1308,
+    "t": 0.805882,
+    "active": true,
+    "look": 1309,
+    "x": 67.42029411764706,
+    "y": 48.58747058823529
+   },
+   {
+    "ms": 10648,
+    "frame": 1311,
+    "t": 0,
+    "active": false,
+    "look": null,
+    "x": 67.48,
+    "y": 48.49
+   },
+   {
+    "ms": 10747,
+    "frame": 1311,
+    "t": 0,
+    "active": false,
+    "look": null,
+    "x": 67.48,
+    "y": 48.49
+   },
+   {
+    "ms": 10840,
+    "frame": 1311,
+    "t": 0,
+    "active": false,
+    "look": null,
+    "x": 67.48,
+    "y": 48.49
+   },
+   {
+    "ms": 10934,
+    "frame": 1311,
+    "t": 0,
+    "active": false,
+    "look": null,
+    "x": 67.48,
+    "y": 48.49
+   }
+  ]
+ },
+ "liveness": {
+  "frameBefore": 1200,
+  "frameAfter": 1311,
+  "frameAdvance": 111,
+  "rendersBefore": 13,
+  "rendersAfter": 82,
+  "rendersDelta": 69,
+  "traceN": 69,
+  "playingDraws": 65,
+  "activeDraws": 65,
+  "playingRafCallbacks": 66,
+  "activeRafCallbacks": 65,
+  "playingMs": 13986
+ },
+ "raf": {
+  "totalFrames": 75,
+  "playingFrames": 66,
+  "activeFrames": 65,
+  "activeRafRate": 0.9848,
+  "intervalsMs": {
+   "n": 65,
+   "min": 16.699999999999818,
+   "p50": 83.30000000000018,
+   "p90": 100,
+   "p99": 100.10000000000036,
+   "max": 100.10000000000036,
+   "mean": 85.38
+  },
+  "spanMs": 6183.1,
+  "framesObserved": [
+   {
+    "dt": 17,
+    "frame": 1200,
+    "tt": 0,
+    "active": false
+   },
+   {
+    "dt": 33,
+    "frame": 1200,
+    "tt": 0.19264705882350802,
+    "active": true
+   },
+   {
+    "dt": 117,
+    "frame": 1200,
+    "tt": 0.43823529411768986,
+    "active": true
+   },
+   {
+    "dt": 200,
+    "frame": 1202,
+    "tt": 0.17343749999997726,
+    "active": true
+   },
+   {
+    "dt": 283,
+    "frame": 1203,
+    "tt": 0.9500000000000455,
+    "active": true
+   },
+   {
+    "dt": 367,
+    "frame": 1205,
+    "tt": 0.46176470588226737,
+    "active": true
+   },
+   {
+    "dt": 450,
+    "frame": 1206,
+    "tt": 0.9863636363636143,
+    "active": true
+   },
+   {
+    "dt": 550,
+    "frame": 1208,
+    "tt": 0.7333333333333554,
+    "active": true
+   },
+   {
+    "dt": 633,
+    "frame": 1210,
+    "tt": 0.7411764705882566,
+    "active": true
+   },
+   {
+    "dt": 717,
+    "frame": 1212,
+    "tt": 0.45285714285710127,
+    "active": true
+   },
+   {
+    "dt": 800,
+    "frame": 1214,
+    "tt": 0.16666666666666666,
+    "active": true
+   },
+   {
+    "dt": 900,
+    "frame": 1215,
+    "tt": 0.8352941176471016,
+    "active": true
+   },
+   {
+    "dt": 983,
+    "frame": 1217,
+    "tt": 0.884375000000091,
+    "active": true
+   },
+   {
+    "dt": 1067,
+    "frame": 1219,
+    "tt": 0.3805555555554747,
+    "active": true
+   },
+   {
+    "dt": 1167,
+    "frame": 1220,
+    "tt": 0.9242424242424242,
+    "active": true
+   },
+   {
+    "dt": 1250,
+    "frame": 1222,
+    "tt": 0.953125,
+    "active": true
+   },
+   {
+    "dt": 1333,
+    "frame": 1224,
+    "tt": 0.6914285714285923,
+    "active": true
+   },
+   {
+    "dt": 1417,
+    "frame": 1226,
+    "tt": 0.337804878048745,
+    "active": true
+   },
+   {
+    "dt": 1500,
+    "frame": 1227,
+    "tt": 0.8529411764705882,
+    "active": true
+   },
+   {
+    "dt": 1583,
+    "frame": 1229,
+    "tt": 0.6921875000000455,
+    "active": true
+   },
+   {
+    "dt": 1667,
+    "frame": 1231,
+    "tt": 0.4499999999999559,
+    "active": true
+   },
+   {
+    "dt": 1750,
+    "frame": 1233,
+    "tt": 0.16176470588235295,
+    "active": true
+   },
+   {
+    "dt": 1850,
+    "frame": 1234,
+    "tt": 0.8766666666667636,
+    "active": true
+   },
+   {
+    "dt": 1933,
+    "frame": 1236,
+    "tt": 0.821875000000091,
+    "active": true
+   },
+   {
+    "dt": 2017,
+    "frame": 1238,
+    "tt": 0.34411764705873793,
+    "active": true
+   },
+   {
+    "dt": 2100,
+    "frame": 1239,
+    "tt": 0.9242424242424242,
+    "active": true
+   },
+   {
+    "dt": 2183,
+    "frame": 1241,
+    "tt": 0.6609375000000455,
+    "active": true
+   },
+   {
+    "dt": 2267,
+    "frame": 1243,
+    "tt": 0.4181818181817961,
+    "active": true
+   },
+   {
+    "dt": 2350,
+    "frame": 1245,
+    "tt": 0.140625,
+    "active": true
+   },
+   {
+    "dt": 2450,
+    "frame": 1246,
+    "tt": 0.8294117647057968,
+    "active": true
+   },
+   {
+    "dt": 2533,
+    "frame": 1248,
+    "tt": 0.821875000000091,
+    "active": true
+   },
+   {
+    "dt": 2617,
+    "frame": 1250,
+    "tt": 0.2235294117646631,
+    "active": true
+   },
+   {
+    "dt": 2700,
+    "frame": 1251,
+    "tt": 0.8367647058823744,
+    "active": true
+   },
+   {
+    "dt": 2783,
+    "frame": 1253,
+    "tt": 0.6106060606061047,
+    "active": true
+   },
+   {
+    "dt": 2883,
+    "frame": 1255,
+    "tt": 0.5866666666666182,
+    "active": true
+   },
+   {
+    "dt": 2967,
+    "frame": 1257,
+    "tt": 0.5999999999999596,
+    "active": true
+   },
+   {
+    "dt": 3050,
+    "frame": 1258,
+    "tt": 0.9842857142857351,
+    "active": true
+   },
+   {
+    "dt": 3150,
+    "frame": 1260,
+    "tt": 0.7621212121212562,
+    "active": true
+   },
+   {
+    "dt": 3233,
+    "frame": 1262,
+    "tt": 0.7676470588234866,
+    "active": true
+   },
+   {
+    "dt": 3317,
+    "frame": 1264,
+    "tt": 0.5090909090908871,
+    "active": true
+   },
+   {
+    "dt": 3383,
+    "frame": 1266,
+    "tt": 0.23472222222224243,
+    "active": true
+   },
+   {
+    "dt": 3483,
+    "frame": 1267,
+    "tt": 0.38666666666661814,
+    "active": true
+   },
+   {
+    "dt": 3567,
+    "frame": 1269,
+    "tt": 0.4588235294117219,
+    "active": true
+   },
+   {
+    "dt": 3650,
+    "frame": 1271,
+    "tt": 0.026470588235336916,
+    "active": true
+   },
+   {
+    "dt": 3733,
+    "frame": 1272,
+    "tt": 0.7606060606060165,
+    "active": true
+   },
+   {
+    "dt": 3817,
+    "frame": 1274,
+    "tt": 0.5090909090908871,
+    "active": true
+   },
+   {
+    "dt": 3917,
+    "frame": 1276,
+    "tt": 0.2560606060606281,
+    "active": true
+   },
+   {
+    "dt": 4000,
+    "frame": 1278,
+    "tt": 0.2779411764706096,
+    "active": true
+   },
+   {
+    "dt": 4083,
+    "frame": 1280,
+    "tt": 0.0029411764705454357,
+    "active": true
+   },
+   {
+    "dt": 4167,
+    "frame": 1281,
+    "tt": 0.45588235294117646,
+    "active": true
+   },
+   {
+    "dt": 4267,
+    "frame": 1283,
+    "tt": 0.026470588235336916,
+    "active": true
+   },
+   {
+    "dt": 4350,
+    "frame": 1284,
+    "tt": 0.9838235294117861,
+    "active": true
+   },
+   {
+    "dt": 4433,
+    "frame": 1286,
+    "tt": 0.7303030303029862,
+    "active": true
+   },
+   {
+    "dt": 4516,
+    "frame": 1288,
+    "tt": 0.4785714285714286,
+    "active": true
+   },
+   {
+    "dt": 4600,
+    "frame": 1290,
+    "tt": 0.23125000000004547,
+    "active": true
+   },
+   {
+    "dt": 4700,
+    "frame": 1292,
+    "tt": 0.002777777777737356,
+    "active": true
+   },
+   {
+    "dt": 4783,
+    "frame": 1293,
+    "tt": 0.939999999999903,
+    "active": true
+   },
+   {
+    "dt": 4866,
+    "frame": 1295,
+    "tt": 0.359375,
+    "active": true
+   },
+   {
+    "dt": 4950,
+    "frame": 1296,
+    "tt": 0.8971428571428988,
+    "active": true
+   },
+   {
+    "dt": 5033,
+    "frame": 1298,
+    "tt": 0.6499999999999572,
+    "active": true
+   },
+   {
+    "dt": 5116,
+    "frame": 1300,
+    "tt": 0.40441176470588236,
+    "active": true
+   },
+   {
+    "dt": 5217,
+    "frame": 1302,
+    "tt": 0.1000000000000428,
+    "active": true
+   },
+   {
+    "dt": 5300,
+    "frame": 1304,
+    "tt": 0.14411764705886632,
+    "active": true
+   },
+   {
+    "dt": 5383,
+    "frame": 1305,
+    "tt": 0.8453124999999773,
+    "active": true
+   },
+   {
+    "dt": 5466,
+    "frame": 1307,
+    "tt": 0.20833333333333334,
+    "active": true
+   },
+   {
+    "dt": 5567,
+    "frame": 1308,
+    "tt": 0.8058823529412192,
+    "active": true
+   }
+  ]
+ },
+ "render": {
+  "rendersBefore": 13,
+  "rendersAfter": 82,
+  "drawCountInWindow": 69,
+  "cumAvgMsBefore": 12.3,
+  "cumAvgMsAfter": 10.9,
+  "estDrawMsInWindow": 733.9,
+  "estDrawMsPerDraw": 10.64,
+  "lastRenderMs": 10.9,
+  "hasTotalTiming": true,
+  "hasMinimapTiming": true,
+  "legacyRenderMsInWindow": 735.4,
+  "legacyRenderMsPerDraw": 10.66,
+  "trueDrawMsInWindow": 749.6,
+  "trueDrawMsPerDraw": 10.86,
+  "renderTotalMsAvgBefore": 45.6,
+  "renderTotalMsAvgAfter": 16.4,
+  "lastRenderTotalMs": 11,
+  "lastMinimapMs": 0.1,
+  "minimapMsInWindow": 14.1,
+  "minimapMsPerDraw": 0.2,
+  "minimapMsAvgBefore": 33.3,
+  "minimapMsAvgAfter": 5.5,
+  "note": "estDrawMs* legacy fields use rounded renderMsAvg*renders and are kept for old reports. renderMsTotal/legacyRenderMs* end BEFORE drawMinimap (old diagnostic). renderTotalMs/trueDrawMs* measure full draw() including grade + drawMinimap. Raw cumulative values are unrounded; per-draw deltas also include non-draw time between before/after getState snapshots (all counters are accumulated only inside draw())."
+ },
+ "tintWindow": {
+  "calls": 1940,
+  "pixels": 2374528,
+  "ms": 108.8,
+  "playerDraws": 1940,
+  "shadowDraws": 2247
+ },
+ "after": {
+  "frame": 1311,
+  "playing": false,
+  "rows": 2380,
+  "renders": 82,
+  "renderMsAvg": 10.9,
+  "lastRenderMs": 10.9,
+  "renderMsTotal": 894.7000002264977,
+  "renderTotalMs": 1342.1999999284744,
+  "renderTotalMsAvg": 16.4,
+  "lastRenderTotalMs": 11,
+  "minimapMs": 447.39999973773956,
+  "minimapMsAvg": 5.5,
+  "lastMinimapMs": 0.1,
+  "heapMB": 171.8,
+  "liteEnabled": true,
+  "maxImgs": 240,
+  "pageSlots": 60,
+  "budgetMB": 48,
+  "liteLayers": {
+   "enabled": true,
+   "query": null,
+   "error": null,
+   "playerDraws": 2036,
+   "shadowDraws": 2373,
+   "tintCalls": 2036,
+   "tintPixels": 2504976,
+   "tintMs": 123.4,
+   "tintScratchPeakMB": 0.7,
+   "manifestLoaded": true,
+   "masksLoaded": true
+  },
+  "liteDrawCalls": 2589,
+  "decayLite": {
+   "pack": "decay-lite-tight",
+   "requested": false,
+   "enabled": false,
+   "query": null,
+   "summaryLoaded": true,
+   "sprites": 48,
+   "merged": 0,
+   "error": null,
+   "drawables": 0,
+   "shadowDraws": 0,
+   "playerDraws": 0,
+   "tintCalls": 0
+  },
+  "layerDraws": {
+   "shadow": 13185,
+   "player": 4511
+  },
+  "layerWanted": {
+   "shadow": 13686,
+   "player": 4751
+  },
+  "layerNotReady": {
+   "shadow": 501,
+   "player": 240
+  }
+ },
+ "afterFrameStats": {
+  "frame": 1311,
+  "source": "GOSCENE2 actor blocks",
+  "rows": 2380,
+  "frameActiveRows": 584,
+  "frameActiveItems": 584,
+  "candidates": 200,
+  "visibleActiveRows": 106,
+  "visibleActiveItems": 106,
+  "drawables": 276,
+  "entitiesWithSample": 3,
+  "entitiesWithAssetpack": 185,
+  "entitiesDrawnTotal": 188,
+  "apDrawables": 185,
+  "apLiteDrawables": 37,
+  "apBaseDrawables": 148,
+  "apDecayDrawables": 0,
+  "decayLiteEnabled": false,
+  "decayViewportDrawables": 0,
+  "decayDrawnDrawables": 0,
+  "decayBlank": 0,
+  "decayMarkers": 0,
+  "decayMarkersByCause": {},
+  "decayMarkersNoArt": 0,
+  "apDecayShadowUsed": 0,
+  "apDecayPlayerUsed": 0,
+  "apDecayTintCalls": 0,
+  "apPlanSkippedCalls": 13,
+  "apPendingMeta": 0,
+  "apPendingImg": 0,
+  "apBlank": 0,
+  "apUnsupportedCalls": 78,
+  "apMetaFailedCalls": 0,
+  "apUsableCalls": 198,
+  "apFrameNullCalls": 0,
+  "apLiteUnusedFrameCalls": 0,
+  "apImgStartedCalls": 0,
+  "apDeferredCalls": 0,
+  "apShadowWanted": 185,
+  "apShadowUsed": 185,
+  "apShadowPending": 0,
+  "apPlayerWanted": 67,
+  "apPlayerUsed": 67,
+  "apPlayerPending": 0,
+  "apShadowSkipped": 0,
+  "apPlayerSkipped": 0,
+  "apLiteShadowWanted": 37,
+  "apLiteShadowUsed": 37,
+  "apLiteShadowPending": 0,
+  "apLiteShadowSkipped": 0,
+  "apLitePlayerWanted": 32,
+  "apLitePlayerUsed": 32,
+  "apLitePlayerPending": 0,
+  "apLitePlayerSkipped": 0,
+  "apLitePlayerTintCalls": 32,
+  "apLitePlayerTintPixels": 55208,
+  "apLitePlayerTintMs": 1.7,
+  "liteLayers": true,
+  "apLayerCompositeCalls": 67,
+  "liteEnabled": true,
+  "scheduler": {
+   "active": true,
+   "frame": 1311,
+   "budgetMB": 48,
+   "auxReserveMB": 0,
+   "mainBudgetMB": 48,
+   "demandPages": 42,
+   "demandBasePages": 19,
+   "demandLitePages": 23,
+   "demandDecayPages": 0,
+   "selectedPages": 30,
+   "selectedBasePages": 18,
+   "selectedLitePages": 12,
+   "selectedDecayPages": 0,
+   "selectedMainBytesMB": 39.3,
+   "selectedAuxCount": 50,
+   "selectedAuxBytesMB": 8.7,
+   "selectedEffectiveBytesMB": 47.9,
+   "selectedImages": 80,
+   "maxPages": 60,
+   "selectedShadow": 30,
+   "selectedPlayer": 20,
+   "selectedEntities": 185,
+   "selectedDrawables": 185,
+   "selectedBaseDrawables": 148,
+   "selectedLiteDrawables": 37,
+   "skippedPages": 12,
+   "pendingMeta": 0,
+   "baseBoost": 1.2,
+   "liteBoost": 1,
+   "alpha": 0.08,
+   "maxImgs": 240,
+   "effectiveCost": true
+  },
+  "layerMode": {
+   "requested": null,
+   "player": true,
+   "shadow": true,
+   "damage": false,
+   "atlasAvailable": true
+  },
+  "apNotDrawnTop": [
+   {
+    "slot": 12284,
+    "pict": "None",
+    "why": "not-usable:unsupported/none",
+    "n": 52
+   },
+   {
+    "slot": 12276,
+    "pict": "None",
+    "why": "not-usable:unsupported/none",
+    "n": 14
+   },
+   {
+    "slot": 12212,
+    "pict": "BEXP3_NN_x1",
+    "why": "not-usable:missing/none",
+    "n": 6
+   },
+   {
+    "slot": 1102,
+    "pict": "u_inf_militia_idleA_x1",
+    "why": "plan-skipped",
+    "n": 3
+   },
+   {
+    "slot": 12213,
+    "pict": "BEXP3_NN_x1",
+    "why": "not-usable:missing/none",
+    "n": 3
+   },
+   {
+    "slot": 1249,
+    "pict": "u_vil_female_lumberjack_walkA_x1",
+    "why": "plan-skipped",
+    "n": 2
+   },
+   {
+    "slot": 1976,
+    "pict": "u_cav_scout_walkA_x1",
+    "why": "plan-skipped",
+    "n": 2
+   },
+   {
+    "slot": 1096,
+    "pict": "u_inf_militia_attackA_x1",
+    "why": "plan-skipped",
+    "n": 2
+   },
+   {
+    "slot": 12285,
+    "pict": "None",
+    "why": "not-usable:unsupported/none",
+    "n": 1
+   },
+   {
+    "slot": 3188,
+    "pict": "u_vil_female_shepherd_walkA_x1",
+    "why": "plan-skipped",
+    "n": 1
+   },
+   {
+    "slot": 10447,
+    "pict": "n_tree_dead_x1",
+    "why": "plan-skipped",
+    "n": 1
+   },
+   {
+    "slot": 1099,
+    "pict": "u_inf_militia_deathA_x1",
+    "why": "plan-skipped",
+    "n": 1
+   },
+   {
+    "slot": 1106,
+    "pict": "u_inf_militia_walkA_x1",
+    "why": "plan-skipped",
+    "n": 1
+   },
+   {
+    "slot": 360,
+    "pict": "s_town_center_extra_x1",
+    "why": "not-usable:missing/none",
+    "n": 1
+   },
+   {
+    "slot": 1751,
+    "pict": "None",
+    "why": "not-usable:unsupported/none",
+    "n": 1
+   }
+  ],
+  "sampleCalls": 3,
+  "markers": 12,
+  "markersDrawn": 0,
+  "markersSuppressed": 12,
+  "markersSuppressedNoArt": 2,
+  "markersSuppressedRuntime": 10,
+  "markersByCause": {
+   "runtimeNotSelected": 10,
+   "unsupported": 2
+  },
+  "withoutArt": 2,
+  "markersMode": "native",
+  "markersBuilding": 1,
+  "markersUnit": 9,
+  "markersOther": 2,
+  "missingCalls": 88,
+  "bySource": {
+   "master:spriteId": 151,
+   "assetpack:master:spriteId": 90,
+   "activeSprite": 123,
+   "assetpack:activeSprite": 93,
+   "master:deathSpriteId": 2,
+   "assetpack:master:deathSpriteId": 2
+  },
+  "missingCallsBySource": {
+   "master:spriteId": 61,
+   "activeSprite": 27
+  },
+  "distinctMissingPicts": 48,
+  "topMissingPicts": [
+   {
+    "pict": "None",
+    "count": 5639
+   },
+   {
+    "pict": "BEXP3_NN_x1",
+    "count": 761
+   },
+   {
+    "pict": "u_inf_militia_attackA_x1",
+    "count": 228
+   },
+   {
+    "pict": "u_vil_female_lumberjack_walkA_x1",
+    "count": 133
+   },
+   {
+    "pict": "n_tree_dead_x1",
+    "count": 121
+   },
+   {
+    "pict": "u_inf_militia_walkA_x1",
+    "count": 114
+   },
+   {
+    "pict": "s_town_center_extra_x1",
+    "count": 82
+   },
+   {
+    "pict": "u_cav_scout_walkA_x1",
+    "count": 81
+   },
+   {
+    "pict": "b_dark_mill_age1_x1",
+    "count": 81
+   },
+   {
+    "pict": "u_vil_female_shepherd_walkA_x1",
+    "count": 75
+   },
+   {
+    "pict": "u_vil_male_builder_taskA_x1",
+    "count": 65
+   },
+   {
+    "pict": "n_plant_dead_x1",
+    "count": 63
+   },
+   {
+    "pict": "n_tree_dragon_x1",
+    "count": 53
+   },
+   {
+    "pict": "u_vil_female_builder_taskA_x1",
+    "count": 48
+   },
+   {
+    "pict": "u_vil_male_builder_walkA_x1",
+    "count": 37
+   },
+   {
+    "pict": "n_mine_stone_x1",
+    "count": 30
+   },
+   {
+    "pict": "b_dark_house_age1_x1",
+    "count": 30
+   },
+   {
+    "pict": "b_misc_foundation_house_x1",
+    "count": 24
+   },
+   {
+    "pict": "a_bird_falcon_flyA_shadow_x1",
+    "count": 21
+   },
+   {
+    "pict": "a_bird_falcon_flyA_x1",
+    "count": 21
+   },
+   {
+    "pict": "n_mine_gold_x1",
+    "count": 18
+   },
+   {
+    "pict": "a_bird_falcon_hoverA_shadow_x1",
+    "count": 18
+   },
+   {
+    "pict": "a_bird_falcon_hoverA_x1",
+    "count": 18
+   },
+   {
+    "pict": "b_misc_foundation_barracks_x1",
+    "count": 15
+   },
+   {
+    "pict": "u_vil_female_builder_walkA_x1",
+    "count": 15
+   }
+  ],
+  "assetpack": {
+   "loading": 0,
+   "loadedMeta": 39,
+   "failedMeta": 0,
+   "loadedImgs": 348,
+   "failedImgs": 0,
+   "pixelsMB": 47.9,
+   "budgetMB": 48,
+   "evicted": 0,
+   "deferred": 0
+  }
+ },
+ "phases": null,
+ "finishedAt": "2026-12-22T02:55:10.730Z",
+ "loadavgAtEnd": [
+  8.28271484375,
+  7.3994140625,
+  7.09130859375
+ ]
+}

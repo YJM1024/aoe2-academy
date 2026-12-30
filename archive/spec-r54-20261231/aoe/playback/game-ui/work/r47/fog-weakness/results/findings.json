@@ -1,0 +1,75 @@
+{
+ "line": "r47-fog-weakness",
+ "date": "2026-12-28",
+ "binary": "macOS AoE2 DE (Steam) Age Of Empires II.app/Contents/MacOS/Age Of Empires II; win-exe path not used in this pass",
+ "public_untouched": true,
+ "app_js_sha256_prefix": "c377afee",
+ "candidate_produced": false,
+ "candidate_reason": "三项未全部闭合：g_FogWeakness 静态取值 1.515 与观测 0.698 压暗矛盾（w=1.515 时 else 公式对所有 attr.y<=1 恒 >=1.0，不会压暗）；暂停态可见度未查；RG 与记录字节1/2 映射未查。不做拟合、不出默认或试验候选。",
+ "items": {
+  "1_fogweakness_write": {
+   "status": "static_closed_for_write_point_value_open_for_runtime",
+   "writer_function": "0x10290c5c0",
+   "writer_instruction": "0x10290ca34 ldr s0,[x20,#0x14c]; 0x10290ca38 mov x0,x23; 0x10290ca3c bl 0x10343b308 (name 0x10417c410 = 'g_FogWeakness')",
+   "name_string_verified_at": "file offset 0x417c410, NUL-terminated g_FogWeakness",
+   "writer_callers": [
+    "0x1034f0854",
+    "0x103519470"
+   ],
+   "source_field": "renderer/color-correction object +0x14c (x20 = first arg of 0x10290c5c0)",
+   "cb_slot_per_spec": "cb0[4].z (byte 72), work/p1-spec/p1-fog/SPEC.md:264",
+   "only_write_site": "0x102903770 stp q1,q2,[x0,#0x140] in reset function 0x102903750, called from 0x102908c70 in ctor 0x1029089a4",
+   "reset_value": {
+    "+0x140": 1.0,
+    "+0x144": 1.0,
+    "+0x148": 1.0,
+    "+0x14c": 1.515,
+    "raw": "0x3fc1eb85 at 0x1046143ec"
+   },
+   "option_reader": "0x102903814 writes internal struct at x20 (=object+0x10) offsets 0x110..0x154; its [x20,#0x14c] is object+0x15c (opt 0x21 / 66.0), not object+0x14c. No write to object+0x14c from options.",
+   "scans": {
+    "store_cover_0x14c_total": 5024,
+    "direct_store_0x14c_total": 44,
+    "load_d0_0x14c_total": 30,
+    "all_other_hits_belong_to_other_structs": [
+     "0x102956e80",
+     "0x1029571ec",
+     "0x1029121a0",
+     "0x10292fe18",
+     "0x102a3c788"
+    ]
+   },
+   "derived_consequence": "w=1.515 => else branch factor = attr.x * (1.515 - 0.515*attr.y) >= attr.x for attr.y<=1; explored term is exactly 1.0 when attr.y==1. So explored-not-visible 0.698 darkening cannot come from w; it must come from attr.x (visibility R channel). Unknown whether some dynamic path overrides +0x14c at runtime (not found statically)."
+  },
+  "2_pause_visibility": {
+   "status": "unproven",
+   "fact": "world-next measured paused frames hd-09..17 ref/cand brightness ratio 0.986 (no darkening) while both visibility grids still mark class1; both p1 and union policies fail to give 0.70 in paused frames.",
+   "checked": "visibility upload wrappers 0x10295f22c / 0x102961ef8 / 0x102963a68 call 0x10323ab48 unconditionally and set flags [x19+0x350]/[x19+0x352]; visibility update function 0x10295ee1c reads map bytes +0x5b81/+0x5b82 and calls 0x1033888d4 (global override) then 0x103386abc/0x103386ad8.",
+   "not_done": "callers of the upload wrappers and any pause gating were not traced; not verified whether pause freezes visibility update, sets global override 0x1033888d4, or clears visibility texture."
+  },
+  "3_rg_channel": {
+   "status": "shader_side_closed_byte_mapping_open",
+   "shader": "work/p1-spec/p1-fog/evidence/TerrainAttributes_ps.asm lines 22-26 (program 9-13)",
+   "derivation": "r0.y=G-0.5, r0.z=R-0.5; r1.xy= mad_sat((R-0.5,G-0.5),(1.5,5),(0.5,0.5)); r1.zw= mad_sat((G-0.5,R-0.5),(2,2),(0.5,0.5)); movc o0.xy chosen by cb0[1].x: when nonzero (border branch) (R*1.5 curve, G*2 curve); when zero (default, border off) (R*2 curve, G*5 curve). So attr.x <- R channel (small gain = visibility), attr.y <- G channel (large gain = explored).",
+   "combine_use": "CombineTerrainSpriteSMP_ps.asm 545-550 else: r2 = color * attr.x (final mul r3.xyz,r2.xxxx,... at 549), attr.y used as mix weight in mad r0.xyz,r2.w,r0.xyz,r1 (549?) - see report",
+   "open": "which record byte (1 or 2 per FOG-01) ends up in texture R/G is not verified: upload/pixel format path (0x10323ab48 writes record bytes 0 and 3 from category table [x8+0x18]/[x8+0x1c], category byte from [x8+0x20]; the conversion from record buffer [x19+0x308] to RGBA texture [x19+0x2f0] not traced). FOG-05 color table runtime-only."
+  }
+ },
+ "next_steps": [
+  "dynamic: dump cb0[4].z (or the constant buffer bytes 64..79) at CombineTerrainSpriteSMP draw in original game playback, paused and playing; confirms whether w==1.515 always",
+  "dump visibility texture R/G values for explored-not-visible cells during play and pause (p1-fog THIRD.md §4 methods; RenderDoc texture capture) - this directly gives attr.x and the 0.70 factor",
+  "trace callers of 0x10295f22c/0x102961ef8/0x102963a68 and 0x1033888d4 to settle pause visibility semantics"
+ ],
+ "evidence_logs": [
+  "logs/mac_combine_writer.txt",
+  "logs/mac_reset_102903750.txt",
+  "logs/mac_optread.txt",
+  "logs/scan_14c.txt",
+  "logs/scan_cover_14c.txt",
+  "logs/scan_13c.txt",
+  "logs/scan_ldr_14c.txt",
+  "logs/scan_imm_13c.txt",
+  "logs/mac_cc_parse_full.txt",
+  "logs/mac_ctor_1029089a4.txt"
+ ]
+}

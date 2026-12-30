@@ -1,0 +1,26 @@
+{
+ "schema": "aoe-w5-r21-final-cleanup-check/1",
+ "checkedAt": "2026-12-23T08:02:46+08:00",
+ "ourLeftoverProcesses": [],
+ "port54420LeftAlone": true,
+ "note": "No w5-r21-formal / w5_full_tour_current / run_tour_loop / capture_frames / probe_chunk processes found at check time (grep returned none). :54420 was never touched by w5-r21-formal; pre-existing unrelated node server PID 31145 left alone. User Chrome PID 33812 untouched.",
+ "productionAppNow": {
+  "path": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/public/app.js",
+  "sha256": "c6b3250278ccae2afc9d4492c81f04f8142cb67ab3bf2a48915c4985aeac723b",
+  "bytes": 250927,
+  "mtime": "2026-12-23T07:07:08+08:00"
+ },
+ "frozenSnapshot": {
+  "path": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r21-formal/snapshot/app.js",
+  "sha256": "85d7aa842841e0106cff9e216fcf30910d533312155aa36afe1463d24b56b97e",
+  "bytes": 253211
+ },
+ "snapshotEqualsProductionNow": false,
+ "allRunScriptsCleanedUp": {
+  "smoke": "see logs/smoke-r21-attempt2.log cleanup line",
+  "run29": "run29-hud-verify.json cleanup.remainingRun29Chrome=0, serverExited=true",
+  "anchors": "target closed in anchors.mjs finally (see log)",
+  "perf": "bench-gpu.mjs finally per run; perf-runner2.log ends PERF-PART2-DONE"
+ },
+ "tourStopped": "killed wrapper+tour per Lead decision; child Chrome/private upstream killed with the job; verified no matching processes remain; journal intact (719 records)."
+}

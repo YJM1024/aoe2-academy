@@ -1,0 +1,126 @@
+{
+ "schema": "aoe-w5-r16c-oogperf-preregistration/1",
+ "title": "W5-R16C clean confirmation cohort (second and FINAL cohort): candidate oogfix vs current default c6b32502 — N=7, identical frozen gates, all ITT; frozen after W5-R16B completed and before any r16c measurement",
+ "created_at_local": "2026-12-22T19:17:50+08:00",
+ "author_agent": "w5-r16c-oogperf (subagent of lead)",
+ "tree_id": "tree-3cf60c217ffc85d8",
+ "task_id_received": null,
+ "workdir": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf",
+ "purpose": "Clean confirmation cohort following W5-R16B. R16B (N=7, own frozen prereg, fully reported separately) ended INCONCLUSIVE: candidate ITT C1-C9 all passed (C9 median trueDraw 11.13 ms) but only 4/7 candidate rounds were quiet under the frozen quiet rule (load1End>6.5 in cand r2/r3/r4), and 3/7 candidate rounds showed a ~6-7 s wall/page-clock stall anomaly (windowMs 12.2-13.5 s, playingDraws 45-59) plus one baseline stall round (base r6, 12 playingDraws, trueDraw 22.67). R16B was also contaminated by the operator's own pmset -g log commands at ~18:57-19:00 (load1 7.3-9.1) before those were stopped. Per lead direction (2026-12-22 19:03 local) ONE new, fully independent clean confirmation cohort r16c is run with IDENTICAL frozen gates, thresholds, design and ITT rules as R16B; r16c was frozen at 2026-12-22T19:17:50+08:00 AFTER r16b ALL14_DONE (19:16:40) and with zero r16c perf JSON files in existence. No round from R16/R16B or any older experiment is reused; all labels are new. All 14 r16c rounds are ITT and retained. No further cohort will be run after r16c.",
+ "subject": {
+  "candidate": {
+   "role": "variant oogfix.js (R15 world-probe)",
+   "source": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-r15-world-probe/variants/oogfix.js",
+   "snapshot_copy": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/snapshot-candidate/app.js",
+   "app_sha256": "6519863fca706dd707ff22c5b68be7ad1f6517e7b5bfd040523adf3f4109a10b",
+   "bytes": 251323
+  },
+  "baseline": {
+   "role": "current production default public/app.js c6",
+   "snapshot_copy": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/snapshot-base/app.js",
+   "app_sha256": "c6b3250278ccae2afc9d4492c81f04f8142cb67ab3bf2a48915c4985aeac723b",
+   "bytes": 250927
+  },
+  "shared_snapshot": {
+   "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/snapshot/index.html": "a89aaf07c6815d57bba07a6dd41b1a42b5445072c98507e8c18040f0569ec2dd",
+   "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/snapshot/app.css": "0bf0da725a79a3fe6283ad93ff19b1d8997b80a1cf7bb826cd9b99045a9ed835",
+   "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/snapshot/ui-fonts.js": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b"
+  },
+  "bench": {
+   "path": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16c-oogperf/scripts/bench-final.mjs",
+   "sha256": "c037c5fa6fc055095530fa01ec9ac625ae5be4f0213465e2bea48a15d6924cb9",
+   "note": "verbatim copy of w5-r16-ooggate/scripts/bench-final.mjs (sha c037c5fa… = R16/R14/R10)"
+  }
+ },
+ "design": {
+  "N": 7,
+  "labels_candidate": [
+   "r16c-cand-r1",
+   "r16c-cand-r2",
+   "r16c-cand-r3",
+   "r16c-cand-r4",
+   "r16c-cand-r5",
+   "r16c-cand-r6",
+   "r16c-cand-r7"
+  ],
+  "labels_baseline": [
+   "r16c-base-r1",
+   "r16c-base-r2",
+   "r16c-base-r3",
+   "r16c-base-r4",
+   "r16c-base-r5",
+   "r16c-base-r6",
+   "r16c-base-r7"
+  ],
+  "block_order": "7 paired blocks; block i = cand then base for odd i; base then cand for even i (cand->base, base->cand, cand->base, base->cand, cand->base, base->cand, cand->base). All 14 rounds sequential, fixed GAP=8 s, fresh headless Chrome + fresh upstream proxy per round (bench-final).",
+  "bench_command": "node scripts/bench-final.mjs --label <label> --app <abs snapshot-candidate|snapshot-base>/app.js --frame 1200 --playMs 6000 --shot shots/perf/<label>-frame1200.png",
+  "bench_params": {
+   "frame": 1200,
+   "playMs": 6000,
+   "disableGpu": true,
+   "query": "",
+   "headless": "--headless=new"
+  },
+  "load_gate_threshold_load1": 5.0,
+  "gate_wait_per_round_max_s": 600,
+  "gate_wait_total_budget_s": 2400,
+  "gate_poll_interval_s": 5,
+  "gate_rule": "Launch only when (a) busy_count == 0, where busy_count counts node processes matching bench|smoke|capture|live_ab|live_capture|run29|final_live|tour|probe.mjs|eval_at|dump_|age-ab|hpbar|flm- but excluding this workdir's path, serve-candidate, --port servers and the grep itself; and (b) sysctl vm.loadavg load1 <= 5.0. Poll every 5 s. If a round cannot be gated within min(600 s, remaining global budget) at a busy==0 poll, it launches at the next busy==0 poll regardless of load and is recorded gate_timeout=1 (still ITT, never quiet). Global cumulative wait budget 2400 s; after it is exhausted remaining rounds launch at the first busy==0 opportunity with gate_timeout=1.",
+  "quiet_threshold_load1_start": 5.5,
+  "quiet_threshold_load1_end": 6.5,
+  "quiet_rule": "A round is quiet (low-load) iff gate_ok (not gate_timeout, busy_at_launch==0, gate_load1 <= 5.0) AND JSON loadavgAtStart[0] <= 5.5 AND loadavgAtEnd[0] <= 6.5. quiet is evaluated independently for each arm; candidate quiet count is the gate condition. Thresholds are stricter than R16's not-quiet bound (8.0): R16 starts/ends were 4.86–7.75 / 7.02–9.03 with trueDraw 10.9–21.44; R14 quiet rounds (load1 ~3.1–4.7) had trueDraw 10.74–10.99. The start bound 5.5 and end bound 6.5 allow the ~+0.6–1.3 load1 contribution of the round itself while keeping the round well below R16's contention levels.",
+  "ITT": true,
+  "keep_all_rounds": true,
+  "no_round_dropped_or_rerun": true,
+  "no_peeking_stopping": "Fixed N=7 paired blocks = 14 rounds are executed by the frozen script without stopping for interim results. No round is repeated; any additional run would be a new formal N-round label set and would not replace or augment this N=7 ITT set.",
+  "outliers": "Magnitude flags (arm-relative): |playingDraws - arm median| > 10% or |trueDrawMsPerDraw - arm median| > 20% => flagged, still counted in ITT; quiet subsets are diagnostic only.",
+  "blinding": "Order is fixed in the frozen runner; no adaptive arm choice."
+ },
+ "criteria": {
+  "C1": "7/7 candidate rounds present (no missing JSON), every round consoleErrors empty, fatal null",
+  "C2": "7/7 candidate shots PNG 1920x1080 non-empty, JSON shot.sha256 equals on-disk sha; one unique sha across the 7 candidate rounds",
+  "C3": "7/7 candidate inputs match: appSha256 = candidate app sha, query '', frame 1200, playMs 6000, disableGpu true",
+  "C4": "median candidate ITT playingDraws >= 65",
+  "C5": "median candidate ITT raf p50 <= 83.5 ms",
+  "C6": "median candidate ITT raf p90 <= 100.2 ms",
+  "C7": "median candidate ITT activePaintRate >= 0.999",
+  "C8": "median candidate ITT rafActiveRate >= 0.98",
+  "C9": "median candidate ITT trueDrawMsPerDraw in [10.27, 11.35] ms (R10 10.81 ±5%; >11.35 = performance regression)",
+  "C10_informational_only": "all candidate shots differ from R14 HUD-NEXT default golden 047d63173954723f6a56094aed3a93fa06454cc2175fd37cfb5e76dfb59f047e (not a gate)",
+  "baseline_arm_criteria": "The same C1–C9 (and C10 informational) are evaluated on baseline ITT N=7 for diagnostic comparison only; they do not enter the candidate decision.",
+  "thresholds_source": "identical to W5-R16-OOG-GATE-2026-12-22 preregistration (sha 9d075332…), which reused R10/R14 bounds"
+ },
+ "verdict_rule": "PRIMARY (pre-registered, candidate ITT N=7, all 7 labels kept): (1) If any of C1–C9 fails on candidate ITT => verdict FAIL => do NOT promote; default remains c6b32502…. (2) Else if fewer than 7/7 candidate rounds are quiet (gate_ok AND load1Start<=5.5 AND load1End<=6.5) => INCONCLUSIVE => no promotion on this evidence (not a claim that candidate is slow). (3) Else (C1–C9 all pass AND 7/7 candidate rounds quiet) => PROMOTE recommendation. No rule may be changed after the first round. Quiet-subset medians, paired cand−base differences and baseline-arm criteria are diagnostic only and never replace ITT.",
+ "environment_notes_at_freeze": {
+  "freeze_time_local": "2026-12-22T19:17:50+08:00",
+  "loadavg_at_freeze": "{ 7.93 6.90 6.50 }",
+  "r16c_perf_json_count": 0,
+  "r16b_status": "ALL14_DONE at 2026-12-22 19:16:40 CST; all 14 JSON present; analysis written results/perf-analysis.json (r16b verdict INCONCLUSIVE)",
+  "operator_actions_during_r16c": "No pmset/log inspection commands; only light read-only queries (date, sysctl loadavg, file listing, python JSON reads). Runner gate loop is the only load-generating process started by the operator.",
+  "host": "macOS darwin arm64, 10 logical CPUs; node v26.13.1; Chrome 159.0.8154.108 headless=new --disable-gpu",
+  "snapshots": "byte-identical copies from r16b workdir: snapshot-candidate/app.js sha 6519863f…, snapshot-base/app.js sha c6b32502…, snapshot/index.html a89aaf07…, app.css 0bf0da72…, ui-fonts.js 10f6f4ed…, scripts/bench-final.mjs c037c5fa…"
+ },
+ "integrity": {
+  "no_production_changes": "No file under playback/game-ui/public, shared manifest, metrics, timeline, or any server is modified by this experiment; only files under this workdir.",
+  "files_written_by_experiment": "results/perf/<label>.json, shots/perf/<label>-frame1200.png, logs/*, results/perf-analysis.json",
+  "prereg_sha256_will_be_recorded_in": [
+   "prereg/perf-preregistration.sha256",
+   "logs/prereg.sha (copy)",
+   "report"
+  ],
+  "registered_by": "w5-r16c-oogperf",
+  "frozen_before_first_round": true
+ },
+ "cohort_history": [
+  {
+   "cohort": "W5-R16-OOG-GATE (N=6, candidate ITT)",
+   "outcome": "C9 FAIL: median trueDraw 11.385 > 11.35 ms; 4/6 rounds not quiet; visual/G2/G3 PASS. Report: playback/engine-spec/W5-R16-OOG-GATE-2026-12-22.md"
+  },
+  {
+   "cohort": "W5-R16B (N=7, candidate ITT)",
+   "outcome": "INCONCLUSIVE on frozen rule: candidate C1-C9 all PASS (C9 11.13 ms, C4 71, C5 83.3, C6 99.9, C7 1.0, C8 0.9861); candidate quiet 4/7 (r1,r5,r6,r7), not quiet r2(4.82->7.93),r3(4.86->7.63),r4(4.92->7.56); baseline quiet 5/7; baseline C2 diagnostic fail (base r7 shot sha 2aa21562… differs from golden 047d6317…); anomalies: cand r1/r5/r7 long windows (playingDraws 59/45/46, trueDraw 10.60/11.96/13.81), base r3 paused-evaluate +8.4 s, base r4 ready 9.8 s, cand r3 ready 9.7 s, cand r4 seek 13.0 s, base r6 long window (12 draws, trueDraw 22.67); operator pmset -g log commands ran ~18:57-19:00 and were killed."
+  }
+ ],
+ "final_cohort": true,
+ "final_cohort_rule": "r16c is the second and FINAL cohort. Outcome follows the same frozen verdict rule: C1-C9 pass AND 7/7 candidate rounds quiet => PROMOTE recommendation (candidate oogfix may replace default c6b32502); otherwise final conclusion = DO NOT PROMOTE (default remains c6b32502 payload); no further cohort will be added."
+}

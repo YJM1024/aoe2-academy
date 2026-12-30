@@ -1,0 +1,116 @@
+--- ../../../public/app.js	2026-12-27 14:18:57
++++ cand/app.js	2026-12-27 17:04:37
+@@ -201,7 +201,8 @@
+ // R30-FOG 战争迷雾与可见度（依据 work/p1-spec/p1-fog/SPEC.md FOG-01..05、THIRD.md、FOURTH.md）
+ // 旧 W1 的拟合迷雾层（FITTED SCREEN-SPACE PROXY：嵌入 18 帧参考网格、拟合颜色场 RGB(8,4,0)/(0.75,0.67,0.58)、
+ // 单次 multiply 合成、fogHasOOG 整格上移）按 p1-fog SPEC §6 第 2/3/5/6/7 行已整体删除，不再接受 ?fog=fit / ?fog=live。
+-// ?fog=engine 为唯一入口（试验，默认关）；运行期调色表未取得前不做任何近似着色（不伪造颜色）。
++// ?fog=engine 为唯一入口（试验，默认关）；R33/R34 订正：可见度纹理无颜色，雾色来自着色器常量 g_FogTintColor 与程序化噪声，
++// 逐格记录字节 0/3 是水体类型记录的反射率/高度倍率（water_def.json），不绘制任何近似着色层。
+ // ============================================================================
+ const FOG_Q = new URLSearchParams(location.search).get('fog');
+ const FOG_LIVE = false; // R30-FOG：拟合 live 路径已删除（保持默认关）
+@@ -249,20 +250,33 @@
+   }
+   function recordForCode(code) {
+     const p = encodePair(code);
+-    return [0, p[0], p[1], 0]; // 字节 0/3 由调色表路径写（FOG-04）；字节 1/2 由本函数写
++    return [0, p[0], p[1], 0]; // 字节 0/3 由水体类型记录路径写（FOG-04）；字节 1/2 由本函数写
+   }
+ 
+-  // ---- FOG-04：状态 → 颜色的表访问（0x10323ab48；表本体为运行期堆数据，静态读不到，不得伪造） ----
+-  // 表块 0x120 字节；类间步长 0xc；对类别 c 读表基 + c*0xc 处 +0x18 低字节 → 输出记录字节 0，
+-  // +0x1c 低字节 → 字节 3，+0x20 低字节 → 类别缓冲（0x10323ada4–0x10323abe0）。7 类的分类谓词未命名，
+-  // 类别由调用方给出（SPEC U-7）。
++  // ---- FOG-04：每格记录的水体属性字段（0x10323ab48；记录本体是「水体类型记录」，不是颜色表） ----
++  // R33 复核（work/r33/fog/evidence/round5_findings.md §1–2）：取表 0x103245a00 返回的是 21 条 × 0x120 字节的
++  // 水体类型记录（索引 [terrain+0xec]，默认 0），记录自 +0x18 起是 7 档水面类别 × 3 个 u32：
++  // 低字节 → 记录字节 0（reflectivity 反射率），+0x1c 低字节 → 字节 3（height_mult 高度倍率），
++  // +0x20 低字节 → 类别缓冲（opacity 不透明度）。0x10323ada4–0x10323abe0 三处读写与 water_def.json 的
++  // 默认档位一致：land 0/25/0、walkable 64/255/24、shallow|normal|deep|ocean 144/255/32、shoreless 64/255/10。
++  // 这里没有 RGB；迷雾颜色来自合成着色器常量（g_FogTintColor 等），不经过本表。
++  const WATER_CLASS = ['land', 'walkable', 'shallow', 'normal', 'deep', 'ocean', 'shoreless'];
++  const WATER_DEFAULT = [ // 游戏自带 <game>/resources/_common/terrain/water_json/water_def.json → water_types[0] "Default"
++    { name: 'land', reflectivity: 0, height_mult: 25, opacity: 0 },
++    { name: 'walkable', reflectivity: 64, height_mult: 255, opacity: 24 },
++    { name: 'shallow', reflectivity: 144, height_mult: 255, opacity: 32 },
++    { name: 'normal', reflectivity: 144, height_mult: 255, opacity: 32 },
++    { name: 'deep', reflectivity: 144, height_mult: 255, opacity: 32 },
++    { name: 'ocean', reflectivity: 144, height_mult: 255, opacity: 32 },
++    { name: 'shoreless', reflectivity: 64, height_mult: 255, opacity: 10 },
++  ];
+   function tableEntry(table, category) {
+     if (!table || category < 0 || category > 6) return null;
+     const b = category * TABLE_STRIDE;
+-    return { byte0: table[b + 0x18] & 0xff, byte3: table[b + 0x1c] & 0xff, categoryByte: table[b + 0x20] & 0xff };
++    return { reflectivity: table[b + 0x18] & 0xff, height_mult: table[b + 0x1c] & 0xff, opacity: table[b + 0x20] & 0xff };
+   }
+ 
+-  // ---- SPEC §3.2：TerrainAttributes_ps 行 10–13 的可见度重分布曲线（属性 R/G 两个通道） ----
++  // ---- SPEC §3.2：TerrainAttributes_ps 行 10–13 的重分布曲线（输入 R=字节 0 反射率，G=字节 1 可见码；字节 2 未被读取） ----
+   const sat = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+   function curve(R, G, fogBorder) {
+     return fogBorder
+@@ -271,17 +285,29 @@
+   }
+ 
+   // ---- SPEC §3.7：9 权重 3×3 卷积（0x102960c1c–0x102960d54；备用单点路径为死代码，不实现） ----
+-  // 权重由指令立即数还原：四角 0.057118、四边 0.124758、中心 0.272496（和 = 1）。索引夹到边界（汇编的 csinc/csel 形式）。
+-  const CONV9 = [0.057118, 0.124758, 0.057118, 0.124758, 0.272496, 0.124758, 0.057118, 0.124758, 0.057118];
+-  function convolve9(src, w, h) { // src: 3W×3H float（全局 0x1055a6920）；返回每格 4 字节输出缓冲（对象 0x320）
+-    const out = new Uint8Array(w * h * 4);
++  // R38 逐指令复核 0x102960114（work/p1-spec/p1-fog/evidence2/disasm_9buf_region.txt 2502–3470 行）：
++  //   · 输入 = 全局 0x1055a6920 的 float 数组，尺寸 3W×3H（W=对象[0x110]、H=[0x114]，各乘 3 记作 w25/w22）。
++  //   · 输出 = 对象[0x320] 的字节缓冲，行宽 3W×4 字节，共 3W×3H 个 4 字节记录；
++  //     每格写 byte2 = clamp(trunc(v*255+0.5), 0, 255)（0x102960d38），byte3 = 0（0x102960d3c），byte0/1 不写。
++  //   · 只重算对象[0x4dc..0x4e8] 的更新矩形（列起/行起/列止/行止，各乘 3 后作 3W×3H 下的半开区间），
++  //     矩形外的记录保持原值（0x102960270–0x1029602ac 读矩形 ×3；0x102960b90–0x102960c18 装循环界）。
++  //   · 每个位置取以该格为中心、偏移 -1..+1 的 3×3 邻域，坐标夹在 [0,3W)×[0,3H)（csinc/csel 夹取）。
++  //   · 权重取自 0x1055a688c 起的 9 个 float（0x1029601c4–0x102960204 初始化）：四角 0.057118、四边 0.124758、
++  //     中心 0.272496（位型 0x3d69f4d8/0x3dff80fe/0x3e8b8498，和 = 1）。
++  const CONV9 = [0.05711826682090759, 0.12475775182247162, 0.05711826682090759, 0.12475775182247162, 0.27249598503112793, 0.12475775182247162, 0.05711826682090759, 0.12475775182247162, 0.05711826682090759];
++  function convolve9(src, w3, h3, rect, out) { // src: 3W×3H float；out 可传入上一次的 3W×3H×4 缓冲（对象 0x320 只按矩形就地改写，矩形外保留）
++    if (w3 % 3 || h3 % 3) throw new Error('convolve9 expects 3x dimensions');
++    if (!out) out = new Uint8Array(w3 * h3 * 4);
++    const W = w3 / 3, H = h3 / 3;
++    const r = rect || { colStart: 0, rowStart: 0, colEnd: W, rowEnd: H };
+     const cw = (v, lim) => (v < 0 ? 0 : v >= lim ? lim - 1 : v);
+-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
++    const y0 = r.rowStart * 3, y1 = r.rowEnd * 3, x0 = r.colStart * 3, x1 = r.colEnd * 3;
++    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+       let s = 0, k = 0;
+-      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) s += src[cw(y + dy, h) * w + cw(x + dx, w)] * CONV9[k++];
+-      let v = Math.trunc(s * 255 + 0.5); // fmul 255 → fadd 0.5 → fcvtms → max(0,·) → min(255,·)
++      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) s += src[cw(y + dy, h3) * w3 + cw(x + dx, w3)] * CONV9[k++];
++      let v = Math.floor(s * 255 + 0.5); // fmul 255 → fadd 0.5 → fcvtms（向下取整）→ max(0,·) → min(255,·)
+       if (v < 0) v = 0; else if (v > 255) v = 255;
+-      const p = (y * w + x) * 4;
++      const p = (y * w3 + x) * 4;
+       out[p + 2] = v; // 0x102960d38 sturb w5,[x0,#-1]：写入记录字节 2
+       out[p + 3] = 0; // 0x102960d3c strb wzr,[x0]：第 4 字节写 0
+     }
+@@ -353,13 +379,13 @@
+   function stateView(frame) {
+     return {
+       mode: state.enabled ? 'engine' : null, live: false, engine: state.enabled,
+-      compositor: 'none (engine path: colour layer awaits runtime table)', policy, currentFrame: frame,
++      compositor: 'none (engine path: colour layer is the shader fog/noise composite, not a per-cell table)', policy, currentFrame: frame,
+       currentCached: state.gridCache.has(frame), cacheSize: state.gridCache.size, pending: state.pending.size, failed: state.failed.size,
+       tableReady: !!state.table, tableSource: state.tableSource, stats: Object.assign({}, state.stats),
+     };
+   }
+ 
+-  return { query, encodePair, recordForCode, tableEntry, curve, sat, convolve9, CONV9, BITFIELD_MASK, TABLE_BLOCK, TABLE_STRIDE,
++  return { query, encodePair, recordForCode, tableEntry, WATER_CLASS, WATER_DEFAULT, curve, sat, convolve9, CONV9, BITFIELD_MASK, TABLE_BLOCK, TABLE_STRIDE,
+     classToCode, fetchGrid, requestFrame, cellCode, entityVisible, installTable, state, stateView };
+ })();
+ if (typeof window !== 'undefined' && window.__R30_FOG_TABLE__) R30_FOG.installTable(window.__R30_FOG_TABLE__);
+@@ -1884,7 +1910,7 @@
+     ctx.putImageData(im, 0, 0);
+   }
+   // R30-FOG: 原版机制迷雾的试验入口（?fog=engine，默认关）。旧拟合颜色场（?fog=fit / ?fog=live 单次 multiply）已按 p1-fog SPEC §6 整体删除。
+-  // 依据：FOG-01..05（逐格记录、可见度查询 0x10340e100、9 权重卷积、状态→颜色表）。运行期调色表未取得前不绘制任何近似着色层（不伪造颜色）。
++  // 依据：FOG-01..04（逐格记录、可见度查询 0x10340e100、9 权重卷积、水体记录字段）。可见度纹理不带颜色，不绘制任何近似着色层（不伪造颜色）。
+   if (R30_FOG.state.enabled) R30_FOG.requestFrame(f); // FOG-03：每帧按当前帧可见度网格取数（含后 4 帧预取）
+   // W2 HP bars: drawn after the world post-pass (vignette) so the bottom soft-shadow does not tint them; the native
+   // reference keeps pure #ff0000 / #ffb415 fills down to y=1044. Still after all entities/FLM, before HUD minimap.

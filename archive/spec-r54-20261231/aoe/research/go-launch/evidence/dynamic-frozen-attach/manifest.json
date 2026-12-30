@@ -1,0 +1,634 @@
+{
+  "manifest_version": 1,
+  "format": {
+    "version": "gocade-capture-1",
+    "chunks_dir": "chunks",
+    "chunk_naming": "chunks/\u003cdir\u003e-\u003c4-digit-index\u003e.bin, dir in {c2s,s2c}, one append-only chunk series per direction",
+    "chunk_checksums_file": "chunks/SHA256SUMS",
+    "record_layout": "Zero or more gRPC length-prefixed messages concatenated in write order. There is no other framing or padding inside a chunk; a chunk boundary can fall between messages only.",
+    "grpc_frame_header": "5 bytes: 1-byte compressed flag (always 0x00; no per-message compression is negotiated) followed by a 4-byte big-endian unsigned message length, then exactly that many payload bytes. This is the HTTP/2 gRPC message framing with the gRPC envelope; HTTP/2 frame headers, TLS records and trailers are not part of the chunk files.",
+    "index_file": "messages.jsonl",
+    "index_schema": "one JSON object per captured message: seq,dir,stream,rpc,path,kind,call_id,attempt,ts_utc,ts_unix_nano,t_ms,chunk,frame_offset,payload_offset,frame_len,payload_len,grpc_frame_header_hex,compressed,payload_sha256",
+    "index_order": "seq is 1-based and strictly increasing in capture (write) order; messages.jsonl lines are in the same order. c2s chunks hold client-\u003eserver messages, s2c chunks hold server-\u003eclient messages; each direction has its own chunk index sequence 0001,0002,...",
+    "timestamp_semantics": "ts_utc/ts_unix_nano is the wall-clock time the message was received from the server (s2c: immediately after RecvMsg returned, before decoding), or the time the exact bytes were handed to gRPC for sending (c2s: immediately before SendMsg/Invoke; for unary requests immediately before the call). t_ms is elapsed milliseconds since session started_utc. Raw bytes are written and flushed before any protobuf decode.",
+    "notes": [
+      "payload_sha256 is computed over the protobuf payload (payload_len bytes, excluding the 5-byte gRPC header); the header is redundant with payload_len and is stored both in the chunk and as grpc_frame_header_hex in the index.",
+      "Request payloads are the exact bytes passed to gRPC; response payloads are the exact bytes returned by the raw encoding.Codec (no decode/re-encode round trip).",
+      "The Frames stream request is one FramesRequest message on /cade_api.rpc.CadeRemote/Frames; responses are FrameSequence messages. A Frame is a sub-message of FrameSequence.frame; Frame.time is in milliseconds.",
+      "Chunk files are flushed on every message and fsynced periodically and at finalize; messages.jsonl is flushed on every record and fsynced at finalize."
+    ]
+  },
+  "tool": {
+    "name": "gocade",
+    "version": "1.0.0",
+    "go_version": "go1.27.5",
+    "goos": "windows",
+    "goarch": "amd64",
+    "command_line": [
+      "C:\\Users\\YJM1024\\AppData\\Local\\Temp\\gocade-frozen\\gocade.exe",
+      "capture",
+      "--out",
+      "E:\\dsh_home\\workspaces\\aoe\\.tmp\\go-launch\\dynamic-frozen-attach",
+      "--engine",
+      "attach",
+      "--skip-load",
+      "--max-duration",
+      "5s",
+      "--speed",
+      "none",
+      "--progress-interval",
+      "2s",
+      "--run-label",
+      "research: frozen gocade Medium copy attach skip-load smoke"
+    ],
+    "executable": "C:\\Users\\YJM1024\\AppData\\Local\\Temp\\gocade-frozen\\gocade.exe",
+    "working_dir": "C:\\Users\\YJM1024\\AppData\\Local\\Temp\\gocade-frozen"
+  },
+  "run_id": "dynamic-frozen-attach",
+  "run_label": "research: frozen gocade Medium copy attach skip-load smoke",
+  "session_time": {
+    "started_utc": "2026-12-17T13:28:58.9095073Z",
+    "started_unix_nano": 1797514138909507300,
+    "ended_utc": "2026-12-17T13:29:04.3261058Z",
+    "ended_unix_nano": 1797514144326105800,
+    "duration_ms": 5416.5985
+  },
+  "runtime_settings": {
+    "path": "C:\\Users\\YJM1024\\AppData\\Local\\Programs\\CaptureAge\\resources\\app\\runtime-settings.json",
+    "file_size": 11254,
+    "file_sha256": "2c830a95374e2b66e1b8c2c2b322ea677d8a50cbc1e9bd2fcd3756f32b207377",
+    "rsa_operation": "raw RSA public operation (m = c^e mod n) + PKCS#1 v1.5 type 1 unpadding",
+    "rsa_public_key_bits": 1024,
+    "aes_key_bytes": 32,
+    "gcm_nonce_bytes": 12,
+    "gcm_tag_bytes": 16,
+    "ciphertext_bytes": 8240,
+    "plaintext_bytes": 8240,
+    "top_level_key_count": 28,
+    "top_level_key_names": [
+      "allowDisablingProFeatures",
+      "api",
+      "apiDisableCommands",
+      "autoFullScreen",
+      "autoLoginOnStart",
+      "defaultAtlasMemoryMode",
+      "disableDevTools",
+      "enableCrossThreadProfiling",
+      "enableDebugControls",
+      "enableDebugPanel",
+      "enableGeneralTimings",
+      "enableSldSupport",
+      "enableToggleForScience",
+      "enableWebglDebugPanel",
+      "fallbackProEnabledFeatures",
+      "forceFallbackProEnabledFeatures",
+      "grpcSsl",
+      "makeAllSkinsAvailable",
+      "overlayDisableAlwaysOnTop",
+      "overlayDisableClickThrough",
+      "overlayDisableSkipTaskbar",
+      "recordGrpcStream",
+      "requireLogin",
+      "requirementAfterLogin",
+      "updaterConfigOnDisk",
+      "usePatcher2",
+      "websiteJwtPublicKey",
+      "windowsCredentialsServiceName"
+    ],
+    "grpcssl_key_names": [
+      "clientCertificate",
+      "clientKey",
+      "rootCertificate",
+      "sslTargetNameOverride"
+    ],
+    "ssl_target_name_override": "ca-game-api",
+    "root_certificate_pem_sha256": "00a2c777b4ec9a5fa7689570cf22e083975d31dd5c6a2cdc585e159052ba0fd8",
+    "root_certificate_der_sha256": "7288334da2b1d9aa37200a5c24460fe4a439e1f875b3abddf5209701cdc1aaa8",
+    "client_certificate_der_sha256": "5fc9547d7f0bdec8562c87ca7e9b0393b7a1bd2c51695945d1aecf0c7df7fe4c",
+    "client_certificate_subject": "CN=cade-client,O=CaptureAge BV",
+    "client_certificate_serial": "14AE5CA17F3420B0A5FF5C1C4A8758D29CE068DA",
+    "client_key_pem_block_type": "EC/other PEM",
+    "client_key_never_written_to_disk": true,
+    "decrypted_settings_never_written_to_disk": true
+  },
+  "endpoint": {
+    "target": "127.0.0.1:4341",
+    "peer_addr": "127.0.0.1:4341",
+    "tls_version": "TLS 1.3",
+    "tls_cipher_suite": "TLS_AES_128_GCM_SHA256",
+    "alpn": "h2",
+    "server_name": "ca-game-api",
+    "server_certificate_subject": "CN=ca-game-api,O=CaptureAge BV",
+    "server_certificate_der_sha256": "896e6aae0457b971b2a84f4421a1b2f3ee3afe0cb08d519244db48b2655caf14",
+    "server_certificate_not_before": "2020-11-13T14:52:21Z",
+    "server_certificate_not_after": "2040-11-08T14:52:21Z",
+    "server_certificate_dns_names": null,
+    "client_certificate_subject": "CN=cade-client,O=CaptureAge BV",
+    "client_certificate_der_sha256": "5fc9547d7f0bdec8562c87ca7e9b0393b7a1bd2c51695945d1aecf0c7df7fe4c",
+    "client_certificate_serial": "14AE5CA17F3420B0A5FF5C1C4A8758D29CE068DA",
+    "root_certificate_pem_sha256": "00a2c777b4ec9a5fa7689570cf22e083975d31dd5c6a2cdc585e159052ba0fd8",
+    "verified_chains_count": 1,
+    "certificate_verification": "pinned-root X.509 chain verification + CN/SAN identity check in tls.Config.VerifyConnection, because Go's standard verifier rejects the legacy CN-only server certificate (no SAN)",
+    "peer_observed_on": "Info unary response (grpc.Peer AuthInfo TLSInfo)"
+  },
+  "replay": {
+    "path": "E:\\dsh_home\\workspaces\\aoe\\replay\\527798394\\AgeIIDE_Replay_527798394.aoe2record",
+    "size": 0,
+    "sha256": "",
+    "loaded": false,
+    "loadgame_request_kind": "loadreplay{filepath,cloud:false}",
+    "cloud": false
+  },
+  "engine": {
+    "gameversion": 188329,
+    "apiversion": 22,
+    "basedirectory": "E:\\Steam\\steamapps\\common\\AoE2DE",
+    "userdirectory": "C:\\Users\\YJM1024\\Games\\Age of Empires 2 DE\\76561198866294449",
+    "languagecode": "zh",
+    "enabledmoddirectories": [
+      "C:\\Users\\YJM1024\\Games\\Age of Empires 2 DE\\76561198866294449\\mods\\subscribed\\845_Localization Fix and Enhanced Data Tooltip\\",
+      "C:\\Users\\YJM1024\\Games\\Age of Empires 2 DE\\76561198866294449\\mods\\subscribed\\790_Small Trees\\",
+      "C:\\Users\\YJM1024\\Games\\Age of Empires 2 DE\\76561198866294449\\mods\\subscribed\\2589_Advanced Idle Pointer\\",
+      "C:\\Users\\YJM1024\\Games\\Age of Empires 2 DE\\76561198866294449\\mods\\subscribed\\15268_Age of Mandala - Town Center Range Mod\\",
+      "C:\\Users\\YJM1024\\Games\\Age of Empires 2 DE\\76561198866294449\\mods\\subscribed\\15260_Age of Mandala - Castle Range Mod\\",
+      "C:\\Users\\YJM1024\\Games\\Age of Empires 2 DE\\76561198866294449\\mods\\subscribed\\15299_Age of Mandala - Tower range mod\\",
+      "C:\\Users\\YJM1024\\Games\\Age of Empires 2 DE\\76561198866294449\\mods\\subscribed\\515106_[TheVikingSagas] Main Menu\\",
+      "C:\\Users\\YJM1024\\Games\\Age of Empires 2 DE\\76561198866294449\\mods\\subscribed\\515122_[TheVikingSagas] Main Menu Music\\"
+    ],
+    "disabledmoddirectories": [
+      "C:\\Users\\YJM1024\\Games\\Age of Empires 2 DE\\76561198866294449\\mods\\subscribed\\890_KJ - 1000 population\\",
+      "C:\\Users\\YJM1024\\Games\\Age of Empires 2 DE\\76561198866294449\\mods\\subscribed\\409484_Legacy ES Maps\\",
+      "C:\\Users\\YJM1024\\Games\\Age of Empires 2 DE\\76561198866294449\\mods\\subscribed\\456649_[TheLastChieftains] Main Menu\\",
+      "C:\\Users\\YJM1024\\Games\\Age of Empires 2 DE\\76561198866294449\\mods\\subscribed\\832_256x Tech Mod - Trinh\\",
+      "C:\\Users\\YJM1024\\Games\\Age of Empires 2 DE\\76561198866294449\\mods\\subscribed\\93960_3x Tech Mod\\",
+      "C:\\Users\\YJM1024\\Games\\Age of Empires 2 DE\\76561198866294449\\mods\\subscribed\\15563_6x Tech Mod\\",
+      "C:\\Users\\YJM1024\\Games\\Age of Empires 2 DE\\76561198866294449\\mods\\subscribed\\93959_9x Tech Mod\\",
+      "C:\\Users\\YJM1024\\Games\\Age of Empires 2 DE\\76561198866294449\\mods\\subscribed\\329183_[ThreeKingdoms] Main Menu\\"
+    ],
+    "enabledmoddirectories_count": 8,
+    "disabledmoddirectories_count": 8,
+    "selectedgame_enumvalue": 2,
+    "selectedgame_name": "EMPIRES2",
+    "selectedgame_modepath": "",
+    "info_response_seq": 2,
+    "info_response_payload_bytes": 1859,
+    "info_response_payload_sha256": "dbb8b7ea6a55d4a182203817917658d5bb235f8706f4275c11f7e01d99b53909",
+    "info_response_utc": "2026-12-17T13:29:04.0913015Z",
+    "info_response_elapsed_ms": 96.1147
+  },
+  "preflight": {
+    "checked_utc": "2026-12-17T13:28:58.9122788Z",
+    "captureage_processes": [],
+    "game_processes": [
+      {
+        "name": "AoE2DE_s.exe",
+        "pid": 360740
+      }
+    ],
+    "listeners_4341": [
+      {
+        "local_address": "127.0.0.1",
+        "local_port": 4341,
+        "state": "LISTENING",
+        "pid": 360740
+      }
+    ],
+    "client_connections_4341": [],
+    "captureage_connections_4341": [],
+    "single_game_session": true,
+    "target_reachable_before": true,
+    "notes": null
+  },
+  "engine_lifecycle": {
+    "requested_mode": "attach",
+    "resolved_mode": "attach",
+    "target": "127.0.0.1:4341",
+    "reachable_before": true,
+    "original_pids": [
+      360740
+    ],
+    "new_pids": [
+      360740
+    ],
+    "target_reachable_utc": "2026-12-17T13:29:01.9131626Z",
+    "events": [
+      {
+        "utc": "2026-12-17T13:29:02.9936325Z",
+        "elapsed_ms": 4084.1252,
+        "event": "attached to existing engine at 127.0.0.1:4341 (game pids=[360740])"
+      }
+    ]
+  },
+  "calls": [
+    {
+      "call_id": 1,
+      "rpc": "Info",
+      "method": "/cade_api.rpc.CadeRemote/Info",
+      "kind": "unary",
+      "attempt": 1,
+      "started_utc": "2026-12-17T13:29:03.9951868Z",
+      "started_elapsed_ms": 5085.6795,
+      "request_seq": 1,
+      "request_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "response_seq": 2,
+      "response_bytes": 1859,
+      "response_sha256": "dbb8b7ea6a55d4a182203817917658d5bb235f8706f4275c11f7e01d99b53909",
+      "response_utc": "2026-12-17T13:29:04.0913015Z",
+      "ended_utc": "2026-12-17T13:29:04.0913015Z",
+      "ended_elapsed_ms": 5181.7942,
+      "duration_ms": 96.1147,
+      "grpc_code": "OK",
+      "grpc_code_num": 0,
+      "outcome": "OK"
+    },
+    {
+      "call_id": 2,
+      "rpc": "Oracle",
+      "method": "/cade_api.rpc.CadeRemote/Oracle",
+      "kind": "bidi_stream",
+      "attempt": 1,
+      "started_utc": "2026-12-17T13:29:04.0935033Z",
+      "started_elapsed_ms": 5183.996,
+      "request_seq": 3,
+      "request_bytes": 2,
+      "request_sha256": "fdbb66f97af044e4b88b0bb0a4789f8f014f98b53f5fe11102bd19f45d53c45b",
+      "ended_utc": "2026-12-17T13:29:04.3255974Z",
+      "ended_elapsed_ms": 5416.0901,
+      "duration_ms": 232.0941,
+      "grpc_code": "Canceled",
+      "grpc_code_num": 1,
+      "grpc_message": "context canceled",
+      "outcome": "Canceled(active stop)"
+    },
+    {
+      "call_id": 3,
+      "rpc": "AccessFlag",
+      "method": "/cade_api.rpc.CadeRemote/AccessFlag",
+      "kind": "unary",
+      "attempt": 1,
+      "started_utc": "2026-12-17T13:29:04.0940633Z",
+      "started_elapsed_ms": 5184.556,
+      "request_seq": 4,
+      "request_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "response_seq": 5,
+      "response_bytes": 2,
+      "response_sha256": "fb8da7eb5b1b399e7321179dac9e9f65773d7331e1e30554e3911e4325e1ef19",
+      "response_utc": "2026-12-17T13:29:04.1253213Z",
+      "ended_utc": "2026-12-17T13:29:04.1253213Z",
+      "ended_elapsed_ms": 5215.814,
+      "duration_ms": 31.258,
+      "grpc_code": "OK",
+      "grpc_code_num": 0,
+      "outcome": "OK"
+    }
+  ],
+  "streams": {
+    "oracle": {
+      "rpc": "Oracle",
+      "path": "/cade_api.rpc.CadeRemote/Oracle",
+      "call_id": 2,
+      "attempt": 1,
+      "started_utc": "2026-12-17T13:29:04.0935033Z",
+      "request_seq": 3,
+      "request_bytes": 2,
+      "first_message_seq": 6,
+      "last_message_seq": 12,
+      "first_message_utc": "2026-12-17T13:29:04.1253213Z",
+      "last_message_utc": "2026-12-17T13:29:04.1422865Z",
+      "first_message_elapsed_ms": 5215.814,
+      "last_message_elapsed_ms": 5232.7792,
+      "messages": 7,
+      "payload_bytes": 134,
+      "frame_bytes": 169,
+      "returned_utc": "2026-12-17T13:29:04.3255974Z",
+      "returned_elapsed_ms": 5416.0901,
+      "return_error": "rpc error: code = Canceled desc = context canceled",
+      "grpc_code": "Canceled",
+      "grpc_code_num": 1,
+      "grpc_message": "context canceled"
+    }
+  },
+  "totals": {
+    "messages": 12,
+    "payload_bytes": 1997,
+    "frame_bytes": 2057,
+    "by_direction": {
+      "c2s": {
+        "messages": 3,
+        "payload_bytes": 2,
+        "frame_bytes": 17
+      },
+      "s2c": {
+        "messages": 9,
+        "payload_bytes": 1995,
+        "frame_bytes": 2040
+      }
+    },
+    "by_rpc": {
+      "AccessFlag": {
+        "messages": 2,
+        "payload_bytes": 2,
+        "frame_bytes": 12
+      },
+      "Info": {
+        "messages": 2,
+        "payload_bytes": 1859,
+        "frame_bytes": 1869
+      },
+      "Oracle": {
+        "messages": 8,
+        "payload_bytes": 136,
+        "frame_bytes": 176
+      }
+    },
+    "by_stream": {
+      "control": {
+        "messages": 4,
+        "payload_bytes": 1861,
+        "frame_bytes": 1881
+      },
+      "oracle": {
+        "messages": 8,
+        "payload_bytes": 136,
+        "frame_bytes": 176
+      }
+    },
+    "by_kind": {
+      "bidi_message": {
+        "messages": 7,
+        "payload_bytes": 134,
+        "frame_bytes": 169
+      },
+      "bidi_request": {
+        "messages": 1,
+        "payload_bytes": 2,
+        "frame_bytes": 7
+      },
+      "unary_request": {
+        "messages": 2,
+        "payload_bytes": 0,
+        "frame_bytes": 10
+      },
+      "unary_response": {
+        "messages": 2,
+        "payload_bytes": 1861,
+        "frame_bytes": 1871
+      }
+    }
+  },
+  "chunks": [
+    {
+      "file": "chunks/c2s-0001.bin",
+      "dir": "c2s",
+      "index": 1,
+      "messages": 3,
+      "first_seq": 1,
+      "last_seq": 4,
+      "payload_bytes": 2,
+      "frame_bytes": 17,
+      "size": 17,
+      "sha256": "1722dd8cdb0857f74d179857a0ce5d920fa06d6c4201c6cd0ad6361d6a944c40",
+      "opened_utc": "2026-12-17T13:29:03.996369Z",
+      "closed_utc": "2026-12-17T13:29:04.3305591Z"
+    },
+    {
+      "file": "chunks/s2c-0001.bin",
+      "dir": "s2c",
+      "index": 1,
+      "messages": 9,
+      "first_seq": 2,
+      "last_seq": 12,
+      "payload_bytes": 1995,
+      "frame_bytes": 2040,
+      "size": 2040,
+      "sha256": "3ff96967133fca8aad76bbca2cf0deaf0c39e85eefe9d53b85f254cd597f208d",
+      "opened_utc": "2026-12-17T13:29:04.0918127Z",
+      "closed_utc": "2026-12-17T13:29:04.3316685Z"
+    }
+  ],
+  "index": {
+    "file": "messages.jsonl",
+    "size": 5719,
+    "lines": 12,
+    "sha256": "31ed9c7052c51c01ac0482c86317e2b6daf0e762872fbf77b6a7a4cb340fa404"
+  },
+  "end_detection": {
+    "rule": "max_duration",
+    "summary": "configured max duration 5s reached (skip-load diagnostic)",
+    "decided_utc": "2026-12-17T13:29:04.3253213Z",
+    "decided_elapsed_ms": 5415.814,
+    "signals": [
+      "max_duration_ms=5000"
+    ],
+    "quiet_timeout_ms": 180000,
+    "drain_after_done_ms": 15000,
+    "oracle_gamestate_history": [
+      {
+        "seq": 8,
+        "utc": "2026-12-17T13:29:04.1417807Z",
+        "elapsed_ms": 5232.2734,
+        "gamestate": 2,
+        "gamestate_name": "PLAYING",
+        "after_loadgame_request": false
+      }
+    ],
+    "oracle_gamepaused_history": [],
+    "oracle_content_counts": {
+      "currentreplay": 1,
+      "currentscreenstate": 1,
+      "currentwindowstate": 1,
+      "gamestate": 1,
+      "gametype": 1,
+      "inforesponse": 1,
+      "selectedgame": 1
+    },
+    "oracle_messages": 7,
+    "oracle_last_message_utc": "2026-12-17T13:29:04.1422865Z",
+    "oracle_last_message_elapsed_ms": 5232.7792,
+    "frames": {
+      "messages": 0,
+      "frames": 0,
+      "first_frame_time_ms": 0,
+      "last_frame_time_ms": 0,
+      "max_frame_time_ms": 0,
+      "first_frame_message_utc": "",
+      "last_frame_message_utc": "",
+      "first_frame_message_elapsed_ms": 0,
+      "last_frame_message_elapsed_ms": 0,
+      "last_message_utc": "",
+      "total_payload_bytes": 0,
+      "total_frame_bytes": 0,
+      "total_patch_bytes": 0,
+      "total_reversepatch_bytes": 0,
+      "total_events": 0,
+      "total_commands": 0,
+      "total_metrics": 0,
+      "last_seq": 0,
+      "last_payload_sha256": "",
+      "last_payload_len": 0,
+      "last_message_frames": 0,
+      "last_message_first_frame_time_ms": 0,
+      "last_message_last_frame_time_ms": 0,
+      "last_message_max_frame_time_ms": 0,
+      "messages_after_end_decision": 0,
+      "messages_after_cancel_call": 0,
+      "end_decision_elapsed_ms": 5415.814
+    },
+    "cancel": {
+      "frames_cancel_called_utc": "",
+      "frames_cancel_called_elapsed_ms": 0,
+      "frames_recv_returned_utc": "",
+      "frames_recv_returned_elapsed_ms": 0,
+      "frames_recv_return_grpc_code": "",
+      "frames_recv_return_grpc_code_num": 0,
+      "frames_returned_io_eof": false,
+      "frames_cancel_to_recv_return_ms": 0,
+      "oracle_cancel_called_utc": "2026-12-17T13:29:04.3255974Z",
+      "oracle_cancel_called_elapsed_ms": 5416.0901,
+      "oracle_recv_returned_utc": "2026-12-17T13:29:04.3255974Z",
+      "oracle_recv_return_error": "rpc error: code = Canceled desc = context canceled",
+      "oracle_recv_return_grpc_code": "Canceled",
+      "oracle_returned_io_eof": false,
+      "conn_close_utc": "2026-12-17T13:29:04.3255974Z",
+      "cancel_order": [
+        "end decision \"max_duration\" at 2026-12-17T13:29:04.3253213Z",
+        "oracleCancel() at 2026-12-17T13:29:04.3255974Z",
+        "Oracle RecvMsg returned at 2026-12-17T13:29:04.3255974Z: eof=false code=Canceled",
+        "conn.Close() at 2026-12-17T13:29:04.3255974Z"
+      ]
+    },
+    "last_frame_confirmation": {
+      "last_frames_seq": 0,
+      "last_frames_read_utc": "",
+      "last_frames_recorded_at_ms": 0,
+      "last_payload_sha256": "",
+      "last_payload_len": 0,
+      "last_frame_time_ms": 0,
+      "frames_messages": 0,
+      "messages_after_end_decision": 0,
+      "messages_after_cancel_call": 0,
+      "last_message_received_before_cancel_call": true,
+      "last_message_recorded_before_cancel_call": false,
+      "last_frames_seq_is_final_frames_message": false,
+      "check": "The Frames receiver writes and flushes each raw frame to the chunk and index before decoding it, and sends events on a FIFO channel; the terminal RecvMsg result is sent last. Therefore every message delivered by RecvMsg (including any delivered after the cancel call) was recorded. gocade verify independently re-reads the chunks, re-hashes every payload and re-decodes the last Frames message to confirm seq, length, SHA-256 and Frame.time."
+    },
+    "baseline_comparison": {
+      "reference": "task-3 capture-baseline/baseline.md §7: last apiMetrics worldTime=2,775,760 ms at 16:03:54.089; gameWatchedToEnd at 16:04:19.306; last conn#2 S2C byte at 16:04:21.939; prior 02:24 full run last metric=2,797,548 ms",
+      "ca_this_run_last_worldtime_ms": 2775760,
+      "ca_prior_run_last_worldtime_ms": 2797548,
+      "ca_game_watched_to_end_to_last_frames_byte_ms": 2633,
+      "our_done_to_last_frames_data_ms": -1,
+      "our_last_frame_time_ms": 0,
+      "our_max_frame_time_ms": 0,
+      "our_last_frame_time_minus_ca_this_run_ms": -2775760,
+      "our_last_frame_time_minus_ca_prior_run_ms": -2797548,
+      "reached_baseline_worldtime": false,
+      "reached_prior_run_worldtime": false,
+      "notes": [
+        "CA's apiMetrics worldTime is sampled from the UI/renderer at write time; our figure is the maximum/last Frame.time decoded from every Frames message, so the two are expected to differ slightly but should be of the same end-of-replay magnitude.",
+        "CA this-run last worldTime=2,775,760 ms; the same replay's prior 02:24 full run last metric=2,797,548 ms.",
+        "task-3 measured gameWatchedToEnd -\u003e last conn#2 S2C byte = 2.633 s; our DoneAt -\u003e last Frames message gap is recorded as our_done_to_last_frames_data_ms when Oracle reported DONE."
+      ]
+    }
+  },
+  "shutdown": {
+    "order": [
+      {
+        "utc": "2026-12-17T13:29:04.0935033Z",
+        "elapsed_ms": 5183.996,
+        "event": "Info OK"
+      },
+      {
+        "utc": "2026-12-17T13:29:04.3255974Z",
+        "elapsed_ms": 5416.0901,
+        "event": "end decision: max_duration"
+      },
+      {
+        "utc": "2026-12-17T13:29:04.3255974Z",
+        "elapsed_ms": 5416.0901,
+        "event": "oracleCancel()"
+      },
+      {
+        "utc": "2026-12-17T13:29:04.3255974Z",
+        "elapsed_ms": 5416.0901,
+        "event": "conn.Close()"
+      },
+      {
+        "utc": "2026-12-17T13:29:04.337814Z",
+        "elapsed_ms": 5428.3067,
+        "event": "manifest write"
+      }
+    ],
+    "frames_cancelled_utc": "",
+    "oracle_cancelled_utc": "2026-12-17T13:29:04.3255974Z",
+    "conn_closed_utc": "2026-12-17T13:29:04.3255974Z",
+    "recorder_finalized_utc": "2026-12-17T13:29:04.3261058Z",
+    "manifest_written_utc": "2026-12-17T13:29:04.3361271Z"
+  },
+  "speed": {
+    "requested": "none",
+    "requested_speed": "none",
+    "requested_value": -1,
+    "requested_name": "NONE",
+    "fallback_plan": [],
+    "attempts": [],
+    "effective_speed": "",
+    "effective_value": 0,
+    "effective_name": "",
+    "effective_success": false,
+    "fallback_used": false,
+    "measurement": {
+      "first_frame_time_ms": 0,
+      "last_frame_time_ms": 0,
+      "world_span_ms": 0,
+      "first_frame_message_utc": "",
+      "last_frame_message_utc": "",
+      "wall_span_ms": 0,
+      "average_acceleration_ratio": 0,
+      "frames_per_wall_second": 0,
+      "load_requested_utc": "",
+      "load_to_last_frames_message_ms": 0,
+      "load_to_end_decision_ms": 0,
+      "ca_reference_load_to_data_end_ms": 1694294,
+      "speedup_vs_ca": 0,
+      "frame_time_delta_histogram": {},
+      "frames_with_timestepsskipped": 0,
+      "frames_with_skippedtimesteps": 0,
+      "timestepsskipped_sum": 0,
+      "skippedtimesteps_count": 0,
+      "max_timestepsskipped_per_frame": 0,
+      "expected_ticks_at_50ms": 0,
+      "frames": 0,
+      "frame_coverage_ratio_vs_50ms": 0,
+      "estimated_missing_frames_at_50ms": 0,
+      "max_frame_time_delta_ms": 0,
+      "time_decreases": 0,
+      "gaps_over_50ms": 0,
+      "skipped_timestep_fields_note": "Counts are decoded from every Frame: timestepsskipped is a per-frame uint32 counter (observed 0) and skippedtimesteps is the packed repeated list of intermediate simulation-tick timestamps folded into that Frame's patch (observed at both --speed normal and --speed extra-fast). Tick marks = every Frame.time plus every listed skipped timestep. 'frames' counts delivered Frame messages; 'expected_ticks_at_50ms' is only a 50 ms-grid reference and is not the engine's tick size in this capture (base tick observed ~13 ms, four ticks per Frame after warmup). gocade verify checks tick-lattice completeness and the acceptance report explains the observed semantics."
+    }
+  },
+  "result": {
+    "ok": true,
+    "status": "success",
+    "exit_code": 0,
+    "normal_stop": true,
+    "end_rule": "max_duration"
+  },
+  "outcome_schema": 2,
+  "capture_config": {
+    "target": "127.0.0.1:4341",
+    "chunk_max_bytes": 33554432,
+    "quiet_timeout_ms": 180000,
+    "drain_after_done_ms": 15000,
+    "skip_load": true,
+    "load_timeout_ms": 180000,
+    "info_timeout_ms": 10000,
+    "frames_open_delay_ms": 500,
+    "max_duration_ms": 5000,
+    "run_label": "research: frozen gocade Medium copy attach skip-load smoke",
+    "frames_request_note": "CA defaults for apiversion=22 (\u003e=14): desiredresolutions=[TIME_STEP=50,LOW_PRIORITY=100,SLEEPING_UNIT=1000,PARTICLES_SIMULATION_OUTPUT=0,LOW_PRIORITY_2=500]; disablecommands=false; disableparticles=true (shouldSimulateParticles=api\u003e=14); disableparticleculling=false; processattacknotificationsforallplayers=true; resolvestickyunitlists unset(false); particledefinitionwhitelist omitted(empty).",
+    "speed": "none",
+    "speed_retry_delay_ms": 2000,
+    "speed_attempts_per_speed": 2
+  }
+}

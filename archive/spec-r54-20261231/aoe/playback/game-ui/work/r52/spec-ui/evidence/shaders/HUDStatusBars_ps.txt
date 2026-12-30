@@ -1,0 +1,16 @@
+ISGN:
+| Stream | Semantic                   | Reg | Mask | Used | Type         | Sysval                           |
+|--------|----------------------------|-----|------|------|--------------|----------------------------------|
+|      0 | SV_POSITION                |   0 | xyzw |      | f32x4        | Position                         | 
+|      0 | COLOR                      |   1 | xyzw | xyzw | f32x4        | None                             | 
+
+OSGN:
+| Stream | Semantic                   | Reg | Mask | Used | Type         | Sysval                           |
+|--------|----------------------------|-----|------|------|--------------|----------------------------------|
+|      0 | SV_TARGET                  |   0 | xyzw |      | f32x4        | None                             | 
+
+ps_4_0 (14 tok):
+     1: dcl_input (linear) v1.xyzw
+     2: dcl_output o0.xyzw
+     3: mov o0.xyzw, v1.xyzw
+     4: ret

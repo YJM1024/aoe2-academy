@@ -1,0 +1,71 @@
+--- base/colorlight.js	2026-12-27 15:01:31
++++ snap/colorlight.js	2026-12-27 15:13:37
+@@ -90,6 +90,13 @@
+   // forced to Default because the map->preset rule is unproven (COL-U-07); gamma intensity identity 1.0 (COL-U-02).
+   var DEFAULT_PRESET = { saturation: 0.99, contrast: 1.01, brightness: 0.95, tint_factor: 0.0, tint_color: [1, 1, 1] };
+ 
++  // R37-DISTFOG: CombineTerrainSpriteSMP_ps :65-71 distance fog. g_OptionDistanceFog and
++  // g_OptionDistanceFogIntensity are written as constant 1.0 every frame (ENG-15, 0x10290cc3c / 0x10290cc9c);
++  // the user options AO_DistanceFog/AO_DistanceFogIntensity are never read. Intensity and colour are the
++  // game's built-in Default color-correction preset (terrain/colorcorrection_json/colorcorrection.json):
++  // distance_fog_visible_intensity 0.25, distance_fog_color [0.25, 0.25, 0.25].
++  var DISTFOG_ON = 1.0, DISTFOG_VISIBLE_INTENSITY = 0.25, DISTFOG_COLOR = [0.25, 0.25, 0.25];
++
+   // ================= R34-COLOR2OPT: WebGL2 executor for the two passes =================
+   // Same formulas and constants as the 2D reference below; only the executor changes.
+   // Pass 1 (COL-02): screen = world x lightColour(lightmap sampled bilinearly through the camera affine).
+@@ -129,13 +136,20 @@
+     '  o = vec4(l * (s.a * s.rgb + (1.0 - s.a)), 1.0);\n' +
+     '}';
+   var FRAG_GRADE = '#version 300 es\nprecision highp float;\n' +
+-    'uniform sampler2D uWorld; uniform int uH; uniform int uCC; uniform int uGA; uniform float uGI;\n' +
++    'uniform sampler2D uWorld; uniform int uH; uniform int uCC; uniform int uGA; uniform float uGI; uniform float uDFI; uniform vec3 uDFC;\n' +
+     'out vec4 o;\n' +
+     'void main(){\n' +
+     '  ivec2 ip = ivec2(gl_FragCoord.xy);\n' +
+     '  vec4 s = texelFetch(uWorld, ivec2(ip.x, uH - 1 - ip.y), 0);\n' +
+-    '  if (s.a == 0.0 || uGA == 0) { o = s; return; }\n' +
++    '  if (s.a == 0.0) { o = s; return; }\n' +
+     '  float r = s.r, g = s.g, b = s.b;\n' +
++    // R37-DISTFOG (CombineTerrainSpriteSMP_ps :65-71): distance fog = c + (1 - v1.y) * g_DistanceFogColor
++    // * g_OptionDistanceFogIntensity * (g_OptionDistanceFog * g_DistanceFogVisibleIntensity).
++    // v1.y is the D3D top-down screen texcoord sampled for the world texture, so 1 - v1.y = gl_FragCoord.y / uH.
++    // The two switches are hard-coded 1.0 by the engine (ENG-15); intensity and colour are the built-in Default preset.
++    // Order follows COL-01: distance fog (:65-71) before the five-step colour correction (:566-576).
++    '  if (uDFI != 0.0) { float wf = (gl_FragCoord.y / float(uH)) * uDFI; r += wf * uDFC.r; g += wf * uDFC.g; b += wf * uDFC.b; }\n' +
++    '  if (uGA == 0) { o = vec4(r, g, b, s.a); return; }\n' +
+     '  if (uCC == 1) {\n' +
+     '    float luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;\n' +
+     '    r = 0.99 * (r - luma) + luma; g = 0.99 * (g - luma) + luma; b = 0.99 * (b - luma) + luma;\n' +
+@@ -179,7 +193,7 @@
+     }
+     var st = { W: W, H: H, canvas: cv, gl: gl, lost: false, lightKey: null, lightW: 0, lightH: 0 };
+     st.mul = prog(FRAG_MUL, ['uWorld', 'uLight', 'uMesh', 'uMeshOn', 'uH', 'uOW', 'uOH', 'uE', 'uAC', 'uBD', 'uDet']);
+-    st.grade = prog(FRAG_GRADE, ['uWorld', 'uH', 'uCC', 'uGA', 'uGI']);
++    st.grade = prog(FRAG_GRADE, ['uWorld', 'uH', 'uCC', 'uGA', 'uGI', 'uDFI', 'uDFC']);
+     st.mesh = prog(FRAG_MESH, ['uLight', 'uSW', 'uMD'], VERT_MESH);
+     // R35-COL: light buffer of the mesh pass (screen-sized RGBA8 render target) + its vertex buffer / VAO
+     st.meshTex = gl.createTexture();
+@@ -284,6 +298,11 @@
+     for (i = 0; i < n; i += 4) {
+       if (d[i + 3] === 0) continue;
+       var r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255;
++      if (o.distanceFog !== false) {
++        // R37-DISTFOG 2D fallback: same formula as the GL path; row from the top = y, 1 - v1.y = 1 - (y + 0.5) / h
++        var row = (i >> 2) / w, wf = (1 - (Math.floor(row) + 0.5) / h) * DISTFOG_ON * DISTFOG_VISIBLE_INTENSITY;
++        r += wf * DISTFOG_COLOR[0]; g += wf * DISTFOG_COLOR[1]; b += wf * DISTFOG_COLOR[2];
++      }
+       if (cc) {
+         var luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+         r = P.saturation * (r - luma) + luma; g = P.saturation * (g - luma) + luma; b = P.saturation * (b - luma) + luma;
+@@ -486,6 +505,10 @@
+         gl.uniform1i(u.uCC, cc ? 1 : 0);
+         gl.uniform1i(u.uGA, GA);
+         gl.uniform1f(u.uGI, GI);
++        // R37-DISTFOG: switches 1.0 (ENG-15) x visible intensity 0.25, colour [0.25,0.25,0.25] (Default preset)
++        var DFO = (o.distanceFog !== false);
++        gl.uniform1f(u.uDFI, DFO ? (DISTFOG_ON * DISTFOG_VISIBLE_INTENSITY) : 0.0);
++        gl.uniform3f(u.uDFC, DISTFOG_COLOR[0], DISTFOG_COLOR[1], DISTFOG_COLOR[2]);
+         gl.drawArrays(gl.TRIANGLES, 0, 3);
+         presentBack(ctx, st);
+         return { pixels: w * h, cc: cc, preset: 'Default', path: 'gl' };

@@ -1,0 +1,86 @@
+10292fcc4: add      x21, x19, #0x124
+10292fcc8: ldr      x9, [x23]
+10292fccc: ldr      s0, [x9, #0xaac]
+10292fcd0: fcvtzs   s0, s0
+10292fcd4: scvtf    s0, s0
+10292fcd8: ldr      d1, [x8, #0x5b58]
+10292fcdc: scvtf    v1.2s, v1.2s
+10292fce0: rev64    v1.2s, v1.2s
+10292fce4: dup      v2.2s, v0.s[0]
+10292fce8: fdiv     v1.2s, v1.2s, v2.2s
+10292fcec: adrp     x8, #0x105695000
+10292fcf0: add      x8, x8, #0xe20
+10292fcf4: str      d1, [x19, #0x148]
+10292fcf8: ldr      x8, [x8]
+10292fcfc: ldr      s1, [x8, #0x16c]
+10292fd00: fmul     s1, s1, s0
+10292fd04: fmov     s0, #1.00000000
+10292fd08: fdiv     s0, s0, s1
+10292fd0c: stp      q1, q0, [sp]
+10292fd10: add      x0, x20, #0x9c
+10292fd14: bl       #0x102a49c24
+10292fd18: scvtf    s0, w0
+10292fd1c: str      s0, [x19, #0x12c]
+10292fd20: add      x0, x20, #0x9c
+10292fd24: bl       #0x102a49c2c
+10292fd28: scvtf    s0, w0
+10292fd2c: add      x8, x19, #0x130
+10292fd30: str      s0, [x19, #0x130]
+10292fd34: ldr      s1, [x22, #0x210]
+10292fd38: fcvtzs   w9, s1
+10292fd3c: ldr      s2, [x22, #0x214]
+10292fd40: fcvtzs   w10, s2
+10292fd44: fcvtzs   s3, s1
+10292fd48: scvtf    s3, s3
+10292fd4c: fsub     s1, s1, s3
+10292fd50: fcvtzs   s3, s2
+10292fd54: scvtf    s3, s3
+10292fd58: fsub     s2, s2, s3
+10292fd5c: ldr      q3, [sp]
+10292fd60: str      s3, [x19, #0x1e8]
+10292fd64: str      s3, [x19, #0x1ec]
+10292fd68: mov      v16.16b, v3.16b
+10292fd6c: ldr      s3, [x19, #0x12c]
+10292fd70: mov      v3.s[1], v0.s[0]
+10292fd74: ldr      q0, [sp, #0x10]
+10292fd78: fmul     v0.2s, v3.2s, v0.s[0]
+10292fd7c: fcvtzs   v3.2s, v0.2s
+10292fd80: ldr      d4, [x19, #0x148]
+10292fd84: fmov     s5, w10
+10292fd88: fmov     s6, w9
+10292fd8c: add      v7.2s, v5.2s, v6.2s
+10292fd90: sub      v5.2s, v5.2s, v6.2s
+10292fd94: zip1     v5.2s, v7.2s, v5.2s
+10292fd98: scvtf    v5.2s, v5.2s
+10292fd9c: fmul     v5.2s, v4.2s, v5.2s
+10292fda0: fcvtzs   v5.2s, v5.2s
+10292fda4: fmul     s6, s1, s4
+10292fda8: fmadd    s6, s2, s4, s6
+10292fdac: mov      s7, v4.s[1]
+10292fdb0: fnmul    s1, s7, s1
+10292fdb4: fmla     s1, s2, v4.s[1]
+10292fdb8: fadd     s1, s7, s1
+10292fdbc: mov      v6.s[1], v1.s[0]
+10292fdc0: fneg     v1.2s, v6.2s10321629c: ldr      d2, [x8, #0x5b58]
+1032162a0: scvtf    v2.2s, v2.2s
+1032162a4: mov      v1.s[1], v0.s[0]
+1032162a8: fmul     v0.2s, v1.2s, v2.2s
+1032162ac: fcvtzs   v0.2s, v0.2s
+1032162b0: rev64    v0.2s, v0.2s
+1032162b4: str      d0, [x1]
+1032162b8: ret      10331f0d4: ldr      d6, [x8, #0x5b58]
+10331f0d8: fmov     v7.2s, #1.00000000
+10331f0dc: mov      v7.s[0], v0.s[0]
+10331f0e0: mov      v2.s[1], v3.s[0]
+10331f0e4: fadd     v2.2s, v7.2s, v2.2s
+10331f0e8: scvtf    v6.2s, v6.2s
+10331f0ec: rev64    v6.2s, v6.2s
+10331f0f0: fmsub    s7, s0, s4, s2
+10331f0f4: fadd     v16.2s, v2.2s, v3.2s
+10331f0f8: mov      v3.s[1], v7.s[0]
+10331f0fc: fsub     v2.2s, v2.2s, v3.2s
+10331f100: mov      v16.s[1], v2.s[1]
+10331f104: fmul     v2.2s, v16.2s, v6.2s
+10331f108: fcvtzs   v2.2s, v2.2s
+10331f10c: fadd     s1, s7, s1
+10331f110: fmadd    s0, s0, s4, s7

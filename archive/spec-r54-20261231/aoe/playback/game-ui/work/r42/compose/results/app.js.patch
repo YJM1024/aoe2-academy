@@ -1,0 +1,117 @@
+--- ../../../public/app.js	2026-12-28 06:18:13
++++ cand/app.js	2026-12-28 08:31:20
+@@ -7,6 +7,7 @@
+ const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+ const AGE = ['黑暗时代', '封建时代', '城堡时代', '帝王时代'];
+ const AGE_SHORT = ['黑暗', '封建', '城堡', '帝王'];
++let ctx = null; // R42-COMPOSE: world context (terrain + UI); sprites go to window.R42_COMPOSE scene buffer when active
+ const PCOL = ['#3b7bff', '#ff5148', '#2fd15c', '#ecd94a', '#7be7ea', '#a862ff', '#a0a8b3', '#ff9c3b', '#cfc8b6'];
+ const TTYPE = { 10: '世界对象', 20: '占位对象', 25: '分身', 30: '残骸/效果', 60: '投射物', 70: '单位', 80: '建筑' };
+ const TPAL = { 0: '#5a7a3c', 1: '#2c6178', 2: '#b5a066', 4: '#3d7484', 6: '#8d7249', 7: '#7f8d3e', 8: '#8b9846', 27: '#8c8b84', 29: '#98934f', 30: '#98934f', 31: '#98934f', 48: '#866d46', 89: '#4b6837', 110: '#54703c' };
+@@ -1013,6 +1014,10 @@
+    texture's light component at their own screen position; Sprites_ps :103-110 -> 1 - 0.05*sat(l+0.25)^2).
+    One coefficient per sprite quad, sampled at the quad centre (canvas 2D has no per-pixel shader hook). */
+ function r34SpriteLight(sx, sy) {
++  if (window.R42_COMPOSE && window.R42_COMPOSE.on && ST.composeOn) {
++    const cc = window.R42_COMPOSE.spriteCoeff({ cx: viewCx(), cy: viewCy(), pK: CAM_PX_PER_CELL * cam.s, camU: cam.u, camV: cam.v, heights: ST.r34Heights, VW: ST.r34VW }, sx, sy);
++    return (cc > 0.95 && cc <= 1) ? cc : 1;
++  }
+   if (!(R33_LIGHT_ON && window.R33_LIGHT && window.R33_LIGHT.spriteCoeff && ST.r33LightApplied)) return 1;
+   const c = window.R33_LIGHT.spriteCoeff({ cx: viewCx(), cy: viewCy(), pK: CAM_PX_PER_CELL * cam.s, camU: cam.u, camV: cam.v, heights: ST.r34Heights, VW: ST.r34VW }, sx, sy);
+   return (c > 0.95 && c <= 1) ? c : 1;
+@@ -1332,7 +1337,12 @@
+   // lerp(scene, scene*g_ShadowColor, w) with g_ShadowColor black = scene*(1-w). Canvas 'multiply' with a factor
+   // image (255*(1-w)) expresses that product on the already drawn scene. Meta parity (round(meta.w*32) odd ->
+   // discard) cannot be evaluated: the per-frame meta texture is not available (SP-29), so no parity discard.
+-  const pgc = (want.full && ST.r38Exact) ? r39ShadowCrop(shadowImg, want.url, gx, gy, gw, gh) : null;
++  // R42-COMPOSE: a transparent scene buffer cannot take the 2D 'multiply' factor draw (on empty destination that
++  // paints the light factor itself as opaque rectangles). The same weight w is instead written as black alpha=w
++  // (COL-05: lerp(scene, scene*shadowColor, w) = scene*(1-w) for shadowColor black, Default preset), and the scene
++  // alpha mix (COL-06) performs that multiply when the image is composited over the illuminated terrain.
++  const r42c = !!ST.composeOn;
++  const pgc = (!r42c && want.full && ST.r38Exact) ? r39ShadowCrop(shadowImg, want.url, gx, gy, gw, gh) : null;
+   let c = pgc;
+   if (pgc) {
+     // R39-P cache hit: the cached factor canvas has exactly the base path's size and content, so the same
+@@ -1349,11 +1359,12 @@
+   else x.drawImage(shadowImg, gx / 4, gy / 4, gw / 4, gh / 4, 0, 0, gw, gh);
+   const im = x.getImageData(0, 0, gw, gh), p = im.data;
+   for (let j = 0; j < p.length; j += 4) {
+-    const sv = p[j] / 255; const w = (sv < 0.375 ? sv : 0.375) * 2; const f = Math.round(255 * (1 - w));
+-    p[j] = f; p[j + 1] = f; p[j + 2] = f; p[j + 3] = 255;
++    const sv = p[j] / 255; const w = (sv < 0.375 ? sv : 0.375) * 2;
++    if (r42c) { p[j] = 0; p[j + 1] = 0; p[j + 2] = 0; p[j + 3] = Math.round(255 * w); }
++    else { const f = Math.round(255 * (1 - w)); p[j] = f; p[j + 1] = f; p[j + 2] = f; p[j + 3] = 255; }
+   }
+   x.putImageData(im, 0, 0);
+-  ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = 1;
++  ctx.save(); ctx.globalCompositeOperation = r42c ? 'source-over' : 'multiply'; ctx.globalAlpha = 1;
+   ctx.drawImage(c, 0, 0, gw, gh, dx, dy, dw, dh);
+   ctx.restore();
+   }
+@@ -1924,7 +1935,9 @@
+ function draw() {
+   if (!ST.ready || !ST.map) return;
+   const t0 = performance.now();
+-  const cv = $('#map'), ctx = cv.getContext('2d');
++  const cv = $('#map'), mainCtx = cv.getContext('2d');
++  // R42-COMPOSE: `ctx` is now the module-level world context; the sprite pass may redirect it to a scene buffer.
++  ctx = mainCtx;
+   const f = ST.frame, ms = ST.timeline.frameTimes[f] || 0;
+   zoomTransitionStep(performance.now());   /* R30-CAM CAM-14 */
+   applyFrameCamera(f, ST.interpT);
+@@ -2044,7 +2057,15 @@
+   // R33-COL COL-02/24/25: terrain colour = terrain x (diffuse*lightmap + ambient + base), on the terrain layer only.
+   ST.r33LightApplied = false;
+   ST.r34Heights = vH; ST.r34VW = VW; // height grid for the COL-03 sprite sample (same z lift as the terrain light layer)
+-  if (R33_LIGHT_ON && window.R33_LIGHT && ST.map && ST.map.initial && ST.map.initial.elevLevel) {
++  // R42-COMPOSE COL-01/TER-01 (?compose=1 candidate, default off): terrain stays unlit in the 2D buffer and the
++  // sprites go to a separate transparent scene buffer; both are handed to the unified composite program below.
++  let composeOn = false;
++  if (!COLORPIPE && R33_LIGHT_ON && window.R42_COMPOSE && window.R42_COMPOSE.on && ST.map && ST.map.initial && ST.map.initial.elevLevel) {
++    const el0 = ST.map.initial;
++    composeOn = window.R42_COMPOSE.begin(ctx, { key: el0, W, H, elev: el0.elevLevel, shape: el0.shape });
++  }
++  ST.composeOn = composeOn;
++  if (!composeOn && R33_LIGHT_ON && window.R33_LIGHT && ST.map && ST.map.initial && ST.map.initial.elevLevel) {
+     try { const el = ST.map.initial, lt = window.R33_LIGHT.apply(ctx, { W, H, elev: el.elevLevel, shape: el.shape, camU: cam.u, camV: cam.v, pK, cx: viewCx(), cy: viewCy(), key: el, mesh: true, screenX: terrainScreenX, screenY: terrainScreenY, VW, heights: vH }); if (lt) { ST.r33Light = { ms: lt.ms, texels: lt.texels }; ST.r33LightApplied = true; ST.r33LightCalls = (ST.r33LightCalls || 0) + 1; } } catch (e) { ST.r33LightError = String(e && e.message || e); }
+   }
+   // ---- GOSCENE2 draw list: ActiveSprite(spriteId,frame,order,offset) -> World.sprites + drawList leaves ----
+@@ -2117,6 +2138,7 @@
+   const undrawnReasons = new Map();
+   const noteUndrawn = (id, why) => { let s = undrawnReasons.get(id); if (!s) undrawnReasons.set(id, s = new Set()); s.add(why); };
+   const decayEntityIds = new Set(); // t93: candidate ids owning at least one drawable from the 48-slot decay-lite overlay
++  if (composeOn) { ctx = window.R42_COMPOSE.sceneCtx(); }
+   for (const d of drawables) {
+     const r = d.r;
+     rs.bySource[d.source] = (rs.bySource[d.source] || 0) + 1;
+@@ -2372,6 +2394,20 @@
+   }
+   // R28-C4: 选中椭圆金环（自造，无引擎证据）已删。
+   ST.drawnSampleIds = sampleDrawn; ST.apDrawnIds = apDrawn; ST.drawnUnionIds = drawn;
++  // R42-COMPOSE COL-01: terrain colour (t0) + attribute/light buffer (t1) + scene colour (t2) -> one composite
++  // program (terrain pre-correction -> light -> scene alpha mix -> CC chain -> gamma). Runs after all world
++  // sprites and before HP bars / minimap (COL-09/21). The per-frame COL-07 pass below is skipped when done here.
++  let composeDone = false;
++  if (composeOn) {
++    try {
++      const el1 = ST.map.initial;
++      const rc = window.R42_COMPOSE.compose(mainCtx, { key: el1, W, H, elev: el1.elevLevel, shape: el1.shape,
++        screenX: terrainScreenX, screenY: terrainScreenY, VW, colorCorrection: true, frame: f });
++      if (rc) { composeDone = true; ST.compose = rc; ST.composeCalls = (ST.composeCalls || 0) + 1; }
++    } catch (e) { ST.composeError = String(e && e.message || e); }
++    ctx = mainCtx;
++    ST.r33LightApplied = false; // sprite coefficient below reads the compose scalar map, not R33_LIGHT.apply.cache
++  }
+   // The selection panel may have been updated by updateHUD() before this draw. Refresh it now that the
+   // actual per-entity draw source sets (assetpack / sample / marker) for this frame are known.
+   if (ST.selectedId !== null) updateSelection();
+@@ -2384,7 +2420,7 @@
+   // R33-COL COL-07/08: five-step colour-correction chain (Default preset) + gamma on the composited world layer
+   // (terrain + sprites + shadows), after all world drawing and before HP bars / minimap / DOM HUD (COL-09/21).
+   // ?colorlight=0 turns it off together with the terrain lightmap. Never combined with the old ?colorpipe=1 experiment.
+-  if (R33_LIGHT_ON && window.R33_LIGHT && window.R33_LIGHT.applyPost) {
++  if (!composeDone && R33_LIGHT_ON && window.R33_LIGHT && window.R33_LIGHT.applyPost) {
+     try { const r = window.R33_LIGHT.applyPost(ctx, { W: 1920, H: 1080 }); ST.r33Post = r; ST.r33PostCalls = (ST.r33PostCalls || 0) + 1; } catch (e) { ST.r33PostError = String(e && e.message || e); }
+   }
+   // W1 world-gap opt-in post-grade: out_c = clip(g_c * in_c + b, 0, 255) on the world canvas only (DOM HUD untouched).

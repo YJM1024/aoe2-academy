@@ -1,0 +1,5586 @@
+{
+ "schema": "r32-c3/probe/1",
+ "title": "R32-C3 unified interaction-state probe (R31 wave-2 default semantics: legacy minimap, stats footer, restart confirm, options overlay)",
+ "startedAt": "2026-12-26T18:31:21.941Z",
+ "origin": "http://127.0.0.1:59626",
+ "expectedAppSha": "37ddf06e78a55bcd4127ffabf5686ea6a97292ab509c2bf3ab574fbd498207ff",
+ "variant": "R31 wave-2 default (production, app.js 37ddf06e)",
+ "sections": {
+  "defaultInventory": {
+   "title": "A. default boot inventory (R28-C6 semantics)",
+   "pass": true,
+   "checks": {
+    "appSha": {
+     "ok": true,
+     "detail": {
+      "servedSha256": "37ddf06e78a55bcd4127ffabf5686ea6a97292ab509c2bf3ab574fbd498207ff",
+      "servedBytes": 338756,
+      "expected": "37ddf06e78a55bcd4127ffabf5686ea6a97292ab509c2bf3ab574fbd498207ff",
+      "matches": true
+     }
+    },
+    "boot boot frame0/frameCount9487/preset native/paused": {
+     "ok": true,
+     "detail": {
+      "frame": 0,
+      "frameCount": 9487,
+      "playing": false,
+      "preset": "native",
+      "speed": 1
+     }
+    },
+    "removed fitted DOM absent: #age-bar, #age-bar-fill, #age-shield, .age-shield, .age-bar": {
+     "ok": true,
+     "detail": {
+      "ageBar": false,
+      "ageBarFill": false,
+      "ageShield": false,
+      "ageShieldCls": 0,
+      "ageBarCls": 0
+     }
+    },
+    "default hudtext top strip has no red AgeBar fill pixels": {
+     "ok": true,
+     "detail": {
+      "hudtextTopRed": 0
+     }
+    },
+    "no right-side player list: #score-panel hidden, 0 .score-row, rows empty": {
+     "ok": true,
+     "detail": {
+      "exists": true,
+      "hidden": true,
+      "display": "none",
+      "rows": 0,
+      "scoreRowCls": 0
+     }
+    },
+    "unselected default: record table shown, 8 .rt-row DOM rows in JSON geometry (top0 58, pitch 15.75, row h 15)": {
+     "ok": true,
+     "detail": {
+      "rect": {
+       "x": 258,
+       "y": 873,
+       "w": 684,
+       "h": 206.5
+      },
+      "rowDom": [
+       {
+        "top": "58px",
+        "topPx": 58,
+        "h": 15,
+        "k": "1"
+       },
+       {
+        "top": "73.75px",
+        "topPx": 73.75,
+        "h": 15,
+        "k": "2"
+       },
+       {
+        "top": "89.5px",
+        "topPx": 89.5,
+        "h": 15,
+        "k": "3"
+       }
+      ]
+     }
+    },
+    "selection panel hidden at boot (native selected state uses no DOM debug block)": {
+     "ok": true,
+     "detail": {
+      "exists": true,
+      "hidden": true,
+      "selBgHidden": true
+     }
+    },
+    "flags: __OLDSB__=false, __STATFIT__=false, __HUD_NEXT__ off, __R19__ all off, no oldsb class": {
+     "ok": true,
+     "detail": {
+      "flags": {
+       "oldsb": false,
+       "statfit": false,
+       "hudNext": {
+        "on": false,
+        "minimap": false
+       },
+       "r19": {
+        "rt": false,
+        "idle": false
+       },
+       "hudFix": {
+        "on": false,
+        "bottom": false,
+        "top": false,
+        "score": false
+       }
+      },
+      "htmlClass": ""
+     }
+    },
+    "4 JSON minimap buttons present (#mm-btn-flare/player/filter/color), no HUDNEXT fitted mini imgs": {
+     "ok": true,
+     "detail": {
+      "miniBtn": 4,
+      "hudnextMini": 0,
+      "jsonBtns": 4
+     }
+    },
+    "mainmenu default OFF: enabled=false open=false visible=false hidden=true loaded=false; icon passive (pointer-events none) title 菜单（装饰）": {
+     "ok": true,
+     "detail": {
+      "mainmenu": {
+       "enabled": false,
+       "open": false,
+       "visible": false,
+       "hidden": true,
+       "loaded": false,
+       "fonts": true,
+       "fontReady": false,
+       "frameDom": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       },
+       "itemCount": 7,
+       "items": [
+        "退出当前游戏",
+        "统计",
+        "加载游戏",
+        "使用 CA 旁观",
+        "选项",
+        "重新开始",
+        "取消"
+       ]
+      },
+      "icon": {
+       "hidden": false,
+       "title": "菜单（装饰）",
+       "pointerEvents": "none",
+       "cursor": "auto",
+       "rect": {
+        "x": 1862.5,
+        "y": 12,
+        "w": 32,
+        "h": 32
+       }
+      }
+     }
+    },
+    "default REAL Escape is a no-op (mainmenu disabled): open=false, hidden=true, frame unchanged": {
+     "ok": true,
+     "detail": {
+      "open": false,
+      "enabled": false,
+      "visible": false,
+      "loaded": false,
+      "hidden": true,
+      "frame": 0
+     }
+    },
+    "no /mainmenu/* asset or image request at default boot; only the two R31 options scripts (options-data.js, options.js) are loaded (200), mainmenu stays disabled": {
+     "ok": true,
+     "detail": {
+      "n": 2,
+      "urls": [
+       "/mainmenu/options/options-data.js",
+       "/mainmenu/options/options.js"
+      ],
+      "scripts": 2,
+      "imgs": 0
+     }
+    }
+   },
+   "inventory": {
+    "frame": 0,
+    "frameCount": 9487,
+    "timeMs": 124,
+    "playing": false,
+    "speed": 1,
+    "preset": "native",
+    "ready": true,
+    "selectedId": null,
+    "viewport": [
+     1920,
+     1080
+    ],
+    "dpr": 1,
+    "removed": {
+     "ageBar": false,
+     "ageBarFill": false,
+     "ageShield": false,
+     "ageShieldCls": 0,
+     "ageBarCls": 0
+    },
+    "scorePanel": {
+     "exists": true,
+     "hidden": true,
+     "display": "none",
+     "rows": 0,
+     "scoreRowCls": 0
+    },
+    "recordTable": {
+     "exists": true,
+     "hidden": false,
+     "rect": {
+      "x": 258,
+      "y": 873,
+      "w": 684,
+      "h": 206.5
+     },
+     "rows": 8,
+     "rowDom": [
+      {
+       "top": "58px",
+       "topPx": 58,
+       "h": 15,
+       "k": "1"
+      },
+      {
+       "top": "73.75px",
+       "topPx": 73.75,
+       "h": 15,
+       "k": "2"
+      },
+      {
+       "top": "89.5px",
+       "topPx": 89.5,
+       "h": 15,
+       "k": "3"
+      },
+      {
+       "top": "105.25px",
+       "topPx": 105.25,
+       "h": 15,
+       "k": "4"
+      },
+      {
+       "top": "121px",
+       "topPx": 121,
+       "h": 15,
+       "k": "5"
+      },
+      {
+       "top": "136.75px",
+       "topPx": 136.75,
+       "h": 15,
+       "k": "6"
+      },
+      {
+       "top": "152.5px",
+       "topPx": 152.5,
+       "h": 15,
+       "k": "7"
+      },
+      {
+       "top": "168.25px",
+       "topPx": 168.25,
+       "h": 15,
+       "k": "8"
+      }
+     ]
+    },
+    "selection": {
+     "exists": true,
+     "hidden": true,
+     "selBgHidden": true
+    },
+    "hudAge": {
+     "text": "黑暗时代",
+     "fontSize": "22px",
+     "color": "rgb(255, 255, 255)",
+     "fontFamily": "\"Palatino Linotype\", \"Book Antiqua\", KaiTi, STKaiti, SimSun, NSimSun, \"Microsoft YaHei\", serif"
+    },
+    "flags": {
+     "oldsb": false,
+     "statfit": false,
+     "hudNext": {
+      "on": false,
+      "minimap": false
+     },
+     "r19": {
+      "rt": false,
+      "idle": false
+     },
+     "hudFix": {
+      "on": false,
+      "bottom": false,
+      "top": false,
+      "score": false
+     }
+    },
+    "mainmenu": {
+     "enabled": false,
+     "open": false,
+     "visible": false,
+     "hidden": true,
+     "loaded": false,
+     "fonts": true,
+     "fontReady": false,
+     "frameDom": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "itemCount": 7,
+     "items": [
+      "退出当前游戏",
+      "统计",
+      "加载游戏",
+      "使用 CA 旁观",
+      "选项",
+      "重新开始",
+      "取消"
+     ]
+    },
+    "statsScreen": {
+     "hidden": true
+    },
+    "endScreen": {
+     "hidden": true
+    },
+    "icon": {
+     "hidden": false,
+     "title": "菜单（装饰）",
+     "pointerEvents": "none",
+     "cursor": "auto",
+     "rect": {
+      "x": 1862.5,
+      "y": 12,
+      "w": 32,
+      "h": 32
+     }
+    },
+    "htmlClass": "",
+    "counts": {
+     "miniBtn": 4,
+     "hudnextMini": 0,
+     "jsonBtns": 4
+    },
+    "btn": [
+     {
+      "id": "mm-btn-flare",
+      "cls": "ui mini-btn",
+      "src": "/ui/MinimapFlareNormal.png",
+      "complete": true,
+      "naturalWidth": 74,
+      "naturalHeight": 74,
+      "rect": {
+       "x": 1564.75,
+       "y": 920.25,
+       "w": 34.5,
+       "h": 34.5
+      },
+      "pointerEvents": "none",
+      "opacity": "1",
+      "zIndex": "3",
+      "title": "小地图信号（Mappanel ButtonFlare / MinimapFlareNormal）",
+      "display": "block",
+      "visibility": "visible",
+      "ariaPressed": null,
+      "ariaExpanded": null,
+      "dataset": {}
+     },
+     {
+      "id": "mm-btn-player",
+      "cls": "ui mini-btn",
+      "src": "/ui/MinimapPlayerStatsNormal.png",
+      "complete": true,
+      "naturalWidth": 67,
+      "naturalHeight": 67,
+      "rect": {
+       "x": 1860.25,
+       "y": 920.25,
+       "w": 34.5,
+       "h": 34.5
+      },
+      "pointerEvents": "none",
+      "opacity": "1",
+      "zIndex": "3",
+      "title": "玩家统计（Mappanel ButtonPlayer / MinimapPlayerStatsNormal）",
+      "display": "block",
+      "visibility": "visible",
+      "ariaPressed": null,
+      "ariaExpanded": null,
+      "dataset": {}
+     },
+     {
+      "id": "mm-btn-filter",
+      "cls": "ui mini-btn",
+      "src": "/ui/MinimapFilterEconomyNormal.png",
+      "complete": true,
+      "naturalWidth": 69,
+      "naturalHeight": 69,
+      "rect": {
+       "x": 1860.25,
+       "y": 1014.75,
+       "w": 34.5,
+       "h": 34.5
+      },
+      "pointerEvents": "none",
+      "opacity": "1",
+      "zIndex": "3",
+      "title": "小地图过滤（Mappanel ButtonFilter / MinimapFilterEconomyNormal）",
+      "display": "block",
+      "visibility": "visible",
+      "ariaPressed": null,
+      "ariaExpanded": null,
+      "dataset": {}
+     },
+     {
+      "id": "mm-btn-color",
+      "cls": "ui mini-btn",
+      "src": "/ui/MinimapFilterEconomyNormal.png",
+      "complete": true,
+      "naturalWidth": 69,
+      "naturalHeight": 69,
+      "rect": {
+       "x": 1564.75,
+       "y": 1014.75,
+       "w": 34.5,
+       "h": 34.5
+      },
+      "pointerEvents": "none",
+      "opacity": "1",
+      "zIndex": "3",
+      "title": "小地图颜色（Mappanel ButtonColor / MinimapFilterEconomyNormal）",
+      "display": "block",
+      "visibility": "visible",
+      "ariaPressed": null,
+      "ariaExpanded": null,
+      "dataset": {}
+     }
+    ],
+    "hudtextTopRed": 0,
+    "modals": {
+     "endHidden": true,
+     "statsHidden": true
+    }
+   }
+  },
+  "ageBar": {
+   "title": "B. AgeBar state semantics (engine state only; R28-C6 default)",
+   "pass": true,
+   "checks": {
+    "21 boundary frames match AgeBar state (label/to/mode/p, p1.age, #hud-age text; removed DOM stays absent)": {
+     "ok": true,
+     "detail": {
+      "failed": []
+     }
+    },
+    "paused at 1425: stable frame/label/vis.p over 800ms, playing=false": {
+     "ok": true,
+     "detail": {
+      "p1": 0.8947,
+      "p2": 0.8947
+     }
+    },
+    "monotonic age-up progress p(1425) < p(1453) < p(1533) < 1": {
+     "ok": true,
+     "detail": {
+      "f1425": 0.8947,
+      "f1453": 0.9218,
+      "f1533": 0.9987
+     }
+    }
+   },
+   "rows": [
+    {
+     "frame": 0,
+     "expected": {
+      "mode": "static",
+      "label": "黑暗时代",
+      "to": null,
+      "ageIdx": 0
+     },
+     "actual": {
+      "frame": 0,
+      "timeMs": 124,
+      "hudAge": "黑暗时代",
+      "p1Age": 0,
+      "vis": {
+       "mode": "static",
+       "p": 0,
+       "to": null,
+       "label": "黑暗时代"
+      },
+      "barHidden": null,
+      "fillW": null,
+      "shieldSrc": null
+     },
+     "ok": true,
+     "errs": [],
+     "wantP": 0
+    },
+    {
+     "frame": 497,
+     "expected": {
+      "mode": "static",
+      "label": "黑暗时代",
+      "to": null,
+      "ageIdx": 0
+     },
+     "actual": {
+      "frame": 497,
+      "timeMs": 24996,
+      "hudAge": "黑暗时代",
+      "p1Age": 0,
+      "vis": {
+       "mode": "static",
+       "p": 0,
+       "to": null,
+       "label": "黑暗时代"
+      },
+      "barHidden": null,
+      "fillW": null,
+      "shieldSrc": null
+     },
+     "ok": true,
+     "errs": [],
+     "wantP": 0
+    },
+    {
+     "frame": 498,
+     "expected": {
+      "mode": "progress",
+      "label": "封建时代",
+      "to": 1,
+      "ageIdx": 0
+     },
+     "actual": {
+      "frame": 498,
+      "timeMs": 25032,
+      "hudAge": "封建时代",
+      "p1Age": 0,
+      "vis": {
+       "mode": "progress",
+       "p": 0.0007,
+       "to": 1,
+       "label": "封建时代"
+      },
+      "barHidden": null,
+      "fillW": null,
+      "shieldSrc": null
+     },
+     "ok": true,
+     "errs": [],
+     "wantP": 0.0007
+    },
+    {
+     "frame": 1425,
+     "expected": {
+      "mode": "progress",
+      "label": "封建时代",
+      "to": 1,
+      "ageIdx": 0
+     },
+     "actual": {
+      "frame": 1425,
+      "timeMs": 71398,
+      "hudAge": "封建时代",
+      "p1Age": 0,
+      "vis": {
+       "mode": "progress",
+       "p": 0.8947,
+       "to": 1,
+       "label": "封建时代"
+      },
+      "barHidden": null,
+      "fillW": null,
+      "shieldSrc": null
+     },
+     "ok": true,
+     "errs": [],
+     "wantP": 0.8947
+    },
+    {
+     "frame": 1453,
+     "expected": {
+      "mode": "progress",
+      "label": "封建时代",
+      "to": 1,
+      "ageIdx": 0
+     },
+     "actual": {
+      "frame": 1453,
+      "timeMs": 72802,
+      "hudAge": "封建时代",
+      "p1Age": 0,
+      "vis": {
+       "mode": "progress",
+       "p": 0.9218,
+       "to": 1,
+       "label": "封建时代"
+      },
+      "barHidden": null,
+      "fillW": null,
+      "shieldSrc": null
+     },
+     "ok": true,
+     "errs": [],
+     "wantP": 0.9218
+    },
+    {
+     "frame": 1533,
+     "expected": {
+      "mode": "progress",
+      "label": "封建时代",
+      "to": 1,
+      "ageIdx": 0
+     },
+     "actual": {
+      "frame": 1533,
+      "timeMs": 76788,
+      "hudAge": "封建时代",
+      "p1Age": 0,
+      "vis": {
+       "mode": "progress",
+       "p": 0.9987,
+       "to": 1,
+       "label": "封建时代"
+      },
+      "barHidden": null,
+      "fillW": null,
+      "shieldSrc": null
+     },
+     "ok": true,
+     "errs": [],
+     "wantP": 0.9987
+    },
+    {
+     "frame": 1534,
+     "expected": {
+      "mode": "static",
+      "label": "封建时代",
+      "to": null,
+      "ageIdx": 1
+     },
+     "actual": {
+      "frame": 1534,
+      "timeMs": 76858,
+      "hudAge": "封建时代",
+      "p1Age": 1,
+      "vis": {
+       "mode": "static",
+       "p": 0,
+       "to": null,
+       "label": "封建时代"
+      },
+      "barHidden": null,
+      "fillW": null,
+      "shieldSrc": null
+     },
+     "ok": true,
+     "errs": [],
+     "wantP": 0
+    },
+    {
+     "frame": 1539,
+     "expected": {
+      "mode": "static",
+      "label": "封建时代",
+      "to": null,
+      "ageIdx": 1
+     },
+     "actual": {
+      "frame": 1539,
+      "timeMs": 77092,
+      "hudAge": "封建时代",
+      "p1Age": 1,
+      "vis": {
+       "mode": "static",
+       "p": 0,
+       "to": null,
+       "label": "封建时代"
+      },
+      "barHidden": null,
+      "fillW": null,
+      "shieldSrc": null
+     },
+     "ok": true,
+     "errs": [],
+     "wantP": 0
+    },
+    {
+     "frame": 5925,
+     "expected": {
+      "mode": "static",
+      "label": "封建时代",
+      "to": null,
+      "ageIdx": 1
+     },
+     "actual": {
+      "frame": 5925,
+      "timeMs": 328762,
+      "hudAge": "封建时代",
+      "p1Age": 1,
+      "vis": {
+       "mode": "static",
+       "p": 0,
+       "to": null,
+       "label": "封建时代"
+      },
+      "barHidden": null,
+      "fillW": null,
+      "shieldSrc": null
+     },
+     "ok": true,
+     "errs": [],
+     "wantP": 0
+    },
+    {
+     "frame": 5926,
+     "expected": {
+      "mode": "progress",
+      "label": "城堡时代",
+      "to": 2,
+      "ageIdx": 1
+     },
+     "actual": {
+      "frame": 5926,
+      "timeMs": 328840,
+      "hudAge": "城堡时代",
+      "p1Age": 1,
+      "vis": {
+       "mode": "progress",
+       "p": 0.0009,
+       "to": 2,
+       "label": "城堡时代"
+      },
+      "barHidden": null,
+      "fillW": null,
+      "shieldSrc": null
+     },
+     "ok": true,
+     "errs": [],
+     "wantP": 0.0009
+    },
+    {
+     "frame": 6304,
+     "expected": {
+      "mode": "progress",
+      "label": "城堡时代",
+      "to": 2,
+      "ageIdx": 1
+     },
+     "actual": {
+      "frame": 6304,
+      "timeMs": 366634,
+      "hudAge": "城堡时代",
+      "p1Age": 1,
+      "vis": {
+       "mode": "progress",
+       "p": 0.7277,
+       "to": 2,
+       "label": "城堡时代"
+      },
+      "barHidden": null,
+      "fillW": null,
+      "shieldSrc": null
+     },
+     "ok": true,
+     "errs": [],
+     "wantP": 0.7277
+    },
+    {
+     "frame": 6323,
+     "expected": {
+      "mode": "progress",
+      "label": "城堡时代",
+      "to": 2,
+      "ageIdx": 1
+     },
+     "actual": {
+      "frame": 6323,
+      "timeMs": 368586,
+      "hudAge": "城堡时代",
+      "p1Age": 1,
+      "vis": {
+       "mode": "progress",
+       "p": 0.7652,
+       "to": 2,
+       "label": "城堡时代"
+      },
+      "barHidden": null,
+      "fillW": null,
+      "shieldSrc": null
+     },
+     "ok": true,
+     "errs": [],
+     "wantP": 0.7652
+    },
+    {
+     "frame": 6436,
+     "expected": {
+      "mode": "progress",
+      "label": "城堡时代",
+      "to": 2,
+      "ageIdx": 1
+     },
+     "actual": {
+      "frame": 6436,
+      "timeMs": 380676,
+      "hudAge": "城堡时代",
+      "p1Age": 1,
+      "vis": {
+       "mode": "progress",
+       "p": 0.9977,
+       "to": 2,
+       "label": "城堡时代"
+      },
+      "barHidden": null,
+      "fillW": null,
+      "shieldSrc": null
+     },
+     "ok": true,
+     "errs": [],
+     "wantP": 0.9977
+    },
+    {
+     "frame": 6437,
+     "expected": {
+      "mode": "static",
+      "label": "城堡时代",
+      "to": null,
+      "ageIdx": 2
+     },
+     "actual": {
+      "frame": 6437,
+      "timeMs": 380794,
+      "hudAge": "城堡时代",
+      "p1Age": 2,
+      "vis": {
+       "mode": "static",
+       "p": 0,
+       "to": null,
+       "label": "城堡时代"
+      },
+      "barHidden": null,
+      "fillW": null,
+      "shieldSrc": null
+     },
+     "ok": true,
+     "errs": [],
+     "wantP": 0
+    },
+    {
+     "frame": 6465,
+     "expected": {
+      "mode": "static",
+      "label": "城堡时代",
+      "to": null,
+      "ageIdx": 2
+     },
+     "actual": {
+      "frame": 6465,
+      "timeMs": 383894,
+      "hudAge": "城堡时代",
+      "p1Age": 2,
+      "vis": {
+       "mode": "static",
+       "p": 0,
+       "to": null,
+       "label": "城堡时代"
+      },
+      "barHidden": null,
+      "fillW": null,
+      "shieldSrc": null
+     },
+     "ok": true,
+     "errs": [],
+     "wantP": 0
+    },
+    {
+     "frame": 7721,
+     "expected": {
+      "mode": "static",
+      "label": "城堡时代",
+      "to": null,
+      "ageIdx": 2
+     },
+     "actual": {
+      "frame": 7721,
+      "timeMs": 530852,
+      "hudAge": "城堡时代",
+      "p1Age": 2,
+      "vis": {
+       "mode": "static",
+       "p": 0,
+       "to": null,
+       "label": "城堡时代"
+      },
+      "barHidden": null,
+      "fillW": null,
+      "shieldSrc": null
+     },
+     "ok": true,
+     "errs": [],
+     "wantP": 0
+    },
+    {
+     "frame": 7722,
+     "expected": {
+      "mode": "progress",
+      "label": "帝王时代",
+      "to": 3,
+      "ageIdx": 2
+     },
+     "actual": {
+      "frame": 7722,
+      "timeMs": 530944,
+      "hudAge": "帝王时代",
+      "p1Age": 2,
+      "vis": {
+       "mode": "progress",
+       "p": 0.0006,
+       "to": 3,
+       "label": "帝王时代"
+      },
+      "barHidden": null,
+      "fillW": null,
+      "shieldSrc": null
+     },
+     "ok": true,
+     "errs": [],
+     "wantP": 0.0006
+    },
+    {
+     "frame": 8464,
+     "expected": {
+      "mode": "progress",
+      "label": "帝王时代",
+      "to": 3,
+      "ageIdx": 2
+     },
+     "actual": {
+      "frame": 8464,
+      "timeMs": 606998,
+      "hudAge": "帝王时代",
+      "p1Age": 2,
+      "vis": {
+       "mode": "progress",
+       "p": 0.9982,
+       "to": 3,
+       "label": "帝王时代"
+      },
+      "barHidden": null,
+      "fillW": null,
+      "shieldSrc": null
+     },
+     "ok": true,
+     "errs": [],
+     "wantP": 0.9982
+    },
+    {
+     "frame": 8465,
+     "expected": {
+      "mode": "static",
+      "label": "帝王时代",
+      "to": null,
+      "ageIdx": 3
+     },
+     "actual": {
+      "frame": 8465,
+      "timeMs": 607138,
+      "hudAge": "帝王时代",
+      "p1Age": 3,
+      "vis": {
+       "mode": "static",
+       "p": 0,
+       "to": null,
+       "label": "帝王时代"
+      },
+      "barHidden": null,
+      "fillW": null,
+      "shieldSrc": null
+     },
+     "ok": true,
+     "errs": [],
+     "wantP": 0
+    },
+    {
+     "frame": 9000,
+     "expected": {
+      "mode": "static",
+      "label": "帝王时代",
+      "to": null,
+      "ageIdx": 3
+     },
+     "actual": {
+      "frame": 9000,
+      "timeMs": 680728,
+      "hudAge": "帝王时代",
+      "p1Age": 3,
+      "vis": {
+       "mode": "static",
+       "p": 0,
+       "to": null,
+       "label": "帝王时代"
+      },
+      "barHidden": null,
+      "fillW": null,
+      "shieldSrc": null
+     },
+     "ok": true,
+     "errs": [],
+     "wantP": 0
+    },
+    {
+     "frame": 9486,
+     "expected": {
+      "mode": "static",
+      "label": "帝王时代",
+      "to": null,
+      "ageIdx": 3
+     },
+     "actual": {
+      "frame": 9486,
+      "timeMs": 773272,
+      "hudAge": "帝王时代",
+      "p1Age": 3,
+      "vis": {
+       "mode": "static",
+       "p": 0,
+       "to": null,
+       "label": "帝王时代"
+      },
+      "barHidden": null,
+      "fillW": null,
+      "shieldSrc": null
+     },
+     "ok": true,
+     "errs": [],
+     "wantP": 0
+    }
+   ],
+   "pausedStable": {
+    "plain": true
+   },
+   "monotonic": {
+    "f1425": 0.8947,
+    "f1453": 0.9218,
+    "f1533": 0.9987
+   },
+   "ageUps": [
+    {
+     "from": 0,
+     "to": 1,
+     "endFrame": 1534,
+     "endMs": 76858,
+     "durationMs": 51860,
+     "fitStartMs": 25000,
+     "startMs": 24998,
+     "fit": "shots-pixel-fit",
+     "fitSource": "W3-WORKERS-IDLE-AGEBAR §2.3 supplementary shots 20261218-235100..235459 red-fill linear fit; [C] P1/this replay only"
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "endFrame": 6437,
+     "endMs": 380794,
+     "durationMs": 52000,
+     "fitStartMs": 328800,
+     "startMs": 328794,
+     "fit": "shots-pixel-fit",
+     "fitSource": "W3-WORKERS-IDLE-AGEBAR §2.3 supplementary shots 20261218-235100..235459 red-fill linear fit; [C] P1/this replay only"
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "endFrame": 8465,
+     "endMs": 607138,
+     "durationMs": 76240,
+     "fitStartMs": 530900,
+     "startMs": 530898,
+     "fit": "shots-pixel-fit",
+     "fitSource": "W3-WORKERS-IDLE-AGEBAR §2.3 supplementary shots 20261218-235100..235459 red-fill linear fit; [C] P1/this replay only"
+    }
+   ],
+   "screenshot": {
+    "file": "shots/r29-age-f1425-top.png",
+    "bytes": 195731,
+    "sha256": "c9599cc55ee9ed5271fc622a9feefc0eeb62c53f6a0a2cbd9f76055f334969c3",
+    "clip": {
+     "x": 560,
+     "y": 0,
+     "w": 300,
+     "h": 60,
+     "scale": 3
+    }
+   }
+  },
+  "selectionDefault": {
+   "title": "C. default selection state (R28-C6: no fitted selection card; entity data intact)",
+   "pass": true,
+   "checks": {
+    "unselected baseline at f5745: record table drawn in the overlay region (nonEmpty 3000–12000, selectedId null)": {
+     "ok": true,
+     "detail": {
+      "base": {
+       "digest": "a831adf9",
+       "nonEmptyPx": 5175,
+       "totalPx": 83700
+      }
+     }
+    },
+    "select entity 2751: state.selectedId=2751, entity i=2751 m=109 o=1 t=80, pa MakeObjectAction objId 293, q[0][0]=293": {
+     "ok": true,
+     "detail": {
+      "selectedId": 2751,
+      "m": 109,
+      "o": 1,
+      "t": 80,
+      "pa": "MakeObjectAction",
+      "q00": 293
+     }
+    },
+    "default selected state paints NO selection card: card region empty (nonEmpty=0, titleInk=0, hpInk=0, no stat rows/portrait/queue/track)": {
+     "ok": true,
+     "detail": {
+      "card": {
+       "digest": "e8c0bc05",
+       "nonEmptyPx": 0,
+       "totalPx": 83700
+      },
+      "titleInk": 0,
+      "hpInk": 0
+     }
+    },
+    "default selected: record table hidden, #selection debug DOM hidden, no record-table text in #hudtext region; #sel-bg panel background remains shown with no text card on top (shipped R28-C6 default)": {
+     "ok": true,
+     "detail": {
+      "recordHidden": true,
+      "selectionHidden": true,
+      "selBgHidden": false,
+      "recordVisible": false
+     }
+    },
+    "research f5940 selected 2751: pa MakeTechAction, entity present, card region EMPTY (nonEmpty=0)": {
+     "ok": true,
+     "detail": {
+      "frame": 5940,
+      "pa": "MakeTechAction",
+      "sel": 2751,
+      "card": {
+       "digest": "e8c0bc05",
+       "nonEmptyPx": 0,
+       "totalPx": 83700
+      },
+      "rowsIcon": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "enemy barracks f7413 selected 3822: i=3822 m=12 o=8, currentPlayerId 1, not-own, card region EMPTY": {
+     "ok": true,
+     "detail": {
+      "frame": 7413,
+      "m": 12,
+      "o": 8,
+      "cur": 1,
+      "card": {
+       "digest": "e8c0bc05",
+       "nonEmptyPx": 0,
+       "totalPx": 83700
+      }
+     }
+    },
+    "clearSelection at f5745 restores record-table baseline byte-identically (u1.digest = base.digest), and again after a select+clear": {
+     "ok": true,
+     "detail": {
+      "base": "a831adf9",
+      "u1": "a831adf9",
+      "u2": "a831adf9"
+     }
+    },
+    "select again paints nothing (s1.digest !== baseline, nonEmpty=0)": {
+     "ok": true,
+     "detail": {
+      "s1": {
+       "digest": "e8c0bc05",
+       "nonEmptyPx": 0,
+       "totalPx": 83700
+      }
+     }
+    },
+    "REAL mouse click on a blank map point: selection null and record-table baseline intact": {
+     "ok": true,
+     "detail": {
+      "point": {
+       "x": 230,
+       "y": 216,
+       "px": 230.39999999999998,
+       "py": 216
+      },
+      "state": null,
+      "digest": "a831adf9"
+     }
+    }
+   },
+   "baseline": {
+    "frame": 5745,
+    "selectedId": null,
+    "cardRegion": {
+     "digest": "a831adf9",
+     "nonEmptyPx": 5175,
+     "totalPx": 83700
+    },
+    "titleInk": 261,
+    "hpInk": 312
+   },
+   "selected": {
+    "selectedId": 2751,
+    "cardRegion": {
+     "digest": "e8c0bc05",
+     "nonEmptyPx": 0,
+     "totalPx": 83700
+    },
+    "titleInk": 0,
+    "hpInk": 0,
+    "rows": [
+     {
+      "icon": 0,
+      "text": 0
+     },
+     {
+      "icon": 0,
+      "text": 0
+     },
+     {
+      "icon": 0,
+      "text": 0
+     },
+     {
+      "icon": 0,
+      "text": 0
+     },
+     {
+      "icon": 0,
+      "text": 0
+     }
+    ],
+    "track": {
+     "dark": 0,
+     "other": 0,
+     "red": 0,
+     "redRun": 0,
+     "firstTrackEq": false
+    }
+   },
+   "clearRestores": {
+    "afterClear": {
+     "digest": "a831adf9",
+     "nonEmptyPx": 5175,
+     "totalPx": 83700
+    },
+    "afterSecondClear": {
+     "digest": "a831adf9",
+     "nonEmptyPx": 5175,
+     "totalPx": 83700
+    },
+    "blankClick": {
+     "state": null,
+     "card": {
+      "digest": "a831adf9",
+      "nonEmptyPx": 5175,
+      "totalPx": 83700
+     }
+    }
+   },
+   "digests": {
+    "defaultAt5745": {
+     "rt": {
+      "digest": "58c18368cf879c72",
+      "nonEmptyPx": 5385,
+      "w": 684,
+      "h": 206,
+      "canvas": "hudtext",
+      "cw": 1920,
+      "ch": 1080,
+      "ox": 258,
+      "oy": 873
+     },
+     "right": {
+      "digest": "64892885ffaddc13",
+      "nonEmptyPx": 0,
+      "w": 360,
+      "h": 230,
+      "canvas": "hudtext",
+      "cw": 1920,
+      "ch": 1080,
+      "ox": 1560,
+      "oy": 680
+     }
+    },
+    "defaultSelAt5940": {
+     "digest": "11a36b453fe49593",
+     "nonEmptyPx": 0,
+     "w": 680,
+     "h": 172,
+     "canvas": "hudtext",
+     "cw": 1920,
+     "ch": 1080,
+     "ox": 265,
+     "oy": 905
+    },
+    "w5Gate": {
+     "baselineRight": "64892885ffaddc13",
+     "baselineRt": "fbaf1b65f1fdb913",
+     "baselineSel": "11a36b453fe49593",
+     "baselineStats": "59074c0c2188f822",
+     "oldsbRight": "dfe63d1e1e11e12c",
+     "rtfitRt": "426c206e56900ed8",
+     "selcardSel": "fb4061fdf06e9ec7",
+     "statfitStats": "320a0125674deabb",
+     "allRight": "31d87a3d24a38da7",
+     "allRt": "426c206e56900ed8",
+     "allSel": "d5ee78470da7fc39",
+     "allStats": "320a0125674deabb"
+    }
+   }
+  },
+  "switchBaseline": {
+   "frame": 1500,
+   "right": {
+    "digest": "64892885ffaddc13",
+    "nonEmptyPx": 0,
+    "w": 360,
+    "h": 230,
+    "canvas": "hudtext",
+    "cw": 1920,
+    "ch": 1080,
+    "ox": 1560,
+    "oy": 680
+   },
+   "rt": {
+    "digest": "fbaf1b65f1fdb913",
+    "nonEmptyPx": 5027,
+    "w": 684,
+    "h": 206,
+    "canvas": "hudtext",
+    "cw": 1920,
+    "ch": 1080,
+    "ox": 258,
+    "oy": 873
+   },
+   "stats": {
+    "digest": "56aa1f2f63df5b19",
+    "nonEmptyPx": 2073600,
+    "w": 1920,
+    "h": 1080,
+    "canvas": "statscanvas",
+    "cw": 1920,
+    "ch": 1080,
+    "ox": 0,
+    "oy": 0
+   },
+   "statsState": {
+    "open": true,
+    "tab": 1,
+    "loaded": true,
+    "error": null,
+    "drawMs": 65
+   },
+   "state": {
+    "frame": 1500,
+    "frameCount": 9487,
+    "timeMs": 75140,
+    "playing": false,
+    "speed": 1,
+    "selectedId": null,
+    "preset": "native",
+    "statsOpen": false,
+    "endOpen": false,
+    "mmOpen": false,
+    "dataFrame": 1500,
+    "errors": null
+   },
+   "selAt5940": {
+    "digest": "11a36b453fe49593",
+    "nonEmptyPx": 0,
+    "w": 680,
+    "h": 172,
+    "canvas": "hudtext",
+    "cw": 1920,
+    "ch": 1080,
+    "ox": 265,
+    "oy": 905
+   }
+  },
+  "minimap": {
+   "title": "D. default minimap (R32 legacy opaque 348x188 full-rect + viewport box + live camera follow)",
+   "pass": true,
+   "checks": {
+    "default minimap samples (f0/1200/5745/7410): legacy opaque 348x188 canvas (transparent=0, corner alpha 255, legacyLight>40), no data-mm-native, CSS border none + transparent bg, rect at 1555.5,891 348x187.5": {
+     "ok": true,
+     "detail": {
+      "failed": []
+     }
+    },
+    "default minimap viewport box (warm stroke pixels) pixel bbox follows camera (all 4 samples within 2.5px of the legacy screenToWorld-derived expected box)": {
+     "ok": true,
+     "detail": [
+      {
+       "f": 0,
+       "bbox": {
+        "minX": 208,
+        "maxX": 331,
+        "minY": 93,
+        "maxY": 159,
+        "w": 124,
+        "h": 67
+       },
+       "exp": {
+        "left": 208.08,
+        "top": 93.61,
+        "right": 331.33,
+        "bottom": 160.19,
+        "w": 123.25,
+        "h": 66.58
+       }
+      },
+      {
+       "f": 1200,
+       "bbox": {
+        "minX": 204,
+        "maxX": 327,
+        "minY": 80,
+        "maxY": 146,
+        "w": 124,
+        "h": 67
+       },
+       "exp": {
+        "left": 204.52,
+        "top": 80.25,
+        "right": 327.77,
+        "bottom": 146.83,
+        "w": 123.25,
+        "h": 66.58
+       }
+      },
+      {
+       "f": 5745,
+       "bbox": {
+        "minX": 122,
+        "maxX": 246,
+        "minY": 50,
+        "maxY": 117,
+        "w": 125,
+        "h": 68
+       },
+       "exp": {
+        "left": 123.22,
+        "top": 50.95,
+        "right": 246.47,
+        "bottom": 117.53,
+        "w": 123.25,
+        "h": 66.58
+       }
+      },
+      {
+       "f": 7410,
+       "bbox": {
+        "minX": 201,
+        "maxX": 324,
+        "minY": 92,
+        "maxY": 158,
+        "w": 124,
+        "h": 67
+       },
+       "exp": {
+        "left": 201.71,
+        "top": 92.14,
+        "right": 324.96,
+        "bottom": 158.73,
+        "w": 123.25,
+        "h": 66.58
+       }
+      }
+     ]
+    },
+    "liveFollow.defaultCamFollowsRecording": {
+     "ok": true,
+     "detail": null
+    },
+    "liveFollow.manualPanFollow": {
+     "ok": true,
+     "detail": {
+      "errs": []
+     }
+    },
+    "liveFollow.manualPanBoxAtNewCam": {
+     "ok": true,
+     "detail": null
+    },
+    "liveFollow.zoomFollow": {
+     "ok": true,
+     "detail": {
+      "errs": []
+     }
+    },
+    "liveFollow.playbackCamOn": {
+     "ok": true,
+     "detail": null
+    },
+    "liveFollow.playbackAdvanced": {
+     "ok": true,
+     "detail": null
+    },
+    "liveFollow.playbackCamMoved": {
+     "ok": true,
+     "detail": null
+    },
+    "liveFollow.playbackBoxMoved": {
+     "ok": true,
+     "detail": null
+    },
+    "liveFollow.playbackFullBoxSamples": {
+     "ok": true,
+     "detail": null
+    },
+    "liveFollow.playbackAllFullBoxOk": {
+     "ok": true,
+     "detail": {
+      "errs": []
+     }
+    }
+   },
+   "samples": [
+    {
+     "frame": 0,
+     "judgement": {
+      "ok": true,
+      "errs": [],
+      "expectedBox": {
+       "left": 208.08,
+       "top": 93.61,
+       "right": 331.33,
+       "bottom": 160.19,
+       "w": 123.25,
+       "h": 66.58
+      }
+     },
+     "ok": true,
+     "errs": [],
+     "cam": {
+      "u": 174,
+      "v": -6,
+      "s": 1
+     },
+     "canvas": {
+      "w": 348,
+      "h": 188
+     },
+     "css": {
+      "rect": {
+       "x": 1555.5,
+       "y": 891,
+       "w": 348,
+       "h": 187.5
+      },
+      "border": "0px none rgb(240, 226, 184)",
+      "background": "rgba(0, 0, 0, 0)",
+      "left": "",
+      "top": "",
+      "width": "",
+      "height": ""
+     },
+     "pixel": {
+      "transparent": 0,
+      "opaque": 65424,
+      "legacyLight": 316,
+      "corners": {
+       "tl": [
+        141,
+        114,
+        73,
+        255
+       ],
+       "tr": [
+        141,
+        114,
+        73,
+        255
+       ],
+       "bl": [
+        141,
+        114,
+        73,
+        255
+       ],
+       "br": [
+        141,
+        114,
+        73,
+        255
+       ]
+      },
+      "cornerAlpha": [
+       255,
+       255,
+       255,
+       255
+      ],
+      "center": [
+       141,
+       114,
+       73,
+       255
+      ],
+      "edgeOutPoints": [
+       255,
+       255,
+       255,
+       255
+      ]
+     },
+     "minimapMode": {
+      "query": "",
+      "native": null
+     },
+     "viewport": {
+      "brightCount": 0,
+      "warmCount": 190,
+      "strictBbox": {
+       "minX": 1000000000,
+       "maxX": -1,
+       "minY": 1000000000,
+       "maxY": -1,
+       "w": -1000000000,
+       "h": -1000000000
+      },
+      "bbox": {
+       "minX": 208,
+       "maxX": 331,
+       "minY": 93,
+       "maxY": 159,
+       "w": 124,
+       "h": 67
+      },
+      "expected": {
+       "left": 221.72,
+       "top": 66.9,
+       "right": 284.72,
+       "bottom": 104.9,
+       "w": 63,
+       "h": 38
+      }
+     },
+     "expectedBox": {
+      "left": 208.08,
+      "top": 93.61,
+      "right": 331.33,
+      "bottom": 160.19,
+      "w": 123.25,
+      "h": 66.58
+     }
+    },
+    {
+     "frame": 1200,
+     "judgement": {
+      "ok": true,
+      "errs": [],
+      "expectedBox": {
+       "left": 204.52,
+       "top": 80.25,
+       "right": 327.77,
+       "bottom": 146.83,
+       "w": 123.25,
+       "h": 66.58
+      }
+     },
+     "ok": true,
+     "errs": [],
+     "cam": {
+      "u": 164.243935,
+      "v": -9.651417,
+      "s": 1
+     },
+     "canvas": {
+      "w": 348,
+      "h": 188
+     },
+     "css": {
+      "rect": {
+       "x": 1555.5,
+       "y": 891,
+       "w": 348,
+       "h": 187.5
+      },
+      "border": "0px none rgb(240, 226, 184)",
+      "background": "rgba(0, 0, 0, 0)",
+      "left": "",
+      "top": "",
+      "width": "",
+      "height": ""
+     },
+     "pixel": {
+      "transparent": 0,
+      "opaque": 65424,
+      "legacyLight": 375,
+      "corners": {
+       "tl": [
+        141,
+        114,
+        73,
+        255
+       ],
+       "tr": [
+        141,
+        114,
+        73,
+        255
+       ],
+       "bl": [
+        141,
+        114,
+        73,
+        255
+       ],
+       "br": [
+        141,
+        114,
+        73,
+        255
+       ]
+      },
+      "cornerAlpha": [
+       255,
+       255,
+       255,
+       255
+      ],
+      "center": [
+       141,
+       114,
+       73,
+       255
+      ],
+      "edgeOutPoints": [
+       255,
+       255,
+       255,
+       255
+      ]
+     },
+     "minimapMode": {
+      "query": "",
+      "native": null
+     },
+     "viewport": {
+      "brightCount": 0,
+      "warmCount": 245,
+      "strictBbox": {
+       "minX": 1000000000,
+       "maxX": -1,
+       "minY": 1000000000,
+       "maxY": -1,
+       "w": -1000000000,
+       "h": -1000000000
+      },
+      "bbox": {
+       "minX": 204,
+       "maxX": 327,
+       "minY": 80,
+       "maxY": 146,
+       "w": 124,
+       "h": 67
+      },
+      "expected": {
+       "left": 207.86,
+       "top": 61.42,
+       "right": 270.86,
+       "bottom": 99.42,
+       "w": 63,
+       "h": 38
+      }
+     },
+     "expectedBox": {
+      "left": 204.52,
+      "top": 80.25,
+      "right": 327.77,
+      "bottom": 146.83,
+      "w": 123.25,
+      "h": 66.58
+     }
+    },
+    {
+     "frame": 5745,
+     "judgement": {
+      "ok": true,
+      "errs": [],
+      "expectedBox": {
+       "left": 123.22,
+       "top": 50.95,
+       "right": 246.47,
+       "bottom": 117.53,
+       "w": 123.25,
+       "h": 66.58
+      }
+     },
+     "ok": true,
+     "errs": [],
+     "cam": {
+      "u": 117.510876,
+      "v": -4.98382,
+      "s": 1
+     },
+     "canvas": {
+      "w": 348,
+      "h": 188
+     },
+     "css": {
+      "rect": {
+       "x": 1555.5,
+       "y": 891,
+       "w": 348,
+       "h": 187.5
+      },
+      "border": "0px none rgb(240, 226, 184)",
+      "background": "rgba(0, 0, 0, 0)",
+      "left": "",
+      "top": "",
+      "width": "",
+      "height": ""
+     },
+     "pixel": {
+      "transparent": 0,
+      "opaque": 65424,
+      "legacyLight": 250,
+      "corners": {
+       "tl": [
+        141,
+        114,
+        73,
+        255
+       ],
+       "tr": [
+        141,
+        114,
+        73,
+        255
+       ],
+       "bl": [
+        141,
+        114,
+        73,
+        255
+       ],
+       "br": [
+        141,
+        114,
+        73,
+        255
+       ]
+      },
+      "cornerAlpha": [
+       255,
+       255,
+       255,
+       255
+      ],
+      "center": [
+       141,
+       114,
+       73,
+       255
+      ],
+      "edgeOutPoints": [
+       255,
+       255,
+       255,
+       255
+      ]
+     },
+     "minimapMode": {
+      "query": "",
+      "native": null
+     },
+     "viewport": {
+      "brightCount": 0,
+      "warmCount": 230,
+      "strictBbox": {
+       "minX": 1000000000,
+       "maxX": -1,
+       "minY": 1000000000,
+       "maxY": -1,
+       "w": -1000000000,
+       "h": -1000000000
+      },
+      "bbox": {
+       "minX": 122,
+       "maxX": 246,
+       "minY": 50,
+       "maxY": 117,
+       "w": 125,
+       "h": 68
+      },
+      "expected": {
+       "left": 141.46,
+       "top": 68.42,
+       "right": 204.46,
+       "bottom": 106.42,
+       "w": 63,
+       "h": 38
+      }
+     },
+     "expectedBox": {
+      "left": 123.22,
+      "top": 50.95,
+      "right": 246.47,
+      "bottom": 117.53,
+      "w": 123.25,
+      "h": 66.58
+     }
+    },
+    {
+     "frame": 7410,
+     "judgement": {
+      "ok": true,
+      "errs": [],
+      "expectedBox": {
+       "left": 201.71,
+       "top": 92.14,
+       "right": 324.96,
+       "bottom": 158.73,
+       "w": 123.25,
+       "h": 66.58
+      }
+     },
+     "ok": true,
+     "errs": [],
+     "cam": {
+      "u": 170.872246,
+      "v": -5.370312,
+      "s": 1
+     },
+     "canvas": {
+      "w": 348,
+      "h": 188
+     },
+     "css": {
+      "rect": {
+       "x": 1555.5,
+       "y": 891,
+       "w": 348,
+       "h": 187.5
+      },
+      "border": "0px none rgb(240, 226, 184)",
+      "background": "rgba(0, 0, 0, 0)",
+      "left": "",
+      "top": "",
+      "width": "",
+      "height": ""
+     },
+     "pixel": {
+      "transparent": 0,
+      "opaque": 65424,
+      "legacyLight": 287,
+      "corners": {
+       "tl": [
+        141,
+        114,
+        73,
+        255
+       ],
+       "tr": [
+        141,
+        114,
+        73,
+        255
+       ],
+       "bl": [
+        141,
+        114,
+        73,
+        255
+       ],
+       "br": [
+        141,
+        114,
+        73,
+        255
+       ]
+      },
+      "cornerAlpha": [
+       255,
+       255,
+       255,
+       255
+      ],
+      "center": [
+       141,
+       114,
+       73,
+       255
+      ],
+      "edgeOutPoints": [
+       255,
+       255,
+       255,
+       255
+      ]
+     },
+     "minimapMode": {
+      "query": "",
+      "native": null
+     },
+     "viewport": {
+      "brightCount": 0,
+      "warmCount": 219,
+      "strictBbox": {
+       "minX": 1000000000,
+       "maxX": -1,
+       "minY": 1000000000,
+       "maxY": -1,
+       "w": -1000000000,
+       "h": -1000000000
+      },
+      "bbox": {
+       "minX": 201,
+       "maxX": 324,
+       "minY": 92,
+       "maxY": 158,
+       "w": 124,
+       "h": 67
+      },
+      "expected": {
+       "left": 217.28,
+       "top": 67.84,
+       "right": 280.28,
+       "bottom": 105.84,
+       "w": 63,
+       "h": 38
+      }
+     },
+     "expectedBox": {
+      "left": 201.71,
+      "top": 92.14,
+      "right": 324.96,
+      "bottom": 158.73,
+      "w": 123.25,
+      "h": 66.58
+     }
+    }
+   ],
+   "diagD": {
+    "r0": {
+     "rendersBefore": 112,
+     "rendersAfter": 112,
+     "rafFired": true,
+     "vis": "visible",
+     "focus": true,
+     "frame": 5745,
+     "playing": false
+    },
+    "r1": {
+     "rendersBefore": 115,
+     "rendersAfter": 115,
+     "rafFired": true,
+     "vis": "visible",
+     "focus": true,
+     "frame": 5745,
+     "playing": false
+    },
+    "r2": {
+     "rendersBefore": 118,
+     "rendersAfter": 118,
+     "rafFired": true,
+     "vis": "visible",
+     "focus": true,
+     "frame": 5745,
+     "playing": false
+    }
+   },
+   "liveFollow": {
+    "defaultCamState": {
+     "enabled": true,
+     "manual": false,
+     "zoom": 1,
+     "query": null,
+     "hasTrack": true,
+     "frames": 9487,
+     "frame": 5745,
+     "cam": {
+      "u": 117.510876,
+      "v": -4.98382,
+      "s": 1
+     },
+     "track": {
+      "u": 117.510876,
+      "v": -4.98382
+     }
+    },
+    "defaultSample": {
+     "frame": 5745,
+     "cam": {
+      "u": 117.510876,
+      "v": -4.98382,
+      "s": 1
+     },
+     "bbox": {
+      "minX": 122,
+      "maxX": 246,
+      "minY": 50,
+      "maxY": 117,
+      "w": 125,
+      "h": 68
+     },
+     "expected": {
+      "left": 123.22,
+      "top": 50.95,
+      "right": 246.47,
+      "bottom": 117.53,
+      "w": 123.25,
+      "h": 66.58
+     },
+     "judgement": {
+      "ok": true,
+      "errs": [],
+      "expectedBox": {
+       "left": 123.22,
+       "top": 50.95,
+       "right": 246.47,
+       "bottom": 117.53,
+       "w": 123.25,
+       "h": 66.58
+      }
+     }
+    },
+    "manualS1": {
+     "cam": {
+      "u": 140,
+      "v": -4.98,
+      "s": 1
+     },
+     "bbox": {
+      "minX": 155,
+      "maxX": 279,
+      "minY": 68,
+      "maxY": 135,
+      "w": 125,
+      "h": 68
+     },
+     "expected": {
+      "left": 155.82,
+      "top": 68.57,
+      "right": 279.07,
+      "bottom": 135.16,
+      "w": 123.25,
+      "h": 66.58
+     },
+     "judgement": {
+      "ok": true,
+      "errs": []
+     }
+    },
+    "manualS080": {
+     "cam": {
+      "u": 140,
+      "v": -4.98,
+      "s": 0.8
+     },
+     "bbox": {
+      "minX": 140,
+      "maxX": 294,
+      "minY": 60,
+      "maxY": 143,
+      "w": 155,
+      "h": 84
+     },
+     "expected": {
+      "left": 140.41,
+      "top": 60.25,
+      "right": 294.47,
+      "bottom": 143.48,
+      "w": 154.06,
+      "h": 83.23
+     },
+     "judgement": {
+      "ok": true,
+      "errs": []
+     }
+    },
+    "playbackStart": {
+     "frame": 5750,
+     "camState": {
+      "enabled": true
+     },
+     "bbox": {
+      "minX": 122,
+      "maxX": 246,
+      "minY": 51,
+      "maxY": 117,
+      "w": 125,
+      "h": 67
+     }
+    },
+    "playbackEnd": {
+     "frame": 5778,
+     "cam": {
+      "u": 131.105953,
+      "v": -4.98382,
+      "s": 1
+     }
+    },
+    "framesSeen": [
+     5749,
+     5751,
+     5752,
+     5754,
+     5756,
+     5757,
+     5759,
+     5760,
+     5762,
+     5763,
+     5764,
+     5766,
+     5767,
+     5768,
+     5769,
+     5771,
+     5772,
+     5773,
+     5775,
+     5777
+    ],
+    "distinctPositions": 10,
+    "distinctCams": 10,
+    "checks": {
+     "defaultCamFollowsRecording": true,
+     "manualPanFollow": true,
+     "manualPanBoxAtNewCam": true,
+     "zoomFollow": true,
+     "playbackCamOn": true,
+     "playbackAdvanced": true,
+     "playbackCamMoved": true,
+     "playbackBoxMoved": true,
+     "playbackFullBoxSamples": true,
+     "playbackAllFullBoxOk": true
+    },
+    "samples": [
+     {
+      "frame": 5749,
+      "playing": true,
+      "cam": {
+       "u": 117.510876,
+       "v": -4.98382,
+       "s": 1
+      },
+      "camState": {
+       "enabled": true,
+       "manual": false,
+       "track": {
+        "u": 117.510876,
+        "v": -4.98382
+       }
+      },
+      "expectedInsideDiamond": null,
+      "brightCount": 0,
+      "warmCount": 230,
+      "bbox": {
+       "minX": 122,
+       "maxX": 246,
+       "minY": 51,
+       "maxY": 117,
+       "w": 125,
+       "h": 67
+      },
+      "expected": {
+       "left": 123.22,
+       "top": 50.95,
+       "right": 246.47,
+       "bottom": 117.53,
+       "w": 123.25,
+       "h": 66.58
+      },
+      "ok": true,
+      "errs": []
+     },
+     {
+      "frame": 5751,
+      "playing": true,
+      "cam": {
+       "u": 117.510876,
+       "v": -4.98382,
+       "s": 1
+      },
+      "camState": {
+       "enabled": true,
+       "manual": false,
+       "track": {
+        "u": 117.510876,
+        "v": -4.98382
+       }
+      },
+      "expectedInsideDiamond": null,
+      "brightCount": 0,
+      "warmCount": 230,
+      "bbox": {
+       "minX": 122,
+       "maxX": 246,
+       "minY": 51,
+       "maxY": 117,
+       "w": 125,
+       "h": 67
+      },
+      "expected": {
+       "left": 123.22,
+       "top": 50.95,
+       "right": 246.47,
+       "bottom": 117.53,
+       "w": 123.25,
+       "h": 66.58
+      },
+      "ok": true,
+      "errs": []
+     },
+     {
+      "frame": 5752,
+      "playing": true,
+      "cam": {
+       "u": 117.510876,
+       "v": -4.98382,
+       "s": 1
+      },
+      "camState": {
+       "enabled": true,
+       "manual": false,
+       "track": {
+        "u": 117.510876,
+        "v": -4.98382
+       }
+      },
+      "expectedInsideDiamond": null,
+      "brightCount": 0,
+      "warmCount": 230,
+      "bbox": {
+       "minX": 122,
+       "maxX": 246,
+       "minY": 51,
+       "maxY": 117,
+       "w": 125,
+       "h": 67
+      },
+      "expected": {
+       "left": 123.22,
+       "top": 50.95,
+       "right": 246.47,
+       "bottom": 117.53,
+       "w": 123.25,
+       "h": 66.58
+      },
+      "ok": true,
+      "errs": []
+     },
+     {
+      "frame": 5754,
+      "playing": true,
+      "cam": {
+       "u": 117.510876,
+       "v": -4.98382,
+       "s": 1
+      },
+      "camState": {
+       "enabled": true,
+       "manual": false,
+       "track": {
+        "u": 117.510876,
+        "v": -4.98382
+       }
+      },
+      "expectedInsideDiamond": null,
+      "brightCount": 0,
+      "warmCount": 230,
+      "bbox": {
+       "minX": 122,
+       "maxX": 246,
+       "minY": 51,
+       "maxY": 117,
+       "w": 125,
+       "h": 67
+      },
+      "expected": {
+       "left": 123.22,
+       "top": 50.95,
+       "right": 246.47,
+       "bottom": 117.53,
+       "w": 123.25,
+       "h": 66.58
+      },
+      "ok": true,
+      "errs": []
+     },
+     {
+      "frame": 5756,
+      "playing": true,
+      "cam": {
+       "u": 117.510876,
+       "v": -4.98382,
+       "s": 1
+      },
+      "camState": {
+       "enabled": true,
+       "manual": false,
+       "track": {
+        "u": 117.510876,
+        "v": -4.98382
+       }
+      },
+      "expectedInsideDiamond": null,
+      "brightCount": 0,
+      "warmCount": 231,
+      "bbox": {
+       "minX": 122,
+       "maxX": 246,
+       "minY": 51,
+       "maxY": 117,
+       "w": 125,
+       "h": 67
+      },
+      "expected": {
+       "left": 123.22,
+       "top": 50.95,
+       "right": 246.47,
+       "bottom": 117.53,
+       "w": 123.25,
+       "h": 66.58
+      },
+      "ok": true,
+      "errs": []
+     },
+     {
+      "frame": 5757,
+      "playing": true,
+      "cam": {
+       "u": 117.510876,
+       "v": -4.98382,
+       "s": 1
+      },
+      "camState": {
+       "enabled": true,
+       "manual": false,
+       "track": {
+        "u": 117.510876,
+        "v": -4.98382
+       }
+      },
+      "expectedInsideDiamond": null,
+      "brightCount": 0,
+      "warmCount": 232,
+      "bbox": {
+       "minX": 122,
+       "maxX": 246,
+       "minY": 51,
+       "maxY": 117,
+       "w": 125,
+       "h": 67
+      },
+      "expected": {
+       "left": 123.22,
+       "top": 50.95,
+       "right": 246.47,
+       "bottom": 117.53,
+       "w": 123.25,
+       "h": 66.58
+      },
+      "ok": true,
+      "errs": []
+     },
+     {
+      "frame": 5759,
+      "playing": true,
+      "cam": {
+       "u": 117.510876,
+       "v": -4.98382,
+       "s": 1
+      },
+      "camState": {
+       "enabled": true,
+       "manual": false,
+       "track": {
+        "u": 117.510876,
+        "v": -4.98382
+       }
+      },
+      "expectedInsideDiamond": null,
+      "brightCount": 0,
+      "warmCount": 231,
+      "bbox": {
+       "minX": 122,
+       "maxX": 246,
+       "minY": 51,
+       "maxY": 117,
+       "w": 125,
+       "h": 67
+      },
+      "expected": {
+       "left": 123.22,
+       "top": 50.95,
+       "right": 246.47,
+       "bottom": 117.53,
+       "w": 123.25,
+       "h": 66.58
+      },
+      "ok": true,
+      "errs": []
+     },
+     {
+      "frame": 5760,
+      "playing": true,
+      "cam": {
+       "u": 117.510876,
+       "v": -4.98382,
+       "s": 1
+      },
+      "camState": {
+       "enabled": true,
+       "manual": false,
+       "track": {
+        "u": 117.510876,
+        "v": -4.98382
+       }
+      },
+      "expectedInsideDiamond": null,
+      "brightCount": 0,
+      "warmCount": 231,
+      "bbox": {
+       "minX": 122,
+       "maxX": 246,
+       "minY": 51,
+       "maxY": 117,
+       "w": 125,
+       "h": 67
+      },
+      "expected": {
+       "left": 123.22,
+       "top": 50.95,
+       "right": 246.47,
+       "bottom": 117.53,
+       "w": 123.25,
+       "h": 66.58
+      },
+      "ok": true,
+      "errs": []
+     },
+     {
+      "frame": 5762,
+      "playing": true,
+      "cam": {
+       "u": 117.510876,
+       "v": -4.98382,
+       "s": 1
+      },
+      "camState": {
+       "enabled": true,
+       "manual": false,
+       "track": {
+        "u": 117.510876,
+        "v": -4.98382
+       }
+      },
+      "expectedInsideDiamond": null,
+      "brightCount": 0,
+      "warmCount": 231,
+      "bbox": {
+       "minX": 122,
+       "maxX": 246,
+       "minY": 51,
+       "maxY": 117,
+       "w": 125,
+       "h": 67
+      },
+      "expected": {
+       "left": 123.22,
+       "top": 50.95,
+       "right": 246.47,
+       "bottom": 117.53,
+       "w": 123.25,
+       "h": 66.58
+      },
+      "ok": true,
+      "errs": []
+     },
+     {
+      "frame": 5763,
+      "playing": true,
+      "cam": {
+       "u": 117.510876,
+       "v": -4.98382,
+       "s": 1
+      },
+      "camState": {
+       "enabled": true,
+       "manual": false,
+       "track": {
+        "u": 117.510876,
+        "v": -4.98382
+       }
+      },
+      "expectedInsideDiamond": null,
+      "brightCount": 0,
+      "warmCount": 231,
+      "bbox": {
+       "minX": 122,
+       "maxX": 246,
+       "minY": 51,
+       "maxY": 117,
+       "w": 125,
+       "h": 67
+      },
+      "expected": {
+       "left": 123.22,
+       "top": 50.95,
+       "right": 246.47,
+       "bottom": 117.53,
+       "w": 123.25,
+       "h": 66.58
+      },
+      "ok": true,
+      "errs": []
+     },
+     {
+      "frame": 5764,
+      "playing": true,
+      "cam": {
+       "u": 117.93148094482775,
+       "v": -4.98382,
+       "s": 1
+      },
+      "camState": {
+       "enabled": true,
+       "manual": false,
+       "track": {
+        "u": 117.510876,
+        "v": -4.98382
+       }
+      },
+      "expectedInsideDiamond": null,
+      "brightCount": 0,
+      "warmCount": 151,
+      "bbox": {
+       "minX": 123,
+       "maxX": 247,
+       "minY": 51,
+       "maxY": 117,
+       "w": 125,
+       "h": 67
+      },
+      "expected": {
+       "left": 123.83,
+       "top": 51.28,
+       "right": 247.08,
+       "bottom": 117.86,
+       "w": 123.25,
+       "h": 66.58
+      },
+      "ok": true,
+      "errs": []
+     },
+     {
+      "frame": 5766,
+      "playing": true,
+      "cam": {
+       "u": 120.18183412941141,
+       "v": -4.983818782352941,
+       "s": 1
+      },
+      "camState": {
+       "enabled": true,
+       "manual": false,
+       "track": {
+        "u": 120.786316,
+        "v": -4.983818
+       }
+      },
+      "expectedInsideDiamond": null,
+      "brightCount": 0,
+      "warmCount": 194,
+      "bbox": {
+       "minX": 127,
+       "maxX": 250,
+       "minY": 53,
+       "maxY": 119,
+       "w": 124,
+       "h": 67
+      },
+      "expected": {
+       "left": 127.09,
+       "top": 53.04,
+       "right": 250.34,
+       "bottom": 119.63,
+       "w": 123.25,
+       "h": 66.58
+      },
+      "ok": true,
+      "errs": []
+     },
+     {
+      "frame": 5767,
+      "playing": true,
+      "cam": {
+       "u": 122.42083099999965,
+       "v": -4.983819391071428,
+       "s": 1
+      },
+      "camState": {
+       "enabled": true,
+       "manual": false,
+       "track": {
+        "u": 121.905239,
+        "v": -4.98382
+       }
+      },
+      "expectedInsideDiamond": null,
+      "brightCount": 0,
+      "warmCount": 284,
+      "bbox": {
+       "minX": 130,
+       "maxX": 253,
+       "minY": 54,
+       "maxY": 121,
+       "w": 124,
+       "h": 68
+      },
+      "expected": {
+       "left": 130.34,
+       "top": 54.8,
+       "right": 253.59,
+       "bottom": 121.38,
+       "w": 123.25,
+       "h": 66.58
+      },
+      "ok": true,
+      "errs": []
+     },
+     {
+      "frame": 5768,
+      "playing": true,
+      "cam": {
+       "u": 123.43084700000036,
+       "v": -4.983818198214286,
+       "s": 1
+      },
+      "camState": {
+       "enabled": true,
+       "manual": false,
+       "track": {
+        "u": 123.598679,
+        "v": -4.983818
+       }
+      },
+      "expectedInsideDiamond": null,
+      "brightCount": 0,
+      "warmCount": 191,
+      "bbox": {
+       "minX": 131,
+       "maxX": 255,
+       "minY": 55,
+       "maxY": 122,
+       "w": 125,
+       "h": 68
+      },
+      "expected": {
+       "left": 131.8,
+       "top": 55.59,
+       "right": 255.05,
+       "bottom": 122.17,
+       "w": 123.25,
+       "h": 66.58
+      },
+      "ok": true,
+      "errs": []
+     },
+     {
+      "frame": 5769,
+      "playing": true,
+      "cam": {
+       "u": 124.67912552666685,
+       "v": -4.983818,
+       "s": 1
+      },
+      "camState": {
+       "enabled": true,
+       "manual": false,
+       "track": {
+        "u": 124.945496,
+        "v": -4.983818
+       }
+      },
+      "expectedInsideDiamond": null,
+      "brightCount": 0,
+      "warmCount": 236,
+      "bbox": {
+       "minX": 133,
+       "maxX": 257,
+       "minY": 56,
+       "maxY": 123,
+       "w": 125,
+       "h": 68
+      },
+      "expected": {
+       "left": 133.61,
+       "top": 56.57,
+       "right": 256.86,
+       "bottom": 123.15,
+       "w": 123.25,
+       "h": 66.58
+      },
+      "ok": true,
+      "errs": []
+     },
+     {
+      "frame": 5771,
+      "playing": true,
+      "cam": {
+       "u": 126.849686,
+       "v": -4.983818,
+       "s": 1
+      },
+      "camState": {
+       "enabled": true,
+       "manual": false,
+       "track": {
+        "u": 128.2341,
+        "v": -4.983818
+       }
+      },
+      "expectedInsideDiamond": null,
+      "brightCount": 0,
+      "warmCount": 208,
+      "bbox": {
+       "minX": 136,
+       "maxX": 260,
+       "minY": 58,
+       "maxY": 124,
+       "w": 125,
+       "h": 67
+      },
+      "expected": {
+       "left": 136.76,
+       "top": 58.27,
+       "right": 260.01,
+       "bottom": 124.85,
+       "w": 123.25,
+       "h": 66.58
+      },
+      "ok": true,
+      "errs": []
+     },
+     {
+      "frame": 5772,
+      "playing": true,
+      "cam": {
+       "u": 129.534653,
+       "v": -4.983818,
+       "s": 1
+      },
+      "camState": {
+       "enabled": true,
+       "manual": false,
+       "track": {
+        "u": 129.534653,
+        "v": -4.983818
+       }
+      },
+      "expectedInsideDiamond": null,
+      "brightCount": 0,
+      "warmCount": 226,
+      "bbox": {
+       "minX": 140,
+       "maxX": 264,
+       "minY": 60,
+       "maxY": 127,
+       "w": 125,
+       "h": 68
+      },
+      "expected": {
+       "left": 140.65,
+       "top": 60.37,
+       "right": 263.9,
+       "bottom": 126.95,
+       "w": 123.25,
+       "h": 66.58
+      },
+      "ok": true,
+      "errs": []
+     },
+     {
+      "frame": 5773,
+      "playing": true,
+      "cam": {
+       "u": 130.9367360769229,
+       "v": -4.983819784615385,
+       "s": 1
+      },
+      "camState": {
+       "enabled": true,
+       "manual": false,
+       "track": {
+        "u": 131.105953,
+        "v": -4.98382
+       }
+      },
+      "expectedInsideDiamond": null,
+      "brightCount": 0,
+      "warmCount": 229,
+      "bbox": {
+       "minX": 142,
+       "maxX": 266,
+       "minY": 61,
+       "maxY": 128,
+       "w": 125,
+       "h": 68
+      },
+      "expected": {
+       "left": 142.69,
+       "top": 61.47,
+       "right": 265.94,
+       "bottom": 128.05,
+       "w": 123.25,
+       "h": 66.58
+      },
+      "ok": true,
+      "errs": []
+     },
+     {
+      "frame": 5775,
+      "playing": true,
+      "cam": {
+       "u": 131.105953,
+       "v": -4.98382,
+       "s": 1
+      },
+      "camState": {
+       "enabled": true,
+       "manual": false,
+       "track": {
+        "u": 131.105953,
+        "v": -4.98382
+       }
+      },
+      "expectedInsideDiamond": null,
+      "brightCount": 0,
+      "warmCount": 200,
+      "bbox": {
+       "minX": 143,
+       "maxX": 266,
+       "minY": 61,
+       "maxY": 128,
+       "w": 124,
+       "h": 68
+      },
+      "expected": {
+       "left": 142.93,
+       "top": 61.6,
+       "right": 266.18,
+       "bottom": 128.18,
+       "w": 123.25,
+       "h": 66.58
+      },
+      "ok": true,
+      "errs": []
+     },
+     {
+      "frame": 5777,
+      "playing": true,
+      "cam": {
+       "u": 131.105953,
+       "v": -4.98382,
+       "s": 1
+      },
+      "camState": {
+       "enabled": true,
+       "manual": false,
+       "track": {
+        "u": 131.105953,
+        "v": -4.98382
+       }
+      },
+      "expectedInsideDiamond": null,
+      "brightCount": 0,
+      "warmCount": 203,
+      "bbox": {
+       "minX": 143,
+       "maxX": 266,
+       "minY": 61,
+       "maxY": 128,
+       "w": 124,
+       "h": 68
+      },
+      "expected": {
+       "left": 142.93,
+       "top": 61.6,
+       "right": 266.18,
+       "bottom": 128.18,
+       "w": 123.25,
+       "h": 66.58
+      },
+      "ok": true,
+      "errs": []
+     }
+    ]
+   }
+  },
+  "minimapButtons": {
+   "title": "E. four JSON minimap buttons (mm-btn-flare/player/filter/color): present, loaded, geometry, inert",
+   "pass": true,
+   "checks": {
+    "exactly 4 .mini-btn imgs, ids flare/player/filter/color; no .hudnext-mini in default": {
+     "ok": true,
+     "detail": [
+      "mm-btn-flare",
+      "mm-btn-player",
+      "mm-btn-filter",
+      "mm-btn-color"
+     ]
+    },
+    "button images loaded (complete, naturalWidth>0) from JSON Normal assets": {
+     "ok": true,
+     "detail": [
+      {
+       "id": "mm-btn-flare",
+       "src": "/ui/MinimapFlareNormal.png",
+       "nat": [
+        74,
+        74
+       ]
+      },
+      {
+       "id": "mm-btn-player",
+       "src": "/ui/MinimapPlayerStatsNormal.png",
+       "nat": [
+        67,
+        67
+       ]
+      },
+      {
+       "id": "mm-btn-filter",
+       "src": "/ui/MinimapFilterEconomyNormal.png",
+       "nat": [
+        69,
+        69
+       ]
+      },
+      {
+       "id": "mm-btn-color",
+       "src": "/ui/MinimapFilterEconomyNormal.png",
+       "nat": [
+        69,
+        69
+       ]
+      }
+     ]
+    },
+    "button geometry = JSON: 34.5x34.5 at [1564.75,920.25]/[1860.25,920.25]/[1860.25,1014.75]/[1564.75,1014.75]": {
+     "ok": true,
+     "detail": [
+      {
+       "id": "mm-btn-flare",
+       "rect": {
+        "x": 1564.75,
+        "y": 920.25,
+        "w": 34.5,
+        "h": 34.5
+       }
+      },
+      {
+       "id": "mm-btn-player",
+       "rect": {
+        "x": 1860.25,
+        "y": 920.25,
+        "w": 34.5,
+        "h": 34.5
+       }
+      },
+      {
+       "id": "mm-btn-filter",
+       "rect": {
+        "x": 1860.25,
+        "y": 1014.75,
+        "w": 34.5,
+        "h": 34.5
+       }
+      },
+      {
+       "id": "mm-btn-color",
+       "rect": {
+        "x": 1564.75,
+        "y": 1014.75,
+        "w": 34.5,
+        "h": 34.5
+       }
+      }
+     ]
+    },
+    "buttons are decorative by shipped design: CSS pointer-events none, no aria-pressed/expanded, hit test at centre does NOT hit the button img": {
+     "ok": true,
+     "detail": [
+      {
+       "id": "mm-btn-flare",
+       "pe": "none",
+       "hit": {
+        "id": "minimap",
+        "tag": "CANVAS",
+        "cls": "",
+        "path": "#minimap < #stage < #viewport < BODY."
+       }
+      },
+      {
+       "id": "mm-btn-player",
+       "pe": "none",
+       "hit": {
+        "id": "minimap",
+        "tag": "CANVAS",
+        "cls": "",
+        "path": "#minimap < #stage < #viewport < BODY."
+       }
+      },
+      {
+       "id": "mm-btn-filter",
+       "pe": "none",
+       "hit": {
+        "id": "minimap",
+        "tag": "CANVAS",
+        "cls": "",
+        "path": "#minimap < #stage < #viewport < BODY."
+       }
+      },
+      {
+       "id": "mm-btn-color",
+       "pe": "none",
+       "hit": {
+        "id": "minimap",
+        "tag": "CANVAS",
+        "cls": "",
+        "path": "#minimap < #stage < #viewport < BODY."
+       }
+      }
+     ]
+    },
+    "source: app.js has 0 mm-btn-* handler references; index.html comment says \"Decorative (no handler in this prototype)\"": {
+     "ok": true,
+     "detail": {
+      "refs": 0,
+      "comment": "minimap buttons: CentreCentre (185,129)/(776,129)/(776,318)/(185,318) 69x69 -> 34.5x34.5 at 1080p.\n       ButtonFilter and ButtonColor BOTH use MinimapFilterEco"
+     }
+    },
+    "REAL mouse click on each button: no toggle/class/style/aria change and no state change (inert decorative control; the expected \"toggle\" response does not exist in app.js — N/A for toggle semantics)": {
+     "ok": true,
+     "detail": [
+      {
+       "id": "mm-btn-flare",
+       "unchanged": true,
+       "sel": null,
+       "mm": 5745
+      },
+      {
+       "id": "mm-btn-player",
+       "unchanged": true,
+       "sel": null,
+       "mm": 5745
+      },
+      {
+       "id": "mm-btn-filter",
+       "unchanged": true,
+       "sel": null,
+       "mm": 5745
+      },
+      {
+       "id": "mm-btn-color",
+       "unchanged": true,
+       "sel": null,
+       "mm": 5745
+      }
+     ]
+    }
+   },
+   "buttons": [
+    {
+     "k": "flare",
+     "id": "mm-btn-flare",
+     "exists": true,
+     "src": "/ui/MinimapFlareNormal.png",
+     "complete": true,
+     "naturalWidth": 74,
+     "naturalHeight": 74,
+     "rect": {
+      "x": 1564.75,
+      "y": 920.25,
+      "w": 34.5,
+      "h": 34.5
+     },
+     "center": {
+      "x": 1582,
+      "y": 937.5
+     },
+     "cs": {
+      "pointerEvents": "none",
+      "cursor": "auto",
+      "opacity": "1",
+      "zIndex": "3",
+      "visibility": "visible",
+      "display": "block"
+     },
+     "title": "小地图信号（Mappanel ButtonFlare / MinimapFlareNormal）",
+     "attrs": {
+      "ariaPressed": null,
+      "ariaExpanded": null,
+      "role": null,
+      "tabIndex": null
+     },
+     "dataset": {},
+     "classNow": "ui mini-btn",
+     "styleNow": "left:1564.75px;top:920.25px;width:34.5px;height:34.5px",
+     "hit": {
+      "id": "minimap",
+      "tag": "CANVAS",
+      "cls": "",
+      "path": "#minimap < #stage < #viewport < BODY."
+     }
+    },
+    {
+     "k": "player",
+     "id": "mm-btn-player",
+     "exists": true,
+     "src": "/ui/MinimapPlayerStatsNormal.png",
+     "complete": true,
+     "naturalWidth": 67,
+     "naturalHeight": 67,
+     "rect": {
+      "x": 1860.25,
+      "y": 920.25,
+      "w": 34.5,
+      "h": 34.5
+     },
+     "center": {
+      "x": 1877.5,
+      "y": 937.5
+     },
+     "cs": {
+      "pointerEvents": "none",
+      "cursor": "auto",
+      "opacity": "1",
+      "zIndex": "3",
+      "visibility": "visible",
+      "display": "block"
+     },
+     "title": "玩家统计（Mappanel ButtonPlayer / MinimapPlayerStatsNormal）",
+     "attrs": {
+      "ariaPressed": null,
+      "ariaExpanded": null,
+      "role": null,
+      "tabIndex": null
+     },
+     "dataset": {},
+     "classNow": "ui mini-btn",
+     "styleNow": "left:1860.25px;top:920.25px;width:34.5px;height:34.5px",
+     "hit": {
+      "id": "minimap",
+      "tag": "CANVAS",
+      "cls": "",
+      "path": "#minimap < #stage < #viewport < BODY."
+     }
+    },
+    {
+     "k": "filter",
+     "id": "mm-btn-filter",
+     "exists": true,
+     "src": "/ui/MinimapFilterEconomyNormal.png",
+     "complete": true,
+     "naturalWidth": 69,
+     "naturalHeight": 69,
+     "rect": {
+      "x": 1860.25,
+      "y": 1014.75,
+      "w": 34.5,
+      "h": 34.5
+     },
+     "center": {
+      "x": 1877.5,
+      "y": 1032
+     },
+     "cs": {
+      "pointerEvents": "none",
+      "cursor": "auto",
+      "opacity": "1",
+      "zIndex": "3",
+      "visibility": "visible",
+      "display": "block"
+     },
+     "title": "小地图过滤（Mappanel ButtonFilter / MinimapFilterEconomyNormal）",
+     "attrs": {
+      "ariaPressed": null,
+      "ariaExpanded": null,
+      "role": null,
+      "tabIndex": null
+     },
+     "dataset": {},
+     "classNow": "ui mini-btn",
+     "styleNow": "left:1860.25px;top:1014.75px;width:34.5px;height:34.5px",
+     "hit": {
+      "id": "minimap",
+      "tag": "CANVAS",
+      "cls": "",
+      "path": "#minimap < #stage < #viewport < BODY."
+     }
+    },
+    {
+     "k": "color",
+     "id": "mm-btn-color",
+     "exists": true,
+     "src": "/ui/MinimapFilterEconomyNormal.png",
+     "complete": true,
+     "naturalWidth": 69,
+     "naturalHeight": 69,
+     "rect": {
+      "x": 1564.75,
+      "y": 1014.75,
+      "w": 34.5,
+      "h": 34.5
+     },
+     "center": {
+      "x": 1582,
+      "y": 1032
+     },
+     "cs": {
+      "pointerEvents": "none",
+      "cursor": "auto",
+      "opacity": "1",
+      "zIndex": "3",
+      "visibility": "visible",
+      "display": "block"
+     },
+     "title": "小地图颜色（Mappanel ButtonColor / MinimapFilterEconomyNormal）",
+     "attrs": {
+      "ariaPressed": null,
+      "ariaExpanded": null,
+      "role": null,
+      "tabIndex": null
+     },
+     "dataset": {},
+     "classNow": "ui mini-btn",
+     "styleNow": "left:1564.75px;top:1014.75px;width:34.5px;height:34.5px",
+     "hit": {
+      "id": "minimap",
+      "tag": "CANVAS",
+      "cls": "",
+      "path": "#minimap < #stage < #viewport < BODY."
+     }
+    }
+   ],
+   "stateBefore": {
+    "frame": 5745,
+    "playing": false,
+    "selectedId": null,
+    "mmMode": "legacy",
+    "mmFog": false,
+    "mmCurrent": 5745,
+    "mmCache": 0,
+    "btnIds": [
+     "mm-btn-flare",
+     "mm-btn-player",
+     "mm-btn-filter",
+     "mm-btn-color"
+    ],
+    "btns": {
+     "mm-btn-flare": {
+      "cls": "ui mini-btn",
+      "opacity": "1",
+      "style": "left:1564.75px;top:920.25px;width:34.5px;height:34.5px",
+      "attrs": {
+       "ariaPressed": null,
+       "ariaExpanded": null
+      }
+     },
+     "mm-btn-player": {
+      "cls": "ui mini-btn",
+      "opacity": "1",
+      "style": "left:1860.25px;top:920.25px;width:34.5px;height:34.5px",
+      "attrs": {
+       "ariaPressed": null,
+       "ariaExpanded": null
+      }
+     },
+     "mm-btn-filter": {
+      "cls": "ui mini-btn",
+      "opacity": "1",
+      "style": "left:1860.25px;top:1014.75px;width:34.5px;height:34.5px",
+      "attrs": {
+       "ariaPressed": null,
+       "ariaExpanded": null
+      }
+     },
+     "mm-btn-color": {
+      "cls": "ui mini-btn",
+      "opacity": "1",
+      "style": "left:1564.75px;top:1014.75px;width:34.5px;height:34.5px",
+      "attrs": {
+       "ariaPressed": null,
+       "ariaExpanded": null
+      }
+     }
+    }
+   },
+   "clicks": [
+    {
+     "id": "mm-btn-flare",
+     "x": 1582,
+     "y": 937.5,
+     "after": {
+      "frame": 5745,
+      "playing": false,
+      "selectedId": null,
+      "mmCurrent": 5745,
+      "btn": {
+       "cls": "ui mini-btn",
+       "opacity": "1",
+       "style": "left:1564.75px;top:920.25px;width:34.5px;height:34.5px",
+       "attrs": {
+        "ariaPressed": null,
+        "ariaExpanded": null
+       }
+      }
+     },
+     "unchanged": true
+    },
+    {
+     "id": "mm-btn-player",
+     "x": 1877.5,
+     "y": 937.5,
+     "after": {
+      "frame": 5745,
+      "playing": false,
+      "selectedId": null,
+      "mmCurrent": 5745,
+      "btn": {
+       "cls": "ui mini-btn",
+       "opacity": "1",
+       "style": "left:1860.25px;top:920.25px;width:34.5px;height:34.5px",
+       "attrs": {
+        "ariaPressed": null,
+        "ariaExpanded": null
+       }
+      }
+     },
+     "unchanged": true
+    },
+    {
+     "id": "mm-btn-filter",
+     "x": 1877.5,
+     "y": 1032,
+     "after": {
+      "frame": 5745,
+      "playing": false,
+      "selectedId": null,
+      "mmCurrent": 5745,
+      "btn": {
+       "cls": "ui mini-btn",
+       "opacity": "1",
+       "style": "left:1860.25px;top:1014.75px;width:34.5px;height:34.5px",
+       "attrs": {
+        "ariaPressed": null,
+        "ariaExpanded": null
+       }
+      }
+     },
+     "unchanged": true
+    },
+    {
+     "id": "mm-btn-color",
+     "x": 1582,
+     "y": 1032,
+     "after": {
+      "frame": 5745,
+      "playing": false,
+      "selectedId": null,
+      "mmCurrent": 5745,
+      "btn": {
+       "cls": "ui mini-btn",
+       "opacity": "1",
+       "style": "left:1564.75px;top:1014.75px;width:34.5px;height:34.5px",
+       "attrs": {
+        "ariaPressed": null,
+        "ariaExpanded": null
+       }
+      }
+     },
+     "unchanged": true
+    }
+   ]
+  },
+  "endPrompt": {
+   "title": "F. end prompt at frame 9486 (pixels/title/buttons, modal keys, real mouse, Escape, End-first order, auto-trigger)",
+   "pass": true,
+   "checks": {
+    "end-first boot: frame 0 / frameCount 9487 / playing false / speed 1 / end prompt closed": {
+     "ok": true,
+     "detail": {
+      "frame": 0,
+      "playing": false,
+      "endOpen": false
+     }
+    },
+    "REAL key End first: frame=9486 (last frame index, frameCount 9487), playing=false, prompt opens (open/drawn true, #end-screen visible, stage.end-open)": {
+     "ok": true,
+     "detail": {
+      "frame": 9486,
+      "playing": false,
+      "end": {
+       "open": true,
+       "hover": null,
+       "note": "",
+       "drawn": true,
+       "drawMs": 5.1,
+       "title": "游戏回放已完成。",
+       "buttons": [
+        "返回地图",
+        "离开地图"
+       ],
+       "frame": 9486
+      },
+      "hidden": false
+     }
+    },
+    "end prompt content: title 游戏回放已完成。, buttons 返回地图|离开地图, frame 9486, canvas 1920x1080 at 0,0": {
+     "ok": true,
+     "detail": {
+      "title": "游戏回放已完成。",
+      "buttons": [
+       "返回地图",
+       "离开地图"
+      ],
+      "canvas": {
+       "x": 0,
+       "y": 0,
+       "w": 1920,
+       "h": 1080
+      }
+     }
+    },
+    "end prompt pixels: dim alpha band (185–196 top/below, 236–245 interior), title ink, button labels": {
+     "ok": true,
+     "detail": {
+      "topLeft": [
+       0,
+       0,
+       0,
+       191
+      ],
+      "bandInterior": [
+       0,
+       0,
+       0,
+       241
+      ],
+      "belowBand": [
+       0,
+       0,
+       0,
+       191
+      ],
+      "titleInk": 21089,
+      "titleExact": 17226,
+      "btnText1": 668,
+      "btnText2": 674
+     }
+    },
+    "end prompt buttons: 返回地图/离开地图 310px-wide hit rects, visible; #btnStats visible at gameEnded frame": {
+     "ok": true,
+     "detail": {
+      "ret": {
+       "x": 610,
+       "y": 690,
+       "w": 310,
+       "h": 50
+      },
+      "leave": {
+       "x": 995,
+       "y": 690,
+       "w": 310,
+       "h": 50
+      },
+      "btnStatsHidden": false
+     }
+    },
+    "end prompt is modal over #btn-play: hit at play centre is not #btn-play": {
+     "ok": true,
+     "detail": {
+      "id": "endcanvas",
+      "tag": "CANVAS",
+      "path": "#endcanvas < #end-screen < #stage < #viewport < BODY."
+     }
+    },
+    "WHILE prompt OPEN: Space does not start playback, Home does not move (frame 9486), click on #btn-play centre blocked by overlay (playing stays false)": {
+     "ok": true,
+     "detail": {
+      "space": {
+       "playing": false,
+       "frame": 9486
+      },
+      "home": {
+       "playing": false,
+       "frame": 9486
+      },
+      "click": {
+       "playing": false,
+       "frame": 9486
+      }
+     }
+    },
+    "REAL mouse click on 返回地图 hotspot centre closes prompt: open=false, hidden=true, no end-open, frame stays 9486 (stays on final HUD)": {
+     "ok": true,
+     "detail": {
+      "endState": {
+       "open": false,
+       "hover": null,
+       "note": "",
+       "drawn": true,
+       "drawMs": 0.1,
+       "title": "游戏回放已完成。",
+       "buttons": [
+        "返回地图",
+        "离开地图"
+       ],
+       "frame": 9486
+      },
+      "screenHidden": true,
+      "stageClass": "",
+      "frame": 9486,
+      "playing": false,
+      "btnStatsHidden": false
+     }
+    },
+    "after close: REAL Home -> frame 0 playing=false": {
+     "ok": true,
+     "detail": {
+      "frame": 0,
+      "playing": false
+     }
+    },
+    "after close: REAL Space starts 1x playback, page-side eff 0.60–1.40, frames advance; Space again pauses": {
+     "ok": true,
+     "detail": {
+      "started": true,
+      "speed": 1,
+      "df": 26,
+      "eff": 0.959,
+      "paused": false
+     }
+    },
+    "after close: REAL mouse click #btn-play starts 1x playback (eff 0.60–1.40), click again pauses": {
+     "ok": true,
+     "detail": {
+      "started": {
+       "playing": true,
+       "speed": 1,
+       "frame": 44
+      },
+      "rate": {
+       "df": 24,
+       "eff": 1.01,
+       "dtMs": 1188.6,
+       "advanceMs": 1200
+      },
+      "paused": false
+     }
+    },
+    "after close: REAL End again -> frame 9486 and prompt re-opens (open=true)": {
+     "ok": true,
+     "detail": {
+      "frame": 9486,
+      "endOpen": true,
+      "drawn": true
+     }
+    },
+    "REAL Escape while prompt open closes it: open=false, hidden=true, stage.end-open removed, frame 9486": {
+     "ok": true,
+     "detail": {
+      "open": false,
+      "hidden": true,
+      "stageEndOpen": false,
+      "frame": 9486
+     }
+    },
+    "automatic trigger: from f9485 (prompt closed) REAL playback advances to 9486 and opens prompt without manual API (open + prompt painted [endDrawMs flag or canvas alpha>0 ink], hidden=false, playing=false, title intact)": {
+     "ok": true,
+     "detail": {
+      "reached": true,
+      "finalFrame": 9486,
+      "playing": false,
+      "open": true,
+      "drawn": true,
+      "drawMs": 0.2,
+      "inkAlpha": 191,
+      "seriesLen": 6
+     }
+    }
+   },
+   "boot": {
+    "state": {
+     "frame": 0,
+     "frameCount": 9487,
+     "timeMs": 124,
+     "playing": false,
+     "speed": 1,
+     "selectedId": null,
+     "preset": "native",
+     "statsOpen": false,
+     "endOpen": false,
+     "mmOpen": false,
+     "dataFrame": 0,
+     "errors": null
+    },
+    "end": {
+     "open": false,
+     "drawn": false
+    }
+   },
+   "opened": {
+    "frame": 9486,
+    "playing": false,
+    "timeMs": 773272,
+    "endState": {
+     "open": true,
+     "hover": null,
+     "note": "",
+     "drawn": true,
+     "drawMs": 5.1,
+     "title": "游戏回放已完成。",
+     "buttons": [
+      "返回地图",
+      "离开地图"
+     ],
+     "frame": 9486
+    },
+    "screenHidden": false,
+    "screenDisplay": "block",
+    "screenZ": "30",
+    "stageClass": "end-open",
+    "endCanvasBox": {
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080
+    },
+    "buttons": {
+     "returnRect": {
+      "x": 610,
+      "y": 690,
+      "w": 310,
+      "h": 50
+     },
+     "leaveRect": {
+      "x": 995,
+      "y": 690,
+      "w": 310,
+      "h": 50
+     },
+     "returnDisplay": "block",
+     "leaveDisplay": "block",
+     "returnAria": "返回地图（关闭结束提示，留在终局 HUD）",
+     "leaveAria": "离开地图（浏览器原型不可用）"
+    },
+    "pixels": {
+     "topLeft": [
+      0,
+      0,
+      0,
+      191
+     ],
+     "bandInterior": [
+      0,
+      0,
+      0,
+      241
+     ],
+     "belowBand": [
+      0,
+      0,
+      0,
+      191
+     ],
+     "titleInk": 21089,
+     "titleExact": 17226,
+     "btnText1": 668,
+     "btnText2": 674
+    },
+    "btnStatsHidden": false,
+    "hitAtPlayCentre": {
+     "id": "endcanvas",
+     "tag": "CANVAS",
+     "path": "#endcanvas < #end-screen < #stage < #viewport < BODY."
+    }
+   },
+   "blocked": {
+    "afterSpace": {
+     "frame": 9486,
+     "frameCount": 9487,
+     "timeMs": 773272,
+     "playing": false,
+     "speed": 1,
+     "selectedId": null,
+     "preset": "native",
+     "statsOpen": false,
+     "endOpen": true,
+     "mmOpen": false,
+     "dataFrame": 9486,
+     "errors": null
+    },
+    "afterHome": {
+     "frame": 9486,
+     "frameCount": 9487,
+     "timeMs": 773272,
+     "playing": false,
+     "speed": 1,
+     "selectedId": null,
+     "preset": "native",
+     "statsOpen": false,
+     "endOpen": true,
+     "mmOpen": false,
+     "dataFrame": 9486,
+     "errors": null
+    },
+    "afterClickPlay": {
+     "frame": 9486,
+     "frameCount": 9487,
+     "timeMs": 773272,
+     "playing": false,
+     "speed": 1,
+     "selectedId": null,
+     "preset": "native",
+     "statsOpen": false,
+     "endOpen": true,
+     "mmOpen": false,
+     "dataFrame": 9486,
+     "errors": null
+    }
+   },
+   "closed": {
+    "endState": {
+     "open": false,
+     "hover": null,
+     "note": "",
+     "drawn": true,
+     "drawMs": 0.1,
+     "title": "游戏回放已完成。",
+     "buttons": [
+      "返回地图",
+      "离开地图"
+     ],
+     "frame": 9486
+    },
+    "screenHidden": true,
+    "stageClass": "",
+    "frame": 9486,
+    "playing": false,
+    "btnStatsHidden": false
+   },
+   "spaceAfterClose": {
+    "home": {
+     "frame": 0,
+     "playing": false
+    },
+    "beforeSpace": 0,
+    "started": {
+     "playing": true,
+     "speed": 1,
+     "frame": 8
+    },
+    "rate": {
+     "df": 26,
+     "dtMs": 1359.6,
+     "advanceMs": 1304,
+     "eff": 0.959
+    },
+    "paused": {
+     "playing": false,
+     "frame": 38
+    }
+   },
+   "clickPlay": {
+    "started": {
+     "playing": true,
+     "speed": 1,
+     "frame": 44
+    },
+    "rate": {
+     "df": 24,
+     "eff": 1.01,
+     "dtMs": 1188.6,
+     "advanceMs": 1200
+    },
+    "paused": false
+   },
+   "endAgain": {
+    "frame": 9486,
+    "endOpen": true,
+    "drawn": true
+   },
+   "afterEsc": {
+    "open": false,
+    "hidden": true,
+    "stageEndOpen": false,
+    "frame": 9486
+   },
+   "autoTrigger": {
+    "reached": true,
+    "beforePlay": {
+     "endState": {
+      "open": false,
+      "hover": null,
+      "note": "",
+      "drawn": true,
+      "drawMs": 0.5,
+      "title": "游戏回放已完成。",
+      "buttons": [
+       "返回地图",
+       "离开地图"
+      ],
+      "frame": 9485
+     },
+     "frame": 9485,
+     "playing": false
+    },
+    "final": {
+     "endState": {
+      "open": true,
+      "hover": null,
+      "note": "",
+      "drawn": true,
+      "drawMs": 0.2,
+      "title": "游戏回放已完成。",
+      "buttons": [
+       "返回地图",
+       "离开地图"
+      ],
+      "frame": 9486
+     },
+     "frame": 9486,
+     "playing": false,
+     "screenHidden": false,
+     "stageClass": "end-open",
+     "inkAlpha": 191
+    },
+    "playSeries": [
+     {
+      "frame": 9484,
+      "playing": true,
+      "open": false,
+      "drawn": true,
+      "drawMs": 0.5,
+      "inkAlpha": 0
+     },
+     {
+      "frame": 9485,
+      "playing": true,
+      "open": false,
+      "drawn": true,
+      "drawMs": 0.5,
+      "inkAlpha": 0
+     },
+     {
+      "frame": 9485,
+      "playing": true,
+      "open": false,
+      "drawn": true,
+      "drawMs": 0.5,
+      "inkAlpha": 0
+     },
+     {
+      "frame": 9485,
+      "playing": true,
+      "open": false,
+      "drawn": true,
+      "drawMs": 0.5,
+      "inkAlpha": 0
+     },
+     {
+      "frame": 9485,
+      "playing": true,
+      "open": false,
+      "drawn": true,
+      "drawMs": 0.5,
+      "inkAlpha": 0
+     },
+     {
+      "frame": 9486,
+      "playing": false,
+      "open": true,
+      "drawn": true,
+      "drawMs": 0.2,
+      "inkAlpha": 191
+     }
+    ]
+   }
+  },
+  "restoreSwitches": {
+   "title": "G. R28-C6 restore switches: ?oldsb=1 ?rtfit=1 ?selcard=1 ?statfit=1 (+combined) and ?mainmenu=1",
+   "pass": true,
+   "checks": {
+    "?oldsb=1: __OLDSB__=true, html.oldsb, #score-panel visible at 1564,685 356×214 with 8 .score-row DOM rows; right canvas region nonEmpty>0 and digest != default": {
+     "ok": true,
+     "detail": {
+      "dom": {
+       "oldsb": true,
+       "statfit": false,
+       "cls": "oldsb",
+       "hidden": false,
+       "display": "block",
+       "rect": {
+        "x": 1564,
+        "y": 685,
+        "w": 356,
+        "h": 214
+       },
+       "rows": 8,
+       "scoreRowCls": 8,
+       "firstRow": {
+        "text": "3拉登甲亮: 12260/11620",
+        "rect": {
+         "x": 1572,
+         "y": 695,
+         "w": 340,
+         "h": 19
+        },
+        "display": "flex"
+       },
+       "ageBar": false,
+       "mmBtn": 4
+      },
+      "right": {
+       "digest": "0e4219a6d1427d84",
+       "nonEmptyPx": 21600,
+       "w": 360,
+       "h": 230,
+       "canvas": "hudtext",
+       "cw": 1920,
+       "ch": 1080,
+       "ox": 1560,
+       "oy": 680
+      },
+      "defaultRight": {
+       "digest": "64892885ffaddc13",
+       "nonEmptyPx": 0,
+       "w": 360,
+       "h": 230,
+       "canvas": "hudtext",
+       "cw": 1920,
+       "ch": 1080,
+       "ox": 1560,
+       "oy": 680
+      },
+      "gateEq": false
+     }
+    },
+    "?oldsb=1 does NOT bring back the removed AgeBar DOM (#age-bar absent)": {
+     "ok": true,
+     "detail": {
+      "ageBar": false
+     }
+    },
+    "?rtfit=1: record-table canvas digest != default (rtfit=426c206e56900ed8 vs fbaf1b65f1fdb913, nonEmpty=6219), row DOM pitch/offset changes to 58.2/16.57 (old fitted geometry); flags false": {
+     "ok": true,
+     "detail": {
+      "rt": {
+       "digest": "426c206e56900ed8",
+       "nonEmptyPx": 6219,
+       "w": 684,
+       "h": 206,
+       "canvas": "hudtext",
+       "cw": 1920,
+       "ch": 1080,
+       "ox": 258,
+       "oy": 873
+      },
+      "defaultRt": {
+       "digest": "fbaf1b65f1fdb913",
+       "nonEmptyPx": 5027,
+       "w": 684,
+       "h": 206,
+       "canvas": "hudtext",
+       "cw": 1920,
+       "ch": 1080,
+       "ox": 258,
+       "oy": 873
+      },
+      "rows": [
+       {
+        "top": "58.2px",
+        "topPx": 58.2,
+        "h": 15
+       },
+       {
+        "top": "74.77px",
+        "topPx": 74.77,
+        "h": 15
+       },
+       {
+        "top": "91.34px",
+        "topPx": 91.34,
+        "h": 15
+       }
+      ],
+      "gateEq": true
+     }
+    },
+    "?selcard=1: selecting 2751 at f5940 draws the old fitted selection card (digest fb4061fdf06e9ec7, nonEmpty=8408 vs default empty); research card pixels: 5 stat icon+text rows, title/hp ink, no track/portrait/queue": {
+     "ok": true,
+     "detail": {
+      "sel": {
+       "digest": "fb4061fdf06e9ec7",
+       "nonEmptyPx": 8408,
+       "w": 680,
+       "h": 172,
+       "canvas": "hudtext",
+       "cw": 1920,
+       "ch": 1080,
+       "ox": 265,
+       "oy": 905
+      },
+      "defaultSel": {
+       "digest": "11a36b453fe49593",
+       "nonEmptyPx": 0,
+       "w": 680,
+       "h": 172,
+       "canvas": "hudtext",
+       "cw": 1920,
+       "ch": 1080,
+       "ox": 265,
+       "oy": 905
+      },
+      "rows": [
+       {
+        "icon": 263,
+        "text": 200
+       },
+       {
+        "icon": 245,
+        "text": 132
+       },
+       {
+        "icon": 76,
+        "text": 212
+       },
+       {
+        "icon": 199,
+        "text": 58
+       },
+       {
+        "icon": 155,
+        "text": 53
+       }
+      ],
+      "titleInk": 445,
+      "hpInk": 1026,
+      "portrait": {
+       "notBg": 0,
+       "opaque": 0
+      },
+      "track": {
+       "dark": 0,
+       "other": 0,
+       "red": 0,
+       "redRun": 0,
+       "firstTrackEq": false
+      },
+      "q0": {
+       "i": 0,
+       "cx": 723,
+       "cy": 958,
+       "edge": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "inner": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "iconPx": 0
+      },
+      "gateEq": true
+     }
+    },
+    "?statfit=1: __STATFIT__=true, stats canvas digest differs from default (0fe97aee1f71902c vs 56aa1f2f63df5b19), tab1 open+loaded": {
+     "ok": true,
+     "detail": {
+      "stats": {
+       "digest": "0fe97aee1f71902c",
+       "nonEmptyPx": 2073600,
+       "w": 1920,
+       "h": 1080,
+       "canvas": "statscanvas",
+       "cw": 1920,
+       "ch": 1080,
+       "ox": 0,
+       "oy": 0
+      },
+      "defaultStats": {
+       "digest": "56aa1f2f63df5b19",
+       "nonEmptyPx": 2073600,
+       "w": 1920,
+       "h": 1080,
+       "canvas": "statscanvas",
+       "cw": 1920,
+       "ch": 1080,
+       "ox": 0,
+       "oy": 0
+      },
+      "state": {
+       "open": true,
+       "tab": 1,
+       "loaded": true,
+       "error": null,
+       "drawMs": 59.4
+      },
+      "gateEq": false
+     }
+    },
+    "combined ?oldsb=1&rtfit=1&selcard=1&statfit=1: flags + score panel rows; right/rt/sel/stats digests recorded; all four differ from default (restore group composes)": {
+     "ok": true,
+     "detail": {
+      "right": {
+       "digest": "7a2fba7d84203d57",
+       "nonEmptyPx": 21600,
+       "w": 360,
+       "h": 230,
+       "canvas": "hudtext",
+       "cw": 1920,
+       "ch": 1080,
+       "ox": 1560,
+       "oy": 680
+      },
+      "rt": {
+       "digest": "426c206e56900ed8",
+       "nonEmptyPx": 6219,
+       "w": 684,
+       "h": 206,
+       "canvas": "hudtext",
+       "cw": 1920,
+       "ch": 1080,
+       "ox": 258,
+       "oy": 873
+      },
+      "sel": {
+       "digest": "d5ee78470da7fc39",
+       "nonEmptyPx": 8408,
+       "w": 680,
+       "h": 172,
+       "canvas": "hudtext",
+       "cw": 1920,
+       "ch": 1080,
+       "ox": 265,
+       "oy": 905
+      },
+      "stats": {
+       "digest": "0fe97aee1f71902c",
+       "nonEmptyPx": 2073600,
+       "w": 1920,
+       "h": 1080,
+       "canvas": "statscanvas",
+       "cw": 1920,
+       "ch": 1080,
+       "ox": 0,
+       "oy": 0
+      }
+     }
+    }
+   },
+   "detail": {
+    "oldsb": {
+     "dom": {
+      "oldsb": true,
+      "statfit": false,
+      "cls": "oldsb",
+      "hidden": false,
+      "display": "block",
+      "rect": {
+       "x": 1564,
+       "y": 685,
+       "w": 356,
+       "h": 214
+      },
+      "rows": 8,
+      "scoreRowCls": 8,
+      "firstRow": {
+       "text": "3拉登甲亮: 12260/11620",
+       "rect": {
+        "x": 1572,
+        "y": 695,
+        "w": 340,
+        "h": 19
+       },
+       "display": "flex"
+      },
+      "ageBar": false,
+      "mmBtn": 4
+     },
+     "right": {
+      "digest": "0e4219a6d1427d84",
+      "nonEmptyPx": 21600,
+      "w": 360,
+      "h": 230,
+      "canvas": "hudtext",
+      "cw": 1920,
+      "ch": 1080,
+      "ox": 1560,
+      "oy": 680
+     },
+     "rt": {
+      "digest": "fbaf1b65f1fdb913",
+      "nonEmptyPx": 5027,
+      "w": 684,
+      "h": 206,
+      "canvas": "hudtext",
+      "cw": 1920,
+      "ch": 1080,
+      "ox": 258,
+      "oy": 873
+     }
+    },
+    "rtfit": {
+     "dom": {
+      "oldsb": false,
+      "statfit": false,
+      "cls": "",
+      "rows": [
+       {
+        "top": "58.2px",
+        "topPx": 58.2,
+        "h": 15
+       },
+       {
+        "top": "74.77px",
+        "topPx": 74.77,
+        "h": 15
+       },
+       {
+        "top": "91.34px",
+        "topPx": 91.34,
+        "h": 15
+       },
+       {
+        "top": "107.91px",
+        "topPx": 107.91,
+        "h": 15
+       },
+       {
+        "top": "124.48px",
+        "topPx": 124.48,
+        "h": 15
+       },
+       {
+        "top": "141.05px",
+        "topPx": 141.05,
+        "h": 15
+       },
+       {
+        "top": "157.62px",
+        "topPx": 157.62,
+        "h": 15
+       },
+       {
+        "top": "174.19px",
+        "topPx": 174.19,
+        "h": 15
+       }
+      ]
+     },
+     "rt": {
+      "digest": "426c206e56900ed8",
+      "nonEmptyPx": 6219,
+      "w": 684,
+      "h": 206,
+      "canvas": "hudtext",
+      "cw": 1920,
+      "ch": 1080,
+      "ox": 258,
+      "oy": 873
+     },
+     "right": {
+      "digest": "64892885ffaddc13",
+      "nonEmptyPx": 0,
+      "w": 360,
+      "h": 230,
+      "canvas": "hudtext",
+      "cw": 1920,
+      "ch": 1080,
+      "ox": 1560,
+      "oy": 680
+     }
+    },
+    "selcard": {
+     "dom": {
+      "oldsb": false,
+      "statfit": false,
+      "selectedId": 2751,
+      "selectionHidden": true,
+      "recordHidden": true,
+      "cls": ""
+     },
+     "sel": {
+      "digest": "fb4061fdf06e9ec7",
+      "nonEmptyPx": 8408,
+      "w": 680,
+      "h": 172,
+      "canvas": "hudtext",
+      "cw": 1920,
+      "ch": 1080,
+      "ox": 265,
+      "oy": 905
+     },
+     "card": {
+      "cardRegion": {
+       "digest": "a175a09a",
+       "nonEmptyPx": 8323,
+       "totalPx": 83700
+      },
+      "titleInk": 445,
+      "hpInk": 1026,
+      "rows": [
+       {
+        "icon": 263,
+        "text": 200
+       },
+       {
+        "icon": 245,
+        "text": 132
+       },
+       {
+        "icon": 76,
+        "text": 212
+       },
+       {
+        "icon": 199,
+        "text": 58
+       },
+       {
+        "icon": 155,
+        "text": 53
+       }
+      ],
+      "portrait": {
+       "frameTL": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "frameBL": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "frameTR": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "frameBR": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "inner": {
+        "notBg": 0,
+        "opaque": 0
+       },
+       "innerOpaque": 0
+      },
+      "track": {
+       "dark": 0,
+       "other": 0,
+       "red": 0,
+       "redRun": 0,
+       "firstTrackEq": false
+      },
+      "cells": [
+       {
+        "i": 0,
+        "edge": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "iconPx": 0
+       },
+       {
+        "i": 1,
+        "edge": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "iconPx": 0
+       },
+       {
+        "i": 2,
+        "edge": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "iconPx": 0
+       },
+       {
+        "i": 3,
+        "edge": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "iconPx": 0
+       },
+       {
+        "i": 4,
+        "edge": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "iconPx": 0
+       },
+       {
+        "i": 5,
+        "edge": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "iconPx": 0
+       },
+       {
+        "i": 6,
+        "edge": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "iconPx": 0
+       },
+       {
+        "i": 7,
+        "edge": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "iconPx": 0
+       },
+       {
+        "i": 8,
+        "edge": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "iconPx": 0
+       },
+       {
+        "i": 9,
+        "edge": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "iconPx": 0
+       },
+       {
+        "i": 10,
+        "edge": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "iconPx": 0
+       },
+       {
+        "i": 11,
+        "edge": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "iconPx": 0
+       },
+       {
+        "i": 12,
+        "edge": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "iconPx": 0
+       },
+       {
+        "i": 13,
+        "edge": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "iconPx": 0
+       },
+       {
+        "i": 14,
+        "edge": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "iconPx": 0
+       }
+      ]
+     }
+    },
+    "statfit": {
+     "dom": {
+      "oldsb": false,
+      "statfit": true,
+      "cls": ""
+     },
+     "stats": {
+      "digest": "0fe97aee1f71902c",
+      "nonEmptyPx": 2073600,
+      "w": 1920,
+      "h": 1080,
+      "canvas": "statscanvas",
+      "cw": 1920,
+      "ch": 1080,
+      "ox": 0,
+      "oy": 0
+     },
+     "statsState": {
+      "open": true,
+      "tab": 1,
+      "loaded": true,
+      "error": null,
+      "drawMs": 59.4
+     }
+    },
+    "combined": {
+     "dom": {
+      "oldsb": true,
+      "statfit": true,
+      "cls": "oldsb",
+      "scoreHidden": false,
+      "scoreRows": 8
+     },
+     "right": {
+      "digest": "7a2fba7d84203d57",
+      "nonEmptyPx": 21600,
+      "w": 360,
+      "h": 230,
+      "canvas": "hudtext",
+      "cw": 1920,
+      "ch": 1080,
+      "ox": 1560,
+      "oy": 680
+     },
+     "rt": {
+      "digest": "426c206e56900ed8",
+      "nonEmptyPx": 6219,
+      "w": 684,
+      "h": 206,
+      "canvas": "hudtext",
+      "cw": 1920,
+      "ch": 1080,
+      "ox": 258,
+      "oy": 873
+     },
+     "sel": {
+      "digest": "d5ee78470da7fc39",
+      "nonEmptyPx": 8408,
+      "w": 680,
+      "h": 172,
+      "canvas": "hudtext",
+      "cw": 1920,
+      "ch": 1080,
+      "ox": 265,
+      "oy": 905
+     },
+     "stats": {
+      "digest": "0fe97aee1f71902c",
+      "nonEmptyPx": 2073600,
+      "w": 1920,
+      "h": 1080,
+      "canvas": "statscanvas",
+      "cw": 1920,
+      "ch": 1080,
+      "ox": 0,
+      "oy": 0
+     }
+    }
+   },
+   "w5GateMatches": {
+    "oldsbRightEqGate": false,
+    "rtfitRtEqGate": true,
+    "selcardSelEqGate": true,
+    "statfitStatsEqGate": false,
+    "combined": {
+     "right": false,
+     "rt": true,
+     "sel": true,
+     "stats": false
+    }
+   }
+  },
+  "mainmenuOptIn": {
+   "title": "G2. ?mainmenu=1 opt-in (lazy load, Esc open/close, mouse icon/cancel/close, default off proven in A)",
+   "pass": true,
+   "checks": {
+    "?mainmenu=1 boot: enabled=true, open=false, visible=false, hidden=true, loaded=false (lazy), icon armed (pointer-events auto, cursor pointer, title 主菜单（Esc）), zero /mainmenu/* material requests before first open (only the two R31 options scripts)": {
+     "ok": true,
+     "detail": {
+      "mm": {
+       "enabled": true,
+       "open": false,
+       "visible": false,
+       "hidden": true,
+       "loaded": false,
+       "fonts": true,
+       "iconPE": "auto",
+       "iconCursor": "pointer",
+       "iconTitle": "主菜单（Esc）",
+       "items": 7,
+       "labels": [
+        "退出当前游戏",
+        "统计",
+        "加载游戏",
+        "使用 CA 旁观",
+        "选项",
+        "重新开始",
+        "取消"
+       ],
+       "frame": 0
+      },
+      "mmReqBefore": 2,
+      "mmAssets": [],
+      "urls": [
+       "/mainmenu/options/options.js",
+       "/mainmenu/options/options-data.js"
+      ]
+     }
+    },
+    "REAL Esc opens mainmenu: open=true, visible=true, loaded=true, 7 items 退出当前游戏|统计|加载游戏|使用 CA 旁观|选项|重新开始|取消, 7 .mm-item hit buttons; /mainmenu/* 9 PNG all 200 after first open": {
+     "ok": true,
+     "detail": {
+      "open": true,
+      "loaded": true,
+      "labels": [
+       "退出当前游戏",
+       "统计",
+       "加载游戏",
+       "使用 CA 旁观",
+       "选项",
+       "重新开始",
+       "取消"
+      ],
+      "domItems": 7,
+      "mmReqs": 11,
+      "bad": []
+     }
+    },
+    "REAL mouse click on 取消 item closes mainmenu (open=false, visible=false, hidden=true)": {
+     "ok": true,
+     "detail": {
+      "open": false,
+      "visible": false,
+      "hidden": true
+     }
+    },
+    "REAL mouse click #menu-open opens mainmenu; REAL click #mm-close closes it": {
+     "ok": true,
+     "detail": {
+      "iconOpen": {
+       "open": true,
+       "visible": true,
+       "loaded": true
+      },
+      "afterClose": {
+       "open": false,
+       "visible": false,
+       "hidden": true
+      }
+     }
+    }
+   },
+   "boot": {
+    "enabled": true,
+    "open": false,
+    "visible": false,
+    "hidden": true,
+    "loaded": false,
+    "fonts": true,
+    "iconPE": "auto",
+    "iconCursor": "pointer",
+    "iconTitle": "主菜单（Esc）",
+    "items": 7,
+    "labels": [
+     "退出当前游戏",
+     "统计",
+     "加载游戏",
+     "使用 CA 旁观",
+     "选项",
+     "重新开始",
+     "取消"
+    ],
+    "frame": 0
+   },
+   "afterEscOpen": {
+    "state": {
+     "open": true,
+     "enabled": true,
+     "visible": true,
+     "focus": 0,
+     "hover": -1,
+     "active": -1,
+     "prevPlaying": false,
+     "loaded": true,
+     "fonts": true,
+     "fontReady": true,
+     "drawMs": 2.2,
+     "note": "",
+     "items": [
+      {
+       "act": "exit",
+       "label": "退出当前游戏",
+       "help": "点击退出当前的游戏。",
+       "visible": true
+      },
+      {
+       "act": "stats",
+       "label": "统计",
+       "help": "点击查看本局游戏的统计。",
+       "visible": true
+      },
+      {
+       "act": "load",
+       "label": "加载游戏",
+       "help": "点击加载另一局游戏。",
+       "visible": true
+      },
+      {
+       "act": "ca",
+       "label": "使用 CA 旁观",
+       "help": "使用 CA 旁观",
+       "visible": true
+      },
+      {
+       "act": "options",
+       "label": "选项",
+       "help": "点击打开选项菜单。",
+       "visible": true
+      },
+      {
+       "act": "restart",
+       "label": "重新开始",
+       "help": "点击重新开始当前的游戏。",
+       "visible": true
+      },
+      {
+       "act": "cancel",
+       "label": "取消",
+       "help": "点击关闭此弹出窗口。",
+       "visible": true
+      }
+     ],
+     "rects": [
+      {
+       "x": 835.7,
+       "y": 414.8,
+       "w": 248.9,
+       "h": 35.4
+      },
+      {
+       "x": 835.7,
+       "y": 457.23,
+       "w": 248.9,
+       "h": 35.4
+      },
+      {
+       "x": 835.7,
+       "y": 499.66,
+       "w": 248.9,
+       "h": 35.4
+      },
+      {
+       "x": 835.7,
+       "y": 542.09,
+       "w": 248.9,
+       "h": 35.4
+      },
+      {
+       "x": 835.7,
+       "y": 584.52,
+       "w": 248.9,
+       "h": 35.4
+      },
+      {
+       "x": 835.7,
+       "y": 626.95,
+       "w": 248.9,
+       "h": 35.4
+      },
+      {
+       "x": 835.7,
+       "y": 669.38,
+       "w": 248.9,
+       "h": 35.4
+      }
+     ],
+     "closeRect": [
+      1127,
+      370,
+      29,
+      28
+     ],
+     "panel": [
+      723.3,
+      340,
+      472.1,
+      399
+     ]
+    },
+    "dom": {
+     "hidden": false,
+     "display": "block",
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "items": [
+      {
+       "act": "exit",
+       "label": "退出当前游戏（点击退出当前的游戏。）",
+       "rect": {
+        "x": 836,
+        "y": 415,
+        "w": 249,
+        "h": 35
+       }
+      },
+      {
+       "act": "stats",
+       "label": "统计（点击查看本局游戏的统计。）",
+       "rect": {
+        "x": 836,
+        "y": 457,
+        "w": 249,
+        "h": 35
+       }
+      },
+      {
+       "act": "load",
+       "label": "加载游戏（点击加载另一局游戏。）",
+       "rect": {
+        "x": 836,
+        "y": 500,
+        "w": 249,
+        "h": 35
+       }
+      },
+      {
+       "act": "ca",
+       "label": "使用 CA 旁观（使用 CA 旁观）",
+       "rect": {
+        "x": 836,
+        "y": 542,
+        "w": 249,
+        "h": 35
+       }
+      },
+      {
+       "act": "options",
+       "label": "选项（点击打开选项菜单。）",
+       "rect": {
+        "x": 836,
+        "y": 585,
+        "w": 249,
+        "h": 35
+       }
+      },
+      {
+       "act": "restart",
+       "label": "重新开始（点击重新开始当前的游戏。）",
+       "rect": {
+        "x": 836,
+        "y": 627,
+        "w": 249,
+        "h": 35
+       }
+      },
+      {
+       "act": "cancel",
+       "label": "取消（点击关闭此弹出窗口。）",
+       "rect": {
+        "x": 836,
+        "y": 669,
+        "w": 249,
+        "h": 35
+       }
+      }
+     ],
+     "note": true
+    },
+    "mmReqs": [
+     {
+      "url": "/mainmenu/options/options.js",
+      "status": 200
+     },
+     {
+      "url": "/mainmenu/options/options-data.js",
+      "status": 200
+     },
+     {
+      "url": "/mainmenu/header_ornaments.png",
+      "status": 200
+     },
+     {
+      "url": "/mainmenu/close_normal.png",
+      "status": 200
+     },
+     {
+      "url": "/mainmenu/popup_bg.png",
+      "status": 200
+     },
+     {
+      "url": "/mainmenu/close_hover.png",
+      "status": 200
+     },
+     {
+      "url": "/mainmenu/close_active.png",
+      "status": 200
+     },
+     {
+      "url": "/mainmenu/button_normal.png",
+      "status": 200
+     },
+     {
+      "url": "/mainmenu/button_hover.png",
+      "status": 200
+     },
+     {
+      "url": "/mainmenu/button_active.png",
+      "status": 200
+     },
+     {
+      "url": "/mainmenu/caicon.png",
+      "status": 200
+     }
+    ]
+   },
+   "afterCancel": {
+    "open": false,
+    "visible": false,
+    "hidden": true
+   },
+   "iconOpen": {
+    "open": true,
+    "visible": true,
+    "loaded": true
+   },
+   "afterCloseBtn": {
+    "open": false,
+    "visible": false,
+    "hidden": true
+   }
+  },
+  "nativeOptIn": {
+   "title": "H. ?minimap=native opt-in contrast against the R32 legacy default",
+   "pass": true,
+   "checks": {
+    "?minimap=native opt-in: getMinimapState.mode=native, canvas 348x189, data-mm-native=1, diamond clip fringe<=1.5px, transparent ratio 0.40–0.56, CSS border none + transparent bg, full-screen rect 348x189 at 1555.5,889.5; differs from legacy default (348x188, opaque)": {
+     "ok": true,
+     "detail": {
+      "canvas": {
+       "w": 348,
+       "h": 189
+      },
+      "errs": [],
+      "transparent": 33773,
+      "mode": "native",
+      "rect": {
+       "x": 1555.5,
+       "y": 889.5,
+       "w": 348,
+       "h": 189
+      }
+     }
+    },
+    "native opt-in viewport box (diamond projection) matches the native expected box within 2.5px on all 4 sides": {
+     "ok": true,
+     "detail": {
+      "bbox": {
+       "minX": 141,
+       "maxX": 204,
+       "minY": 68,
+       "maxY": 106,
+       "w": 64,
+       "h": 39
+      },
+      "expected": {
+       "left": 141.46,
+       "top": 68.42,
+       "right": 204.46,
+       "bottom": 106.42,
+       "w": 63,
+       "h": 38
+      },
+      "brightCount": 202,
+      "errs": []
+     }
+    },
+    "R32 default (no query) is legacy: proven in D sample (canvas 348x188, transparent=0, no data-mm-native); native requires explicit ?minimap=native": {
+     "ok": true,
+     "detail": {
+      "defaultHeights": [
+       188,
+       188,
+       188,
+       188
+      ],
+      "native": {
+       "w": 348,
+       "h": 189
+      }
+     }
+    }
+   },
+   "snapshot": {
+    "frame": 5745,
+    "playing": false,
+    "cam": {
+     "u": 117.510876,
+     "v": -4.98382,
+     "s": 1
+    },
+    "camState": {
+     "enabled": true,
+     "manual": false,
+     "zoom": 1,
+     "query": null,
+     "hasTrack": true,
+     "frames": 9487,
+     "frame": 5745,
+     "cam": {
+      "u": 117.510876,
+      "v": -4.98382,
+      "s": 1
+     },
+     "track": {
+      "u": 117.510876,
+      "v": -4.98382
+     }
+    },
+    "minimapMode": {
+     "query": "?minimap=native",
+     "native": "1"
+    },
+    "canvas": {
+     "w": 348,
+     "h": 189
+    },
+    "css": {
+     "rect": {
+      "x": 1555.5,
+      "y": 889.5,
+      "w": 348,
+      "h": 189
+     },
+     "border": "0px none rgb(240, 226, 184)",
+     "background": "rgba(0, 0, 0, 0)",
+     "left": "1555.5px",
+     "top": "889.5px",
+     "width": "348px",
+     "height": "189px"
+    },
+    "pixel": {
+     "transparent": 33773,
+     "opaque": 31999,
+     "legacyLight": 1349,
+     "corners": {
+      "tl": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "tr": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "bl": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "br": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "cornerAlpha": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "center": [
+      0,
+      255,
+      0,
+      255
+     ],
+     "edgeOutPoints": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "viewport": {
+     "brightCount": 202,
+     "warmCount": 202,
+     "strictBbox": {
+      "minX": 141,
+      "maxX": 204,
+      "minY": 68,
+      "maxY": 106,
+      "w": 64,
+      "h": 39
+     },
+     "bbox": {
+      "minX": 141,
+      "maxX": 204,
+      "minY": 68,
+      "maxY": 106,
+      "w": 64,
+      "h": 39
+     },
+     "expected": {
+      "left": 141.46,
+      "top": 68.42,
+      "right": 204.46,
+      "bottom": 106.42,
+      "w": 63,
+      "h": 38
+     }
+    },
+    "diamond": {
+     "pts": [
+      [
+       174,
+       1.94
+      ],
+      [
+       344.75,
+       94.26
+      ],
+      [
+       174,
+       186.56
+      ],
+      [
+       3.2,
+       94.25
+      ]
+     ],
+     "opaqueOutside": 144,
+     "outsideBeyond15": 0,
+     "maxOutsideDist": 0.62,
+     "fringeHist": {
+      "0.25": 48,
+      "0.5": 55,
+      "0.75": 41
+     }
+    },
+    "expectedInsideDiamond": true
+   },
+   "state": {
+    "mode": "native",
+    "currentFrame": 5745,
+    "currentCached": false,
+    "mmFog": false
+   },
+   "dom": {
+    "attr": "1",
+    "styleAttr": "left: 1555.5px; top: 889.5px; width: 348px; height: 189px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; background: none;",
+    "left": "1555.5px",
+    "top": "889.5px",
+    "width": "348px",
+    "height": "189px",
+    "borderStyle": "none",
+    "borderWidth": "0px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "rect": {
+     "x": 1555.5,
+     "y": 889.5,
+     "w": 348,
+     "h": 189
+    }
+   },
+   "judgement": {
+    "ok": true,
+    "errs": [],
+    "transparentRatio": 0.513
+   },
+   "legacyChecks": {
+    "query": true,
+    "apiModeNative": true,
+    "nativeCanvas348x189": true,
+    "nativeAttr": true,
+    "nativeClip": true,
+    "differsFromLegacyDefault": true,
+    "nativeInlineStyle": true,
+    "nativeComputedBorderNoneBackgroundTransparent": true,
+    "cssRect348x189": true
+   }
+  },
+  "optionsOverlay": {
+   "title": "J. R31 options overlay: open from mainmenu 选项, 5 canvas tabs, real mouse + keyboard, modal blocking, Esc/确认/取消 close",
+   "pass": false,
+   "checks": {}
+  }
+ },
+ "errors": [],
+ "app": {
+  "servedSha256": "37ddf06e78a55bcd4127ffabf5686ea6a97292ab509c2bf3ab574fbd498207ff",
+  "servedBytes": 338756,
+  "expected": "37ddf06e78a55bcd4127ffabf5686ea6a97292ab509c2bf3ab574fbd498207ff",
+  "matches": true
+ },
+ "env": {
+  "node": "v26.13.1",
+  "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "origin": "http://127.0.0.1:59626",
+  "proxyEnvKeys": [
+   "NO_PROXY",
+   "no_proxy"
+  ],
+  "platform": "darwin",
+  "host": null
+ },
+ "snapshotHashes": {
+  "app.js": {
+   "sha256": "37ddf06e78a55bcd4127ffabf5686ea6a97292ab509c2bf3ab574fbd498207ff",
+   "bytes": 338756
+  },
+  "app.css": {
+   "sha256": "b8bd6c995be2a8c6b287b0fa74cb47b3efd59b5962606f5d360569c84baab5be",
+   "bytes": 26779
+  },
+  "index.html": {
+   "sha256": "e7cfd1106bca0f61535f138e05e7d7c803c71d6d874d8ee3c1c5516ca7c959f9",
+   "bytes": 19072
+  },
+  "ui-fonts.js": {
+   "sha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+   "bytes": 14378
+  }
+ },
+ "publicHashes": {
+  "app.js": {
+   "sha256": "37ddf06e78a55bcd4127ffabf5686ea6a97292ab509c2bf3ab574fbd498207ff",
+   "bytes": 338756
+  },
+  "app.css": {
+   "sha256": "b8bd6c995be2a8c6b287b0fa74cb47b3efd59b5962606f5d360569c84baab5be",
+   "bytes": 26779
+  },
+  "index.html": {
+   "sha256": "e7cfd1106bca0f61535f138e05e7d7c803c71d6d874d8ee3c1c5516ca7c959f9",
+   "bytes": 19072
+  },
+  "ui-fonts.js": {
+   "sha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+   "bytes": 14378
+  }
+ },
+ "sourceFacts": {
+  "mmBtnHandlerRefs": 0,
+  "mmBtnHandlers": 0,
+  "minimapImgAssetsInApp": 9,
+  "minimapJsonButtonsInIndex": 4,
+  "indexComment": "minimap buttons: CentreCentre (185,129)/(776,129)/(776,318)/(185,318) 69x69 -> 34.5x34.5 at 1080p.\n       ButtonFilter and ButtonColor BOTH use MinimapFilterEconomy* in mappanel.json. Decorative (no handler in this prototype)",
+  "miniBtnCssPointerEvents": ".mini-btn { position: absolute; z-index: 3; pointer-events: none; }",
+  "selCardDefaultOff": true,
+  "mmEnabledOnlyWithQuery": true,
+  "defaultDrawSelectionCardReturnsEarly": true
+ },
+ "health": {
+  "status": 200,
+  "service": "aoe-game-ui"
+ },
+ "chrome": {
+  "pid": 53375,
+  "headlessNew": true,
+  "args": [
+   "--headless=new",
+   "--no-proxy-server",
+   "--disable-renderer-backgrounding",
+   "--disable-backgrounding-occluded-windows",
+   "--disable-background-timer-throttling",
+   "--disable-gpu",
+   "--hide-scrollbars",
+   "--mute-audio",
+   "--autoplay-policy=no-user-gesture-required",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--disable-sync",
+   "--password-store=basic",
+   "--use-mock-keychain",
+   "--window-size=1920,1080",
+   "--force-device-scale-factor=1",
+   "--remote-debugging-port=0",
+   "about:blank"
+  ]
+ },
+ "phaseLog": [
+  {
+   "label": "A-default-boot",
+   "url": "/",
+   "at": "2026-12-26T18:31:22.500Z"
+  },
+  {
+   "label": "F-end-boot",
+   "url": "/",
+   "at": "2026-12-26T18:31:56.650Z"
+  },
+  {
+   "label": "G-oldsb",
+   "url": "/?oldsb=1",
+   "at": "2026-12-26T18:32:11.956Z"
+  },
+  {
+   "label": "G-rtfit",
+   "url": "/?rtfit=1",
+   "at": "2026-12-26T18:32:16.084Z"
+  },
+  {
+   "label": "G-selcard",
+   "url": "/?selcard=1",
+   "at": "2026-12-26T18:32:19.910Z"
+  },
+  {
+   "label": "G-statfit",
+   "url": "/?statfit=1",
+   "at": "2026-12-26T18:32:24.206Z"
+  },
+  {
+   "label": "G-combined",
+   "url": "/?oldsb=1&rtfit=1&selcard=1&statfit=1",
+   "at": "2026-12-26T18:32:28.313Z"
+  },
+  {
+   "label": "G2-mainmenu",
+   "url": "/?mainmenu=1",
+   "at": "2026-12-26T18:32:33.911Z"
+  },
+  {
+   "label": "H-native",
+   "url": "/?minimap=native",
+   "at": "2026-12-26T18:32:40.482Z"
+  },
+  {
+   "label": "J-boot",
+   "url": "/",
+   "at": "2026-12-26T18:32:44.972Z"
+  }
+ ],
+ "rafTrace": {
+  "afterA": {
+   "rendersBefore": 5,
+   "rendersAfter": 5,
+   "rafFired": true,
+   "vis": "visible",
+   "focus": true,
+   "frame": 0,
+   "playing": false
+  },
+  "afterB": {
+   "rendersBefore": 70,
+   "rendersAfter": 70,
+   "rafFired": true,
+   "vis": "visible",
+   "focus": true,
+   "frame": 1533,
+   "playing": false
+  },
+  "afterC": {
+   "rendersBefore": 89,
+   "rendersAfter": 89,
+   "rafFired": true,
+   "vis": "visible",
+   "focus": true,
+   "frame": 5745,
+   "playing": false
+  },
+  "beforeDlive": {
+   "rendersBefore": 112,
+   "rendersAfter": 112,
+   "rafFired": true,
+   "vis": "visible",
+   "focus": true,
+   "frame": 5745,
+   "playing": false
+  }
+ },
+ "updatedAt": "2026-12-26T18:32:48.132Z",
+ "fatal": "Error: JS: ReferenceError: Cannot access 's' before initialization\n    at <anonymous>:1:47\n    at <anonymous>:1:281 :: (()=>{const O=window.OptionsScreen; const s=O?s.state():null; const el=document.getElementById('options-screen'); return {hasO:!!O, open:s?s\n    at js (file:///Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r32/c3/probe-r29.mjs:86:33)\n    at async file:///Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r32/c3/probe-r29.mjs:748:19",
+ "finishedAt": "2026-12-26T18:32:48.132Z",
+ "exceptions": [],
+ "consoleErrors": [],
+ "badResponses": [
+  {
+   "phase": "G-oldsb",
+   "url": "/ui-afri/civ/incas.png",
+   "status": 404
+  },
+  {
+   "phase": "G-combined",
+   "url": "/ui-afri/civ/incas.png",
+   "status": 404
+  }
+ ],
+ "loadingFailed": []
+}

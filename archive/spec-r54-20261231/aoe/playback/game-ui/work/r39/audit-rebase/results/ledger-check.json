@@ -1,0 +1,102 @@
+{
+ "generatedBy": "scripts/check_ledger.py",
+ "root": "/Users/yangjunmin/dsh-workspaces/aoe",
+ "hashes": {
+  "public/app.js": {
+   "sha256_16": "0e12652b268ea8ce",
+   "expected16": "b666a33df8fd5a9f",
+   "match": false
+  },
+  "public/colorlight.js": {
+   "sha256_16": "705f9badc3ec00da",
+   "expected16": "705f9badc3ec00da",
+   "match": true
+  },
+  "public/colorpipe.js": {
+   "sha256_16": "8c274650bb384a79",
+   "expected16": "8c274650bb384a79",
+   "match": true
+  },
+  "public/index.html": {
+   "sha256_16": "cda778cb370bbee3",
+   "expected16": "0a7e9ca0a2e86a62",
+   "match": false
+  },
+  "public/app.css": {
+   "sha256_16": "097e7f91480112ed",
+   "expected16": "a9df4e4dffb3324a",
+   "match": false
+  }
+ },
+ "expected": {
+  "public/app.js": "b666a33df8fd5a9f",
+  "public/colorlight.js": "705f9badc3ec00da",
+  "public/colorpipe.js": "8c274650bb384a79",
+  "public/index.html": "0a7e9ca0a2e86a62",
+  "public/app.css": "a9df4e4dffb3324a"
+ },
+ "tracks": {
+  "audio.tsv": {
+   "rows": 72,
+   "badRows": 0,
+   "counts": {
+    "PARTIAL": 43,
+    "ALIGNED": 8,
+    "UNPROVEN": 11,
+    "ABSENT": 10
+   }
+  },
+  "camera-state-controls-engine.tsv": {
+   "rows": 91,
+   "badRows": 0,
+   "counts": {
+    "ALIGNED": 36,
+    "ABSENT": 25,
+    "CONFLICT": 2,
+    "UNPROVEN": 9,
+    "PARTIAL": 16,
+    "OPTIN": 3
+   }
+  },
+  "hud-menus-overlays.tsv": {
+   "rows": 75,
+   "badRows": 0,
+   "counts": {
+    "ALIGNED": 16,
+    "PARTIAL": 32,
+    "ABSENT": 13,
+    "UNPROVEN": 8,
+    "CONFLICT": 6
+   }
+  },
+  "world-color-fog-terrain-sprites-fx.tsv": {
+   "rows": 113,
+   "badRows": 0,
+   "counts": {
+    "CONFLICT": 5,
+    "PARTIAL": 37,
+    "ALIGNED": 15,
+    "UNPROVEN": 12,
+    "ABSENT": 38,
+    "OPTIN": 6
+   }
+  }
+ },
+ "issues": [],
+ "warnings": [
+  "hash drift: public/app.js 0e12652b268ea8ce != b666a33df8fd5a9f",
+  "hash drift: public/index.html cda778cb370bbee3 != 0a7e9ca0a2e86a62",
+  "hash drift: public/app.css 097e7f91480112ed != a9df4e4dffb3324a",
+  "hud-menus-overlays.tsv:62 MEN-20: ref file not found: extract-hud-extra.mjs",
+  "hud-menus-overlays.tsv:63 MEN-22: ref file not found: options.js"
+ ],
+ "totals": {
+  "ABSENT": 86,
+  "ALIGNED": 75,
+  "CONFLICT": 13,
+  "OPTIN": 9,
+  "PARTIAL": 128,
+  "UNPROVEN": 40
+ },
+ "totalRows": 351
+}

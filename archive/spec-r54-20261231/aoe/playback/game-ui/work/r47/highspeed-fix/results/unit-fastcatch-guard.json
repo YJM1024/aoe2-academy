@@ -1,0 +1,259 @@
+{
+ "schema": "aoe-r47-highspeed-fix-unit/1",
+ "at": "2026-12-28T13:57:50.279Z",
+ "app": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r47/highspeed-fix/cand/app.js",
+ "passed": 24,
+ "failed": 0,
+ "results": [
+  {
+   "name": "source has the candidate switch line",
+   "ok": true
+  },
+  {
+   "name": "off, 1x, target differs -> plain (default path)",
+   "ok": true,
+   "detail": {
+    "got": "plain",
+    "want": "plain"
+   }
+  },
+  {
+   "name": "off, 4x -> plain (candidate inert, public behaviour)",
+   "ok": true,
+   "detail": {
+    "got": "plain",
+    "want": "plain"
+   }
+  },
+  {
+   "name": "off, same target -> none",
+   "ok": true,
+   "detail": {
+    "got": "none",
+    "want": "none"
+   }
+  },
+  {
+   "name": "on, 1x -> plain (1x path unchanged)",
+   "ok": true,
+   "detail": {
+    "got": "plain",
+    "want": "plain"
+   }
+  },
+  {
+   "name": "on, 0.5x -> plain",
+   "ok": true,
+   "detail": {
+    "got": "plain",
+    "want": "plain"
+   }
+  },
+  {
+   "name": "on, paused -> plain",
+   "ok": true,
+   "detail": {
+    "got": "plain",
+    "want": "plain"
+   }
+  },
+  {
+   "name": "on, 4x, new target, idle -> request",
+   "ok": true,
+   "detail": {
+    "got": "request",
+    "want": "request"
+   }
+  },
+  {
+   "name": "on, 8x, new target, idle -> request",
+   "ok": true,
+   "detail": {
+    "got": "request",
+    "want": "request"
+   }
+  },
+  {
+   "name": "on, 4x, request in flight -> wait (no duplicate request)",
+   "ok": true,
+   "detail": {
+    "got": "wait",
+    "want": "wait"
+   }
+  },
+  {
+   "name": "on, 8x, request in flight -> wait",
+   "ok": true,
+   "detail": {
+    "got": "wait",
+    "want": "wait"
+   }
+  },
+  {
+   "name": "on, 4x, target already displayed -> none",
+   "ok": true,
+   "detail": {
+    "got": "none",
+    "want": "none"
+   }
+  },
+  {
+   "name": "on, 4x, target already displayed, pending -> none",
+   "ok": true,
+   "detail": {
+    "got": "none",
+    "want": "none"
+   }
+  },
+  {
+   "name": "on, 4x, backward target, idle -> request",
+   "ok": true,
+   "detail": {
+    "got": "request",
+    "want": "request"
+   }
+  },
+  {
+   "name": "old guard: all responses overtaken by later ticks are dropped; only the last one lands",
+   "ok": true,
+   "detail": {
+    "dropped": [
+     1007,
+     1015,
+     1023
+    ],
+    "accepted": [
+     1030
+    ],
+    "st": {
+     "frame": 1030,
+     "dataFrame": 1030
+    }
+   }
+  },
+  {
+   "name": "old guard: under a continuous tick chain every mid-play response is rejected (observed accepted=0)",
+   "ok": true,
+   "detail": {
+    "acc": 0,
+    "st2": {
+     "frame": 1224,
+     "dataFrame": 1000
+    }
+   }
+  },
+  {
+   "name": "candidate: requests only when idle (one in flight)",
+   "ok": true,
+   "detail": {
+    "requests": [
+     1007,
+     1023,
+     1037,
+     1052,
+     1068,
+     1092
+    ]
+   }
+  },
+  {
+   "name": "candidate: every resolved request is committed (no token-guard drop)",
+   "ok": true,
+   "detail": {
+    "applied": [
+     1007,
+     1023,
+     1037,
+     1052,
+     1068,
+     1092
+    ]
+   }
+  },
+  {
+   "name": "candidate: frame === dataFrame after every commit",
+   "ok": true,
+   "detail": {
+    "st": {
+     "frame": 1092,
+     "dataFrame": 1092
+    }
+   }
+  },
+  {
+   "name": "candidate: strictly forward, never redraws an older loaded frame",
+   "ok": true,
+   "detail": {
+    "applied": [
+     1007,
+     1023,
+     1037,
+     1052,
+     1068,
+     1092
+    ]
+   }
+  },
+  {
+   "name": "candidate: intermediate clock targets skipped, next tick displays the newest target",
+   "ok": true,
+   "detail": {
+    "skipped": [
+     1015,
+     1030,
+     1044,
+     1060,
+     1076
+    ],
+    "rendered": [
+     1007,
+     1023,
+     1037,
+     1052,
+     1068,
+     1092
+    ],
+    "clock": [
+     1007,
+     1015,
+     1023,
+     1030,
+     1037,
+     1044,
+     1052,
+     1060,
+     1068,
+     1076
+    ]
+   }
+  },
+  {
+   "name": "candidate: advances while playing (display frame moved > 0)",
+   "ok": true,
+   "detail": {
+    "st": {
+     "frame": 1092,
+     "dataFrame": 1092
+    }
+   }
+  },
+  {
+   "name": "candidate: an outstanding response after pause is rejected",
+   "ok": true,
+   "detail": {
+    "seq": 2,
+    "want": 0
+   }
+  },
+  {
+   "name": "candidate: paused state stays aligned (frame === dataFrame)",
+   "ok": true,
+   "detail": {
+    "st": {
+     "frame": 1060,
+     "dataFrame": 1060
+    }
+   }
+  }
+ ]
+}

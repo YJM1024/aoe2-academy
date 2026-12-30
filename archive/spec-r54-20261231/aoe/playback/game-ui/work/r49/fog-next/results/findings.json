@@ -1,0 +1,21 @@
+{
+  "line": "r49-fog-next",
+  "date": "2026-12-28",
+  "candidate_produced": false,
+  "reason": "visibility texture is 16 bpp (bpp table 0x1046177e8[fmt-1]=16 for format 7); the 4-byte record buffer cannot land as RGBA8; which two of the four record bytes are uploaded and in what R/G order, and the runtime g_FogWeakness (cb0[4].z) value, are not statically decidable. No fitting.",
+  "newly_established_static": [
+    "Upload caller 0x1029618e0 -> 0x103441268(tex,x1=0,x2=0,x3=W,x4=H,x5=[obj+0x308],x6=4): record buffer passed unchanged, no CPU-side repack between 0x10323ab48 and the device upload.",
+    "0x103441268 builds a box {0,0,0,W,H,1} at [sp+8] and calls driver vtable [x0+0x180](driver, tex, mip=0, box*, data=x19, w5=pitch, w6=0).",
+    "0x10296c134 (called by 0x103441268) returns bits-per-pixel = table[format-1] at 0x1046177e8; format 7 -> 16.  So the visibility texture is 16 bits per pixel, not 32.",
+    "pitch w5 = (bpp * [tex+0x60]) >> 3 (= 2*[tex+0x60]); [tex+0x60] is the low word copied from driver GetDesc output at [tex+0xb4] by 0x10343ff6c. The 4-byte record stride (0x10323ab48: x20 += 4) does not equal this 2-byte-per-pixel pitch; which two bytes are consumed is inside the device virtual (not in the Mach-O text).",
+    "Texture creation 0x10295f6a0: name 'Terrain visibility texture', format=7, flags=0x17, W x H; sibling textures 'Terrain lighting texture' (3W x 3H, format 7, flags 0x17) and 'Terrain Water Type texture' (W x H, format 7, flags 0x16).",
+    "Attribute path: TerrainAttributes_ps samples t0 (visibility) R/G -> o0.xy = attr.x, attr.y (curves sat(2*(R-0.5)+0.5), sat(5*(G-0.5)+0.5) with border off); o0.zw = lightmap t1 R/G. CombineTerrainSpriteSMP_ps line 20 samples t1 into r2, uses r2.x as attr.x and r2.w as attr.y (lines 47-53, 546-549); else-branch factor = attr.x * (w + (1-w)*attr.y), w=cb0[4].z=g_FogWeakness.",
+    "Encoder 0x10295f0d8..: code 0 -> (b1,b2)=(0,0); 0xF -> (0xFF,0xFF); other nonzero -> (0x00,0xFF); 0x40 -> (0x70,0x70). Upload overwrites b0 (reflectivity low byte) and b3 (height_mult low byte) from water type record; b1/b2 untouched by upload."
+  ],
+  "algebra_note_unproven": "If texture R<-record byte2 (exploration) and G<-byte1 (visibility), then code 0x80 (b1=0,b2=0xFF) gives attr.x=1, attr.y=0 -> factor = w. Observed ~0.698 would then require runtime w=0.698, contradicting the static-only reset 1.515. With R<-byte1, G<-byte2, 0x80 gives attr.x=0 -> black, also not observed. Neither ordering explains 0.698 with w=1.515; no candidate.",
+  "not_closed": [
+    "channel order record bytes -> texture R/G (device virtual +0x180, format-7 16bpp layout)",
+    "runtime cb0[4].z g_FogWeakness value (only static writer 0x102903750 reset 1.515)",
+    "paused-frame 0.986 semantics"
+  ]
+}

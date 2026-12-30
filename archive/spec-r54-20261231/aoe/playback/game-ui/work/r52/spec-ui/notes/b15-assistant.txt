@@ -1,0 +1,89 @@
+[assistant • bash]
+{"description":"List spec-ui directory state","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui && ls -la && ls scripts evidence 2>/dev/null | head -60 && ls ../ | head"}
+
+[assistant • bash]
+{"description":"Read round plan and sibling progress","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52 && sed -n 1,80p ROUND-PLAN.md; echo ====; ls */*.md */*/*.md 2>/dev/null | head -40"}
+
+[assistant • bash]
+{"description":"Peek sibling spec dirs","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52 && for d in spec-flow spec-fx spec-inventory spec-state; do echo \"== $d\"; ls -la $d | head -20; done; ls .. | grep -i w52 2>/dev/null | head; ls -d */spec-* 2>/dev/null"}
+
+[assistant • bash]
+{"description":"Inspect widgetui data directory","command":"cd \"/Users/yangjunmin/Library/Application Support/Steam/steamapps/common/AoE2DE/AgeOfEmpires2Data\" 2>/dev/null || cd \"/Users/yangjunmin/dsh-workspaces/aoe\"; ls; echo ===; D=\"/Users/yangjunmin/Library/Application Support/Steam/steamapps/common/AoE2DE/AgeOfEmpires2Data\"; ls \"$D\" | head -40; ls \"$D/widgetui\" | head -80; ls \"$D/widgetui\" | wc -l"}
+
+[assistant • bash]
+{"description":"Read helper scripts","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts && cat aoe.py; echo ====; cat dis2.py; echo ====; cat callers.py; echo ===; head -40 scanrefs.py"}
+
+[assistant • bash]
+{"description":"Find prior UI widget research","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work && ls; echo ===; grep -rl \"UserStates\\|0x102a7a038\\|WidgetBase\\|widget base\" --include=*.md . 2>/dev/null | head -20"}
+
+[assistant • bash]
+{"description":"Find widget engine prior research logs","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work && ls r47/hud-next/logs | head -40; echo ==; ls r38/playerlist/logs 2>/dev/null | head -30; echo ==; ls r48/hud-next2 | head"}
+
+[assistant • bash]
+{"description":"Inspect refs index and list data files","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts && python3 - <<'EOF'\nimport pickle\nr=pickle.load(open('refs.pkl','rb'))\nprint(type(r), len(r))\nimport itertools\nfor k,v in itertools.islice(r.items(),5): print(hex(k), v[:3])\nEOF\nD=\"/Users/yangjunmin/Library/Application Support/Steam/steamapps/common/AoE2DE/AgeOfEmpires2Data\"; ls \"$D/widgetui\" | tail -60; ls -la \"$D/widgetui\" | awk '{print $5, $9}' | sort -rn | head -15; ls \"$D/resources\" "}
+
+[assistant • bash]
+{"description":"Survey widgetui JSON structure","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts && python3 - <<'EOF'\nimport json,os,collections,glob\nD=\"/Users/yangjunmin/Library/Application Support/Steam/steamapps/common/AoE2DE/AgeOfEmpires2Data/widgetui\"\n# inspect top-level structure of a small file\nfor f in ['materials.json','UIColors.json','fallback_layout.json']:\n    j=json.load(open(os.path.join(D,f)))\n    print(f, type(j), (list(j.keys())[:20] if isinstance(j,dict) else len(j)))\nj=json.load(open(D+'/commandpanel.json'))\nprint('commandpanel keys', list(j.keys())[:30])\n# find a widget-like nested\ndef walk(o,depth=0,path=''):\n    pass\nprint(json.dumps(j, ensure_ascii=False)[:1500])\nEOF"}
+
+[assistant • bash]
+{"description":"Inventory widget JSON keys and types","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts && python3 - <<'EOF'\nimport json,os,collections\nD=\"/Users/yangjunmin/Library/Application Support/Steam/steamapps/common/AoE2DE/AgeOfEmpires2Data/widgetui\"\nfiles=[f for f in os.listdir(D) if f.endswith('.json')]\ntypes=collections.Counter(); wkeys=collections.Counter(); aligns=collections.Counter(); topkeys=collections.Counter(); styles=collections.Counter(); anchors=collections.Counter(); colkeys=collections.Counter()\nnw=[0]\ndef walk(o):\n    if isinstance(o,dict):\n        for k,v in o.items():\n            if k=='Widget':\n                nw[0]+=1\n                types[v.get('Type')]+=1\n                for kk in v: wkeys[kk]+=1\n                vp=v.get('ViewPort')\n                if isinstance(vp,dict): aligns[vp.get('alignment')]+=1\n                f=v.get('Font')\n                if isinstance(f,dict):\n                    for kk in f: wkeys['Font.'+kk]+=1\n                    styles[f.get('Style')]+=1\n            else: walk(v)\n    elif isinstance(o,list):\n        for x in o: walk(x)\nfor f in files:\n    try: j=json.load(open(os.path.join(D,f)))\n    except Exception as e: print('ERR',f,e); continue\n    if isinstance(j,dict):\n        for k in j: topkeys[k]+=1\n    # only walk widgetui json with Widget keys\n    if f in ('materials.json','UIColors.json'): continue\n    walk(j)\nprint('files',len(files),'widgets',nw[0])\nprint('TYPES',types.most_common())\nprint('ALIGNS',aligns.most_common())\nprint('STYLES',styles.most_common())\nprint('TOPKEYS',topkeys.most_common(20))\nprint('WKEYS',len(wkeys))\nfor k,v in wkeys.most_common(200): print(' ',v,k)\nEOF"}
+
+[assistant • bash]
+{"description":"Count widgets per json file","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts && python3 - <<'EOF'\nimport json,os,collections\nD=\"/Users/yangjunmin/Library/Application Support/Steam/steamapps/common/AoE2DE/AgeOfEmpires2Data/widgetui\"\nfor f in sorted(os.listdir(D)):\n    if not f.endswith('.json'): continue\n    j=json.load(open(os.path.join(D,f)))\n    s=json.dumps(j)\n    c=s.count('\"Widget\"')\n    print(c, f, len(s))\nEOF"}
+
+[assistant • bash]
+{"description":"Read template JSON structure","command":"D=\"/Users/yangjunmin/Library/Application Support/Steam/steamapps/common/AoE2DE/AgeOfEmpires2Data/widgetui\"; ls \"$D/templates\" | head -60; ls \"$D/templates\" | wc -l; ls \"$D/textures\" | head; ls \"$D/textures\" | wc -l; echo ===; python3 - <<EOF\nimport json,os\nD=\"$D/templates\"\nfor f in sorted(os.listdir(D))[:6]:\n    print('=====',f)\n    try:\n        j=json.load(open(os.path.join(D,f))); print(json.dumps(j,ensure_ascii=False)[:1200])\n    except Exception as e: print('ERR',e); print(open(os.path.join(D,f)).read()[:300])\nEOF"}
+
+[assistant • bash]
+{"description":"Dump engine UI string vocabulary","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts && PYTHONPATH=/private/tmp/pycam python3 - <<'EOF'\nfrom aoe import *\nd=data()\nlo,hi=0x104188000,0x10418d000\nseg=d[lo-BASE:hi-BASE]\nout=[]\ni=0\nwhile i<len(seg):\n    j=seg.find(b'\\0',i)\n    if j-i>=2 and all(32<=c<127 for c in seg[i:j]):\n        out.append((lo+i, seg[i:j].decode()))\n    i=j+1\nprint(len(out))\nopen('../evidence/uistrings_104188000.txt','w').write('\\n'.join('%x %s'%(a,s) for a,s in out))\nfor a,s in out: print('%x %s'%(a,s))\nEOF"}
+
+[assistant • bash]
+{"description":"Check UI string dump job","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts && sleep 20; ls -la ../evidence/; head -5 ../evidence/uistrings_104188000.txt 2>/dev/null"}
+
+[assistant • job_list]
+{}
+
+[assistant • bash]
+{"description":"Check system load and output file","command":"uptime; vm_stat | head -5; cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui && ls -la evidence/ | tail -3; ps aux | grep -c python3"}
+
+[assistant • job_output]
+{"job_id":"bash-eea061e706c44f41","wait":true,"timeout_ms":30000}
+
+[assistant • job_kill]
+{"job_id":"bash-eea061e706c44f41","reason":"slow full-binary read under memory pressure"}
+
+[assistant • bash]
+{"description":"Check binary size","command":"ls -la \"/Users/yangjunmin/Library/Application Support/Steam/steamapps/common/AoE2DE/Age Of Empires II.app/Contents/MacOS/\"; df -h /private/tmp | tail -1; du -sh /private/tmp/pycam 2>/dev/null"}
+
+[assistant • bash]
+{"description":"Dump UI strings to file","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts && time PYTHONPATH=/private/tmp/pycam timeout 240 python3 - <<'EOF' \nimport struct\nBIN='/Users/yangjunmin/Library/Application Support/Steam/steamapps/common/AoE2DE/Age Of Empires II.app/Contents/MacOS/Age Of Empires II'\nBASE=0x100000000\nlo,hi=0x104188000,0x10418d000\nwith open(BIN,'rb') as f:\n    f.seek(lo-BASE); seg=f.read(hi-lo)\nout=[];i=0\nwhile i<len(seg):\n    j=seg.find(b'\\0',i)\n    if j<0: break\n    b=seg[i:j]\n    if len(b)>=2 and all(32<=c<127 for c in b):\n        out.append('%x %s'%(lo+i, b.decode()))\n    i=j+1\nopen('../evidence/uistrings_104188000.txt','w').write('\\n'.join(out))\nprint(len(out))\nEOF"}
+
+[assistant • read]
+{"file_path":"/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/evidence/uistrings_104188000.txt"}
+
+[assistant • bash]
+{"description":"Disassemble WidgetBase ctor beginning","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts && python3 dis2.py 0x102a79f80 150 2>/dev/null | head -200"}
+
+[assistant • bash]
+{"description":"Find callers of layout functions","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts && time python3 - <<'EOF'\nimport sys\nsys.path.insert(0,'.')\nfrom callers import callers\nfor t in [0x102a83690,0x102a6f6a4,0x102a6a760,0x102a6a6e0,0x102a6a994]:\n    print(hex(t), [hex(c) for c in callers(t)])\nEOF"}
+
+[assistant • bash]
+{"description":"Build call graph and string index","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts && cat > mkindex.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"One-pass index: BL/B call graph + string literals table. Writes callgraph.pkl.\"\"\"\nimport struct, pickle, re, os\nBIN='/Users/yangjunmin/Library/Application Support/Steam/steamapps/common/AoE2DE/Age Of Empires II.app/Contents/MacOS/Age Of Empires II'\nBASE=0x100000000\nTOFF=0x14000; TVA=0x100014000; TS=0x3daaa80\nD=open(BIN,'rb').read()\nbuf=D[TOFF:TOFF+TS]\ncg={}\nn=len(buf)//4\nfor i in range(n):\n    ins=struct.unpack_from('<I',buf,i*4)[0]\n    op=ins & 0xFC000000\n    if op==0x94000000 or op==0x14000000:\n        imm=ins & 0x3FFFFFF\n        if imm & 0x2000000: imm-=0x4000000\n        va=TVA+i*4\n        t=va+imm*4\n        cg.setdefault(t,[]).append((va,1 if op==0x94000000 else 0))\npickle.dump(cg,open(os.path.join(os.path.dirname(__file__),'callgraph.pkl'),'wb'))\nprint('callgraph targets',len(cg))\nEOF\ntime python3 mkindex.py"}
+
+[assistant • bash]
+{"description":"Create query helper module","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts && cat > q.py <<'EOF'\nimport pickle, os, sys\n_here=os.path.dirname(os.path.abspath(__file__))\nREFS=pickle.load(open(os.path.join(_here,'refs.pkl'),'rb'))\nCG=pickle.load(open(os.path.join(_here,'callgraph.pkl'),'rb'))\ndef refs(a):\n    return REFS.get(a,[])\ndef callers(a):\n    return CG.get(a,[])\ndef ctargets(lo,hi):\n    return sorted((t,v) for t,v in CG.items() if lo<=t<hi)\nEOF\npython3 - <<'EOF'\nimport sys; sys.path.insert(0,'.')\nfrom q import *\nfor a,name in [(0x10418a8f0,'Initializing UI Widget Manager'),(0x10418a479,'Widget manager created'),(0x10418a4a9,'Creating widget'),(0x10418a4e8,'Widget manager destroyed')]:\n    print(name, [(hex(x[0]),x[1]) for x in refs(a)])\nEOF"}
+
+[assistant • bash]
+{"description":"Find functions near widget manager init","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts && python3 - <<'EOF'\nimport sys; sys.path.insert(0,'.')\nfrom q import *\n# who calls functions around widget manager init 0x102ac6278 and what callers of nearby\nfor t in [0x102ac6278]:\n    pass\n# list functions in range 0x102ab7700..0x102ac7000 that are called from other functions (BL) -> targets via ctargets\ns=ctargets(0x102ab7700,0x102ac7000)\nprint(len(s))\nfor t,v in s[:400]:\n    print(hex(t), len(v), [hex(a) for a,_ in v[:6]])\nEOF"}
+
+[assistant • bash]
+{"description":"Disassemble widget manager init region","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts && python3 dis2.py 0x102ac6200 120 2>/dev/null | cut -c1-150 | head -120"}
+
+[assistant • bash]
+{"description":"List UI-related strings in binary","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts && python3 - <<'EOF'\nimport re\nBIN='/Users/yangjunmin/Library/Application Support/Steam/steamapps/common/AoE2DE/Age Of Empires II.app/Contents/MacOS/Age Of Empires II'\nd=open(BIN,'rb').read()\n# string refs for widget class name patterns\npat=re.compile(rb'[ -~]{5,80}')\nseen=[]\nfor m in pat.finditer(d):\n    s=m.group().decode()\n    if re.search(r'(Widget|Collection|Layout|Tooltip|Hotkey|Screen|Slider|ScrollBar|ProgressBar|Dropdown|DropDown|ListBox|CheckBox|TextBox)', s) and not s.startswith('%'):\n        seen.append((0x100000000+m.start(), s))\nprint(len(seen))\nopen('../evidence/uistrings_widget_kw.txt','w').write('\\n'.join('%x %s'%(a,s) for a,s in seen))\n# show unique classes\nimport collections\nc=collections.Counter(s for a,s in seen)\nfor s,n in sorted(c.items()):\n    print(n, s[:100])\nEOF"}
+
+[assistant • bash]
+{"description":"Find widget class name strings","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts && python3 - <<'EOF' > ../evidence/widget_classes.txt\nimport re\nBIN='/Users/yangjunmin/Library/Application Support/Steam/steamapps/common/AoE2DE/Age Of Empires II.app/Contents/MacOS/Age Of Empires II'\nd=open(BIN,'rb').read()\npat=re.compile(rb'widgetui[0-9]+[A-Za-z0-9_]+')\nseen={}\nfor m in pat.finditer(d):\n    s=m.group().decode()\n    if s.startswith('widgetui') and len(s)<80: seen.setdefault(s,0x100000000+m.start())\nfor s,a in sorted(seen.items()): print(hex(a), len(d), s)\nEOF\nwc -l ../evidence/widget_classes.txt; grep -E \"UIWidget|WidgetManager|UIWidgetCollection\" ../evidence/widget_classes.txt | head -80"}
+
+[assistant • bash]
+{"description":"Show unique widget class names","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui && grep -oE \"widgetui[0-9]+(UIWidget|UIWidgetManager|UIWidgetCollection|UIWidgetFactory)[A-Za-z0-9_]*\" evidence/widget_classes.txt | sort -u | head -60; echo ---; grep -c . evidence/widget_classes.txt; grep -E \"UIWidget[A-Z]|UIWidgetManager\" evidence/widget_classes.txt | grep -vE \"E3|EE|EPv|EPNS|ENS|Eii|Ei\" | head -60"}

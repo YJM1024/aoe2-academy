@@ -1,0 +1,41 @@
+[assistant • bash]
+{"description":"Check workspace state and subdirectories","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-inventory && ls -la . scripts data 2>/dev/null | head -40; echo ---; ls /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/p1-spec/p1-engine/evidence/ | head -40"}
+
+[assistant • bash]
+{"description":"Locate p1-spec directories","command":"cd /Users/yangjunmin/dsh-workspaces/aoe && ls playback/game-ui/work/ | head -40; echo ---; ls playback/game-ui/work/p1-spec 2>/dev/null | head; echo ---; find playback/game-ui/work -maxdepth 3 -type d -name \"p1-engine\" 2>/dev/null | head; find . -maxdepth 4 -type d -name \"p1-spec\" 2>/dev/null | head"}
+
+[assistant • bash]
+{"description":"Check workspace root work/p1-spec tree","command":"cd /Users/yangjunmin/dsh-workspaces/aoe && ls work/p1-spec | head -30; echo ---; ls work/p1-spec/p1-engine/evidence | head -30; echo ---; ls work/p1-spec/p1-arch/merged | head"}
+
+[assistant • bash]
+{"description":"List old p1-spec tree files counts","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/work/p1-spec && ls p1-engine; echo ---; wc -l p1-engine/*.md p1-arch/merged/SPEC.md 2>/dev/null; echo ---; for d in p1-*; do echo \"$d: $(ls $d | tr '\\n' ' ')\"; done 2>/dev/null | cut -c1-260"}
+
+[assistant • bash]
+{"description":"Read old merged spec headings","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/work/p1-spec && grep -E \"^#{1,3} \" p1-arch/merged/SPEC.md | head -80"}
+
+[assistant • bash]
+{"description":"Extract rule ids/titles from merged SPEC","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/work/p1-spec && grep -nE \"^#{2,3} \" p1-arch/merged/SPEC.md | sed -n 80,400p | cut -c1-150"}
+
+[assistant • bash]
+{"description":"Read old ENGINE-MAP","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/work/p1-spec && sed -n 1,147p p1-engine/ENGINE-MAP.md"}
+
+[assistant • bash]
+{"description":"Find newly created spec files","command":"cd /Users/yangjunmin/dsh-workspaces/aoe && find work playback/game-ui/work/r52 -type f -name \"*.md\" -newermt \"2026-12-29 04:50\" 2>/dev/null | grep -v \"spec-inventory\" | head -40"}
+
+[assistant • bash]
+{"description":"Check sibling line progress and shader dir listing","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52 && for d in spec-flow spec-ui spec-fx spec-state; do echo \"== $d\"; find $d -maxdepth 2 -type f | sed \"s|$d/||\" | sort | head -30; done; echo; ls -la ../p1-spec 2>/dev/null | head -3; ls /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/../p1-spec 2>/dev/null | head -2"}
+
+[assistant • bash]
+{"description":"List files modified since R52 start","command":"cd /Users/yangjunmin/dsh-workspaces/aoe && find work playback/game-ui/work -maxdepth 4 -type f -newermt \"2026-12-29 04:45\" 2>/dev/null | grep -v \"spec-inventory\\|/evidence/\\|/scripts/\\|/tools/\\|/data/\\|__pycache__\\|.pyc\" | sort | head -60"}
+
+[assistant • bash]
+{"description":"Group referenced strings by function","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-inventory && sed -n 1,80p scripts/macho.py | head -90"}
+
+[assistant • bash]
+{"description":"Scan shader load code for name construction","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-inventory && cat > scripts/shader_scan.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Find all shader-name strings in binary, and shader load code sites.\nAlso scan .so module names via strings in data dir (authoritative list).\"\"\"\nimport os, re, sys, subprocess\nsys.path.insert(0, 'scripts')\n\nDATA = '/Users/yangjunmin/Library/Application Support/Steam/steamapps/common/AoE2DE/AgeOfEmpires2Data/resources/_common/shaders/d3d11'\nfiles = sorted(os.listdir(DATA))\nprint('shader files', len(files))\nbase = sorted(set(f.rsplit('_', 1)[0] for f in files))\nprint('basenames', len(base))\nps = [f for f in files if f.endswith('_ps.so')]\nvs = [f for f in files if f.endswith('_vs.so')]\nprint('ps', len(ps), 'vs', len(vs))\nprint('ps without vs:', [f[:-6] for f in ps if f[:-6] + '_vs.so' not in files])\nprint('vs without ps:', [f[:-6] for f in vs if f[:-6] + '_ps.so' not in files])\n# check file magic and sizes\nimport struct\nfor f in files[:3]:\n    d = open(os.path.join(DATA, f), 'rb').read(64)\n    print(f, len(open(os.path.join(DATA, f),'rb').read()), d[:4])\nbases = {}\nfor b in base:\n    bases[b] = [f for f in files if f.startswith(b + '_')]\nwith open('data/shader-files.tsv','w') as fh:\n    for name, fl in sorted(bases.items()):\n        fh.write('%s\\t%d\\t%s\\n' % (name, len(fl), ','.join(fl)))\nBIN='/Users/yangjunmin/Library/Application Support/Steam/steamapps/common/AoE2DE/Age Of Empires II.app/Contents/MacOS/Age Of Empires II'\nd = open(BIN,'rb').read()\n# how many basenames appear in binary (cstring or anywhere)\nfound = {}\nfor b in base:\n    i = d.find(b.encode())\n    found[b] = i\nprint('basenames found in binary flat:', sum(1 for v in found.values() if v>=0), '/', len(base))\nmiss = [b for b in base if found[b] < 0]\nprint('missing:', miss)\nEOF\npython3 scripts/shader_scan.py"}
+
+[assistant • bash]
+{"description":"Build function→string index","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-inventory && cat > scripts/fn_strings.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Build function -> referenced strings index from data/rodata_refs.tsv and fn starts.\nOutputs data/fn_strings.tsv (fn_va, n_strings, joined strings)\nAlso symbol map fn_va -> nearest symbol.\"\"\"\nimport sys, bisect, pickle\nsys.path.insert(0, 'scripts')\nimport macho\n\nstarts = macho.fn_starts()\nprint('fn starts', len(starts))\n# symbols\nlc = macho.load_commands()\nsymoff, nsyms, stroff, strsize = lc['symtab']\nimport struct\nD = macho.D\nstrtab = D[stroff:stroff + strsize]\nsym = {}\nfor i in range(nsyms):\n    n_strx, n_type, n_sect, n_desc, n_value = struct.unpack_from('<IBBHQ', D, symoff + i * 16)\n    if (n_type & 0x0e) != 0x0e and n_value >= 0x100000000:\n        e = strtab.find(b'\\0', n_strx)\n        nm = strtab[n_strx:e].decode('latin1', 'replace')\n        if nm:\n            sym.setdefault(n_value, nm)\n\nfn_strings = {}\nnref = 0\nfor line in open('data/rodata_refs.tsv'):\n    va, nrefs, refs, s = line.rstrip('\\n').split('\\t', 3)\n    for r in refs.split(','):\n        rv = int(r, 16)\n        i = bisect.bisect_right(starts, rv) - 1\n        if i < 0:\n            continue\n        f = starts[i]\n        fn_strings.setdefault(f, []).append(s)\n        nref += 1\nprint('funcs with strings', len(fn_strings), 'refs', nref)\nwith open('data/fn_strings.tsv', 'w') as fh:\n    for f in sorted(fn_strings):\n        ss = sorted(set(fn_strings[f]))\n        fh.write('%x\\t%d\\t%s\\t%s\\n' % (f, len(ss), sym.get(f, ''), ' | '.join(x[:80] for x in ss)))\npickle.dump(fn_strings, open('data/fn_strings.pkl', 'wb'))\nEOF\npython3 scripts/fn_strings.py"}
+
+[assistant • bash]
+{"description":"Inspect malformed line in rodata_refs","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-inventory && grep -n -P \"^[^\\t]+\\t[0-9]+\\t[0-9a-f,]*\\t\" data/rodata_refs.tsv | wc -l; wc -l data/rodata_refs.tsv; awk -F'\\t' 'NF!=4' data/rodata_refs.tsv | head -3"}

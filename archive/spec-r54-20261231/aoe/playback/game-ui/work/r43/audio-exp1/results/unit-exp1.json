@@ -1,0 +1,371 @@
+{
+  "schema": "r43-audio-exp1-unit/1",
+  "generatedAt": "2026-12-28T03:12:26.576Z",
+  "snap": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r43/audio-exp1/cand",
+  "evidence": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r42/audio-evidence/results/exp1-engine-samples.json",
+  "ok": true,
+  "pass": 72,
+  "total": 72,
+  "checks": [
+    {
+      "name": "exports: db96_3ToDb / curveValueToDb alias / evalRtpPoints / musicVolumeCurveDb / globalVolumeDb still exported",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "SPEC scaling field: every bus curve is scaling=\"dB\" (checked, no linear-scaling curve exists in audio-music-data.js)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "music 10%: curve y=-0.9449999928474426 (float32 exact) -> dB -25.1927 (got -25.1927, |diff|=0.00e+0)",
+      "ok": true,
+      "detail": "{\"got\":-25.19274508054567,\"r\":{\"percent\":10,\"t\":0.10000000149011612,\"raw_y\":-0.9449999928474426,\"dB_exact\":-25.19274508054567,\"dB_engine_poly\":-25.198564529418945},\"evl\":{\"value\":-0.9449999928474426,\"shape\":\"Exp1\",\"exact\":true}}"
+    },
+    {
+      "name": "music 25%: curve y=-0.84375 (float32 exact) -> dB -16.1236 (got -16.1236, |diff|=0.00e+0)",
+      "ok": true,
+      "detail": "{\"got\":-16.123599479677743,\"r\":{\"percent\":25,\"t\":0.25,\"raw_y\":-0.84375,\"dB_exact\":-16.123599479677743,\"dB_engine_poly\":-16.123659133911133},\"evl\":{\"value\":-0.84375,\"shape\":\"Exp1\",\"exact\":true}}"
+    },
+    {
+      "name": "music 50%: curve y=-0.625 (float32 exact) -> dB -8.5194 (got -8.5194, |diff|=0.00e+0)",
+      "ok": true,
+      "detail": "{\"got\":-8.519374645445623,\"r\":{\"percent\":50,\"t\":0.5,\"raw_y\":-0.625,\"dB_exact\":-8.519374645445623,\"dB_engine_poly\":-8.520519256591797},\"evl\":{\"value\":-0.625,\"shape\":\"Exp1\",\"exact\":true}}"
+    },
+    {
+      "name": "music 75%: curve y=-0.34375 (float32 exact) -> dB -3.6586 (got -3.6586, |diff|=4.44e-16)",
+      "ok": true,
+      "detail": "{\"got\":-3.658613671719734,\"r\":{\"percent\":75,\"t\":0.75,\"raw_y\":-0.34375,\"dB_exact\":-3.6586136717197344,\"dB_engine_poly\":-3.6587727069854736},\"evl\":{\"value\":-0.34375,\"shape\":\"Exp1\",\"exact\":true}}"
+    },
+    {
+      "name": "music 90%: curve y=-0.14500004053115845 (float32 exact) -> dB -1.3607 (got -1.3607, |diff|=2.22e-16)",
+      "ok": true,
+      "detail": "{\"got\":-1.360678117189971,\"r\":{\"percent\":90,\"t\":0.8999999761581421,\"raw_y\":-0.14500004053115845,\"dB_exact\":-1.3606781171899711,\"dB_engine_poly\":-1.365189790725708},\"evl\":{\"value\":-0.14500004053115845,\"shape\":\"Exp1\",\"exact\":true}}"
+    },
+    {
+      "name": "music 100%: curve y=0 (float32 exact) -> dB 0.0000 (got 0.0000, |diff|=0.00e+0)",
+      "ok": true,
+      "detail": "{\"got\":0,\"r\":{\"percent\":100,\"t\":1,\"raw_y\":0,\"dB_exact\":0,\"dB_engine_poly\":0},\"evl\":{\"value\":0,\"shape\":\"Exp1\",\"exact\":true}}"
+    },
+    {
+      "name": "music curve worst |dB - evidence exact| <= 0.02 dB (and float32 y bit-equal)",
+      "ok": true,
+      "detail": "{\"worstDb\":4.440892098500626e-16,\"worstY\":0}"
+    },
+    {
+      "name": "music interior values: 50% -8.52, 25% -16.12, 75% -3.66, 10% -25.19, 90% -1.36 (rounded 2dp)",
+      "ok": true,
+      "detail": "-8.52,-16.12,-3.66,-25.19,-1.36"
+    },
+    {
+      "name": "music curve monotonic decreasing with parameter 10..100",
+      "ok": true,
+      "detail": "-25.193,-16.124,-8.519,-3.659,-1.361,0.000"
+    },
+    {
+      "name": "music 0%: endpoint -1 keeps the protected -96.3 dB (old == new)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "global 0%: endpoint -1 keeps -96.3 dB (old == new)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "music 100% -> 0 dB (old == new)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "global 100% -> 0 dB (old == new)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "db96_3ToDb direct: -1 -> -96.3, 0 -> 0, -0.5 -> 20log10(0.5) = -6.0206, +0.5 -> -20log10(0.5) = +6.0206",
+      "ok": true,
+      "detail": "[-96.3,0,-6.020599913279624,6.020599913279624]"
+    },
+    {
+      "name": "db96_3ToDb still throws outside [-1,1]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Linear x=0: unchanged (-1 -> -1)",
+      "ok": true,
+      "detail": "{\"n\":{\"value\":-1,\"shape\":\"Linear\",\"exact\":true},\"o\":{\"value\":-1,\"shape\":\"Linear\",\"exact\":true}}"
+    },
+    {
+      "name": "Linear x=25: unchanged (-0.75 -> -0.75)",
+      "ok": true,
+      "detail": "{\"n\":{\"value\":-0.75,\"shape\":\"Linear\",\"exact\":true},\"o\":{\"value\":-0.75,\"shape\":\"Linear\",\"exact\":true}}"
+    },
+    {
+      "name": "Linear x=50: unchanged (-0.5 -> -0.5)",
+      "ok": true,
+      "detail": "{\"n\":{\"value\":-0.5,\"shape\":\"Linear\",\"exact\":true},\"o\":{\"value\":-0.5,\"shape\":\"Linear\",\"exact\":true}}"
+    },
+    {
+      "name": "Linear x=75: unchanged (-0.25 -> -0.25)",
+      "ok": true,
+      "detail": "{\"n\":{\"value\":-0.25,\"shape\":\"Linear\",\"exact\":true},\"o\":{\"value\":-0.25,\"shape\":\"Linear\",\"exact\":true}}"
+    },
+    {
+      "name": "Linear x=100: unchanged (0 -> 0)",
+      "ok": true,
+      "detail": "{\"n\":{\"value\":0,\"shape\":\"Linear\",\"exact\":true},\"o\":{\"value\":0,\"shape\":\"Linear\",\"exact\":true}}"
+    },
+    {
+      "name": "Constant x=25: unchanged (value -1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Constant x=50: unchanged (value -1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Constant x=99: unchanged (value -1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Log1 interior still refused (null, exact:false)",
+      "ok": true,
+      "detail": "{\"value\":null,\"shape\":\"Log1\",\"exact\":false}"
+    },
+    {
+      "name": "Log3 interior still refused (null, exact:false)",
+      "ok": true,
+      "detail": "{\"value\":null,\"shape\":\"Log3\",\"exact\":false}"
+    },
+    {
+      "name": "Exp3 interior still refused (null, exact:false)",
+      "ok": true,
+      "detail": "{\"value\":null,\"shape\":\"Exp3\",\"exact\":false}"
+    },
+    {
+      "name": "out-of-range and empty points return null as before",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "global 0%: unchanged (-96.3)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "global 25%: follows original log dB (old linear -72.225 -> new -12.041199826559248; = 20log10(1+(-(1-x/100))))",
+      "ok": true,
+      "detail": "{\"n\":-12.041199826559248,\"o\":-72.225}"
+    },
+    {
+      "name": "global 50%: follows original log dB (old linear -48.15 -> new -6.020599913279624; = 20log10(1+(-(1-x/100))))",
+      "ok": true,
+      "detail": "{\"n\":-6.020599913279624,\"o\":-48.15}"
+    },
+    {
+      "name": "global 75%: follows original log dB (old linear -24.075 -> new -2.4987747321659985; = 20log10(1+(-(1-x/100))))",
+      "ok": true,
+      "detail": "{\"n\":-2.4987747321659985,\"o\":-24.075}"
+    },
+    {
+      "name": "global 100%: unchanged (0)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "global 50% = -6.0206 dB (was -48.15 with v*96.3)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "UI bus 10%: y=-0.9440550208091736 vs evidence -0.9440550208091736; dB -25.0448 vs -25.0448 (|d|=0.00e+0)",
+      "ok": true,
+      "detail": "{\"y\":{\"value\":-0.9440550208091736,\"shape\":\"Exp1\",\"exact\":true},\"db\":-25.044777667095573,\"r\":{\"percent\":10,\"t\":0.10000000149011612,\"raw_y\":-0.9440550208091736,\"dB_exact\":-25.044777667095573,\"dB_engine_poly\":-25.051498413085938}}"
+    },
+    {
+      "name": "UI bus 25%: y=-0.8429062366485596 vs evidence -0.8429062366485596; dB -16.0768 vs -16.0768 (|d|=0.00e+0)",
+      "ok": true,
+      "detail": "{\"y\":{\"value\":-0.8429062366485596,\"shape\":\"Exp1\",\"exact\":true},\"db\":-16.07682112362053,\"r\":{\"percent\":25,\"t\":0.25,\"raw_y\":-0.8429062366485596,\"dB_exact\":-16.07682112362053,\"dB_engine_poly\":-16.076889038085938}}"
+    },
+    {
+      "name": "UI bus 50%: y=-0.6243749856948853 vs evidence -0.6243749856948853; dB -8.5049 vs -8.5049 (|d|=0.00e+0)",
+      "ok": true,
+      "detail": "{\"y\":{\"value\":-0.6243749856948853,\"shape\":\"Exp1\",\"exact\":true},\"db\":-8.504909882274632,\"r\":{\"percent\":50,\"t\":0.5,\"raw_y\":-0.6243749856948853,\"dB_exact\":-8.504909882274632,\"dB_engine_poly\":-8.506078720092773}}"
+    },
+    {
+      "name": "UI bus 75%: y=-0.3434062600135803 vs evidence -0.3434062600135803; dB -3.6541 vs -3.6541 (|d|=4.44e-16)",
+      "ok": true,
+      "detail": "{\"y\":{\"value\":-0.3434062600135803,\"shape\":\"Exp1\",\"exact\":true},\"db\":-3.6540652436570165,\"r\":{\"percent\":75,\"t\":0.75,\"raw_y\":-0.3434062600135803,\"dB_exact\":-3.654065243657017,\"dB_engine_poly\":-3.654226064682007}}"
+    },
+    {
+      "name": "UI bus 90%: y=-0.14485500752925873 vs evidence -0.14485503733158112; dB -1.3592 vs -1.3592 (|d|=3.03e-7)",
+      "ok": true,
+      "detail": "{\"y\":{\"value\":-0.14485500752925873,\"shape\":\"Exp1\",\"exact\":true},\"db\":-1.3592048611949519,\"r\":{\"percent\":90,\"t\":0.8999999761581421,\"raw_y\":-0.14485503733158112,\"dB_exact\":-1.359205163903487,\"dB_engine_poly\":-1.3637230396270752}}"
+    },
+    {
+      "name": "UI bus 100%: y=0 vs evidence 0; dB 0.0000 vs 0.0000 (|d|=0.00e+0)",
+      "ok": true,
+      "detail": "{\"y\":{\"value\":0,\"shape\":\"Exp1\",\"exact\":true},\"db\":0,\"r\":{\"percent\":100,\"t\":1,\"raw_y\":0,\"dB_exact\":0,\"dB_engine_poly\":0}}"
+    },
+    {
+      "name": "UI bus 0%: endpoint y=-0.999 -> -60.0 dB, NOT the -96.3 music endpoint (no special guard; evidence exact -60.0001)",
+      "ok": true,
+      "detail": "{\"y0\":{\"value\":-0.999,\"shape\":\"Exp1\",\"exact\":true},\"db\":-59.99999999999999}"
+    },
+    {
+      "name": "sound_393239870: same Exp1 formula reproduces evidence interiors (worst |dB| diff 4.44e-16)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "voice_1534528548: same Exp1 formula reproduces evidence interiors (worst |dB| diff 4.44e-16)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "DEFAULT 100/100: mixGains totalDb/amp identical to baseline R42 (stateDb -2, musicDb 0, masterDb 0)",
+      "ok": true,
+      "detail": "{\"n\":0,\"o\":0,\"nmTotal\":-2,\"omTotal\":-2}"
+    },
+    {
+      "name": "DEFAULT 100/100: bus amp identical to baseline (4 buses + state all identical)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "DEFAULT 100/100: Web Audio gain value identical (10^(-2/20) = 0.7943282347)",
+      "ok": true,
+      "detail": "{\"ng\":0.7943282347242815,\"og\":0.7943282347242815}"
+    },
+    {
+      "name": "DEFAULT: state().mix { totalDb, amp, stateDb, musicDb, masterDb, buses } identical to baseline",
+      "ok": true,
+      "detail": "{\"baseState\":-2,\"candState\":-2}"
+    },
+    {
+      "name": "old vs new differ only at interior values (old: music 50 null; new: -8.5194)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "old global 50 -48.15 -> new -6.0206 (linear scaling replaced by original log dB)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "setRtpc music 45: applied true, graph true, rtpc.music=45, graphRtpc.music=45, mix.musicDb = curve(45)",
+      "ok": true,
+      "detail": "{\"r\":{\"applied\":true,\"graph\":true,\"musicDb\":-9.728990735626413},\"d45\":-9.728990735626413}"
+    },
+    {
+      "name": "setRtpc music 45: mixGains(45,100) totalDb = -2 + dB(45); state() reports same (no graph yet)",
+      "ok": true,
+      "detail": "{\"stateMix\":{\"totalDb\":-11.728991,\"amp\":0.259149552,\"stateDb\":-2,\"musicDb\":-9.728990735626413,\"masterDb\":0,\"buses\":[{\"id\":\"1053990387\",\"name\":\"music-switch\",\"staticDb\":0,\"curveDb\":0,\"db\":0},{\"id\":\"2222654536\",\"name\":\"music-parent\",\"staticDb\":0,\"curveDb\":0,\"db\":0},{\"id\":\"3991942870\",\"name\":\"music\",\"staticDb\":0,\"curveDb\":-9.728990735626413,\"db\":-9.728990735626413},{\"id\":\"3803692087\",\"name\":\"master\",\"staticDb\":0,\"curveDb\":0,\"db\":0}]},\"totalDb\":-11.728990735626413}"
+    },
+    {
+      "name": "setRtpc global 50: applied, masterDb -6.0206, totalDb = -2 + dB(45) + dB(50)",
+      "ok": true,
+      "detail": "{\"m\":-9.728990735626413,\"g\":-6.020599913279624,\"t\":-17.749590648906036}"
+    },
+    {
+      "name": "setRtpc music back 100: applied, musicDb 0, totalDb = -2 + dB(50)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "setRtpc sound 30: unchanged recorded-only (graph:false, reason no-bus-graph-for-channel)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "setRtpc voice 40: unchanged recorded-only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "setRtpc narrator 20: unchanged recorded-only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "setRtpc music/global log has rtpc entries (not rtpc-refused) for interiors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "setRtpc range 0..100 still throws RangeError",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "VolumeState.setSlider music 0.45: option 45, rtpc 45, gain.music.applied true, graph true, db = totalDb(45,100)",
+      "ok": true,
+      "detail": "{\"option\":45,\"gain\":{\"applied\":true,\"graph\":true,\"db\":-11.728990735626413}}"
+    },
+    {
+      "name": "MusicVolume 45%: engine state musicDb = curve(45) (~-9.728990735626413 dB) and totalDb ~-11.7290",
+      "ok": true,
+      "detail": "-9.728990735626413"
+    },
+    {
+      "name": "MusicVolume 25%: gain.db ~ -16.1236-2=-18.1236; engine musicDb -16.1236",
+      "ok": true,
+      "detail": "{\"db\":-18.123599479677743,\"musicDb\":-16.123599479677743}"
+    },
+    {
+      "name": "MusicVolume 10%: applied true and gain.db within 0.02 of evidence exact dB -2 state",
+      "ok": true,
+      "detail": "{\"db\":-27.19274508054567,\"option\":10}"
+    },
+    {
+      "name": "MusicVolume 50%: applied true and gain.db within 0.02 of evidence exact dB -2 state",
+      "ok": true,
+      "detail": "{\"db\":-10.519374645445623,\"option\":50}"
+    },
+    {
+      "name": "MusicVolume 75%: applied true and gain.db within 0.02 of evidence exact dB -2 state",
+      "ok": true,
+      "detail": "{\"db\":-5.658613671719734,\"option\":75}"
+    },
+    {
+      "name": "MusicVolume 90%: applied true and gain.db within 0.02 of evidence exact dB -2 state",
+      "ok": true,
+      "detail": "{\"db\":-3.3606781171899707,\"option\":90}"
+    },
+    {
+      "name": "MusicVolume 100%: applied true and gain.db within 0.02 of evidence exact dB -2 state",
+      "ok": true,
+      "detail": "{\"db\":-2,\"option\":100}"
+    },
+    {
+      "name": "MusicVolume 0%: option 0, gain applied true, db = -2 + (-96.3) = -98.3 (endpoint preserved)",
+      "ok": true,
+      "detail": "{\"gain\":{\"applied\":true,\"graph\":true,\"db\":-98.3},\"musicDb\":-96.3}"
+    },
+    {
+      "name": "SoundVolume 30%: unchanged recorded-only graph:false (no SFX bus graph)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Voice/Narrator: unchanged no-bus-graph-for-channel (no bus graph attached)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "applyOptions default 100: music applied, db = -2.0 (same as baseline default)",
+      "ok": true,
+      "detail": "{\"applied\":true,\"graph\":true,\"db\":-2}"
+    },
+    {
+      "name": "candidate modules still expose install artifacts (MUSIC_API, GAME_MUSIC_VERSION, AUDIO_VOLUME_VERSION)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

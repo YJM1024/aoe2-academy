@@ -1,0 +1,121 @@
+{
+  "schema": "aoe-w5-r10-clean-window-preregistration/1",
+  "registered_at": "2026-12-22T11:12:14+08:00",
+  "registered_before_first_run": true,
+  "owner": "w5-r5-regression (lead R10 assignment m00551)",
+  "purpose": "R10 final-default warm-active perf replication on NEW production app.js d5d68549 (R7 419 + R9 W3 native text + W1 gpu fogfold). N>=5 pre-registered (N=9), same bench-final.mjs semantics as R7 clean pass and W1: fresh headless Chrome --disable-gpu, frame 1200, playMs 6000, default query, traceId 2959. Quiet-window target; all planned runs included, no post-hoc exclusion.",
+  "artifact": {
+    "app": "game-ui/work/w5-r10-finalregression/snapshot/app.js",
+    "sha256": "d5d68549ca59580c19d974b9986a59fb3c87234bb69a9edf014422e2ea9c4783",
+    "bytes": 246941,
+    "app_sha256": "d5d68549ca59580c19d974b9986a59fb3c87234bb69a9edf014422e2ea9c4783",
+    "app_bytes": 246941,
+    "public_app_sha256": "d5d68549ca59580c19d974b9986a59fb3c87234bb69a9edf014422e2ea9c4783",
+    "live_54420_app_sha256": "d5d68549ca59580c19d974b9986a59fb3c87234bb69a9edf014422e2ea9c4783",
+    "live_54420_pid": 36892,
+    "snapshot_equals_public": true,
+    "index_html_sha256": "569febf67a6c4c8b1a8143788e15dffbb537a2dc5ee73c06345585020a5f129e",
+    "app_css_sha256": "43e0fcdb7b8b5322a427bbb9d7098ba98f059378bc6e28b5462793bccef31521",
+    "ui_fonts_js_sha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+    "server_mjs_sha256": "8f03040b2b5fdde6fab3fc526b6232a06b1b4ba9aaa4659382e5a10e7d307c49"
+  },
+  "expected_golden": {
+    "shot_sha256": "d4f3dcd4182972ee0ef272f5eb92a97bcc36e1acc7f6e1881c7ed441e0682a66",
+    "source": "W1 R9 quiet replication candidate frame1200 golden (gpu2-cand-r1..r7 all identical; candidate = 419 + GPU fogfold). R10 = that + W3 stats-only native text, so default-viewer frame1200 is predicted identical; derived before first R10 perf run, not from R10 data.",
+    "reference_r7_419_sha256": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91",
+    "note": "If R10 run1 shot differs from expected_golden, record actual sha as measured new golden, report mismatch honestly, and use actual run1 sha only as consistency check across runs 2..9; do not silently swap."
+  },
+  "bench": {
+    "script": "game-ui/work/w5-r10-finalregression/scripts/bench-final.mjs",
+    "script_sha256": "c037c5fa6fc055095530fa01ec9ac625ae5be4f0213465e2bea48a15d6924cb9",
+    "unchanged_from_R7": true,
+    "command_template": "node scripts/bench-final.mjs --label r10-d5-clean-rN --app \"$PWD/snapshot/app.js\" --frame 1200 --playMs 6000 --shot \"$PWD/shots/perf/r10-d5-clean-rN-frame1200.png\"",
+    "flags": "defaults only: fresh upstream+snapshot proxy, fresh headless Chrome --disable-gpu (no --gpu), query empty, traceId 2959, frame 1200, playMs 6000",
+    "cwd_requirements": "run from WORK (bench SNAP=../snapshot relative to scripts, RESULTS=../results/perf)"
+  },
+  "design": {
+    "N": 9,
+    "sequential": true,
+    "labels": [
+      "r10-d5-clean-r1",
+      "r10-d5-clean-r2",
+      "r10-d5-clean-r3",
+      "r10-d5-clean-r4",
+      "r10-d5-clean-r5",
+      "r10-d5-clean-r6",
+      "r10-d5-clean-r7",
+      "r10-d5-clean-r8",
+      "r10-d5-clean-r9"
+    ],
+    "all_runs_included_in_primary_analysis": true,
+    "no_post_hoc_exclusion": "All 9 planned runs reported and included in primary medians/min/max. A run can be abandoned before a result exists only for infrastructure failure or an observed pre-launch gate violation (recorded with reason/time). Contaminated runs that still produce JSON stay in primary; separate clean-sensitivity subset is also reported.",
+    "environment_gate": {
+      "host_loadavg_1min_max_before_launch": 8.0,
+      "also_record": "loadavg 1/5/15 at start/end in bench JSON plus observer loadavg before each run",
+      "wait_rule": "Before each launch poll uptime/loadavg and competing processes. Defer if loadavg 1-min >8.0 or another perf/smoke/run29/bench is visibly active; short cold verifies from w5-current-fulltour (each ~6-20s) are waited out. Record waits.",
+      "known_background": "w5-current-fulltour 9487-frame run was launched against 419 earlier and its 52-min run ended 2026-12-22T01:32:27Z; at R10 registration it only does short cold checks. R10 own 9487 fulltour (app d5d68549) is running in parallel with smoke/stats/run29/18-frame scoring and MUST finish before perf starts; wait for its processes to exit and load to settle."
+    },
+    "clean_subset_criteria_same_as_R7": {
+      "raf_p50_ms_le": 83.5,
+      "raf_p90_ms_le": 100.2,
+      "activeRafRate_ge": 0.98,
+      "playingDraws_ge": 50
+    }
+  },
+  "w1_expected_reference": {
+    "prior_538_default_N10": {
+      "playingDraws": 67,
+      "raf_p50_ms": 83.4,
+      "raf_p90_ms": 100.0,
+      "activePaintRate": 1.0,
+      "trueDrawMsPerDraw_approx": 10.81,
+      "consoleErrors": 0,
+      "shot_sha256_538": "bd82cca02b77017d1d5d45d8b7da387d1e9a570e989c9f4efbe8ed1d53090d74"
+    },
+    "r9_fogfold_quiet_candidate_N7_median": {
+      "trueDrawMsPerDraw": 10.93,
+      "playingDraws": 66,
+      "raf_p50_ms": 83.4,
+      "raf_p90_ms": 100.0,
+      "activePaintRate": 1.0,
+      "rafActiveRate": 0.9844,
+      "golden_shot_sha256": "d4f3dcd4182972ee0ef272f5eb92a97bcc36e1acc7f6e1881c7ed441e0682a66"
+    },
+    "note": "R10 includes W1 gpu fogfold, so R9 fogfold candidate is the closest-family reference; R7 419 golden f74397a7… is expected to change under fogfold and is not the R10 golden. W1 538 expected is retained for continuity with R7 registration."
+  },
+  "endpoints": [
+    "interp.playingDraws",
+    "interp.activeDraws",
+    "interp.activePaintRate",
+    "raf.intervalsMs.p50/p90",
+    "raf.activeRafRate",
+    "render.trueDrawMsPerDraw",
+    "render.drawCountInWindow (secondary only)",
+    "loadavgAtStart/End",
+    "consoleErrors",
+    "fatal",
+    "shot.sha256"
+  ],
+  "success_rule": {
+    "all_9": [
+      "no fatal and consoleErrors empty (0 errors on 9/9)",
+      "shot.sha256 equals expected golden d4f3dcd4… on 9/9 (or actual R10 golden if mismatch, clearly reported)",
+      "inputs app sha matches, query empty, frame 1200, playMs 6000, disableGpu true"
+    ],
+    "medians": [
+      "median interp.playingDraws in [65,69] (W1 expected 67 ±2)",
+      "median raf p50 <= 83.5 ms",
+      "median raf p90 <= 100.2 ms",
+      "median interp.activePaintRate >= 0.999",
+      "median raf.activeRafRate >= 0.98",
+      "median render.trueDrawMsPerDraw in [10.31, 11.31] ms (W1 expected ~10.81 ±0.5; R9 fogfold 10.93 inside)"
+    ],
+    "interpretation": "If all hold: \"R10 clean-window default reaches W1 expected within pre-registered tolerance.\" If any fail, report actual medians and direction vs W1/R9 without relaxing rule; report clean-sensitivity subset separately."
+  },
+  "outlier_reporting": [
+    "Every round listed raw; outlier = playingDraws differs from N=9 median by >10%, or trueDrawMsPerDraw differs from median by >20%, or fails clean-subset criteria; label, do not hide."
+  ],
+  "constraints": [
+    "read-only on production public/server/data; no production restart; do not touch metrics/manifest; only write under work/w5-r10-finalregression and the R10 report path; close own processes."
+  ]
+}

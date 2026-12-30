@@ -1,0 +1,51 @@
+{
+  "round": "R44-compose",
+  "date": "2026-12-28",
+  "items": [
+    {
+      "id": "Q-A",
+      "title": "Scene write-side blend state (g_SceneRGBTexture)",
+      "status": "PARTIAL",
+      "proven": [
+        {"va": "0x103435aac", "what": "Blend-state factory: creates 10 ID3D11BlendState objects, pushes them into renderer vector +0x1c10; desc template at sp+0x120 (9 dwords + write-mask byte at sp+0x144)."},
+        {"va": "0x10343722c", "what": "OMSetBlendState helper: index cached at +0x1c28, state pointer = [ctx+0x1c10+8*idx], device vt[0x118]."},
+        {"va": "0x102957e94", "what": "Sprite submit pass: w23=w2&7 pass index, w19=w2&0x18 flags. Pass 2 binds RT [x21+0x1f8] (=world +0x698 Scene RGB, handed over at 0x10295793c); passes 0/1 bind [x21+0x208] (Meta); pass 3 binds [x21+0x200] (Modulation A8) after OMSetBlendState(idx 5) at 0x102958218."},
+        {"va": "0x1034372c0", "what": "RT bind helper: reads cached blend index [ctx+0x5e8], forwards blend ptr [ctx+0x1c40+8*idx] and depth [ctx+0x1c30] to device vt[0x120] / [0x108] / [0x160]."},
+        {"va": "0x103437e64", "what": "Per-frame state clear via device vt[0x1a8] with [ctx+0x1c30], w2=3."}
+      ],
+      "not_proven": [
+        "No direct BL caller of the 0x5e8 setter (0x102910048) found; its vtable/method table is in read-only data and has no direct reference. The blend index active when pass 2 binds Scene RGB cannot be read statically from this path.",
+        "Pass 2 does not call 0x10343722c; the last explicit set in the flush is index 0 (blend disabled) at 0x102957c20."
+      ],
+      "blend_states": [
+        {"idx": 0, "desc": "BlendEnable=0; src=ONE(2) dst=ZERO(1) ADD; alpha src=ONE dst=ZERO ADD; mask 0xF"},
+        {"idx": 1, "desc": "enable=1; src=INV_SRC_ALPHA(6) dst=SRC_ALPHA(5) ADD; alpha 6/5 ADD; mask 0xF"},
+        {"idx": 2, "desc": "enable=1; src=SRC_ALPHA(5) dst=INV_SRC_ALPHA(6) ADD; alpha 5/6 ADD; mask 0xF"},
+        {"idx": 3, "desc": "same as 2, mask 0x7 (RGB only)"},
+        {"idx": 4, "desc": "enable=1; src=ONE(2) dst=SRC_ALPHA(5) ADD; alpha 2/5 ADD; mask 0xF"},
+        {"idx": 5, "desc": "enable=1; src=ONE(2) dst=ONE(2) ADD; alpha 2/2 ADD; mask 0xF"},
+        {"idx": 6, "desc": "same as 5, mask 0x7"},
+        {"idx": 7, "desc": "enable=1; src=ONE(2) dst=INV_SRC_ALPHA(6) ADD; alpha 2/6 ADD; mask 0xF"},
+        {"idx": 8, "desc": "enable=1; src=SRC_ALPHA(5) dst=INV_SRC_ALPHA(6) ADD; alpha SRC_ALPHA(5)/INV_DEST_ALPHA(7) ADD; mask 0xF"},
+        {"idx": 9, "desc": "same as 8 but mask 0x0 (writes nothing)"}
+      ],
+      "descriptor_template_vas": ["0x104655a20","0x104655a30","0x104655a40","0x1044f6108","0x1044fd790","0x1044c4678","0x104655a50","0x10431cc68","0x104655a60","0x104551de0","0x10430b7b0","0x1046559f0"],
+      "shader_evidence": {
+        "file": "playback/engine-spec/shader/evidence/disasm/SpritesSLD_ps.asm",
+        "lines": "IL 89-93 alpha hard cut at 0.5 then *v1.w; IL 159-167 light coefficient multiplies RGBA; IL 221 mov o0.xyzw,r1.xyzw"
+      }
+    },
+    {
+      "id": "Q-B",
+      "title": "Shadow meta writer / odd parity",
+      "status": "UNPROVEN (no new writer found this round)",
+      "notes": "SpritesSLD_ps IL 224-374 is the meta mode (cb0[28].x==2); IL 363-366 writes o0.xyz=cb0[18+r0.z].xyz, o0.w=1."
+    },
+    {
+      "id": "Q-C",
+      "title": "Factory option defaults / gamma identity",
+      "status": "UNPROVEN (no new source this round)"
+    }
+  ],
+  "artifacts": ["logs/blend-factory-full.txt", "logs/sprite-flush.txt", "logs/sprite-pass-full.txt", "logs/sprite-pass2.txt", "logs/off-5e8.txt"]
+}

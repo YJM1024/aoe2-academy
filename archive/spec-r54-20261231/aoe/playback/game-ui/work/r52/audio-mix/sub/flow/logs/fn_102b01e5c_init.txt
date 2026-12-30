@@ -1,0 +1,40 @@
+0x102b01e5c: stp      x20, x19, [sp, #-0x20]!
+0x102b01e60: stp      x29, x30, [sp, #0x10]
+0x102b01e64: add      x29, sp, #0x10
+0x102b01e68: adrp     x8, #0x105708000
+0x102b01e6c: add      x8, x8, #0x7a8
+0x102b01e70: ldrb     w8, [x8]
+0x102b01e74: cbz      w8, #0x102b01e9c
+0x102b01e78: adrp     x8, #0x105708000
+0x102b01e7c: add      x8, x8, #0x788
+0x102b01e80: ldr      x0, [x8]
+0x102b01e84: adrp     x2, #0x10418b000
+0x102b01e88: add      x2, x2, #0xb0f   ; -> 0x10418bb0f "Initializing Wwise Manager"
+0x102b01e8c: mov      w1, #0
+0x102b01e90: mov      w3, #0
+0x102b01e94: mov      x4, #0
+0x102b01e98: bl       #0x102f8de48
+0x102b01e9c: adrp     x20, #0x10569c000
+0x102b01ea0: ldr      x8, [x20, #0xd38]
+0x102b01ea4: cbnz     x8, #0x102b01ebc
+0x102b01ea8: mov      w0, #0x41e0
+0x102b01eac: bl       #0x103dc2cbc
+0x102b01eb0: mov      x19, x0
+0x102b01eb4: bl       #0x102b01830
+0x102b01eb8: str      x19, [x20, #0xd38]
+0x102b01ebc: mov      x8, #0
+0x102b01ec0: adrp     x9, #0x10569c000
+0x102b01ec4: add      x9, x9, #0xff8
+0x102b01ec8: add      x10, x9, x8
+0x102b01ecc: stlr     wzr, [x10]
+0x102b01ed0: add      x8, x8, #4
+0x102b01ed4: cmp      x8, #2, lsl #12
+0x102b01ed8: b.ne     #0x102b01ec8
+0x102b01edc: ldp      x29, x30, [sp, #0x10]
+0x102b01ee0: ldp      x20, x19, [sp], #0x20
+0x102b01ee4: ret      
+0x102b01ee8: mov      x20, x0
+0x102b01eec: mov      x0, x19
+0x102b01ef0: bl       #0x103dc2c68
+0x102b01ef4: mov      x0, x20
+0x102b01ef8: bl       #0x103dc1954

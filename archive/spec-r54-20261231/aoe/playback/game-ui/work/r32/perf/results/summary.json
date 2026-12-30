@@ -1,0 +1,2833 @@
+{
+ "schema": "aoe-r32-perf-summary/1",
+ "generatedAt": "2026-12-26T18:35:20.065Z",
+ "snapshots": {
+  "r32": {
+   "appSha256": "37ddf06e78a55bcd4127ffabf5686ea6a97292ab509c2bf3ab574fbd498207ff",
+   "role": "current public default, measured"
+  },
+  "r30": {
+   "appSha256": "d4f90dd494f63cdb23527f5361e6596fb07b20818a466a52c86f88784d783e5c",
+   "role": "previous default (R31 wave1 snapshot), baseline reused + AB2 rerun"
+  },
+  "r29": {
+   "note": "see r31 REPORT: 47.23 fps / 15.812 ms median (wake group where applicable)"
+  }
+ },
+ "groups": {
+  "r32_awake_n9": {
+   "n": 9,
+   "agg": {
+    "fpsSteady": {
+     "median": 59.44,
+     "min": 58.84,
+     "max": 59.68
+    },
+    "fpsOverall": {
+     "median": 59.49,
+     "min": 59.04,
+     "max": 59.74
+    },
+    "raf_p50": {
+     "median": 16.7,
+     "min": 16.7,
+     "max": 16.7
+    },
+    "raf_p90": {
+     "median": 16.7,
+     "min": 16.7,
+     "max": 16.7
+    },
+    "raf_p99": {
+     "median": 16.8,
+     "min": 16.8,
+     "max": 33.3
+    },
+    "raf_max": {
+     "median": 33.4,
+     "min": 33.4,
+     "max": 33.5
+    },
+    "rafCount": {
+     "median": 1785,
+     "min": 1772,
+     "max": 1793
+    },
+    "draws": {
+     "median": 1783,
+     "min": 1770,
+     "max": 1791
+    },
+    "drawsPerSec": {
+     "median": 59.42,
+     "min": 58.98,
+     "max": 59.68
+    },
+    "trueDrawMsPerDraw": {
+     "median": 13.489,
+     "min": 13.405,
+     "max": 13.855
+    },
+    "legacyPreMinimapMsPerDraw": {
+     "median": 11.711,
+     "min": 11.601,
+     "max": 11.984
+    },
+    "minimapMsPerDraw": {
+     "median": 1.828,
+     "min": 1.76,
+     "max": 1.873
+    },
+    "playingDraws": {
+     "median": 1783,
+     "min": 1770,
+     "max": 1791
+    },
+    "activeDraws": {
+     "median": 1780,
+     "min": 1770,
+     "max": 1790
+    },
+    "activeRafRate": {
+     "median": 0.9989,
+     "min": 0.9989,
+     "max": 0.9994
+    },
+    "frameAdvance": {
+     "median": 599,
+     "min": 599,
+     "max": 599
+    },
+    "contentAdvanceMs": {
+     "median": 29942,
+     "min": 29942,
+     "max": 29942
+    },
+    "pageWindowMs": {
+     "median": 30010.8,
+     "min": 30005,
+     "max": 30016.7
+    },
+    "wallWindowMs": {
+     "median": 30015,
+     "min": 30009,
+     "max": 30028
+    },
+    "hostCpuPercentWindow": {
+     "median": 51.2,
+     "min": 44.3,
+     "max": 92.7
+    },
+    "loadavgStart1": {
+     "median": 11.19091796875,
+     "min": 5.4541015625,
+     "max": 16.4111328125
+    },
+    "rssPeakMB": {
+     "median": 1983.9,
+     "min": 1944.4,
+     "max": 2013.5
+    },
+    "rssPrePlayMB": {
+     "median": 1358.8,
+     "min": 1335.5,
+     "max": 1448.9
+    },
+    "rssAfterPauseMB": {
+     "median": 1854.7,
+     "min": 1825.1,
+     "max": 1876.8
+    },
+    "rssAfterGcMB": {
+     "median": 1538.7,
+     "min": 1518.6,
+     "max": 1569.4
+    },
+    "heapAfterGcMB": {
+     "median": 34.08,
+     "min": 33.41,
+     "max": 34.09
+    },
+    "pixelsPeakMB": {
+     "median": 48,
+     "min": 48,
+     "max": 48
+    }
+   },
+   "rows": [
+    {
+     "label": "r32-gpu-awake-r1",
+     "file": "r32-gpu-awake-r1.json",
+     "appSha256": "37ddf06e78a55bcd4127ffabf5686ea6a97292ab509c2bf3ab574fbd498207ff",
+     "fpsSteady": 59.44,
+     "fpsOverall": 59.49,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 33.4,
+     "rafCount": 1785,
+     "draws": 1783,
+     "drawsPerSec": 59.42,
+     "trueDrawMsPerDraw": 13.652,
+     "legacyPreMinimapMsPerDraw": 11.778,
+     "minimapMsPerDraw": 1.873,
+     "playingDraws": 1783,
+     "activeDraws": 1779,
+     "oldActivePaintRate": 0.9978,
+     "activeRafRate": 0.9989,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30005,
+     "wallWindowMs": 30009,
+     "hostCpuPercentWindow": 67.9,
+     "loadavgStart1": 14.14892578125,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1962.4,
+     "rssPrePlayMB": 1350.5,
+     "rssAfterPauseMB": 1832.4,
+     "rssAfterGcMB": 1529.1,
+     "heapAfterGcMB": 34.08,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "r32-gpu-awake-r2",
+     "file": "r32-gpu-awake-r2.json",
+     "appSha256": "37ddf06e78a55bcd4127ffabf5686ea6a97292ab509c2bf3ab574fbd498207ff",
+     "fpsSteady": 59.24,
+     "fpsOverall": 59.3,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 33.3,
+     "raf_max": 33.5,
+     "rafCount": 1780,
+     "draws": 1778,
+     "drawsPerSec": 59.23,
+     "trueDrawMsPerDraw": 13.714,
+     "legacyPreMinimapMsPerDraw": 11.844,
+     "minimapMsPerDraw": 1.869,
+     "playingDraws": 1778,
+     "activeDraws": 1778,
+     "oldActivePaintRate": 1,
+     "activeRafRate": 0.9989,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30016.7,
+     "wallWindowMs": 30028,
+     "hostCpuPercentWindow": 76.1,
+     "loadavgStart1": 11.54541015625,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1992.8,
+     "rssPrePlayMB": 1366.8,
+     "rssAfterPauseMB": 1864.7,
+     "rssAfterGcMB": 1558.2,
+     "heapAfterGcMB": 34.07,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "r32-gpu-awake-r3",
+     "file": "r32-gpu-awake-r3.json",
+     "appSha256": "37ddf06e78a55bcd4127ffabf5686ea6a97292ab509c2bf3ab574fbd498207ff",
+     "fpsSteady": 59.32,
+     "fpsOverall": 59.38,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 33.2,
+     "raf_max": 33.4,
+     "rafCount": 1782,
+     "draws": 1780,
+     "drawsPerSec": 59.31,
+     "trueDrawMsPerDraw": 13.672,
+     "legacyPreMinimapMsPerDraw": 11.879,
+     "minimapMsPerDraw": 1.794,
+     "playingDraws": 1780,
+     "activeDraws": 1780,
+     "oldActivePaintRate": 1,
+     "activeRafRate": 0.9989,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30010,
+     "wallWindowMs": 30015,
+     "hostCpuPercentWindow": 80.5,
+     "loadavgStart1": 12.017578125,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 2013.5,
+     "rssPrePlayMB": 1383.9,
+     "rssAfterPauseMB": 1876.4,
+     "rssAfterGcMB": 1569.4,
+     "heapAfterGcMB": 34.08,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "r32-gpu-awake-r4",
+     "file": "r32-gpu-awake-r4.json",
+     "appSha256": "37ddf06e78a55bcd4127ffabf5686ea6a97292ab509c2bf3ab574fbd498207ff",
+     "fpsSteady": 59.68,
+     "fpsOverall": 59.74,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 33.4,
+     "rafCount": 1793,
+     "draws": 1791,
+     "drawsPerSec": 59.68,
+     "trueDrawMsPerDraw": 13.443,
+     "legacyPreMinimapMsPerDraw": 11.601,
+     "minimapMsPerDraw": 1.842,
+     "playingDraws": 1791,
+     "activeDraws": 1780,
+     "oldActivePaintRate": 0.9939,
+     "activeRafRate": 0.9989,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30011.8,
+     "wallWindowMs": 30016,
+     "hostCpuPercentWindow": 44.3,
+     "loadavgStart1": 16.4111328125,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 2003.2,
+     "rssPrePlayMB": 1448.9,
+     "rssAfterPauseMB": 1854.7,
+     "rssAfterGcMB": 1539.9,
+     "heapAfterGcMB": 34.08,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "r32-gpu-awake-r5",
+     "file": "r32-gpu-awake-r5.json",
+     "appSha256": "37ddf06e78a55bcd4127ffabf5686ea6a97292ab509c2bf3ab574fbd498207ff",
+     "fpsSteady": 59.4,
+     "fpsOverall": 59.44,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 33.4,
+     "rafCount": 1784,
+     "draws": 1783,
+     "drawsPerSec": 59.4,
+     "trueDrawMsPerDraw": 13.489,
+     "legacyPreMinimapMsPerDraw": 11.711,
+     "minimapMsPerDraw": 1.778,
+     "playingDraws": 1783,
+     "activeDraws": 1783,
+     "oldActivePaintRate": 1,
+     "activeRafRate": 0.9994,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30014.4,
+     "wallWindowMs": 30020,
+     "hostCpuPercentWindow": 51.2,
+     "loadavgStart1": 11.19091796875,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 2005.8,
+     "rssPrePlayMB": 1335.5,
+     "rssAfterPauseMB": 1876.8,
+     "rssAfterGcMB": 1540.3,
+     "heapAfterGcMB": 34.07,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "r32-gpu-awake-r6",
+     "file": "r32-gpu-awake-r6.json",
+     "appSha256": "37ddf06e78a55bcd4127ffabf5686ea6a97292ab509c2bf3ab574fbd498207ff",
+     "fpsSteady": 59.64,
+     "fpsOverall": 59.71,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 33.4,
+     "rafCount": 1792,
+     "draws": 1790,
+     "drawsPerSec": 59.65,
+     "trueDrawMsPerDraw": 13.405,
+     "legacyPreMinimapMsPerDraw": 11.645,
+     "minimapMsPerDraw": 1.76,
+     "playingDraws": 1790,
+     "activeDraws": 1790,
+     "oldActivePaintRate": 1,
+     "activeRafRate": 0.9989,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30010.8,
+     "wallWindowMs": 30015,
+     "hostCpuPercentWindow": 44.9,
+     "loadavgStart1": 8.83447265625,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1963.4,
+     "rssPrePlayMB": 1358.8,
+     "rssAfterPauseMB": 1840.6,
+     "rssAfterGcMB": 1518.6,
+     "heapAfterGcMB": 34.09,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "r32-gpu-awake-r7",
+     "file": "r32-gpu-awake-r7.json",
+     "appSha256": "37ddf06e78a55bcd4127ffabf5686ea6a97292ab509c2bf3ab574fbd498207ff",
+     "fpsSteady": 59.44,
+     "fpsOverall": 59.49,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 33.4,
+     "rafCount": 1785,
+     "draws": 1784,
+     "drawsPerSec": 59.46,
+     "trueDrawMsPerDraw": 13.427,
+     "legacyPreMinimapMsPerDraw": 11.604,
+     "minimapMsPerDraw": 1.823,
+     "playingDraws": 1784,
+     "activeDraws": 1784,
+     "oldActivePaintRate": 1,
+     "activeRafRate": 0.9994,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30005.5,
+     "wallWindowMs": 30010,
+     "hostCpuPercentWindow": 46.7,
+     "loadavgStart1": 7.0546875,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1944.4,
+     "rssPrePlayMB": 1348.4,
+     "rssAfterPauseMB": 1825.1,
+     "rssAfterGcMB": 1531.5,
+     "heapAfterGcMB": 33.41,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "r32-gpu-awake-r8",
+     "file": "r32-gpu-awake-r8.json",
+     "appSha256": "37ddf06e78a55bcd4127ffabf5686ea6a97292ab509c2bf3ab574fbd498207ff",
+     "fpsSteady": 59.56,
+     "fpsOverall": 59.59,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 33.4,
+     "rafCount": 1788,
+     "draws": 1787,
+     "drawsPerSec": 59.55,
+     "trueDrawMsPerDraw": 13.444,
+     "legacyPreMinimapMsPerDraw": 11.616,
+     "minimapMsPerDraw": 1.828,
+     "playingDraws": 1787,
+     "activeDraws": 1784,
+     "oldActivePaintRate": 0.9983,
+     "activeRafRate": 0.9994,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30007.2,
+     "wallWindowMs": 30013,
+     "hostCpuPercentWindow": 46.6,
+     "loadavgStart1": 5.4541015625,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1973.5,
+     "rssPrePlayMB": 1370.9,
+     "rssAfterPauseMB": 1837.3,
+     "rssAfterGcMB": 1528,
+     "heapAfterGcMB": 33.41,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "r32-gpu-awake-r9",
+     "file": "r32-gpu-awake-r9.json",
+     "appSha256": "37ddf06e78a55bcd4127ffabf5686ea6a97292ab509c2bf3ab574fbd498207ff",
+     "fpsSteady": 58.84,
+     "fpsOverall": 59.04,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 33.3,
+     "raf_max": 33.4,
+     "rafCount": 1772,
+     "draws": 1770,
+     "drawsPerSec": 58.98,
+     "trueDrawMsPerDraw": 13.855,
+     "legacyPreMinimapMsPerDraw": 11.984,
+     "minimapMsPerDraw": 1.871,
+     "playingDraws": 1770,
+     "activeDraws": 1770,
+     "oldActivePaintRate": 1,
+     "activeRafRate": 0.9989,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30012.6,
+     "wallWindowMs": 30018,
+     "hostCpuPercentWindow": 92.7,
+     "loadavgStart1": 7.02294921875,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1983.9,
+     "rssPrePlayMB": 1339.6,
+     "rssAfterPauseMB": 1855.7,
+     "rssAfterGcMB": 1538.7,
+     "heapAfterGcMB": 34.08,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    }
+   ]
+  },
+  "r30_awake_n9": {
+   "n": 9,
+   "agg": {
+    "fpsSteady": {
+     "median": 60,
+     "min": 59.96,
+     "max": 60
+    },
+    "fpsOverall": {
+     "median": 60,
+     "min": 59.95,
+     "max": 60.03
+    },
+    "raf_p50": {
+     "median": 16.7,
+     "min": 16.7,
+     "max": 16.7
+    },
+    "raf_p90": {
+     "median": 16.7,
+     "min": 16.7,
+     "max": 16.7
+    },
+    "raf_p99": {
+     "median": 16.8,
+     "min": 16.8,
+     "max": 16.8
+    },
+    "raf_max": {
+     "median": 16.8,
+     "min": 16.8,
+     "max": 33.2
+    },
+    "rafCount": {
+     "median": 1800,
+     "min": 1799,
+     "max": 1801
+    },
+    "draws": {
+     "median": 1799,
+     "min": 1799,
+     "max": 1800
+    },
+    "drawsPerSec": {
+     "median": 59.96,
+     "min": 59.95,
+     "max": 59.98
+    },
+    "trueDrawMsPerDraw": {
+     "median": 8.117,
+     "min": 8.074,
+     "max": 8.203
+    },
+    "legacyPreMinimapMsPerDraw": {
+     "median": 6.296,
+     "min": 6.259,
+     "max": 6.372
+    },
+    "minimapMsPerDraw": {
+     "median": 1.817,
+     "min": 1.806,
+     "max": 1.831
+    },
+    "playingDraws": {
+     "median": 1799,
+     "min": 1799,
+     "max": 1800
+    },
+    "activeDraws": {
+     "median": 1798,
+     "min": 1792,
+     "max": 1800
+    },
+    "activeRafRate": {
+     "median": 0.9994,
+     "min": 0.9961,
+     "max": 1
+    },
+    "frameAdvance": {
+     "median": 599,
+     "min": 599,
+     "max": 599
+    },
+    "contentAdvanceMs": {
+     "median": 29942,
+     "min": 29942,
+     "max": 29942
+    },
+    "pageWindowMs": {
+     "median": 30003.6,
+     "min": 30000.4,
+     "max": 30009.6
+    },
+    "wallWindowMs": {
+     "median": 30009,
+     "min": 30005,
+     "max": 30014
+    },
+    "hostCpuPercentWindow": {
+     "median": 59.5,
+     "min": 53.6,
+     "max": 68.3
+    },
+    "loadavgStart1": {
+     "median": 8.9619140625,
+     "min": 7.37451171875,
+     "max": 12.81103515625
+    },
+    "rssPeakMB": {
+     "median": 1780.6,
+     "min": 1527.3,
+     "max": 1789.3
+    },
+    "rssPrePlayMB": {
+     "median": 1427.6,
+     "min": 1143.3,
+     "max": 1552.6
+    },
+    "rssAfterPauseMB": {
+     "median": 1653.4,
+     "min": 1459,
+     "max": 1675.5
+    },
+    "rssAfterGcMB": {
+     "median": 1476.3,
+     "min": 1284.5,
+     "max": 1531.4
+    },
+    "heapAfterGcMB": {
+     "median": 33.2,
+     "min": 33.19,
+     "max": 33.26
+    },
+    "pixelsPeakMB": {
+     "median": 48,
+     "min": 48,
+     "max": 48
+    }
+   },
+   "rows": [
+    {
+     "label": "r31-gpu-awake-r1@r31",
+     "file": "r31-gpu-awake-r1@r31.json",
+     "appSha256": "d4f90dd494f63cdb23527f5361e6596fb07b20818a466a52c86f88784d783e5c",
+     "fpsSteady": 60,
+     "fpsOverall": 60.03,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 16.8,
+     "rafCount": 1801,
+     "draws": 1799,
+     "drawsPerSec": 59.96,
+     "trueDrawMsPerDraw": 8.154,
+     "legacyPreMinimapMsPerDraw": 6.336,
+     "minimapMsPerDraw": 1.817,
+     "playingDraws": 1799,
+     "activeDraws": 1798,
+     "oldActivePaintRate": 0.9994,
+     "activeRafRate": 0.9989,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30003.6,
+     "wallWindowMs": 30009,
+     "hostCpuPercentWindow": 68.2,
+     "loadavgStart1": 8.3076171875,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1778.2,
+     "rssPrePlayMB": 1421.2,
+     "rssAfterPauseMB": 1651.3,
+     "rssAfterGcMB": 1531.4,
+     "heapAfterGcMB": 33.2,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "r31-gpu-awake-r2@r31",
+     "file": "r31-gpu-awake-r2@r31.json",
+     "appSha256": "d4f90dd494f63cdb23527f5361e6596fb07b20818a466a52c86f88784d783e5c",
+     "fpsSteady": 60,
+     "fpsOverall": 60,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 16.8,
+     "rafCount": 1800,
+     "draws": 1799,
+     "drawsPerSec": 59.97,
+     "trueDrawMsPerDraw": 8.081,
+     "legacyPreMinimapMsPerDraw": 6.259,
+     "minimapMsPerDraw": 1.822,
+     "playingDraws": 1799,
+     "activeDraws": 1799,
+     "oldActivePaintRate": 1,
+     "activeRafRate": 0.9994,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30000.5,
+     "wallWindowMs": 30005,
+     "hostCpuPercentWindow": 67.6,
+     "loadavgStart1": 11.5146484375,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1782.4,
+     "rssPrePlayMB": 1552.6,
+     "rssAfterPauseMB": 1675.5,
+     "rssAfterGcMB": 1489.4,
+     "heapAfterGcMB": 33.19,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "r31-gpu-awake-r3@r31",
+     "file": "r31-gpu-awake-r3@r31.json",
+     "appSha256": "d4f90dd494f63cdb23527f5361e6596fb07b20818a466a52c86f88784d783e5c",
+     "fpsSteady": 60,
+     "fpsOverall": 59.99,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 16.8,
+     "rafCount": 1800,
+     "draws": 1799,
+     "drawsPerSec": 59.95,
+     "trueDrawMsPerDraw": 8.117,
+     "legacyPreMinimapMsPerDraw": 6.301,
+     "minimapMsPerDraw": 1.815,
+     "playingDraws": 1799,
+     "activeDraws": 1793,
+     "oldActivePaintRate": 0.9967,
+     "activeRafRate": 0.9961,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30006,
+     "wallWindowMs": 30011,
+     "hostCpuPercentWindow": 56.4,
+     "loadavgStart1": 11.3779296875,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1787.2,
+     "rssPrePlayMB": 1449.8,
+     "rssAfterPauseMB": 1653.4,
+     "rssAfterGcMB": 1476.3,
+     "heapAfterGcMB": 33.26,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "r31-gpu-awake-r4@r31",
+     "file": "r31-gpu-awake-r4@r31.json",
+     "appSha256": "d4f90dd494f63cdb23527f5361e6596fb07b20818a466a52c86f88784d783e5c",
+     "fpsSteady": 60,
+     "fpsOverall": 59.99,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 16.8,
+     "rafCount": 1800,
+     "draws": 1799,
+     "drawsPerSec": 59.96,
+     "trueDrawMsPerDraw": 8.076,
+     "legacyPreMinimapMsPerDraw": 6.269,
+     "minimapMsPerDraw": 1.806,
+     "playingDraws": 1799,
+     "activeDraws": 1795,
+     "oldActivePaintRate": 0.9978,
+     "activeRafRate": 0.9994,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30003.1,
+     "wallWindowMs": 30007,
+     "hostCpuPercentWindow": 62.3,
+     "loadavgStart1": 8.9619140625,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1780.6,
+     "rssPrePlayMB": 1427.6,
+     "rssAfterPauseMB": 1648.9,
+     "rssAfterGcMB": 1462.1,
+     "heapAfterGcMB": 33.2,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "r31-gpu-awake-r5@r31",
+     "file": "r31-gpu-awake-r5@r31.json",
+     "appSha256": "d4f90dd494f63cdb23527f5361e6596fb07b20818a466a52c86f88784d783e5c",
+     "fpsSteady": 60,
+     "fpsOverall": 60.02,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 16.8,
+     "rafCount": 1801,
+     "draws": 1800,
+     "drawsPerSec": 59.98,
+     "trueDrawMsPerDraw": 8.074,
+     "legacyPreMinimapMsPerDraw": 6.261,
+     "minimapMsPerDraw": 1.813,
+     "playingDraws": 1800,
+     "activeDraws": 1792,
+     "oldActivePaintRate": 0.9956,
+     "activeRafRate": 0.9994,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30008.6,
+     "wallWindowMs": 30013,
+     "hostCpuPercentWindow": 53.6,
+     "loadavgStart1": 8.40234375,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1782.1,
+     "rssPrePlayMB": 1357.2,
+     "rssAfterPauseMB": 1658.3,
+     "rssAfterGcMB": 1475.9,
+     "heapAfterGcMB": 33.2,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "r31-gpu-awake-r6@r31",
+     "file": "r31-gpu-awake-r6@r31.json",
+     "appSha256": "d4f90dd494f63cdb23527f5361e6596fb07b20818a466a52c86f88784d783e5c",
+     "fpsSteady": 59.96,
+     "fpsOverall": 59.95,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 33.2,
+     "rafCount": 1799,
+     "draws": 1799,
+     "drawsPerSec": 59.95,
+     "trueDrawMsPerDraw": 8.203,
+     "legacyPreMinimapMsPerDraw": 6.372,
+     "minimapMsPerDraw": 1.831,
+     "playingDraws": 1799,
+     "activeDraws": 1799,
+     "oldActivePaintRate": 1,
+     "activeRafRate": 1,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30009.6,
+     "wallWindowMs": 30014,
+     "hostCpuPercentWindow": 68.3,
+     "loadavgStart1": 7.37451171875,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1724.3,
+     "rssPrePlayMB": 1471.4,
+     "rssAfterPauseMB": 1461.2,
+     "rssAfterGcMB": 1284.5,
+     "heapAfterGcMB": 33.19,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "r31-gpu-awake-r7@r31",
+     "file": "r31-gpu-awake-r7@r31.json",
+     "appSha256": "d4f90dd494f63cdb23527f5361e6596fb07b20818a466a52c86f88784d783e5c",
+     "fpsSteady": 60,
+     "fpsOverall": 59.98,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 16.8,
+     "rafCount": 1800,
+     "draws": 1800,
+     "drawsPerSec": 59.98,
+     "trueDrawMsPerDraw": 8.127,
+     "legacyPreMinimapMsPerDraw": 6.31,
+     "minimapMsPerDraw": 1.816,
+     "playingDraws": 1800,
+     "activeDraws": 1800,
+     "oldActivePaintRate": 1,
+     "activeRafRate": 1,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30007.6,
+     "wallWindowMs": 30012,
+     "hostCpuPercentWindow": 58.7,
+     "loadavgStart1": 8.87646484375,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1527.3,
+     "rssPrePlayMB": 1143.3,
+     "rssAfterPauseMB": 1459,
+     "rssAfterGcMB": 1286.3,
+     "heapAfterGcMB": 33.2,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "r31-gpu-awake-r8@r31",
+     "file": "r31-gpu-awake-r8@r31.json",
+     "appSha256": "d4f90dd494f63cdb23527f5361e6596fb07b20818a466a52c86f88784d783e5c",
+     "fpsSteady": 60,
+     "fpsOverall": 60,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 16.8,
+     "rafCount": 1800,
+     "draws": 1799,
+     "drawsPerSec": 59.96,
+     "trueDrawMsPerDraw": 8.087,
+     "legacyPreMinimapMsPerDraw": 6.268,
+     "minimapMsPerDraw": 1.819,
+     "playingDraws": 1799,
+     "activeDraws": 1794,
+     "oldActivePaintRate": 0.9972,
+     "activeRafRate": 0.9967,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30002.5,
+     "wallWindowMs": 30007,
+     "hostCpuPercentWindow": 59.3,
+     "loadavgStart1": 12.81103515625,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1789.3,
+     "rssPrePlayMB": 1352,
+     "rssAfterPauseMB": 1661.2,
+     "rssAfterGcMB": 1481.5,
+     "heapAfterGcMB": 33.26,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "r31-gpu-awake-r9@r31",
+     "file": "r31-gpu-awake-r9@r31.json",
+     "appSha256": "d4f90dd494f63cdb23527f5361e6596fb07b20818a466a52c86f88784d783e5c",
+     "fpsSteady": 60,
+     "fpsOverall": 60,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 16.8,
+     "rafCount": 1800,
+     "draws": 1799,
+     "drawsPerSec": 59.97,
+     "trueDrawMsPerDraw": 8.117,
+     "legacyPreMinimapMsPerDraw": 6.296,
+     "minimapMsPerDraw": 1.82,
+     "playingDraws": 1799,
+     "activeDraws": 1798,
+     "oldActivePaintRate": 0.9994,
+     "activeRafRate": 0.9989,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30000.4,
+     "wallWindowMs": 30005,
+     "hostCpuPercentWindow": 59.5,
+     "loadavgStart1": 11.22802734375,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1775.2,
+     "rssPrePlayMB": 1466.8,
+     "rssAfterPauseMB": 1667.2,
+     "rssAfterGcMB": 1486.9,
+     "heapAfterGcMB": 33.26,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    }
+   ]
+  },
+  "ab2_r30": {
+   "n": 4,
+   "agg": {
+    "fpsSteady": {
+     "median": 60,
+     "min": 60,
+     "max": 60
+    },
+    "fpsOverall": {
+     "median": 60.004999999999995,
+     "min": 59.99,
+     "max": 60.03
+    },
+    "raf_p50": {
+     "median": 16.7,
+     "min": 16.7,
+     "max": 16.7
+    },
+    "raf_p90": {
+     "median": 16.7,
+     "min": 16.7,
+     "max": 16.7
+    },
+    "raf_p99": {
+     "median": 16.8,
+     "min": 16.8,
+     "max": 16.8
+    },
+    "raf_max": {
+     "median": 16.8,
+     "min": 16.8,
+     "max": 16.8
+    },
+    "rafCount": {
+     "median": 1800.5,
+     "min": 1800,
+     "max": 1801
+    },
+    "draws": {
+     "median": 1799,
+     "min": 1799,
+     "max": 1800
+    },
+    "drawsPerSec": {
+     "median": 59.96,
+     "min": 59.96,
+     "max": 59.97
+    },
+    "trueDrawMsPerDraw": {
+     "median": 8.1875,
+     "min": 7.981,
+     "max": 8.662
+    },
+    "legacyPreMinimapMsPerDraw": {
+     "median": 6.3785,
+     "min": 6.194,
+     "max": 6.8
+    },
+    "minimapMsPerDraw": {
+     "median": 1.8079999999999998,
+     "min": 1.786,
+     "max": 1.862
+    },
+    "playingDraws": {
+     "median": 1799,
+     "min": 1799,
+     "max": 1800
+    },
+    "activeDraws": {
+     "median": 1798,
+     "min": 1793,
+     "max": 1800
+    },
+    "activeRafRate": {
+     "median": 0.99915,
+     "min": 0.9961,
+     "max": 0.9994
+    },
+    "frameAdvance": {
+     "median": 599,
+     "min": 599,
+     "max": 599
+    },
+    "contentAdvanceMs": {
+     "median": 29942,
+     "min": 29942,
+     "max": 29942
+    },
+    "pageWindowMs": {
+     "median": 30003.1,
+     "min": 30001.4,
+     "max": 30013.8
+    },
+    "wallWindowMs": {
+     "median": 30008,
+     "min": 30006,
+     "max": 30022
+    },
+    "hostCpuPercentWindow": {
+     "median": 64.4,
+     "min": 43.6,
+     "max": 92.9
+    },
+    "loadavgStart1": {
+     "median": 11.710205078125,
+     "min": 9.212890625,
+     "max": 17.921875
+    },
+    "rssPeakMB": {
+     "median": 1918.25,
+     "min": 1895.9,
+     "max": 1958.6
+    },
+    "rssPrePlayMB": {
+     "median": 1428.6,
+     "min": 1414.6,
+     "max": 1444.6
+    },
+    "rssAfterPauseMB": {
+     "median": 1781.65,
+     "min": 1338.6,
+     "max": 1802.1
+    },
+    "rssAfterGcMB": {
+     "median": 1549.6,
+     "min": 1172.1,
+     "max": 1562.3
+    },
+    "heapAfterGcMB": {
+     "median": 33.230000000000004,
+     "min": 33.2,
+     "max": 33.53
+    },
+    "pixelsPeakMB": {
+     "median": 48,
+     "min": 48,
+     "max": 48
+    }
+   },
+   "rows": [
+    {
+     "label": "m32-ab2-r30-r1",
+     "file": "m32-ab2-r30-r1.json",
+     "appSha256": "d4f90dd494f63cdb23527f5361e6596fb07b20818a466a52c86f88784d783e5c",
+     "fpsSteady": 60,
+     "fpsOverall": 59.99,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 16.8,
+     "rafCount": 1800,
+     "draws": 1799,
+     "drawsPerSec": 59.96,
+     "trueDrawMsPerDraw": 7.981,
+     "legacyPreMinimapMsPerDraw": 6.194,
+     "minimapMsPerDraw": 1.786,
+     "playingDraws": 1799,
+     "activeDraws": 1793,
+     "oldActivePaintRate": 0.9967,
+     "activeRafRate": 0.9961,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30003.1,
+     "wallWindowMs": 30008,
+     "hostCpuPercentWindow": 43.6,
+     "loadavgStart1": 9.212890625,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1912.1,
+     "rssPrePlayMB": 1414.6,
+     "rssAfterPauseMB": 1777.7,
+     "rssAfterGcMB": 1546.7,
+     "heapAfterGcMB": 33.26,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "m32-ab2-r30-r2",
+     "file": "m32-ab2-r30-r2.json",
+     "appSha256": "d4f90dd494f63cdb23527f5361e6596fb07b20818a466a52c86f88784d783e5c",
+     "fpsSteady": 60,
+     "fpsOverall": 60.01,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 16.8,
+     "rafCount": 1801,
+     "draws": 1800,
+     "drawsPerSec": 59.97,
+     "trueDrawMsPerDraw": 8.064,
+     "legacyPreMinimapMsPerDraw": 6.274,
+     "minimapMsPerDraw": 1.789,
+     "playingDraws": 1800,
+     "activeDraws": 1800,
+     "oldActivePaintRate": 1,
+     "activeRafRate": 0.9994,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30013.8,
+     "wallWindowMs": 30022,
+     "hostCpuPercentWindow": 55.7,
+     "loadavgStart1": 10.13134765625,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1924.4,
+     "rssPrePlayMB": 1421.9,
+     "rssAfterPauseMB": 1802.1,
+     "rssAfterGcMB": 1562.3,
+     "heapAfterGcMB": 33.53,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "m32-ab2-r30-r3",
+     "file": "m32-ab2-r30-r3.json",
+     "appSha256": "d4f90dd494f63cdb23527f5361e6596fb07b20818a466a52c86f88784d783e5c",
+     "fpsSteady": 60,
+     "fpsOverall": 60,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 16.8,
+     "rafCount": 1800,
+     "draws": 1799,
+     "drawsPerSec": 59.96,
+     "trueDrawMsPerDraw": 8.311,
+     "legacyPreMinimapMsPerDraw": 6.483,
+     "minimapMsPerDraw": 1.827,
+     "playingDraws": 1799,
+     "activeDraws": 1799,
+     "oldActivePaintRate": 1,
+     "activeRafRate": 0.9994,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30001.4,
+     "wallWindowMs": 30006,
+     "hostCpuPercentWindow": 73.1,
+     "loadavgStart1": 17.921875,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1895.9,
+     "rssPrePlayMB": 1435.3,
+     "rssAfterPauseMB": 1785.6,
+     "rssAfterGcMB": 1552.5,
+     "heapAfterGcMB": 33.2,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "m32-ab2-r30-r4",
+     "file": "m32-ab2-r30-r4.json",
+     "appSha256": "d4f90dd494f63cdb23527f5361e6596fb07b20818a466a52c86f88784d783e5c",
+     "fpsSteady": 60,
+     "fpsOverall": 60.03,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 16.8,
+     "rafCount": 1801,
+     "draws": 1799,
+     "drawsPerSec": 59.96,
+     "trueDrawMsPerDraw": 8.662,
+     "legacyPreMinimapMsPerDraw": 6.8,
+     "minimapMsPerDraw": 1.862,
+     "playingDraws": 1799,
+     "activeDraws": 1797,
+     "oldActivePaintRate": 0.9989,
+     "activeRafRate": 0.9989,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30003.1,
+     "wallWindowMs": 30008,
+     "hostCpuPercentWindow": 92.9,
+     "loadavgStart1": 13.2890625,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1958.6,
+     "rssPrePlayMB": 1444.6,
+     "rssAfterPauseMB": 1338.6,
+     "rssAfterGcMB": 1172.1,
+     "heapAfterGcMB": 33.2,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    }
+   ]
+  },
+  "ab2_r32": {
+   "n": 4,
+   "agg": {
+    "fpsSteady": {
+     "median": 59.46,
+     "min": 57.28,
+     "max": 59.68
+    },
+    "fpsOverall": {
+     "median": 59.495000000000005,
+     "min": 57.38,
+     "max": 59.6
+    },
+    "raf_p50": {
+     "median": 16.7,
+     "min": 16.7,
+     "max": 16.7
+    },
+    "raf_p90": {
+     "median": 16.7,
+     "min": 16.7,
+     "max": 16.7
+    },
+    "raf_p99": {
+     "median": 16.8,
+     "min": 16.8,
+     "max": 33.4
+    },
+    "raf_max": {
+     "median": 33.4,
+     "min": 33.4,
+     "max": 33.5
+    },
+    "rafCount": {
+     "median": 1785,
+     "min": 1722,
+     "max": 1789
+    },
+    "draws": {
+     "median": 1783.5,
+     "min": 1720,
+     "max": 1789
+    },
+    "drawsPerSec": {
+     "median": 59.44,
+     "min": 57.31,
+     "max": 59.6
+    },
+    "trueDrawMsPerDraw": {
+     "median": 13.55,
+     "min": 13.35,
+     "max": 14.242
+    },
+    "legacyPreMinimapMsPerDraw": {
+     "median": 11.719999999999999,
+     "min": 11.588,
+     "max": 12.361
+    },
+    "minimapMsPerDraw": {
+     "median": 1.831,
+     "min": 1.76,
+     "max": 1.881
+    },
+    "playingDraws": {
+     "median": 1783.5,
+     "min": 1720,
+     "max": 1789
+    },
+    "activeDraws": {
+     "median": 1782.5,
+     "min": 1713,
+     "max": 1787
+    },
+    "activeRafRate": {
+     "median": 0.9989,
+     "min": 0.9948,
+     "max": 0.9994
+    },
+    "frameAdvance": {
+     "median": 599,
+     "min": 599,
+     "max": 599
+    },
+    "contentAdvanceMs": {
+     "median": 29942,
+     "min": 29942,
+     "max": 29942
+    },
+    "pageWindowMs": {
+     "median": 30009.6,
+     "min": 30001.5,
+     "max": 30014.8
+    },
+    "wallWindowMs": {
+     "median": 30015.5,
+     "min": 30007,
+     "max": 30020
+    },
+    "hostCpuPercentWindow": {
+     "median": 59.95,
+     "min": 41.6,
+     "max": 98.2
+    },
+    "loadavgStart1": {
+     "median": 13.990478515625,
+     "min": 9.04052734375,
+     "max": 24.59326171875
+    },
+    "rssPeakMB": {
+     "median": 1974.6,
+     "min": 1856,
+     "max": 2019.1
+    },
+    "rssPrePlayMB": {
+     "median": 1414.4,
+     "min": 1356.2,
+     "max": 1491.8
+    },
+    "rssAfterPauseMB": {
+     "median": 1849.95,
+     "min": 1728.2,
+     "max": 1899.7
+    },
+    "rssAfterGcMB": {
+     "median": 1586.15,
+     "min": 1572.9,
+     "max": 1600.9
+    },
+    "heapAfterGcMB": {
+     "median": 34.085,
+     "min": 33.47,
+     "max": 34.12
+    },
+    "pixelsPeakMB": {
+     "median": 48,
+     "min": 48,
+     "max": 48
+    }
+   },
+   "rows": [
+    {
+     "label": "m32-ab2-r32-r1",
+     "file": "m32-ab2-r32-r1.json",
+     "appSha256": "37ddf06e78a55bcd4127ffabf5686ea6a97292ab509c2bf3ab574fbd498207ff",
+     "fpsSteady": 59.52,
+     "fpsOverall": 59.6,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 33.4,
+     "rafCount": 1788,
+     "draws": 1786,
+     "drawsPerSec": 59.53,
+     "trueDrawMsPerDraw": 13.414,
+     "legacyPreMinimapMsPerDraw": 11.588,
+     "minimapMsPerDraw": 1.826,
+     "playingDraws": 1786,
+     "activeDraws": 1784,
+     "oldActivePaintRate": 0.9989,
+     "activeRafRate": 0.9989,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30001.5,
+     "wallWindowMs": 30007,
+     "hostCpuPercentWindow": 43.9,
+     "loadavgStart1": 9.04052734375,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 2009.7,
+     "rssPrePlayMB": 1428.3,
+     "rssAfterPauseMB": 1879.7,
+     "rssAfterGcMB": 1590,
+     "heapAfterGcMB": 34.06,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "m32-ab2-r32-r2",
+     "file": "m32-ab2-r32-r2.json",
+     "appSha256": "37ddf06e78a55bcd4127ffabf5686ea6a97292ab509c2bf3ab574fbd498207ff",
+     "fpsSteady": 59.4,
+     "fpsOverall": 59.39,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 33.4,
+     "rafCount": 1782,
+     "draws": 1781,
+     "drawsPerSec": 59.35,
+     "trueDrawMsPerDraw": 13.686,
+     "legacyPreMinimapMsPerDraw": 11.85,
+     "minimapMsPerDraw": 1.836,
+     "playingDraws": 1781,
+     "activeDraws": 1781,
+     "oldActivePaintRate": 1,
+     "activeRafRate": 0.9994,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30006.3,
+     "wallWindowMs": 30012,
+     "hostCpuPercentWindow": 76,
+     "loadavgStart1": 11.80615234375,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1856,
+     "rssPrePlayMB": 1491.8,
+     "rssAfterPauseMB": 1728.2,
+     "rssAfterGcMB": 1572.9,
+     "heapAfterGcMB": 34.11,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "m32-ab2-r32-r3",
+     "file": "m32-ab2-r32-r3.json",
+     "appSha256": "37ddf06e78a55bcd4127ffabf5686ea6a97292ab509c2bf3ab574fbd498207ff",
+     "fpsSteady": 59.68,
+     "fpsOverall": 59.6,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 33.5,
+     "rafCount": 1789,
+     "draws": 1789,
+     "drawsPerSec": 59.6,
+     "trueDrawMsPerDraw": 13.35,
+     "legacyPreMinimapMsPerDraw": 11.59,
+     "minimapMsPerDraw": 1.76,
+     "playingDraws": 1789,
+     "activeDraws": 1787,
+     "oldActivePaintRate": 0.9989,
+     "activeRafRate": 0.9989,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30014.8,
+     "wallWindowMs": 30020,
+     "hostCpuPercentWindow": 41.6,
+     "loadavgStart1": 16.1748046875,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1939.5,
+     "rssPrePlayMB": 1356.2,
+     "rssAfterPauseMB": 1820.2,
+     "rssAfterGcMB": 1582.3,
+     "heapAfterGcMB": 33.47,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "m32-ab2-r32-r4",
+     "file": "m32-ab2-r32-r4.json",
+     "appSha256": "37ddf06e78a55bcd4127ffabf5686ea6a97292ab509c2bf3ab574fbd498207ff",
+     "fpsSteady": 57.28,
+     "fpsOverall": 57.38,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 33.4,
+     "raf_max": 33.4,
+     "rafCount": 1722,
+     "draws": 1720,
+     "drawsPerSec": 57.31,
+     "trueDrawMsPerDraw": 14.242,
+     "legacyPreMinimapMsPerDraw": 12.361,
+     "minimapMsPerDraw": 1.881,
+     "playingDraws": 1720,
+     "activeDraws": 1713,
+     "oldActivePaintRate": 0.9959,
+     "activeRafRate": 0.9948,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30012.9,
+     "wallWindowMs": 30019,
+     "hostCpuPercentWindow": 98.2,
+     "loadavgStart1": 24.59326171875,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 2019.1,
+     "rssPrePlayMB": 1400.5,
+     "rssAfterPauseMB": 1899.7,
+     "rssAfterGcMB": 1600.9,
+     "heapAfterGcMB": 34.12,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    }
+   ]
+  },
+  "exp_vhcache": {
+   "n": 3,
+   "agg": {
+    "fpsSteady": {
+     "median": 59.92,
+     "min": 59.8,
+     "max": 59.92
+    },
+    "fpsOverall": {
+     "median": 59.89,
+     "min": 59.82,
+     "max": 59.92
+    },
+    "raf_p50": {
+     "median": 16.7,
+     "min": 16.7,
+     "max": 16.7
+    },
+    "raf_p90": {
+     "median": 16.7,
+     "min": 16.7,
+     "max": 16.7
+    },
+    "raf_p99": {
+     "median": 16.8,
+     "min": 16.8,
+     "max": 16.8
+    },
+    "raf_max": {
+     "median": 33.4,
+     "min": 33.3,
+     "max": 33.4
+    },
+    "rafCount": {
+     "median": 1797,
+     "min": 1795,
+     "max": 1798
+    },
+    "draws": {
+     "median": 1796,
+     "min": 1794,
+     "max": 1797
+    },
+    "drawsPerSec": {
+     "median": 59.85,
+     "min": 59.79,
+     "max": 59.89
+    },
+    "trueDrawMsPerDraw": {
+     "median": 12.68,
+     "min": 12.636,
+     "max": 12.754
+    },
+    "legacyPreMinimapMsPerDraw": {
+     "median": 10.938,
+     "min": 10.85,
+     "max": 10.94
+    },
+    "minimapMsPerDraw": {
+     "median": 1.786,
+     "min": 1.741,
+     "max": 1.813
+    },
+    "playingDraws": {
+     "median": 1796,
+     "min": 1794,
+     "max": 1797
+    },
+    "activeDraws": {
+     "median": 1794,
+     "min": 1793,
+     "max": 1796
+    },
+    "activeRafRate": {
+     "median": 0.9994,
+     "min": 0.9978,
+     "max": 0.9994
+    },
+    "frameAdvance": {
+     "median": 599,
+     "min": 599,
+     "max": 599
+    },
+    "contentAdvanceMs": {
+     "median": 29942,
+     "min": 29942,
+     "max": 29942
+    },
+    "pageWindowMs": {
+     "median": 30007,
+     "min": 30006.4,
+     "max": 30007.5
+    },
+    "wallWindowMs": {
+     "median": 30011,
+     "min": 30010,
+     "max": 30012
+    },
+    "hostCpuPercentWindow": {
+     "median": 41.2,
+     "min": 36.5,
+     "max": 46.1
+    },
+    "loadavgStart1": {
+     "median": 13.33447265625,
+     "min": 9.900390625,
+     "max": 18.79248046875
+    },
+    "rssPeakMB": {
+     "median": 2002.6,
+     "min": 1994,
+     "max": 2016.4
+    },
+    "rssPrePlayMB": {
+     "median": 1435.7,
+     "min": 1390.3,
+     "max": 1447.1
+    },
+    "rssAfterPauseMB": {
+     "median": 1865.4,
+     "min": 1861.4,
+     "max": 1877.5
+    },
+    "rssAfterGcMB": {
+     "median": 1596.8,
+     "min": 1593.1,
+     "max": 1607.9
+    },
+    "heapAfterGcMB": {
+     "median": 33.5,
+     "min": 33.43,
+     "max": 34.08
+    },
+    "pixelsPeakMB": {
+     "median": 48,
+     "min": 48,
+     "max": 48
+    }
+   },
+   "rows": [
+    {
+     "label": "m32-exp-vhcache-r1",
+     "file": "m32-exp-vhcache-r1.json",
+     "appSha256": "d0251b844a9b3be3bcbabe699ce6a34477e1e12acaea51d734833cbbcaa1098f",
+     "fpsSteady": 59.8,
+     "fpsOverall": 59.82,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 33.4,
+     "rafCount": 1795,
+     "draws": 1794,
+     "drawsPerSec": 59.79,
+     "trueDrawMsPerDraw": 12.754,
+     "legacyPreMinimapMsPerDraw": 10.94,
+     "minimapMsPerDraw": 1.813,
+     "playingDraws": 1794,
+     "activeDraws": 1793,
+     "oldActivePaintRate": 0.9994,
+     "activeRafRate": 0.9994,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30007,
+     "wallWindowMs": 30011,
+     "hostCpuPercentWindow": 46.1,
+     "loadavgStart1": 18.79248046875,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1994,
+     "rssPrePlayMB": 1390.3,
+     "rssAfterPauseMB": 1865.4,
+     "rssAfterGcMB": 1596.8,
+     "heapAfterGcMB": 34.08,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "m32-exp-vhcache-r2",
+     "file": "m32-exp-vhcache-r2.json",
+     "appSha256": "d0251b844a9b3be3bcbabe699ce6a34477e1e12acaea51d734833cbbcaa1098f",
+     "fpsSteady": 59.92,
+     "fpsOverall": 59.89,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 33.3,
+     "rafCount": 1797,
+     "draws": 1796,
+     "drawsPerSec": 59.85,
+     "trueDrawMsPerDraw": 12.68,
+     "legacyPreMinimapMsPerDraw": 10.938,
+     "minimapMsPerDraw": 1.741,
+     "playingDraws": 1796,
+     "activeDraws": 1796,
+     "oldActivePaintRate": 1,
+     "activeRafRate": 0.9994,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30006.4,
+     "wallWindowMs": 30010,
+     "hostCpuPercentWindow": 41.2,
+     "loadavgStart1": 13.33447265625,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 2016.4,
+     "rssPrePlayMB": 1447.1,
+     "rssAfterPauseMB": 1877.5,
+     "rssAfterGcMB": 1607.9,
+     "heapAfterGcMB": 33.43,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "m32-exp-vhcache-r3",
+     "file": "m32-exp-vhcache-r3.json",
+     "appSha256": "d0251b844a9b3be3bcbabe699ce6a34477e1e12acaea51d734833cbbcaa1098f",
+     "fpsSteady": 59.92,
+     "fpsOverall": 59.92,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 33.4,
+     "rafCount": 1798,
+     "draws": 1797,
+     "drawsPerSec": 59.89,
+     "trueDrawMsPerDraw": 12.636,
+     "legacyPreMinimapMsPerDraw": 10.85,
+     "minimapMsPerDraw": 1.786,
+     "playingDraws": 1797,
+     "activeDraws": 1794,
+     "oldActivePaintRate": 0.9983,
+     "activeRafRate": 0.9978,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30007.5,
+     "wallWindowMs": 30012,
+     "hostCpuPercentWindow": 36.5,
+     "loadavgStart1": 9.900390625,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 2002.6,
+     "rssPrePlayMB": 1435.7,
+     "rssAfterPauseMB": 1861.4,
+     "rssAfterGcMB": 1593.1,
+     "heapAfterGcMB": 33.5,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    }
+   ]
+  },
+  "exp_r30terrain": {
+   "n": 2,
+   "agg": {
+    "fpsSteady": {
+     "median": 60,
+     "min": 60,
+     "max": 60
+    },
+    "fpsOverall": {
+     "median": 60.015,
+     "min": 60.01,
+     "max": 60.02
+    },
+    "raf_p50": {
+     "median": 16.7,
+     "min": 16.7,
+     "max": 16.7
+    },
+    "raf_p90": {
+     "median": 16.7,
+     "min": 16.7,
+     "max": 16.7
+    },
+    "raf_p99": {
+     "median": 16.8,
+     "min": 16.8,
+     "max": 16.8
+    },
+    "raf_max": {
+     "median": 16.8,
+     "min": 16.8,
+     "max": 16.8
+    },
+    "rafCount": {
+     "median": 1801,
+     "min": 1801,
+     "max": 1801
+    },
+    "draws": {
+     "median": 1800,
+     "min": 1800,
+     "max": 1800
+    },
+    "drawsPerSec": {
+     "median": 59.98,
+     "min": 59.98,
+     "max": 59.98
+    },
+    "trueDrawMsPerDraw": {
+     "median": 7.9465,
+     "min": 7.901,
+     "max": 7.992
+    },
+    "legacyPreMinimapMsPerDraw": {
+     "median": 6.1815,
+     "min": 6.145,
+     "max": 6.218
+    },
+    "minimapMsPerDraw": {
+     "median": 1.7639999999999998,
+     "min": 1.755,
+     "max": 1.773
+    },
+    "playingDraws": {
+     "median": 1800,
+     "min": 1800,
+     "max": 1800
+    },
+    "activeDraws": {
+     "median": 1795.5,
+     "min": 1791,
+     "max": 1800
+    },
+    "activeRafRate": {
+     "median": 0.9994,
+     "min": 0.9994,
+     "max": 0.9994
+    },
+    "frameAdvance": {
+     "median": 599,
+     "min": 599,
+     "max": 599
+    },
+    "contentAdvanceMs": {
+     "median": 29942,
+     "min": 29942,
+     "max": 29942
+    },
+    "pageWindowMs": {
+     "median": 30010.050000000003,
+     "min": 30008.7,
+     "max": 30011.4
+    },
+    "wallWindowMs": {
+     "median": 30014.5,
+     "min": 30013,
+     "max": 30016
+    },
+    "hostCpuPercentWindow": {
+     "median": 35.349999999999994,
+     "min": 33.3,
+     "max": 37.4
+    },
+    "loadavgStart1": {
+     "median": 7.1083984375,
+     "min": 6.734375,
+     "max": 7.482421875
+    },
+    "rssPeakMB": {
+     "median": 1869.4,
+     "min": 1766.6,
+     "max": 1972.2
+    },
+    "rssPrePlayMB": {
+     "median": 1438.95,
+     "min": 1414.4,
+     "max": 1463.5
+    },
+    "rssAfterPauseMB": {
+     "median": 1747.15,
+     "min": 1644.5,
+     "max": 1849.8
+    },
+    "rssAfterGcMB": {
+     "median": 1554.95,
+     "min": 1522,
+     "max": 1587.9
+    },
+    "heapAfterGcMB": {
+     "median": 33.375,
+     "min": 33.37,
+     "max": 33.38
+    },
+    "pixelsPeakMB": {
+     "median": 48,
+     "min": 48,
+     "max": 48
+    }
+   },
+   "rows": [
+    {
+     "label": "m32-exp-r30terr-r1",
+     "file": "m32-exp-r30terr-r1.json",
+     "appSha256": "57e8837d4faa4715372520c62ced84e6a4018692121f66c3807b5a110477c206",
+     "fpsSteady": 60,
+     "fpsOverall": 60.02,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 16.8,
+     "rafCount": 1801,
+     "draws": 1800,
+     "drawsPerSec": 59.98,
+     "trueDrawMsPerDraw": 7.901,
+     "legacyPreMinimapMsPerDraw": 6.145,
+     "minimapMsPerDraw": 1.755,
+     "playingDraws": 1800,
+     "activeDraws": 1800,
+     "oldActivePaintRate": 1,
+     "activeRafRate": 0.9994,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30008.7,
+     "wallWindowMs": 30013,
+     "hostCpuPercentWindow": 33.3,
+     "loadavgStart1": 7.482421875,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1766.6,
+     "rssPrePlayMB": 1414.4,
+     "rssAfterPauseMB": 1644.5,
+     "rssAfterGcMB": 1522,
+     "heapAfterGcMB": 33.38,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "m32-exp-r30terr-r2",
+     "file": "m32-exp-r30terr-r2.json",
+     "appSha256": "57e8837d4faa4715372520c62ced84e6a4018692121f66c3807b5a110477c206",
+     "fpsSteady": 60,
+     "fpsOverall": 60.01,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 16.8,
+     "rafCount": 1801,
+     "draws": 1800,
+     "drawsPerSec": 59.98,
+     "trueDrawMsPerDraw": 7.992,
+     "legacyPreMinimapMsPerDraw": 6.218,
+     "minimapMsPerDraw": 1.773,
+     "playingDraws": 1800,
+     "activeDraws": 1791,
+     "oldActivePaintRate": 0.995,
+     "activeRafRate": 0.9994,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30011.4,
+     "wallWindowMs": 30016,
+     "hostCpuPercentWindow": 37.4,
+     "loadavgStart1": 6.734375,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1972.2,
+     "rssPrePlayMB": 1463.5,
+     "rssAfterPauseMB": 1849.8,
+     "rssAfterGcMB": 1587.9,
+     "heapAfterGcMB": 33.37,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    }
+   ]
+  },
+  "exp_opt": {
+   "n": 3,
+   "agg": {
+    "fpsSteady": {
+     "median": 60,
+     "min": 60,
+     "max": 60
+    },
+    "fpsOverall": {
+     "median": 59.99,
+     "min": 59.99,
+     "max": 59.99
+    },
+    "raf_p50": {
+     "median": 16.7,
+     "min": 16.7,
+     "max": 16.7
+    },
+    "raf_p90": {
+     "median": 16.7,
+     "min": 16.7,
+     "max": 16.7
+    },
+    "raf_p99": {
+     "median": 16.8,
+     "min": 16.8,
+     "max": 16.8
+    },
+    "raf_max": {
+     "median": 16.8,
+     "min": 16.8,
+     "max": 16.8
+    },
+    "rafCount": {
+     "median": 1800,
+     "min": 1800,
+     "max": 1800
+    },
+    "draws": {
+     "median": 1799,
+     "min": 1799,
+     "max": 1799
+    },
+    "drawsPerSec": {
+     "median": 59.96,
+     "min": 59.96,
+     "max": 59.96
+    },
+    "trueDrawMsPerDraw": {
+     "median": 6.539,
+     "min": 6.516,
+     "max": 6.57
+    },
+    "legacyPreMinimapMsPerDraw": {
+     "median": 4.782,
+     "min": 4.763,
+     "max": 4.811
+    },
+    "minimapMsPerDraw": {
+     "median": 1.757,
+     "min": 1.752,
+     "max": 1.758
+    },
+    "playingDraws": {
+     "median": 1799,
+     "min": 1799,
+     "max": 1799
+    },
+    "activeDraws": {
+     "median": 1796,
+     "min": 1788,
+     "max": 1799
+    },
+    "activeRafRate": {
+     "median": 0.9994,
+     "min": 0.9994,
+     "max": 0.9994
+    },
+    "frameAdvance": {
+     "median": 599,
+     "min": 599,
+     "max": 599
+    },
+    "contentAdvanceMs": {
+     "median": 29942,
+     "min": 29942,
+     "max": 29942
+    },
+    "pageWindowMs": {
+     "median": 30003.2,
+     "min": 30002.9,
+     "max": 30003.5
+    },
+    "wallWindowMs": {
+     "median": 30008,
+     "min": 30007,
+     "max": 30008
+    },
+    "hostCpuPercentWindow": {
+     "median": 33.1,
+     "min": 31.5,
+     "max": 34
+    },
+    "loadavgStart1": {
+     "median": 6.46044921875,
+     "min": 5.56298828125,
+     "max": 6.759765625
+    },
+    "rssPeakMB": {
+     "median": 1783.1,
+     "min": 1783,
+     "max": 1982.3
+    },
+    "rssPrePlayMB": {
+     "median": 1471,
+     "min": 1435,
+     "max": 1471.9
+    },
+    "rssAfterPauseMB": {
+     "median": 1674.7,
+     "min": 1660.6,
+     "max": 1863
+    },
+    "rssAfterGcMB": {
+     "median": 1534.3,
+     "min": 1499.9,
+     "max": 1595.5
+    },
+    "heapAfterGcMB": {
+     "median": 33.45,
+     "min": 33.44,
+     "max": 33.45
+    },
+    "pixelsPeakMB": {
+     "median": 48,
+     "min": 48,
+     "max": 48
+    }
+   },
+   "rows": [
+    {
+     "label": "m32-exp-opt-r1",
+     "file": "m32-exp-opt-r1.json",
+     "appSha256": "0090673abde47bcfd376db462ccda869b5c4080208a56c3ff6f0c59e1cac1b91",
+     "fpsSteady": 60,
+     "fpsOverall": 59.99,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 16.8,
+     "rafCount": 1800,
+     "draws": 1799,
+     "drawsPerSec": 59.96,
+     "trueDrawMsPerDraw": 6.57,
+     "legacyPreMinimapMsPerDraw": 4.811,
+     "minimapMsPerDraw": 1.758,
+     "playingDraws": 1799,
+     "activeDraws": 1799,
+     "oldActivePaintRate": 1,
+     "activeRafRate": 0.9994,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30003.2,
+     "wallWindowMs": 30008,
+     "hostCpuPercentWindow": 34,
+     "loadavgStart1": 6.46044921875,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1783,
+     "rssPrePlayMB": 1471.9,
+     "rssAfterPauseMB": 1674.7,
+     "rssAfterGcMB": 1499.9,
+     "heapAfterGcMB": 33.45,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "m32-exp-opt-r2",
+     "file": "m32-exp-opt-r2.json",
+     "appSha256": "0090673abde47bcfd376db462ccda869b5c4080208a56c3ff6f0c59e1cac1b91",
+     "fpsSteady": 60,
+     "fpsOverall": 59.99,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 16.8,
+     "rafCount": 1800,
+     "draws": 1799,
+     "drawsPerSec": 59.96,
+     "trueDrawMsPerDraw": 6.539,
+     "legacyPreMinimapMsPerDraw": 4.782,
+     "minimapMsPerDraw": 1.757,
+     "playingDraws": 1799,
+     "activeDraws": 1796,
+     "oldActivePaintRate": 0.9983,
+     "activeRafRate": 0.9994,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30002.9,
+     "wallWindowMs": 30007,
+     "hostCpuPercentWindow": 33.1,
+     "loadavgStart1": 6.759765625,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1783.1,
+     "rssPrePlayMB": 1435,
+     "rssAfterPauseMB": 1660.6,
+     "rssAfterGcMB": 1534.3,
+     "heapAfterGcMB": 33.45,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    },
+    {
+     "label": "m32-exp-opt-r3",
+     "file": "m32-exp-opt-r3.json",
+     "appSha256": "0090673abde47bcfd376db462ccda869b5c4080208a56c3ff6f0c59e1cac1b91",
+     "fpsSteady": 60,
+     "fpsOverall": 59.99,
+     "raf_p50": 16.7,
+     "raf_p90": 16.7,
+     "raf_p99": 16.8,
+     "raf_max": 16.8,
+     "rafCount": 1800,
+     "draws": 1799,
+     "drawsPerSec": 59.96,
+     "trueDrawMsPerDraw": 6.516,
+     "legacyPreMinimapMsPerDraw": 4.763,
+     "minimapMsPerDraw": 1.752,
+     "playingDraws": 1799,
+     "activeDraws": 1788,
+     "oldActivePaintRate": 0.9939,
+     "activeRafRate": 0.9994,
+     "frameAdvance": 599,
+     "contentAdvanceMs": 29942,
+     "pageWindowMs": 30003.5,
+     "wallWindowMs": 30008,
+     "hostCpuPercentWindow": 31.5,
+     "loadavgStart1": 5.56298828125,
+     "consoleErrors": 0,
+     "afterErrors": 0,
+     "rssPeakMB": 1982.3,
+     "rssPrePlayMB": 1471,
+     "rssAfterPauseMB": 1863,
+     "rssAfterGcMB": 1595.5,
+     "heapAfterGcMB": 33.44,
+     "musicEnabled": false,
+     "musicPlays": 0,
+     "musicError": null,
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLogN": 0,
+     "pixelsPeakMB": 48,
+     "failedImgs": 0,
+     "failedMeta": 0,
+     "atPause": {
+      "frame": 1799,
+      "timeMs": 90074,
+      "rows": 2498
+     }
+    }
+   ]
+  }
+ },
+ "singles": {
+  "r32_long120_awake": {
+   "label": "r32-long120-awake",
+   "file": "r32-long120-awake.json",
+   "appSha256": "37ddf06e78a55bcd4127ffabf5686ea6a97292ab509c2bf3ab574fbd498207ff",
+   "fpsSteady": 58.67,
+   "fpsOverall": 58.71,
+   "raf_p50": 16.7,
+   "raf_p90": 16.7,
+   "raf_p99": 33.3,
+   "raf_max": 33.5,
+   "rafCount": 7046,
+   "draws": 7044,
+   "drawsPerSec": 58.69,
+   "trueDrawMsPerDraw": 13.895,
+   "legacyPreMinimapMsPerDraw": 12.038,
+   "minimapMsPerDraw": 1.856,
+   "playingDraws": 7044,
+   "activeDraws": 2188,
+   "oldActivePaintRate": 0.3106,
+   "activeRafRate": 0.9997,
+   "frameAdvance": 2383,
+   "contentAdvanceMs": 119936,
+   "pageWindowMs": 120011.1,
+   "wallWindowMs": 120016,
+   "hostCpuPercentWindow": 57.4,
+   "loadavgStart1": 22.51611328125,
+   "consoleErrors": 0,
+   "afterErrors": 0,
+   "rssPeakMB": 2094.8,
+   "rssPrePlayMB": 1345.3,
+   "rssAfterPauseMB": 2094.8,
+   "rssAfterGcMB": 1904,
+   "heapAfterGcMB": 36.38,
+   "musicEnabled": false,
+   "musicPlays": 0,
+   "musicError": null,
+   "sfx": true,
+   "musicApi": true,
+   "voice": true,
+   "voiceLogN": 0,
+   "pixelsPeakMB": 48,
+   "failedImgs": 0,
+   "failedMeta": 0,
+   "atPause": {
+    "frame": 3583,
+    "timeMs": 180068,
+    "rows": 3069
+   }
+  },
+  "r31_long120_awake": {
+   "label": "r31-long120-awake@r30",
+   "file": "r31-long120-awake@r30.json",
+   "appSha256": "d4f90dd494f63cdb23527f5361e6596fb07b20818a466a52c86f88784d783e5c",
+   "fpsSteady": 60,
+   "fpsOverall": 60,
+   "raf_p50": 16.7,
+   "raf_p90": 16.7,
+   "raf_p99": 16.8,
+   "raf_max": 16.8,
+   "rafCount": 7201,
+   "draws": 7200,
+   "drawsPerSec": 59.99,
+   "trueDrawMsPerDraw": 8.418,
+   "legacyPreMinimapMsPerDraw": 6.641,
+   "minimapMsPerDraw": 1.776,
+   "playingDraws": 7200,
+   "activeDraws": 2216,
+   "oldActivePaintRate": 0.3078,
+   "activeRafRate": 0.9999,
+   "frameAdvance": 2383,
+   "contentAdvanceMs": 119936,
+   "pageWindowMs": 120010.5,
+   "wallWindowMs": 120015,
+   "hostCpuPercentWindow": 66,
+   "loadavgStart1": 8.228515625,
+   "consoleErrors": 0,
+   "afterErrors": 0,
+   "rssPeakMB": 1794.5,
+   "rssPrePlayMB": 1359,
+   "rssAfterPauseMB": 1626.5,
+   "rssAfterGcMB": 1474.8,
+   "heapAfterGcMB": 35.27,
+   "musicEnabled": false,
+   "musicPlays": 0,
+   "musicError": null,
+   "sfx": true,
+   "musicApi": true,
+   "voice": true,
+   "voiceLogN": 0,
+   "pixelsPeakMB": 48,
+   "failedImgs": 0,
+   "failedMeta": 0,
+   "atPause": {
+    "frame": 3583,
+    "timeMs": 180068,
+    "rows": 3069
+   }
+  },
+  "exp_opt_120": {
+   "label": "m32-exp-opt-120",
+   "file": "m32-exp-opt-120.json",
+   "appSha256": "0090673abde47bcfd376db462ccda869b5c4080208a56c3ff6f0c59e1cac1b91",
+   "fpsSteady": 60,
+   "fpsOverall": 60,
+   "raf_p50": 16.7,
+   "raf_p90": 16.7,
+   "raf_p99": 16.8,
+   "raf_max": 16.8,
+   "rafCount": 7200,
+   "draws": 7199,
+   "drawsPerSec": 59.99,
+   "trueDrawMsPerDraw": 7.094,
+   "legacyPreMinimapMsPerDraw": 5.277,
+   "minimapMsPerDraw": 1.816,
+   "playingDraws": 7199,
+   "activeDraws": 2218,
+   "oldActivePaintRate": 0.3081,
+   "activeRafRate": 0.9985,
+   "frameAdvance": 2383,
+   "contentAdvanceMs": 119936,
+   "pageWindowMs": 120000,
+   "wallWindowMs": 120005,
+   "hostCpuPercentWindow": 46.8,
+   "loadavgStart1": 5.05615234375,
+   "consoleErrors": 0,
+   "afterErrors": 0,
+   "rssPeakMB": 2069.3,
+   "rssPrePlayMB": 1383.2,
+   "rssAfterPauseMB": 2069.3,
+   "rssAfterGcMB": 1885.1,
+   "heapAfterGcMB": 35.57,
+   "musicEnabled": false,
+   "musicPlays": 0,
+   "musicError": null,
+   "sfx": true,
+   "musicApi": true,
+   "voice": true,
+   "voiceLogN": 0,
+   "pixelsPeakMB": 48,
+   "failedImgs": 0,
+   "failedMeta": 0,
+   "atPause": {
+    "frame": 3583,
+    "timeMs": 180068,
+    "rows": 3069
+   }
+  }
+ },
+ "verdict": {
+  "r32_vs_r30": "REGRESSION: steady fps 60.00 -> 59.44, trueDraw 8.117 -> 13.489 ms (+66%), one 33 ms frame in every 30 s run, 120s ~2.2% frames late; cause = R31-TER-FIX shared-vertex terrain block in draw()",
+  "attribution": "reverting only the terrain block to R30 restores 7.9 ms / 60 fps; optimizing with per-frame vertex screen table restores 6.5 ms / 60 fps with pixel-identical output",
+  "memory": "R32 RSS +~200 MB vs R30 and creeping upward over 120 s (2034-2059 MB at 110 s vs ~1582 MB); also present in the terrain-optimized variant, so independent of the terrain regression; 120 s insufficient to call it a leak"
+ }
+}

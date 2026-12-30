@@ -1,0 +1,191 @@
+--- snapshot-prod/app.css	2026-12-25 16:09:28
++++ candidate/app.css	2026-12-25 19:19:55
+@@ -1,4 +1,5 @@
+-/* game-ui v1 — 1920x1080 in-game-style HUD over an isometric canvas.
++/* R28-C6 HUD-CLEAN candidate: removes ref-fitted default HUD pieces (evidence: W3-R28-UI-EVIDENCE-2026-12-25).
++   game-ui v1 — 1920x1080 in-game-style HUD over an isometric canvas.
+    Uses real extracted UI material PNGs served from playback/ui/extracted/materials. */
+ * { box-sizing: border-box; }
+ [hidden] { display: none !important; }
+@@ -14,50 +15,48 @@
+ #stage canvas#map.dragging { cursor: grabbing; }
+ #stage canvas#map.pointing { cursor: pointer; }
+ .ui { position: absolute; pointer-events: none; user-select: none; -webkit-user-drag: none; image-rendering: auto; }
+-.res-bg { left: 0; top: 0; width: 875px; height: 138px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.55)); }
+-.res-ico { width: 42px; height: 42px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.7)); }
++.res-bg { left: 0; top: 0; width: 875px; height: 138px; }
++.res-ico { width: 42px; height: 42px; }
+ .hud-num { position: absolute; font-family: "Palatino Linotype", "Book Antiqua", "Georgia", "SimSun", serif; font-weight: 700; color: #ffedbd; text-shadow: 0 2px 2px #000, 0 0 6px rgba(0,0,0,.9); letter-spacing: .01em; white-space: nowrap; pointer-events: none; }
+-.res-val { top: 19px; width: 92px; font-size: 18px; line-height: 24px; font-weight: 600; text-align: left; color: #f8efd8; }
+-/* final 21:50 layout: AgeTextLabel (625,15.5,190x25), FontIndex 2 PointSize 44 -> 22 px at 1080p */
+-.hud-age { position: absolute; left: 625px; top: 15.5px; width: 190px; height: 25px; line-height: 25px; text-align: center; font-size: 20px; font-weight: 700; color: #fff0c0; text-shadow: 0 2px 3px #000, 0 0 5px rgba(0,0,0,.95); letter-spacing: .06em; pointer-events: none; white-space: nowrap; z-index: 3; }
+-/* W3 AgeBar: native ProgressBar material AgeBar.png (284x38) drawn at 188x27 at (625,15) from the supplementary-shot fit.
+-   #age-bar clips from the left (fill width = progress); z-index 1 keeps it above the resource-panel wood slot, below the
+-   AgeTextLabel (canvas #hudtext z7 / DOM .hud-age z3); the shield is later in DOM with the same z-index, so it stays on top.
+-   Idle (not upgrading / no fit) => [hidden], the dark wooden slot of CivAfriResourcePanel shows through untouched. */
+-.age-bar { position: absolute; left: 625px; top: 15px; width: 188px; height: 27px; overflow: hidden; pointer-events: none; z-index: 1; }
+-.age-bar i { display: block; height: 100%; width: 0; background: url(/ui/AgeBar.png) 0 0 / 188px 27px no-repeat; }
+-.idle-ico { left: 522.5px; top: 11px; width: 35px; height: 35px; pointer-events: none; opacity: .95; }
+-.hud-idle { position: absolute; left: 522px; top: 28px; width: 30px; height: 16px; text-align: right; line-height: 16px; font-size: 13px; color: #e8d8a8; text-shadow: 0 1px 2px #000; pointer-events: none; }
+-.hud-idle b { font-family: Georgia, serif; color: #ffe8b0; }
+-/* t80: CivAfri age shield matched against reference 10 (shield_castle_age_afri_normal.png at 72x62, top-left 564,0) */
+-.age-shield { left: 564px; top: 0; width: 72px; height: 62px; z-index: 1; }
+-
+-#clock { position: absolute; left: 850px; top: 0; width: 500px; text-align: center; pointer-events: none; z-index: 3; }
+-.clock-main { font-family: "Palatino Linotype", "Book Antiqua", "Georgia", serif; font-size: 34px; font-weight: 700; color: #ffedc4; text-shadow: 0 2px 4px #000, 0 0 12px rgba(0,0,0,.9); letter-spacing: .08em; line-height: 40px; margin-top: 2px; }
++/* resourcepanel.json storage labels: CentreLeft (108,60) 100x34 Font0/34 -> (54,30) 50x17 17px white (JSON TextColor). */
++.res-val { top: 21.5px; width: 60px; font-size: 17px; line-height: 17px; font-weight: 400; text-align: left; color: #ffffff; }
++/* resourcepanel.json AgeTextLabel (0,0,380x50, TextAnchor BottomCentre) Font2/44 -> 22px white; slot at (625,15.5,190x25). */
++.hud-age { position: absolute; left: 625px; top: 15.5px; width: 190px; height: 25px; line-height: 25px; text-align: center; font-size: 22px; font-weight: 400; color: #ffffff; text-shadow: none; pointer-events: none; white-space: nowrap; z-index: 3; }
++/* R28-C6: fitted .age-bar red progress fill REMOVED (no engine data for the ageUps window). */
++/* resourcepanel.json Idle Button CentreCentre(1080,57) 70x70 -> (522.5,11,35x35), Normal state. */
++.idle-ico { left: 522.5px; top: 11px; width: 35px; height: 35px; pointer-events: none; }
++/* R28-C6: .hud-idle placeholder count REMOVED (no data binding in this prototype). */
++/* worldtimerpanel.json WorldTimer Anchor TopLeft(1700,0) -> (850,0); Label TopLeft(0,12) 1000x40 -> (850,6,500x20) Font3/40 -> 20px white. */
++#clock { position: absolute; left: 850px; top: 0; width: 500px; text-align: left; pointer-events: none; z-index: 3; }
++.clock-main { font-size: 20px; font-weight: 400; color: #ffffff; text-shadow: none; line-height: 20px; margin-top: 6px; }
+ .clock-sub { font-family: "Microsoft YaHei", "SimHei", sans-serif; font-size: 12px; color: #e2d2a8; text-shadow: 0 1px 2px #000; letter-spacing: .03em; }
+ .clock-sub b { color: #ffe6a6; font-family: Georgia, serif; }
+ 
+-.menu-bg { left: 1542px; top: 0; width: 378px; height: 138px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.55)); }
+-.menu-ico { position: absolute; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.7)); }
++.menu-bg { left: 1542px; top: 0; width: 378px; height: 138px; }
++.menu-ico { position: absolute; pointer-events: none; }
+ 
+ /* left side panels (event log / chat) — real layout rectangles, semi-opaque parchment-dark boxes */
+-.side-panel { position: absolute; z-index: 4; background: linear-gradient(180deg, rgba(17,14,10,.82), rgba(11,9,7,.78)); border: 1px solid rgba(176,139,72,.55); border-radius: 3px; box-shadow: 0 2px 10px rgba(0,0,0,.55), inset 0 0 24px rgba(0,0,0,.55); padding: 5px 8px 6px; }
++/* notificationpanel.json EventBackground (0,0,600x250) / ChatBackground (0,300,600x500): BlackPanel_* nine-slice, TextBox TopLeft(10,10) Font3/40 -> 20px, x0.5. No CSS gradient / gold border / radius / shadow. */
++.side-panel { position: absolute; z-index: 4; padding: 5px 5px 0; }
++.bp9-host { background: none; border: 0; border-radius: 0; box-shadow: none; }
++.bp9 { position: absolute; pointer-events: none; z-index: 0; display: block; }
++.bp9-host > *:not(.bp9) { position: relative; z-index: 1; }
+ .side-title { font-size: 13px; color: #f3d99a; letter-spacing: .08em; border-bottom: 1px solid rgba(176,139,72,.35); padding-bottom: 2px; margin-bottom: 3px; text-shadow: 0 1px 2px #000; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 7px; line-height: 1.25; }
+ .side-title .st { white-space: nowrap; flex: none; }
+ /* final 21:50 reference: event log / chat boxes contain text only (no header row inside the 125/250 px boxes) */
+ #event-panel .side-title, #chat-panel .side-title { display: none; }
+ .side-note { font-family: "Microsoft YaHei", sans-serif; font-size: 8px; color: #b9a97f; letter-spacing: 0; line-height: 1.3; }
+-.side-body { font-family: "Microsoft YaHei", "SimSun", sans-serif; font-size: 11.5px; line-height: 1.55; color: #eadfbe; overflow: hidden; }
++.side-body { font-size: 20px; line-height: 22px; color: #eadfbe; overflow: hidden; }
+ .side-body .ph { color: #a89a78; font-size: 10.5px; }
+-.log-line { font-family: "Microsoft YaHei", "SimSun", sans-serif; font-size: 10px; line-height: 1.36; margin-bottom: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 1px #000; }
++.log-line { font-size: 20px; line-height: 22px; margin-bottom: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: none; }
+ .log-line .lt { color: #a99a78; font-family: Georgia, serif; font-size: 8.5px; margin-right: 3px; }
+ .log-line.other { color: #f0e4c2; }
+-.chat-line { margin-bottom: 3px; color: #f1e7c8; text-shadow: 0 1px 1px #000; }
++.chat-line { margin-bottom: 0; color: #f1e7c8; text-shadow: none; }
+ .chat-line .p { color: #ffd98a; font-weight: 600; margin-right: 4px; }
+ .chat-line .t { color: #a99a78; font-size: 9.5px; margin-right: 4px; font-family: Georgia, serif; }
+ 
+ /* reference-aligned score list box: [1564..1918]×[685..873] (observed in game/17; JSON 200x200 box is not the outer list frame) */
+-#score-panel { position: absolute; left: 1564px; top: 685px; width: 356px; height: 214px; z-index: 4; /* W3-R25: reference panel is a translucent dark-brown box over the world, solved regressively over the 18 refs: alpha~0.90, fill(gamma)->(37,33,21); the reference interior ends at y~898 (R24 stopped at 872); bevel border: 2px light top, dark->light->mid left edge, highlight right edge; no outer drop shadow or inset glow. */ background: linear-gradient(180deg, rgba(37,32,21,.90) 0%, rgba(37,32,21,.90) 55%, rgba(34,31,23,.90) 100%); border: 0; border-radius: 0; padding: 10px 8px 4px; box-shadow: inset 0 2px 0 rgba(168,150,138,.85), inset 1px 0 0 rgba(150,128,108,.8), inset -1px 0 0 rgba(124,110,98,.75); }
++html.oldsb #score-panel { position: absolute; left: 1564px; top: 685px; width: 356px; height: 214px; z-index: 4; /* W3-R25: reference panel is a translucent dark-brown box over the world, solved regressively over the 18 refs: alpha~0.90, fill(gamma)->(37,33,21); the reference interior ends at y~898 (R24 stopped at 872); bevel border: 2px light top, dark->light->mid left edge, highlight right edge; no outer drop shadow or inset glow. */ background: linear-gradient(180deg, rgba(37,32,21,.90) 0%, rgba(37,32,21,.90) 55%, rgba(34,31,23,.90) 100%); border: 0; border-radius: 0; padding: 10px 8px 4px; box-shadow: inset 0 2px 0 rgba(168,150,138,.85), inset 1px 0 0 rgba(150,128,108,.8), inset -1px 0 0 rgba(124,110,98,.75); }
+ /* t84 scoreboard DOM (MSDF mode hides #score-rows with opacity 0; canvas drawScoreboard is the visible copy).
+    Row pitch 24, 19x19 player-colour rank block, right-aligned player-colour dual score, civ + age badge. */
+ .score-row { display: flex; align-items: center; gap: 2px; height: 19px; margin-top: 5px; font-family: "Microsoft YaHei", sans-serif; font-size: 14px; font-weight: 700; color: var(--pc, #f0e6ca); text-shadow: 0 1px 1px #000; white-space: nowrap; }
+@@ -69,24 +68,35 @@
+ .score-row .age { width: 25px; height: 25px; flex: none; }
+ .score-row.dead .nm, .score-row.dead .sc { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+ 
+-.map-bg { left: 1489.5px; top: 873px; width: 430px; height: 206.5px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.6)); }
+-#minimap { position: absolute; left: 1555.5px; top: 891px; width: 348px; height: 187.5px; z-index: 2; border: 1px solid rgba(0,0,0,.6); background: #1a140d; }
+-.mini-btn { position: absolute; z-index: 3; opacity: .92; pointer-events: none; }
++.map-bg { left: 1489.5px; top: 873px; width: 430px; height: 206.5px; }
++/* mappanel.json MapView CentreCentre(472,216) 720x400 -> (1555.5,891,348x187.5); no CSS border / background (not in JSON). */
++#minimap { position: absolute; left: 1555.5px; top: 891px; width: 348px; height: 187.5px; z-index: 2; }
++/* four original Normal-state buttons at JSON positions; no fitted opacity. */
++.mini-btn { position: absolute; z-index: 3; pointer-events: none; }
+ 
+ /* ===== final 21:50 reference-aligned replay chrome at far left [7..250]×[889..1072]; controls at layout coords ===== */
+-#replay-chrome { position: absolute; left: 0; top: 0; width: 260px; height: 1080px; z-index: 6; pointer-events: none; }
+-#rg-art { position: absolute; left: 0; top: 889px; width: 250px; height: 190.5px; overflow: hidden; filter: drop-shadow(0 3px 6px rgba(0,0,0,.6)); }
+-#rg-art img { position: absolute; left: 0; top: -16px; width: 330px; height: 206.5px; }
+-#watch-player { position: absolute; left: 22.5px; top: 922px; width: 171.5px; height: 20.5px; display: flex; align-items: center; padding: 0 20px 0 7px; background: rgba(14,11,8,.8); border: 1px solid rgba(178,140,74,.65); border-radius: 2px; font-family: "Microsoft YaHei", sans-serif; font-size: 11px; color: #f2e2b8; text-shadow: 0 1px 2px #000; box-sizing: border-box; pointer-events: auto; }
+-#watch-player b { color: #ffe7ad; font-weight: 600; }
+-#watch-player img { position: absolute; right: 0; top: -3px; width: 23px; height: 18px; opacity: .9; }
+-.rg-check { position: absolute; display: flex; align-items: center; gap: 3px; font-family: "KaiTi", "SimSun", serif; font-size: 12.5px; color: #f5e8c6; text-shadow: 0 1px 2px #000; white-space: nowrap; }
++/* R28-C6: JSON BackgroundLeft is 330x206.5 at (0,873); the old 260px-wide z6 hit layer covered the record table's "得分" (x274.5-330). Width now 0 so only the drawn controls/buttons receive pointer events. */
++#replay-chrome { position: absolute; left: 0; top: 0; width: 0; height: 1080px; z-index: 6; pointer-events: none; }
++/* commandpanel.json BackgroundLeft TopLeft(0,0) 660x413 -> (0,873,330x206.5); no fitted 250x190.5 crop / no top-16 offset. */
++#rg-art { position: absolute; left: 0; top: 873px; width: 330px; height: 206.5px; }
++#rg-art img { position: absolute; left: 0; top: 0; width: 330px; height: 206.5px; }
++/* commandpanel.json WatchPlayer DropDown: ValueBox 343x41 -> 171.5x20.5 at (22.5,922); widthleft/right 22 -> 11; Button (298,12,31x23) -> (149,6,15.5x11.5). */
++#watch-player { position: absolute; left: 22.5px; top: 922px; width: 171.5px; height: 20.5px; font-size: 17.5px; color: #ffffff; box-sizing: border-box; pointer-events: auto; }
++#watch-player b { font-weight: 400; }
++#watch-player .wp-s { position: absolute; top: 0; height: 20.5px; pointer-events: none; }
++#watch-player .wp-l { left: 0; width: 11px; }
++#watch-player .wp-m { left: 11px; width: 149.5px; }
++#watch-player .wp-r { left: 160.5px; width: 11px; }
++#watch-player .wp-t { position: absolute; left: 4px; top: 0; line-height: 20.5px; white-space: nowrap; z-index: 1; }
++#watch-player .wp-b { position: absolute; left: 149px; top: 6px; width: 15.5px; height: 11.5px; pointer-events: none; }
++/* commandpanel.json checkbox labels: Label TopLeft(43,0,300x35) Font0/35 -> white 17.5px (no KaiTi / 12.5px fitted size). */
++.rg-check { position: absolute; display: flex; align-items: center; gap: 3px; font-size: 17.5px; color: #ffffff; text-shadow: none; white-space: nowrap; }
+ .rg-check img { width: 17.5px; height: 17.5px; flex: none; }
+-.rg-btn { position: absolute; width: 35px; height: 35px; padding: 0; border: 1px solid rgba(170,136,74,.55); border-radius: 3px; background: rgba(14,11,8,.55); cursor: pointer; pointer-events: auto; z-index: 2; box-shadow: 0 1px 3px rgba(0,0,0,.55); }
+-.rg-btn img { width: 100%; height: 100%; display: block; pointer-events: none; }
+-.rg-btn:hover { filter: brightness(1.25); border-color: rgba(255,225,160,.8); }
+-.rg-btn:active { transform: translateY(1px); }
+-.rg-btn.on { border-color: #ffe7ad; box-shadow: 0 0 0 1px rgba(255,231,173,.5), 0 0 8px rgba(240,197,105,.45); }
++/* machine JSON buttons: 70x70 -> 35x35 original Normal/Active faces. No CSS box, border, glow, hover filter or press offset. */
++.rg-btn { position: absolute; width: 35px; height: 35px; padding: 0; border: 0; border-radius: 0; background: none; cursor: pointer; pointer-events: auto; z-index: 2; box-shadow: none; }
++.rg-btn img { width: 35px; height: 35px; display: block; pointer-events: none; }
++.rg-btn:hover, .rg-btn:active { filter: none; }
++/* 0.5x slot uses PlayChapter face mirrored (material table: Slow=PlayChapter*; no Slow* file) — kept from prod. */
+ .rg-btn .slow { transform: scaleX(-1); }
+ .rg-statview { display: none; }
+ 
+@@ -107,7 +117,7 @@
+ #seek::-webkit-slider-thumb { -webkit-appearance: none; width: 11px; height: 15px; margin-top: -5.5px; background: linear-gradient(180deg, #ffeec4, #b58a45); border: 1px solid #2a1c0a; border-radius: 2px; box-shadow: 0 1px 3px #000; }
+ .t-ticks { display: flex; justify-content: space-between; font-family: Georgia, serif; font-size: 7.5px; color: #b7a781; margin-top: 0; padding: 0 1px; line-height: 1.1; }
+ 
+-.sel-bg { left: 258px; top: 873px; width: 684px; height: 206.5px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.6)); }
++.sel-bg { left: 258px; top: 873px; width: 684px; height: 206.5px; z-index: 8; }
+ #selection { position: absolute; left: 292px; top: 907px; width: 590px; height: 166px; z-index: 5; font-family: "Microsoft YaHei", sans-serif; color: #2e1d0b; }
+ .sel-empty { margin-top: 15px; text-align: center; font-size: 15.5px; font-weight: 600; color: #2c1c0a; text-shadow: 0 1px 0 rgba(255,244,210,.45); letter-spacing: .02em; line-height: 1.6; }
+ .sel-empty small { display: block; font-size: 9.5px; font-weight: 400; color: #5d4526; margin-top: 4px; letter-spacing: 0; line-height: 1.5; }
+@@ -130,9 +140,9 @@
+ .sel-tag.warn { color: #6b2b10; border-color: rgba(150,74,36,.7); }
+ .sel-tag.js { color: #143f5e; border-color: rgba(40,104,150,.55); }
+ 
+-#banner { position: absolute; left: 570px; top: 55px; width: 260px; height: 50px; z-index: 8; }
+-#banner .bp { position: absolute; width: 50px; height: 50px; opacity: .0; }
+-.banner-text { position: absolute; inset: 0; display: grid; place-items: center; font-size: 15px; color: #ffe9b5; text-shadow: 0 1px 3px #000; background: rgba(12,10,7,.86); border: 1px solid rgba(176,139,72,.5); }
++/* GameNotificationPanel.json Collection TopLeft(1140,110) 520x100 -> (570,55,260x50); Surround BlackPanel_* nine-slice; Font0/40 -> 20px. */
++#banner { position: absolute; left: 570px; top: 55px; width: 260px; height: 50px; z-index: 8; padding: 5px; }
++#banner .banner-text { position: absolute; left: 5px; top: 5px; right: 5px; bottom: 5px; display: grid; place-items: center; font-size: 20px; color: #ffffff; text-shadow: none; background: none; border: 0; }
+ 
+ #badge { position: absolute; left: 850px; top: 60px; width: 500px; z-index: 9; text-align: center; font-family: "Microsoft YaHei", sans-serif; font-size: 9px; color: rgba(236,224,192,.8); background: rgba(8,7,5,.5); border: 1px solid rgba(150,120,64,.25); border-radius: 2px; padding: 1px 6px; text-shadow: 0 1px 2px #000; letter-spacing: .01em; }
+ #badge b { color: #ffe3a6; font-weight: 600; }
+@@ -159,14 +169,16 @@
+ /* t80: default no-selection bottom panel = real RecordPanelTableFull (684x206.5 at [258,873]).
+    Text is painted on #hudtext by drawRecordTable() with the game MSDF font; DOM rows hold only
+    the real age shield / civ emblem icons and the player-colour number box. */
+-#record-table { position: absolute; left: 258px; top: 873px; width: 684px; height: 206.5px; z-index: 4; pointer-events: none; }
+-#record-table .rt-bg { left: 0; top: 0; width: 684px; height: 206.5px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.6)); }
++/* R28-C6: z 8 so the JSON-width BackgroundLeft (0..330) is painted UNDER the record panel (x 258..942); at z4 the restored 330px art covered the "得分" header. */
++#record-table { position: absolute; left: 258px; top: 873px; width: 684px; height: 206.5px; z-index: 8; pointer-events: none; }
++#record-table .rt-bg { left: 0; top: 0; width: 684px; height: 206.5px; }
+ #record-rows { position: absolute; left: 0; top: 0; width: 684px; height: 206.5px; }
+-.rt-row { position: absolute; left: 0; width: 100%; height: 16.57px; }
++/* commandpanel.json ListBox TopLeft(33,116,1190x262) linesize 30 linespacer 1.5 -> rows 15px pitch 15.75; columns 30,30,30,30,330,154,... -> x 16.5/31.5/46.5/61.5/76.5 then 77-wide value columns. */
++.rt-row { position: absolute; left: 0; width: 100%; height: 15px; }
+ .rt-row img { position: absolute; pointer-events: none; -webkit-user-drag: none; }
+-.rt-row .rt-age { left: 15px; top: 0.2px; width: 17px; height: 15px; }
+-.rt-row .rt-civ { left: 32px; top: 1px; width: 17px; height: 17px; }
+-.rt-row .rt-num { position: absolute; left: 49px; top: 1px; width: 13px; height: 15px; border: 1px solid rgba(22,13,6,.88); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
++.rt-row .rt-age { left: 16.5px; top: 0; width: 15px; height: 15px; }
++.rt-row .rt-civ { left: 31.5px; top: 0; width: 15px; height: 15px; }
++.rt-row .rt-num { position: absolute; left: 46.5px; top: 0; width: 15px; height: 15px; }
+ #loading, #fatal { position: absolute; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at center, #1b1710 0%, #060504 78%); }
+ .load-card, .fatal-card { text-align: center; max-width: 620px; }
+ .load-card h2 { font-family: "Palatino Linotype", "KaiTi", serif; font-size: 28px; color: #f6dfa8; letter-spacing: .08em; margin: 16px 0 6px; }
+@@ -192,8 +204,8 @@
+ 
+ /* W3-HUD-FIX-R11 opt-in static HUD underlays (?hudfix=bottom|top|score or all). Default: [hidden] -> original path byte-identical. */
+ #hudfix-top { left: 0; top: 0; width: 1920px; height: 26px; object-fit: fill; }
+-#hudfix-bottom { left: 0; top: 1044px; width: 1920px; height: 36px; object-fit: fill; clip-path: inset(0 420px 0 900px); }
+-html.hudfix-score #score-panel { left: 1562px; }
++#hudfix-bottom { left: 0; top: 1044px; width: 1920px; height: 36px; object-fit: fill; }
++/* R28-C6: removed fitted clip-path inset(0 420px 0 900px); removed html.hudfix-score #score-panel shift (panel is default-off). */
+ 
+ /* ===== W3-R19-HUD candidate (isolated A/B): original 36px recorded-game button faces + age tile geometry =====
+    Part switches: html.r19-btntop (top prev/next pair), html.r19-btnbot (bottom transport row), html.r19-rt (score-table age tiles). */

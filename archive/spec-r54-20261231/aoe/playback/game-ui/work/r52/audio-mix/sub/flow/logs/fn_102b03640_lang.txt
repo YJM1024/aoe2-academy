@@ -1,0 +1,180 @@
+0x102b03640: sub      sp, sp, #0x180
+0x102b03644: stp      x24, x23, [sp, #0x140]
+0x102b03648: stp      x22, x21, [sp, #0x150]
+0x102b0364c: stp      x20, x19, [sp, #0x160]
+0x102b03650: stp      x29, x30, [sp, #0x170]
+0x102b03654: add      x29, sp, #0x170
+0x102b03658: mov      x21, x2
+0x102b0365c: mov      x20, x1
+0x102b03660: mov      x19, x0
+0x102b03664: adrp     x8, #0x1047da000
+0x102b03668: ldr      x8, [x8, #0xb78]
+0x102b0366c: ldr      x8, [x8]
+0x102b03670: stur     x8, [x29, #-0x38]
+0x102b03674: bl       #0x101158e8c
+0x102b03678: cbz      w0, #0x102b036d0
+0x102b0367c: cmp      w20, #0xd
+0x102b03680: b.ne     #0x102b036c0
+0x102b03684: adrp     x8, #0x105708000
+0x102b03688: add      x8, x8, #0x7a8
+0x102b0368c: ldrb     w8, [x8, #2]
+0x102b03690: cmp      w8, #2
+0x102b03694: b.lo     #0x102b036bc
+0x102b03698: adrp     x8, #0x105708000
+0x102b0369c: add      x8, x8, #0x788
+0x102b036a0: ldr      x0, [x8]
+0x102b036a4: adrp     x2, #0x10418b000
+0x102b036a8: add      x2, x2, #0xf5f   ; -> 0x10418bf5f "Setting language to Simplified Chinese"
+0x102b036ac: mov      w1, #2
+0x102b036b0: mov      w3, #0
+0x102b036b4: mov      x4, #0
+0x102b036b8: bl       #0x102f8de48
+0x102b036bc: mov      w20, #0xf
+0x102b036c0: tbnz     w21, #0, #0x102b03704
+0x102b036c4: ldr      w8, [x19, #0xa4]
+0x102b036c8: cmp      w20, w8
+0x102b036cc: b.ne     #0x102b03704
+0x102b036d0: mov      w0, #1
+0x102b036d4: ldur     x8, [x29, #-0x38]
+0x102b036d8: adrp     x9, #0x1047da000
+0x102b036dc: ldr      x9, [x9, #0xb78]
+0x102b036e0: ldr      x9, [x9]
+0x102b036e4: cmp      x9, x8
+0x102b036e8: b.ne     #0x102b0390c
+0x102b036ec: ldp      x29, x30, [sp, #0x170]
+0x102b036f0: ldp      x20, x19, [sp, #0x160]
+0x102b036f4: ldp      x22, x21, [sp, #0x150]
+0x102b036f8: ldp      x24, x23, [sp, #0x140]
+0x102b036fc: add      sp, sp, #0x180
+0x102b03700: ret      
+0x102b03704: mov      x0, x20
+0x102b03708: bl       #0x1028bdc90
+0x102b0370c: ldr      w23, [x0]
+0x102b03710: ldr      x21, [x0, #8]
+0x102b03714: str      wzr, [sp, #0x24]
+0x102b03718: add      x0, sp, #0x24
+0x102b0371c: mov      x1, x21
+0x102b03720: mov      w2, #0x41
+0x102b03724: bl       #0x103dc4138
+0x102b03728: add      x0, sp, #0x24
+0x102b0372c: bl       #0x1012d80bc
+0x102b03730: cmp      w0, #1
+0x102b03734: b.ne     #0x102b037ac
+0x102b03738: mov      w8, #-1
+0x102b0373c: str      w8, [x19, #0xa4]
+0x102b03740: adrp     x22, #0x10569c000
+0x102b03744: add      x22, x22, #0xe60
+0x102b03748: mov      x1, x22
+0x102b0374c: bl       #0x102b03a78
+0x102b03750: mov      x0, x19
+0x102b03754: mov      x1, x21
+0x102b03758: bl       #0x102b02500
+0x102b0375c: mov      x1, x22
+0x102b03760: mov      w2, #1
+0x102b03764: bl       #0x102b03404
+0x102b03768: cbz      w0, #0x102b037ac
+0x102b0376c: adrp     x8, #0x105708000
+0x102b03770: add      x8, x8, #0x7a8
+0x102b03774: ldrb     w8, [x8, #2]
+0x102b03778: cbz      w8, #0x102b037a0
+0x102b0377c: adrp     x8, #0x105708000
+0x102b03780: add      x8, x8, #0x788
+0x102b03784: ldr      x0, [x8]
+0x102b03788: adrp     x2, #0x10418b000
+0x102b0378c: add      x2, x2, #0xf86   ; -> 0x10418bf86 "Language sound banks loaded"
+0x102b03790: mov      w1, #2
+0x102b03794: mov      w3, #0
+0x102b03798: mov      x4, #0
+0x102b0379c: bl       #0x102f8de48
+0x102b037a0: str      w20, [x19, #0xa4]
+0x102b037a4: mov      w0, #1
+0x102b037a8: b        #0x102b036d4
+0x102b037ac: adrp     x22, #0x105708000
+0x102b037b0: add      x22, x22, #0x788
+0x102b037b4: ldr      x0, [x22]
+0x102b037b8: mov      w8, #0xf
+0x102b037bc: str      w8, [sp, #0x18]
+0x102b037c0: str      x21, [sp, #0x10]
+0x102b037c4: mov      w8, #2
+0x102b037c8: str      w8, [sp, #8]
+0x102b037cc: str      w23, [sp]
+0x102b037d0: adrp     x23, #0x105708000
+0x102b037d4: add      x23, x23, #0x7a8
+0x102b037d8: ldrb     w8, [x23, #2]
+0x102b037dc: cmp      w8, #2
+0x102b037e0: b.lo     #0x102b03808
+0x102b037e4: add      x8, sp, #0x10
+0x102b037e8: mov      x9, sp
+0x102b037ec: stp      x8, x9, [x29, #-0x48]
+0x102b037f0: adrp     x2, #0x10418b000
+0x102b037f4: add      x2, x2, #0xfa2   ; -> 0x10418bfa2 "Language %s (%i) failed, attempting fallback"
+0x102b037f8: sub      x4, x29, #0x48
+0x102b037fc: mov      w1, #2
+0x102b03800: mov      w3, #2
+0x102b03804: bl       #0x102f8de48
+0x102b03808: bl       #0x1028c5708
+0x102b0380c: ldr      x8, [x0]
+0x102b03810: ldr      x8, [x8, #8]
+0x102b03814: blr      x8
+0x102b03818: bl       #0x1028bdc90
+0x102b0381c: ldr      w21, [x0]
+0x102b03820: cmp      w21, #0xd
+0x102b03824: b.ne     #0x102b03834
+0x102b03828: mov      w0, #0xf
+0x102b0382c: bl       #0x1028bdc90
+0x102b03830: ldr      w21, [x0]
+0x102b03834: cmn      w21, #1
+0x102b03838: ccmp     w21, w20, #4, ne
+0x102b0383c: b.ne     #0x102b03878
+0x102b03840: ldrb     w8, [x23, #2]
+0x102b03844: cmp      w20, #2
+0x102b03848: b.ne     #0x102b038d4
+0x102b0384c: cmp      w8, #2
+0x102b03850: b.lo     #0x102b03870
+0x102b03854: ldr      x0, [x22]
+0x102b03858: adrp     x2, #0x10418c000
+0x102b0385c: add      x2, x2, #0x1e   ; -> 0x10418c01e "No language was set, all fallbacks failed"
+0x102b03860: mov      w1, #2
+0x102b03864: mov      w3, #0
+0x102b03868: mov      x4, #0
+0x102b0386c: bl       #0x102f8de48
+0x102b03870: mov      w0, #0
+0x102b03874: b        #0x102b036d4
+0x102b03878: ldr      x8, [x0, #8]
+0x102b0387c: ldr      x0, [x22]
+0x102b03880: mov      w9, #0xf
+0x102b03884: str      w9, [sp, #0x18]
+0x102b03888: str      x8, [sp, #0x10]
+0x102b0388c: mov      w8, #2
+0x102b03890: str      w8, [sp, #8]
+0x102b03894: str      w21, [sp]
+0x102b03898: ldrb     w8, [x23, #2]
+0x102b0389c: cmp      w8, #2
+0x102b038a0: b.lo     #0x102b038c8
+0x102b038a4: add      x8, sp, #0x10
+0x102b038a8: mov      x9, sp
+0x102b038ac: stp      x8, x9, [x29, #-0x48]
+0x102b038b0: adrp     x2, #0x10418b000
+0x102b038b4: add      x2, x2, #0xfcf   ; -> 0x10418bfcf "Setting language to current Steam language %s (%i)"
+0x102b038b8: sub      x4, x29, #0x48
+0x102b038bc: mov      w1, #2
+0x102b038c0: mov      w3, #2
+0x102b038c4: bl       #0x102f8de48
+0x102b038c8: mov      x0, x19
+0x102b038cc: mov      x1, x21
+0x102b038d0: b        #0x102b03900
+0x102b038d4: cmp      w8, #2
+0x102b038d8: b.lo     #0x102b038f8
+0x102b038dc: ldr      x0, [x22]
+0x102b038e0: adrp     x2, #0x10418c000
+0x102b038e4: add      x2, x2, #2   ; -> 0x10418c002 "Setting language to English"
+0x102b038e8: mov      w1, #2
+0x102b038ec: mov      w3, #0
+0x102b038f0: mov      x4, #0
+0x102b038f4: bl       #0x102f8de48
+0x102b038f8: mov      x0, x19
+0x102b038fc: mov      w1, #2
+0x102b03900: mov      w2, #0
+0x102b03904: bl       #0x102b03640
+0x102b03908: b        #0x102b036d4
+0x102b0390c: bl       #0x103dc2e24

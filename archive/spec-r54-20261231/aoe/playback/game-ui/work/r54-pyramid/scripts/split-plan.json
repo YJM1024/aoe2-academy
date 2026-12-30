@@ -1,0 +1,2416 @@
+{
+  "schemaVersion": "r54-pyramid-split-1",
+  "language": "zh-CN",
+  "source": {
+    "path": "playback/game-ui/work/r53/console/SPEC-FULL.md",
+    "sha256": "f32b2e4c427f540d4b0496b1af370d0c96f8296defab58f1ebf76730b531a5e4",
+    "bytes": 444639,
+    "lines": 3115,
+    "lineEnding": "LF",
+    "lineModel": "L1–L3114 每行以单个 LF 结尾；L3115 为文件末尾空行（零字节、无换行）。字节偏移 off[i] = 前 i 行字节数，off[3115]=444639。",
+    "opensFences": [
+      "```",
+      "~~~"
+    ],
+    "containsHtmlComment": false
+  },
+  "r54Root": "playback/game-ui/work/r54-pyramid",
+  "topLevel": {
+    "file": "INDEX.md",
+    "role": "navigation",
+    "containsSourceCopy": false,
+    "maxBytes": 15000,
+    "required": [
+      "这份规范是什么",
+      "怎么读",
+      "卷列表与每卷覆盖什么",
+      "去哪个文件找什么",
+      "流程索引入口",
+      "规则编号索引入口",
+      "完整性核对结论入口",
+      "未闭合项入口",
+      "总册来源指纹"
+    ]
+  },
+  "markers": {
+    "navStart": "<!-- r54:nav:start -->",
+    "navEnd": "<!-- r54:nav:end -->",
+    "srcStart": "<!-- r54:src:start -->",
+    "srcEnd": "<!-- r54:src:end -->",
+    "rule": "每个标记独占一行、行首行尾无空白、以单个 LF 结尾。篇文件结构：nav块(头) + src块 + nav块(尾，可选)。src 标记之间只允许源行区间原始字节。"
+  },
+  "volumeReadme": {
+    "file": "README.md（各卷 dir 下）",
+    "role": "navigation",
+    "containsSourceCopy": false,
+    "recommendedMaxBytes": 6000
+  },
+  "frontMatter": {
+    "carrier": "V00-C01..V00-C03（源行 L1–L172）",
+    "indexPolicy": "INDEX.md 与卷 README.md 是导航文件，不作为原文载体、不参与逐字校验、不得逐字复制源行；只允许生成器自拟的导航文字、计数与链接。",
+    "completeness": "源行 L1–L3115 由 chapters 唯一、连续、不重叠覆盖；所有章节 bytes 之和 = 444639。"
+  },
+  "volumes": [
+    {
+      "id": "V00",
+      "title": "导航与卷首",
+      "slug": "nav",
+      "dir": "volumes/v00-nav",
+      "purpose": "总册的读法、总册目录、来源指纹、流程索引、完整性核对、更正速览与规则编号索引的原文载体；顶层 INDEX 只做摘要与链接。",
+      "chapters": [
+        "V00-C01",
+        "V00-C02",
+        "V00-C03"
+      ],
+      "chapterCount": 3,
+      "bytes": 24804,
+      "sourceStart": 1,
+      "sourceEnd": 172,
+      "readme": "volumes/v00-nav/README.md"
+    },
+    {
+      "id": "V01",
+      "title": "总流程：一帧从入口到屏幕",
+      "slug": "flow",
+      "dir": "volumes/v01-flow",
+      "purpose": "P01：固定一帧从入口到呈现的全局阶段顺序、各段进入条件、目标表面与接口锚点。",
+      "chapters": [
+        "V01-C01",
+        "V01-C02",
+        "V01-C03",
+        "V01-C04"
+      ],
+      "chapterCount": 4,
+      "bytes": 38670,
+      "sourceStart": 173,
+      "sourceEnd": 415,
+      "readme": "volumes/v01-flow/README.md"
+    },
+    {
+      "id": "V02",
+      "title": "状态、时间、镜头与投影",
+      "slug": "state",
+      "dir": "volumes/v02-state",
+      "purpose": "P02：缩放档位与视图派生量、镜头位置与缩放规则、脚本接口、视图结构、时间字段与待证边界。",
+      "chapters": [
+        "V02-C01",
+        "V02-C02",
+        "V02-C03"
+      ],
+      "chapterCount": 3,
+      "bytes": 20892,
+      "sourceStart": 416,
+      "sourceEnd": 607,
+      "readme": "volumes/v02-state/README.md"
+    },
+    {
+      "id": "V03",
+      "title": "世界渲染：合成、光照、可见度与雾",
+      "slug": "world-render",
+      "dir": "volumes/v03-world-render",
+      "purpose": "P03：世界渲染入口与一帧顺序、中间表面、合成程序的固定次序与常量、光照、可见度与雾，以及第二轮至第四轮补录。",
+      "chapters": [
+        "V03-C01",
+        "V03-C02",
+        "V03-C03",
+        "V03-C04",
+        "V03-C05"
+      ],
+      "chapterCount": 5,
+      "bytes": 58263,
+      "sourceStart": 608,
+      "sourceEnd": 1077,
+      "readme": "volumes/v03-world-render/README.md"
+    },
+    {
+      "id": "V04",
+      "title": "世界绘制与槽名复核",
+      "slug": "world-draw",
+      "dir": "volumes/v04-world-draw",
+      "purpose": "P04+P05：世界绘制的入口、四遍四组编码、派发器与渲染系统转发函数、旧规范对照；槽名对齐与旧精灵/特效条目复核证据。",
+      "chapters": [
+        "V04-C01",
+        "V04-C02",
+        "V04-C03",
+        "V04-C04",
+        "V04-C05"
+      ],
+      "chapterCount": 5,
+      "bytes": 51082,
+      "sourceStart": 1078,
+      "sourceEnd": 1440,
+      "readme": "volumes/v04-world-draw/README.md"
+    },
+    {
+      "id": "V05",
+      "title": "界面与交互",
+      "slug": "ui",
+      "dir": "volumes/v05-ui",
+      "purpose": "P06：界面数据面与解析器、布局数学、状态材质、文字与自绘控件、界面在渲染管线中的五个提交点、HUD/菜单/叠加层、完整性与边界。",
+      "chapters": [
+        "V05-C01",
+        "V05-C02",
+        "V05-C03",
+        "V05-C04",
+        "V05-C05",
+        "V05-C06",
+        "V05-C07",
+        "V05-C08"
+      ],
+      "chapterCount": 8,
+      "bytes": 78110,
+      "sourceStart": 1441,
+      "sourceEnd": 1856,
+      "readme": "volumes/v05-ui/README.md"
+    },
+    {
+      "id": "V06",
+      "title": "声音：配乐、音效、语音与混音",
+      "slug": "audio",
+      "dir": "volumes/v06-audio",
+      "purpose": "P07：从启动到发声的八个阶段、声音库数据面、游戏本体选择规则、音乐状态机、语音与混音路由、完整性与未闭合清单。",
+      "chapters": [
+        "V06-C01",
+        "V06-C02",
+        "V06-C03",
+        "V06-C04",
+        "V06-C05",
+        "V06-C06",
+        "V06-C07",
+        "V06-C08"
+      ],
+      "chapterCount": 8,
+      "bytes": 69676,
+      "sourceStart": 1857,
+      "sourceEnd": 2228,
+      "readme": "volumes/v06-audio/README.md"
+    },
+    {
+      "id": "V07",
+      "title": "图形后端",
+      "slug": "backend",
+      "dir": "volumes/v07-backend",
+      "purpose": "P08：渲染器对象与 begin/end、状态选择函数、状态库构造（A/B 表与按级状态）、世界四 pass 与状态选择、目标创建与已证边界。",
+      "chapters": [
+        "V07-C01",
+        "V07-C02"
+      ],
+      "chapterCount": 2,
+      "bytes": 17949,
+      "sourceStart": 2229,
+      "sourceEnd": 2455,
+      "readme": "volumes/v07-backend/README.md"
+    },
+    {
+      "id": "V08",
+      "title": "数据表：加载语义与静态定位",
+      "slug": "data",
+      "dir": "volumes/v08-data",
+      "purpose": "P09+P10：数据表加载与文件结构规则（DT 规则册），以及未定位数据表的静态定位子报告。",
+      "chapters": [
+        "V08-C01",
+        "V08-C02"
+      ],
+      "chapterCount": 2,
+      "bytes": 22221,
+      "sourceStart": 2456,
+      "sourceEnd": 2632,
+      "readme": "volumes/v08-data/README.md"
+    },
+    {
+      "id": "V09",
+      "title": "完整性底账与证据附录",
+      "slug": "ledger",
+      "dir": "volumes/v09-ledger",
+      "purpose": "P11 全量清单（模块、着色程序、资源）、P12 附录A 血条整数血量候选、P13 附录C 旧规范外遗漏候选，以及文末附录B 未闭合项与完整性桥接段。",
+      "chapters": [
+        "V09-C01",
+        "V09-C02",
+        "V09-C03",
+        "V09-C04",
+        "V09-C05",
+        "V09-C06",
+        "V09-C07",
+        "V09-C08"
+      ],
+      "chapterCount": 8,
+      "bytes": 62972,
+      "sourceStart": 2633,
+      "sourceEnd": 3115,
+      "readme": "volumes/v09-ledger/README.md"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "V00-C01",
+      "volume": "V00",
+      "ordinal": 1,
+      "title": "卷首导言、读法（三条）、本总册目录、来源清单与指纹",
+      "file": "volumes/v00-nav/01-frontmatter-reading.md",
+      "sourceStart": 1,
+      "sourceEnd": 59,
+      "bytes": 5042,
+      "firstLine": "# 原版游戏逻辑规范 · 总册（完整版）",
+      "firstHeadingLevel": 1,
+      "sections": [
+        {
+          "line": 1,
+          "level": 1,
+          "title": "原版游戏逻辑规范 · 总册（完整版）"
+        },
+        {
+          "line": 9,
+          "level": 2,
+          "title": "读法（三条）"
+        },
+        {
+          "line": 21,
+          "level": 2,
+          "title": "本总册目录"
+        },
+        {
+          "line": 39,
+          "level": 2,
+          "title": "来源清单与指纹"
+        }
+      ],
+      "sourceBytes": 5042,
+      "bodyBytes": 5042
+    },
+    {
+      "id": "V00-C02",
+      "volume": "V00",
+      "ordinal": 2,
+      "title": "流程索引、完整性核对、更正与边界速览",
+      "file": "volumes/v00-nav/02-flow-index-completeness.md",
+      "sourceStart": 60,
+      "sourceEnd": 152,
+      "bytes": 10814,
+      "firstLine": "## 流程索引：一帧各阶段挂接的分册与编号",
+      "firstHeadingLevel": 2,
+      "sections": [
+        {
+          "line": 60,
+          "level": 2,
+          "title": "流程索引：一帧各阶段挂接的分册与编号"
+        },
+        {
+          "line": 89,
+          "level": 2,
+          "title": "完整性核对（底账统计）"
+        },
+        {
+          "line": 104,
+          "level": 3,
+          "title": "仍未覆盖（逐项，来自底账）"
+        },
+        {
+          "line": 110,
+          "level": 3,
+          "title": "部分覆盖（逐项，来自底账）"
+        },
+        {
+          "line": 115,
+          "level": 3,
+          "title": "待查（逐项，来自底账）"
+        },
+        {
+          "line": 118,
+          "level": 3,
+          "title": "底账时点说明（重要）"
+        },
+        {
+          "line": 124,
+          "level": 2,
+          "title": "更正与边界速览（导航；原文见各分册更正节）"
+        }
+      ],
+      "sourceBytes": 10814,
+      "bodyBytes": 10814
+    },
+    {
+      "id": "V00-C03",
+      "volume": "V00",
+      "ordinal": 3,
+      "title": "规则编号索引（按分册首次出现行号）",
+      "file": "volumes/v00-nav/03-rule-index.md",
+      "sourceStart": 153,
+      "sourceEnd": 172,
+      "bytes": 8948,
+      "firstLine": "## 规则编号索引（按分册，首次出现行号）",
+      "firstHeadingLevel": 2,
+      "sections": [
+        {
+          "line": 153,
+          "level": 2,
+          "title": "规则编号索引（按分册，首次出现行号）"
+        }
+      ],
+      "sourceBytes": 8948,
+      "bodyBytes": 8948
+    },
+    {
+      "id": "V01-C01",
+      "volume": "V01",
+      "ordinal": 1,
+      "title": "P01 总览：入口、适用范围与一帧总流程",
+      "file": "volumes/v01-flow/01-overview-pipeline.md",
+      "sourceStart": 173,
+      "sourceEnd": 246,
+      "bytes": 8361,
+      "firstLine": "## P01 总流程：一帧从入口到屏幕",
+      "firstHeadingLevel": 2,
+      "sections": [
+        {
+          "line": 173,
+          "level": 2,
+          "title": "P01 总流程：一帧从入口到屏幕"
+        },
+        {
+          "line": 181,
+          "level": 3,
+          "title": "原文"
+        },
+        {
+          "line": 188,
+          "level": 3,
+          "title": "0. 结论摘要"
+        },
+        {
+          "line": 196,
+          "level": 3,
+          "title": "1. 适用范围与证据等级"
+        },
+        {
+          "line": 207,
+          "level": 3,
+          "title": "2. 一帧总流程"
+        }
+      ],
+      "sourceBytes": 8361,
+      "bodyBytes": 8361
+    },
+    {
+      "id": "V01-C02",
+      "volume": "V01",
+      "ordinal": 2,
+      "title": "P01 §3 各阶段细则",
+      "file": "volumes/v01-flow/02-stage-details.md",
+      "sourceStart": 247,
+      "sourceEnd": 318,
+      "bytes": 13422,
+      "firstLine": "### 3. 各阶段细则",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 247,
+          "level": 3,
+          "title": "3. 各阶段细则"
+        },
+        {
+          "line": 249,
+          "level": 4,
+          "title": "3.1 选项映射 0x102906398（每帧，必跑）"
+        },
+        {
+          "line": 257,
+          "level": 4,
+          "title": "3.2 常驻缓冲与每帧上传（必跑，内部可提前返回）"
+        },
+        {
+          "line": 264,
+          "level": 4,
+          "title": "3.3 清表（世界开关打开时）"
+        },
+        {
+          "line": 269,
+          "level": 4,
+          "title": "3.4 世界绘制 0x102957910"
+        },
+        {
+          "line": 275,
+          "level": 4,
+          "title": "3.5 HUD 两个前置落盘"
+        },
+        {
+          "line": 279,
+          "level": 4,
+          "title": "3.6 合成段（世界开关打开时必跑）"
+        },
+        {
+          "line": 287,
+          "level": 4,
+          "title": "3.7 抗锯齿段（条件段）"
+        },
+        {
+          "line": 293,
+          "level": 4,
+          "title": "3.8 泛光段 0x10290e7b0（条件段：`[r+0x12c]`（AO_Bloom）≠0）"
+        },
+        {
+          "line": 300,
+          "level": 4,
+          "title": "3.9 最终拷贝（CopyDirect 着色程序 r+0x1ce8）"
+        },
+        {
+          "line": 308,
+          "level": 4,
+          "title": "3.10 界面尾段（拷贝之后，HUD 对象 `[0x105695e38]` 非空时，为 0 则跳到 0x10290d25c）"
+        },
+        {
+          "line": 315,
+          "level": 4,
+          "title": "3.11 回到帧驱动与呈现"
+        }
+      ],
+      "sourceBytes": 13422,
+      "bodyBytes": 13422
+    },
+    {
+      "id": "V01-C03",
+      "volume": "V01",
+      "ordinal": 3,
+      "title": "P01 §4 界面分批与 §5 帧循环、呈现、第二入口",
+      "file": "volumes/v01-flow/03-batching-loop-present.md",
+      "sourceStart": 319,
+      "sourceEnd": 359,
+      "bytes": 9381,
+      "firstLine": "### 4. 界面批次的分批语义（两批 + 尾段）",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 319,
+          "level": 3,
+          "title": "4. 界面批次的分批语义（两批 + 尾段）"
+        },
+        {
+          "line": 333,
+          "level": 3,
+          "title": "5. 帧循环、呈现与第二入口"
+        },
+        {
+          "line": 335,
+          "level": 4,
+          "title": "5.1 帧驱动 0x1034f0654"
+        },
+        {
+          "line": 342,
+          "level": 4,
+          "title": "5.2 呈现 0x103436be4 与交换链重建 0x1034357ac"
+        },
+        {
+          "line": 350,
+          "level": 4,
+          "title": "5.3 第二渲染入口 0x1035193d8（完整语义，静态）"
+        }
+      ],
+      "sourceBytes": 9381,
+      "bodyBytes": 9381
+    },
+    {
+      "id": "V01-C04",
+      "volume": "V01",
+      "ordinal": 4,
+      "title": "P01 §6–§8 更正、边界与证据索引",
+      "file": "volumes/v01-flow/04-corrections-boundaries-evidence.md",
+      "sourceStart": 360,
+      "sourceEnd": 415,
+      "bytes": 7506,
+      "firstLine": "### 6. 与旧规范（p1-engine）的差异与更正",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 360,
+          "level": 3,
+          "title": "6. 与旧规范（p1-engine）的差异与更正"
+        },
+        {
+          "line": 378,
+          "level": 3,
+          "title": "7. 已证 / 未证边界"
+        },
+        {
+          "line": 396,
+          "level": 3,
+          "title": "8. 证据索引（本目录）"
+        }
+      ],
+      "sourceBytes": 7506,
+      "bodyBytes": 7506
+    },
+    {
+      "id": "V02-C01",
+      "volume": "V02",
+      "ordinal": 1,
+      "title": "P02 总览与 §1 缩放档位、视图派生量",
+      "file": "volumes/v02-state/01-overview-zoom-tiers.md",
+      "sourceStart": 416,
+      "sourceEnd": 474,
+      "bytes": 6432,
+      "firstLine": "## P02 状态、时间、镜头与投影",
+      "firstHeadingLevel": 2,
+      "sections": [
+        {
+          "line": 416,
+          "level": 2,
+          "title": "P02 状态、时间、镜头与投影"
+        },
+        {
+          "line": 424,
+          "level": 3,
+          "title": "原文"
+        },
+        {
+          "line": 431,
+          "level": 3,
+          "title": "0. 本线在整体流程中的位置"
+        },
+        {
+          "line": 443,
+          "level": 3,
+          "title": "1. 缩放档位与视图派生量"
+        },
+        {
+          "line": 445,
+          "level": 4,
+          "title": "VIDEO-01 视图比例 k 只有两档（1 或 2），初始由能力位与选项 0xe 决定｜已证（引擎）"
+        },
+        {
+          "line": 452,
+          "level": 4,
+          "title": "VIDEO-02 视图顶点比例常量由 k 派生｜已证（引擎）"
+        },
+        {
+          "line": 458,
+          "level": 4,
+          "title": "VIDEO-03 单位投影公式（整数屏幕坐标）｜已证（引擎）"
+        },
+        {
+          "line": 467,
+          "level": 4,
+          "title": "VIDEO-04 浮点世界坐标到屏幕的浮点换算与视图常量｜已证（引擎）"
+        }
+      ],
+      "sourceBytes": 6432,
+      "bodyBytes": 6432
+    },
+    {
+      "id": "V02-C02",
+      "volume": "V02",
+      "ordinal": 2,
+      "title": "P02 §2 镜头位置与 §3 缩放",
+      "file": "volumes/v02-state/02-camera-zoom.md",
+      "sourceStart": 475,
+      "sourceEnd": 548,
+      "bytes": 9103,
+      "firstLine": "### 2. 镜头位置：立即到位、边界夹取与历史",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 475,
+          "level": 3,
+          "title": "2. 镜头位置：立即到位、边界夹取与历史"
+        },
+        {
+          "line": 477,
+          "level": 4,
+          "title": "CAM-20 位置立即设置函数 `0x103401918(view, mode, x, y)`｜已证（引擎）"
+        },
+        {
+          "line": 488,
+          "level": 4,
+          "title": "CAM-21 限时平滑移动的设定与逐帧推进｜已证（引擎）"
+        },
+        {
+          "line": 503,
+          "level": 4,
+          "title": "CAM-22 位置状态字段表（本机 arm64 视图对象）｜已证（引擎）"
+        },
+        {
+          "line": 523,
+          "level": 3,
+          "title": "3. 缩放：上下限、过渡与缩放中心"
+        },
+        {
+          "line": 525,
+          "level": 4,
+          "title": "CAM-23 缩放接口与夹取｜已证（引擎，数值部分待证）"
+        },
+        {
+          "line": 537,
+          "level": 4,
+          "title": "CAM-24 缩放中心锚点设置 `0x102ca9718(view, w1, zoom=s0, x=s1, y=s2, prevZoom=s3)`｜已证（引擎）"
+        },
+        {
+          "line": 542,
+          "level": 4,
+          "title": "CAM-25 立即缩放生效与状态同步｜已证（引擎）"
+        }
+      ],
+      "sourceBytes": 9103,
+      "bodyBytes": 9103
+    },
+    {
+      "id": "V02-C03",
+      "volume": "V02",
+      "ordinal": 3,
+      "title": "P02 §4–§8 脚本接口、视图结构、时间与边界",
+      "file": "volumes/v02-state/03-script-time-boundaries.md",
+      "sourceStart": 549,
+      "sourceEnd": 607,
+      "bytes": 5357,
+      "firstLine": "### 4. 脚本接口（对回放/剧本可见）",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 549,
+          "level": 3,
+          "title": "4. 脚本接口（对回放/剧本可见）"
+        },
+        {
+          "line": 551,
+          "level": 4,
+          "title": "SCRIPT-01 xsGetPlayerColor / xsSetViewPosition / xsUnsyncGetZoom / xsSetZoom｜已证（引擎）"
+        },
+        {
+          "line": 560,
+          "level": 3,
+          "title": "5. 视图与缩放/投影相关的其它结构"
+        },
+        {
+          "line": 562,
+          "level": 4,
+          "title": "VIEW-01 视图对象构造与引用｜已证（引擎）"
+        },
+        {
+          "line": 570,
+          "level": 3,
+          "title": "6. 时间与状态（本机静态线索 + 已验证数据）"
+        },
+        {
+          "line": 572,
+          "level": 4,
+          "title": "TIME-01 每帧/每秒时长字段（渲染侧）｜已证（引擎）"
+        },
+        {
+          "line": 578,
+          "level": 4,
+          "title": "TIME-02 回放帧与时间（数据层，旧结论保留）｜已证（数据，旧）"
+        },
+        {
+          "line": 586,
+          "level": 3,
+          "title": "7. 待证与缺项（如实列出）"
+        },
+        {
+          "line": 599,
+          "level": 3,
+          "title": "8. 证据与复现"
+        }
+      ],
+      "sourceBytes": 5357,
+      "bodyBytes": 5357
+    },
+    {
+      "id": "V03-C01",
+      "volume": "V03",
+      "ordinal": 1,
+      "title": "P03 总览、一帧顺序与中间表面",
+      "file": "volumes/v03-world-render/01-overview-surfaces.md",
+      "sourceStart": 608,
+      "sourceEnd": 682,
+      "bytes": 8051,
+      "firstLine": "## P03 世界渲染：合成、光照、可见度与雾",
+      "firstHeadingLevel": 2,
+      "sections": [
+        {
+          "line": 608,
+          "level": 2,
+          "title": "P03 世界渲染：合成、光照、可见度与雾"
+        },
+        {
+          "line": 616,
+          "level": 3,
+          "title": "原文"
+        },
+        {
+          "line": 624,
+          "level": 3,
+          "title": "0. 一页结论"
+        },
+        {
+          "line": 634,
+          "level": 3,
+          "title": "1. 入口与一帧顺序（W-01，程序：帧函数 0x10290c5c0）"
+        },
+        {
+          "line": 661,
+          "level": 3,
+          "title": "2. 中间表面（COL-18，程序：0x10290ad10；0x10290868c 构造）"
+        }
+      ],
+      "sourceBytes": 8051,
+      "bodyBytes": 8051
+    },
+    {
+      "id": "V03-C02",
+      "volume": "V03",
+      "ordinal": 2,
+      "title": "P03 §3 合成程序 CombineTerrainSpriteSMP",
+      "file": "volumes/v03-world-render/02-combine-program.md",
+      "sourceStart": 683,
+      "sourceEnd": 744,
+      "bytes": 10044,
+      "firstLine": "### 3. 合成程序 CombineTerrainSpriteSMP（COL-01/02/05/06/07/08/10/28）",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 683,
+          "level": 3,
+          "title": "3. 合成程序 CombineTerrainSpriteSMP（COL-01/02/05/06/07/08/10/28）"
+        },
+        {
+          "line": 685,
+          "level": 4,
+          "title": "3.1 输入与采样器（W-02，程序：帧函数常量绑定段）"
+        },
+        {
+          "line": 698,
+          "level": 4,
+          "title": "3.2 固定次序与公式（着色器：`CombineTerrainSpriteSMP_ps`，指令行 12–581；逐行对照 `work/p1-spec/p1-fog/evidence/CombineTerrainSpriteSMP_ps.asm`）"
+        },
+        {
+          "line": 728,
+          "level": 4,
+          "title": "3.3 合成常量与写入来源（W-04，程序：帧函数 0x10290c6d4–0x10290ce4c；`work/p1-spec/p1-engine/evidence/combine-constants-map.txt`）"
+        },
+        {
+          "line": 737,
+          "level": 4,
+          "title": "3.4 阴影与场景混合（COL-05/06）"
+        }
+      ],
+      "sourceBytes": 10044,
+      "bodyBytes": 10044
+    },
+    {
+      "id": "V03-C03",
+      "volume": "V03",
+      "ordinal": 3,
+      "title": "P03 §4–§9 光照、可见度与雾、其它 pass、完整性与证据",
+      "file": "volumes/v03-world-render/03-lighting-fog-evidence.md",
+      "sourceStart": 745,
+      "sourceEnd": 865,
+      "bytes": 12612,
+      "firstLine": "### 4. 光照（COL-02/03/24/25/30）",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 745,
+          "level": 3,
+          "title": "4. 光照（COL-02/03/24/25/30）"
+        },
+        {
+          "line": 747,
+          "level": 4,
+          "title": "4.1 地形与建筑（COL-02）"
+        },
+        {
+          "line": 752,
+          "level": 4,
+          "title": "4.2 精灵（COL-03）"
+        },
+        {
+          "line": 756,
+          "level": 4,
+          "title": "4.3 光照贴图生成（COL-24/25/30；程序：0x10295fcfc、0x102960114）"
+        },
+        {
+          "line": 763,
+          "level": 4,
+          "title": "4.4 物体对象明暗的另一个来源"
+        },
+        {
+          "line": 768,
+          "level": 3,
+          "title": "5. 可见度与雾（FOG-01..05、3.1–3.7、4.x）"
+        },
+        {
+          "line": 770,
+          "level": 4,
+          "title": "5.1 数据结构与生成（FOG-01/03；程序 0x10295f0f8 / 0x10295eff8 / 0x102960114）"
+        },
+        {
+          "line": 785,
+          "level": 4,
+          "title": "5.2 渲染阶段两条曲线（FOG-3.1/3.2；着色器 `TerrainAttributes_ps:10–15,22`）"
+        },
+        {
+          "line": 796,
+          "level": 4,
+          "title": "5.3 合成程序中的使用（FOG-3.3/3.4）"
+        },
+        {
+          "line": 804,
+          "level": 4,
+          "title": "5.4 状态→颜色 与 实体可见性（FOG-02/04/05、§4）"
+        },
+        {
+          "line": 811,
+          "level": 3,
+          "title": "6. 世界其它 pass（归属本册范围外的分册，此处登记其与合成的关系）"
+        },
+        {
+          "line": 826,
+          "level": 3,
+          "title": "7. 完整性核对（着色器全量枚举）"
+        },
+        {
+          "line": 835,
+          "level": 3,
+          "title": "8. 未解与取证边界（不得以推断补位）"
+        },
+        {
+          "line": 857,
+          "level": 3,
+          "title": "9. 证据索引（本机只读，全部静态）"
+        }
+      ],
+      "sourceBytes": 12612,
+      "bodyBytes": 12612
+    },
+    {
+      "id": "V03-C04",
+      "volume": "V03",
+      "ordinal": 4,
+      "title": "P03 §10–§11 第二轮静态闭合与第三轮补录",
+      "file": "volumes/v03-world-render/04-round2-round3.md",
+      "sourceStart": 866,
+      "sourceEnd": 939,
+      "bytes": 13810,
+      "firstLine": "### 10. 第二轮静态闭合（r52-world-next，2026-12-29）",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 866,
+          "level": 3,
+          "title": "10. 第二轮静态闭合（r52-world-next，2026-12-29）"
+        },
+        {
+          "line": 870,
+          "level": 4,
+          "title": "10.1 本册结论订正（W-U-02 闭合）"
+        },
+        {
+          "line": 877,
+          "level": 4,
+          "title": "10.2 §8 逐条判定"
+        },
+        {
+          "line": 897,
+          "level": 4,
+          "title": "10.3 与兄弟线的交叉结论（spec-flow、spec-inventory）"
+        },
+        {
+          "line": 904,
+          "level": 4,
+          "title": "10.4 仍未闭合清单（交总册）"
+        },
+        {
+          "line": 910,
+          "level": 3,
+          "title": "11. 第三轮补录（r52-spec-inventory 点名的 M28 与 M48）"
+        },
+        {
+          "line": 912,
+          "level": 4,
+          "title": "11.1 M28　地形混合层纹理生成（`0x10295cf20`，GenerateBlendTextureLayers）"
+        },
+        {
+          "line": 934,
+          "level": 4,
+          "title": "11.2 M48　第二入口 `0x1035193d8`（登记与交叉引用）"
+        }
+      ],
+      "sourceBytes": 13810,
+      "bodyBytes": 13810
+    },
+    {
+      "id": "V03-C05",
+      "volume": "V03",
+      "ordinal": 5,
+      "title": "P03 §12 第四轮补录",
+      "file": "volumes/v03-world-render/05-round4.md",
+      "sourceStart": 940,
+      "sourceEnd": 1077,
+      "bytes": 13746,
+      "firstLine": "### 12. 第四轮补录（r52-spec-inventory 第二轮对照点名项）",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 940,
+          "level": 3,
+          "title": "12. 第四轮补录（r52-spec-inventory 第二轮对照点名项）"
+        },
+        {
+          "line": 942,
+          "level": 4,
+          "title": "12.1 地形四条着色程序的规则与入口"
+        },
+        {
+          "line": 955,
+          "level": 4,
+          "title": "12.2 世界各类绘制的入口地址（本机复证）"
+        },
+        {
+          "line": 967,
+          "level": 4,
+          "title": "12.3 small-trees 与 graphics_x1/x2.txt 的归属判定"
+        },
+        {
+          "line": 972,
+          "level": 4,
+          "title": "12.4 shadow.col 与 g_ShadowColor 的关系：**未证**（新增 COL-U-10，保持未闭合）"
+        },
+        {
+          "line": 981,
+          "level": 4,
+          "title": "12.5 旧 p1-color / p1-fog / p1-terrain 全量条目的本机复证与等级"
+        },
+        {
+          "line": 1057,
+          "level": 4,
+          "title": "12.6 新增未解登记（并入 §8 口径）"
+        },
+        {
+          "line": 1065,
+          "level": 4,
+          "title": "12.7 本轮新证据"
+        },
+        {
+          "line": 1071,
+          "level": 4,
+          "title": "12.8 更正记录"
+        }
+      ],
+      "sourceBytes": 13746,
+      "bodyBytes": 13746
+    },
+    {
+      "id": "V04-C01",
+      "volume": "V04",
+      "ordinal": 1,
+      "title": "P04 总览与四遍四组编码",
+      "file": "volumes/v04-world-draw/01-overview-passes.md",
+      "sourceStart": 1078,
+      "sourceEnd": 1149,
+      "bytes": 8070,
+      "firstLine": "## P04 世界绘制：批次、精灵、特效与覆盖层共用渲染状态",
+      "firstHeadingLevel": 2,
+      "sections": [
+        {
+          "line": 1078,
+          "level": 2,
+          "title": "P04 世界绘制：批次、精灵、特效与覆盖层共用渲染状态"
+        },
+        {
+          "line": 1086,
+          "level": 3,
+          "title": "原文"
+        },
+        {
+          "line": 1091,
+          "level": 3,
+          "title": "0. 结论摘要"
+        },
+        {
+          "line": 1097,
+          "level": 3,
+          "title": "1. 适用范围与证据等级"
+        },
+        {
+          "line": 1108,
+          "level": 3,
+          "title": "2. 世界绘制入口 0x102957910：整体流程（按执行顺序）"
+        },
+        {
+          "line": 1126,
+          "level": 3,
+          "title": "3. 四遍（pass）与四组（group）的编码"
+        }
+      ],
+      "sourceBytes": 8070,
+      "bodyBytes": 8070
+    },
+    {
+      "id": "V04-C02",
+      "volume": "V04",
+      "ordinal": 2,
+      "title": "P04 §4 派发器与 §5 渲染系统转发函数",
+      "file": "volumes/v04-world-draw/02-dispatcher-forwarding.md",
+      "sourceStart": 1150,
+      "sourceEnd": 1204,
+      "bytes": 11123,
+      "firstLine": "### 4. 派发器 0x102957e94（一次提交的全部规则）",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 1150,
+          "level": 3,
+          "title": "4. 派发器 0x102957e94（一次提交的全部规则）"
+        },
+        {
+          "line": 1182,
+          "level": 3,
+          "title": "5. 渲染系统转发函数（状态语义，已逐指令读出）"
+        }
+      ],
+      "sourceBytes": 11123,
+      "bodyBytes": 11123
+    },
+    {
+      "id": "V04-C03",
+      "volume": "V04",
+      "ordinal": 3,
+      "title": "P04 §6–§8 旧规范对照、未闭合项与证据",
+      "file": "volumes/v04-world-draw/03-legacy-comparison-evidence.md",
+      "sourceStart": 1205,
+      "sourceEnd": 1244,
+      "bytes": 5566,
+      "firstLine": "### 6. 与旧规范（p1-sprites / p1-fx）的对照",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 1205,
+          "level": 3,
+          "title": "6. 与旧规范（p1-sprites / p1-fx）的对照"
+        },
+        {
+          "line": 1218,
+          "level": 3,
+          "title": "7. 未闭合项与静态边界"
+        },
+        {
+          "line": 1228,
+          "level": 3,
+          "title": "8. 证据与复现"
+        }
+      ],
+      "sourceBytes": 5566,
+      "bodyBytes": 5566
+    },
+    {
+      "id": "V04-C04",
+      "volume": "V04",
+      "ordinal": 4,
+      "title": "P05 槽名对齐：名字句柄表与逐槽对齐",
+      "file": "volumes/v04-world-draw/04-slot-alignment.md",
+      "sourceStart": 1245,
+      "sourceEnd": 1344,
+      "bytes": 14070,
+      "firstLine": "## P05 槽名对齐与旧精灵/特效规范复核（证据）",
+      "firstHeadingLevel": 2,
+      "sections": [
+        {
+          "line": 1245,
+          "level": 2,
+          "title": "P05 槽名对齐与旧精灵/特效规范复核（证据）"
+        },
+        {
+          "line": 1253,
+          "level": 3,
+          "title": "原文"
+        },
+        {
+          "line": 1257,
+          "level": 3,
+          "title": "1. 名字句柄 → 着色器变量（槽名对齐）"
+        },
+        {
+          "line": 1259,
+          "level": 4,
+          "title": "1.1 构造者、程序对象、名字句柄表"
+        },
+        {
+          "line": 1274,
+          "level": 4,
+          "title": "1.2 注册结果：ctx 槽 → (程序, 变量名)"
+        },
+        {
+          "line": 1302,
+          "level": 4,
+          "title": "1.3 派发器 `h` 的语义（用注册表验证）与逐槽对齐"
+        }
+      ],
+      "sourceBytes": 14070,
+      "bodyBytes": 14070
+    },
+    {
+      "id": "V04-C05",
+      "volume": "V04",
+      "ordinal": 5,
+      "title": "P05 派发器读取表面、旧规范逐条复核与未解",
+      "file": "volumes/v04-world-draw/05-review-legacy-items.md",
+      "sourceStart": 1345,
+      "sourceEnd": 1440,
+      "bytes": 12253,
+      "firstLine": "#### 1.4 派发器读取表面（与着色器槽对照）",
+      "firstHeadingLevel": 4,
+      "sections": [
+        {
+          "line": 1345,
+          "level": 4,
+          "title": "1.4 派发器读取表面（与着色器槽对照）"
+        },
+        {
+          "line": 1350,
+          "level": 4,
+          "title": "1.5 程序对象 p 的来源（ctx+0x10/0x18/0x20）与粒子程序（对照）"
+        },
+        {
+          "line": 1355,
+          "level": 4,
+          "title": "1.6 对 `SPEC-WORLD-PASS.md` 的补充（不改正文）"
+        },
+        {
+          "line": 1361,
+          "level": 3,
+          "title": "2. 旧规范逐条复核（本机 v.s. 旧文）"
+        },
+        {
+          "line": 1365,
+          "level": 4,
+          "title": "2.1 精灵着色条目（本轮复证）"
+        },
+        {
+          "line": 1384,
+          "level": 4,
+          "title": "2.2 特效（FX）运行期地址复核（现行二进制，全成立）"
+        },
+        {
+          "line": 1404,
+          "level": 4,
+          "title": "2.3 旧 U 项 / FX-U 状态"
+        },
+        {
+          "line": 1418,
+          "level": 3,
+          "title": "3. SP-01..11 / FX-03..06（未做）"
+        },
+        {
+          "line": 1422,
+          "level": 3,
+          "title": "4. 复核方法与可复跑"
+        },
+        {
+          "line": 1428,
+          "level": 3,
+          "title": "5. 未解 / 待核"
+        }
+      ],
+      "sourceBytes": 12253,
+      "bodyBytes": 12253
+    },
+    {
+      "id": "V05-C01",
+      "volume": "V05",
+      "ordinal": 1,
+      "title": "P06 总览、界面数据面与解析器",
+      "file": "volumes/v05-ui/01-overview-parser.md",
+      "sourceStart": 1441,
+      "sourceEnd": 1502,
+      "bytes": 9425,
+      "firstLine": "## P06 界面与交互",
+      "firstHeadingLevel": 2,
+      "sections": [
+        {
+          "line": 1441,
+          "level": 2,
+          "title": "P06 界面与交互"
+        },
+        {
+          "line": 1449,
+          "level": 3,
+          "title": "原文"
+        },
+        {
+          "line": 1457,
+          "level": 3,
+          "title": "0. 本线在整体流程中的位置"
+        },
+        {
+          "line": 1477,
+          "level": 3,
+          "title": "1. 界面引擎的数据面与解析器（已证：数据 + 引擎）"
+        },
+        {
+          "line": 1479,
+          "level": 4,
+          "title": "UI-01 界面定义文件总量｜已证（数据）"
+        },
+        {
+          "line": 1483,
+          "level": 4,
+          "title": "UI-02 类型分布｜已证（数据）"
+        },
+        {
+          "line": 1487,
+          "level": 4,
+          "title": "UI-03 解析器总表：34 个注册项｜已证（引擎）"
+        },
+        {
+          "line": 1493,
+          "level": 4,
+          "title": "UI-04 控件类与虚表｜已证（引擎）"
+        },
+        {
+          "line": 1498,
+          "level": 4,
+          "title": "UI-05 常用键（按控件类型）｜已证（数据）"
+        }
+      ],
+      "sourceBytes": 9425,
+      "bodyBytes": 9425
+    },
+    {
+      "id": "V05-C02",
+      "volume": "V05",
+      "ordinal": 2,
+      "title": "P06 §2 布局数学与 §3 状态、材质",
+      "file": "volumes/v05-ui/02-layout-state.md",
+      "sourceStart": 1503,
+      "sourceEnd": 1549,
+      "bytes": 8335,
+      "firstLine": "### 2. 布局数学（已证：引擎）",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 1503,
+          "level": 3,
+          "title": "2. 布局数学（已证：引擎）"
+        },
+        {
+          "line": 1505,
+          "level": 4,
+          "title": "UI-06 对齐枚举与换算｜已证（引擎）"
+        },
+        {
+          "line": 1511,
+          "level": 4,
+          "title": "UI-07 运行时位置与尺寸副本｜已证（引擎）"
+        },
+        {
+          "line": 1515,
+          "level": 4,
+          "title": "UI-08 视口与绘制前准备｜已证（引擎）"
+        },
+        {
+          "line": 1519,
+          "level": 4,
+          "title": "UI-09 裁剪｜已证（引擎，部分）"
+        },
+        {
+          "line": 1525,
+          "level": 3,
+          "title": "3. 状态与材质"
+        },
+        {
+          "line": 1527,
+          "level": 4,
+          "title": "UI-10 状态材质表｜已证（数据 + 引擎）"
+        },
+        {
+          "line": 1532,
+          "level": 4,
+          "title": "UI-11 文明皮肤 `hud_style`｜已证（数据 + 引擎），拼接点**第三轮闭合**"
+        },
+        {
+          "line": 1542,
+          "level": 4,
+          "title": "UI-12 五套特殊时代名皮肤｜已证（数据 + 引擎）"
+        }
+      ],
+      "sourceBytes": 8335,
+      "bodyBytes": 8335
+    },
+    {
+      "id": "V05-C03",
+      "volume": "V05",
+      "ordinal": 3,
+      "title": "P06 §4 文字与自绘控件（UI-13–UI-18）",
+      "file": "volumes/v05-ui/03-text-widgets.md",
+      "sourceStart": 1550,
+      "sourceEnd": 1584,
+      "bytes": 6900,
+      "firstLine": "### 4. 文字与自绘控件",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 1550,
+          "level": 3,
+          "title": "4. 文字与自绘控件"
+        },
+        {
+          "line": 1552,
+          "level": 4,
+          "title": "UI-13 文本测量与绘制链｜已证（引擎）"
+        },
+        {
+          "line": 1558,
+          "level": 4,
+          "title": "UI-14 自绘控件：分数榜行（引擎回调）｜已证（引擎）"
+        },
+        {
+          "line": 1562,
+          "level": 4,
+          "title": "UI-15 自绘控件：统计时间表页（CPU 像素画布）｜已证（引擎）"
+        },
+        {
+          "line": 1566,
+          "level": 4,
+          "title": "UI-16 按钮/标签/复选框等按状态切换图像｜已证（数据）"
+        },
+        {
+          "line": 1569,
+          "level": 4,
+          "title": "UI-17 widgetui 控件着色程序｜已证（引擎 + 反射）"
+        },
+        {
+          "line": 1580,
+          "level": 4,
+          "title": "UI-18 HUDIcons 与 MouseIcon（图标与鼠标光标）｜已证（反射）"
+        }
+      ],
+      "sourceBytes": 6900,
+      "bodyBytes": 6900
+    },
+    {
+      "id": "V05-C04",
+      "volume": "V05",
+      "ordinal": 4,
+      "title": "P06 §4 续 HUD 叠加线与文字着色（UI-19–UI-25）",
+      "file": "volumes/v05-ui/04-hud-overlays-text.md",
+      "sourceStart": 1585,
+      "sourceEnd": 1640,
+      "bytes": 14127,
+      "firstLine": "#### UI-19 三条 HUD 叠加线：HUDOverlayWires、HUDTerrainWires、HUDStatusBars｜已证（引擎 + 反射）",
+      "firstHeadingLevel": 4,
+      "sections": [
+        {
+          "line": 1585,
+          "level": 4,
+          "title": "UI-19 三条 HUD 叠加线：HUDOverlayWires、HUDTerrainWires、HUDStatusBars｜已证（引擎 + 反射）"
+        },
+        {
+          "line": 1600,
+          "level": 4,
+          "title": "UI-20 文字着色程序：font、mdsf_font、mdsf_font_multiple｜已证（引擎 + 反射）"
+        },
+        {
+          "line": 1608,
+          "level": 4,
+          "title": "UI-21 视频播放与字幕｜已证（引擎 + 反射）"
+        },
+        {
+          "line": 1616,
+          "level": 4,
+          "title": "UI-22 界面配色表 UiColors.txt｜已证（引擎 + 数据）"
+        },
+        {
+          "line": 1621,
+          "level": 4,
+          "title": "UI-23 HUD 构造器装载的两张数据表（TileEdge.Dat、STemplet.dat）｜已证（引擎 + 数据）"
+        },
+        {
+          "line": 1626,
+          "level": 4,
+          "title": "UI-24 三份打包数据（FlatBuffers）｜已证（引擎）"
+        },
+        {
+          "line": 1630,
+          "level": 4,
+          "title": "UI-25 界面资源清点（补充 UI-01）｜已证（数据）"
+        }
+      ],
+      "sourceBytes": 14127,
+      "bodyBytes": 14127
+    },
+    {
+      "id": "V05-C05",
+      "volume": "V05",
+      "ordinal": 5,
+      "title": "P06 §5–§8 五个提交点、常驻 HUD、菜单与叠加层",
+      "file": "volumes/v05-ui/05-submit-points-hud-menus.md",
+      "sourceStart": 1641,
+      "sourceEnd": 1710,
+      "bytes": 12731,
+      "firstLine": "### 5. 界面在渲染管线中的五个提交点（与 spec-flow 对齐）",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 1641,
+          "level": 3,
+          "title": "5. 界面在渲染管线中的五个提交点（与 spec-flow 对齐）"
+        },
+        {
+          "line": 1659,
+          "level": 3,
+          "title": "6. 对局中常驻界面（HUD），沿用旧终版并逐条保留"
+        },
+        {
+          "line": 1683,
+          "level": 3,
+          "title": "7. 外围菜单、结算与统计页面（沿用旧 `p1-menus/SPEC-FINAL.md`）"
+        },
+        {
+          "line": 1693,
+          "level": 3,
+          "title": "8. 状态标记与叠加层（沿用旧 `p1-overlays/SPEC-FINAL.md`，OV-01..13）"
+        }
+      ],
+      "sourceBytes": 12731,
+      "bodyBytes": 12731
+    },
+    {
+      "id": "V05-C06",
+      "volume": "V05",
+      "ordinal": 6,
+      "title": "P06 §9–§11 未闭合项、完整性核对与更正",
+      "file": "volumes/v05-ui/06-open-items-completeness.md",
+      "sourceStart": 1711,
+      "sourceEnd": 1764,
+      "bytes": 6583,
+      "firstLine": "### 9. 未闭合项：文字块 44 组与写入侧归属（[U]）",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 1711,
+          "level": 3,
+          "title": "9. 未闭合项：文字块 44 组与写入侧归属（[U]）"
+        },
+        {
+          "line": 1722,
+          "level": 3,
+          "title": "10. 完整性核对表"
+        },
+        {
+          "line": 1756,
+          "level": 3,
+          "title": "11. 与旧分册及旧终版的更正"
+        }
+      ],
+      "sourceBytes": 6583,
+      "bodyBytes": 6583
+    },
+    {
+      "id": "V05-C07",
+      "volume": "V05",
+      "ordinal": 7,
+      "title": "P06 §12 边界与下一步、第三轮补写（UI-26–UI-27）",
+      "file": "volumes/v05-ui/07-boundaries-round3.md",
+      "sourceStart": 1765,
+      "sourceEnd": 1827,
+      "bytes": 12561,
+      "firstLine": "### 12. 已证 / 未证边界与下一步",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 1765,
+          "level": 3,
+          "title": "12. 已证 / 未证边界与下一步"
+        },
+        {
+          "line": 1791,
+          "level": 4,
+          "title": "12.1 第三轮补写·开工探查记录（2026-12-29 08:55 CST）"
+        },
+        {
+          "line": 1810,
+          "level": 4,
+          "title": "12.2 第三轮补写·新条目（UI-26 起，增量落盘）"
+        },
+        {
+          "line": 1812,
+          "level": 4,
+          "title": "UI-26 三条 HUD 叠加线各自对应的提交批次｜已证（引擎，第三轮新增）"
+        },
+        {
+          "line": 1819,
+          "level": 4,
+          "title": "UI-27 `UiColors.txt` 92 行与内置 151 色的差额（第三轮，部分闭合）｜已证（引擎 + 数据）"
+        }
+      ],
+      "sourceBytes": 12561,
+      "bodyBytes": 12561
+    },
+    {
+      "id": "V05-C08",
+      "volume": "V05",
+      "ordinal": 8,
+      "title": "P06 UI-28–UI-30 第三轮改判与闭合条目",
+      "file": "volumes/v05-ui/08-round3-items.md",
+      "sourceStart": 1828,
+      "sourceEnd": 1856,
+      "bytes": 7448,
+      "firstLine": "#### UI-28 旧称「线框对象」[0x105695e48] 实为粒子系统（ParticleManager）｜已证（引擎，第三轮改判）",
+      "firstHeadingLevel": 4,
+      "sections": [
+        {
+          "line": 1828,
+          "level": 4,
+          "title": "UI-28 旧称「线框对象」[0x105695e48] 实为粒子系统（ParticleManager）｜已证（引擎，第三轮改判）"
+        },
+        {
+          "line": 1838,
+          "level": 4,
+          "title": "UI-29 `InterfaceData.pbin` 字段（第三轮，闭合）｜已证（数据 + 引擎）"
+        },
+        {
+          "line": 1845,
+          "level": 4,
+          "title": "UI-30 `hud_style` 皮肤命名与时代盾拼接点（第三轮，闭合并取代 UI-11 的未闭合注记）｜已证（引擎 + 数据）"
+        }
+      ],
+      "sourceBytes": 7448,
+      "bodyBytes": 7448
+    },
+    {
+      "id": "V06-C01",
+      "volume": "V06",
+      "ordinal": 1,
+      "title": "P07 性质与读法、整体流程",
+      "file": "volumes/v06-audio/01-overview-flow.md",
+      "sourceStart": 1857,
+      "sourceEnd": 1899,
+      "bytes": 5267,
+      "firstLine": "## P07 声音：配乐、音效、语音与混音",
+      "firstHeadingLevel": 2,
+      "sections": [
+        {
+          "line": 1857,
+          "level": 2,
+          "title": "P07 声音：配乐、音效、语音与混音"
+        },
+        {
+          "line": 1865,
+          "level": 3,
+          "title": "原文"
+        },
+        {
+          "line": 1870,
+          "level": 3,
+          "title": "0. 本文件的性质与读法"
+        },
+        {
+          "line": 1887,
+          "level": 3,
+          "title": "1. 整体流程：一局回放从启动到发声"
+        }
+      ],
+      "sourceBytes": 5267,
+      "bodyBytes": 5267
+    },
+    {
+      "id": "V06-C02",
+      "volume": "V06",
+      "ordinal": 2,
+      "title": "P07 §2–§3 初始化、生命周期与事件投递入口",
+      "file": "volumes/v06-audio/02-init-event-entry.md",
+      "sourceStart": 1900,
+      "sourceEnd": 1935,
+      "bytes": 10229,
+      "firstLine": "### 2. 阶段一：初始化、生命周期与全局对象",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 1900,
+          "level": 3,
+          "title": "2. 阶段一：初始化、生命周期与全局对象"
+        },
+        {
+          "line": 1921,
+          "level": 3,
+          "title": "3. 阶段二：事件投递入口与命名"
+        }
+      ],
+      "sourceBytes": 10229,
+      "bodyBytes": 10229
+    },
+    {
+      "id": "V06-C03",
+      "volume": "V06",
+      "ordinal": 3,
+      "title": "P07 §4 声音库数据面（全量枚举）",
+      "file": "volumes/v06-audio/03-soundbank-data.md",
+      "sourceStart": 1936,
+      "sourceEnd": 1952,
+      "bytes": 6270,
+      "firstLine": "### 4. 阶段三：声音库数据面（全量枚举）",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 1936,
+          "level": 3,
+          "title": "4. 阶段三：声音库数据面（全量枚举）"
+        }
+      ],
+      "sourceBytes": 6270,
+      "bodyBytes": 6270
+    },
+    {
+      "id": "V06-C04",
+      "volume": "V06",
+      "ordinal": 4,
+      "title": "P07 §5 游戏本体的选择规则",
+      "file": "volumes/v06-audio/04-selection-rules.md",
+      "sourceStart": 1953,
+      "sourceEnd": 1976,
+      "bytes": 8836,
+      "firstLine": "### 5. 阶段四：游戏本体的选择规则（变体抽取、随机源、标志、白名单）",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 1953,
+          "level": 3,
+          "title": "5. 阶段四：游戏本体的选择规则（变体抽取、随机源、标志、白名单）"
+        }
+      ],
+      "sourceBytes": 8836,
+      "bodyBytes": 8836
+    },
+    {
+      "id": "V06-C05",
+      "volume": "V06",
+      "ordinal": 5,
+      "title": "P07 §6–§7 配乐、语音、骂阵与界面提示音",
+      "file": "volumes/v06-audio/05-music-voice-ui.md",
+      "sourceStart": 1977,
+      "sourceEnd": 2011,
+      "bytes": 11640,
+      "firstLine": "### 6. 阶段五：配乐（音乐状态机、播放列表、转场）",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 1977,
+          "level": 3,
+          "title": "6. 阶段五：配乐（音乐状态机、播放列表、转场）"
+        },
+        {
+          "line": 1998,
+          "level": 3,
+          "title": "7. 阶段六：语音、骂阵与界面提示音"
+        }
+      ],
+      "sourceBytes": 11640,
+      "bodyBytes": 11640
+    },
+    {
+      "id": "V06-C06",
+      "volume": "V06",
+      "ordinal": 6,
+      "title": "P07 §8–§9 混音路由与动态事件",
+      "file": "volumes/v06-audio/06-mix-dynamic-events.md",
+      "sourceStart": 2012,
+      "sourceEnd": 2048,
+      "bytes": 12499,
+      "firstLine": "### 8. 阶段七：混音路由、音量、空间与效果",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 2012,
+          "level": 3,
+          "title": "8. 阶段七：混音路由、音量、空间与效果"
+        },
+        {
+          "line": 2036,
+          "level": 3,
+          "title": "9. 阶段八：动态事件、回放可推导量与时间"
+        }
+      ],
+      "sourceBytes": 12499,
+      "bodyBytes": 12499
+    },
+    {
+      "id": "V06-C07",
+      "volume": "V06",
+      "ordinal": 7,
+      "title": "P07 §10–§11 完整性核对与旧规范对照",
+      "file": "volumes/v06-audio/07-completeness-legacy.md",
+      "sourceStart": 2049,
+      "sourceEnd": 2168,
+      "bytes": 8221,
+      "firstLine": "### 10. 完整性核对（全量枚举，逐项对账）",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 2049,
+          "level": 3,
+          "title": "10. 完整性核对（全量枚举，逐项对账）"
+        },
+        {
+          "line": 2075,
+          "level": 3,
+          "title": "11. 与旧规范全量条目的对照"
+        },
+        {
+          "line": 2077,
+          "level": 4,
+          "title": "11.1 旧 MUS（p1-music/SPEC-FINAL.md + CONTINUATION.md）"
+        },
+        {
+          "line": 2106,
+          "level": 4,
+          "title": "11.2 旧 SFX（p1-sfx/SPEC.md、CONTINUATION.md SFX-21..28、THIRD.md SFX-29..33）"
+        },
+        {
+          "line": 2142,
+          "level": 4,
+          "title": "11.3 旧 VOI（p1-voice/SPEC.md）"
+        },
+        {
+          "line": 2163,
+          "level": 4,
+          "title": "11.4 旧 p1-state 与声音相关的条目"
+        }
+      ],
+      "sourceBytes": 8221,
+      "bodyBytes": 8221
+    },
+    {
+      "id": "V06-C08",
+      "volume": "V06",
+      "ordinal": 8,
+      "title": "P07 §12–§13 未闭合项与证据文件指针",
+      "file": "volumes/v06-audio/08-open-items-pointers.md",
+      "sourceStart": 2169,
+      "sourceEnd": 2228,
+      "bytes": 6714,
+      "firstLine": "### 12. 未闭合项清单（静态边界与后续获取路径）",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 2169,
+          "level": 3,
+          "title": "12. 未闭合项清单（静态边界与后续获取路径）"
+        },
+        {
+          "line": 2201,
+          "level": 3,
+          "title": "13. 子线报告与证据文件指针"
+        }
+      ],
+      "sourceBytes": 6714,
+      "bodyBytes": 6714
+    },
+    {
+      "id": "V07-C01",
+      "volume": "V07",
+      "ordinal": 1,
+      "title": "P08 结论与 §2 渲染器对象、begin/end",
+      "file": "volumes/v07-backend/01-overview-renderer.md",
+      "sourceStart": 2229,
+      "sourceEnd": 2312,
+      "bytes": 6457,
+      "firstLine": "## P08 图形后端：渲染器状态选择、状态库构造与 begin/end",
+      "firstHeadingLevel": 2,
+      "sections": [
+        {
+          "line": 2229,
+          "level": 2,
+          "title": "P08 图形后端：渲染器状态选择、状态库构造与 begin/end"
+        },
+        {
+          "line": 2237,
+          "level": 3,
+          "title": "原文"
+        },
+        {
+          "line": 2244,
+          "level": 3,
+          "title": "1. 结论（一句话）"
+        },
+        {
+          "line": 2250,
+          "level": 3,
+          "title": "2. 渲染器对象与 begin/end"
+        },
+        {
+          "line": 2252,
+          "level": 4,
+          "title": "2.1 渲染器自身虚表（已用 chained fixups 全量还原，可复核）"
+        },
+        {
+          "line": 2271,
+          "level": 4,
+          "title": "2.2 beginMode 的读者只有两处"
+        },
+        {
+          "line": 2280,
+          "level": 4,
+          "title": "2.3 渲染目标栈行为（`0x1034372c0`，函数体 `0x1034372c0–0x1034373f0`）"
+        },
+        {
+          "line": 2288,
+          "level": 4,
+          "title": "2.4 其余目标/状态用的 vt 槽（前端语义）"
+        }
+      ],
+      "sourceBytes": 6457,
+      "bodyBytes": 6457
+    },
+    {
+      "id": "V07-C02",
+      "volume": "V07",
+      "ordinal": 2,
+      "title": "P08 §3–§8 状态选择、状态库构造、目标创建与边界",
+      "file": "volumes/v07-backend/02-state-tables-boundaries.md",
+      "sourceStart": 2313,
+      "sourceEnd": 2455,
+      "bytes": 11492,
+      "firstLine": "### 3. 状态选择函数（A / B）",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 2313,
+          "level": 3,
+          "title": "3. 状态选择函数（A / B）"
+        },
+        {
+          "line": 2315,
+          "level": 4,
+          "title": "3.1 A 表选择 `0x10343722c`"
+        },
+        {
+          "line": 2330,
+          "level": 4,
+          "title": "3.2 B 表选择 `0x103437264`"
+        },
+        {
+          "line": 2334,
+          "level": 4,
+          "title": "3.3 帧首绑定 `0x103437850`"
+        },
+        {
+          "line": 2337,
+          "level": 4,
+          "title": "3.4 清槽 `0x1034376e8`"
+        },
+        {
+          "line": 2342,
+          "level": 3,
+          "title": "4. 状态库的构造（渲染器初始化 `0x103435aac–0x1034368e8`，911 行，证据 `evidence/fn-103435aac-0x1034368e8.txt`）"
+        },
+        {
+          "line": 2344,
+          "level": 4,
+          "title": "4.1 设备对象位置"
+        },
+        {
+          "line": 2347,
+          "level": 4,
+          "title": "4.2 A 表（10 项，`r+0x1c10` 为 vector 首指针）"
+        },
+        {
+          "line": 2375,
+          "level": 4,
+          "title": "4.3 B 表（3 项，`r+0x1bf8`）"
+        },
+        {
+          "line": 2386,
+          "level": 4,
+          "title": "4.4 按级状态（5 项，`r+0x1bd0`）"
+        },
+        {
+          "line": 2396,
+          "level": 4,
+          "title": "4.5 采样器槽设置 `0x103437620`"
+        },
+        {
+          "line": 2406,
+          "level": 3,
+          "title": "5. 世界四 pass 与状态选择的关系（结合 spec-fx 后的闭合点）"
+        },
+        {
+          "line": 2420,
+          "level": 3,
+          "title": "6. 目标/资源创建（`0x103437bc0`，渲染器 vt[0x28]）"
+        },
+        {
+          "line": 2430,
+          "level": 3,
+          "title": "7. 已证 / 未证边界（不得越界表述）"
+        },
+        {
+          "line": 2448,
+          "level": 3,
+          "title": "8. 本册产出文件"
+        }
+      ],
+      "sourceBytes": 11492,
+      "bodyBytes": 11492
+    },
+    {
+      "id": "V08-C01",
+      "volume": "V08",
+      "ordinal": 1,
+      "title": "P09 数据表加载与语义（DT 规则册）",
+      "file": "volumes/v08-data/01-dt-rules.md",
+      "sourceStart": 2456,
+      "sourceEnd": 2534,
+      "bytes": 9278,
+      "firstLine": "## P09 数据表加载与语义（DT 规则册）",
+      "firstHeadingLevel": 2,
+      "sections": [
+        {
+          "line": 2456,
+          "level": 2,
+          "title": "P09 数据表加载与语义（DT 规则册）"
+        },
+        {
+          "line": 2464,
+          "level": 3,
+          "title": "原文"
+        },
+        {
+          "line": 2470,
+          "level": 3,
+          "title": "0. 本轮的检索边界（已证，否定）"
+        },
+        {
+          "line": 2482,
+          "level": 3,
+          "title": "1. 逐表状态总览"
+        },
+        {
+          "line": 2499,
+          "level": 3,
+          "title": "2. 文件结构（数据字节直读，已证）"
+        },
+        {
+          "line": 2518,
+          "level": 3,
+          "title": "3. 未闭合项清单（续）"
+        }
+      ],
+      "sourceBytes": 9278,
+      "bodyBytes": 9278
+    },
+    {
+      "id": "V08-C02",
+      "volume": "V08",
+      "ordinal": 2,
+      "title": "P10 未证数据表的静态定位（子报告）",
+      "file": "volumes/v08-data/02-unproven-tables.md",
+      "sourceStart": 2535,
+      "sourceEnd": 2632,
+      "bytes": 12943,
+      "firstLine": "## P10 未证数据表的静态定位（子报告）",
+      "firstHeadingLevel": 2,
+      "sections": [
+        {
+          "line": 2535,
+          "level": 2,
+          "title": "P10 未证数据表的静态定位（子报告）"
+        },
+        {
+          "line": 2543,
+          "level": 3,
+          "title": "原文"
+        },
+        {
+          "line": 2546,
+          "level": 3,
+          "title": "0. 一句话结论"
+        },
+        {
+          "line": 2552,
+          "level": 3,
+          "title": "1. 方法"
+        },
+        {
+          "line": 2560,
+          "level": 3,
+          "title": "2. 已定位的四份（已证，引擎 + 数据）"
+        },
+        {
+          "line": 2577,
+          "level": 3,
+          "title": "3. 已定位的打包数据（非渲染规则，供界面线）"
+        },
+        {
+          "line": 2587,
+          "level": 3,
+          "title": "4. 未定位的六份（无文件名串，边界面）"
+        },
+        {
+          "line": 2589,
+          "level": 4,
+          "title": "4.1 字节结构线索（已证，数据）"
+        },
+        {
+          "line": 2600,
+          "level": 4,
+          "title": "4.2 为什么没定位到"
+        },
+        {
+          "line": 2606,
+          "level": 4,
+          "title": "4.3 建议"
+        },
+        {
+          "line": 2612,
+          "level": 3,
+          "title": "5. 给各分册的归属与建议"
+        },
+        {
+          "line": 2623,
+          "level": 3,
+          "title": "6. 复现"
+        }
+      ],
+      "sourceBytes": 12943,
+      "bodyBytes": 12943
+    },
+    {
+      "id": "V09-C01",
+      "volume": "V09",
+      "ordinal": 1,
+      "title": "P11 一页结论与 §1 枚举方法",
+      "file": "volumes/v09-ledger/01-overview-enumeration.md",
+      "sourceStart": 2633,
+      "sourceEnd": 2689,
+      "bytes": 6291,
+      "firstLine": "## P11 全量清单：渲染相关模块、着色程序与资源（完整性底账）",
+      "firstHeadingLevel": 2,
+      "sections": [
+        {
+          "line": 2633,
+          "level": 2,
+          "title": "P11 全量清单：渲染相关模块、着色程序与资源（完整性底账）"
+        },
+        {
+          "line": 2641,
+          "level": 3,
+          "title": "原文"
+        },
+        {
+          "line": 2644,
+          "level": 3,
+          "title": "0. 一页结论"
+        },
+        {
+          "line": 2674,
+          "level": 3,
+          "title": "1. 枚举方法与原始数据"
+        }
+      ],
+      "sourceBytes": 6291,
+      "bodyBytes": 6291
+    },
+    {
+      "id": "V09-C02",
+      "volume": "V09",
+      "ordinal": 2,
+      "title": "P11 §2 代码模块（53 项）",
+      "file": "volumes/v09-ledger/02-code-modules.md",
+      "sourceStart": 2690,
+      "sourceEnd": 2749,
+      "bytes": 10611,
+      "firstLine": "### 2. 代码模块（渲染相关函数族，53 项）",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 2690,
+          "level": 3,
+          "title": "2. 代码模块（渲染相关函数族，53 项）"
+        }
+      ],
+      "sourceBytes": 10611,
+      "bodyBytes": 10611
+    },
+    {
+      "id": "V09-C03",
+      "volume": "V09",
+      "ordinal": 3,
+      "title": "P11 §3 着色器程序（46 程序 / 87 文件）",
+      "file": "volumes/v09-ledger/03-shader-programs.md",
+      "sourceStart": 2750,
+      "sourceEnd": 2810,
+      "bytes": 9244,
+      "firstLine": "### 3. 着色器程序（46 个程序 / 87 个文件）",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 2750,
+          "level": 3,
+          "title": "3. 着色器程序（46 个程序 / 87 个文件）"
+        }
+      ],
+      "sourceBytes": 9244,
+      "bodyBytes": 9244
+    },
+    {
+      "id": "V09-C04",
+      "volume": "V09",
+      "ordinal": 4,
+      "title": "P11 §4.1–§4.2 资源组与目录统计",
+      "file": "volumes/v09-ledger/04-resource-groups.md",
+      "sourceStart": 2811,
+      "sourceEnd": 2893,
+      "bytes": 10815,
+      "firstLine": "### 4. 渲染相关资源分类",
+      "firstHeadingLevel": 3,
+      "sections": [
+        {
+          "line": 2811,
+          "level": 3,
+          "title": "4. 渲染相关资源分类"
+        },
+        {
+          "line": 2815,
+          "level": 4,
+          "title": "4.1 资源组"
+        },
+        {
+          "line": 2865,
+          "level": 4,
+          "title": "4.2 目录统计（文件数 / 字节）"
+        }
+      ],
+      "sourceBytes": 10815,
+      "bodyBytes": 10815
+    },
+    {
+      "id": "V09-C05",
+      "volume": "V09",
+      "ordinal": 5,
+      "title": "P11 §4.3–§7 未覆盖数据、核对边界、建议与历史记录",
+      "file": "volumes/v09-ledger/05-uncovered-boundaries.md",
+      "sourceStart": 2894,
+      "sourceEnd": 2939,
+      "bytes": 5957,
+      "firstLine": "#### 4.3 未覆盖或部分覆盖的数据表与数据资源",
+      "firstHeadingLevel": 4,
+      "sections": [
+        {
+          "line": 2894,
+          "level": 4,
+          "title": "4.3 未覆盖或部分覆盖的数据表与数据资源"
+        },
+        {
+          "line": 2909,
+          "level": 3,
+          "title": "5. 核对边界（重要）"
+        },
+        {
+          "line": 2917,
+          "level": 3,
+          "title": "6. 后续动作建议（第三轮重判后）"
+        },
+        {
+          "line": 2927,
+          "level": 3,
+          "title": "7. 历史判读记录"
+        }
+      ],
+      "sourceBytes": 5957,
+      "bodyBytes": 5957
+    },
+    {
+      "id": "V09-C06",
+      "volume": "V09",
+      "ordinal": 6,
+      "title": "P12 附录A 血条整数血量候选（未生效）",
+      "file": "volumes/v09-ledger/06-appendix-a-hpraw.md",
+      "sourceStart": 2940,
+      "sourceEnd": 2991,
+      "bytes": 6450,
+      "firstLine": "## P12 附录A　血条整数血量的规范条目候选（未生效，仅供采用）",
+      "firstHeadingLevel": 2,
+      "sections": [
+        {
+          "line": 2940,
+          "level": 2,
+          "title": "P12 附录A　血条整数血量的规范条目候选（未生效，仅供采用）"
+        },
+        {
+          "line": 2948,
+          "level": 3,
+          "title": "原文"
+        },
+        {
+          "line": 2951,
+          "level": 3,
+          "title": "规则 HPRAW-01 血量转整数（取原版整数，不取小白数）"
+        },
+        {
+          "line": 2964,
+          "level": 3,
+          "title": "规则 HPRAW-02 现行实现偏离（待规范确认后按 HPRAW-01 修）"
+        },
+        {
+          "line": 2973,
+          "level": 3,
+          "title": "离线复算证据（不依赖实测）"
+        },
+        {
+          "line": 2983,
+          "level": 3,
+          "title": "决策记录"
+        }
+      ],
+      "sourceBytes": 6450,
+      "bodyBytes": 6450
+    },
+    {
+      "id": "V09-C07",
+      "volume": "V09",
+      "ordinal": 7,
+      "title": "P13 附录C 旧规范外遗漏候选（完整性证据）",
+      "file": "volumes/v09-ledger/07-appendix-c-outside.md",
+      "sourceStart": 2992,
+      "sourceEnd": 3110,
+      "bytes": 13338,
+      "firstLine": "## P13 附录C　旧规范外遗漏候选（完整性核对证据）",
+      "firstHeadingLevel": 2,
+      "sections": [
+        {
+          "line": 2992,
+          "level": 2,
+          "title": "P13 附录C　旧规范外遗漏候选（完整性核对证据）"
+        },
+        {
+          "line": 3000,
+          "level": 3,
+          "title": "原文"
+        },
+        {
+          "line": 3005,
+          "level": 3,
+          "title": "1. 着色器程序：旧合并规范与 canonical 中完全没有出现的 19 个"
+        },
+        {
+          "line": 3033,
+          "level": 3,
+          "title": "2. 代码模块：旧合并规范未写地址的 25 个（逐项）"
+        },
+        {
+          "line": 3037,
+          "level": 4,
+          "title": "2.1 旧规范完全未涉及的程序族（实质遗漏候选）"
+        },
+        {
+          "line": 3062,
+          "level": 4,
+          "title": "2.2 旧规范按语义描述、只缺地址（不算新发现，供索引）"
+        },
+        {
+          "line": 3068,
+          "level": 3,
+          "title": "3. 资源：旧规范完全没有提到的文件名（15 项文件名/数据组）"
+        },
+        {
+          "line": 3097,
+          "level": 3,
+          "title": "4. 旧 351 条规范规则名 vs 新草稿"
+        },
+        {
+          "line": 3101,
+          "level": 3,
+          "title": "5. 处理建议"
+        }
+      ],
+      "sourceBytes": 13338,
+      "bodyBytes": 13338
+    },
+    {
+      "id": "V09-C08",
+      "volume": "V09",
+      "ordinal": 8,
+      "title": "附录B 未闭合项与完整性（桥接段）",
+      "file": "volumes/v09-ledger/08-appendix-b-bridge.md",
+      "sourceStart": 3111,
+      "sourceEnd": 3115,
+      "bytes": 266,
+      "firstLine": "# 附录B　未闭合项与完整性",
+      "exception": "源文件末尾独立附录，天然自成一块（仅 266 字节）；单列成篇以保持附录边界，不并入附录C。",
+      "firstHeadingLevel": 1,
+      "sections": [
+        {
+          "line": 3111,
+          "level": 1,
+          "title": "附录B　未闭合项与完整性"
+        }
+      ],
+      "sourceBytes": 266,
+      "bodyBytes": 266
+    }
+  ],
+  "appendices": {
+    "dir": "appendices",
+    "entry": "appendices/README.md",
+    "policy": "r54 自包含：把 r53 同目录的 OPEN-ITEMS.md、OPEN-ITEMS.tsv、COMPLETENESS.md 逐字节复制到 appendices/，文件名不变；不作新的判断性分类、不改写。r53 原件仍是权威来源，路径与 sha256 在 INDEX.md、appendices/README.md 与这里同时给出。副本不属于章节逐字载体，不参与源行区间校验，只作 sha256 字节相等校验。",
+    "copies": [
+      {
+        "name": "OPEN-ITEMS.md",
+        "source": "playback/game-ui/work/r53/console/OPEN-ITEMS.md",
+        "target": "appendices/OPEN-ITEMS.md",
+        "sha256": "68a4192ce082128a4adc0c73c5d0cb324e4a984d6d9c518d93055fa541d9a5f4",
+        "bytes": 69559,
+        "lines": 251
+      },
+      {
+        "name": "OPEN-ITEMS.tsv",
+        "source": "playback/game-ui/work/r53/console/OPEN-ITEMS.tsv",
+        "target": "appendices/OPEN-ITEMS.tsv",
+        "sha256": "590d5bac56b2a3b302249062714e593fc065e6196230b8d077b8442e47a9e2ff",
+        "bytes": 71647,
+        "lines": 201
+      },
+      {
+        "name": "COMPLETENESS.md",
+        "source": "playback/game-ui/work/r53/console/COMPLETENESS.md",
+        "target": "appendices/COMPLETENESS.md",
+        "sha256": "4eaea47f52ff5935cbd5797b29a67e9da6bbea32ec38b4d1a8425d71e681668c",
+        "bytes": 4821,
+        "lines": 45
+      }
+    ],
+    "indexEntries": [
+      "appendices/OPEN-ITEMS.md（逐字副本，未闭合项索引入口）",
+      "playback/game-ui/work/r53/console/OPEN-ITEMS.md（原件）",
+      "appendices/COMPLETENESS.md（逐字副本）",
+      "playback/game-ui/work/r53/console/COMPLETENESS.md（原件）"
+    ]
+  },
+  "constraints": {
+    "chapterCount": 48,
+    "volumeCount": 10,
+    "chapterBytesTarget": [
+      5000,
+      15000
+    ],
+    "exceptions": [
+      {
+        "chapter": "V09-C08",
+        "bytes": 266,
+        "reason": "源文件末尾独立附录「附录B 未闭合项与完整性」桥接段（L3111–L3115），天然一整块；单列成篇，不并入 P13 附录C。"
+      }
+    ],
+    "boundaries": "每个篇起止行均为行边界；起始行为标题行（首篇除外），位于代码围栏之外；篇内围栏成对闭合；篇末边界为下一篇起始行前一行。",
+    "navAddedText": "仅存在于 nav 标记块、INDEX.md、各卷 README.md 与 appendices/README.md；固定模板见 PLAN.md，不得重述或改写任何规范结论。",
+    "under5KB": [
+      {
+        "chapter": "V09-C08",
+        "bytes": 266,
+        "title": "附录B 未闭合项与完整性（桥接段）"
+      }
+    ],
+    "chapterBytesRange": [
+      266,
+      14127
+    ],
+    "titleNote": "篇标题为生成器自拟的导航性篇名，不是源文新增标题；V08-C01/C02 两个篇名与源文 H2 标题文本一致（P09/P10 整册成篇），属命名沿用，不写入源文载荷。",
+    "headingRule": "不调整源文标题层级；源行字节原样保留，层级仅由卷/篇文件结构、nav 块与 README/INDEX 表达。"
+  }
+}

@@ -1,0 +1,2737 @@
+{
+  "schema": "aoe-game-ui-run29-hud/1",
+  "variant": "cand",
+  "variantSnapshot": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r32/behavior/snapshot-cand",
+  "generated_at": "2026-12-26T18:25:17.503Z",
+  "run": "2026-12-26T18-25-17-502Z",
+  "browser": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "preflight": {
+    "freeMB": 2125,
+    "minFreeGateMB": 1200
+  },
+  "checks": [
+    {
+      "name": "hud-extra.json loaded: schema 2.1, teams = raw resolvedTeamId-1 (P1-4=1 / P5-8=2), gameSpeed 2, turbo true, 8 players",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"schema\":\"hud-extra/2.1\",\"teams\":{\"1\":1,\"2\":1,\"3\":1,\"4\":1,\"5\":2,\"6\":2,\"7\":2,\"8\":2},\"rawResolvedTeamId\":[2,2,2,2,3,3,3,3],\"rawMinus1\":[1,1,1,1,2,2,2,2],\"gameSpeed\":2,\"turboEnabled\":true,\"players\":8,\"wondersP1\":0,\"researchPct\":59}"
+    },
+    {
+      "name": "t93: decay-lite is OFF by default (summary read=48, merged=0, liteUsable=297, limits 48/60/240)",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"pack\":\"decay-lite-tight\",\"requested\":false,\"enabled\":false,\"query\":null,\"summaryLoaded\":true,\"sprites\":48,\"merged\":0,\"error\":null,\"drawables\":0,\"shadowDraws\":0,\"playerDraws\":0,\"tintCalls\":0} liteUsable=297"
+    },
+    {
+      "name": "R28-C6 default: __OLDSB__=false, __STATFIT__=false, no html.oldsb; #score-panel hidden with 0 DOM rows; no .score-title",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"oldsb\":false,\"statfit\":false,\"oldsbClass\":false,\"scorePanel\":true,\"scorePanelHidden\":true,\"scorePanelDisplay\":\"none\",\"scoreRows\":0,\"scoreTitle\":false}",
+      "supplementary": true
+    },
+    {
+      "name": "6780: scoreboard DOM order = team1 P4,P3,P2,P1 then team2 P8,P7,P6,P5",
+      "ok": null,
+      "na": true,
+      "status": "N/A",
+      "reason": "N/A（R28-C6 已把右侧拟合计分板从默认移除：__OLDSB__=false 时 app.js updateHUD 不再写 #score-rows（host = OLDSB ? #score-rows : null），#score-panel 保持 hidden，改造开关 ?oldsb=1 才恢复；该默认控件已不存在，旧 DOM 断言不适用，不计 PASS/FAIL）。证据：__OLDSB__=false + #score-rows 0 行 + #score-panel hidden（见 supplementary R28-C6 default 与 r28Default）",
+      "detail": "default rows=0"
+    },
+    {
+      "name": "6780: dual scores are floor(current)/floor(team mean): P4 18978/16401, P5 5379/8546",
+      "ok": null,
+      "na": true,
+      "status": "N/A",
+      "reason": "N/A（R28-C6 已把右侧拟合计分板从默认移除：__OLDSB__=false 时 app.js updateHUD 不再写 #score-rows（host = OLDSB ? #score-rows : null），#score-panel 保持 hidden，改造开关 ?oldsb=1 才恢复；该默认控件已不存在，旧 DOM 断言不适用，不计 PASS/FAIL）。证据：__OLDSB__=false + #score-rows 0 行 + #score-panel hidden（见 supplementary R28-C6 default 与 r28Default）",
+      "detail": "default rows=0"
+    },
+    {
+      "name": "6780: no score title; each row has civ emblem + age badge; P5 row is struck (lost)",
+      "ok": null,
+      "na": true,
+      "status": "N/A",
+      "reason": "N/A（R28-C6 已把右侧拟合计分板从默认移除：__OLDSB__=false 时 app.js updateHUD 不再写 #score-rows（host = OLDSB ? #score-rows : null），#score-panel 保持 hidden，改造开关 ?oldsb=1 才恢复；该默认控件已不存在，旧 DOM 断言不适用，不计 PASS/FAIL）。证据：__OLDSB__=false + #score-rows 0 行 + #score-panel hidden（见 supplementary R28-C6 default 与 r28Default）",
+      "detail": "default rows=0 title=false"
+    },
+    {
+      "name": "6780: player-colour blocks/name text (P4 yellow, P3 green, P2 red, P1 blue); P5 struck",
+      "ok": null,
+      "na": true,
+      "status": "N/A",
+      "reason": "N/A（R28-C6 已把右侧拟合计分板从默认移除：__OLDSB__=false 时 app.js updateHUD 不再写 #score-rows（host = OLDSB ? #score-rows : null），#score-panel 保持 hidden，改造开关 ?oldsb=1 才恢复；该默认控件已不存在，旧 DOM 断言不适用，不计 PASS/FAIL）。证据：__OLDSB__=false + #score-rows 0 行 + #score-panel hidden（见 supplementary R28-C6 default 与 r28Default）",
+      "detail": "default domColors=0 rows"
+    },
+    {
+      "name": "R2-03: clock DOM = HH:MM:SS + (快 - 2.0) (极限); native hides clock sub/badge/seekbar",
+      "ok": null,
+      "na": true,
+      "status": "N/A",
+      "reason": "N/A（R28-C6 依 worldtimerpanel.json WorldTimerLabel 20px 白字移除了参考图拟合的时钟后缀 \"(快 - 2.0) (极限)\"（app.js updateHUD 只写 fmtHMS(ms)，clockSpeedSuffix() 不再被调用）；仅后缀部分失效，其余 native 隐藏 clock-sub/badge/seekbar 仍由下一条 supplementary 验证）",
+      "detail": "00:07:01"
+    },
+    {
+      "name": "R28-C6 default: clock DOM = bare HH:MM:SS (gameSpeed=2/turbo true still in extra, no fitted suffix); native hides clock sub/badge/seekbar",
+      "ok": true,
+      "status": "PASS",
+      "detail": "00:07:01",
+      "supplementary": true
+    },
+    {
+      "name": "9486: end prompt auto-opens over the final frame (ref 01) with the HUD hidden",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"open\":true,\"hover\":null,\"note\":\"\",\"drawn\":true,\"drawMs\":4.7,\"title\":\"游戏回放已完成。\",\"buttons\":[\"返回地图\",\"离开地图\"],\"frame\":9486} {\"screenHidden\":false,\"res\":\"hidden\",\"hudtext\":\"hidden\",\"btnStats\":\"hidden\",\"map\":\"visible\"}"
+    },
+    {
+      "name": "end prompt blocks Space/arrows/Home/End/wheel; frame stays 9486 and playback stays paused",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"open\":true,\"frame\":9486,\"playing\":false,\"wheelBlocked\":true}"
+    },
+    {
+      "name": "离开地图 stays disabled-in-place: prompt remains, no navigation, explicit Chinese note",
+      "ok": true,
+      "status": "PASS",
+      "detail": "浏览器原型不可离开地图；请使用“返回地图”。"
+    },
+    {
+      "name": "统计 overlay opens above the end prompt (z 40 > 30) and the prompt state is preserved",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"stats\":\"visible\",\"hidden\":false}"
+    },
+    {
+      "name": "closing stats returns to the still-open end prompt at 9486",
+      "ok": true,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "返回地图 closes the prompt, keeps frame 9486 (no seek/replay), HUD and 统计 button are back",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"res\":\"visible\",\"btnStatsHidden\":false,\"screenHidden\":true,\"frame\":9486}"
+    },
+    {
+      "name": "9486: order = P3,P4,P2,P1,P8,P7,P5,P6",
+      "ok": null,
+      "na": true,
+      "status": "N/A",
+      "reason": "N/A（R28-C6 已把右侧拟合计分板从默认移除：__OLDSB__=false 时 app.js updateHUD 不再写 #score-rows（host = OLDSB ? #score-rows : null），#score-panel 保持 hidden，改造开关 ?oldsb=1 才恢复；该默认控件已不存在，旧 DOM 断言不适用，不计 PASS/FAIL）。证据：__OLDSB__=false + #score-rows 0 行 + #score-panel hidden（见 supplementary R28-C6 default 与 r28Default）",
+      "detail": "default rows=0"
+    },
+    {
+      "name": "9486: denominators 25686 (team1) / 7158 (team2); P3 29456/25686, P6 5383/7158",
+      "ok": null,
+      "na": true,
+      "status": "N/A",
+      "reason": "N/A（R28-C6 已把右侧拟合计分板从默认移除：__OLDSB__=false 时 app.js updateHUD 不再写 #score-rows（host = OLDSB ? #score-rows : null），#score-panel 保持 hidden，改造开关 ?oldsb=1 才恢复；该默认控件已不存在，旧 DOM 断言不适用，不计 PASS/FAIL）。证据：__OLDSB__=false + #score-rows 0 行 + #score-panel hidden（见 supplementary R28-C6 default 与 r28Default）",
+      "detail": "default rows=0"
+    },
+    {
+      "name": "9486: four lost team-2 rows struck (P8,P7,P5,P6), team-1 rows not",
+      "ok": null,
+      "na": true,
+      "status": "N/A",
+      "reason": "N/A（R28-C6 已把右侧拟合计分板从默认移除：__OLDSB__=false 时 app.js updateHUD 不再写 #score-rows（host = OLDSB ? #score-rows : null），#score-panel 保持 hidden，改造开关 ?oldsb=1 才恢复；该默认控件已不存在，旧 DOM 断言不适用，不计 PASS/FAIL）。证据：__OLDSB__=false + #score-rows 0 行 + #score-panel hidden（见 supplementary R28-C6 default 与 r28Default）",
+      "detail": "default strike rows=0"
+    },
+    {
+      "name": "R28-C6 default at 9486 (end prompt closed): scoreboard DOM stays empty (0 rows), __OLDSB__=false",
+      "ok": true,
+      "status": "PASS",
+      "detail": "rows=0",
+      "supplementary": true
+    },
+    {
+      "name": "5745: TC entity 2751 selected; hp 4693/4800; q shows villager 293; record table hidden, AFRI selection panel shown, native DOM debug hidden",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"sel\":false,\"hp\":[4693,4800],\"q\":[[293,-1,1]],\"record\":false,\"selbg\":true}"
+    },
+    {
+      "name": "7412: enemy barracks entity 3740 (owner P8, hp 1800/1800) selected",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"sel\":3740,\"m\":12,\"o\":8,\"hp\":1800}"
+    },
+    {
+      "name": "clearSelection restores the default record table (record visible, selection bg hidden)",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"record\":true,\"selbg\":false}"
+    },
+    {
+      "name": "stats tab1: score page still shows the 40/40 reference-04 values",
+      "ok": true,
+      "status": "PASS",
+      "detail": "1:1663/7989/5493/260/15405 2:7290/13343/6922/1300/28855 3:8429/13881/6106/1040/29456 4:5054/15359/7186/1430/29029 5:174/4924/333/0/5431 6:2191/704/2488/0/5383 7:3114/920/3421/390/7845 8:7351/589/2036/0/9976"
+    },
+    {
+      "name": "stats team column now from raw resolvedTeamId-1: P1-4=1, P5-8=2",
+      "ok": true,
+      "status": "PASS",
+      "detail": "hud-extra.json teams from raw GameOptions.playerInfo resolvedTeamId-1"
+    },
+    {
+      "name": "stats tab1: crowns P1-4, MVP P3/P8, stars unchanged (P3 military/total, P4 economy/technology/society)",
+      "ok": true,
+      "status": "PASS",
+      "detail": "[{\"k\":1,\"c\":true,\"m\":false,\"s\":[false,false,false,false,false]},{\"k\":2,\"c\":true,\"m\":false,\"s\":[false,false,false,false,false]},{\"k\":3,\"c\":true,\"m\":true,\"s\":[true,false,false,false,true]},{\"k\":4,\"c\":true,\"m\":false,\"s\":[false,true,true,true,false]},{\"k\":5,\"c\":false,\"m\":false,\"s\":[false,false,false,false,false]},{\"k\":6,\"c\":false,\"m\":false,\"s\":[false,false,false,false,false]},{\"k\":7,\"c\":false,\"m\":false,\"s\":[false,false,false,false,false]},{\"k\":8,\"c\":false,\"m\":true,\"s\":[false,false,false,false,false]}]"
+    },
+    {
+      "name": "stats tab2 military click: active tab=2, headers = reference 05, 48/48 cells equal reference",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"k\":1,\"cells\":[\"121\",\"343\",\"8\",\"1\",\"0\",\"84\"],\"stars\":[false,false,false,false,false,false]}"
+    },
+    {
+      "name": "stats tab3 economy: headers = reference 06, 48/48 cells equal reference, stars incl. P1/P2 tribute",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"k\":1,\"cells\":[\"1569\",\"169\",\"0\",\"2264\",\"1252\",\"14000/6600\"],\"stars\":[false,false,false,false,false,true]}"
+    },
+    {
+      "name": "stats tab4 technology: 3 age times from hud-players + explored/researchCount from VPM; research % filled from VPM17 (59/72/70/73/25/38/56/55, unstarred; R25 expectation, old \"—\" was stale)",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"k\":4,\"cells\":[\"00:01:16\",\"00:03:46\",\"00:05:45\",\"92\",\"65\",\"73\"],\"stars\":[false,false,true,false,false,false]}"
+    },
+    {
+      "name": "stats tab5 society: 48/48 cells equal reference 09 (survived 是/blank), stars match; wonders all-zero candidate shows 0 with no star",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"k\":8,\"cells\":[\"0\",\"0\",\"0\",\"0\",\"44\",\"\"],\"stars\":[false,false,false,false,false,false]}"
+    },
+    {
+      "name": "stats tab6 (时间表): timeline page drawn (tab=6, tabs[5]=时间表, loaded, no error, canvas litFrac>0.3, no detail table rows)",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"tab\":6,\"tabs\":[\"得分\",\"军事\",\"经济\",\"科技\",\"社会\",\"时间表\"],\"loaded\":true,\"err\":null,\"drawMs\":4.3,\"lit\":0.975,\"keys\":[\"2\",\"3\",\"4\",\"5\"]}"
+    },
+    {
+      "name": "switching back to tab1 keeps the score data intact",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"tab\":1,\"rows\":8}"
+    },
+    {
+      "name": "closeStats returns to HUD at frame 9486",
+      "ok": true,
+      "status": "PASS",
+      "detail": "frame=9486"
+    },
+    {
+      "name": "R31 stats footer (replay mode): 4 buttons 返回回放/重玩/使用 CA 旁观/返回地图; DOM hotspots match the state rects",
+      "ok": true,
+      "status": "PASS",
+      "detail": "[{\"id\":\"mainmenu\",\"act\":\"back\",\"label\":\"返回回放\",\"x\":277.5,\"y\":910,\"w\":250,\"h\":35},{\"id\":\"playagain\",\"act\":\"replay\",\"label\":\"重玩\",\"x\":552.5,\"y\":910,\"w\":250,\"h\":35},{\"id\":\"spectateca\",\"act\":\"ca\",\"label\":\"使用 CA 旁观\",\"x\":1102.5,\"y\":910,\"w\":250,\"h\":35},{\"id\":\"tomap\",\"act\":\"map\",\"label\":\"返回地图\",\"x\":1377.5,\"y\":910,\"w\":250,\"h\":35}]",
+      "supplementary": true
+    },
+    {
+      "name": "R31 重玩 click: confirm dialog opens (visible, loaded, from=stats-replay); stats overlay closed; frame stays 9486 and paused",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"open\":true,\"from\":\"stats-replay\",\"loaded\":true,\"hidden\":false,\"frame\":9486,\"playing\":false,\"statsOpen\":false}",
+      "supplementary": true
+    },
+    {
+      "name": "R31 restart confirm canvas rccanvas is drawn (litFrac > 0.01, same criterion as R31 gate S4b: buttons+text rendered)",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"w\":1920,\"h\":1080,\"samples\":56044,\"litFrac\":0.099}",
+      "supplementary": true
+    },
+    {
+      "name": "R31 confirm Esc (否): dialog closes & hides; frame stays 9486; still paused; no restart",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"open\":false,\"hidden\":true,\"frame\":9486,\"playing\":false}",
+      "supplementary": true
+    },
+    {
+      "name": "R31 confirm Enter (是): dialog closes; replay restarts at frame 0 and stays paused; stats closed; offline-approximation toast shown",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"open\":false,\"frame\":0,\"playing\":false,\"statsOpen\":false,\"toast\":{\"hidden\":false,\"text\":\"离线原型近似：“重新开始”＝ 回到首帧并暂停（非游戏原生重开）\"}}",
+      "supplementary": true
+    },
+    {
+      "name": "t79: interpolation defaults ON and is inactive while paused",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"enabled\":true,\"query\":null,\"playing\":false,\"frame\":0,\"dataFrame\":0,\"t\":0,\"active\":false,\"lookFrame\":null,\"lookRows\":0,\"fetching\":0,\"displayRows\":0}"
+    },
+    {
+      "name": "t79: paused position is the exact row of the current frame",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"pCur\":{\"id\":2959,\"x\":63.12,\"y\":55.87,\"interp\":false},\"pNext\":{\"id\":2959,\"x\":63.18,\"y\":55.78,\"interp\":false}}"
+    },
+    {
+      "name": "t79: while playing, drawn positions follow linear x/y interpolation of the same entity id between real frames f and f+1",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"n\":5,\"frames\":[1200,1202,1203,1204],\"ts\":[0.077941,0.813235,0.3125,0.1875,0.616667],\"maxErr\":4.6691951638422324e-8}"
+    },
+    {
+      "name": "t79: sub-frame progress t stays inside (0,1) and advances monotonically across draws within a frame",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"byFrame\":{\"1200\":[0.077941,0.813235],\"1202\":[0.3125],\"1203\":[0.1875],\"1204\":[0.616667]},\"multi\":1}"
+    },
+    {
+      "name": "t79: frame index stays real integers during interpolation; lookahead is used and dropped on pause",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"frames\":[1199,1200,1202,1203,1204,1206],\"lookSeen\":true,\"afterPause\":{\"enabled\":true,\"query\":null,\"playing\":false,\"frame\":1206,\"dataFrame\":1206,\"t\":0,\"active\":false,\"lookFrame\":null,\"lookRows\":0,\"fetching\":0,\"displayRows\":0}}"
+    },
+    {
+      "name": "t79: after pause the display position equals the exact real-frame row (nothing interpolated)",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"frame\":1206,\"pPaused\":{\"id\":2959,\"x\":63.36,\"y\":55.47,\"interp\":false},\"exactF\":{\"x\":63.36,\"y\":55.47}}"
+    },
+    {
+      "name": "t79: paused screenshot is byte-identical with interpolation on vs off",
+      "ok": true,
+      "status": "PASS",
+      "detail": "dcea00215e16 == dcea00215e16"
+    },
+    {
+      "name": "t79: seek bar and frame counter still reflect only the real frame index",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"seek\":\"1206\",\"frame\":\"1206\"}"
+    },
+    {
+      "name": "t90: music preview defaults ON and flags preview/approximate",
+      "ok": null,
+      "na": true,
+      "status": "N/A",
+      "reason": "N/A（R28-C2 已把 t90 音乐预览改为默认关：app.js ST.musicEnabled=[\"1\",\"true\",\"on\",\"yes\"].includes(q.get(\"music\"))，无 query 为 false；musicSync 在 !ST.musicEnabled 时直接 return（m.trackId=null, m.target=null, audio 保持 paused）。旧断言假定预览默认开启并由 world 时间自动选段，默认语义已变，按 N/A 记（不计 PASS/FAIL）。真实开关 ?music=1 的恢复验证见 supplementary OPTIN_MUSIC。依据 engine-spec/R28-LEAD-EVIDENCE-CLEANUP-2026-12-25.md §1b：四段时间界/速率来自 RMS 对齐拟合 PREVIEW，W4-R28 判无引擎证据）",
+      "detail": "{\"enabled\":false,\"preview\":true,\"approximate\":true,\"track\":\"A\",\"currentTrack\":null}"
+    },
+    {
+      "name": "t90: a user gesture is recorded for audio.play()",
+      "ok": true,
+      "status": "PASS",
+      "detail": "userGesture=true"
+    },
+    {
+      "name": "t90: paused seek selects track A and the offset matches the world formula",
+      "ok": null,
+      "na": true,
+      "status": "N/A",
+      "reason": "N/A（R28-C2 已把 t90 音乐预览改为默认关：app.js ST.musicEnabled=[\"1\",\"true\",\"on\",\"yes\"].includes(q.get(\"music\"))，无 query 为 false；musicSync 在 !ST.musicEnabled 时直接 return（m.trackId=null, m.target=null, audio 保持 paused）。旧断言假定预览默认开启并由 world 时间自动选段，默认语义已变，按 N/A 记（不计 PASS/FAIL）。真实开关 ?music=1 的恢复验证见 supplementary OPTIN_MUSIC。依据 engine-spec/R28-LEAD-EVIDENCE-CLEANUP-2026-12-25.md §1b：四段时间界/速率来自 RMS 对齐拟合 PREVIEW，W4-R28 判无引擎证据）",
+      "detail": "{\"world\":30040,\"expA\":11.726,\"current\":null,\"target\":null,\"cur\":0,\"enabled\":false}"
+    },
+    {
+      "name": "t90: 1x playback plays track A with audio currentTime near the world formula",
+      "ok": null,
+      "na": true,
+      "status": "N/A",
+      "reason": "N/A（R28-C2 已把 t90 音乐预览改为默认关：app.js ST.musicEnabled=[\"1\",\"true\",\"on\",\"yes\"].includes(q.get(\"music\"))，无 query 为 false；musicSync 在 !ST.musicEnabled 时直接 return（m.trackId=null, m.target=null, audio 保持 paused）。旧断言假定预览默认开启并由 world 时间自动选段，默认语义已变，按 N/A 记（不计 PASS/FAIL）。真实开关 ?music=1 的恢复验证见 supplementary OPTIN_MUSIC。依据 engine-spec/R28-LEAD-EVIDENCE-CLEANUP-2026-12-25.md §1b：四段时间界/速率来自 RMS 对齐拟合 PREVIEW，W4-R28 判无引擎证据）",
+      "detail": "{\"cur\":0,\"target\":null,\"paused\":true,\"ready\":0,\"err\":null,\"currentTrack\":null}"
+    },
+    {
+      "name": "t90: pause pauses the audio element",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"paused\":true,\"t\":0}"
+    },
+    {
+      "name": "t90: playing across the A->B world boundary switches to track B by world time",
+      "ok": null,
+      "na": true,
+      "status": "N/A",
+      "reason": "N/A（R28-C2 已把 t90 音乐预览改为默认关：app.js ST.musicEnabled=[\"1\",\"true\",\"on\",\"yes\"].includes(q.get(\"music\"))，无 query 为 false；musicSync 在 !ST.musicEnabled 时直接 return（m.trackId=null, m.target=null, audio 保持 paused）。旧断言假定预览默认开启并由 world 时间自动选段，默认语义已变，按 N/A 记（不计 PASS/FAIL）。真实开关 ?music=1 的恢复验证见 supplementary OPTIN_MUSIC。依据 engine-spec/R28-LEAD-EVIDENCE-CLEANUP-2026-12-25.md §1b：四段时间界/速率来自 RMS 对齐拟合 PREVIEW，W4-R28 判无引擎证据）",
+      "detail": "{\"world\":62854,\"track\":null,\"cur\":0,\"target\":null,\"ready\":0,\"err\":null,\"enabled\":false}"
+    },
+    {
+      "name": "t90: seek to track C selects C and sets the offset by formula",
+      "ok": null,
+      "na": true,
+      "status": "N/A",
+      "reason": "N/A（R28-C2 已把 t90 音乐预览改为默认关：app.js ST.musicEnabled=[\"1\",\"true\",\"on\",\"yes\"].includes(q.get(\"music\"))，无 query 为 false；musicSync 在 !ST.musicEnabled 时直接 return（m.trackId=null, m.target=null, audio 保持 paused）。旧断言假定预览默认开启并由 world 时间自动选段，默认语义已变，按 N/A 记（不计 PASS/FAIL）。真实开关 ?music=1 的恢复验证见 supplementary OPTIN_MUSIC。依据 engine-spec/R28-LEAD-EVIDENCE-CLEANUP-2026-12-25.md §1b：四段时间界/速率来自 RMS 对齐拟合 PREVIEW，W4-R28 判无引擎证据）",
+      "detail": "{\"world\":400120,\"expC\":14.052,\"current\":null,\"target\":null,\"enabled\":false}"
+    },
+    {
+      "name": "t90: world before A start selects no music track and audio stays paused",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"world\":1128,\"track\":null,\"ct\":null,\"paused\":true}"
+    },
+    {
+      "name": "t90: setMusicEnabled(false) disables music and pauses the audio element",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"enabled\":false,\"paused\":true}"
+    },
+    {
+      "name": "OPTIN_MUSIC ?music=1 t90: music preview defaults ON and flags preview/approximate",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"enabled\":true,\"preview\":true,\"approximate\":true}",
+      "supplementary": true
+    },
+    {
+      "name": "OPTIN_MUSIC ?music=1 t90: a user gesture is recorded for audio.play()",
+      "ok": true,
+      "status": "PASS",
+      "detail": "userGesture=true",
+      "supplementary": true
+    },
+    {
+      "name": "OPTIN_MUSIC ?music=1 t90: paused seek selects track A and the offset matches the world formula",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"world\":30040,\"expA\":11.726,\"current\":\"A\",\"target\":11.726,\"cur\":11.726,\"ready\":1}",
+      "supplementary": true
+    },
+    {
+      "name": "OPTIN_MUSIC ?music=1 t90: 1x playback plays track A with audio currentTime near the world formula",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"cur\":11.726,\"target\":11.679,\"paused\":false,\"ready\":3,\"err\":null}",
+      "supplementary": true
+    },
+    {
+      "name": "OPTIN_MUSIC ?music=1 t90: pause pauses the audio element",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"paused\":true,\"t\":11.726}",
+      "supplementary": true
+    },
+    {
+      "name": "OPTIN_MUSIC ?music=1 t90: playing across the A->B world boundary switches to track B by world time",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"world\":62894,\"track\":\"B\",\"cur\":0,\"target\":0.008,\"ready\":0,\"err\":null}",
+      "supplementary": true
+    },
+    {
+      "name": "OPTIN_MUSIC ?music=1 t90: seek to track C selects C and sets the offset by formula",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"world\":400120,\"expC\":14.052,\"current\":\"C\",\"target\":14.052}",
+      "supplementary": true
+    },
+    {
+      "name": "OPTIN_MUSIC ?music=1 t90: world before A start selects no music track and audio stays paused",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"world\":1128,\"track\":null,\"ct\":null,\"paused\":true}",
+      "supplementary": true
+    },
+    {
+      "name": "OPTIN_MUSIC ?music=1 t90: setMusicEnabled(false) disables music and pauses the audio element",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"enabled\":false,\"paused\":true}",
+      "supplementary": true
+    },
+    {
+      "name": "t79: ?interp=0 switches display interpolation off",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"enabled\":false,\"query\":\"0\",\"playing\":false,\"frame\":0,\"dataFrame\":0,\"t\":0,\"active\":false,\"lookFrame\":null,\"lookRows\":0,\"fetching\":0,\"displayRows\":0}"
+    },
+    {
+      "name": "t93: ?decay-lite=0 is the explicit fallback (no merge, liteUsable=297)",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"pack\":\"decay-lite-tight\",\"requested\":false,\"enabled\":false,\"query\":\"0\",\"summaryLoaded\":true,\"sprites\":48,\"merged\":0,\"error\":null,\"drawables\":0,\"shadowDraws\":0,\"playerDraws\":0,\"tintCalls\":0}"
+    },
+    {
+      "name": "t93: ?lite=0 overrides ?decay-lite=1 (decay disabled, no merge)",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"cfg\":{\"pack\":\"decay-lite-tight\",\"requested\":true,\"enabled\":false,\"query\":\"1\",\"summaryLoaded\":true,\"sprites\":48,\"merged\":0,\"error\":null,\"drawables\":0,\"shadowDraws\":0,\"playerDraws\":0,\"tintCalls\":0},\"liteEnabled\":false}"
+    },
+    {
+      "name": "OPTIN ?oldsb=1: __OLDSB__=true, html.oldsb; #score-panel visible at 1564,685 with 8 DOM score rows",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"oldsb\":true,\"statfit\":false,\"cls\":true,\"hidden\":false,\"display\":\"block\",\"rect\":{\"x\":1564,\"y\":685,\"w\":356,\"h\":214},\"rows\":8,\"title\":false}",
+      "supplementary": true
+    },
+    {
+      "name": "OPTIN ?oldsb=1 6780: scoreboard DOM order = team1 P4,P3,P2,P1 then team2 P8,P7,P6,P5",
+      "ok": true,
+      "status": "PASS",
+      "detail": "4,3,2,1,8,7,6,5",
+      "supplementary": true
+    },
+    {
+      "name": "OPTIN ?oldsb=1 6780: dual scores P4 18978/16401, P5 5379/8546",
+      "ok": true,
+      "status": "PASS",
+      "detail": "4亨利三世: 18978/16401 | 5狄阿谩: 5379/8546",
+      "supplementary": true
+    },
+    {
+      "name": "OPTIN ?oldsb=1 6780: no score title; each row has civ emblem + age badge; P5 row present (lost)",
+      "ok": true,
+      "status": "PASS",
+      "detail": "age-4.png age-4.png age-4.png age-3.png age-3.png age-4.png age-4.png age-2.png",
+      "supplementary": true
+    },
+    {
+      "name": "OPTIN ?oldsb=1 6780: player-colour blocks/name text (P4 yellow, P3 green, P2 red, P1 blue); P5 struck",
+      "ok": true,
+      "status": "PASS",
+      "detail": "[\"rgb(253, 253, 0)/none\",\"rgb(0, 253, 0)/none\",\"rgb(253, 0, 0)/none\",\"rgb(64, 90, 253)/none\",\"rgb(253, 149, 0)/none\",\"rgb(120, 120, 120)/none\",\"rgb(253, 86, 177)/none\",\"rgb(0, 253, 253)/line-through\"]",
+      "supplementary": true
+    },
+    {
+      "name": "OPTIN ?oldsb=1 9486: order = P3,P4,P2,P1,P8,P7,P5,P6",
+      "ok": true,
+      "status": "PASS",
+      "detail": "3,4,2,1,8,7,5,6",
+      "supplementary": true
+    },
+    {
+      "name": "OPTIN ?oldsb=1 9486: denominators 25686 (team1) / 7158 (team2); P3 29456/25686, P6 5383/7158",
+      "ok": true,
+      "status": "PASS",
+      "detail": "3拉登甲亮: 29456/25686 | 6亚瓦尔·瓦卡克: 5383/7158",
+      "supplementary": true
+    },
+    {
+      "name": "OPTIN ?oldsb=1 9486: four lost team-2 rows struck (P8,P7,P5,P6), team-1 rows not",
+      "ok": true,
+      "status": "PASS",
+      "detail": "[\"none\",\"none\",\"none\",\"none\",\"line-through\",\"line-through\",\"line-through\",\"line-through\"]",
+      "supplementary": true
+    }
+  ],
+  "shots": [
+    {
+      "file": "run29-hud-6780-1920x1080.png",
+      "bytes": 4009878,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "28f3804fd38b5a906532782720cadf74b2235eebf61fa956726bd0efddb69d9a"
+    },
+    {
+      "file": "run29-end-01-replay-complete-1920x1080.png",
+      "bytes": 1476819,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "d18c5b76f49892143b27e117db550a52594c881a0aaed88825659bfbb048036d"
+    },
+    {
+      "file": "run29-hud-9486-1920x1080.png",
+      "bytes": 3040291,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "e396897810afce3a1d82a1f08adede24b56bede16b3ede69bc18e101231a042b"
+    },
+    {
+      "file": "run29-hud-5745-tc-1920x1080.png",
+      "bytes": 3682919,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "d89b44bdf43f7f2ed65a43cd3117027d307e98f405510b6e4a38380e3117edf7"
+    },
+    {
+      "file": "run29-hud-7412-barracks-1920x1080.png",
+      "bytes": 4080438,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "563cd112b33ddf714d788a15cb6761dbcb910b81f3614bf66a74a8daa67065cb"
+    },
+    {
+      "file": "run29-stats-score-1920x1080.png",
+      "bytes": 2337274,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "5766c5c02af3c70f04f20c0f0e1ece19e0d74cf51869f1378d588f7c18c5c0d8"
+    },
+    {
+      "file": "run29-stats-tab2-military-1920x1080.png",
+      "bytes": 2324818,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "29de45bdce49ce3579ded1316778522f08a0164d9bcbd117149ff03829627fc6"
+    },
+    {
+      "file": "run29-stats-tab3-economy-1920x1080.png",
+      "bytes": 2348698,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "9d7089b9544ce8327e6634225a841da771e2f7bc7cbc1d49b1dae6d90f41b92b"
+    },
+    {
+      "file": "run29-stats-tab4-technology-1920x1080.png",
+      "bytes": 2344745,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "d8c0f10d05482330c1c2b3101d3012c754a5ac8ea70b0f6b0773cba7ecfcbdb7"
+    },
+    {
+      "file": "run29-stats-tab5-society-1920x1080.png",
+      "bytes": 2309568,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "7424531e46ca2d1f4f1cba84e4c3164eb586977e1cee6bfe1294ebb4c5e8670d"
+    },
+    {
+      "file": "run29-stats-tab6-timeline-empty-1920x1080.png",
+      "bytes": 2974848,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "2bf7d7ff08d982ed85c0a3cd565b219d8393ac6637b95d44c162f62360b8e050"
+    },
+    {
+      "file": "run29-stats-footer-r31-1920x1080.png",
+      "bytes": 2337274,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "5766c5c02af3c70f04f20c0f0e1ece19e0d74cf51869f1378d588f7c18c5c0d8"
+    },
+    {
+      "file": "run29-restart-confirm-r31-1920x1080.png",
+      "bytes": 2941803,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "89548c6170a5c77ad7e947dade24fc15fef7c58f1fa63f96402d4632b34e53f8"
+    },
+    {
+      "file": "run29-after-restart-confirm-r31-1920x1080.png",
+      "bytes": 3292653,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "c7108161f1814b3f0d121e69cdcbdb2103cab7052dc20ce3f0b58db01b2b7cec"
+    },
+    {
+      "file": "run29-interp-paused-on-1920x1080.png",
+      "bytes": 3620400,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "dcea00215e16fdf4b13b516b74c0b05c62de18f5cbcf42e7e9908f559addad9c"
+    },
+    {
+      "file": "run29-interp-paused-off-1920x1080.png",
+      "bytes": 3620400,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "dcea00215e16fdf4b13b516b74c0b05c62de18f5cbcf42e7e9908f559addad9c"
+    }
+  ],
+  "consoleErrors": [],
+  "cleanup": {
+    "count": 0,
+    "totalMB": 0,
+    "maxRendererMB": 0,
+    "procs": [],
+    "serverExited": true,
+    "remainingRun29Chrome": 0,
+    "freeMBAfterCleanup": 2541
+  },
+  "upstream": {
+    "pid": 49086,
+    "port": 58168
+  },
+  "origin": "http://127.0.0.1:58169",
+  "transport": {
+    "mode": "loopback-gzip-static-proxy",
+    "staticHits": 1884,
+    "staticGz": 568,
+    "staticRawBytes": 396598370,
+    "staticSentBytes": 264146065,
+    "apiForwarded": 117,
+    "apiGz": 93,
+    "apiRawBytes": 148675069,
+    "apiSentBytes": 130922036,
+    "staticMisses": [
+      "/ui-afri/civ/incas.png"
+    ],
+    "apiErrors": []
+  },
+  "snapshotHashes": {
+    "app.js": "37ddf06e78a55bcd 338756",
+    "app.css": "b8bd6c995be2a8c6 26779",
+    "index.html": "e7cfd1106bca0f61 19072",
+    "ui-fonts.js": "10f6f4ed3a24eed1 14378"
+  },
+  "transportDeviation": "same as R21 smoke: gzip static loopback proxy, byte-identical files, API forwarded to ephemeral server.mjs; raw loopback measured ~100KB/s; wait budgets extended (fonts) because this host loads ~15x slower than R14; flags identical to R14 (headless=new, --disable-gpu).",
+  "headless": true,
+  "chromeArgs": [
+    "--headless=new",
+    "--autoplay-policy=no-user-gesture-required",
+    "--disable-gpu",
+    "--hide-scrollbars",
+    "--mute-audio",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-extensions",
+    "--disable-default-apps",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-sync",
+    "--disable-breakpad",
+    "--disable-crash-reporter",
+    "--password-store=basic",
+    "--use-mock-keychain",
+    "--disable-features=Translate,MediaRouter,OptimizationHints,CalculateNativeWinOcclusion",
+    "--window-size=1920,1080",
+    "--force-device-scale-factor=1",
+    "--remote-debugging-port=0",
+    "--user-data-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r32/behavior/tmp/run29/run29-profile-2026-12-26T18-25-17-502Z",
+    "--disk-cache-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r32/behavior/tmp/run29/run29-cache-2026-12-26T18-25-17-502Z",
+    "--crash-dumps-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r32/behavior/tmp/run29/crash",
+    "about:blank"
+  ],
+  "chromePid": 49219,
+  "fontWaits": [
+    {
+      "waitedMs": 5,
+      "pages": 6,
+      "decodes": 6
+    },
+    {
+      "waitedMs": 2,
+      "pages": 6,
+      "decodes": 6
+    },
+    {
+      "waitedMs": 4,
+      "pages": 6,
+      "decodes": 6
+    }
+  ],
+  "extra": {
+    "schema": "hud-extra/2.1",
+    "teams": {
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 2,
+      "6": 2,
+      "7": 2,
+      "8": 2
+    },
+    "rawResolvedTeamId": [
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3
+    ],
+    "rawMinus1": [
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "gameSpeed": 2,
+    "turboEnabled": true,
+    "players": 8,
+    "wondersP1": 0,
+    "researchPct": 59
+  },
+  "frame6780": {
+    "state": {
+      "frame": 6780,
+      "timeMs": 421444,
+      "selectedId": null
+    },
+    "dom": {
+      "rows": [],
+      "title": false,
+      "panel": true,
+      "hidden": ""
+    },
+    "domColors": []
+  },
+  "r28Default": {
+    "oldsb": false,
+    "statfit": false,
+    "oldsbClass": false,
+    "scorePanel": true,
+    "scorePanelHidden": true,
+    "scorePanelDisplay": "none",
+    "scoreRows": 0,
+    "scoreTitle": false
+  },
+  "clock": {
+    "clock": "00:07:01",
+    "subVisible": false,
+    "badge": false,
+    "seek": false,
+    "preset": "native"
+  },
+  "endPrompt": {
+    "state": {
+      "open": true,
+      "hover": null,
+      "note": "",
+      "drawn": true,
+      "drawMs": 4.7,
+      "title": "游戏回放已完成。",
+      "buttons": [
+        "返回地图",
+        "离开地图"
+      ],
+      "frame": 9486
+    },
+    "visibility": {
+      "screenHidden": false,
+      "res": "hidden",
+      "hudtext": "hidden",
+      "btnStats": "hidden",
+      "map": "visible"
+    },
+    "afterReturn": {
+      "state": {
+        "open": false,
+        "hover": null,
+        "note": "浏览器原型不可离开地图；请使用“返回地图”。",
+        "drawn": true,
+        "drawMs": 4.7,
+        "title": "游戏回放已完成。",
+        "buttons": [
+          "返回地图",
+          "离开地图"
+        ],
+        "frame": 9486
+      },
+      "state9486": {
+        "frame": 9486,
+        "playing": false
+      },
+      "hudBack": {
+        "res": "visible",
+        "btnStatsHidden": false,
+        "screenHidden": true
+      }
+    }
+  },
+  "frame9486": {
+    "state": {
+      "frame": 9486,
+      "timeMs": 773272,
+      "selectedId": null
+    },
+    "dom": {
+      "rows": [],
+      "title": false,
+      "panel": true,
+      "hidden": ""
+    }
+  },
+  "frame5745": {
+    "state": {
+      "frame": 5745,
+      "selectedId": 2751
+    },
+    "entity": {
+      "i": 2751,
+      "m": 109,
+      "o": 1,
+      "hp": 4693,
+      "mh": 4800,
+      "q": [
+        [
+          293,
+          -1,
+          1
+        ]
+      ],
+      "pa": [
+        "MakeObjectAction",
+        {
+          "objId": 293,
+          "state": 6,
+          "target2Id": -1,
+          "targetId": -1,
+          "type": 102,
+          "workDone": 2.3450000286102295
+        }
+      ]
+    },
+    "visibility": {
+      "record": false,
+      "selbg": true,
+      "sel": false
+    }
+  },
+  "frame7412": {
+    "state": {
+      "frame": 7412,
+      "selectedId": 3740
+    },
+    "entity": {
+      "i": 3740,
+      "m": 12,
+      "o": 8,
+      "hp": 1800,
+      "mh": 1800
+    }
+  },
+  "tab2": {
+    "tab": 2,
+    "detail": {
+      "headers": [
+        "击杀的单位数",
+        "单位损失数",
+        "建筑摧毁数",
+        "建筑损失数",
+        "单位招降数",
+        "最大军队数"
+      ],
+      "rows": [
+        {
+          "k": 1,
+          "cells": [
+            "121",
+            "343",
+            "8",
+            "1",
+            "0",
+            "84"
+          ],
+          "stars": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "k": 2,
+          "cells": [
+            "425",
+            "245",
+            "54",
+            "0",
+            "0",
+            "358"
+          ],
+          "stars": [
+            false,
+            false,
+            false,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "k": 3,
+          "cells": [
+            "431",
+            "222",
+            "87",
+            "0",
+            "1",
+            "360"
+          ],
+          "stars": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "k": 4,
+          "cells": [
+            "208",
+            "46",
+            "71",
+            "0",
+            "0",
+            "365"
+          ],
+          "stars": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "k": 5,
+          "cells": [
+            "13",
+            "46",
+            "0",
+            "15",
+            "0",
+            "8"
+          ],
+          "stars": [
+            false,
+            true,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "k": 6,
+          "cells": [
+            "157",
+            "371",
+            "0",
+            "45",
+            "0",
+            "123"
+          ],
+          "stars": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "k": 7,
+          "cells": [
+            "185",
+            "296",
+            "0",
+            "81",
+            "1",
+            "146"
+          ],
+          "stars": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "k": 8,
+          "cells": [
+            "497",
+            "470",
+            "1",
+            "79",
+            "0",
+            "176"
+          ],
+          "stars": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      ]
+    }
+  },
+  "tab3": {
+    "tab": 3,
+    "detail": {
+      "headers": [
+        "食物采集数",
+        "木材采集数",
+        "石料采集数",
+        "黄金采集数",
+        "贸易利润",
+        "贡品发送/获得数"
+      ],
+      "rows": [
+        {
+          "k": 1,
+          "cells": [
+            "1569",
+            "169",
+            "0",
+            "2264",
+            "1252",
+            "14000/6600"
+          ],
+          "stars": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "k": 2,
+          "cells": [
+            "12566",
+            "5847",
+            "786",
+            "11948",
+            "4439",
+            "3300/10200"
+          ],
+          "stars": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "k": 3,
+          "cells": [
+            "13844",
+            "5972",
+            "1079",
+            "9074",
+            "3523",
+            "4200/7100"
+          ],
+          "stars": [
+            false,
+            false,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "k": 4,
+          "cells": [
+            "15099",
+            "6674",
+            "1079",
+            "12188",
+            "5465",
+            "6100/3700"
+          ],
+          "stars": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "k": 5,
+          "cells": [
+            "167",
+            "217",
+            "0",
+            "0",
+            "0",
+            "0/0"
+          ],
+          "stars": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "k": 6,
+          "cells": [
+            "184",
+            "1137",
+            "0",
+            "3440",
+            "406",
+            "7253/4423"
+          ],
+          "stars": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "k": 7,
+          "cells": [
+            "210",
+            "371",
+            "0",
+            "1570",
+            "868",
+            "400/7653"
+          ],
+          "stars": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "k": 8,
+          "cells": [
+            "188",
+            "370",
+            "0",
+            "875",
+            "422",
+            "4423/0"
+          ],
+          "stars": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      ]
+    }
+  },
+  "tab4": {
+    "tab": 4,
+    "detail": {
+      "headers": [
+        "封建时代",
+        "城堡时代",
+        "帝王时代",
+        "已探索地图百分比",
+        "研究数量",
+        "研究百分比"
+      ],
+      "rows": [
+        {
+          "k": 1,
+          "cells": [
+            "00:01:16",
+            "00:06:20",
+            "00:10:07",
+            "65",
+            "49",
+            "59"
+          ],
+          "stars": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "k": 2,
+          "cells": [
+            "00:01:16",
+            "00:04:25",
+            "00:07:01",
+            "99",
+            "66",
+            "72"
+          ],
+          "stars": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "k": 3,
+          "cells": [
+            "00:00:56",
+            "00:03:34",
+            "00:06:36",
+            "99",
+            "59",
+            "70"
+          ],
+          "stars": [
+            true,
+            true,
+            false,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "k": 4,
+          "cells": [
+            "00:01:16",
+            "00:03:46",
+            "00:05:45",
+            "92",
+            "65",
+            "73"
+          ],
+          "stars": [
+            false,
+            false,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "k": 5,
+          "cells": [
+            "00:01:25",
+            "-",
+            "-",
+            "18",
+            "4",
+            "25"
+          ],
+          "stars": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "k": 6,
+          "cells": [
+            "00:01:41",
+            "00:04:00",
+            "00:06:32",
+            "51",
+            "29",
+            "38"
+          ],
+          "stars": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "k": 7,
+          "cells": [
+            "00:01:16",
+            "00:04:00",
+            "00:06:41",
+            "35",
+            "43",
+            "56"
+          ],
+          "stars": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "k": 8,
+          "cells": [
+            "00:01:24",
+            "00:04:34",
+            "-",
+            "42",
+            "30",
+            "55"
+          ],
+          "stars": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      ]
+    }
+  },
+  "tab5": {
+    "tab": 5,
+    "detail": {
+      "headers": [
+        "世界奇观总数",
+        "城堡总数",
+        "圣物夺取数",
+        "圣物产出黄金数",
+        "最多村民数",
+        "存活至结束"
+      ],
+      "rows": [
+        {
+          "k": 1,
+          "cells": [
+            "0",
+            "2",
+            "0",
+            "0",
+            "69",
+            "是"
+          ],
+          "stars": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "k": 2,
+          "cells": [
+            "0",
+            "10",
+            "1",
+            "228",
+            "136",
+            "是"
+          ],
+          "stars": [
+            false,
+            false,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "k": 3,
+          "cells": [
+            "0",
+            "8",
+            "0",
+            "0",
+            "140",
+            "是"
+          ],
+          "stars": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "k": 4,
+          "cells": [
+            "0",
+            "11",
+            "1",
+            "333",
+            "135",
+            "是"
+          ],
+          "stars": [
+            false,
+            true,
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "k": 5,
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "13",
+            ""
+          ],
+          "stars": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "k": 6,
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "33",
+            ""
+          ],
+          "stars": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "k": 7,
+          "cells": [
+            "0",
+            "3",
+            "0",
+            "0",
+            "54",
+            "是"
+          ],
+          "stars": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "k": 8,
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "44",
+            ""
+          ],
+          "stars": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      ]
+    }
+  },
+  "tab6": {
+    "state": {
+      "tab": 6,
+      "tabs": [
+        "得分",
+        "军事",
+        "经济",
+        "科技",
+        "社会",
+        "时间表"
+      ],
+      "loaded": true,
+      "error": null,
+      "drawMs": 4.3,
+      "detailKeys": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    "cov": {
+      "w": 1920,
+      "h": 1080,
+      "samples": 30053,
+      "litFrac": 0.975
+    },
+    "vis": {
+      "hidden": false,
+      "display": "block",
+      "tabs": [
+        "得分",
+        "军事",
+        "经济",
+        "科技",
+        "社会",
+        "时间表"
+      ]
+    }
+  },
+  "statsFooter": {
+    "state": {
+      "mode": "replay",
+      "items": [
+        {
+          "id": "mainmenu",
+          "label": "返回回放",
+          "act": "back",
+          "x": 277.5,
+          "y": 910,
+          "w": 250,
+          "h": 35,
+          "tx": 402.5,
+          "cy": 927.5
+        },
+        {
+          "id": "playagain",
+          "label": "重玩",
+          "act": "replay",
+          "x": 552.5,
+          "y": 910,
+          "w": 250,
+          "h": 35,
+          "tx": 677.5,
+          "cy": 927.5
+        },
+        {
+          "id": "spectateca",
+          "label": "使用 CA 旁观",
+          "act": "ca",
+          "x": 1102.5,
+          "y": 910,
+          "w": 250,
+          "h": 35,
+          "tx": 1222.5,
+          "cy": 927.5
+        },
+        {
+          "id": "tomap",
+          "label": "返回地图",
+          "act": "map",
+          "x": 1377.5,
+          "y": 910,
+          "w": 250,
+          "h": 35,
+          "tx": 1502.5,
+          "cy": 927.5
+        }
+      ],
+      "hover": null,
+      "press": null
+    },
+    "dom": [
+      {
+        "id": "mainmenu",
+        "act": "back",
+        "label": "返回回放",
+        "x": 277.5,
+        "y": 910,
+        "w": 250,
+        "h": 35
+      },
+      {
+        "id": "playagain",
+        "act": "replay",
+        "label": "重玩",
+        "x": 552.5,
+        "y": 910,
+        "w": 250,
+        "h": 35
+      },
+      {
+        "id": "spectateca",
+        "act": "ca",
+        "label": "使用 CA 旁观",
+        "x": 1102.5,
+        "y": 910,
+        "w": 250,
+        "h": 35
+      },
+      {
+        "id": "tomap",
+        "act": "map",
+        "label": "返回地图",
+        "x": 1377.5,
+        "y": 910,
+        "w": 250,
+        "h": 35
+      }
+    ]
+  },
+  "restartConfirm": {
+    "fromStats": {
+      "state": {
+        "open": true,
+        "hover": null,
+        "press": null,
+        "from": "stats-replay",
+        "loaded": true,
+        "text": {
+          "msg": "从头开始？",
+          "yes": "是",
+          "no": "否"
+        },
+        "geom": {
+          "panel": [
+            570,
+            340,
+            640,
+            360
+          ],
+          "msg": [
+            595,
+            476.5,
+            590,
+            27
+          ],
+          "yes": [
+            645,
+            563,
+            221,
+            35
+          ],
+          "no": [
+            920,
+            563,
+            221,
+            35
+          ]
+        }
+      },
+      "el": {
+        "hidden": false,
+        "display": "block",
+        "x": 0,
+        "y": 0,
+        "w": 1920,
+        "h": 1080,
+        "yesBtn": true,
+        "noBtn": true
+      },
+      "frame": 9486,
+      "playing": false,
+      "statsOpen": false
+    },
+    "canvas": {
+      "w": 1920,
+      "h": 1080,
+      "samples": 56044,
+      "litFrac": 0.099
+    },
+    "afterEsc": {
+      "state": {
+        "open": false,
+        "hover": null,
+        "press": null,
+        "from": null,
+        "loaded": true,
+        "text": {
+          "msg": "从头开始？",
+          "yes": "是",
+          "no": "否"
+        },
+        "geom": {
+          "panel": [
+            570,
+            340,
+            640,
+            360
+          ],
+          "msg": [
+            595,
+            476.5,
+            590,
+            27
+          ],
+          "yes": [
+            645,
+            563,
+            221,
+            35
+          ],
+          "no": [
+            920,
+            563,
+            221,
+            35
+          ]
+        }
+      },
+      "el": {
+        "hidden": true,
+        "display": "none",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "yesBtn": true,
+        "noBtn": true
+      },
+      "frame": 9486,
+      "playing": false
+    },
+    "afterEnter": {
+      "state": {
+        "open": false,
+        "hover": null,
+        "press": null,
+        "from": null,
+        "loaded": true,
+        "text": {
+          "msg": "从头开始？",
+          "yes": "是",
+          "no": "否"
+        },
+        "geom": {
+          "panel": [
+            570,
+            340,
+            640,
+            360
+          ],
+          "msg": [
+            595,
+            476.5,
+            590,
+            27
+          ],
+          "yes": [
+            645,
+            563,
+            221,
+            35
+          ],
+          "no": [
+            920,
+            563,
+            221,
+            35
+          ]
+        }
+      },
+      "el": {
+        "hidden": true,
+        "display": "none",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "yesBtn": true,
+        "noBtn": true
+      },
+      "frame": 0,
+      "playing": false,
+      "statsOpen": false,
+      "toast": {
+        "hidden": false,
+        "text": "离线原型近似：“重新开始”＝ 回到首帧并暂停（非游戏原生重开）"
+      }
+    },
+    "toastWaitMs": 1798309566530
+  },
+  "interp": {
+    "pair": {
+      "from": 1200,
+      "to": 1201,
+      "id": 2959,
+      "p0": {
+        "id": 2959,
+        "x": 63.12,
+        "y": 55.87,
+        "interp": false
+      },
+      "p1": {
+        "id": 2959,
+        "x": 63.18,
+        "y": 55.78,
+        "interp": false
+      }
+    },
+    "trace": [
+      {
+        "ms": 31168,
+        "frame": 1199,
+        "t": 0.668294,
+        "active": false,
+        "look": 1200,
+        "x": 63.12,
+        "y": 55.87
+      },
+      {
+        "ms": 31228,
+        "frame": 1200,
+        "t": 0.077941,
+        "active": true,
+        "look": 1201,
+        "x": 63.12467647057771,
+        "y": 55.86298529413342
+      },
+      {
+        "ms": 31286,
+        "frame": 1200,
+        "t": 0.813235,
+        "active": true,
+        "look": 1201,
+        "x": 63.16879411763654,
+        "y": 55.79680882354519
+      },
+      {
+        "ms": 31352,
+        "frame": 1202,
+        "t": 0.3125,
+        "active": true,
+        "look": 1203,
+        "x": 63.21562499999069,
+        "y": 55.71187500001676
+      },
+      {
+        "ms": 31410,
+        "frame": 1203,
+        "t": 0.1875,
+        "active": true,
+        "look": 1204,
+        "x": 63.255624999988825,
+        "y": 55.6425000000149
+      },
+      {
+        "ms": 31469,
+        "frame": 1204,
+        "t": 0.616667,
+        "active": true,
+        "look": 1205,
+        "x": 63.310833333324304,
+        "y": 55.554500000016255
+      },
+      {
+        "ms": 31530,
+        "frame": 1206,
+        "t": 0,
+        "active": false,
+        "look": null,
+        "x": 63.36,
+        "y": 55.47
+      },
+      {
+        "ms": 31590,
+        "frame": 1206,
+        "t": 0,
+        "active": false,
+        "look": null,
+        "x": 63.36,
+        "y": 55.47
+      }
+    ],
+    "caught": {
+      "enabled": true,
+      "query": null,
+      "playing": true,
+      "frame": 1200,
+      "dataFrame": 1200,
+      "t": 0.077941,
+      "active": true,
+      "lookFrame": 1201,
+      "lookRows": 2354,
+      "fetching": 0,
+      "displayRows": 2354
+    },
+    "activeSamples": {
+      "n": 5,
+      "frames": [
+        1200,
+        1202,
+        1203,
+        1204
+      ],
+      "ts": [
+        0.077941,
+        0.813235,
+        0.3125,
+        0.1875,
+        0.616667
+      ],
+      "maxErr": 4.6691951638422324e-8
+    },
+    "frames": [
+      1199,
+      1200,
+      1202,
+      1203,
+      1204,
+      1206
+    ],
+    "afterPause": {
+      "enabled": true,
+      "query": null,
+      "playing": false,
+      "frame": 1206,
+      "dataFrame": 1206,
+      "t": 0,
+      "active": false,
+      "lookFrame": null,
+      "lookRows": 0,
+      "fetching": 0,
+      "displayRows": 0
+    },
+    "perf": {
+      "renders": 61,
+      "renderMsAvg": 43.7,
+      "lastRenderMs": 50
+    }
+  },
+  "music": {
+    "first": {
+      "enabled": false,
+      "preview": true,
+      "approximate": true,
+      "note": "PREVIEW / approximate: 4 music tracks only (no SFX/ambience); world times from preliminary alignment (linear rms ~10.2 s); world->file mapping is approximate; NOT 1:1 accepted.",
+      "playing": false,
+      "tail": false,
+      "worldMs": 60430,
+      "track": "A",
+      "currentTrack": null,
+      "targetFileS": null,
+      "currentTime": 0,
+      "duration": null,
+      "paused": true,
+      "readyState": 0,
+      "networkState": 0,
+      "userGesture": true,
+      "bufferedS": 0,
+      "src": "",
+      "error": null,
+      "plays": 0,
+      "seeks": 0,
+      "switches": 0
+    },
+    "gesture": {
+      "enabled": false,
+      "preview": true,
+      "approximate": true,
+      "note": "PREVIEW / approximate: 4 music tracks only (no SFX/ambience); world times from preliminary alignment (linear rms ~10.2 s); world->file mapping is approximate; NOT 1:1 accepted.",
+      "playing": false,
+      "tail": false,
+      "worldMs": 60430,
+      "track": "A",
+      "currentTrack": null,
+      "targetFileS": null,
+      "currentTime": 0,
+      "duration": null,
+      "paused": true,
+      "readyState": 0,
+      "networkState": 0,
+      "userGesture": true,
+      "bufferedS": 0,
+      "src": "",
+      "error": null,
+      "plays": 0,
+      "seeks": 0,
+      "switches": 0
+    },
+    "a": {
+      "enabled": false,
+      "preview": true,
+      "approximate": true,
+      "note": "PREVIEW / approximate: 4 music tracks only (no SFX/ambience); world times from preliminary alignment (linear rms ~10.2 s); world->file mapping is approximate; NOT 1:1 accepted.",
+      "playing": false,
+      "tail": false,
+      "worldMs": 30040,
+      "track": "A",
+      "currentTrack": null,
+      "targetFileS": null,
+      "currentTime": 0,
+      "duration": null,
+      "paused": true,
+      "readyState": 0,
+      "networkState": 0,
+      "userGesture": true,
+      "bufferedS": 0,
+      "src": "",
+      "error": null,
+      "plays": 0,
+      "seeks": 0,
+      "switches": 0
+    },
+    "b": {
+      "enabled": false,
+      "preview": true,
+      "approximate": true,
+      "note": "PREVIEW / approximate: 4 music tracks only (no SFX/ambience); world times from preliminary alignment (linear rms ~10.2 s); world->file mapping is approximate; NOT 1:1 accepted.",
+      "playing": true,
+      "tail": false,
+      "worldMs": 30040,
+      "track": "A",
+      "currentTrack": null,
+      "targetFileS": null,
+      "currentTime": 0,
+      "duration": null,
+      "paused": true,
+      "readyState": 0,
+      "networkState": 0,
+      "userGesture": true,
+      "bufferedS": 0,
+      "src": "",
+      "error": null,
+      "plays": 0,
+      "seeks": 0,
+      "switches": 0
+    },
+    "c": {
+      "enabled": false,
+      "preview": true,
+      "approximate": true,
+      "note": "PREVIEW / approximate: 4 music tracks only (no SFX/ambience); world times from preliminary alignment (linear rms ~10.2 s); world->file mapping is approximate; NOT 1:1 accepted.",
+      "playing": false,
+      "tail": false,
+      "worldMs": 30040,
+      "track": "A",
+      "currentTrack": null,
+      "targetFileS": null,
+      "currentTime": 0,
+      "duration": null,
+      "paused": true,
+      "readyState": 0,
+      "networkState": 0,
+      "userGesture": true,
+      "bufferedS": 0,
+      "src": "",
+      "error": null,
+      "plays": 0,
+      "seeks": 0,
+      "switches": 0
+    },
+    "across": {
+      "enabled": false,
+      "preview": true,
+      "approximate": true,
+      "note": "PREVIEW / approximate: 4 music tracks only (no SFX/ambience); world times from preliminary alignment (linear rms ~10.2 s); world->file mapping is approximate; NOT 1:1 accepted.",
+      "playing": true,
+      "tail": false,
+      "worldMs": 62854,
+      "track": "A",
+      "currentTrack": null,
+      "targetFileS": null,
+      "currentTime": 0,
+      "duration": null,
+      "paused": true,
+      "readyState": 0,
+      "networkState": 0,
+      "userGesture": true,
+      "bufferedS": 0,
+      "src": "",
+      "error": null,
+      "plays": 0,
+      "seeks": 0,
+      "switches": 0
+    },
+    "c2": {
+      "enabled": false,
+      "preview": true,
+      "approximate": true,
+      "note": "PREVIEW / approximate: 4 music tracks only (no SFX/ambience); world times from preliminary alignment (linear rms ~10.2 s); world->file mapping is approximate; NOT 1:1 accepted.",
+      "playing": false,
+      "tail": false,
+      "worldMs": 400120,
+      "track": "C",
+      "currentTrack": null,
+      "targetFileS": null,
+      "currentTime": 0,
+      "duration": null,
+      "paused": true,
+      "readyState": 0,
+      "networkState": 0,
+      "userGesture": true,
+      "bufferedS": 0,
+      "src": "",
+      "error": null,
+      "plays": 0,
+      "seeks": 0,
+      "switches": 0
+    },
+    "none": {
+      "enabled": false,
+      "preview": true,
+      "approximate": true,
+      "note": "PREVIEW / approximate: 4 music tracks only (no SFX/ambience); world times from preliminary alignment (linear rms ~10.2 s); world->file mapping is approximate; NOT 1:1 accepted.",
+      "playing": false,
+      "tail": false,
+      "worldMs": 1128,
+      "track": null,
+      "currentTrack": null,
+      "targetFileS": null,
+      "currentTime": 0,
+      "duration": null,
+      "paused": true,
+      "readyState": 0,
+      "networkState": 0,
+      "userGesture": true,
+      "bufferedS": 0,
+      "src": "",
+      "error": null,
+      "plays": 0,
+      "seeks": 0,
+      "switches": 0
+    },
+    "usedJSHeapMBBefore": 136,
+    "usedJSHeapMBAfter": 135
+  },
+  "musicOptIn": {
+    "first": {
+      "enabled": true,
+      "preview": true,
+      "approximate": true,
+      "note": "PREVIEW / approximate: 4 music tracks only (no SFX/ambience); world times from preliminary alignment (linear rms ~10.2 s); world->file mapping is approximate; NOT 1:1 accepted.",
+      "playing": false,
+      "tail": false,
+      "worldMs": 124,
+      "track": null,
+      "currentTrack": null,
+      "targetFileS": null,
+      "currentTime": 0,
+      "duration": null,
+      "paused": true,
+      "readyState": 0,
+      "networkState": 0,
+      "userGesture": false,
+      "bufferedS": 0,
+      "src": "",
+      "error": null,
+      "plays": 0,
+      "seeks": 0,
+      "switches": 0
+    },
+    "gesture": {
+      "enabled": true,
+      "preview": true,
+      "approximate": true,
+      "note": "PREVIEW / approximate: 4 music tracks only (no SFX/ambience); world times from preliminary alignment (linear rms ~10.2 s); world->file mapping is approximate; NOT 1:1 accepted.",
+      "playing": false,
+      "tail": false,
+      "worldMs": 124,
+      "track": null,
+      "currentTrack": null,
+      "targetFileS": null,
+      "currentTime": 0,
+      "duration": null,
+      "paused": true,
+      "readyState": 0,
+      "networkState": 0,
+      "userGesture": true,
+      "bufferedS": 0,
+      "src": "",
+      "error": null,
+      "plays": 0,
+      "seeks": 0,
+      "switches": 0
+    },
+    "a": {
+      "enabled": true,
+      "preview": true,
+      "approximate": true,
+      "note": "PREVIEW / approximate: 4 music tracks only (no SFX/ambience); world times from preliminary alignment (linear rms ~10.2 s); world->file mapping is approximate; NOT 1:1 accepted.",
+      "playing": false,
+      "tail": false,
+      "worldMs": 30040,
+      "track": "A",
+      "currentTrack": "A",
+      "targetFileS": 11.726,
+      "currentTime": 11.726,
+      "duration": 35.3,
+      "paused": true,
+      "readyState": 1,
+      "networkState": 2,
+      "userGesture": true,
+      "bufferedS": 5.461,
+      "src": "music-A-0x2cd9895e.wav",
+      "error": null,
+      "plays": 0,
+      "seeks": 0,
+      "switches": 1
+    },
+    "b": {
+      "enabled": true,
+      "preview": true,
+      "approximate": true,
+      "note": "PREVIEW / approximate: 4 music tracks only (no SFX/ambience); world times from preliminary alignment (linear rms ~10.2 s); world->file mapping is approximate; NOT 1:1 accepted.",
+      "playing": true,
+      "tail": false,
+      "worldMs": 29974,
+      "track": "A",
+      "currentTrack": "A",
+      "targetFileS": 11.679,
+      "currentTime": 11.726,
+      "duration": 35.3,
+      "paused": false,
+      "readyState": 3,
+      "networkState": 2,
+      "userGesture": true,
+      "bufferedS": 10.922,
+      "src": "music-A-0x2cd9895e.wav",
+      "error": null,
+      "plays": 1,
+      "seeks": 0,
+      "switches": 1
+    },
+    "c": {
+      "enabled": true,
+      "preview": true,
+      "approximate": true,
+      "note": "PREVIEW / approximate: 4 music tracks only (no SFX/ambience); world times from preliminary alignment (linear rms ~10.2 s); world->file mapping is approximate; NOT 1:1 accepted.",
+      "playing": false,
+      "tail": false,
+      "worldMs": 30040,
+      "track": "A",
+      "currentTrack": "A",
+      "targetFileS": 11.726,
+      "currentTime": 11.726,
+      "duration": 35.3,
+      "paused": true,
+      "readyState": 4,
+      "networkState": 1,
+      "userGesture": true,
+      "bufferedS": 31.743,
+      "src": "music-A-0x2cd9895e.wav",
+      "error": null,
+      "plays": 1,
+      "seeks": 0,
+      "switches": 1
+    },
+    "across": {
+      "enabled": true,
+      "preview": true,
+      "approximate": true,
+      "note": "PREVIEW / approximate: 4 music tracks only (no SFX/ambience); world times from preliminary alignment (linear rms ~10.2 s); world->file mapping is approximate; NOT 1:1 accepted.",
+      "playing": true,
+      "tail": false,
+      "worldMs": 62894,
+      "track": "B",
+      "currentTrack": "B",
+      "targetFileS": 0.008,
+      "currentTime": 0,
+      "duration": null,
+      "paused": false,
+      "readyState": 0,
+      "networkState": 3,
+      "userGesture": true,
+      "bufferedS": 0,
+      "src": "music-A-0x2cd9895e.wav",
+      "error": null,
+      "plays": 2,
+      "seeks": 0,
+      "switches": 2
+    },
+    "c2": {
+      "enabled": true,
+      "preview": true,
+      "approximate": true,
+      "note": "PREVIEW / approximate: 4 music tracks only (no SFX/ambience); world times from preliminary alignment (linear rms ~10.2 s); world->file mapping is approximate; NOT 1:1 accepted.",
+      "playing": false,
+      "tail": false,
+      "worldMs": 400120,
+      "track": "C",
+      "currentTrack": "C",
+      "targetFileS": 14.052,
+      "currentTime": 0,
+      "duration": null,
+      "paused": true,
+      "readyState": 0,
+      "networkState": 1,
+      "userGesture": true,
+      "bufferedS": 0,
+      "src": "music-C-0x095726ac.wav",
+      "error": "AbortError",
+      "plays": 3,
+      "seeks": 0,
+      "switches": 3
+    },
+    "none": {
+      "enabled": true,
+      "preview": true,
+      "approximate": true,
+      "note": "PREVIEW / approximate: 4 music tracks only (no SFX/ambience); world times from preliminary alignment (linear rms ~10.2 s); world->file mapping is approximate; NOT 1:1 accepted.",
+      "playing": false,
+      "tail": false,
+      "worldMs": 1128,
+      "track": null,
+      "currentTrack": null,
+      "targetFileS": null,
+      "currentTime": 0,
+      "duration": 247.742,
+      "paused": true,
+      "readyState": 4,
+      "networkState": 1,
+      "userGesture": true,
+      "bufferedS": 5.461,
+      "src": "music-C-0x095726ac.wav",
+      "error": "AbortError",
+      "plays": 3,
+      "seeks": 0,
+      "switches": 3
+    },
+    "off": {
+      "enabled": false,
+      "preview": true,
+      "approximate": true,
+      "note": "PREVIEW / approximate: 4 music tracks only (no SFX/ambience); world times from preliminary alignment (linear rms ~10.2 s); world->file mapping is approximate; NOT 1:1 accepted.",
+      "playing": false,
+      "tail": false,
+      "worldMs": 1128,
+      "track": null,
+      "currentTrack": null,
+      "targetFileS": null,
+      "currentTime": 0,
+      "duration": 247.742,
+      "paused": true,
+      "readyState": 4,
+      "networkState": 1,
+      "userGesture": true,
+      "bufferedS": 5.461,
+      "src": "music-C-0x095726ac.wav",
+      "error": "AbortError",
+      "plays": 3,
+      "seeks": 0,
+      "switches": 3
+    },
+    "visBeforeFix": "hidden",
+    "visAfterFix": "visible"
+  },
+  "oldsbOptIn": {
+    "frame6780": {
+      "dom": {
+        "rows": [
+          {
+            "k": 4,
+            "team": "1",
+            "text": "4亨利三世: 18978/16401",
+            "pk": "4",
+            "civ": "/ui-afri/civ/teutons.png",
+            "age": "/ui-afri/age-4.png"
+          },
+          {
+            "k": 3,
+            "team": "1",
+            "text": "3拉登甲亮: 17895/16401",
+            "pk": "3",
+            "civ": "/ui-afri/civ/malay.png",
+            "age": "/ui-afri/age-4.png"
+          },
+          {
+            "k": 2,
+            "team": "1",
+            "text": "2伊萨克·科穆宁: 17376/16401",
+            "pk": "2",
+            "civ": "/ui-afri/civ/byzantines.png",
+            "age": "/ui-afri/age-4.png"
+          },
+          {
+            "k": 1,
+            "team": "1",
+            "text": "1狄纳欧: 11358/16401",
+            "pk": "1",
+            "civ": "/ui-afri/civ/ethiopians.png",
+            "age": "/ui-afri/age-3.png"
+          },
+          {
+            "k": 8,
+            "team": "2",
+            "text": "8瓦斯科·达·伽马: 12595/8546",
+            "pk": "8",
+            "civ": "/ui-afri/civ/portuguese.png",
+            "age": "/ui-afri/age-3.png"
+          },
+          {
+            "k": 7,
+            "team": "2",
+            "text": "7乐进: 9219/8546",
+            "pk": "7",
+            "civ": "/ui-afri/civ/wei.png",
+            "age": "/ui-afri/age-4.png"
+          },
+          {
+            "k": 6,
+            "team": "2",
+            "text": "6亚瓦尔·瓦卡克: 6991/8546",
+            "pk": "6",
+            "civ": "/ui-afri/civ/inca.png",
+            "age": "/ui-afri/age-4.png"
+          },
+          {
+            "k": 5,
+            "team": "2",
+            "text": "5狄阿谩: 5379/8546",
+            "pk": "5",
+            "civ": "/ui-afri/civ/celts.png",
+            "age": "/ui-afri/age-2.png"
+          }
+        ],
+        "title": false,
+        "panel": true,
+        "hidden": "4:18978:playing:0|3:17895:playing:0|2:17376:playing:0|1:11358:playing:0|8:12595:playing:0|7:9219:playing:0|6:6991:playing:0|5:5379:lost:0"
+      },
+      "vis": {
+        "oldsb": true,
+        "statfit": false,
+        "cls": true,
+        "hidden": false,
+        "display": "block",
+        "rect": {
+          "x": 1564,
+          "y": 685,
+          "w": 356,
+          "h": 214
+        },
+        "rows": 8,
+        "title": false
+      },
+      "domColors": [
+        {
+          "k": "4",
+          "pkbg": "rgb(253, 253, 0)",
+          "nm": "rgb(250, 250, 0)",
+          "strike": "none"
+        },
+        {
+          "k": "3",
+          "pkbg": "rgb(0, 253, 0)",
+          "nm": "rgb(0, 250, 0)",
+          "strike": "none"
+        },
+        {
+          "k": "2",
+          "pkbg": "rgb(253, 0, 0)",
+          "nm": "rgb(250, 98, 98)",
+          "strike": "none"
+        },
+        {
+          "k": "1",
+          "pkbg": "rgb(64, 90, 253)",
+          "nm": "rgb(108, 163, 230)",
+          "strike": "none"
+        },
+        {
+          "k": "8",
+          "pkbg": "rgb(253, 149, 0)",
+          "nm": "rgb(250, 176, 21)",
+          "strike": "none"
+        },
+        {
+          "k": "7",
+          "pkbg": "rgb(120, 120, 120)",
+          "nm": "rgb(169, 169, 169)",
+          "strike": "none"
+        },
+        {
+          "k": "6",
+          "pkbg": "rgb(253, 86, 177)",
+          "nm": "rgb(236, 106, 227)",
+          "strike": "none"
+        },
+        {
+          "k": "5",
+          "pkbg": "rgb(0, 253, 253)",
+          "nm": "rgb(0, 255, 225)",
+          "strike": "line-through"
+        }
+      ]
+    },
+    "frame9486": {
+      "dom": {
+        "rows": [
+          {
+            "k": 3,
+            "team": "1",
+            "text": "3拉登甲亮: 29456/25686",
+            "pk": "3",
+            "civ": "/ui-afri/civ/malay.png",
+            "age": "/ui-afri/age-4.png"
+          },
+          {
+            "k": 4,
+            "team": "1",
+            "text": "4亨利三世: 29029/25686",
+            "pk": "4",
+            "civ": "/ui-afri/civ/teutons.png",
+            "age": "/ui-afri/age-4.png"
+          },
+          {
+            "k": 2,
+            "team": "1",
+            "text": "2伊萨克·科穆宁: 28855/25686",
+            "pk": "2",
+            "civ": "/ui-afri/civ/byzantines.png",
+            "age": "/ui-afri/age-4.png"
+          },
+          {
+            "k": 1,
+            "team": "1",
+            "text": "1狄纳欧: 15405/25686",
+            "pk": "1",
+            "civ": "/ui-afri/civ/ethiopians.png",
+            "age": "/ui-afri/age-4.png"
+          },
+          {
+            "k": 8,
+            "team": "2",
+            "text": "8瓦斯科·达·伽马: 9976/7158",
+            "pk": "8",
+            "civ": "/ui-afri/civ/portuguese.png",
+            "age": "/ui-afri/age-3.png"
+          },
+          {
+            "k": 7,
+            "team": "2",
+            "text": "7乐进: 7845/7158",
+            "pk": "7",
+            "civ": "/ui-afri/civ/wei.png",
+            "age": "/ui-afri/age-4.png"
+          },
+          {
+            "k": 5,
+            "team": "2",
+            "text": "5狄阿谩: 5431/7158",
+            "pk": "5",
+            "civ": "/ui-afri/civ/celts.png",
+            "age": "/ui-afri/age-2.png"
+          },
+          {
+            "k": 6,
+            "team": "2",
+            "text": "6亚瓦尔·瓦卡克: 5383/7158",
+            "pk": "6",
+            "civ": "/ui-afri/civ/inca.png",
+            "age": "/ui-afri/age-4.png"
+          }
+        ],
+        "title": false,
+        "panel": true,
+        "hidden": "3:29456:won:0|4:29029:won:0|2:28855:won:0|1:15405:won:0|8:9976:lost:0|7:7845:lost:1|5:5431:lost:0|6:5383:lost:0"
+      },
+      "strike": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "line-through",
+        "line-through",
+        "line-through",
+        "line-through"
+      ]
+    }
+  },
+  "statsSummary": {
+    "open": true,
+    "tabs": [
+      "得分",
+      "军事",
+      "经济",
+      "科技",
+      "社会",
+      "时间表"
+    ],
+    "drawMs": 18.8,
+    "time": "00:12:53"
+  },
+  "memoryMid": {
+    "count": 10,
+    "totalMB": 2212.3,
+    "maxRendererMB": 1253.2,
+    "procs": [
+      {
+        "pid": 49219,
+        "type": "browser",
+        "mb": 260
+      },
+      {
+        "pid": 49223,
+        "type": "gpu",
+        "mb": 160.1
+      },
+      {
+        "pid": 49224,
+        "type": "browser",
+        "mb": 66.4
+      },
+      {
+        "pid": 49225,
+        "type": "browser",
+        "mb": 32.6
+      },
+      {
+        "pid": 49228,
+        "type": "renderer",
+        "mb": 104.8
+      },
+      {
+        "pid": 49230,
+        "type": "renderer",
+        "mb": 1253.2
+      },
+      {
+        "pid": 49231,
+        "type": "renderer",
+        "mb": 72.8
+      },
+      {
+        "pid": 49232,
+        "type": "renderer",
+        "mb": 165.8
+      },
+      {
+        "pid": 49361,
+        "type": "browser",
+        "mb": 41.3
+      },
+      {
+        "pid": 49634,
+        "type": "renderer",
+        "mb": 55.3
+      }
+    ]
+  },
+  "chromeExit": {
+    "code": 0,
+    "sig": null,
+    "at": "2026-12-26T18:27:11.243Z"
+  },
+  "ok": true,
+  "finished_at": "2026-12-26T18:27:12.506Z",
+  "summary": {
+    "total": 74,
+    "pass": 61,
+    "fail": 0,
+    "na": 13,
+    "oldList": {
+      "total": 49,
+      "pass": 36,
+      "fail": 0,
+      "na": 13
+    },
+    "supplementary": {
+      "total": 25,
+      "pass": 25,
+      "fail": 0
+    },
+    "shots": 16,
+    "consoleErrors": 0,
+    "ok": true
+  }
+}

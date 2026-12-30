@@ -1,0 +1,20 @@
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { startTransport } from '../scripts/transport.mjs';
+const GUI = '/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui';
+const snap = path.resolve('tmp/snap');
+const sleep = (ms)=>new Promise(r=>setTimeout(r,ms));
+const srv = spawn(process.execPath, ['--max-old-space-size=320', path.join(GUI, 'server.mjs'), '--port', '0'], { cwd: GUI, stdio: ['ignore','pipe','pipe'] });
+let log=''; let port=0;
+srv.stdout.on('data', d=>{ log+=d; const m=/http:\/\/127\.0\.0\.1:(\d+)\//.exec(log); if(m&&!port) port=+m[1]; });
+srv.stderr.on('data', ()=>{});
+for (let i=0;i<100&&!port;i++) await sleep(100);
+const tr = await startTransport({ GUI, upPort: port, app: path.join(snap,'app.js'), snap });
+const r = await fetch(tr.origin + '/hp-window-drops.json');
+const b = Buffer.from(await r.arrayBuffer());
+console.log('status', r.status, 'len', b.length, 'x-header', r.headers.get('x-r21-source'), 'ce', r.headers.get('content-encoding'));
+let sha=''; { const c=await import('node:crypto'); sha=c.createHash('sha256').update(b).digest('hex'); }
+console.log('sha', sha);
+const r2 = await fetch(tr.origin + '/app.js'); const b2 = Buffer.from(await r2.arrayBuffer());
+console.log('app status', r2.status, 'len', b2.length);
+tr.close(); srv.kill('SIGKILL');

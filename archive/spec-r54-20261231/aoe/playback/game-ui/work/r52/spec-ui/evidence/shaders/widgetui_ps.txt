@@ -1,0 +1,602 @@
+ISGN:
+| Stream | Semantic                   | Reg | Mask | Used | Type         | Sysval                           |
+|--------|----------------------------|-----|------|------|--------------|----------------------------------|
+|      0 | SV_POSITION                |   0 | xyzw |      | f32x4        | Position                         | 
+|      0 | COLOR                      |   1 | xyzw | xyzw | f32x4        | None                             | 
+|      0 | COLOR1                     |   2 | xyzw | xyzw | f32x4        | None                             | 
+|      0 | TEXCOORD                   |   3 | xy   | xy   | f32x2        | None                             | 
+|      0 | POSITION1                  |   4 | xyzw | xyzw | f32x4        | None                             | 
+|      0 | POSITION2                  |   5 | xyzw | xy   | f32x4        | None                             | 
+
+OSGN:
+| Stream | Semantic                   | Reg | Mask | Used | Type         | Sysval                           |
+|--------|----------------------------|-----|------|------|--------------|----------------------------------|
+|      0 | SV_TARGET                  |   0 | xyzw |      | f32x4        | None                             | 
+
+ps_4_0 (3510 tok):
+     1: dcl_constant_buffer cb0[2].xyzw
+     2: dcl_sampler s1
+     3: dcl_resource t0, texture2d(float,float,float,float)
+     4: dcl_input (linear) v1.xyzw
+     5: dcl_input (linear) v2.xyzw
+     6: dcl_input (linear) v3.xy
+     7: dcl_input (linear) v4.xyzw
+     8: dcl_input (linear) v5.xy
+     9: dcl_output o0.xyzw
+    10: dcl_temps 14
+    11: dcl_indexable_temp 0, 5, 4
+    12: dcl_indexable_temp 1, 5, 4
+    13: ine r0.x, cb0[1].y, 0
+    14: ieq r0.x, r0.x, 0xffffffff
+    15: if_nz r0.x
+    16:   eq r0.x, v2.w, 2.000000f
+    17:   if_nz r0.x
+    18:     ge r0.xy, (1.000000f, 1.000000f, 0.000000f, 0.000000f), v5.xyxx
+    19:     or r0.x, r0.y, r0.x
+    20:     if_nz r0.x
+    21:       sample r0.xyzw, v3.xyxx, t0.xyzw, s1
+    22:     else
+    23:       resinfo_float r1.xyzw, 0, t0.xyzw
+    24:       mul r1.zw, r1.yyyx, v3.yyyx
+    25:       mul r2.xy, r1.xyxx, v4.xyxx
+    26:       mad r3.xyzw, v4.wzzz, r1.yxxx, (-1.000000f, -1.000000f, -1.000000f, -1.000000f)
+    27:       ftou r2.zw, v5.xxxy
+    28:       umax r2.zw, r2.zzzw, (0, 0, 1, 1)
+    29:       umin r2.zw, r2.zzzw, (0, 0, 100, 100)
+    30:       ushr r2.zw, r2.zzzw, 1
+    31:       ilt r4.xy, (1, 1, 0, 0), r2.zwzz
+    32:       and r4.x, r4.y, r4.x
+    33:       if_nz r4.x
+    34:         iadd r4.xy, r2.zwzz, (0xffffffff, 0xffffffff, 0, 0)
+    35:         and r4.zw, r4.xxxy, (0, 0, 0x80000000, 0x80000000)
+    36:         imax r5.xy, r4.xyxx, -r4.xyxx
+    37:         and r5.xy, r5.xyxx, (1, 1, 0, 0)
+    38:         ineg r5.zw, r5.xxxy
+    39:         movc r4.zw, r4.zzzw, r5.zzzw, r5.xxxy
+    40:         movc r2.zw, r4.zzzw, r2.zzzw, r4.xxxy
+    41:         itof r4.xy, r2.zwzz
+    42:         mad r4.xy, r4.xyxx, (2.000000f, 2.000000f, 0.000000f, 0.000000f), (1.000000f, 1.000000f, 0.000000f, 0.000000f)
+    43:         div r4.xy, (1.000000f, 1.000000f, 1.000000f, 1.000000f), r4.xyxx
+    44:         ineg r4.zw, r2.zzzw
+    45:         mov r5.zw, (0, 0, 0, 0)
+    46:         mov r0.xyzw, (0, 0, 0, 0)
+    47:         mov r6.x, r4.z
+    48:         loop
+    49:           ilt r6.y, r2.z, r6.x
+    50:           breakc_nz r6.y
+    51:           itof r6.y, r6.x
+    52:           mad r6.y, v3.x, r1.x, r6.y
+    53:           max r6.y, r2.x, r6.y
+    54:           min r6.y, r3.w, r6.y
+    55:           mov r7.xyzw, r0.xyzw
+    56:           mov r6.z, r4.w
+    57:           loop
+    58:             ilt r6.w, r2.w, r6.z
+    59:             breakc_nz r6.w
+    60:             itof r6.w, r6.z
+    61:             mad r6.w, v3.y, r1.y, r6.w
+    62:             max r6.w, r2.y, r6.w
+    63:             min r6.w, r3.x, r6.w
+    64:             mov x0[0].x, 0.054000f
+    65:             mov x0[1].x, 0.242000f
+    66:             mov x0[2].x, 0.398000f
+    67:             mov x0[3].x, 0.242000f
+    68:             mov x0[4].x, 0.054000f
+    69:             mov r8.xyzw, (0, 0, 0, 0)
+    70:             mov r9.x, -2
+    71:             loop
+    72:               ilt r9.z, 2, r9.x
+    73:               breakc_nz r9.z
+    74:               itof r9.z, r9.x
+    75:               add r9.z, r6.y, r9.z
+    76:               max r9.z, r2.x, r9.z
+    77:               min r9.z, r3.w, r9.z
+    78:               iadd r9.xy, r9.xxxx, (1, 2, 0, 0)
+    79:               mov r9.y, x0[r9.y].x
+    80:               ftoi r5.x, r9.z
+    81:               mov r10.xyzw, r8.xyzw
+    82:               mov r9.z, -2
+    83:               loop
+    84:                 ilt r9.w, 2, r9.z
+    85:                 breakc_nz r9.w
+    86:                 iadd r11.xy, r9.zzzz, (2, 1, 0, 0)
+    87:                 mov r9.w, x0[r11.x].x
+    88:                 mul r9.w, r9.w, r9.y
+    89:                 lt r11.x, 0.001000f, r9.w
+    90:                 if_nz r11.x
+    91:                   itof r11.x, r9.z
+    92:                   add r11.x, r6.w, r11.x
+    93:                   max r11.x, r2.y, r11.x
+    94:                   min r11.x, r3.x, r11.x
+    95:                   ftoi r5.y, r11.x
+    96:                   ld r12.xyzw, r5.xyzw, t0.xyzw
+    97:                   mad r10.xyzw, r12.xyzw, r9.wwww, r10.xyzw
+    98:                 endif
+    99:                 mov r9.z, r11.y
+   100:               endloop
+   101:               mov r8.xyzw, r10.xyzw
+   102:             endloop
+   103:             mul r9.xyzw, r4.xxxx, r8.xyzw
+   104:             mad r7.xyzw, r9.xyzw, r4.yyyy, r7.xyzw
+   105:             iadd r6.z, r6.z, 1
+   106:           endloop
+   107:           mov r0.xyzw, r7.xyzw
+   108:           iadd r6.x, r6.x, 1
+   109:         endloop
+   110:       else
+   111:         add r2.z, v5.y, v5.x
+   112:         mul r2.z, r2.z, r2.z
+   113:         mul r2.z, r2.z, 0.040816f
+   114:         div r2.zw, (0.000000f, 0.000000f, -4.000000f, -1.000000f), r2.zzzz
+   115:         mul r2.zw, r2.zzzw, (0.000000f, 0.000000f, 1.442695f, 1.442695f)
+   116:         exp r2.zw, r2.zzzw
+   117:         add r4.xy, r2.wzww, r2.wzww
+   118:         add r4.x, r4.x, r4.y
+   119:         add r4.x, r4.x, 1.000000f
+   120:         div r2.zw, r2.zzzw, r4.xxxx
+   121:         div r4.x, (1.000000f, 1.000000f, 1.000000f, 1.000000f), r4.x
+   122:         mad r5.xyzw, v3.xyyy, r1.xyyy, (-2.000000f, -2.000000f, -1.000000f, 1.000000f)
+   123:         max r5.xyzw, r2.xyyy, r5.xyzw
+   124:         min r5.xyzw, r3.wxxx, r5.xyzw
+   125:         mul r4.yzw, r2.zzww, r2.zzzw
+   126:         lt r6.xyz, (0.001000f, 0.001000f, 0.001000f, 0.000000f), r4.yzwy
+   127:         if_nz r6.x
+   128:           div r7.xy, r5.xyxx, r1.xyxx
+   129:           sample r7.xyzw, r7.xyxx, t0.xyzw, s1
+   130:           mul r7.xyzw, r4.yyyy, r7.xyzw
+   131:         else
+   132:           mov r7.xyzw, (0, 0, 0, 0)
+   133:         endif
+   134:         if_nz r6.y
+   135:           div r8.xy, r5.xzxx, r1.xyxx
+   136:           sample r8.xyzw, r8.xyxx, t0.xyzw, s1
+   137:           mad r7.xyzw, r8.xyzw, r4.zzzz, r7.xyzw
+   138:         endif
+   139:         max r1.zw, r1.wwwz, r2.xxxy
+   140:         min r1.zw, r3.wwwx, r1.zzzw
+   141:         mul r2.zw, r2.zzzw, r4.xxxx
+   142:         lt r8.xy, (0.001000f, 0.001000f, 0.000000f, 0.000000f), r2.zwzz
+   143:         if_nz r8.x
+   144:           div r9.x, r5.x, r1.x
+   145:           div r9.y, r1.w, r1.y
+   146:           sample r9.xyzw, r9.xyxx, t0.xyzw, s1
+   147:           mad r7.xyzw, r9.xyzw, r2.zzzz, r7.xyzw
+   148:         endif
+   149:         if_nz r6.y
+   150:           div r8.zw, r5.xxxw, r1.xxxy
+   151:           sample r9.xyzw, r8.zwzz, t0.xyzw, s1
+   152:           mad r7.xyzw, r9.xyzw, r4.zzzz, r7.xyzw
+   153:         endif
+   154:         mad r9.xyzw, v3.yxxx, r1.yxxx, (2.000000f, -1.000000f, 1.000000f, 2.000000f)
+   155:         max r9.xyzw, r2.yxxx, r9.xyzw
+   156:         min r3.xyzw, r3.xyzw, r9.xyzw
+   157:         if_nz r6.x
+   158:           div r2.x, r5.x, r1.x
+   159:           div r2.y, r3.x, r1.y
+   160:           sample r9.xyzw, r2.xyxx, t0.xyzw, s1
+   161:           mad r7.xyzw, r9.xyzw, r4.yyyy, r7.xyzw
+   162:         endif
+   163:         if_nz r6.y
+   164:           div r2.x, r3.y, r1.x
+   165:           div r2.y, r5.y, r1.y
+   166:           sample r9.xyzw, r2.xyxx, t0.xyzw, s1
+   167:           mad r7.xyzw, r9.xyzw, r4.zzzz, r7.xyzw
+   168:         endif
+   169:         if_nz r6.z
+   170:           div r2.x, r3.y, r1.x
+   171:           div r2.y, r5.z, r1.y
+   172:           sample r9.xyzw, r2.xyxx, t0.xyzw, s1
+   173:           mad r7.xyzw, r9.xyzw, r4.wwww, r7.xyzw
+   174:         endif
+   175:         if_nz r8.y
+   176:           div r2.x, r3.y, r1.x
+   177:           div r2.y, r1.w, r1.y
+   178:           sample r9.xyzw, r2.xyxx, t0.xyzw, s1
+   179:           mad r7.xyzw, r9.xyzw, r2.wwww, r7.xyzw
+   180:         endif
+   181:         if_nz r6.z
+   182:           div r2.x, r3.y, r1.x
+   183:           div r2.y, r5.w, r1.y
+   184:           sample r9.xyzw, r2.xyxx, t0.xyzw, s1
+   185:           mad r7.xyzw, r9.xyzw, r4.wwww, r7.xyzw
+   186:         endif
+   187:         if_nz r6.y
+   188:           div r2.xy, r3.yxyy, r1.xyxx
+   189:           sample r9.xyzw, r2.xyxx, t0.xyzw, s1
+   190:           mad r7.xyzw, r9.xyzw, r4.zzzz, r7.xyzw
+   191:         endif
+   192:         if_nz r8.x
+   193:           div r2.x, r1.z, r1.x
+   194:           div r2.y, r5.y, r1.y
+   195:           sample r9.xyzw, r2.xyxx, t0.xyzw, s1
+   196:           mad r7.xyzw, r9.xyzw, r2.zzzz, r7.xyzw
+   197:         endif
+   198:         if_nz r8.y
+   199:           div r2.x, r1.z, r1.x
+   200:           div r2.y, r5.z, r1.y
+   201:           sample r9.xyzw, r2.xyxx, t0.xyzw, s1
+   202:           mad r7.xyzw, r9.xyzw, r2.wwww, r7.xyzw
+   203:         endif
+   204:         mul r2.x, r4.x, r4.x
+   205:         div r9.xy, r1.zwzz, r1.xyxx
+   206:         sample r10.xyzw, r9.xyxx, t0.xyzw, s1
+   207:         mad r0.xyzw, r10.xyzw, r2.xxxx, r7.xyzw
+   208:         if_nz r8.y
+   209:           div r9.z, r5.w, r1.y
+   210:           sample r7.xyzw, r9.xzxx, t0.xyzw, s1
+   211:           mad r0.xyzw, r7.xyzw, r2.wwww, r0.xyzw
+   212:         endif
+   213:         if_nz r8.x
+   214:           div r9.w, r3.x, r1.y
+   215:           sample r7.xyzw, r9.xwxx, t0.xyzw, s1
+   216:           mad r0.xyzw, r7.xyzw, r2.zzzz, r0.xyzw
+   217:         endif
+   218:         if_nz r6.y
+   219:           div r2.x, r3.z, r1.x
+   220:           div r2.y, r5.y, r1.y
+   221:           sample r7.xyzw, r2.xyxx, t0.xyzw, s1
+   222:           mad r0.xyzw, r7.xyzw, r4.zzzz, r0.xyzw
+   223:         endif
+   224:         if_nz r6.z
+   225:           div r2.x, r3.z, r1.x
+   226:           div r2.y, r5.z, r1.y
+   227:           sample r7.xyzw, r2.xyxx, t0.xyzw, s1
+   228:           mad r0.xyzw, r7.xyzw, r4.wwww, r0.xyzw
+   229:         endif
+   230:         if_nz r8.y
+   231:           div r9.x, r3.z, r1.x
+   232:           sample r7.xyzw, r9.xyxx, t0.xyzw, s1
+   233:           mad r0.xyzw, r7.xyzw, r2.wwww, r0.xyzw
+   234:         endif
+   235:         if_nz r6.z
+   236:           div r2.x, r3.z, r1.x
+   237:           div r2.y, r5.w, r1.y
+   238:           sample r7.xyzw, r2.xyxx, t0.xyzw, s1
+   239:           mad r0.xyzw, r7.xyzw, r4.wwww, r0.xyzw
+   240:         endif
+   241:         if_nz r6.y
+   242:           div r1.zw, r3.zzzx, r1.xxxy
+   243:           sample r7.xyzw, r1.zwzz, t0.xyzw, s1
+   244:           mad r0.xyzw, r7.xyzw, r4.zzzz, r0.xyzw
+   245:         endif
+   246:         if_nz r6.x
+   247:           div r2.x, r3.w, r1.x
+   248:           div r2.y, r5.y, r1.y
+   249:           sample r7.xyzw, r2.xyxx, t0.xyzw, s1
+   250:           mad r0.xyzw, r7.xyzw, r4.yyyy, r0.xyzw
+   251:         endif
+   252:         if_nz r6.y
+   253:           div r2.x, r3.w, r1.x
+   254:           div r2.y, r5.z, r1.y
+   255:           sample r7.xyzw, r2.xyxx, t0.xyzw, s1
+   256:           mad r0.xyzw, r7.xyzw, r4.zzzz, r0.xyzw
+   257:         endif
+   258:         if_nz r8.x
+   259:           div r9.x, r3.w, r1.x
+   260:           sample r7.xyzw, r9.xyxx, t0.xyzw, s1
+   261:           mad r0.xyzw, r7.xyzw, r2.zzzz, r0.xyzw
+   262:         endif
+   263:         if_nz r6.y
+   264:           div r2.x, r3.w, r1.x
+   265:           div r2.y, r5.w, r1.y
+   266:           sample r2.xyzw, r2.xyxx, t0.xyzw, s1
+   267:           mad r0.xyzw, r2.xyzw, r4.zzzz, r0.xyzw
+   268:         endif
+   269:         if_nz r6.x
+   270:           div r1.xy, r3.wxww, r1.xyxx
+   271:           sample r1.xyzw, r1.xyxx, t0.xyzw, s1
+   272:           mad r0.xyzw, r1.xyzw, r4.yyyy, r0.xyzw
+   273:         endif
+   274:       endif
+   275:     endif
+   276:     lt r1.x, r0.w, 0.800000f
+   277:     add r1.y, r0.x, 0.200000f
+   278:     mul r2.xyz, r1.yyyy, v2.xyzx
+   279:     mov r2.w, 1.000000f
+   280:     movc r0.xyzw, r1.xxxx, r2.xyzw, r0.xyzw
+   281:     mul r0.xyzw, r0.xyzw, v1.xyzw
+   282:   else
+   283:     eq r1.x, v1.w, 0.000000f
+   284:     if_nz r1.x
+   285:       discard_nz -1
+   286:       mov r0.xyzw, (0, 0, 0, 0)
+   287:     else
+   288:       if_nz cb0[1].x
+   289:         mov r0.xyzw, v1.xyzw
+   290:       else
+   291:         ge r1.xy, (1.000000f, 1.000000f, 0.000000f, 0.000000f), v5.xyxx
+   292:         or r1.x, r1.y, r1.x
+   293:         if_nz r1.x
+   294:           sample r1.xyzw, v3.xyxx, t0.xyzw, s1
+   295:         else
+   296:           resinfo_float r2.xyzw, 0, t0.xyzw
+   297:           mul r2.zw, r2.yyyx, v3.yyyx
+   298:           mul r3.xy, r2.xyxx, v4.xyxx
+   299:           mad r4.xyzw, v4.wzzz, r2.yxxx, (-1.000000f, -1.000000f, -1.000000f, -1.000000f)
+   300:           ftou r3.zw, v5.xxxy
+   301:           umax r3.zw, r3.zzzw, (0, 0, 1, 1)
+   302:           umin r3.zw, r3.zzzw, (0, 0, 100, 100)
+   303:           ushr r3.zw, r3.zzzw, 1
+   304:           ilt r5.xy, (1, 1, 0, 0), r3.zwzz
+   305:           and r5.x, r5.y, r5.x
+   306:           if_nz r5.x
+   307:             iadd r5.xy, r3.zwzz, (0xffffffff, 0xffffffff, 0, 0)
+   308:             and r5.zw, r5.xxxy, (0, 0, 0x80000000, 0x80000000)
+   309:             imax r6.xy, r5.xyxx, -r5.xyxx
+   310:             and r6.xy, r6.xyxx, (1, 1, 0, 0)
+   311:             ineg r6.zw, r6.xxxy
+   312:             movc r5.zw, r5.zzzw, r6.zzzw, r6.xxxy
+   313:             movc r3.zw, r5.zzzw, r3.zzzw, r5.xxxy
+   314:             itof r5.xy, r3.zwzz
+   315:             mad r5.xy, r5.xyxx, (2.000000f, 2.000000f, 0.000000f, 0.000000f), (1.000000f, 1.000000f, 0.000000f, 0.000000f)
+   316:             div r5.xy, (1.000000f, 1.000000f, 1.000000f, 1.000000f), r5.xyxx
+   317:             ineg r5.zw, r3.zzzw
+   318:             mov r6.zw, (0, 0, 0, 0)
+   319:             mov r1.xyzw, (0, 0, 0, 0)
+   320:             mov r7.x, r5.z
+   321:             loop
+   322:               ilt r7.y, r3.z, r7.x
+   323:               breakc_nz r7.y
+   324:               itof r7.y, r7.x
+   325:               mad r7.y, v3.x, r2.x, r7.y
+   326:               max r7.y, r3.x, r7.y
+   327:               min r7.y, r4.w, r7.y
+   328:               mov r8.xyzw, r1.xyzw
+   329:               mov r7.z, r5.w
+   330:               loop
+   331:                 ilt r7.w, r3.w, r7.z
+   332:                 breakc_nz r7.w
+   333:                 itof r7.w, r7.z
+   334:                 mad r7.w, v3.y, r2.y, r7.w
+   335:                 max r7.w, r3.y, r7.w
+   336:                 min r7.w, r4.x, r7.w
+   337:                 mov x1[0].x, 0.054000f
+   338:                 mov x1[1].x, 0.242000f
+   339:                 mov x1[2].x, 0.398000f
+   340:                 mov x1[3].x, 0.242000f
+   341:                 mov x1[4].x, 0.054000f
+   342:                 mov r9.xyzw, (0, 0, 0, 0)
+   343:                 mov r10.x, -2
+   344:                 loop
+   345:                   ilt r10.z, 2, r10.x
+   346:                   breakc_nz r10.z
+   347:                   itof r10.z, r10.x
+   348:                   add r10.z, r7.y, r10.z
+   349:                   max r10.z, r3.x, r10.z
+   350:                   min r10.z, r4.w, r10.z
+   351:                   iadd r10.xy, r10.xxxx, (1, 2, 0, 0)
+   352:                   mov r10.y, x1[r10.y].x
+   353:                   ftoi r6.x, r10.z
+   354:                   mov r11.xyzw, r9.xyzw
+   355:                   mov r10.z, -2
+   356:                   loop
+   357:                     ilt r10.w, 2, r10.z
+   358:                     breakc_nz r10.w
+   359:                     iadd r12.xy, r10.zzzz, (2, 1, 0, 0)
+   360:                     mov r10.w, x1[r12.x].x
+   361:                     mul r10.w, r10.w, r10.y
+   362:                     lt r12.x, 0.001000f, r10.w
+   363:                     if_nz r12.x
+   364:                       itof r12.x, r10.z
+   365:                       add r12.x, r7.w, r12.x
+   366:                       max r12.x, r3.y, r12.x
+   367:                       min r12.x, r4.x, r12.x
+   368:                       ftoi r6.y, r12.x
+   369:                       ld r13.xyzw, r6.xyzw, t0.xyzw
+   370:                       mad r11.xyzw, r13.xyzw, r10.wwww, r11.xyzw
+   371:                     endif
+   372:                     mov r10.z, r12.y
+   373:                   endloop
+   374:                   mov r9.xyzw, r11.xyzw
+   375:                 endloop
+   376:                 mul r10.xyzw, r5.xxxx, r9.xyzw
+   377:                 mad r8.xyzw, r10.xyzw, r5.yyyy, r8.xyzw
+   378:                 iadd r7.z, r7.z, 1
+   379:               endloop
+   380:               mov r1.xyzw, r8.xyzw
+   381:               iadd r7.x, r7.x, 1
+   382:             endloop
+   383:           else
+   384:             add r3.z, v5.y, v5.x
+   385:             mul r3.z, r3.z, r3.z
+   386:             mul r3.z, r3.z, 0.040816f
+   387:             div r3.zw, (0.000000f, 0.000000f, -4.000000f, -1.000000f), r3.zzzz
+   388:             mul r3.zw, r3.zzzw, (0.000000f, 0.000000f, 1.442695f, 1.442695f)
+   389:             exp r3.zw, r3.zzzw
+   390:             add r5.xy, r3.wzww, r3.wzww
+   391:             add r5.x, r5.x, r5.y
+   392:             add r5.x, r5.x, 1.000000f
+   393:             div r3.zw, r3.zzzw, r5.xxxx
+   394:             div r5.x, (1.000000f, 1.000000f, 1.000000f, 1.000000f), r5.x
+   395:             mad r6.xyzw, v3.xyyy, r2.xyyy, (-2.000000f, -2.000000f, -1.000000f, 1.000000f)
+   396:             max r6.xyzw, r3.xyyy, r6.xyzw
+   397:             min r6.xyzw, r4.wxxx, r6.xyzw
+   398:             mul r5.yzw, r3.zzww, r3.zzzw
+   399:             lt r7.xyz, (0.001000f, 0.001000f, 0.001000f, 0.000000f), r5.yzwy
+   400:             if_nz r7.x
+   401:               div r8.xy, r6.xyxx, r2.xyxx
+   402:               sample r8.xyzw, r8.xyxx, t0.xyzw, s1
+   403:               mul r8.xyzw, r5.yyyy, r8.xyzw
+   404:             else
+   405:               mov r8.xyzw, (0, 0, 0, 0)
+   406:             endif
+   407:             if_nz r7.y
+   408:               div r9.xy, r6.xzxx, r2.xyxx
+   409:               sample r9.xyzw, r9.xyxx, t0.xyzw, s1
+   410:               mad r8.xyzw, r9.xyzw, r5.zzzz, r8.xyzw
+   411:             endif
+   412:             max r2.zw, r2.wwwz, r3.xxxy
+   413:             min r2.zw, r4.wwwx, r2.zzzw
+   414:             mul r3.zw, r3.zzzw, r5.xxxx
+   415:             lt r9.xy, (0.001000f, 0.001000f, 0.000000f, 0.000000f), r3.zwzz
+   416:             if_nz r9.x
+   417:               div r10.x, r6.x, r2.x
+   418:               div r10.y, r2.w, r2.y
+   419:               sample r10.xyzw, r10.xyxx, t0.xyzw, s1
+   420:               mad r8.xyzw, r10.xyzw, r3.zzzz, r8.xyzw
+   421:             endif
+   422:             if_nz r7.y
+   423:               div r9.zw, r6.xxxw, r2.xxxy
+   424:               sample r10.xyzw, r9.zwzz, t0.xyzw, s1
+   425:               mad r8.xyzw, r10.xyzw, r5.zzzz, r8.xyzw
+   426:             endif
+   427:             mad r10.xyzw, v3.yxxx, r2.yxxx, (2.000000f, -1.000000f, 1.000000f, 2.000000f)
+   428:             max r10.xyzw, r3.yxxx, r10.xyzw
+   429:             min r4.xyzw, r4.xyzw, r10.xyzw
+   430:             if_nz r7.x
+   431:               div r3.x, r6.x, r2.x
+   432:               div r3.y, r4.x, r2.y
+   433:               sample r10.xyzw, r3.xyxx, t0.xyzw, s1
+   434:               mad r8.xyzw, r10.xyzw, r5.yyyy, r8.xyzw
+   435:             endif
+   436:             if_nz r7.y
+   437:               div r3.x, r4.y, r2.x
+   438:               div r3.y, r6.y, r2.y
+   439:               sample r10.xyzw, r3.xyxx, t0.xyzw, s1
+   440:               mad r8.xyzw, r10.xyzw, r5.zzzz, r8.xyzw
+   441:             endif
+   442:             if_nz r7.z
+   443:               div r3.x, r4.y, r2.x
+   444:               div r3.y, r6.z, r2.y
+   445:               sample r10.xyzw, r3.xyxx, t0.xyzw, s1
+   446:               mad r8.xyzw, r10.xyzw, r5.wwww, r8.xyzw
+   447:             endif
+   448:             if_nz r9.y
+   449:               div r3.x, r4.y, r2.x
+   450:               div r3.y, r2.w, r2.y
+   451:               sample r10.xyzw, r3.xyxx, t0.xyzw, s1
+   452:               mad r8.xyzw, r10.xyzw, r3.wwww, r8.xyzw
+   453:             endif
+   454:             if_nz r7.z
+   455:               div r3.x, r4.y, r2.x
+   456:               div r3.y, r6.w, r2.y
+   457:               sample r10.xyzw, r3.xyxx, t0.xyzw, s1
+   458:               mad r8.xyzw, r10.xyzw, r5.wwww, r8.xyzw
+   459:             endif
+   460:             if_nz r7.y
+   461:               div r3.xy, r4.yxyy, r2.xyxx
+   462:               sample r10.xyzw, r3.xyxx, t0.xyzw, s1
+   463:               mad r8.xyzw, r10.xyzw, r5.zzzz, r8.xyzw
+   464:             endif
+   465:             if_nz r9.x
+   466:               div r3.x, r2.z, r2.x
+   467:               div r3.y, r6.y, r2.y
+   468:               sample r10.xyzw, r3.xyxx, t0.xyzw, s1
+   469:               mad r8.xyzw, r10.xyzw, r3.zzzz, r8.xyzw
+   470:             endif
+   471:             if_nz r9.y
+   472:               div r3.x, r2.z, r2.x
+   473:               div r3.y, r6.z, r2.y
+   474:               sample r10.xyzw, r3.xyxx, t0.xyzw, s1
+   475:               mad r8.xyzw, r10.xyzw, r3.wwww, r8.xyzw
+   476:             endif
+   477:             mul r3.x, r5.x, r5.x
+   478:             div r10.xy, r2.zwzz, r2.xyxx
+   479:             sample r11.xyzw, r10.xyxx, t0.xyzw, s1
+   480:             mad r1.xyzw, r11.xyzw, r3.xxxx, r8.xyzw
+   481:             if_nz r9.y
+   482:               div r10.z, r6.w, r2.y
+   483:               sample r8.xyzw, r10.xzxx, t0.xyzw, s1
+   484:               mad r1.xyzw, r8.xyzw, r3.wwww, r1.xyzw
+   485:             endif
+   486:             if_nz r9.x
+   487:               div r10.w, r4.x, r2.y
+   488:               sample r8.xyzw, r10.xwxx, t0.xyzw, s1
+   489:               mad r1.xyzw, r8.xyzw, r3.zzzz, r1.xyzw
+   490:             endif
+   491:             if_nz r7.y
+   492:               div r3.x, r4.z, r2.x
+   493:               div r3.y, r6.y, r2.y
+   494:               sample r8.xyzw, r3.xyxx, t0.xyzw, s1
+   495:               mad r1.xyzw, r8.xyzw, r5.zzzz, r1.xyzw
+   496:             endif
+   497:             if_nz r7.z
+   498:               div r3.x, r4.z, r2.x
+   499:               div r3.y, r6.z, r2.y
+   500:               sample r8.xyzw, r3.xyxx, t0.xyzw, s1
+   501:               mad r1.xyzw, r8.xyzw, r5.wwww, r1.xyzw
+   502:             endif
+   503:             if_nz r9.y
+   504:               div r10.x, r4.z, r2.x
+   505:               sample r8.xyzw, r10.xyxx, t0.xyzw, s1
+   506:               mad r1.xyzw, r8.xyzw, r3.wwww, r1.xyzw
+   507:             endif
+   508:             if_nz r7.z
+   509:               div r3.x, r4.z, r2.x
+   510:               div r3.y, r6.w, r2.y
+   511:               sample r8.xyzw, r3.xyxx, t0.xyzw, s1
+   512:               mad r1.xyzw, r8.xyzw, r5.wwww, r1.xyzw
+   513:             endif
+   514:             if_nz r7.y
+   515:               div r2.zw, r4.zzzx, r2.xxxy
+   516:               sample r8.xyzw, r2.zwzz, t0.xyzw, s1
+   517:               mad r1.xyzw, r8.xyzw, r5.zzzz, r1.xyzw
+   518:             endif
+   519:             if_nz r7.x
+   520:               div r3.x, r4.w, r2.x
+   521:               div r3.y, r6.y, r2.y
+   522:               sample r8.xyzw, r3.xyxx, t0.xyzw, s1
+   523:               mad r1.xyzw, r8.xyzw, r5.yyyy, r1.xyzw
+   524:             endif
+   525:             if_nz r7.y
+   526:               div r3.x, r4.w, r2.x
+   527:               div r3.y, r6.z, r2.y
+   528:               sample r8.xyzw, r3.xyxx, t0.xyzw, s1
+   529:               mad r1.xyzw, r8.xyzw, r5.zzzz, r1.xyzw
+   530:             endif
+   531:             if_nz r9.x
+   532:               div r10.x, r4.w, r2.x
+   533:               sample r8.xyzw, r10.xyxx, t0.xyzw, s1
+   534:               mad r1.xyzw, r8.xyzw, r3.zzzz, r1.xyzw
+   535:             endif
+   536:             if_nz r7.y
+   537:               div r3.x, r4.w, r2.x
+   538:               div r3.y, r6.w, r2.y
+   539:               sample r3.xyzw, r3.xyxx, t0.xyzw, s1
+   540:               mad r1.xyzw, r3.xyzw, r5.zzzz, r1.xyzw
+   541:             endif
+   542:             if_nz r7.x
+   543:               div r2.xy, r4.wxww, r2.xyxx
+   544:               sample r2.xyzw, r2.xyxx, t0.xyzw, s1
+   545:               mad r1.xyzw, r2.xyzw, r5.yyyy, r1.xyzw
+   546:             endif
+   547:           endif
+   548:         endif
+   549:         mul r0.xyzw, r1.xyzw, v1.xyzw
+   550:       endif
+   551:     endif
+   552:   endif
+   553:   max r1.x, r0.z, r0.y
+   554:   max r1.x, r0.x, r1.x
+   555:   lt r1.y, 1.000000f, r1.x
+   556:   div r1.xzw, r0.xxyz, r1.xxxx
+   557:   movc r0.xyz, r1.yyyy, r1.xzwx, r0.xyzx
+   558: else
+   559:   eq r1.x, v2.w, 2.000000f
+   560:   if_nz r1.x
+   561:     sample r1.xyzw, v3.xyxx, t0.xyzw, s1
+   562:     lt r2.x, r1.w, 0.800000f
+   563:     add r2.y, r1.x, 0.200000f
+   564:     mul r3.xyz, r2.yyyy, v2.xyzx
+   565:     mov r3.w, 1.000000f
+   566:     movc r1.xyzw, r2.xxxx, r3.xyzw, r1.xyzw
+   567:     mul r0.xyzw, r1.xyzw, v1.xyzw
+   568:   else
+   569:     eq r1.x, v1.w, 0.000000f
+   570:     if_nz r1.x
+   571:       discard_nz -1
+   572:       mov r0.xyzw, (0, 0, 0, 0)
+   573:     else
+   574:       if_nz cb0[1].x
+   575:         mov r0.xyzw, v1.xyzw
+   576:       else
+   577:         sample r1.xyzw, v3.xyxx, t0.xyzw, s1
+   578:         mul r0.xyzw, r1.xyzw, v1.xyzw
+   579:       endif
+   580:     endif
+   581:   endif
+   582: endif
+   583: eq r1.x, r0.w, 0.000000f
+   584: discard_nz r1.x
+   585: mov o0.xyzw, r0.xyzw
+   586: ret

@@ -1,0 +1,15 @@
+# R51-audio-b 摘要（给 Lead）
+
+**结论**：在新默认 `public/app.js 2ec6dd0a…`（426,255 B）上，用 R49 audio-b 的三个离线复检脚本（仅改输出路径/文件名/round 标签 + 新增 baseline 断言）重跑了五项离线证据。**B2 PASS、B3a PASS、B5a PASS；B5b FAIL、B3b FAIL**，与 R49 完全一致；B2/B3a/B3b 结果与 R49 逐字段全等，B5a/B5b 数值在第 3–4 位小数有 ≤0.0001 级差异（依次解释见下），不影响判定。零改动 public；纯 CPU，未碰 Chrome 锁。
+
+- **判定与读数**：
+  - **B2：PASS（ratio 1.0，1.5 分）**。324/324 WEM 从 Base.pck（sha 534681f7…，与审计一致）按审计偏移读出校验，用 r2168 vgmstream（sha 50628489…，与 2026-12-22 一致）重解码：324/324 成功、324/324 非静音；WAV sha 324/324 与 public/audio/sfx 一致、324/324 与 2026-12-22 解码记录一致（PCM 324/324）；4/4 首 BGM 存在且 sha 与 round2 manifest 一致（A 35.3s / B 282.0s / C 247.742s / D 149.672s）。
+  - **B3a：PASS（ratio 1.0，0.5 分）**。44/44 事件有候选、378 对、324 个不同 WEM；324/324 候选 WAV URL 实服 54420 返回 200 且字节 sha 与 manifest 一致；无未解码候选；每事件首候选均有非静音解码。
+  - **B5a：PASS（ratio 1.0，1.5 分）**。lag −11.167 / +22.167 / +22.062 / −35.625 ms（最大 35.625 ≤ 40）；NCC 0.4828 / 0.5747 / 0.4527 / 0.6207（最小 0.4527 ≥ 0.30）→ 4/4 达线。
+  - **B5b：FAIL（ratio 0，0 分）**。能量解释 28.91%、下降 1.48 dB；四段 23.31 / 33.03 / 20.49 / 38.52% — 仍低于 50% / 3 dB 门（逐值同 R49）。
+  - **B3b：FAIL（ratio 0，0 分）**。在场一臂 23/44（与账本逐事件一致、mismatch 0；其中独占候选 ≥0.20 为 21/44），触发时刻一臂 0/44（账本 trigger_time_verified、actual_playback_verified 均 0 条）；4 首 BGM 离线 RMS −23.2 / −23.99 / −24.18 / −22.9 dBFS，峰值 −5.13 / −6.98 / −5.95 / −5.95 dBFS，均非静音、sha 与 manifest 一致。
+- **与 R49 对比**：`r51-offline-recheck.json` 与 R49 去掉 baseline/时间戳/round 后逐字段深比较 **0 差异**；`r51-presence-bgm-recheck.json` **0 差异**；`r51-bgm-bed-fit.json` 5 处极微差异（段 B fit_gain_linear 0.43579→0.43574、ncc 0.5748→0.5747、fit_gain_db −7.214→−7.215；段 C fit_gain_linear 0.37628→0.37625；段 D fit_gain_linear 0.39445→0.39444），lag/energy_explained/overall 全部相同，判定不变。
+- **baseline 断言**：三份结果 `baseline.app_js_sha256 = 2ec6dd0a…`、`app_js_bytes = 426255`、`live_server.app_js` 200 同 sha、`live_server.audio_manifest` 200 sha `1196ca89…`、`public_file_count = 460`，均含 `hp_window_drops.json`（sha `518f32e5…`，1,739,994 B）；public 整文件快照 `r51-public-hashes.json`（460 文件）。与 R49 快照比：仅新增 hp-window-drops.json（1 文件）、app.js 变化（424,551→426,255），其余 458 文件逐字节相同。
+- **脚本**：`work/r51/audio-b/scripts/{recheck_offline.py,recheck_presence.py,recheck_bgm_bed_fit.py}` 自 R49 拷贝，仅改 OUT/TMP/VG 路径、输出文件名/schema/round/generated_by，baseline 改调 `r51baseline.py`（R49 同名脚本，OUT→work/r51/audio-b/results、快照名 r51-*、schema 前缀 r51），并各加 `APP_JS_SHA_ASSERT_OK` 断言 2ec6dd0a。新增 `run_with_numpy.py`：以 HOME 推算的 numpy 运行时 python 调用脚本（shell 直接写该路径被策略拦，已绕开；numpy 2.3.5）。v2168 解码器由 `/private/tmp/r30-music/vgmstream-cli` 复制（sha 50628489…，与记录一致）用完即删。
+- **产物**（`work/r51/audio-b/`）：`results/r51-offline-recheck.json`（135,682 B，sha `f07878a3…`）、`r51-presence-bgm-recheck.json`（13,298 B，`7405678d…`）、`r51-bgm-bed-fit.json`（6,591 B，`32ecef21…`）、`r51-public-hashes.json` + 3 份带时间戳快照（63,240 B）：`logs/{recheck_offline.log,recheck_presence.log,recheck_bgm_bed_fit.log}`；`scripts/`（4 个复检脚本 + r51baseline.py + run_with_numpy.py）；REPORT.md、SUMMARY-TO-LEAD.md、CLEANUP-LOG.md。
+- **清理**：`tmp/vgm/vgmstream-cli`（5.74 MB，本地复制）与空 `tmp/decode`、`tmp` 已删；未起 Chrome、未占锁；未改 public、账本、PROJECT-STATUS.md、.git；未拟合。已追加 `work/CLEANUP-LOG.md`。

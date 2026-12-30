@@ -1,0 +1,16 @@
+0x103208c80: sub      w8, w1, #1
+0x103208c84: cmp      w8, #6
+0x103208c88: b.hi     #0x103208ca8
+0x103208c8c: adrp     x9, #0x104644000
+0x103208c90: add      x9, x9, #0x8bc
+0x103208c94: ldr      w1, [x9, w8, uxtw #2]
+0x103208c98: mov      w0, #0xe31a
+0x103208c9c: movk     w0, #0x476f, lsl #16
+0x103208ca0: mov      w2, #1
+0x103208ca4: b        #0x10115c830
+0x103208ca8: mov      w1, #0x188c
+0x103208cac: movk     w1, #0x6377, lsl #16
+0x103208cb0: mov      w0, #0xe31a
+0x103208cb4: movk     w0, #0x476f, lsl #16
+0x103208cb8: mov      w2, #1
+0x103208cbc: b        #0x10115c830

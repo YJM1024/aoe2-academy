@@ -1,0 +1,112 @@
+{
+  "generatedAt": "2026-12-28T20:52:42.904Z",
+  "pass": 21,
+  "total": 21,
+  "results": [
+    {
+      "name": "server: default (no hpraw) row has no hpRaw key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "server: withRawHp undefined and false give identical rows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "server: legacy row.hp stays round(hpDisplay*10)/10",
+      "ok": true,
+      "detail": "12.5"
+    },
+    {
+      "name": "server: hpraw=1 adds hpRaw equal to the raw f32",
+      "ok": true,
+      "detail": "19.749999955296516"
+    },
+    {
+      "name": "server: hpraw=1 keeps row.hp unchanged",
+      "ok": true,
+      "detail": "19.7"
+    },
+    {
+      "name": "server: hpraw=1 row is default row plus hpRaw only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "server: hpraw=1 with hpDisplay null adds no hpRaw",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "app: flag off uses rounded r.hp for the ratio",
+      "ok": true,
+      "detail": "{\"hp\":12.5,\"ratio\":0.2777777777777778}"
+    },
+    {
+      "name": "app: flag on uses trunc(hpRaw) for the ratio",
+      "ok": true,
+      "detail": "{\"hp\":12,\"ratio\":0.26666666666666666}"
+    },
+    {
+      "name": "app: flag off spec has no hpRaw field leak",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "app: flag off on 13.75 uses rounded 13.8",
+      "ok": true,
+      "detail": "13.8"
+    },
+    {
+      "name": "app: flag on on 13.75 uses trunc 13",
+      "ok": true,
+      "detail": "{\"hp\":13,\"ratio\":0.28888888888888886}"
+    },
+    {
+      "name": "app: raw 0.97 draws under the old rounded gate but not under ?hpraw=1",
+      "ok": true,
+      "detail": "{\"off\":true,\"on\":false}"
+    },
+    {
+      "name": "app: 3929 rounded fill pixels = 8 (R50 cur_round)",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "name": "app: 3929 raw fill pixels = 7 (R50 ref_run)",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "name": "app: 3940 rounded fill pixels = 9 (R50 cur_round)",
+      "ok": true,
+      "detail": "9"
+    },
+    {
+      "name": "app: 3940 raw fill pixels = 8 (R50 ref_run)",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "name": "rows: frame 2338 id 3929 present with hpDisplay",
+      "ok": true,
+      "detail": "12.5"
+    },
+    {
+      "name": "rows: frame 2338 id 3929 fill 8 -> 7",
+      "ok": true,
+      "detail": "{\"off\":8,\"on\":7,\"raw\":12.5,\"rounded\":12.5}"
+    },
+    {
+      "name": "rows: frame 2375 id 3940 present with hpDisplay",
+      "ok": true,
+      "detail": "13.75"
+    },
+    {
+      "name": "rows: frame 2375 id 3940 fill 9 -> 8",
+      "ok": true,
+      "detail": "{\"off\":9,\"on\":8,\"raw\":13.75,\"rounded\":13.8}"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+0x102b032fc: stp      x22, x21, [sp, #-0x30]!
+0x102b03300: stp      x20, x19, [sp, #0x10]
+0x102b03304: stp      x29, x30, [sp, #0x20]
+0x102b03308: add      x29, sp, #0x20
+0x102b0330c: mov      x19, x0
+0x102b03310: bl       #0x101158e8c
+0x102b03314: cbz      w0, #0x102b033f4
+0x102b03318: adrp     x21, #0x105708000
+0x102b0331c: add      x21, x21, #0x7a8
+0x102b03320: ldrb     w8, [x21, #2]
+0x102b03324: adrp     x20, #0x105708000
+0x102b03328: add      x20, x20, #0x788
+0x102b0332c: cbz      w8, #0x102b0334c
+0x102b03330: ldr      x0, [x20]
+0x102b03334: adrp     x2, #0x10418b000
+0x102b03338: add      x2, x2, #0xe00   ; -> 0x10418be00 "Loading sound banks..."
+0x102b0333c: mov      w1, #2
+0x102b03340: mov      w3, #0
+0x102b03344: mov      x4, #0
+0x102b03348: bl       #0x102f8de48
+0x102b0334c: adrp     x1, #0x10569c000
+0x102b03350: add      x1, x1, #0xd40
+0x102b03354: mov      w2, #0
+0x102b03358: bl       #0x102b03404
+0x102b0335c: ldrb     w8, [x21, #2]
+0x102b03360: cbz      w8, #0x102b03380
+0x102b03364: ldr      x0, [x20]
+0x102b03368: adrp     x2, #0x10418b000
+0x102b0336c: add      x2, x2, #0xe17   ; -> 0x10418be17 "Sound banks loaded"
+0x102b03370: mov      w1, #2
+0x102b03374: mov      w3, #0
+0x102b03378: mov      x4, #0
+0x102b0337c: bl       #0x102f8de48
+0x102b03380: bl       #0x1028c5978
+0x102b03384: cbz      w0, #0x102b033a0
+0x102b03388: bl       #0x1028c5708
+0x102b0338c: ldr      w1, [x0, #8]
+0x102b03390: mov      x0, x19
+0x102b03394: mov      w2, #0
+0x102b03398: bl       #0x102b03640
+0x102b0339c: tbz      w0, #0, #0x102b033c0
+0x102b033a0: ldrb     w8, [x21, #2]
+0x102b033a4: mov      w0, #1
+0x102b033a8: cmp      w8, #2
+0x102b033ac: b.lo     #0x102b033f4
+0x102b033b0: mov      w19, #1
+0x102b033b4: adrp     x2, #0x10418b000
+0x102b033b8: add      x2, x2, #0xe48   ; -> 0x10418be48 "Audio language set"
+0x102b033bc: b        #0x102b033dc
+0x102b033c0: mov      w0, #0
+0x102b033c4: ldrb     w8, [x21, #2]
+0x102b033c8: cmp      w8, #2
+0x102b033cc: b.lo     #0x102b033f4
+0x102b033d0: mov      x19, x0
+0x102b033d4: adrp     x2, #0x10418b000
+0x102b033d8: add      x2, x2, #0xe2a   ; -> 0x10418be2a "Failed to set audio language "
+0x102b033dc: ldr      x0, [x20]
+0x102b033e0: mov      w1, #2
+0x102b033e4: mov      w3, #0
+0x102b033e8: mov      x4, #0
+0x102b033ec: bl       #0x102f8de48
+0x102b033f0: mov      x0, x19
+0x102b033f4: ldp      x29, x30, [sp, #0x20]
+0x102b033f8: ldp      x20, x19, [sp, #0x10]
+0x102b033fc: ldp      x22, x21, [sp], #0x30
+0x102b03400: ret      

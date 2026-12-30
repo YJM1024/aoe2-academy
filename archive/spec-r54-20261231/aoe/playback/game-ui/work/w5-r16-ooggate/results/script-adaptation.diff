@@ -1,0 +1,52 @@
+### smoke diff
+--- w5-r14-hudnext/scripts/w5_smoke.mjs	2026-12-22 14:57:34
++++ w5-r16-ooggate/scripts/w5_smoke.mjs	2026-12-22 18:15:28
+@@ -8,7 +8,7 @@
+ import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url';
+ const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+ const OUTDIR = path.resolve(SCRIPT_DIR, '..');
+-const GUI = '/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui';
++const GUI = '/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16-ooggate/isolated/playback/game-ui';
+ const CHROME = process.env.SMOKE_CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+ const RUN = new Date().toISOString().replace(/[:.]/g, '-');
+ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+@@ -53,7 +53,7 @@
+   // served app.js bytes must equal disk
+   const served = await (await fetch(origin + '/app.js')).arrayBuffer(); const servedBuf = Buffer.from(served);
+   report.hashes['served:/app.js'] = { sha256: crypto.createHash('sha256').update(servedBuf).digest('hex'), bytes: servedBuf.length };
+-  check('own server serves app.js identical to disk (c6b32502…)', report.hashes['served:/app.js'].sha256 === hashes['public/app.js'].sha256, report.hashes['served:/app.js'].sha256);
++  check('own server serves app.js identical to disk (oogfix candidate 6519863f…)', report.hashes['served:/app.js'].sha256 === hashes['public/app.js'].sha256, report.hashes['served:/app.js'].sha256);
+   const servedIdx = Buffer.from(await (await fetch(origin + '/')).arrayBuffer());
+   report.hashes['served:/index.html'] = { sha256: crypto.createHash('sha256').update(servedIdx).digest('hex'), bytes: servedIdx.length };
+ 
+### run29 diff
+--- w5-r14-hudnext/scripts/run29_mac.mjs	2026-12-22 14:56:34
++++ w5-r16-ooggate/scripts/run29_mac.mjs	2026-12-22 18:15:28
+@@ -5,7 +5,7 @@
+ // and stats tabs 2-5 (military/economy/technology/society) data + screenshots + tab 6 empty state.
+ // Report -> work/run29-hud-verify.json; shots -> work/run29-shots/.
+ import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { spawn, execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
+-const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url)), GUI = '/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui', OUTDIR = path.resolve(SCRIPT_DIR, '..'), WORK = path.join(OUTDIR, 'tmp', 'run29'); fs.mkdirSync(WORK, { recursive: true });
++const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url)), GUI = '/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r16-ooggate/isolated/playback/game-ui', OUTDIR = path.resolve(SCRIPT_DIR, '..'), WORK = path.join(OUTDIR, 'tmp', 'run29'); fs.mkdirSync(WORK, { recursive: true });
+ const SHOTS = path.join(OUTDIR, 'shots', 'run29'); fs.mkdirSync(SHOTS, { recursive: true });
+ const RUN = new Date().toISOString().replace(/[:.]/g, '-'); const CHROME = process.env.SMOKE_CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+ const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const TMP = path.join(WORK, 'tmp'); fs.mkdirSync(TMP, { recursive: true });
+### score diff
+--- w1-r15-world-probe/scripts/score.py	2026-12-22 17:44:16
++++ w5-r16-ooggate/scripts/score_oogfix.py	2026-12-22 18:15:28
+@@ -1,7 +1,7 @@
+ import json, sys, numpy as np
+ from pathlib import Path
+ from PIL import Image
+-W=Path(__file__).resolve().parents[1]; ROOT=W.parents[3]
++W=Path(__file__).resolve().parents[1]; ROOT=Path('/Users/yangjunmin/dsh-workspaces/aoe')
+ sys.path.insert(0,str(ROOT/'verification/pixel-baseline')); import measure_ssim as ms
+ CAM=json.load(open(ROOT/'playback/engine-spec/camera/reference-cameras.json'))['references'][:18]
+ ROI=(340,100,1530,940); x0,y0,x1,y1=ROI
+@@ -18,4 +18,4 @@
+         rows.append((i,w,f))
+     print('world mean %.6f full mean %.6f'%(np.mean([r[1] for r in rows]),np.mean([r[2] for r in rows])))
+     for i,w,f in rows: print(f'{i:02d} world {w:.6f} full {f:.6f}')
+-    json.dump(rows,open(W/'analysis'/'baseline_score.json','w'))
++    json.dump(rows,open(W/'results'/'score-'+sys.argv[3]+'.json','w'))
+### final_live/cdplib/cal_score/bench/specs/live_capture identical (cp -p)

@@ -1,0 +1,20 @@
+import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process';
+const e = (m) => process.stderr.write(new Date().toISOString().slice(11,23) + ' ' + m + '\n');
+const TMP = path.resolve('scripts/tmp-ws'); fs.mkdirSync(TMP, {recursive:true});
+const prof = path.join(TMP, 'p-' + Date.now()); fs.mkdirSync(prof, {recursive:true});
+const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new','--disable-gpu','--no-first-run','--disable-extensions','--remote-debugging-port=0','--user-data-dir='+prof,'about:blank'], {stdio:['ignore','ignore','pipe']});
+chrome.stderr.on('data', d => e('chrome: ' + d.toString().slice(0,200)));
+let errs = 0; chrome.on('exit', (c) => e('chrome exit ' + c)); chrome.on('error', (x)=>e('chrome err '+x));
+const sleep = (ms) => new Promise(r=>setTimeout(r,ms));
+for (let i=0;i<80;i++){ if (fs.existsSync(path.join(prof,'DevToolsActivePort'))) break; await sleep(200); }
+const txt = fs.readFileSync(path.join(prof,'DevToolsActivePort'),'utf8').trim().split(/\r?\n/);
+e('port ' + txt[0] + ' path ' + txt[1]);
+const ws = new WebSocket('ws://127.0.0.1:' + txt[0] + txt[1]);
+ws.addEventListener('open', () => e('OPEN'));
+ws.addEventListener('error', (ev) => e('ERR ' + (ev.message||ev.error||JSON.stringify(Object.keys(ev)))));
+ws.addEventListener('close', (ev) => e('CLOSE ' + ev.code));
+ws.addEventListener('message', (ev) => e('MSG ' + String(ev.data).slice(0,200)));
+await sleep(5000);
+e('done');
+chrome.kill('SIGKILL');
+process.exit(0);

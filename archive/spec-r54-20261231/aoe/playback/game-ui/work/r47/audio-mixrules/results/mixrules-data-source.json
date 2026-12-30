@@ -1,0 +1,1640 @@
+{
+ "schema": "r47-mixrules-data/1",
+ "source": "banks/x_50c63a23/banks.xml (init bank 0x50c63a23)",
+ "interp": {
+  "0": "Log3",
+  "1": "Sine",
+  "2": "Log1",
+  "3": "InvSCurve",
+  "4": "Linear",
+  "5": "SCurve",
+  "6": "Exp1",
+  "7": "SineRecip",
+  "8": "Exp3",
+  "9": "Constant"
+ },
+ "buses": {
+  "3803692087": {
+   "parent": "0",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": null,
+   "volumeDb": null,
+   "curves": [
+    {
+     "rtpc": "3282942556",
+     "param": "53",
+     "scaling": "0",
+     "accum": "1",
+     "points": [
+      [
+       1.0,
+       1.0,
+       "Linear"
+      ],
+      [
+       500.0,
+       500.0,
+       "Linear"
+      ]
+     ]
+    },
+    {
+     "rtpc": "2115185289",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       0.0,
+       -1.0,
+       "Linear"
+      ],
+      [
+       100.0,
+       0.0,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [],
+   "ducks": []
+  },
+  "30729851": {
+   "parent": "3803692087",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": null,
+   "volumeDb": null,
+   "curves": [],
+   "fx": [
+    {
+     "fxID": "8454147",
+     "share": null,
+     "meterGameParam": "2575552183",
+     "ballistic": {
+      "uGameParamID": "2575552183",
+      "fAttack": "0.25",
+      "fHold": "0.5",
+      "fRelease": "0.25",
+      "fMin": "-96.0",
+      "fMax": "0.0"
+     }
+    }
+   ],
+   "ducks": []
+  },
+  "1223178058": {
+   "parent": "30729851",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": null,
+   "volumeDb": null,
+   "curves": [
+    {
+     "rtpc": "1564184899",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       0.0,
+       -1.0,
+       "Linear"
+      ],
+      [
+       100.0,
+       0.0,
+       "Linear"
+      ]
+     ]
+    },
+    {
+     "rtpc": "3703330106",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.2920542061328888,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [],
+   "ducks": []
+  },
+  "3356399930": {
+   "parent": "30729851",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": null,
+   "volumeDb": null,
+   "curves": [
+    {
+     "rtpc": "3703330106",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.2920542061328888,
+       "Linear"
+      ]
+     ]
+    },
+    {
+     "rtpc": "1006694123",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       0.0,
+       -1.0,
+       "Linear"
+      ],
+      [
+       100.0,
+       0.0,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "fxID": "6881283",
+     "share": null,
+     "meterGameParam": null,
+     "ballistic": {}
+    }
+   ],
+   "ducks": []
+  },
+  "3569007248": {
+   "parent": "30729851",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": -5.0,
+   "volumeDb": null,
+   "curves": [
+    {
+     "rtpc": "2295491857",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       0.0,
+       -1.0,
+       "Linear"
+      ],
+      [
+       100.0,
+       0.0,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "fxID": "7077891",
+     "share": null,
+     "meterGameParam": null,
+     "ballistic": {}
+    },
+    {
+     "fxID": "8454147",
+     "share": null,
+     "meterGameParam": "3703330106",
+     "ballistic": {
+      "uGameParamID": "3703330106",
+      "fAttack": "0.25",
+      "fHold": "0.25",
+      "fRelease": "0.25",
+      "fMin": "-48.0",
+      "fMax": "0.0"
+     }
+    }
+   ],
+   "ducks": []
+  },
+  "393239870": {
+   "parent": "3803692087",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": null,
+   "volumeDb": null,
+   "curves": [
+    {
+     "rtpc": "1564184899",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       0.0,
+       -1.0,
+       "Exp1"
+      ],
+      [
+       100.0,
+       0.0,
+       "Linear"
+      ]
+     ]
+    },
+    {
+     "rtpc": "1702039148",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.6018928289413452,
+       "Linear"
+      ]
+     ]
+    },
+    {
+     "rtpc": "1075166330",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.7488113641738892,
+       "Linear"
+      ]
+     ]
+    },
+    {
+     "rtpc": "4008182866",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.7488113641738892,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [],
+   "ducks": []
+  },
+  "85412153": {
+   "parent": "393239870",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": null,
+   "volumeDb": null,
+   "curves": [
+    {
+     "rtpc": "2575552183",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -96.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.9999841451644897,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [],
+   "ducks": []
+  },
+  "853923872": {
+   "parent": "393239870",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": null,
+   "volumeDb": null,
+   "curves": [],
+   "fx": [],
+   "ducks": []
+  },
+  "1194130268": {
+   "parent": "393239870",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": null,
+   "volumeDb": null,
+   "curves": [
+    {
+     "rtpc": "2575552183",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -96.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.9999841451644897,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [],
+   "ducks": []
+  },
+  "1375770078": {
+   "parent": "393239870",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": null,
+   "volumeDb": null,
+   "curves": [
+    {
+     "rtpc": "2575552183",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -96.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.9999841451644897,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [],
+   "ducks": []
+  },
+  "1995723288": {
+   "parent": "393239870",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": 3.0,
+   "volumeDb": null,
+   "curves": [
+    {
+     "rtpc": "2575552183",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -96.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.9999841451644897,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [],
+   "ducks": []
+  },
+  "3538723746": {
+   "parent": "393239870",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": null,
+   "volumeDb": null,
+   "curves": [
+    {
+     "rtpc": "2575552183",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -96.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.9999841451644897,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [],
+   "ducks": []
+  },
+  "930427193": {
+   "parent": "3803692087",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": null,
+   "volumeDb": 5.0,
+   "curves": [
+    {
+     "rtpc": "1170731527",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       0.0,
+       -1.0,
+       "Linear"
+      ],
+      [
+       100.0,
+       0.0,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [],
+   "ducks": [
+    {
+     "bus": "3991942870",
+     "duckVolume": -15.0,
+     "fadeOutMs": "500",
+     "fadeInMs": "500",
+     "fadeCurve": "3",
+     "targetProp": "0"
+    },
+    {
+     "bus": "393239870",
+     "duckVolume": -15.0,
+     "fadeOutMs": "500",
+     "fadeInMs": "500",
+     "fadeCurve": "3",
+     "targetProp": "0"
+    },
+    {
+     "bus": "1551306167",
+     "duckVolume": -15.0,
+     "fadeOutMs": "500",
+     "fadeInMs": "500",
+     "fadeCurve": "3",
+     "targetProp": "0"
+    },
+    {
+     "bus": "30729851",
+     "duckVolume": -15.0,
+     "fadeOutMs": "500",
+     "fadeInMs": "500",
+     "fadeCurve": "3",
+     "targetProp": "0"
+    }
+   ]
+  },
+  "1534528548": {
+   "parent": "3803692087",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": null,
+   "volumeDb": null,
+   "curves": [
+    {
+     "rtpc": "2295491857",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       0.0,
+       -1.0,
+       "Exp1"
+      ],
+      [
+       100.0,
+       0.0,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [],
+   "ducks": []
+  },
+  "2246154654": {
+   "parent": "1534528548",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": 6.0,
+   "volumeDb": null,
+   "curves": [
+    {
+     "rtpc": "2575552183",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -96.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.9999841451644897,
+       "Linear"
+      ]
+     ]
+    },
+    {
+     "rtpc": "1702039148",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.6018928289413452,
+       "Linear"
+      ]
+     ]
+    },
+    {
+     "rtpc": "1075166330",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.7488113641738892,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [],
+   "ducks": []
+  },
+  "2426741784": {
+   "parent": "1534528548",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": 6.0,
+   "volumeDb": null,
+   "curves": [
+    {
+     "rtpc": "1702039148",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.4988127648830414,
+       "Linear"
+      ]
+     ]
+    },
+    {
+     "rtpc": "2575552183",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -96.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.9999841451644897,
+       "Linear"
+      ]
+     ]
+    },
+    {
+     "rtpc": "1075166330",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.6018928289413452,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "fxID": "8454147",
+     "share": null,
+     "meterGameParam": "1895815726",
+     "ballistic": {
+      "uGameParamID": "1895815726",
+      "fAttack": "0.10000000149011612",
+      "fHold": "0.25",
+      "fRelease": "0.5",
+      "fMin": "-48.0",
+      "fMax": "0.0"
+     }
+    }
+   ],
+   "ducks": []
+  },
+  "3569408380": {
+   "parent": "1534528548",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": -3.0,
+   "volumeDb": null,
+   "curves": [
+    {
+     "rtpc": "2575552183",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -96.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.9999841451644897,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "fxID": "7077891",
+     "share": null,
+     "meterGameParam": null,
+     "ballistic": {}
+    },
+    {
+     "fxID": "8454147",
+     "share": null,
+     "meterGameParam": "1075166330",
+     "ballistic": {
+      "uGameParamID": "1075166330",
+      "fAttack": "0.25",
+      "fHold": "0.25",
+      "fRelease": "0.5",
+      "fMin": "-48.0",
+      "fMax": "0.0"
+     }
+    }
+   ],
+   "ducks": []
+  },
+  "4290726932": {
+   "parent": "1534528548",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": null,
+   "volumeDb": null,
+   "curves": [
+    {
+     "rtpc": "2575552183",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -96.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.9999841451644897,
+       "Linear"
+      ]
+     ]
+    },
+    {
+     "rtpc": "1075166330",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.7488113641738892,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "fxID": "8454147",
+     "share": null,
+     "meterGameParam": "1702039148",
+     "ballistic": {
+      "uGameParamID": "1702039148",
+      "fAttack": "0.10000000149011612",
+      "fHold": "0.25",
+      "fRelease": "0.5",
+      "fMin": "-48.0",
+      "fMax": "0.0"
+     }
+    }
+   ],
+   "ducks": []
+  },
+  "1551306167": {
+   "parent": "3803692087",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": null,
+   "volumeDb": null,
+   "curves": [
+    {
+     "rtpc": "1564184899",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       0.0,
+       -0.9990000128746033,
+       "Exp1"
+      ],
+      [
+       100.0,
+       0.0,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [],
+   "ducks": []
+  },
+  "756999812": {
+   "parent": "1551306167",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": 3.0,
+   "volumeDb": null,
+   "curves": [
+    {
+     "rtpc": "1075166330",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.7488113641738892,
+       "Linear"
+      ]
+     ]
+    },
+    {
+     "rtpc": "1702039148",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.36904266476631165,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "fxID": "8454147",
+     "share": null,
+     "meterGameParam": "4008182866",
+     "ballistic": {
+      "uGameParamID": "4008182866",
+      "fAttack": "0.25",
+      "fHold": "0.25",
+      "fRelease": "0.25",
+      "fMin": "-48.0",
+      "fMax": "0.0"
+     }
+    }
+   ],
+   "ducks": []
+  },
+  "938147212": {
+   "parent": "1551306167",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": null,
+   "volumeDb": null,
+   "curves": [
+    {
+     "rtpc": "1075166330",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.7488113641738892,
+       "Linear"
+      ]
+     ]
+    },
+    {
+     "rtpc": "1702039148",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.6018928289413452,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "fxID": "8454147",
+     "share": null,
+     "meterGameParam": "3731624733",
+     "ballistic": {
+      "uGameParamID": "3731624733",
+      "fAttack": "0.10000000149011612",
+      "fHold": "0.25",
+      "fRelease": "0.25",
+      "fMin": "-48.0",
+      "fMax": "0.0"
+     }
+    }
+   ],
+   "ducks": []
+  },
+  "2142855746": {
+   "parent": "1551306167",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": null,
+   "volumeDb": null,
+   "curves": [],
+   "fx": [
+    {
+     "fxID": "8454147",
+     "share": null,
+     "meterGameParam": "3453843113",
+     "ballistic": {
+      "uGameParamID": "3453843113",
+      "fAttack": "0.10000000149011612",
+      "fHold": "0.25",
+      "fRelease": "0.25",
+      "fMin": "-48.0",
+      "fMax": "0.0"
+     }
+    }
+   ],
+   "ducks": []
+  },
+  "2206709695": {
+   "parent": "1551306167",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": 3.0,
+   "volumeDb": null,
+   "curves": [
+    {
+     "rtpc": "1075166330",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.7488113641738892,
+       "Linear"
+      ]
+     ]
+    },
+    {
+     "rtpc": "1702039148",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.6018928289413452,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "fxID": "8454147",
+     "share": null,
+     "meterGameParam": "4008182866",
+     "ballistic": {
+      "uGameParamID": "4008182866",
+      "fAttack": "0.25",
+      "fHold": "0.25",
+      "fRelease": "0.25",
+      "fMin": "-48.0",
+      "fMax": "0.0"
+     }
+    }
+   ],
+   "ducks": []
+  },
+  "3349501151": {
+   "parent": "1551306167",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": null,
+   "volumeDb": null,
+   "curves": [
+    {
+     "rtpc": "1075166330",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.7488113641738892,
+       "Linear"
+      ]
+     ]
+    },
+    {
+     "rtpc": "1702039148",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.36904266476631165,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "fxID": "8454147",
+     "share": null,
+     "meterGameParam": "4008182866",
+     "ballistic": {
+      "uGameParamID": "4008182866",
+      "fAttack": "0.25",
+      "fHold": "0.25",
+      "fRelease": "0.25",
+      "fMin": "-48.0",
+      "fMax": "0.0"
+     }
+    }
+   ],
+   "ducks": []
+  },
+  "3821354766": {
+   "parent": "1551306167",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": null,
+   "volumeDb": null,
+   "curves": [
+    {
+     "rtpc": "1702039148",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.6018928289413452,
+       "Linear"
+      ]
+     ]
+    },
+    {
+     "rtpc": "1075166330",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.7488113641738892,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "fxID": "8454147",
+     "share": null,
+     "meterGameParam": "4008182866",
+     "ballistic": {
+      "uGameParamID": "4008182866",
+      "fAttack": "0.25",
+      "fHold": "0.25",
+      "fRelease": "0.25",
+      "fMin": "-48.0",
+      "fMax": "0.0"
+     }
+    }
+   ],
+   "ducks": []
+  },
+  "3991942870": {
+   "parent": "3803692087",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": null,
+   "volumeDb": null,
+   "curves": [
+    {
+     "rtpc": "3453843113",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Linear"
+      ],
+      [
+       -37.5,
+       -0.005773121491074562,
+       "Log3"
+      ],
+      [
+       -25.0,
+       -1.0,
+       "Constant"
+      ],
+      [
+       0.0,
+       -1.0,
+       "Linear"
+      ]
+     ]
+    },
+    {
+     "rtpc": "1006694123",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       0.0,
+       -1.0,
+       "Exp1"
+      ],
+      [
+       100.0,
+       0.0,
+       "Linear"
+      ]
+     ]
+    },
+    {
+     "rtpc": "1075166330",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.7488113641738892,
+       "Linear"
+      ]
+     ]
+    },
+    {
+     "rtpc": "3731624733",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Exp3"
+      ],
+      [
+       0.0,
+       -0.93690425157547,
+       "Linear"
+      ]
+     ]
+    },
+    {
+     "rtpc": "4008182866",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.2920542061328888,
+       "Linear"
+      ]
+     ]
+    },
+    {
+     "rtpc": "1702039148",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.6018928289413452,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [],
+   "ducks": []
+  },
+  "970569047": {
+   "parent": "3991942870",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": null,
+   "volumeDb": null,
+   "curves": [],
+   "fx": [],
+   "ducks": []
+  },
+  "2222654536": {
+   "parent": "3991942870",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": null,
+   "volumeDb": null,
+   "curves": [],
+   "fx": [],
+   "ducks": []
+  },
+  "1053990387": {
+   "parent": "2222654536",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": null,
+   "volumeDb": null,
+   "curves": [
+    {
+     "rtpc": "2575552183",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -96.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.9999841451644897,
+       "Linear"
+      ]
+     ]
+    },
+    {
+     "rtpc": "256615732",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.8221720457077026,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [],
+   "ducks": []
+  },
+  "2316204200": {
+   "parent": "2222654536",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": null,
+   "volumeDb": null,
+   "curves": [
+    {
+     "rtpc": "2575552183",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -96.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.9999841451644897,
+       "Linear"
+      ]
+     ]
+    },
+    {
+     "rtpc": "256615732",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -48.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.8221720457077026,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [],
+   "ducks": []
+  },
+  "2940432316": {
+   "parent": "2222654536",
+   "recoveryTimeMs": 1000,
+   "busVolumeDb": null,
+   "volumeDb": null,
+   "curves": [
+    {
+     "rtpc": "2575552183",
+     "param": "4",
+     "scaling": "2",
+     "accum": "2",
+     "points": [
+      [
+       -96.0,
+       0.0,
+       "Log3"
+      ],
+      [
+       0.0,
+       -0.9999841451644897,
+       "Linear"
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "fxID": "8454147",
+     "share": null,
+     "meterGameParam": "256615732",
+     "ballistic": {
+      "uGameParamID": "256615732",
+      "fAttack": "0.10000000149011612",
+      "fHold": "0.25",
+      "fRelease": "0.25",
+      "fMin": "-48.0",
+      "fMax": "0.0"
+     }
+    }
+   ],
+   "ducks": []
+  }
+ },
+ "fxShareSets": {
+  "48620415": {
+   "fxID": "7733251",
+   "meterGameParam": null,
+   "ballistic": {}
+  },
+  "203100604": {
+   "fxID": "8454147",
+   "meterGameParam": "3731624733",
+   "ballistic": {
+    "uGameParamID": "3731624733",
+    "fAttack": "0.10000000149011612",
+    "fHold": "0.25",
+    "fRelease": "0.25",
+    "fMin": "-48.0",
+    "fMax": "0.0"
+   }
+  },
+  "553160187": {
+   "fxID": "8454147",
+   "meterGameParam": "4008182866",
+   "ballistic": {
+    "uGameParamID": "4008182866",
+    "fAttack": "0.25",
+    "fHold": "0.25",
+    "fRelease": "0.25",
+    "fMin": "-48.0",
+    "fMax": "0.0"
+   }
+  },
+  "721991581": {
+   "fxID": "8454147",
+   "meterGameParam": "256615732",
+   "ballistic": {
+    "uGameParamID": "256615732",
+    "fAttack": "0.10000000149011612",
+    "fHold": "0.25",
+    "fRelease": "0.25",
+    "fMin": "-48.0",
+    "fMax": "0.0"
+   }
+  },
+  "1332396139": {
+   "fxID": "8454147",
+   "meterGameParam": "1895815726",
+   "ballistic": {
+    "uGameParamID": "1895815726",
+    "fAttack": "0.10000000149011612",
+    "fHold": "0.25",
+    "fRelease": "0.5",
+    "fMin": "-48.0",
+    "fMax": "0.0"
+   }
+  },
+  "1531465071": {
+   "fxID": "6881283",
+   "meterGameParam": null,
+   "ballistic": {}
+  },
+  "1562825682": {
+   "fxID": "8454147",
+   "meterGameParam": "2575552183",
+   "ballistic": {
+    "uGameParamID": "2575552183",
+    "fAttack": "0.25",
+    "fHold": "0.5",
+    "fRelease": "0.25",
+    "fMin": "-96.0",
+    "fMax": "0.0"
+   }
+  },
+  "1782908757": {
+   "fxID": "8454147",
+   "meterGameParam": "3453843113",
+   "ballistic": {
+    "uGameParamID": "3453843113",
+    "fAttack": "0.10000000149011612",
+    "fHold": "0.25",
+    "fRelease": "0.25",
+    "fMin": "-48.0",
+    "fMax": "0.0"
+   }
+  },
+  "2652646462": {
+   "fxID": "7077891",
+   "meterGameParam": null,
+   "ballistic": {}
+  },
+  "3552257263": {
+   "fxID": "8454147",
+   "meterGameParam": "1075166330",
+   "ballistic": {
+    "uGameParamID": "1075166330",
+    "fAttack": "0.25",
+    "fHold": "0.25",
+    "fRelease": "0.5",
+    "fMin": "-48.0",
+    "fMax": "0.0"
+   }
+  },
+  "3824137899": {
+   "fxID": "8454147",
+   "meterGameParam": "3703330106",
+   "ballistic": {
+    "uGameParamID": "3703330106",
+    "fAttack": "0.25",
+    "fHold": "0.25",
+    "fRelease": "0.25",
+    "fMin": "-48.0",
+    "fMax": "0.0"
+   }
+  },
+  "4270912791": {
+   "fxID": "8454147",
+   "meterGameParam": "1702039148",
+   "ballistic": {
+    "uGameParamID": "1702039148",
+    "fAttack": "0.10000000149011612",
+    "fHold": "0.25",
+    "fRelease": "0.5",
+    "fMin": "-48.0",
+    "fMax": "0.0"
+   }
+  }
+ },
+ "rtpcInit": {
+  "1006694123": 100.0,
+  "1075166330": -48.0,
+  "1170731527": 100.0,
+  "1564184899": 100.0,
+  "1702039148": -48.0,
+  "1895815726": -48.0,
+  "2115185289": 100.0,
+  "2295491857": 100.0,
+  "256615732": -48.0,
+  "2575552183": -96.0,
+  "3282942556": 50.0,
+  "3453843113": -48.0,
+  "3703330106": -48.0,
+  "3731624733": -48.0,
+  "4008182866": -48.0
+ },
+ "voiceBusByKey": {
+  "button_select": "938147212",
+  "button_ui": "938147212",
+  "button_dropdown": "938147212",
+  "button_gfx": "938147212",
+  "button_tab": "938147212",
+  "button_soft": "938147212",
+  "garrison": "3821354766",
+  "ungarrison": "3821354766",
+  "age_up": "3821354766",
+  "animal_found": "3821354766",
+  "artifact_found": "3821354766",
+  "player_eliminated": "3821354766",
+  "market_buy": "3821354766",
+  "market_sell": "3821354766",
+  "flare": "3821354766",
+  "objectives": "3821354766",
+  "tribute": "3821354766",
+  "wonder_started": "3349501151",
+  "wonder_completed": "3349501151",
+  "wonder_destroyed": "3349501151",
+  "townbell_stop": "3821354766",
+  "error": "3821354766",
+  "tech_researched": "3821354766",
+  "pop_capped": "3821354766",
+  "pop_warning": "3821354766",
+  "townbell_start": "3821354766",
+  "treasure_pickup": "3821354766",
+  "notification": "3349501151",
+  "capture_complete": "3349501151",
+  "capture_broken": "3349501151",
+  "chat": "3821354766",
+  "spies": "3821354766",
+  "under_attack": "3821354766",
+  "under_attack_town": "3821354766",
+  "farm_depleted": "3821354766",
+  "gatherpoint_set": "3821354766",
+  "got_converted": "3821354766",
+  "ui_open_gate": "3821354766",
+  "ui_close_gate": "3821354766",
+  "revolution": "3821354766",
+  "atheism": "3821354766",
+  "defeat": "3349501151",
+  "victory": "3349501151",
+  "opponent_found": "3349501151",
+  "reform": "3821354766",
+  "trumpet": "3821354766"
+ },
+ "voiceBusExcluded": {
+  "button_mouseover": [],
+  "civ_jingle": [],
+  "under_attack_conversion": [
+   "3821354766"
+  ],
+  "under_attack_animals": [
+   "3821354766"
+  ],
+  "random_laugh": [
+   "4290726932"
+  ],
+  "crusades": [],
+  "mercenaries": []
+ }
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "aoe-game-ui-run29-hud/1",
+  "generated_at": "2026-12-22T21:41:57.945Z",
+  "run": "2026-12-22T21-41-57-944Z",
+  "browser": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "preflight": {
+    "freeMB": 1952,
+    "minFreeGateMB": 1800
+  },
+  "checks": [],
+  "shots": [],
+  "consoleErrors": [
+    "TypeError: Cannot read properties of null (reading 'pid')\n    at launch (file:///Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r21-formal/scripts/run29_mac.mjs:33:53)\n    at file:///Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r21-formal/scripts/run29_mac.mjs:68:9\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+  ],
+  "cleanup": {
+    "serverExited": true,
+    "remainingRun29Chrome": 0,
+    "freeMBAfterCleanup": 2080
+  },
+  "upstream": {
+    "pid": 72676,
+    "port": 49562
+  },
+  "origin": "http://127.0.0.1:49563",
+  "transport": {
+    "mode": "loopback-gzip-static-proxy",
+    "staticHits": 0,
+    "staticGz": 0,
+    "staticRawBytes": 0,
+    "staticSentBytes": 0,
+    "apiForwarded": 0,
+    "apiGz": 0,
+    "apiRawBytes": 0,
+    "apiSentBytes": 0,
+    "staticMisses": [],
+    "apiErrors": []
+  },
+  "transportDeviation": "same as R21 smoke: gzip static loopback proxy, byte-identical files, API forwarded to ephemeral server.mjs; raw loopback measured ~100KB/s; wait budgets extended (fonts) because this host loads ~15x slower than R14; flags identical to R14 (headless=new, --disable-gpu).",
+  "headless": true,
+  "fatal": "TypeError: Cannot read properties of null (reading 'pid')\n    at launch (file:///Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r21-formal/scripts/run29_mac.mjs:33:53)\n    at file:///Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r21-formal/scripts/run29_mac.mjs:68:9\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+  "ok": false,
+  "finished_at": "2026-12-22T21:41:58.814Z"
+}

@@ -1,0 +1,104 @@
+{
+ "schema": "r49-audio-next2/meter-ballistic-1",
+ "disasm": {
+  "fn": "0x1010f71a0",
+  "callers": [
+   "0x1010f7a74",
+   "0x1010f8ce4",
+   "0x1010f8d08",
+   "0x1010f8d38",
+   "0x1010f8d74",
+   "0x1010f8da4"
+  ],
+  "params_struct": "x1: +8 fHold (seconds), +0xc fAttack (seconds), +0x10 fRelease (seconds)",
+  "state_struct": "x2: +0 fTimeAccum (seconds, fixed-point counter), +4 fSubStepTime, +8 fPolled, +0xc fCurrent, +0x10 fHoldHistory[8]",
+  "frame_time": "w0 = unsigned 32-bit frame time (ms), ucvtf -> float; divided by fTimeAccum(ucvtf u32) to get per-call time fraction"
+ },
+ "constants": {
+  "oneNinth": 0.1111111119389534
+ },
+ "shares": {
+  "203100604": {
+   "gameParam": 3731624733,
+   "attack": 0.10000000149011612,
+   "hold": 0.25,
+   "release": 0.25,
+   "min": -48.0,
+   "max": 0.0,
+   "infiniteHold": 0
+  },
+  "553160187": {
+   "gameParam": 4008182866,
+   "attack": 0.25,
+   "hold": 0.25,
+   "release": 0.25,
+   "min": -48.0,
+   "max": 0.0,
+   "infiniteHold": 0
+  },
+  "721991581": {
+   "gameParam": 256615732,
+   "attack": 0.10000000149011612,
+   "hold": 0.25,
+   "release": 0.25,
+   "min": -48.0,
+   "max": 0.0,
+   "infiniteHold": 0
+  },
+  "1332396139": {
+   "gameParam": 1895815726,
+   "attack": 0.10000000149011612,
+   "hold": 0.25,
+   "release": 0.5,
+   "min": -48.0,
+   "max": 0.0,
+   "infiniteHold": 0
+  },
+  "1562825682": {
+   "gameParam": 2575552183,
+   "attack": 0.25,
+   "hold": 0.5,
+   "release": 0.25,
+   "min": -96.0,
+   "max": 0.0,
+   "infiniteHold": 0
+  },
+  "1782908757": {
+   "gameParam": 3453843113,
+   "attack": 0.10000000149011612,
+   "hold": 0.25,
+   "release": 0.25,
+   "min": -48.0,
+   "max": 0.0,
+   "infiniteHold": 0
+  },
+  "3552257263": {
+   "gameParam": 1075166330,
+   "attack": 0.25,
+   "hold": 0.25,
+   "release": 0.5,
+   "min": -48.0,
+   "max": 0.0,
+   "infiniteHold": 0
+  },
+  "3824137899": {
+   "gameParam": 3703330106,
+   "attack": 0.25,
+   "hold": 0.25,
+   "release": 0.25,
+   "min": -48.0,
+   "max": 0.0,
+   "infiniteHold": 0
+  },
+  "4270912791": {
+   "gameParam": 1702039148,
+   "attack": 0.10000000149011612,
+   "hold": 0.25,
+   "release": 0.5,
+   "min": -48.0,
+   "max": 0.0,
+   "infiniteHold": 0
+  }
+ },
+ "callsites_note": "ExecuteA (0x1010f767c) polls: when channel count==1 or mode bit, takes max over channels then dB = 20*log10(rms)-? (see disasm 0x1010f79c8..0x1010f7a44); else per-channel. Feeds fCurrent; then clamps to [fMin,fMax]; writes global game param."
+}

@@ -1,0 +1,201 @@
+{
+ "schema": "r51-visual/verdict-ab/1",
+ "generated_at_utc": "2026-12-28T18:18:24.599800Z",
+ "default": {
+  "app_js_sha256": "2ec6dd0a45c6f46efce2738a34ef2a70442e316843b036cfb33942cfd224449d",
+  "app_js_bytes": 426255,
+  "css_sha256": "868f40f1c0d7f4b9e770a0aa8fe4a923e070c1b0158c9c5c3eeea0ac5b3074a3",
+  "index_sha256": "68584084ddc37b849bf687b752cf121672d6ed5a2c32d94fc95c3258e9dd245a",
+  "served_app_matches_disk": true
+ },
+ "capture": {
+  "ok": true,
+  "query": "?ab=1",
+  "records": 18,
+  "window": "{\"w\":1920,\"h\":1080,\"dpr\":1,\"q\":\"?ab=1\",\"r19\":{\"rt\":false,\"idle\":false},\"title\":\"离线回放 · AoE2 DE（游戏内界面原型 v1）\"}",
+  "network": {
+   "cand": {
+    "requests": 665,
+    "failureTotal": 0,
+    "httpErrors": 0,
+    "exceptions": 0,
+    "consoleErrors": 0
+   }
+  }
+ },
+ "leaves": {
+  "A1": {
+   "title": "世界静态整屏 SSIM ≥ 0.98（18 帧锚点）",
+   "state": "FAIL",
+   "measured": true,
+   "ratio": 0.0,
+   "ratio_rule": "通过样本 / 总样本 = 18 帧中 world ROI（R28 口径 340,100,1190,840）luma SSIM ≥ 0.98 的帧数 / 18",
+   "n_pass": 0,
+   "n_total": 18,
+   "world_ssim_mean": 0.6084662740759711,
+   "world_ssim_min": 0.4567548459461559,
+   "world_ssim_max": 0.6458460311088006,
+   "full_ssim_mean": 0.5638908108806291,
+   "full_ssim_min": 0.46594043506874794,
+   "full_ssim_max": 0.5955501877803202,
+   "frames_full_ge_0.98": 0,
+   "weight": 10
+  },
+  "A6": {
+   "title": "对局中 HUD 整屏 / 关键区保真（默认路径）",
+   "state": "FAIL",
+   "measured": true,
+   "ratio": 0.0,
+   "ratio_rule": "通过样本 / 总样本 = (18 帧中 HUD 整屏 ≥ 0.98 的帧数 + 每帧 ≥ 0.95 的官方关键 HUD 区域数) / 对应总样本",
+   "hud_union_luma_mean": 0.43050607247742867,
+   "hud_union_luma_min": 0.3787774009004844,
+   "hud_union_luma_max": 0.446771556889156,
+   "hud_union_rgb_mean": 0.4346675734786315,
+   "frames_hud_union_ge_0.98": 0,
+   "key_hud_official_regions_total": 162,
+   "key_hud_official_regions_ge_0.95": 0,
+   "key_hud_official_mean": 0.47087076912888765,
+   "key_hud_official_min": 0.15932448057594442,
+   "key_hud_official_max": 0.9010373022153474,
+   "key_hud_per_region": {
+    "resource_bar": {
+     "mean": 0.5985057999820159,
+     "min": 0.2957657911753779,
+     "max": 0.6717063487364964
+    },
+    "world_timer": {
+     "mean": 0.40631439647496265,
+     "min": 0.2728812955007413,
+     "max": 0.5196252082375963
+    },
+    "menu_buttons": {
+     "mean": 0.7490945771754968,
+     "min": 0.5582095996225311,
+     "max": 0.9010373022153474
+    },
+    "event_log": {
+     "mean": 0.5157823573804895,
+     "min": 0.3432339835393423,
+     "max": 0.5649425193052564
+    },
+    "chat": {
+     "mean": 0.23033658108203248,
+     "min": 0.2038511477740693,
+     "max": 0.2840287917308204
+    },
+    "score_panel": {
+     "mean": 0.3127156166641627,
+     "min": 0.2704069080091142,
+     "max": 0.332050850850979
+    },
+    "minimap": {
+     "mean": 0.20566143074174784,
+     "min": 0.15932448057594442,
+     "max": 0.2299961958693623
+    },
+    "replay_controls": {
+     "mean": 0.6206306887906355,
+     "min": 0.6021533062835812,
+     "max": 0.6352848493146194
+    },
+    "selection_panel": {
+     "mean": 0.5987954738684449,
+     "min": 0.533383267505598,
+     "max": 0.6302970987361061
+    }
+   },
+   "weight": 3
+  },
+  "A7": {
+   "title": "动态层保真（火焰 / 雾 / 粒子 / HP 条 / 范围条 / 选中轮廓）",
+   "state": "FAIL",
+   "measured": true,
+   "ratio": 0.0,
+   "ratio_rule": "通过样本 / 总样本 = 默认路径逐类（R27 口径）达到 ≥ 0.95 的类别数 / 5（不含 HUD 的 age_bar；火类为挂点非像素确认类，只记录不计正式均值）→ 0/5 = 0 → FAIL",
+   "classes": {
+    "age_bar_default_on": {
+     "n_frames": 4,
+     "mean": 0.608163,
+     "min": 0.584053,
+     "max": 0.632549,
+     "frames_ge_0.95": 0,
+     "source_meta": {
+      "roi": "(625,15,188,27) HUD age bar (W3-AGEBAR doc)",
+      "caveat": "already default ON, HUD group; outside A7 world dynamic group — shown for completeness"
+     }
+    },
+    "construction_dust": {
+     "n_frames": 17,
+     "mean": 0.5984158235294118,
+     "min": 0.499053,
+     "max": 0.663708,
+     "frames_ge_0.95": 0,
+     "source_meta": {
+      "roi": "bbox of on-screen data-attachment particle hits (fx,fy) +-96px, clipped to world",
+      "source": "work/w2-r19-particles/analysis/particle_attachments.json",
+      "caveat": "ROI is data-driven (particle attach anchors), NOT pixel-confirmed; fire_small_left hits include torches whose sprite is not visibly burning"
+     }
+    },
+    "fire": {
+     "n_frames": 9,
+     "mean": 0.6793648888888889,
+     "min": 0.618899,
+     "max": 0.730818,
+     "frames_ge_0.95": 0,
+     "source_meta": {
+      "roi": "bbox of on-screen data-attachment particle hits (fx,fy) +-96px, clipped to world",
+      "source": "work/w2-r19-particles/analysis/particle_attachments.json",
+      "caveat": "ROI is data-driven (particle attach anchors), NOT pixel-confirmed; fire_small_left hits include torches whose sprite is not visibly burning"
+     }
+    },
+    "hp_bar": {
+     "n_frames": 8,
+     "mean": 0.159876375,
+     "min": 0.079645,
+     "max": 0.250373,
+     "frames_ge_0.95": 0,
+     "source_meta": {
+      "roi": "each pixel-verified bar 32x7 + 6px surround (union per bar, average)",
+      "source": "work/w2-r25-hpbar/tmp/bar_verdicts.json PRES only",
+      "caveat": "bars present in ref only; default render has none -> this is the \"class missing\" baseline"
+     }
+    },
+    "outline": {
+     "n_frames": 12,
+     "mean": 0.5823399166666667,
+     "min": 0.388672,
+     "max": 0.757569,
+     "frames_ge_0.95": 0,
+     "source_meta": {
+      "roi": "bbox of ref EXACT OutlineColors px (spritecolors×0.878) within world; red/green/blue/orange1>=500px, orange8/warmwhite>=150px; padded 16px",
+      "source": "W2-R19-HIT-OUTLINE exact colors: red(224,4,0) green(8,158,10) blue(17,11,217) orange1(224,146,0) orange8(224,134,0) warmwhite(224,221,217)",
+      "caveat": "ref01-06 excluded (blue exact 17-198px only, small clusters, cannot be separated from clothing/roof trim); ref18 outline sparse (orange8 250 + warmwhite 182 px in world). cand default exact count 0 in every frame -> recall 0"
+     }
+    },
+    "smoke": {
+     "n_frames": 2,
+     "mean": 0.340727,
+     "min": 0.337882,
+     "max": 0.343572,
+     "frames_ge_0.95": 0,
+     "source_meta": {
+      "roi": "bbox of on-screen data-attachment particle hits (fx,fy) +-96px, clipped to world",
+      "source": "work/w2-r19-particles/analysis/particle_attachments.json",
+      "caveat": "ROI is data-driven (particle attach anchors), NOT pixel-confirmed; fire_small_left hits include torches whose sprite is not visibly burning"
+     }
+    }
+   },
+   "classes_ge_0.95": 0,
+   "pixel_confirmed_classes": [
+    "hp_bar",
+    "outline",
+    "construction_dust",
+    "smoke"
+   ],
+   "four_class_equal_mean": 0.4203397787990196,
+   "weight": 6,
+   "metric": "work/r51/visual/scripts/a7_metric_r45.py（work/r45/ab/scripts/a7_metric_r45.py 的路径替换版；口径未改）",
+   "note": "R49: 新默认 0710984e 18 帧 与 R45 逐类数值相同（差 0）；age_bar_default_on 属 HUD 不计 A7"
+  }
+ }
+}

@@ -1,0 +1,222 @@
+total 16
+leaf keys sample: ['id', 'name', 'kind', 'weight', 'weight_display', 'measured', 'threshold', 'threshold_origin', 'ratio', 'ratio_rule', 'score_raw', 'score', 'state', 'source', 'boundary', 'dimension', 'group', 'score_display']
+
+### audio sfx B1
+[id] "B1"
+[name] "实时 SFX 非静音（首探针 2.5 s / RMSE > −60 dBFS）"
+[kind] "实时门"
+[weight] 4
+[weight_display] "4"
+[measured] "v2.19 严格口径：未在 R42 新默认 494cd0d5（app.js 418,276B）上取得可计分证据（未测、或证据不满足计分门槛）；v2.18 旧默认读数只保存在 boundary 中作参考，不进入得分。"
+[threshold] "默认路径 AudioContext 真实输出：324/324 个候选非静音"
+[threshold_origin] "队内门"
+[ratio] 0.0
+[ratio_rule] "v2.19 严格口径：未在 R42 新默认 494cd0d5 上取得可计分证据 → NOT_RUN 计 0（v2.18 旧默认读数仅作参考，不计分）"
+[score_raw] 0.0
+[score] 0.0
+[state] "NOT_RUN"
+[source] ["engine-spec/W4-AUDIO-SPRINT-2026-12-22.md", "engine-spec/sound/evidence/w4-browser-audio-summary.json", "game-ui/work/r44/audio-rt/REPORT.md", "game-ui/work/r44/audio-rt/results/r44rt-runtime-v4.json"]
+[boundary] "【v2.20 终版默认 c377afee 复跑】work/r44/audio-rt/results/r44rt-runtime-v4.json（ok=true，18/18 检查）：无手势 AudioContext 时钟推进 1.2053 s；真实点击 #btn-prev 起播 map 配乐输出非静音（tap 27 分块全有信号，RMS −29.03 dBFS，elapsedS 2.325，loopEnd 117.2519 s）；真实点击 #btn-statview 派发 ?button_ui→Play_Button_UI 非静音；播放帧 0→36 并暂停正常；7 档音量实时增益=预测 dB（|差|<0.01）；六个事件帧（654/1119/1534/1930/6744/6879）18 条派发全 playing、24 次播放 24 个非静音 tap、四键全覆盖；默认路径不请求候选 WAV（844 响应中 /audio/sfx/ 0、/audio-web/ 0）。证据为 headless Chrome --disable-audio-output 空接收端电子信号（桌面锁屏，headed 不可得），非声卡输出、非听感；v3 的 324/324 候选全时长非静音与 4/4 预览配乐读数在上一默认 494cd0d5 上取得，仅作参考。 v2.20：终版默认 494cd0d5→c377afee 的实测显示默认路径只播 map 配乐、语音事件与界面音，并不逐个播放 324 个候选 WAV（v4 网络 844 响应中 /audio/sfx/ 0）；324/324 候选非静音是在独立第二个 AudioContext 中测得（v3，旧默认），口径不符 → NOT_RUN 0。  本机锁屏环境 AudioContext.currentTime 冻结在 5.333 ms（offline 也停在同一值）；这 1 个非静音样本不足以证明任何候选可实时听；不能宣称音效已复刻，不能证听感。 【v2.13 旧默认 e7daf94b 及更早读数，仅参考、不计分】旧状态 FAIL、旧比例 0.003086、旧得分 0.012346；旧实测：1/324（0.31%）；唯一一处是 0x0000baaa 的 5.333 ms quantum（1 次探针） 【v2.14 旧默认 d4f90dd4 读数，仅参考、不计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测：未在 R30 新默认 d4f90dd4（app.js 304,116B）上重测。按 AGENTS §9 与 R31 口径记 NOT_RUN、0 分；旧默认 e7daf94b 及更早的读数只保存在 boundary 中作参考，不进入得分。 【v2.15 旧默认 37ddf06e 读数，仅参考、不计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测：未在 R31 新默认 37ddf06e（app.js 338,756B）上重测。按 AGENTS §9 与 R32 口径记 NOT_RUN、0 分；上一默认 2b2a6b7d、R30 d4f90dd4 及更早的读数只保存在 boundary 中作参考，不进入得分。 【v2.16 旧默认 7738a650 读数，仅参考、不计分；v2.17 未在 R33 新默认 2a1092c7 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.16.json。 【v2.17 旧默认 2a1092c7 读数，仅参考、不计分；v2.18 未在 R40 新默认 dc5121da 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.17.json。 【v2.18 旧默认 dc5121da 读数，仅参考、不计分；v2.19 未在 R42 新默认 494cd0d5 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.18.json。"
+[dimension] "audio"
+[group] "sfx"
+[score_display] "0.01"
+
+### audio sfx B2
+[id] "B2"
+[name] "离线可解码度：WEM → PCM WAV（324 个）+ 4 事件 / 4 BGM 覆盖"
+[kind] "离线工程"
+[weight] 1.5
+[weight_display] "1.5"
+[measured] "v2.19 严格口径：未在 R42 新默认 494cd0d5（app.js 418,276B）上取得可计分证据（未测、或证据不满足计分门槛）；v2.18 旧默认读数只保存在 boundary 中作参考，不进入得分。"
+[threshold] "324/324 WEM 解码为 PCM（100% 覆盖）"
+[threshold_origin] "队内门（工程性）"
+[ratio] 0.0
+[ratio_rule] "v2.19 严格口径：未在 R42 新默认 494cd0d5 上取得可计分证据 → NOT_RUN 计 0（v2.18 旧默认读数仅作参考，不计分）"
+[score_raw] 0.0
+[score] 0.0
+[state] "NOT_RUN"
+[source] ["engine-spec/W4-AUDIO-SPRINT-2026-12-22.md", "engine-spec/sound/data/w4-44-events-ledger.json", "engine-spec/sound/evidence/w4-browser-audio-summary.json", "game-ui/work/r44/audio-rt/REPORT.md", "game-ui/work/r44/audio-rt/results/r44rt-runtime-v4.json"]
+[boundary] "【v2.20 终版默认 c377afee 复跑】work/r44/audio-rt/results/r44rt-runtime-v4.json（ok=true，18/18 检查）：无手势 AudioContext 时钟推进 1.2053 s；真实点击 #btn-prev 起播 map 配乐输出非静音（tap 27 分块全有信号，RMS −29.03 dBFS，elapsedS 2.325，loopEnd 117.2519 s）；真实点击 #btn-statview 派发 ?button_ui→Play_Button_UI 非静音；播放帧 0→36 并暂停正常；7 档音量实时增益=预测 dB（|差|<0.01）；六个事件帧（654/1119/1534/1930/6744/6879）18 条派发全 playing、24 次播放 24 个非静音 tap、四键全覆盖；默认路径不请求候选 WAV（844 响应中 /audio/sfx/ 0、/audio-web/ 0）。证据为 headless Chrome --disable-audio-output 空接收端电子信号（桌面锁屏，headed 不可得），非声卡输出、非听感；v3 的 324/324 候选全时长非静音与 4/4 预览配乐读数在上一默认 494cd0d5 上取得，仅作参考。 v2.20：本轮未重测离线解码覆盖率（R44 运行期探针只测播放层非静音）；v3 的 324/324 是默认页内新 AudioContext 全时长播放非静音，不等于「WEM→PCM 解码文件级覆盖」→ 未测 NOT_RUN 0。  离线可解码 ≠ 实时可听；这是 PCM 文件级工程证据，只给很小权重（1.5 / 100），不计入保真结论。 【v2.13 旧默认 e7daf94b 及更早读数，仅参考、不计分】旧状态 PASS、旧比例 1.0、旧得分 1.5；旧实测：324/324 WEM 解码（100%）；44/44 事件候选全部可解；4/4 BGM 解码；44 / 44 事件有静态候选 【v2.14 旧默认 d4f90dd4 读数，仅参考、不计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测：未在 R30 新默认 d4f90dd4（app.js 304,116B）上重测。按 AGENTS §9 与 R31 口径记 NOT_RUN、0 分；旧默认 e7daf94b 及更早的读数只保存在 boundary 中作参考，不进入得分。 【v2.15 旧默认 37ddf06e 读数，仅参考、不计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测：未在 R31 新默认 37ddf06e（app.js 338,756B）上重测。按 AGENTS §9 与 R32 口径记 NOT_RUN、0 分；上一默认 2b2a6b7d、R30 d4f90dd4 及更早的读数只保存在 boundary 中作参考，不进入得分。 【v2.16 旧默认 7738a650 读数，仅参考、不计分；v2.17 未在 R33 新默认 2a1092c7 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.16.json。 【v2.17 旧默认 2a1092c7 读数，仅参考、不计分；v2.18 未在 R40 新默认 dc5121da 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.17.json。 【v2.18 旧默认 dc5121da 读数，仅参考、不计分；v2.19 未在 R42 新默认 494cd0d5 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.18.json。"
+[dimension] "audio"
+[group] "sfx"
+[score_display] "1.50"
+
+### audio sfx B3a
+[id] "B3a"
+[name] "事件 → WEM 静态候选链完整（离线）：44/44 事件有候选"
+[kind] "离线工程"
+[weight] 0.5
+[weight_display] "0.5"
+[measured] "v2.19 严格口径：未在 R42 新默认 494cd0d5（app.js 418,276B）上取得可计分证据（未测、或证据不满足计分门槛）；v2.18 旧默认读数只保存在 boundary 中作参考，不进入得分。"
+[threshold] "44/44 事件均有 ≥1 个静态候选且离线可解码/渲染"
+[threshold_origin] "本报告自定（工程性）"
+[ratio] 0.0
+[ratio_rule] "v2.19 严格口径：未在 R42 新默认 494cd0d5 上取得可计分证据 → NOT_RUN 计 0（v2.18 旧默认读数仅作参考，不计分）"
+[score_raw] 0.0
+[score] 0.0
+[state] "NOT_RUN"
+[source] ["engine-spec/W4-AUDIO-SPRINT-2026-12-22.md", "engine-spec/sound/data/w4-44-events-ledger.json", "engine-spec/sound/evidence/w4-browser-audio-summary.json", "game-ui/work/r44/audio-rt/REPORT.md", "game-ui/work/r44/audio-rt/results/r44rt-runtime-v4.json"]
+[boundary] "【v2.20 终版默认 c377afee 复跑】work/r44/audio-rt/results/r44rt-runtime-v4.json（ok=true，18/18 检查）：无手势 AudioContext 时钟推进 1.2053 s；真实点击 #btn-prev 起播 map 配乐输出非静音（tap 27 分块全有信号，RMS −29.03 dBFS，elapsedS 2.325，loopEnd 117.2519 s）；真实点击 #btn-statview 派发 ?button_ui→Play_Button_UI 非静音；播放帧 0→36 并暂停正常；7 档音量实时增益=预测 dB（|差|<0.01）；六个事件帧（654/1119/1534/1930/6744/6879）18 条派发全 playing、24 次播放 24 个非静音 tap、四键全覆盖；默认路径不请求候选 WAV（844 响应中 /audio/sfx/ 0、/audio-web/ 0）。证据为 headless Chrome --disable-audio-output 空接收端电子信号（桌面锁屏，headed 不可得），非声卡输出、非听感；v3 的 324/324 候选全时长非静音与 4/4 预览配乐读数在上一默认 494cd0d5 上取得，仅作参考。 v2.20：本轮未重做 44 事件静态候选链与离线渲染覆盖 → 未测 NOT_RUN 0（历史读数仅参考）。  候选（CANDIDATE）不是真值（truth）：映射由 WEM 头部 + 波形在场推断，无触发时刻、无实际播放归因；只作工程覆盖，不作保真。 【v2.13 旧默认 e7daf94b 及更早读数，仅参考、不计分】旧状态 PASS、旧比例 1.0、旧得分 0.5；旧实测：44/44 事件有静态候选；378 候选对 / 324 个不同 WEM；离线 378/378 候选渲染非静音 【v2.14 旧默认 d4f90dd4 读数，仅参考、不计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测：未在 R30 新默认 d4f90dd4（app.js 304,116B）上重测。按 AGENTS §9 与 R31 口径记 NOT_RUN、0 分；旧默认 e7daf94b 及更早的读数只保存在 boundary 中作参考，不进入得分。 【v2.15 旧默认 37ddf06e 读数，仅参考、不计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测：未在 R31 新默认 37ddf06e（app.js 338,756B）上重测。按 AGENTS §9 与 R32 口径记 NOT_RUN、0 分；上一默认 2b2a6b7d、R30 d4f90dd4 及更早的读数只保存在 boundary 中作参考，不进入得分。 【v2.16 旧默认 7738a650 读数，仅参考、不计分；v2.17 未在 R33 新默认 2a1092c7 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.16.json。 【v2.17 旧默认 2a1092c7 读数，仅参考、不计分；v2.18 未在 R40 新默认 dc5121da 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.17.json。 【v2.18 旧默认 dc5121da 读数，仅参考、不计分；v2.19 未在 R42 新默认 494cd0d5 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.18.json。"
+[dimension] "audio"
+[group] "sfx"
+[score_display] "0.50"
+
+### audio sfx B3b
+[id] "B3b"
+[name] "事件真值：波形在场（≥ 0.20）且触发时刻已验证（44 事件）"
+[kind] "事件保真门"
+[weight] 4
+[weight_display] "4"
+[measured] "v2.19 严格口径：未在 R42 新默认 494cd0d5（app.js 418,276B）上取得可计分证据（未测、或证据不满足计分门槛）；v2.18 旧默认读数只保存在 boundary 中作参考，不进入得分。"
+[threshold] "44/44 事件：独占候选波形在场（NCC ≥ 0.20）且触发时刻验证通过"
+[threshold_origin] "队内门"
+[ratio] 0.0
+[ratio_rule] "v2.19 严格口径：未在 R42 新默认 494cd0d5 上取得可计分证据 → NOT_RUN 计 0（v2.18 旧默认读数仅作参考，不计分）"
+[score_raw] 0.0
+[score] 0.0
+[state] "NOT_RUN"
+[source] ["engine-spec/W4-AUDIO-SPRINT-2026-12-22.md", "engine-spec/sound/data/w4-44-events-ledger.json", "game-ui/work/r44/audio-rt/REPORT.md", "game-ui/work/r44/audio-rt/results/r44rt-runtime-v4.json"]
+[boundary] "【v2.20 终版默认 c377afee 复跑】work/r44/audio-rt/results/r44rt-runtime-v4.json（ok=true，18/18 检查）：无手势 AudioContext 时钟推进 1.2053 s；真实点击 #btn-prev 起播 map 配乐输出非静音（tap 27 分块全有信号，RMS −29.03 dBFS，elapsedS 2.325，loopEnd 117.2519 s）；真实点击 #btn-statview 派发 ?button_ui→Play_Button_UI 非静音；播放帧 0→36 并暂停正常；7 档音量实时增益=预测 dB（|差|<0.01）；六个事件帧（654/1119/1534/1930/6744/6879）18 条派发全 playing、24 次播放 24 个非静音 tap、四键全覆盖；默认路径不请求候选 WAV（844 响应中 /audio/sfx/ 0、/audio-web/ 0）。证据为 headless Chrome --disable-audio-output 空接收端电子信号（桌面锁屏，headed 不可得），非声卡输出、非听感；v3 的 324/324 候选全时长非静音与 4/4 预览配乐读数在上一默认 494cd0d5 上取得，仅作参考。 v2.20：本轮只实测 4 个事件键（?notification/?age_up/?tech_researched/?tribute）19 条派发中的 18 条/6 帧，未做 44 事件全量触发时刻与波形在场对拍 → NOT_RUN 0。  L2（波形在场）只是候选在场，不是事件归因：4 个 present 事件最佳 WEM 与其它事件共享；2 个 present 仅靠共享 WEM（0xea258612、0xdff0b7b7）；2 个 absent 候选全与 present 共享不可计入；L3 触发 0/44、L4 实际播放 0/44。 【v2.13 旧默认 e7daf94b 及更早读数，仅参考、不计分】旧状态 FAIL、旧比例 0.0、旧得分 0.0；旧实测：在场 23/44（其中独占候选 21）；触发时刻 0/44；实际播放 0/44 【v2.14 旧默认 d4f90dd4 读数，仅参考、不计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测：未在 R30 新默认 d4f90dd4（app.js 304,116B）上重测。按 AGENTS §9 与 R31 口径记 NOT_RUN、0 分；旧默认 e7daf94b 及更早的读数只保存在 boundary 中作参考，不进入得分。 【v2.15 旧默认 37ddf06e 读数，仅参考、不计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测：未在 R31 新默认 37ddf06e（app.js 338,756B）上重测。按 AGENTS §9 与 R32 口径记 NOT_RUN、0 分；上一默认 2b2a6b7d、R30 d4f90dd4 及更早的读数只保存在 boundary 中作参考，不进入得分。 【v2.16 旧默认 7738a650 读数，仅参考、不计分；v2.17 未在 R33 新默认 2a1092c7 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.16.json。 【v2.17 旧默认 2a1092c7 读数，仅参考、不计分；v2.18 未在 R40 新默认 dc5121da 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.17.json。 【v2.18 旧默认 dc5121da 读数，仅参考、不计分；v2.19 未在 R42 新默认 494cd0d5 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.18.json。"
+[dimension] "audio"
+[group] "sfx"
+[score_display] "0.00"
+
+### audio music B4a
+[id] "B4a"
+[name] "实时 BGM 非静音（4 首，headed Chrome 归档）"
+[kind] "实时门"
+[weight] 4
+[weight_display] "4"
+[measured] "v2.19 严格口径：未在 R42 新默认 494cd0d5（app.js 418,276B）上取得可计分证据（未测、或证据不满足计分门槛）；v2.18 旧默认读数只保存在 boundary 中作参考，不进入得分。"
+[threshold] "默认路径 4/4 首 BGM 实时输出非静音"
+[threshold_origin] "队内门"
+[ratio] 0.0
+[ratio_rule] "v2.19 严格口径：未在 R42 新默认 494cd0d5 上取得可计分证据 → NOT_RUN 计 0（v2.18 旧默认读数仅作参考，不计分）"
+[score_raw] 0.0
+[score] 0.0
+[state] "NOT_RUN"
+[source] ["engine-spec/W4-AUDIO-SPRINT-2026-12-22.md", "engine-spec/sound/evidence/w4-browser-audio-summary.json", "game-ui/work/r44/audio-rt/REPORT.md", "game-ui/work/r44/audio-rt/results/r44rt-runtime-v4.json"]
+[boundary] "【v2.20 终版默认 c377afee 复跑】work/r44/audio-rt/results/r44rt-runtime-v4.json（ok=true，18/18 检查）：无手势 AudioContext 时钟推进 1.2053 s；真实点击 #btn-prev 起播 map 配乐输出非静音（tap 27 分块全有信号，RMS −29.03 dBFS，elapsedS 2.325，loopEnd 117.2519 s）；真实点击 #btn-statview 派发 ?button_ui→Play_Button_UI 非静音；播放帧 0→36 并暂停正常；7 档音量实时增益=预测 dB（|差|<0.01）；六个事件帧（654/1119/1534/1930/6744/6879）18 条派发全 playing、24 次播放 24 个非静音 tap、四键全覆盖；默认路径不请求候选 WAV（844 响应中 /audio/sfx/ 0、/audio-web/ 0）。证据为 headless Chrome --disable-audio-output 空接收端电子信号（桌面锁屏，headed 不可得），非声卡输出、非听感；v3 的 324/324 候选全时长非静音与 4/4 预览配乐读数在上一默认 494cd0d5 上取得，仅作参考。 v2.20：v3 的 4/4 非静音是 4 首 manifest 预览配乐（2.5 s），不是默认路径下 4 首 BGM 的实时输出，且为 headless 空接收端；本轮未取得有头浏览器 4 首 BGM 默认路径实时输出证据 → NOT_RUN 0。  实时 currentTime 冻结；BGM 4/4「离线渲染非静音」是工程证据，不能写成音乐已复刻或可听。 【v2.13 旧默认 e7daf94b 及更早读数，仅参考、不计分】旧状态 FAIL、旧比例 0.0、旧得分 0.0；旧实测：0/4 非静音；offline 4/4 非静音不代表实时 【v2.14 旧默认 d4f90dd4 读数，仅参考、不计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测：未在 R30 新默认 d4f90dd4（app.js 304,116B）上重测。按 AGENTS §9 与 R31 口径记 NOT_RUN、0 分；旧默认 e7daf94b 及更早的读数只保存在 boundary 中作参考，不进入得分。 【v2.15 旧默认 37ddf06e 读数，仅参考、不计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测：未在 R31 新默认 37ddf06e（app.js 338,756B）上重测。按 AGENTS §9 与 R32 口径记 NOT_RUN、0 分；上一默认 2b2a6b7d、R30 d4f90dd4 及更早的读数只保存在 boundary 中作参考，不进入得分。 【v2.16 旧默认 7738a650 读数，仅参考、不计分；v2.17 未在 R33 新默认 2a1092c7 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.16.json。 【v2.17 旧默认 2a1092c7 读数，仅参考、不计分；v2.18 未在 R40 新默认 dc5121da 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.17.json。 【v2.18 旧默认 dc5121da 读数，仅参考、不计分；v2.19 未在 R42 新默认 494cd0d5 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.18.json。"
+[dimension] "audio"
+[group] "music"
+[score_display] "0.00"
+
+### audio music B4b
+[id] "B4b"
+[name] "事件候选实时非静音（44 事件 × 全部候选）"
+[kind] "实时门"
+[weight] 5
+[weight_display] "5"
+[measured] "v2.19 严格口径：未在 R42 新默认 494cd0d5（app.js 418,276B）上取得可计分证据（未测、或证据不满足计分门槛）；v2.18 旧默认读数只保存在 boundary 中作参考，不进入得分。"
+[threshold] "44/44 事件的全部候选实时非静音（378 对）"
+[threshold_origin] "队内门"
+[ratio] 0.0
+[ratio_rule] "v2.19 严格口径：未在 R42 新默认 494cd0d5 上取得可计分证据 → NOT_RUN 计 0（v2.18 旧默认读数仅作参考，不计分）"
+[score_raw] 0.0
+[score] 0.0
+[state] "NOT_RUN"
+[source] ["engine-spec/W4-AUDIO-SPRINT-2026-12-22.md", "engine-spec/sound/data/w4-44-events-ledger.json", "engine-spec/sound/evidence/w4-browser-audio-summary.json", "game-ui/work/r44/audio-rt/REPORT.md", "game-ui/work/r44/audio-rt/results/r44rt-runtime-v4.json"]
+[boundary] "【v2.20 终版默认 c377afee 复跑】work/r44/audio-rt/results/r44rt-runtime-v4.json（ok=true，18/18 检查）：无手势 AudioContext 时钟推进 1.2053 s；真实点击 #btn-prev 起播 map 配乐输出非静音（tap 27 分块全有信号，RMS −29.03 dBFS，elapsedS 2.325，loopEnd 117.2519 s）；真实点击 #btn-statview 派发 ?button_ui→Play_Button_UI 非静音；播放帧 0→36 并暂停正常；7 档音量实时增益=预测 dB（|差|<0.01）；六个事件帧（654/1119/1534/1930/6744/6879）18 条派发全 playing、24 次播放 24 个非静音 tap、四键全覆盖；默认路径不请求候选 WAV（844 响应中 /audio/sfx/ 0、/audio-web/ 0）。证据为 headless Chrome --disable-audio-output 空接收端电子信号（桌面锁屏，headed 不可得），非声卡输出、非听感；v3 的 324/324 候选全时长非静音与 4/4 预览配乐读数在上一默认 494cd0d5 上取得，仅作参考。 v2.20：v3 在默认页内第二个真实 AudioContext 对 324/324 个候选 WAV 全时长播放非静音（378 对映射由 manifest 给出），但不是在事件触发链路下播放，且为旧默认 494cd0d5 字节；本轮未重测 → 口径不符，NOT_RUN 0（可作候选级工程证据，不计分）。  离线 378/378 候选渲染非静音（A−17.31 / B−19.86 / C−15.56 / D−17.32 dBFS 为 BGM 离线 RMS）；实时 0 事件。锁屏环境不可证听感。 【v2.13 旧默认 e7daf94b 及更早读数，仅参考、不计分】旧状态 FAIL、旧比例 0.0、旧得分 0.0；旧实测：0/44 事件（0/378 候选实时非静音；离线 378/378 候选渲染非静音） 【v2.14 旧默认 d4f90dd4 读数，仅参考、不计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测：未在 R30 新默认 d4f90dd4（app.js 304,116B）上重测。按 AGENTS §9 与 R31 口径记 NOT_RUN、0 分；旧默认 e7daf94b 及更早的读数只保存在 boundary 中作参考，不进入得分。 【v2.15 旧默认 37ddf06e 读数，仅参考、不计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测：未在 R31 新默认 37ddf06e（app.js 338,756B）上重测。按 AGENTS §9 与 R32 口径记 NOT_RUN、0 分；上一默认 2b2a6b7d、R30 d4f90dd4 及更早的读数只保存在 boundary 中作参考，不进入得分。 【v2.16 旧默认 7738a650 读数，仅参考、不计分；v2.17 未在 R33 新默认 2a1092c7 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.16.json。 【v2.17 旧默认 2a1092c7 读数，仅参考、不计分；v2.18 未在 R40 新默认 dc5121da 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.17.json。 【v2.18 旧默认 dc5121da 读数，仅参考、不计分；v2.19 未在 R42 新默认 494cd0d5 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.18.json。"
+[dimension] "audio"
+[group] "sfx"
+[score_display] "0.00"
+
+### audio music B5a
+[id] "B5a"
+[name] "BGM 波形 lag 对齐（4 首，|lag| ≤ 40 ms）"
+[kind] "波形对齐"
+[weight] 1.5
+[weight_display] "1.5"
+[measured] "v2.19 严格口径：未在 R42 新默认 494cd0d5（app.js 418,276B）上取得可计分证据（未测、或证据不满足计分门槛）；v2.18 旧默认读数只保存在 boundary 中作参考，不进入得分。"
+[threshold] "4/4 首 |lag| ≤ 40 ms 且 NCC ≥ 0.30"
+[threshold_origin] "本报告自定"
+[ratio] 0.0
+[ratio_rule] "v2.19 严格口径：未在 R42 新默认 494cd0d5 上取得可计分证据 → NOT_RUN 计 0（v2.18 旧默认读数仅作参考，不计分）"
+[score_raw] 0.0
+[score] 0.0
+[state] "NOT_RUN"
+[source] ["engine-spec/W4-AUDIO-SPRINT-2026-12-22.md", "engine-spec/sound/data/w4-bgm-bed-fit.json", "game-ui/work/r44/audio-rt/REPORT.md", "game-ui/work/r44/audio-rt/results/r44rt-runtime-v4.json"]
+[boundary] "【v2.20 终版默认 c377afee 复跑】work/r44/audio-rt/results/r44rt-runtime-v4.json（ok=true，18/18 检查）：无手势 AudioContext 时钟推进 1.2053 s；真实点击 #btn-prev 起播 map 配乐输出非静音（tap 27 分块全有信号，RMS −29.03 dBFS，elapsedS 2.325，loopEnd 117.2519 s）；真实点击 #btn-statview 派发 ?button_ui→Play_Button_UI 非静音；播放帧 0→36 并暂停正常；7 档音量实时增益=预测 dB（|差|<0.01）；六个事件帧（654/1119/1534/1930/6744/6879）18 条派发全 playing、24 次播放 24 个非静音 tap、四键全覆盖；默认路径不请求候选 WAV（844 响应中 /audio/sfx/ 0、/audio-web/ 0）。证据为 headless Chrome --disable-audio-output 空接收端电子信号（桌面锁屏，headed 不可得），非声卡输出、非听感；v3 的 324/324 候选全时长非静音与 4/4 预览配乐读数在上一默认 494cd0d5 上取得，仅作参考。 v2.20：本轮未测 BGM 波形滞后与参考标签对拍 → NOT_RUN 0。  只是参考标签与恢复音乐的波形滞后回归（模型测量），不是听感对拍、不是触发同步；NCC 仅 .45–.62，不能称已对拍。 【v2.13 旧默认 e7daf94b 及更早读数，仅参考、不计分】旧状态 PASS、旧比例 1.0、旧得分 1.5；旧实测：A -11.2 ms；B +22.2 ms；C +22.1 ms；D -35.6 ms；max |lag| 35.6 ms；NCC 0.45–0.62 【v2.14 旧默认 d4f90dd4 读数，仅参考、不计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测：未在 R30 新默认 d4f90dd4（app.js 304,116B）上重测。按 AGENTS §9 与 R31 口径记 NOT_RUN、0 分；旧默认 e7daf94b 及更早的读数只保存在 boundary 中作参考，不进入得分。 【v2.15 旧默认 37ddf06e 读数，仅参考、不计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测：未在 R31 新默认 37ddf06e（app.js 338,756B）上重测。按 AGENTS §9 与 R32 口径记 NOT_RUN、0 分；上一默认 2b2a6b7d、R30 d4f90dd4 及更早的读数只保存在 boundary 中作参考，不进入得分。 【v2.16 旧默认 7738a650 读数，仅参考、不计分；v2.17 未在 R33 新默认 2a1092c7 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.16.json。 【v2.17 旧默认 2a1092c7 读数，仅参考、不计分；v2.18 未在 R40 新默认 dc5121da 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.17.json。 【v2.18 旧默认 dc5121da 读数，仅参考、不计分；v2.19 未在 R42 新默认 494cd0d5 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.18.json。"
+[dimension] "audio"
+[group] "music"
+[score_display] "1.50"
+
+### audio music B5b
+[id] "B5b"
+[name] "BGM 混音能量还原（参考标签能量解释 ≥ 50% 且下降 ≥ 3 dB）"
+[kind] "混音保真门"
+[weight] 1.5
+[weight_display] "1.5"
+[measured] "v2.19 严格口径：未在 R42 新默认 494cd0d5（app.js 418,276B）上取得可计分证据（未测、或证据不满足计分门槛）；v2.18 旧默认读数只保存在 boundary 中作参考，不进入得分。"
+[threshold] "能量下降 ≥ 3 dB 且标签能量解释 ≥ 50%"
+[threshold_origin] "本报告自定"
+[ratio] 0.0
+[ratio_rule] "v2.19 严格口径：未在 R42 新默认 494cd0d5 上取得可计分证据 → NOT_RUN 计 0（v2.18 旧默认读数仅作参考，不计分）"
+[score_raw] 0.0
+[score] 0.0
+[state] "NOT_RUN"
+[source] ["engine-spec/W4-AUDIO-SPRINT-2026-12-22.md", "engine-spec/sound/W4-MIX-TUNE-2026-12-22.md", "engine-spec/sound/data/w4-bgm-bed-fit.json", "engine-spec/work/w4-mix-tune-2026-12-22/w4-mix-tune-results.json", "game-ui/work/r44/audio-rt/REPORT.md", "game-ui/work/r44/audio-rt/results/r44rt-runtime-v4.json"]
+[boundary] "【v2.20 终版默认 c377afee 复跑】work/r44/audio-rt/results/r44rt-runtime-v4.json（ok=true，18/18 检查）：无手势 AudioContext 时钟推进 1.2053 s；真实点击 #btn-prev 起播 map 配乐输出非静音（tap 27 分块全有信号，RMS −29.03 dBFS，elapsedS 2.325，loopEnd 117.2519 s）；真实点击 #btn-statview 派发 ?button_ui→Play_Button_UI 非静音；播放帧 0→36 并暂停正常；7 档音量实时增益=预测 dB（|差|<0.01）；六个事件帧（654/1119/1534/1930/6744/6879）18 条派发全 playing、24 次播放 24 个非静音 tap、四键全覆盖；默认路径不请求候选 WAV（844 响应中 /audio/sfx/ 0、/audio-web/ 0）。证据为 headless Chrome --disable-audio-output 空接收端电子信号（桌面锁屏，headed 不可得），非声卡输出、非听感；v3 的 324/324 候选全时长非静音与 4/4 预览配乐读数在上一默认 494cd0d5 上取得，仅作参考。 v2.20：本轮未测混音能量还原（历史候选 log24 CV 44.95% < 50%，不计分）→ NOT_RUN 0。  计分沿用保守基线 28.91% / 改善 1.48 dB（四段能量解释 20.5–38.5%）。候选 log24 的 5 折时间块 CV 44.95%（<50%）、CV 残差 -29.91 dBFS 相对参考 -27.32 只低 2.59 dB（<3 dB）；log48 CV 47.13% 也未达线。per-bin CV 50.59% 是 4092 复数/段的上界参考、非默认/非可部署，不得当「达到 50%」或还原度，亦不计分。候选是离线统计传递函数，不是游戏真实混音设置；CV 只是同一段录音内时间块留出（非独立录音）；听感 / 响度 / 多设备未验；无 WAV 衍生、未接默认。四段 CV 均为正收益但不等于保真通过；不允许写「音乐 1:1」。 【v2.13 旧默认 e7daf94b 及更早读数，仅参考、不计分】旧状态 FAIL、旧比例 0.0、旧得分 0.0；旧实测：旧标量 28.91%（CV 28.66%，残差 -28.80 dBFS，仅低 1.48 dB）；离线 EQ log24 候选 CV 44.95%（样本内 45.31%）、CV 残差 -29.91 dBFS（改善 1.13 dB）；仍 < 50% / 3 dB 门 【v2.14 旧默认 d4f90dd4 读数，仅参考、不计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测：未在 R30 新默认 d4f90dd4（app.js 304,116B）上重测。按 AGENTS §9 与 R31 口径记 NOT_RUN、0 分；旧默认 e7daf94b 及更早的读数只保存在 boundary 中作参考，不进入得分。 【v2.15 旧默认 37ddf06e 读数，仅参考、不计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测：未在 R31 新默认 37ddf06e（app.js 338,756B）上重测。按 AGENTS §9 与 R32 口径记 NOT_RUN、0 分；上一默认 2b2a6b7d、R30 d4f90dd4 及更早的读数只保存在 boundary 中作参考，不进入得分。 【v2.16 旧默认 7738a650 读数，仅参考、不计分；v2.17 未在 R33 新默认 2a1092c7 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.16.json。 【v2.17 旧默认 2a1092c7 读数，仅参考、不计分；v2.18 未在 R40 新默认 dc5121da 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.17.json。 【v2.18 旧默认 dc5121da 读数，仅参考、不计分；v2.19 未在 R42 新默认 494cd0d5 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.18.json。"
+[dimension] "audio"
+[group] "music"
+[score_display] "0.00"
+
+### audio realtime B6
+[id] "B6"
+[name] "实时音频管线可听性（headed / headless 真实 AudioContext）"
+[kind] "实时门"
+[weight] 3
+[weight_display] "3"
+[measured] "v2.20：终版默认 c377afee 上真实 AudioContext 运行期探针（r44rt-runtime-v4，ok=true，18/18 项）：无手势时 AudioContext.currentTime 推进 1.2053 s（state running）；真实点击起播 map 配乐后 tap 捕获 27 个分块全部有信号（RMS −29.03 dBFS、峰值 0.1968、elapsedS 2.325）；界面点击 ?button_ui 非静音（−37.94 dBFS）；事件触发 24 次播放 24 个非静音 tap；7 档音量链路增益=预测 dB。按字面门槛「真实 AudioContext 输出非静音且可被探针捕获（时间推进）」判 PASS 3.0。边界：证据为 headless Chrome --disable-audio-output 空接收端（null sink）的电子信号，经增益节点 tap 捕获，不是声卡可闻输出，不是有头运行，更不是听感签收；E3 听感门仍 NOT_RUN，签收不成立。"
+[threshold] "真实 AudioContext 输出非静音且可被探针捕获（时间推进）"
+[threshold_origin] "队内门"
+[ratio] 1.0
+[ratio_rule] "v2.20 口径：门槛字面满足（真实 AudioContext 时间推进 + 输出非静音可被探针捕获，c377afee 18/18）→ PASS 1.0（3.0 分）；限制为 null sink 电子信号，非听感"
+[score_raw] 3.0
+[score] 3.0
+[state] "PASS"
+[source] ["game-ui/work/r44/audio-rt/results/r44rt-runtime-v4.json", "game-ui/work/r44/audio-rt/REPORT.md"]
+[boundary] "v2.20：B6 判 PASS 只表示「真实 WebAudio 图在无头空接收端下时钟推进、tap 到非静音电子信号」，不表示声音可听、设备输出正确或用户听感通过；听感验收是 E3（仍 NOT_RUN 0）与第二步实机对拍。  锁屏 / 无声卡环境：浏览器探针测到 currentTime 不前进，无法证实时可听；把离线可解码度当可听是最大的误读风险。真正听感验收需解锁有声环境、人耳/主观测试与全链对拍。 【v2.13 旧默认 e7daf94b 及更早读数，仅参考、不计分】旧状态 FAIL、旧比例 0.0、旧得分 0.0；旧实测：currentTime 冻结在 5.333 ms（5 次起播 / 离线同值）；实时 SFX 1/324、BGM 0/4、事件 0/44；离线渲染 324/324 【v2.14 旧默认 d4f90dd4 读数，仅参考、不计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测：未在 R30 新默认 d4f90dd4（app.js 304,116B）上重测。按 AGENTS §9 与 R31 口径记 NOT_RUN、0 分；旧默认 e7daf94b 及更早的读数只保存在 boundary 中作参考，不进入得分。 【v2.15 旧默认 37ddf06e 读数，仅参考、不计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测：未在 R31 新默认 37ddf06e（app.js 338,756B）上重测。按 AGENTS §9 与 R32 口径记 NOT_RUN、0 分；上一默认 2b2a6b7d、R30 d4f90dd4 及更早的读数只保存在 boundary 中作参考，不进入得分。 【v2.16 旧默认 7738a650 读数，仅参考、不计分；v2.17 未在 R33 新默认 2a1092c7 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.16.json。 【v2.17 旧默认 2a1092c7 读数，仅参考、不计分；v2.18 未在 R40 新默认 dc5121da 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.17.json。 【v2.18 旧默认 dc5121da 读数，仅参考、不计分；v2.19 未在 R42 新默认 494cd0d5 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.18.json。"
+[dimension] "audio"
+[group] "realtime"
+[score_display] "0.00"
+
+### acceptance afunc E2
+[id] "E2"
+[name] "音画全链对拍（44 事件 + 4 BGM + 122 帧短片）"
+[kind] "对拍门"
+[weight] 3
+[weight_display] "3"
+[measured] "v2.19 严格口径：未在 R42 新默认 494cd0d5（app.js 418,276B）上取得可计分证据（未测、或证据不满足计分门槛）；v2.18 旧默认读数只保存在 boundary 中作参考，不进入得分。"
+[threshold] "44 事件 + 4 BGM + 122 帧短片：触发 / 播放 / 听感 / 音画同步全链对拍通过"
+[threshold_origin] "本报告自定"
+[ratio] 0.0
+[ratio_rule] "v2.19 严格口径：未在 R42 新默认 494cd0d5 上取得可计分证据 → NOT_RUN 计 0（v2.18 旧默认读数仅作参考，不计分）"
+[score_raw] 0.0
+[score] 0.0
+[state] "NOT_RUN"
+[source] ["../verification/acceptance-reference-offline.md", "engine-spec/sound/data/w4-44-events-ledger.json", "game-ui/work/w5-perf/results/summary-final-p1p2.json"]
+[boundary] "音频「离线/波形」证据与画面「静态锚点」证据从未在同一段带音轨的成片上合链对拍；短片 122 帧、8.134 s、15 fps、无音轨。 R28 音频审计仅盘点，未做全链对拍，沿用 NOT_RUN。 【v2.13 旧默认 e7daf94b 及更早读数，仅参考、不计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测：未做；参考短片无音轨（audio_streams 0）；无 44 事件全链对拍计划落地 【v2.14 旧默认 d4f90dd4 读数，仅参考、不计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测：未在 R30 新默认 d4f90dd4（app.js 304,116B）上重测。按 AGENTS §9 与 R31 口径记 NOT_RUN、0 分；旧默认 e7daf94b 及更早的读数只保存在 boundary 中作参考，不进入得分。 【v2.15 旧默认 37ddf06e 读数，仅参考、不计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测：未在 R31 新默认 37ddf06e（app.js 338,756B）上重测。按 AGENTS §9 与 R32 口径记 NOT_RUN、0 分；上一默认 2b2a6b7d、R30 d4f90dd4 及更早的读数只保存在 boundary 中作参考，不进入得分。 【v2.16 旧默认 7738a650 读数，仅参考、不计分；v2.17 未在 R33 新默认 2a1092c7 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.16.json。 【v2.17 旧默认 2a1092c7 读数，仅参考、不计分；v2.18 未在 R40 新默认 dc5121da 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.17.json。 【v2.18 旧默认 dc5121da 读数，仅参考、不计分；v2.19 未在 R42 新默认 494cd0d5 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.18.json。"
+[dimension] "acceptance"
+[group] "func"
+[score_display] "0.00"
+
+### acceptance afunc E3
+[id] "E3"
+[name] "正式签收合取门：全硬门 PASS + 听感签章"
+[kind] "签收门"
+[weight] 1
+[weight_display] "1"
+[measured] "v2.19 严格口径：未在 R42 新默认 494cd0d5（app.js 418,276B）上取得可计分证据（未测、或证据不满足计分门槛）；v2.18 旧默认读数只保存在 boundary 中作参考，不进入得分。"
+[threshold] "全部硬门 PASS 且听感/全链对拍签章"
+[threshold_origin] "队内门"
+[ratio] 0.0
+[ratio_rule] "v2.19 严格口径：未在 R42 新默认 494cd0d5 上取得可计分证据 → NOT_RUN 计 0（v2.18 旧默认读数仅作参考，不计分）"
+[score_raw] 0.0
+[score] 0.0
+[state] "NOT_RUN"
+[source] ["../verification/acceptance-reference-offline.md", "engine-spec/W5-REGRESSION-2026-12-22.md", "game-ui/NOTES.md"]
+[boundary] "本页不是签收报告；R28-C6 后性能 D2/D4/D5 仍 FAIL、D6 NOT_RUN（沿用 R26 读数），A7 已测 FAIL；整树不可签收；严格加权指数只代表已拿到的证据强度。 【v2.13 旧默认 e7daf94b 及更早读数，仅参考、不计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测：未满足：硬门7 PASS · 12 FAIL · 3 NOT_RUN（叶13 PASS/16 FAIL/4 NOT_RUN）；听感未签章 【v2.14 旧默认 d4f90dd4 读数，仅参考、不计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测：未在 R30 新默认 d4f90dd4（app.js 304,116B）上重测。按 AGENTS §9 与 R31 口径记 NOT_RUN、0 分；旧默认 e7daf94b 及更早的读数只保存在 boundary 中作参考，不进入得分。 【v2.15 旧默认 37ddf06e 读数，仅参考、不计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测：未在 R31 新默认 37ddf06e（app.js 338,756B）上重测。按 AGENTS §9 与 R32 口径记 NOT_RUN、0 分；上一默认 2b2a6b7d、R30 d4f90dd4 及更早的读数只保存在 boundary 中作参考，不进入得分。 【v2.16 旧默认 7738a650 读数，仅参考、不计分；v2.17 未在 R33 新默认 2a1092c7 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.16.json。 【v2.17 旧默认 2a1092c7 读数，仅参考、不计分；v2.18 未在 R40 新默认 dc5121da 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.17.json。 【v2.18 旧默认 dc5121da 读数，仅参考、不计分；v2.19 未在 R42 新默认 494cd0d5 上计分】旧状态 NOT_RUN、旧比例 0.0、旧得分 0.0；旧实测全文见 replica-metrics-v2.18.json。"
+[dimension] "acceptance"
+[group] "func"
+[score_display] "0.00"

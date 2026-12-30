@@ -1,0 +1,112 @@
+--- ../public/app.js	2026-12-28 13:47:18
++++ r48/speed-merge/cand/app.js	2026-12-28 22:31:41
+@@ -3498,6 +3498,7 @@
+ }
+ 
+ async function showFrame(f, opts = {}) {
++  if (FASTCATCH) fastcatchInvalidate();   // R47 FASTCATCH: an explicit frame display cancels an outstanding catch-up
+   const prevFrame = ST.frame;
+   f = clamp(Math.round(f), 0, ST.timeline.frameTimes.length - 1);
+   ST.interpT = 0; ST.interpLook = null; ST.interpFetch = 0; ST.interpCache = null;   // t79 lookahead ref dropped; the ordinary frameCache keeps its frames
+@@ -3515,7 +3516,7 @@
+     ST.lastFetchMs = Math.round(performance.now() - t0);
+     ST.dataFrame = f; ST.rows = d.rows;
+     camSmoothArrive(prevFrame, f);
+-    if (ST.playing && ST.interpEnabled) interpLookaheadFor(f);   // start the f+1 lookahead as soon as this frame's rows are in
++    if (ST.playing && ST.interpEnabled && !(FASTCATCH && ST.speed > 1)) interpLookaheadFor(f);   // start the f+1 lookahead as soon as this frame's rows are in (not in FASTCATCH high-speed path)
+     if (opts.fitCamera) { fitCamera(); opts.fitCamera = false; }
+     // assetpack load gating: playback / ±1/±2 steps load immediately; far seeks wait 200ms so rapid jump tests / scrubbing
+     // don't accumulate decoded pages (saves renderer memory). Sample atlas / markers are shown meanwhile.
+@@ -3548,6 +3549,7 @@
+ /* ------------------------------ transport ------------------------------- */
+ function setPlaying(on) {
+   if (ST.playing === on) return;
++  if (FASTCATCH) fastcatchInvalidate();   // R47 FASTCATCH: pause/resume cancel an outstanding catch-up
+   /* R30-TIME ST-24: playing again from the last frame restarts at frame 0 (exact frame, interpolation cleared by showFrame). */
+   if (on && ST.frame >= lastFrameIndex()) { showFrame(0); }
+   ST.playing = on;
+@@ -3571,14 +3573,19 @@
+   if (target >= times[last]) {
+     /* R30-TIME ST-24/ST-07: stop exactly on the last state frame (index 9,486 here), clear interpolation, no rAF rescheduled. */
+     ST.playing = false; ST.musicTail = true; ST.interpT = 0; ST.interpLook = null; ST.interpFetch = 0; ST.interpCache = null;
++    if (FASTCATCH) fastcatchInvalidate();   // R47 FASTCATCH: end of replay drops any catch-up in flight
+     showFrame(last);
+     updateHUD();
+     musicSync(now);
+     return;
+   }
+   const f = frameAtTime(times, target);
+-  if (f !== ST.frame) showFrame(f);
+-  if (ST.interpEnabled && ST.timeline) {
++  if (FASTCATCH) {
++    const fc = fastcatchDecide({ fastcatch: true, playing: ST.playing, speed: ST.speed, frame: ST.frame, target: f, pending: !!ST.fcWant });
++    if (fc === 'request') fastcatchRequest(f);
++    else if (fc === 'plain') showFrame(f);
++  } else if (f !== ST.frame) showFrame(f);
++  if (ST.interpEnabled && ST.timeline && !(FASTCATCH && ST.speed > 1)) {
+     const fr = ST.frame;                                   // showFrame assigns ST.frame synchronously
+     const span = Math.max(1, times[fr + 1] - times[fr]);
+     ST.interpT = Math.min(0.999999, Math.max(0, (target - times[fr]) / span));
+@@ -3600,11 +3607,59 @@
+ // R39-HUD-F-09-06: the four speed multipliers have no engine evidence (SPEC-FINAL HUD-F-09-06). Default accepts only the
+ // normal (1x) rate; the legacy 0.5/1/2/4/8 set is kept behind ?speedfit=1 for comparison only.
+ const SPEEDFIT = new URLSearchParams(location.search).get('speedfit') === '1';
+-function speedAllowed(v) { return SPEEDFIT ? [0.5, 1, 2, 4, 8].includes(v) : v === 1; }
++// R48 default-on merge: the four engine speed slots and FASTCATCH are ON for a query-less URL.
++// ?speedmap=0 restores the previous 1x-only default; ?fastcatch=0 restores the old high-speed display path.
++// ?speedfit=1 without an explicit ?speedmap= still selects the legacy [0.5,1,2,4,8] comparison set.
++const SPEEDMAP_Q = new URLSearchParams(location.search).get('speedmap');
++const SPEEDMAP = SPEEDMAP_Q === null ? !SPEEDFIT : SPEEDMAP_Q === '1';
++const FASTCATCH_Q = new URLSearchParams(location.search).get('fastcatch');
++const FASTCATCH = FASTCATCH_Q === null ? true : FASTCATCH_Q === '1';
++// R46-HUD-RESIDUAL HUD-F-09-06 (R48: default ON; ?speedmap=0 restores the old 1x-only default): original ReplayButtons speed multipliers.
++// Engine speed-rate switch 0x1032bff5c: index 0->0.5, 1->1.0, 2->4.0, 3->8.0 (16.0 only when FASTREPLAY byte 0x105601de1 != 0; default 0).
++// Button writes to index +0x7c: Slow 0x1032fd8f0=0, Normal 0x1032fd8a0=1, Fast 0x1032fde1c=2, Faster 0x1032fe2a0=3. See cand/speed-map.js.
++// R48: SPEEDMAP is computed above (default ON unless ?speedmap=0 or legacy ?speedfit=1).
++const SPEED_SLOT_ENGINE = { slow: 0.5, normal: 1, fast: 4, faster: 8 };
++
++/* ------------------- R47 FASTCATCH: high-speed display catch-up (R48: default ON; ?fastcatch=0 restores the old path) ------------------- */
++// R48 default ON (independent of speedmap; only matters while playing above 1x); ?fastcatch=0 turns it off.
++// Observed defect (work/r47/speedmap-gate/REPORT.md §5): at 4x/8x tick() asked showFrame() for a new clock target on
++// every rAF; showFrame recorded ST.frame=f at once and issued /api/frame?i=f. Before that response resolved the next
++// tick replaced ST.frame again, so the token guard in showFrame (token !== showFrame.token || ST.frame !== f) threw
++// every late response away and ST.dataFrame / ST.rows stayed at the last frame that won the race. The screen then drew
++// old rows under the new frame's camera, terrain and HUD.
++// Rule of this candidate: above 1x the display advances only to a frame whose data is already loaded. tick() still
++// reads the wall-clock target every rAF, but the frames the clock passed while a fetch was outstanding are dropped
++// (never queued, never replayed); the next tick asks for the newest target. A frame is committed to ST.frame, ST.rows
++// and ST.dataFrame together inside showFrame() (ensureFrame then answers from frameCache), so every draw is one real
++// frame whose rows, camera, terrain and HUD agree. Pause keeps that frame (dataFrame === frame); seek, step, pause,
++// restart, end of replay and speed changes cancel any outstanding catch-up. At 1x or with ?fastcatch off the decision
++// function returns the untouched default path ('plain' = showFrame immediately, 'none' = nothing to do).
++// Engine basis / limit: ST-20 above lets the offline browser clock drive the display position; ST-25 interpolation
++// is an implementation choice for 1x and is not used in this path. Nothing here claims a new engine rule.
++function fastcatchDecide(g) {   // pure; unit-tested by scripts/unit_fastcatch_guard.mjs
++  const on = !!(g.fastcatch && g.playing && g.speed > 1);
++  if (!on) return g.target !== g.frame ? 'plain' : 'none';
++  if (g.target === g.frame) return 'none';
++  if (g.pending) return 'wait';
++  return 'request';
++}
++function fastcatchInvalidate() { ST.fcSeq = (ST.fcSeq || 0) + 1; ST.fcWant = 0; }
++function fastcatchRequest(f) {
++  fastcatchInvalidate();
++  const seq = ST.fcSeq; ST.fcWant = f;
++  ensureFrame(f).then((d) => {
++    if (seq !== ST.fcSeq || !ST.playing || !d) return;
++    ST.fcWant = 0;
++    showFrame(f);   // ensureFrame(f) is in frameCache now: ST.frame, ST.dataFrame and ST.rows move together (microtask)
++  }).catch((e) => { if (seq === ST.fcSeq) ST.fcWant = 0; console.warn('[game-ui] fastcatch frame ' + f + ' failed', e); });
++}
++// R48: FASTCATCH is computed above (default ON unless ?fastcatch=0).
++
++function speedAllowed(v) { if (SPEEDMAP) return [0.5, 1, 4, 8].includes(v); return SPEEDFIT ? [0.5, 1, 2, 4, 8].includes(v) : v === 1; }
+ // Legacy comparison values for the three non-normal slots exist only behind ?speedfit=1; the default DOM carries no multiplier for them.
+ const SPEED_SLOT_FIT = { slow: 0.5, fast: 2, faster: 8 };
+-function btnSpeed(b) { return b.dataset.speed !== undefined ? Number(b.dataset.speed) : (SPEEDFIT ? SPEED_SLOT_FIT[b.dataset.slot] : undefined); }
+-function setSpeed(v) { v = Number(v); if (!speedAllowed(v)) return; if (ST.playing) { const now = performance.now(); anchorTime = Math.min(anchorTime + (now - anchorPerf) * ST.speed, ST.timeline.frameTimes[ST.timeline.frameTimes.length - 1]); anchorPerf = now; } ST.speed = v; updateHUD(); }
++function btnSpeed(b) { if (SPEEDMAP && b.dataset.slot !== undefined) { const e = SPEED_SLOT_ENGINE[b.dataset.slot]; if (e !== undefined) return e; } return b.dataset.speed !== undefined ? Number(b.dataset.speed) : (SPEEDFIT ? SPEED_SLOT_FIT[b.dataset.slot] : undefined); }
++function setSpeed(v) { v = Number(v); if (!speedAllowed(v)) return; if (FASTCATCH) fastcatchInvalidate(); if (ST.playing) { const now = performance.now(); anchorTime = Math.min(anchorTime + (now - anchorPerf) * ST.speed, ST.timeline.frameTimes[ST.timeline.frameTimes.length - 1]); anchorPerf = now; } ST.speed = v; updateHUD(); }
+ 
+ /* ------------------------------- events --------------------------------- */
+ let toastTimer = null;

@@ -1,0 +1,98 @@
+{
+ "leaf": "E1a",
+ "target": {
+  "app_js_sha256": "0710984e9dce0c5703478eaa67e9f3f78a562e2023ad2b6fee8c08f759fb0b0e",
+  "app_js_bytes": 424551
+ },
+ "threshold": "9,487 帧逐个顺序 seek：每帧 dataOk、frame/dataFrame 一致、drawDelta ≥ 1、0 failed / 0 gaps",
+ "state": "PASS",
+ "ratio": 1.0,
+ "ratio_rule": "PASS -> 1.0；FAIL -> drawDelta ≥ 1 的帧数 / 9487（沿用 v2.13 比例口径 9486/9487=0.9998946）",
+ "score_raw_at_weight_4": 4.0,
+ "counts": {
+  "requested": 9487,
+  "attempted": 9487,
+  "dataOk": 9487,
+  "failed": 0,
+  "gaps": 0,
+  "completedInOrder": true,
+  "drawObservedFrames": 9487,
+  "drawObservedPct": 100.0,
+  "drawZeroFrames": 0,
+  "uncoveredIndexes": []
+ },
+ "drawDeltaHistogram": {
+  "1": 4735,
+  "2": 3789,
+  "3": 881,
+  "4": 80,
+  "5": 2
+ },
+ "zeroDrawFrames": [],
+ "seekMs": {
+  "avg": 161.2,
+  "p50": 151.6,
+  "p90": 251.6,
+  "p95": 297,
+  "p99": 329.9,
+  "max": 456.9
+ },
+ "maxFrame": 5830,
+ "report_ok": true,
+ "checks": [
+  {
+   "name": "tested app.js snapshot is 0710984e… (424551B) and was byte-identical to public/app.js at capture (R49 new default)",
+   "ok": true
+  },
+  {
+   "name": "all 459 snapshot files are unchanged at finalize and every sampled static asset matches the snapshot",
+   "ok": true
+  },
+  {
+   "name": "served /app.js equals snapshot/disk hash (every captured segment)",
+   "ok": true
+  },
+  {
+   "name": "default load ready: frameCount=9487, frame=0, preset=native, debug=false",
+   "ok": true
+  },
+  {
+   "name": "traversal completed all 9487 frames in order 0..9486",
+   "ok": true
+  },
+  {
+   "name": "every attempted frame: ST.frame===i && ST.dataFrame===i && rows>0 && no in-page error",
+   "ok": true
+  },
+  {
+   "name": "no runtime exception / console.error / page window error during traversal",
+   "ok": true
+  },
+  {
+   "name": "render pipeline stayed active: rAF callbacks and draws observed during traversal",
+   "ok": true
+  },
+  {
+   "name": "final frame auto-opened end prompt (title/buttons)",
+   "ok": true
+  }
+ ],
+ "traverseSegments": 1,
+ "failedSegments": [],
+ "exceptionCount": 0,
+ "consoleErrorCount": 0,
+ "windowErrorCount": 0,
+ "unhandledRejectionCount": 0,
+ "logEntryCount": 2,
+ "networkFailureCount": 0,
+ "e1b": {
+  "state": "NOT_RUN",
+  "ratio": 0.0,
+  "reason": "顺序 seek 遍历不产生逐帧像素对照，也不是自然连续播放全片"
+ },
+ "e4": {
+  "state": "NOT_RUN",
+  "ratio": 0.0,
+  "reason": "本轮遍历不产生新的像素锚点；E4 只计当前默认上实测的像素锚点"
+ }
+}

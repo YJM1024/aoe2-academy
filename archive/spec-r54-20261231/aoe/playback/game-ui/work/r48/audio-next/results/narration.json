@@ -1,0 +1,93 @@
+{
+ "sound": {
+  "id": "79314125",
+  "sourcePlugin": "13107202 (Wwise Audio Input)",
+  "fxId": "593605430",
+  "fGainDb": -12.0,
+  "overrideBus": "930427193",
+  "directParent": "1039794199"
+ },
+ "actorMixer": {
+  "id": "1039794199",
+  "children": [],
+  "blockHead": "name=\"ulID\" value=\"1039794199\"/> <object name=\"ActorMixerInitialValues\"> <object name=\"NodeBaseParams\"> <object name=\"NodeInitialFxParams\"> <field offset=\"149012526\" type=\"u8\" name=\"bIsOverrideParentFX\" value=\"0\" valuefmt=\"0x00\"/> <field offset=\"149012527\" type=\"u8\" name=\"uNumFx\" value=\"0\"/> </object> <field offset=\"149012528\" type=\"u8\" name=\"bIsOverrideParentMetadata\" value=\"0\" valuefmt=\"0x00\"/> <field offset=\"149012529\" type=\"u8\" name=\"uNumFx\" value=\"0\"/> <field offset=\"149012530\" type=\"tid\" name=\"OverrideBusId\" value=\"1534528548\"/> "
+ },
+ "actions": {
+  "649241250": "Stop",
+  "655341838": "Play"
+ },
+ "events": [
+  {
+   "event": "2498583036",
+   "action": "649241250",
+   "kind": "Stop"
+  },
+  {
+   "event": "2542349378",
+   "action": "655341838",
+   "kind": "Play"
+  }
+ ],
+ "narratorBus": {
+  "id": "930427193",
+  "parent": "3803692087",
+  "props": [
+   [
+    "0",
+    "Volume",
+    "5.0"
+   ],
+   [
+    "43",
+    "Positioning_CenterPercent",
+    "100.0"
+   ]
+  ],
+  "rtpcs": [
+   {
+    "rtpc": "1170731527",
+    "param": "4",
+    "scaling": "2",
+    "points": [
+     [
+      "0.0",
+      "-1.0",
+      "Linear"
+     ],
+     [
+      "100.0",
+      "0.0",
+      "Linear"
+     ]
+    ]
+   }
+  ],
+  "ducks": [
+   {
+    "DuckVolume": "-15.0",
+    "eFadeCurve": "3",
+    "TargetProp": "0"
+   },
+   {
+    "DuckVolume": "-15.0",
+    "eFadeCurve": "3",
+    "TargetProp": "0"
+   },
+   {
+    "DuckVolume": "-15.0",
+    "eFadeCurve": "3",
+    "TargetProp": "0"
+   },
+   {
+    "DuckVolume": "-15.0",
+    "eFadeCurve": "3",
+    "TargetProp": "0"
+   }
+  ]
+ },
+ "duckBlockRaw": "ToDuckList\" count=\"4\"> <object name=\"AkDuckInfo\" index=\"0\"> <field offset=\"2319\" type=\"tid\" name=\"BusID\" value=\"3991942870\"/> <field offset=\"2323\" type=\"f32\" name=\"DuckVolume\" value=\"-15.0\"/> <field offset=\"2327\" type=\"s32\" name=\"FadeOutTime\" value=\"500\"/> <field offset=\"2331\" type=\"s32\" name=\"FadeInTime\" value=\"500\"/> <field offset=\"2335\" type=\"u8\" name=\"eFadeCurve\" value=\"3\" valuefmt=\"0x03 [InvSCurve]\"/> <field offset=\"2336\" type=\"u8\" name=\"TargetProp\" value=\"0\" valuefmt=\"0x00 [Volume]\"/> </object> <object name=\"AkDuckInfo\" index=\"1\"> <field offset=\"2337\" type=\"tid\" name=\"BusID\" value=\"393239870\"/> <field offset=\"2341\" type=\"f32\" name=\"DuckVolume\" value=\"-15.0\"/> <field offset=\"2345\" type=\"s32\" name=\"FadeOutTime\" value=\"500\"/> <field offset=\"2349\" type=\"s32\" name=\"FadeInTime\" value=\"500\"/> <field offset=\"2353\" type=\"u8\" name=\"eFadeCurve\" value=\"3\" valuefmt=\"0x03 [InvSCurve]\"/> <field offset=\"2354\" type=\"u8\" name=\"TargetProp\" value=\"0\" valuefmt=\"0x00 [Volume]\"/> </object> <object name=\"AkDuckInfo\" index=\"2\"> <field offset=\"2355\" type=\"tid\" name=\"BusID\" value=\"15",
+ "rtpcNameMatch": {
+  "rtpc_1170731527": "narrator_volume (FNV1 lowercase)",
+  "check": true
+ }
+}

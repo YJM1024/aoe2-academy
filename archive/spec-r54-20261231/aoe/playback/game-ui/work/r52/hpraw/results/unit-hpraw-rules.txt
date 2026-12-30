@@ -1,0 +1,22 @@
+PASS  server: default (no hpraw) row has no hpRaw key
+PASS  server: withRawHp undefined and false give identical rows
+PASS  server: legacy row.hp stays round(hpDisplay*10)/10  [12.5]
+PASS  server: hpraw=1 adds hpRaw equal to the raw f32  [19.749999955296516]
+PASS  server: hpraw=1 keeps row.hp unchanged  [19.7]
+PASS  server: hpraw=1 row is default row plus hpRaw only
+PASS  server: hpraw=1 with hpDisplay null adds no hpRaw
+PASS  app: flag off uses rounded r.hp for the ratio  [{"hp":12.5,"ratio":0.2777777777777778}]
+PASS  app: flag on uses trunc(hpRaw) for the ratio  [{"hp":12,"ratio":0.26666666666666666}]
+PASS  app: flag off spec has no hpRaw field leak
+PASS  app: flag off on 13.75 uses rounded 13.8  [13.8]
+PASS  app: flag on on 13.75 uses trunc 13  [{"hp":13,"ratio":0.28888888888888886}]
+PASS  app: raw 0.97 draws under the old rounded gate but not under ?hpraw=1  [{"off":true,"on":false}]
+PASS  app: 3929 rounded fill pixels = 8 (R50 cur_round)  [8]
+PASS  app: 3929 raw fill pixels = 7 (R50 ref_run)  [7]
+PASS  app: 3940 rounded fill pixels = 9 (R50 cur_round)  [9]
+PASS  app: 3940 raw fill pixels = 8 (R50 ref_run)  [8]
+PASS  rows: frame 2338 id 3929 present with hpDisplay  [12.5]
+PASS  rows: frame 2338 id 3929 fill 8 -> 7  [{"off":8,"on":7,"raw":12.5,"rounded":12.5}]
+PASS  rows: frame 2375 id 3940 present with hpDisplay  [13.75]
+PASS  rows: frame 2375 id 3940 fill 9 -> 8  [{"off":9,"on":8,"raw":13.75,"rounded":13.8}]
+SUMMARY 21/21 pass, 0 fail

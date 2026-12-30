@@ -1,0 +1,63 @@
+ISGN:
+| Stream | Semantic                   | Reg | Mask | Used | Type         | Sysval                           |
+|--------|----------------------------|-----|------|------|--------------|----------------------------------|
+|      0 | SV_POSITION                |   0 | xyzw |      | f32x4        | Position                         | 
+|      0 | TEXCOORD                   |   1 | xy   | xy   | f32x2        | None                             | 
+|      0 | TEXCOORD1                  |   1 |   zw |   zw | f32x2        | None                             | 
+
+OSGN:
+| Stream | Semantic                   | Reg | Mask | Used | Type         | Sysval                           |
+|--------|----------------------------|-----|------|------|--------------|----------------------------------|
+|      0 | SV_TARGET                  |   0 | xyzw |      | f32x4        | None                             | 
+
+ps_4_0 (350 tok):
+     1: dcl_constant_buffer cb0[5].xyzw
+     2: dcl_sampler s1
+     3: dcl_resource t0, texture2d(float,float,float,float)
+     4: dcl_input (linear) v1.xy
+     5: dcl_input (linear) v1.zw
+     6: dcl_output o0.xyzw
+     7: dcl_temps 2
+     8: mov r0.xw, v1.zzzw
+     9: mov r0.yz, (0, 0, 0, 0)
+    10: add r0.xyzw, r0.xyzw, v1.xyxy
+    11: sample r1.xyzw, r0.xyxx, t0.xyzw, s1
+    12: sample r0.xyzw, r0.zwzz, t0.xyzw, s1
+    13: max r0.w, r1.y, r1.x
+    14: min r0.w, r1.z, r0.w
+    15: min r1.x, r1.y, r1.x
+    16: max r0.w, r0.w, r1.x
+    17: sample r1.xyzw, v1.xyxx, t0.xyzw, s1
+    18: max r1.w, r1.y, r1.x
+    19: min r1.xz, r1.yyzy, r1.xxwx
+    20: max r1.x, r1.z, r1.x
+    21: max r1.y, r0.y, r0.x
+    22: min r0.z, r0.z, r1.y
+    23: min r0.x, r0.y, r0.x
+    24: max r0.x, r0.z, r0.x
+    25: add r0.xw, -r0.xxxw, r1.xxxx
+    26: add r0.x, |r0.x|, |r0.w|
+    27: add r0.y, r0.x, cb0[3].x
+    28: add r0.z, -r0.x, cb0[3].x
+    29: add r0.y, -r0.z, r0.y
+    30: add r0.z, -r0.z, r1.x
+    31: div r0.y, (1.000000f, 1.000000f, 1.000000f, 1.000000f), r0.y
+    32: mul_sat r0.y, r0.y, r0.z
+    33: mad r0.z, r0.y, -2.000000f, 3.000000f
+    34: mul r0.y, r0.y, r0.y
+    35: mul r0.y, r0.y, r0.z
+    36: add r0.z, r0.x, 0.500000f
+    37: add r0.x, -r0.x, 0.500000f
+    38: add r0.z, -r0.x, r0.z
+    39: add r0.x, -r0.x, r1.x
+    40: div r0.z, (1.000000f, 1.000000f, 1.000000f, 1.000000f), r0.z
+    41: mul_sat r0.x, r0.z, r0.x
+    42: mad r0.z, r0.x, -2.000000f, 3.000000f
+    43: mul r0.x, r0.x, r0.x
+    44: mul r0.x, r0.x, r0.z
+    45: add r1.xyzw, cb0[2].xyzw, -cb0[4].xyzw
+    46: mad r1.xyzw, r0.xxxx, r1.xyzw, cb0[4].xyzw
+    47: mul r0.x, r0.y, r1.w
+    48: mov o0.xyz, r1.xyzx
+    49: mul o0.w, r0.x, cb0[2].w
+    50: ret

@@ -1,0 +1,86 @@
+{
+  "schema": "aoe-r33-merge-stats/1",
+  "generatedAt": "2026-12-26T21:16:03.470Z",
+  "snapshot": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r33/merge/integrated/snap",
+  "snapshotExists": false,
+  "checks": [],
+  "measurements": {},
+  "phases": [
+    {
+      "label": "stats",
+      "at": "2026-12-26T21:16:06.205Z"
+    }
+  ],
+  "network": {
+    "responses": [
+      {
+        "phase": "stats",
+        "url": "/?stats=1",
+        "status": 404,
+        "mime": "text/plain",
+        "type": "Document"
+      },
+      {
+        "phase": "stats",
+        "url": "/favicon.ico",
+        "status": 404,
+        "mime": "text/plain",
+        "type": "Other"
+      }
+    ]
+  },
+  "exceptions": [],
+  "consoleErrors": [],
+  "logErrors": [
+    {
+      "phase": "stats",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "/?stats=1"
+    },
+    {
+      "phase": "stats",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "/favicon.ico"
+    }
+  ],
+  "httpErrors": [
+    {
+      "phase": "stats",
+      "url": "/?stats=1",
+      "status": 404,
+      "mime": "text/plain",
+      "type": "Document"
+    },
+    {
+      "phase": "stats",
+      "url": "/favicon.ico",
+      "status": 404,
+      "mime": "text/plain",
+      "type": "Other"
+    }
+  ],
+  "shotFiles": [],
+  "preflight": {
+    "minFreeGateMB": 150,
+    "freeMB": 4538,
+    "checkedAt": "2026-12-26T21:16:03.471Z",
+    "memBeforeChrome": 4387,
+    "memAtDevtools": 4222,
+    "memAtWsOpen": 4207
+  },
+  "upstream": {
+    "pid": 41045,
+    "port": 52331
+  },
+  "origin": "http://127.0.0.1:52332",
+  "hashes": {
+    "served:/app.js": {
+      "sha256": "9595e5d607774417cf770d0643e4d8225d3030fd9e8396a935ce739c7aaf5ab4",
+      "bytes": 99
+    }
+  },
+  "chromeStderr": "logs/chrome-r30-stderr.log",
+  "chromePid": 41211,
+  "headless": true,
+  "fatal": "timeout ready stats"
+}

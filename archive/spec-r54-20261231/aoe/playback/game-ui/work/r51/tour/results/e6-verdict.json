@@ -1,0 +1,43 @@
+{
+ "leaf": "E6",
+ "target": {
+  "app_js_sha256": "2ec6dd0a45c6f46efce2738a34ef2a70442e316843b036cfb33942cfd224449d",
+  "app_js_bytes": 426255
+ },
+ "command": "cd playback/game-ui && node scripts/verify-hashes.mjs",
+ "log": "game-ui/work/r51/tour/logs/e6-verify-hashes.log",
+ "threshold": "两套清单全部哈希一致（bad0/missing0），且uncovered(non-work)=0",
+ "evidence": {
+  "entries": 159,
+  "bad": 0,
+  "missing": 0
+ },
+ "deliverables": {
+  "checked": 3476,
+  "bad": 0,
+  "missing": 0
+ },
+ "coverage": {
+  "files": 127040,
+  "evidenceListed": 159,
+  "deliverablesListed": 3317,
+  "uncoveredNonWork": 0
+ },
+ "totalChecks": 3635,
+ "exit_ok_line": true,
+ "manifestHashes": {
+  "SHA256SUMS": {
+   "sha256": "c190bcd4a64b3e0df7f406b531b8a519efd1c9a29727afb711127d5aa64cbc62",
+   "bytes": 16276
+  },
+  "deliverables-sha256.txt": {
+   "sha256": "0b38c1e8708f361ed0b2e72aa42c743f1005dc1ab68a81b526bb85bb048adff7",
+   "bytes": 428878
+  }
+ },
+ "state": "PASS",
+ "ratio": 1.0,
+ "ratio_rule": "达线（evidence 全部一致 + deliverables 全部一致，0 mismatch / 0 missing / 0 uncovered）→ PASS 0.5；否则 FAIL 0",
+ "score_raw": 0.5,
+ "boundary": "清单与当前字节一致，不证明视觉/音频保真通过；本轮只读复核，未改 evidence 清单。"
+}

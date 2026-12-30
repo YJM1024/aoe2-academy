@@ -1,0 +1,66 @@
+; ---- 0x10378a858 (0xb0 bytes) ----
+10378a858: stp      x24, x23, [sp, #-0x40]!
+10378a85c: stp      x22, x21, [sp, #0x10]
+10378a860: stp      x20, x19, [sp, #0x20]
+10378a864: stp      x29, x30, [sp, #0x30]
+10378a868: add      x29, sp, #0x30
+10378a86c: adrp     x22, #0x105708000
+10378a870: add      x22, x22, #0x280
+10378a874: ldr      x19, [x22]
+10378a878: adrp     x21, #0x1047df000
+10378a87c: ldr      x21, [x21, #0x10]
+10378a880: ldr      x0, [x21]
+10378a884: mov      w1, #0x30
+10378a888: bl       #0x1028ebf54
+10378a88c: adrp     x23, #0x104d39000
+10378a890: str      w0, [x23, #0x7a0]
+10378a894: ldr      x0, [x21]
+10378a898: mov      w1, #0xe
+10378a89c: bl       #0x1028ebf54
+10378a8a0: mov      x20, x0
+10378a8a4: ldr      w1, [x23, #0x7a0]
+10378a8a8: cmp      w1, #4
+10378a8ac: b.eq     #0x10378a8e4
+10378a8b0: ldr      x0, [x21]
+10378a8b4: mov      w2, #0xe
+10378a8b8: bl       #0x1028ed934
+10378a8bc: cbz      x19, #0x10378a8e4
+10378a8c0: mov      x21, x0
+10378a8c4: mov      x0, x19
+10378a8c8: mov      w1, #1
+10378a8cc: bl       #0x102ca2000
+10378a8d0: cbz      w0, #0x10378a8e4
+10378a8d4: mov      x0, x19
+10378a8d8: bl       #0x102f5353c
+10378a8dc: cmp      w0, #0
+10378a8e0: csel     w20, w21, w20, ne
+10378a8e4: cmp      w20, #0
+10378a8e8: cset     w1, ne
+10378a8ec: ldr      x0, [x22]
+10378a8f0: mov      w2, #1
+10378a8f4: ldp      x29, x30, [sp, #0x30]
+10378a8f8: ldp      x20, x19, [sp, #0x20]
+10378a8fc: ldp      x22, x21, [sp, #0x10]
+10378a900: ldp      x24, x23, [sp], #0x40
+10378a904: b        #0x102f4d3f0
+; ---- 0x102ca2680 (0x50 bytes) ----
+102ca2680: stp      x20, x19, [sp, #-0x20]!
+102ca2684: stp      x29, x30, [sp, #0x10]
+102ca2688: add      x29, sp, #0x10
+102ca268c: mov      w0, #8
+102ca2690: bl       #0x102ef7750
+102ca2694: mov      x19, x0
+102ca2698: bl       #0x10001adb8
+102ca269c: tst      w0, #0xff
+102ca26a0: csel     w8, wzr, w19, eq
+102ca26a4: tst      w0, #0x100
+102ca26a8: csel     w19, w19, w8, eq
+102ca26ac: adrp     x8, #0x1047df000
+102ca26b0: ldr      x8, [x8, #0x10]
+102ca26b4: ldr      x0, [x8]
+102ca26b8: mov      w1, #0xe
+102ca26bc: bl       #0x1028ebf54
+102ca26c0: cmp      w0, #1
+102ca26c4: cset     w8, eq
+102ca26c8: and      w0, w8, w19
+102ca26cc: ldp      x29, x30, [sp, #0x10]

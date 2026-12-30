@@ -1,0 +1,93 @@
+{
+ "schema": "r52-hpraw/r50-clean-recheck/1",
+ "framesUsed": {
+  "18": 7418,
+  "04": 1671,
+  "05": 1747,
+  "07": 2333,
+  "08": 2374
+ },
+ "rule": {
+  "current": "Math.round(28 * (round(raw*10)/10) / mh), gate rounded>=1 [app.js drawHpBars]",
+  "candidate": "Math.round(28 * trunc(raw) / mh), gate trunc(raw)>=1"
+ },
+ "clean": 24,
+ "perLabel": {
+  "18": {
+   "total": 8,
+   "candMatch": 8,
+   "curMatch": 8
+  },
+  "04": {
+   "total": 3,
+   "candMatch": 2,
+   "curMatch": 2
+  },
+  "05": {
+   "total": 1,
+   "candMatch": 1,
+   "curMatch": 1
+  },
+  "07": {
+   "total": 7,
+   "candMatch": 7,
+   "curMatch": 6
+  },
+  "08": {
+   "total": 5,
+   "candMatch": 5,
+   "curMatch": 4
+  }
+ },
+ "diffs": [
+  {
+   "frame": "04",
+   "frameNo": 1671,
+   "id": 3914,
+   "raw": 8,
+   "rounded": 8,
+   "tRaw": 8,
+   "tCur": 8,
+   "mh": 40,
+   "ref_run": 0,
+   "cur_round_r50": 6,
+   "pxCur": 6,
+   "pxCand": 6
+  },
+  {
+   "frame": "07",
+   "frameNo": 2333,
+   "id": 3929,
+   "raw": 12.5,
+   "rounded": 12.5,
+   "tRaw": 12,
+   "tCur": 12,
+   "mh": 45,
+   "ref_run": 7,
+   "cur_round_r50": 8,
+   "pxCur": 8,
+   "pxCand": 7
+  },
+  {
+   "frame": "08",
+   "frameNo": 2374,
+   "id": 3940,
+   "raw": 13.75,
+   "rounded": 13.8,
+   "tRaw": 13,
+   "tCur": 13,
+   "mh": 45,
+   "ref_run": 8,
+   "cur_round_r50": 9,
+   "pxCur": 9,
+   "pxCand": 8
+  }
+ ],
+ "matches": {
+  "candidate": 23,
+  "current": 21,
+  "rawNoTrunc": 21,
+  "of": 24
+ },
+ "note": "Score vs the reference pixel run recorded in R50 (not a new measurement)."
+}

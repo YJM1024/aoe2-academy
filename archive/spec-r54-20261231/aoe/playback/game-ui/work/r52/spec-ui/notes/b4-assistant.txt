@@ -1,0 +1,14 @@
+[assistant • bash]
+{"description":"Read R45 audio-b report and summary","command":"cd playback/game-ui/work/r45/audio-b; cat SUMMARY-TO-LEAD.md; echo ======; sed -n 1,200p REPORT.md"}
+
+[assistant • bash]
+{"description":"Locate v2.21 metrics and audio leaves","command":"cd playback/game-ui/work; ls; ls r45 | head; grep -rl \"v2.21\\|2.21\" --include=*.json --include=*.md . 2>/dev/null | head -20"}
+
+[assistant • bash]
+{"description":"Inspect v2.21 ledger audio leaves","command":"cd playback/game-ui/work/r45/ledger-v221; ls -la; for f in *; do echo \"== $f\"; head -c 600 \"$f\"; echo; done 2>/dev/null | head -60"}
+
+[assistant • bash]
+{"description":"Find audio leaves in v2.21 metrics","command":"cd playback/engine-spec/metrics 2>/dev/null && ls | head -30; echo ---; grep -n '\"B1\"\\|\"B3b\"\\|\"B4a\"' -r . --include=*.json | head -20"}
+
+[assistant • bash]
+{"description":"Read latest v2.21 audio leaf definitions","command":"cd playback/engine-spec/metrics; ls | grep -i \"v2.2\\|json$\" | tail -10; python3 - <<'EOF'\nimport json,glob,os\nfs=sorted(glob.glob('replica-metrics-v2.2*.json'), key=os.path.getmtime)\nprint(fs)\nf=fs[-1]\nd=json.load(open(f))\ndef walk(o,path=''):\n    if isinstance(o,dict):\n        if o.get('id') in ('B1','B3b','B4a','B4b','B5a','B5b'):\n            print(json.dumps(o,ensure_ascii=False)[:1200]); print('---')\n        for k,v in o.items(): walk(v,path+'/'+k)\n    elif isinstance(o,list):\n        for x in o: walk(x,path)\nwalk(d)\nEOF"}

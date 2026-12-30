@@ -1,0 +1,625 @@
+{
+  "generatedAt": "2026-12-21T18:43:30.701Z",
+  "reader": "playback/game-ui/server/scene-reader.mjs",
+  "oracle": "playback/scene/evidence/entity-2751-f1984.json",
+  "checks": [
+    {
+      "name": "frame 1984 entity 2751 public row deep-equals scene evidence JSON",
+      "ok": true,
+      "detail": "index=2869 sprites=[{\"spriteId\":8986,\"frame\":0,\"order\":60,\"offsetX\":0,\"offsetY\":0},{\"spriteId\":8981,\"frame\":51,\"order\":90,\"offsetX\":0,\"offsetY\":0}]"
+    },
+    {
+      "name": "frame 0 rows = manifest block0 baselineRows 3877",
+      "ok": true,
+      "detail": "3877"
+    },
+    {
+      "name": "frame 9486 rows = 5152 (final worldCounts.entities)",
+      "ok": true,
+      "detail": "5152"
+    },
+    {
+      "name": "active sprite lists present: late-game frames >3000 rows with spriteList; items >= activeRows everywhere",
+      "ok": true,
+      "detail": "activeRows 355..3445; items 355..3452"
+    },
+    {
+      "name": "at least one decoded block cached; reader stats valid",
+      "ok": true,
+      "detail": "{\"blockDecodes\":13,\"blockCacheHits\":2,\"blocksGunzipped\":13}"
+    },
+    {
+      "name": "frame 0: id set & core fields agree with v0 (except sprite/facet if any)",
+      "ok": true,
+      "detail": "scene 3877 v0 3877 onlyScene 0 onlyV0 0 coreDiff 0 maxPos 0"
+    },
+    {
+      "name": "frame 1984: id set & core fields agree with v0 (except sprite/facet if any)",
+      "ok": true,
+      "detail": "scene 2562 v0 2562 onlyScene 0 onlyV0 0 coreDiff 0 maxPos 0"
+    },
+    {
+      "name": "frame 6000: id set & core fields agree with v0 (except sprite/facet if any)",
+      "ok": true,
+      "detail": "scene 4481 v0 4481 onlyScene 0 onlyV0 0 coreDiff 0 maxPos 0"
+    },
+    {
+      "name": "frame 7419: id set & core fields agree with v0 (except sprite/facet if any)",
+      "ok": true,
+      "detail": "scene 5673 v0 5673 onlyScene 0 onlyV0 0 coreDiff 0 maxPos 0"
+    },
+    {
+      "name": "frame 9486: id set & core fields agree with v0 (except sprite/facet if any)",
+      "ok": true,
+      "detail": "scene 5152 v0 5152 onlyScene 0 onlyV0 0 coreDiff 0 maxPos 0"
+    },
+    {
+      "name": "ActiveSprite.frame changes between adjacent real frames (actual animation, no time loop)",
+      "ok": true,
+      "detail": "changed=350; e.g. #2751 8986@0/8981@51 -> 8986@0/8981@52 | #2811 1210@0 -> 1210@2 | #2813 1297@37 -> 1297@38"
+    }
+  ],
+  "frames": [
+    {
+      "frame": 0,
+      "rows": 3877,
+      "activeRows": 372,
+      "items": 372,
+      "ms": 23,
+      "firstId": -132,
+      "lastId": 3758
+    },
+    {
+      "frame": 1,
+      "rows": 3876,
+      "activeRows": 372,
+      "items": 372,
+      "ms": 0.5,
+      "firstId": -132,
+      "lastId": 3758
+    },
+    {
+      "frame": 64,
+      "rows": 2147,
+      "activeRows": 355,
+      "items": 355,
+      "ms": 14.1,
+      "firstId": -121,
+      "lastId": 3776
+    },
+    {
+      "frame": 124,
+      "rows": 2148,
+      "activeRows": 357,
+      "items": 357,
+      "ms": 0.3,
+      "firstId": -121,
+      "lastId": 3780
+    },
+    {
+      "frame": 1000,
+      "rows": 2292,
+      "activeRows": 498,
+      "items": 498,
+      "ms": 21,
+      "firstId": -116,
+      "lastId": 3962
+    },
+    {
+      "frame": 1441,
+      "rows": 2415,
+      "activeRows": 624,
+      "items": 625,
+      "ms": 35.2,
+      "firstId": -116,
+      "lastId": -323
+    },
+    {
+      "frame": 1984,
+      "rows": 2562,
+      "activeRows": 763,
+      "items": 764,
+      "ms": 24.8,
+      "firstId": -116,
+      "lastId": -470
+    },
+    {
+      "frame": 3000,
+      "rows": 2796,
+      "activeRows": 992,
+      "items": 994,
+      "ms": 32.9,
+      "firstId": -39,
+      "lastId": -1027
+    },
+    {
+      "frame": 4321,
+      "rows": 3381,
+      "activeRows": 1567,
+      "items": 1568,
+      "ms": 50.4,
+      "firstId": -39,
+      "lastId": 5952
+    },
+    {
+      "frame": 6000,
+      "rows": 4481,
+      "activeRows": 2518,
+      "items": 2521,
+      "ms": 70.9,
+      "firstId": -39,
+      "lastId": 9107
+    },
+    {
+      "frame": 7419,
+      "rows": 5673,
+      "activeRows": 3445,
+      "items": 3452,
+      "ms": 110.7,
+      "firstId": -39,
+      "lastId": 22744
+    },
+    {
+      "frame": 7777,
+      "rows": 5316,
+      "activeRows": 3372,
+      "items": 3377,
+      "ms": 74.5,
+      "firstId": -39,
+      "lastId": 25880
+    },
+    {
+      "frame": 9000,
+      "rows": 5235,
+      "activeRows": 3297,
+      "items": 3299,
+      "ms": 90.1,
+      "firstId": -39,
+      "lastId": 35915
+    },
+    {
+      "frame": 9486,
+      "rows": 5152,
+      "activeRows": 3245,
+      "items": 3247,
+      "ms": 22.5,
+      "firstId": -39,
+      "lastId": 39634
+    }
+  ],
+  "comparisons": [
+    {
+      "frame": 0,
+      "sceneRows": 3877,
+      "v0Rows": 3877,
+      "sameIds": 3877,
+      "onlyScene": 0,
+      "onlyV0": 0,
+      "coreDiff": 0,
+      "maxPosDiff": 0,
+      "sampleDiff": []
+    },
+    {
+      "frame": 1984,
+      "sceneRows": 2562,
+      "v0Rows": 2562,
+      "sameIds": 2562,
+      "onlyScene": 0,
+      "onlyV0": 0,
+      "coreDiff": 0,
+      "maxPosDiff": 0,
+      "sampleDiff": []
+    },
+    {
+      "frame": 6000,
+      "sceneRows": 4481,
+      "v0Rows": 4481,
+      "sameIds": 4481,
+      "onlyScene": 0,
+      "onlyV0": 0,
+      "coreDiff": 0,
+      "maxPosDiff": 0,
+      "sampleDiff": []
+    },
+    {
+      "frame": 7419,
+      "sceneRows": 5673,
+      "v0Rows": 5673,
+      "sameIds": 5673,
+      "onlyScene": 0,
+      "onlyV0": 0,
+      "coreDiff": 0,
+      "maxPosDiff": 0,
+      "sampleDiff": []
+    },
+    {
+      "frame": 9486,
+      "sceneRows": 5152,
+      "v0Rows": 5152,
+      "sameIds": 5152,
+      "onlyScene": 0,
+      "onlyV0": 0,
+      "coreDiff": 0,
+      "maxPosDiff": 0,
+      "sampleDiff": []
+    }
+  ],
+  "oracle2751": {
+    "index": 2869,
+    "id": 2751,
+    "raw": {
+      "masterId": 109,
+      "ownerId": 1,
+      "type": 80,
+      "worldX": 93,
+      "worldY": 81,
+      "worldZ": null,
+      "hp": 4800,
+      "state": 2,
+      "facet": 5,
+      "spriteId": 8986,
+      "built": true,
+      "buildPts": 100,
+      "buildPtsRequired": 100,
+      "productionQueue": [
+        {
+          "unitId": 83,
+          "techId": -1,
+          "unitCount": 1
+        }
+      ],
+      "unifiedMapValue": 2166325506
+    },
+    "derived": {
+      "alive": true,
+      "dead": false,
+      "hpDisplay": 4800,
+      "maxHp": 4800,
+      "speed": null
+    },
+    "sprites": [
+      {
+        "spriteId": 8986,
+        "frame": 0,
+        "order": 60,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "spriteId": 8981,
+        "frame": 51,
+        "order": 90,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    ],
+    "action": {
+      "model": "Action",
+      "fields": {
+        "state": 6,
+        "target2Id": -1,
+        "targetId": 4025,
+        "targetX": 95.31455993652344,
+        "targetY": 76.34342193603516,
+        "type": 9
+      }
+    },
+    "productionAction": {
+      "model": "MakeObjectAction",
+      "fields": {
+        "objId": 83,
+        "state": 6,
+        "target2Id": -1,
+        "targetId": -1,
+        "type": 102,
+        "workDone": 58.895015716552734
+      }
+    },
+    "productionQueue": [
+      {
+        "unitId": 83,
+        "techId": -1,
+        "unitCount": 1
+      }
+    ]
+  },
+  "animation": {
+    "frameA": 1984,
+    "frameB": 1985,
+    "changedEntities": 350,
+    "examples": [
+      {
+        "id": 2751,
+        "masterId": 109,
+        "ownerId": 1,
+        "type": 80,
+        "at1984": [
+          {
+            "spriteId": 8986,
+            "frame": 0,
+            "order": 60,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "spriteId": 8981,
+            "frame": 51,
+            "order": 90,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "at1985": [
+          {
+            "spriteId": 8986,
+            "frame": 0,
+            "order": 60,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "spriteId": 8981,
+            "frame": 52,
+            "order": 90,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ]
+      },
+      {
+        "id": 2811,
+        "masterId": 212,
+        "ownerId": 1,
+        "type": 70,
+        "at1984": [
+          {
+            "spriteId": 1210,
+            "frame": 0,
+            "order": 60,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "at1985": [
+          {
+            "spriteId": 1210,
+            "frame": 2,
+            "order": 60,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ]
+      },
+      {
+        "id": 2813,
+        "masterId": 118,
+        "ownerId": 1,
+        "type": 70,
+        "at1984": [
+          {
+            "spriteId": 1297,
+            "frame": 37,
+            "order": 60,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "at1985": [
+          {
+            "spriteId": 1297,
+            "frame": 38,
+            "order": 60,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ]
+      },
+      {
+        "id": 2815,
+        "masterId": 212,
+        "ownerId": 1,
+        "type": 70,
+        "at1984": [
+          {
+            "spriteId": 1206,
+            "frame": 35,
+            "order": 60,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "at1985": [
+          {
+            "spriteId": 1206,
+            "frame": 37,
+            "order": 60,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ]
+      },
+      {
+        "id": 2817,
+        "masterId": 118,
+        "ownerId": 1,
+        "type": 70,
+        "at1984": [
+          {
+            "spriteId": 1301,
+            "frame": 27,
+            "order": 60,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "at1985": [
+          {
+            "spriteId": 1301,
+            "frame": 29,
+            "order": 60,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ]
+      },
+      {
+        "id": 2819,
+        "masterId": 212,
+        "ownerId": 1,
+        "type": 70,
+        "at1984": [
+          {
+            "spriteId": 1206,
+            "frame": 6,
+            "order": 60,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "at1985": [
+          {
+            "spriteId": 1206,
+            "frame": 7,
+            "order": 60,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ]
+      },
+      {
+        "id": 2821,
+        "masterId": 212,
+        "ownerId": 1,
+        "type": 70,
+        "at1984": [
+          {
+            "spriteId": 1210,
+            "frame": 28,
+            "order": 60,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "at1985": [
+          {
+            "spriteId": 1210,
+            "frame": 0,
+            "order": 60,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ]
+      },
+      {
+        "id": 2823,
+        "masterId": 212,
+        "ownerId": 1,
+        "type": 70,
+        "at1984": [
+          {
+            "spriteId": 1210,
+            "frame": 29,
+            "order": 60,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "at1985": [
+          {
+            "spriteId": 1210,
+            "frame": 1,
+            "order": 60,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ]
+      }
+    ]
+  },
+  "tc2751_1984": {
+    "index": 2869,
+    "id": 2751,
+    "raw": {
+      "masterId": 109,
+      "ownerId": 1,
+      "type": 80,
+      "worldX": 93,
+      "worldY": 81,
+      "worldZ": null,
+      "hp": 4800,
+      "state": 2,
+      "facet": 5,
+      "spriteId": 8986,
+      "built": true,
+      "buildPts": 100,
+      "buildPtsRequired": 100,
+      "productionQueue": [
+        {
+          "unitId": 83,
+          "techId": -1,
+          "unitCount": 1
+        }
+      ],
+      "unifiedMapValue": 2166325506
+    },
+    "derived": {
+      "alive": true,
+      "dead": false,
+      "hpDisplay": 4800,
+      "maxHp": 4800,
+      "speed": null
+    },
+    "sprites": [
+      {
+        "spriteId": 8986,
+        "frame": 0,
+        "order": 60,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      {
+        "spriteId": 8981,
+        "frame": 51,
+        "order": 90,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    ],
+    "action": {
+      "model": "Action",
+      "fields": {
+        "state": 6,
+        "target2Id": -1,
+        "targetId": 4025,
+        "targetX": 95.31455993652344,
+        "targetY": 76.34342193603516,
+        "type": 9
+      }
+    },
+    "productionAction": {
+      "model": "MakeObjectAction",
+      "fields": {
+        "objId": 83,
+        "state": 6,
+        "target2Id": -1,
+        "targetId": -1,
+        "type": 102,
+        "workDone": 58.895015716552734
+      }
+    },
+    "productionQueue": [
+      {
+        "unitId": 83,
+        "techId": -1,
+        "unitCount": 1
+      }
+    ]
+  },
+  "stats": {
+    "blockDecodes": 19,
+    "blockCacheHits": 3,
+    "blocksGunzipped": 19
+  },
+  "loadMs": 1,
+  "ok": true
+}

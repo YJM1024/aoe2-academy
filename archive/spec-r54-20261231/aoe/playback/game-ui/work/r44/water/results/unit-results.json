@@ -1,0 +1,266 @@
+{
+ "suite": "r44-water-unit",
+ "checks": 41,
+ "failed": 0,
+ "pass": true,
+ "results": [
+  {
+   "name": "A1 water-def.json is the untouched installed file",
+   "pass": true,
+   "detail": "59596e739ca7f22c211ed5f286951220b943964a1341a79eb9f2d4ded37d20d8"
+  },
+  {
+   "name": "A2 21 water types",
+   "pass": true,
+   "detail": 21
+  },
+  {
+   "name": "A3 names and order",
+   "pass": true,
+   "detail": "Default,Afternoon,Arctic,Calm,Choppy,Dark Night,Dimmed,Evening,Hurricane,Moonlit Night,Morning,Murky,Night,Noon,Ocean,Red Tide,Stormy,Sunrise,Sunset,Swamp,Tropical"
+  },
+  {
+   "name": "A4 every record has all 21 fields",
+   "pass": true,
+   "detail": 21
+  },
+  {
+   "name": "B1 Default g_waterColour = [1,1,1]",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "B2 Default g_skyColor = [1,1.5,1.25]",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "B3 Default g_specularColor = sun_color [1,1,1]",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "B4 Default g_lightDirection = [0.7,-0.68,0.45]",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "B5 Default scalars",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "B6 sky rotation radians = 178.5 * float32 0.017453292",
+   "pass": true,
+   "detail": 3.1154126219999996
+  },
+  {
+   "name": "B7 Evening sky colour / water colour come from the right field",
+   "pass": true,
+   "detail": "Evening"
+  },
+  {
+   "name": "B8 offsets table matches the binder order",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "B9 accessor 0x103245a00: out of range -> last, -1 -> last",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "B10 Dimmed differs from Default only in name, id and the seven-class table",
+   "pass": true,
+   "detail": [
+    "name_string_id",
+    "water_type_name",
+    "water_types_def"
+   ]
+  },
+  {
+   "name": "B11 seven water classes in record order",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "B12 Dimmed class table differs from Default (not a duplicate record)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "B13 public WATER_DEFAULT equals Default water_types_def",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "C1 Default colour = (seafloor*0.1*water_color + sky*2.0*sky_color)*depthAlpha + spec*...",
+   "pass": true,
+   "detail": {
+    "got": [
+     0.685,
+     1.095,
+     1.08
+    ],
+    "exp": [
+     0.685,
+     1.095,
+     1.08
+    ]
+   }
+  },
+  {
+   "name": "C2 depthAlpha is t4.w; output alpha without blend texture = depthAlpha",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "C3 visibility B (r0.z) multiplies only the specular term",
+   "pass": true,
+   "detail": {
+    "specDiff": -0.09813725490275005
+   }
+  },
+  {
+   "name": "C3b visibility alpha (r0.w) multiplies only the specular term",
+   "pass": true,
+   "detail": {
+    "specDiff": -0.07000000000000006
+   }
+  },
+  {
+   "name": "C3c visibility B is r0.z (blue, index 2) and visibility alpha is r0.w (index 3) per asm :30/:123-125",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "C4 blend texture multiplies rgb and alpha (sample == 1)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "C5 Evening water_color multiplies the seafloor term",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "D1 mirror reflection gives 1",
+   "pass": true,
+   "detail": 1
+  },
+  {
+   "name": "D2 opposite view gives 0 (max with 0)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "E1 matrix equals the 64 int32 read at 0x104d38168",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "E2 nine names in table order",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "E3 134 terrain blend types",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "E4 histogram of blend types",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "E5 blendTextureName maps bucket -> file (0..8)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "E6 column type = layer when layer != -1 else own",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "E7 row=layer, col=layer for layered dirt cells (0,0)->2 LandLand; (0,3)->1 WaterShore",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "E8 each bucket 0..7 occurs in the matrix; bucket 2 occurs",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "E9 unknown terrain id -> null (\"no basis, do not number\")",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "F1 current map: 14400 cells all bucket 2 (LandLand)",
+   "pass": true,
+   "detail": {
+    "cnt": [
+     0,
+     0,
+     14400,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "unknown": 0
+   }
+  },
+  {
+   "name": "F2 current map has no water terrain type so no water pixel is produced by this replay",
+   "pass": true,
+   "detail": [
+    -1,
+    3,
+    6,
+    11,
+    41,
+    48,
+    89,
+    110
+   ]
+  },
+  {
+   "name": "F3 map.json still has only four tile fields (no blend id column)",
+   "pass": true,
+   "detail": [
+    "shape",
+    "elevLevel",
+    "layerType",
+    "terrainType"
+   ]
+  },
+  {
+   "name": "G1 only app.js+index.html changed and 4 files added vs public",
+   "pass": true,
+   "detail": [
+    "added:terrainblend-data.js",
+    "added:water-def.json",
+    "added:waterdata.js",
+    "added:watermodel.js",
+    "changed:app.js",
+    "changed:index.html"
+   ]
+  },
+  {
+   "name": "G2 app.js diff is additive only (public is a prefix + suffix around the single insert)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "G3 index.html adds only three script tags before app.js",
+   "pass": true,
+   "detail": null
+  }
+ ]
+}

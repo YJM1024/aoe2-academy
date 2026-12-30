@@ -1,0 +1,3817 @@
+{
+  "schema": "w5-r25-promotion-gate/extra-probe/1",
+  "generatedAt": "2026-12-23T19:01:49.844Z",
+  "checks": [
+    {
+      "name": "snapshot-new 4 files == current production public/ 4 files (sha)",
+      "ok": true,
+      "detail": "{\"snapshot-new/app.js\":\"4818bdd95e7333753d892c0f2ad90dc16edf1d4904acd8a1703e56626fa6cd32\",\"snapshot-new/app.css\":\"84ef7e71c2af1e65bcf9ff8ccc08c862ee6494ec9f9b294bd01e19598ed42930\",\"snapshot-new/index.html\":\"dc11d69d366a79f8703e5f6b7bbd28bb74d9bcd01b528bac0d7803e5c0e07f5b\",\"snapshot-new/ui-fonts.js\":\"10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b\",\"public/app.js\":\"4818bdd95e7333753d892c0f2ad90dc16edf1d4904acd8a1703e56626fa6cd32\",\"public/app.css\":\"84ef7e71c2af1e65bcf9ff8ccc08c862ee6494ec9f9b294bd01e19598ed42930\",\"public/index.html\":\"dc11d69d366a79f8703e5f6b7bbd28bb74d9bcd01b528bac0d7803e5c0e07f5b\",\"public/ui-fonts.js\":\"10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b\",\"server.mjs\":\"9f43af6f34547c327adef533b94c6b4c110ac2d2769860d6c325a5068c26a38e\"}"
+    },
+    {
+      "name": "default: html has hudfix-score class; #score-panel computed left == 1562px, top 685px, width 356px, height 214px",
+      "ok": true,
+      "detail": "{\"left\":\"1562px\",\"top\":\"685px\",\"width\":\"356px\",\"height\":\"214px\",\"rect\":{\"x\":1562,\"y\":685,\"w\":356,\"h\":214},\"htmlClass\":\"hudfix-score r19-btntop r19-btnbot r19-rt r19-idle\",\"bg\":\"linear-gradient(rgba(37, 32, 21, 0.9) 0%, rgba(37, 32, 21, 0.9) 55%, rgba(34, 31, 23, 0.9) 100%)\",\"border\":\"0px\",\"shadow\":\"rgba(168, 150, 138, 0.85) 0px 2px 0px 0px inset, rgba(150, 128, 108, 0.8) 1px 0px 0px 0px inset, rgba(124, 110, 98, 0.75\",\"query\":\"\"}"
+    },
+    {
+      "name": "?hudfix=off: html lacks hudfix-score; #score-panel computed left == 1564px (base rule, no 2px side effect)",
+      "ok": true,
+      "detail": "{\"left\":\"1564px\",\"top\":\"685px\",\"width\":\"356px\",\"height\":\"214px\",\"rect\":{\"x\":1564,\"y\":685,\"w\":356,\"h\":214},\"htmlClass\":\"r19-btntop r19-btnbot r19-rt r19-idle\",\"bg\":\"linear-gradient(rgba(37, 32, 21, 0.9) 0%, rgba(37, 32, 21, 0.9) 55%, rgba(34, 31, 23, 0.9) 100%)\",\"border\":\"0px\",\"shadow\":\"rgba(168, 150, 138, 0.85) 0px 2px 0px 0px inset, rgba(150, 128, 108, 0.8) 1px 0px 0px 0px inset, rgba(124, 110, 98, 0.75\",\"query\":\"?hudfix=off\"}"
+    },
+    {
+      "name": "?mainmenu=0: enabled=false, open=false/visible=false, #mainmenu stays hidden, icon pointer-events none (not armed; cursor/title not set)",
+      "ok": true,
+      "detail": "{\"enabled\":false,\"open\":false,\"visible\":false,\"hiddenAttr\":true,\"icon\":{\"pointerEvents\":\"none\",\"cursor\":\"auto\",\"title\":\"菜单（装饰）\",\"inline\":null}}"
+    },
+    {
+      "name": "?mainmenu=0: REAL Esc → stays closed; REAL click on icon centre (elementFromPoint = map, not the icon) → stays closed; api.openMainMenu() no-op → open false; zero /mainmenu/ requests",
+      "ok": true,
+      "detail": "{\"esc\":{\"open\":false,\"visible\":false},\"click\":{\"open\":false,\"visible\":false},\"api\":{\"returned\":false,\"open\":false,\"visible\":false},\"hit0\":{\"id\":\"map\",\"tag\":\"CANVAS\"},\"urls\":[]}"
+    },
+    {
+      "name": "?mainmenu=1 compat: enabled=true, closed at boot",
+      "ok": true,
+      "detail": "{\"enabled\":true,\"open\":false}"
+    },
+    {
+      "name": "no runtime exceptions / console.error; only HTTP error is pre-existing incas.png 404; no other Log errors/warnings",
+      "ok": true,
+      "detail": "{\"exceptions\":[],\"consoleErrors\":[],\"realHttpErr\":[],\"realLog\":[],\"logCount\":4}"
+    }
+  ],
+  "measurements": {
+    "scoreDefault": {
+      "left": "1562px",
+      "top": "685px",
+      "width": "356px",
+      "height": "214px",
+      "rect": {
+        "x": 1562,
+        "y": 685,
+        "w": 356,
+        "h": 214
+      },
+      "htmlClass": "hudfix-score r19-btntop r19-btnbot r19-rt r19-idle",
+      "bg": "linear-gradient(rgba(37, 32, 21, 0.9) 0%, rgba(37, 32, 21, 0.9) 55%, rgba(34, 31, 23, 0.9) 100%)",
+      "border": "0px",
+      "shadow": "rgba(168, 150, 138, 0.85) 0px 2px 0px 0px inset, rgba(150, 128, 108, 0.8) 1px 0px 0px 0px inset, rgba(124, 110, 98, 0.75",
+      "query": ""
+    },
+    "scoreHudfixOff": {
+      "left": "1564px",
+      "top": "685px",
+      "width": "356px",
+      "height": "214px",
+      "rect": {
+        "x": 1564,
+        "y": 685,
+        "w": 356,
+        "h": 214
+      },
+      "htmlClass": "r19-btntop r19-btnbot r19-rt r19-idle",
+      "bg": "linear-gradient(rgba(37, 32, 21, 0.9) 0%, rgba(37, 32, 21, 0.9) 55%, rgba(34, 31, 23, 0.9) 100%)",
+      "border": "0px",
+      "shadow": "rgba(168, 150, 138, 0.85) 0px 2px 0px 0px inset, rgba(150, 128, 108, 0.8) 1px 0px 0px 0px inset, rgba(124, 110, 98, 0.75",
+      "query": "?hudfix=off"
+    },
+    "mainmenu0": {
+      "m0": {
+        "enabled": false,
+        "open": false,
+        "visible": false,
+        "hiddenAttr": true,
+        "icon": {
+          "pointerEvents": "none",
+          "cursor": "auto",
+          "title": "菜单（装饰）",
+          "inline": null
+        }
+      },
+      "esc": {
+        "open": false,
+        "visible": false
+      },
+      "click": {
+        "open": false,
+        "visible": false
+      },
+      "api": {
+        "returned": false,
+        "open": false,
+        "visible": false
+      },
+      "iconCentre": {
+        "x": 1878.5,
+        "y": 28
+      },
+      "hit0": {
+        "id": "map",
+        "tag": "CANVAS"
+      },
+      "mainmenuRequests": []
+    },
+    "mainmenu1": {
+      "enabled": true,
+      "open": false
+    }
+  },
+  "exceptions": [],
+  "consoleErrors": [],
+  "logErrors": [
+    {
+      "phase": "default",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "/ui-afri/civ/incas.png"
+    },
+    {
+      "phase": "hudfix-off",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "/ui-afri/civ/incas.png"
+    },
+    {
+      "phase": "mainmenu-0",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "/ui-afri/civ/incas.png"
+    },
+    {
+      "phase": "mainmenu-1",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "/ui-afri/civ/incas.png"
+    }
+  ],
+  "httpErrors": [
+    {
+      "phase": "default",
+      "url": "/ui-afri/civ/incas.png",
+      "status": 404
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui-afri/civ/incas.png",
+      "status": 404
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui-afri/civ/incas.png",
+      "status": 404
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui-afri/civ/incas.png",
+      "status": 404
+    }
+  ],
+  "responses": [
+    {
+      "phase": "default",
+      "url": "/",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/app.css",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui-afri/CivAfriTopbar.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui-afri/CivAfriResourcePanel.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/ResourceStone.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/Population.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui-afri/CivAfriBottombar.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/ResourceWood.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/ResourceFood.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/ResourceGold.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/IdleVillagerNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui-afri/CivAfriShieldDarkAgeNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui-afri/CivAfriMenuPanel.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui-afri/civ/ethiopians.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/MenuObjectivesNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/MenuDiplomacyNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/MenuMenuNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/MenuChatNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/MinimapFilterAllNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/MenuSettingsNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui-afri/CivAfriMapPanel.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/MinimapPlayerStatsNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui-afri/CivAfriCommandPanelCollapsed.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/DropDownButtonClosedNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/RecordedGamePreviousChapterNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/RecordedGameCheckboxUncheckedNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/RecordedGameNextChapterNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/RecordedGamePlayChapterNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/RecordedGamePauseNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/RecordedGameDefaultSpeedNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui-fonts.js",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/app.js",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/RecordedGameSpeedupExtraspeedupForwardNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/RecordedGameSpeedupForwardNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/BlackPanel_TL.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui-afri/CivAfriSingleSelectionPanel.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui-afri/CivAfriRecordPanelTableFull.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/CivAsiaSingleSelectionPanel.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/timeline.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/map.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/names.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/sprites.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/chat.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/reference.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/meta.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/sample-by-pict.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/summary.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/logs.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/terrain/terrain-map.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/hud-extra.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/world-sprites.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/camera.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/reference-cameras.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/masters-mini.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/MinimapFlareDisabled.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/RecordedGamePlayChapterNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/RecordedGameNextChapterDisabled.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/IdleVillagerDisabled.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/RecordedGamePreviousChapterDisabled.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/BlackPanel_BR.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/BlackPanel_BL.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/hud-players.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/renderpack/decay-lite-tight/viewer/summary.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/layers/palette.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/lite-frame-masks.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/renderpack/layers-lite-mask/manifest.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/font-msdf-mini.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/font-msdf-mini.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/ui-fonts.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui-afri/civ/malay.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui/RecordedGamePauseActive.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui-afri/civ/portuguese.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/terrain/mip1/g_des.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui-afri/civ/inca.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/terrain/mip1/g_ds2.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/terrain/mip1/g_fm1.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/terrain/mip1/g_fm2.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui-afri/civ/celts.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui-afri/civ/teutons.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui-afri/civ/byzantines.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui-afri/civ/wei.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui-afri/age-1.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/uifonts/combined_0005.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/uifonts/combined_0004.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/uifonts/combined_0003.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/uifonts/combined_0001.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/uifonts/combined_0002.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/terrain/mip1/g_fc1.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/api/frame?i=0",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/terrain/mip1/g_fc2.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/uifonts/combined_0000.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/terrain/mip1/g_for.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/terrain/mip1/g_fc3.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui-afri/age-4.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui-afri/age-3.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui-afri/age-2.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/ui-afri/civ/incas.png",
+      "status": 404
+    },
+    {
+      "phase": "default",
+      "url": "/sprites/derived/sprites/object_stone_mine_102/neutral.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/sprites/derived/sprites/object_tree_bush_b_1053/neutral.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/sprites/derived/sprites/object_tree_dragon_1051/neutral.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/sprites/derived/sprites/object_gold_mine_66/neutral.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/sprites/derived/sprites/unit_villager_female_base_293_idle/color-0.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/sprite-11202.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack-lite/viewer/sprite-8256.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/sprite-8482.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack-lite/viewer/sprite-10447.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/sprite-1301.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack-lite/viewer/sprite-1284.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/sprite-213.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/sprite-1592.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/sprite-8489.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/sprite-8171.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/sprite-1197.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack-lite/viewer/sprite-1193.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/sprite-2197.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/sprite-435.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/sprite-3241.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/sprite-3239.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack-lite/viewer/sprite-8497.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/sprite-3240.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack-lite/viewer/sprite-1976.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/sprite-2421.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/sprite-207.json",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/api/visibility?frame=0&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/api/visibility?frame=1&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/api/visibility?frame=2&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/api/visibility?frame=3&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/api/visibility?frame=4&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/api/visibility?frame=5&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/api/visibility?frame=6&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/api/visibility?frame=7&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/api/visibility?frame=1&policy=team1",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/api/visibility?frame=8&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/api/visibility?frame=0&policy=team1",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/api/visibility?frame=2&policy=team1",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/api/visibility?frame=3&policy=team1",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/api/visibility?frame=4&policy=team1",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack/sprites/11202/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack-lite/pages/8256/p000.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack/sprites/8482/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack-lite/pages/10447/p001.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack-lite/pages/1284/p001.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack/sprites/213/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack/sprites/1592/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack/sprites/8489/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack-lite/pages/10447/p003.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack/sprites/8171/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack-lite/pages/10447/p004.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack/sprites/1197/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack-lite/pages/1193/p000.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack-lite/pages/10447/p000.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack-lite/pages/1193/p002.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack/sprites/2197/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack/sprites/435/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack/sprites/3241/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack-lite/pages/1976/p006.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack/sprites/3240/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack-lite/pages/1284/p002.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack/sprites/3239/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack/sprites/207/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack-lite/pages/8497/p000.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack-lite/pages/1284/p003.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack/sprites/2421/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/assetpack-lite/pages/1976/p001.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/layers/11202/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/renderpack/layers-lite-mask/8256/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/renderpack/layers-lite-mask/8256/p0-mask.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/layers/8482/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/renderpack/layers-lite-mask/10447/p1-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/renderpack/layers-lite-mask/1284/p1-mask.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/renderpack/layers-lite-mask/1284/p1-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/layers/213/p0-player-7.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/layers/1592/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/layers/8489/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/layers/213/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/renderpack/layers-lite-mask/10447/p3-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/layers/8171/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/renderpack/layers-lite-mask/10447/p4-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/renderpack/layers-lite-mask/10447/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/layers/213/p0-player-0.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/layers/1197/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/layers/1197/p0-player-0.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/renderpack/layers-lite-mask/1193/p0-mask.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/renderpack/layers-lite-mask/1193/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/renderpack/layers-lite-mask/1193/p2-mask.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/renderpack/layers-lite-mask/1193/p2-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/layers/435/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/layers/435/p0-player-0.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/layers/2197/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/layers/2197/p0-player-0.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/renderpack/layers-lite-mask/1976/p6-mask.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/layers/3240/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/renderpack/layers-lite-mask/1976/p6-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/layers/3241/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/renderpack/layers-lite-mask/1284/p2-mask.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/renderpack/layers-lite-mask/1284/p2-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/layers/3239/p0-player-0.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/layers/207/p0-player-0.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/renderpack/layers-lite-mask/8497/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/layers/3239/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/layers/207/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/renderpack/layers-lite-mask/1284/p3-mask.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/renderpack/layers-lite-mask/1284/p3-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/layers/2421/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/renderpack/layers-lite-mask/1976/p1-mask.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/renderpack/layers-lite-mask/1976/p1-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/assetpack/layers/213/p0-player-1.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/end-assets/buttons/ButtonRedHover.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/data/end/dialog_defeat2_ornaments.png",
+      "status": 200
+    },
+    {
+      "phase": "default",
+      "url": "/end-assets/buttons/ButtonRedNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/?hudfix=off",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/app.css",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui-afri/CivAfriTopbar.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui-afri/CivAfriBottombar.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui-afri/CivAfriResourcePanel.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/ResourceWood.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/ResourceFood.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/ResourceGold.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/ResourceStone.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/Population.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/IdleVillagerNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/app.js",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui-fonts.js",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui-afri/CivAfriShieldDarkAgeNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui-afri/CivAfriMenuPanel.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui-afri/civ/ethiopians.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/MenuObjectivesNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/MenuChatNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/MenuDiplomacyNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/DropDownButtonClosedNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/RecordedGameNextChapterNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/RecordedGameSpeedupForwardNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui-afri/CivAfriMapPanel.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/RecordedGameCheckboxUncheckedNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/RecordedGameDefaultSpeedNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/MinimapFilterAllNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/RecordedGamePlayChapterNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/RecordedGameSpeedupExtraspeedupForwardNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/RecordedGamePreviousChapterNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/MenuSettingsNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui-afri/CivAfriSingleSelectionPanel.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/MinimapPlayerStatsNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui-afri/CivAfriCommandPanelCollapsed.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/MenuMenuNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/timeline.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/RecordedGamePauseNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/names.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/map.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/chat.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/sprites.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/reference.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/meta.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/sample-by-pict.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/world-sprites.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/summary.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/logs.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/terrain/terrain-map.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/masters-mini.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/RecordedGamePreviousChapterDisabled.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/RecordedGameNextChapterDisabled.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/MinimapFlareDisabled.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/IdleVillagerDisabled.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/BlackPanel_TL.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/reference-cameras.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/CivAsiaSingleSelectionPanel.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/camera.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/hud-extra.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/BlackPanel_BL.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui-afri/CivAfriRecordPanelTableFull.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/BlackPanel_BR.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/hud-players.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/renderpack/decay-lite-tight/viewer/summary.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/layers/palette.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/lite-frame-masks.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/renderpack/layers-lite-mask/manifest.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/font-msdf-mini.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/font-msdf-mini.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/ui-fonts.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui-afri/age-1.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui-afri/civ/celts.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/terrain/mip1/g_ds2.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/terrain/mip1/g_des.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/terrain/mip1/g_fm2.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/terrain/mip1/g_fm1.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui-afri/civ/byzantines.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui-afri/civ/malay.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/api/frame?i=0",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui/RecordedGamePauseActive.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui-afri/civ/teutons.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui-afri/civ/portuguese.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui-afri/civ/wei.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui-afri/civ/inca.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/uifonts/combined_0005.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/uifonts/combined_0001.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/uifonts/combined_0004.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/uifonts/combined_0002.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/uifonts/combined_0003.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/uifonts/combined_0000.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/terrain/mip1/g_fc1.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/terrain/mip1/g_fc2.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/terrain/mip1/g_for.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/terrain/mip1/g_fc3.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui-afri/age-4.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui-afri/age-3.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui-afri/age-2.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/ui-afri/civ/incas.png",
+      "status": 404
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/sprites/derived/sprites/object_stone_mine_102/neutral.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/sprites/derived/sprites/object_tree_bush_b_1053/neutral.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/sprites/derived/sprites/unit_villager_female_base_293_idle/color-0.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/sprites/derived/sprites/object_gold_mine_66/neutral.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/sprites/derived/sprites/object_tree_dragon_1051/neutral.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/sprite-11202.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack-lite/viewer/sprite-8256.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack-lite/viewer/sprite-10447.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/sprite-8482.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/sprite-1301.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack-lite/viewer/sprite-1284.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/sprite-213.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/sprite-1592.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/sprite-8489.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/sprite-8171.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/sprite-1197.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack-lite/viewer/sprite-1193.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/sprite-2197.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/sprite-435.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/sprite-3241.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack-lite/viewer/sprite-1976.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/sprite-3240.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack-lite/viewer/sprite-8497.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/sprite-207.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/sprite-3239.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/sprite-2421.json",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/api/visibility?frame=0&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/api/visibility?frame=1&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/api/visibility?frame=2&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/api/visibility?frame=3&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/api/visibility?frame=4&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/api/visibility?frame=5&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/api/visibility?frame=6&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/api/visibility?frame=7&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/api/visibility?frame=8&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/api/visibility?frame=0&policy=team1",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/api/visibility?frame=1&policy=team1",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/api/visibility?frame=2&policy=team1",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/api/visibility?frame=3&policy=team1",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/api/visibility?frame=4&policy=team1",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack/sprites/11202/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack/sprites/8482/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack-lite/pages/8256/p000.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack-lite/pages/10447/p001.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack/sprites/213/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack-lite/pages/1284/p001.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack/sprites/1592/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack-lite/pages/10447/p003.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack/sprites/8489/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack/sprites/8171/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack-lite/pages/10447/p004.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack-lite/pages/10447/p000.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack/sprites/1197/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack-lite/pages/1193/p002.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack/sprites/435/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack-lite/pages/1193/p000.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack/sprites/2197/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack/sprites/3241/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack-lite/pages/1976/p006.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack/sprites/3240/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack/sprites/3239/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack-lite/pages/1284/p002.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack-lite/pages/8497/p000.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack/sprites/207/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack-lite/pages/1284/p003.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack/sprites/2421/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/assetpack-lite/pages/1976/p001.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/layers/11202/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/renderpack/layers-lite-mask/8256/p0-mask.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/layers/8482/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/renderpack/layers-lite-mask/8256/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/renderpack/layers-lite-mask/10447/p1-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/renderpack/layers-lite-mask/1284/p1-mask.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/renderpack/layers-lite-mask/1284/p1-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/layers/1592/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/layers/213/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/layers/213/p0-player-7.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/renderpack/layers-lite-mask/10447/p3-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/layers/8489/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/renderpack/layers-lite-mask/10447/p4-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/layers/8171/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/layers/213/p0-player-0.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/renderpack/layers-lite-mask/10447/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/layers/1197/p0-player-0.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/layers/1197/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/renderpack/layers-lite-mask/1193/p0-mask.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/renderpack/layers-lite-mask/1193/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/renderpack/layers-lite-mask/1193/p2-mask.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/renderpack/layers-lite-mask/1193/p2-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/layers/435/p0-player-0.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/layers/435/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/layers/2197/p0-player-0.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/layers/3241/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/layers/2197/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/renderpack/layers-lite-mask/1976/p6-mask.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/renderpack/layers-lite-mask/1976/p6-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/layers/3240/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/renderpack/layers-lite-mask/1284/p2-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/renderpack/layers-lite-mask/1284/p2-mask.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/layers/3239/p0-player-0.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/renderpack/layers-lite-mask/8497/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/layers/3239/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/layers/207/p0-player-0.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/layers/207/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/renderpack/layers-lite-mask/1284/p3-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/renderpack/layers-lite-mask/1284/p3-mask.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/layers/2421/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/renderpack/layers-lite-mask/1976/p1-mask.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/renderpack/layers-lite-mask/1976/p1-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/assetpack/layers/213/p0-player-1.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/end-assets/buttons/ButtonRedHover.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/data/end/dialog_defeat2_ornaments.png",
+      "status": 200
+    },
+    {
+      "phase": "hudfix-off",
+      "url": "/end-assets/buttons/ButtonRedNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/?mainmenu=0",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/app.css",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui-afri/CivAfriTopbar.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui-afri/CivAfriBottombar.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui-fonts.js",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/app.js",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/ResourceWood.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/ResourceFood.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui-afri/CivAfriResourcePanel.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/ResourceGold.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/ResourceStone.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/Population.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/IdleVillagerNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui-afri/CivAfriMenuPanel.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/MenuObjectivesNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui-afri/CivAfriShieldDarkAgeNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui-afri/civ/ethiopians.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/MenuSettingsNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/MenuChatNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/MenuDiplomacyNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/MinimapFilterAllNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/MinimapPlayerStatsNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/DropDownButtonClosedNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/RecordedGamePauseNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/MenuMenuNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui-afri/CivAfriCommandPanelCollapsed.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/RecordedGamePreviousChapterNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/RecordedGameNextChapterNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/RecordedGameSpeedupForwardNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/RecordedGameSpeedupExtraspeedupForwardNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui-afri/CivAfriMapPanel.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/RecordedGamePlayChapterNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/RecordedGameCheckboxUncheckedNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/RecordedGameDefaultSpeedNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/timeline.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/names.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/sprites.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui-afri/CivAfriSingleSelectionPanel.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/map.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/chat.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/reference.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/meta.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/sample-by-pict.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/terrain/terrain-map.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/world-sprites.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/logs.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/hud-extra.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/summary.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/masters-mini.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/camera.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/reference-cameras.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/RecordedGamePreviousChapterDisabled.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/MinimapFlareDisabled.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/IdleVillagerDisabled.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/RecordedGameNextChapterDisabled.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/BlackPanel_TL.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/BlackPanel_BR.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/BlackPanel_BL.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui-afri/CivAfriRecordPanelTableFull.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/CivAsiaSingleSelectionPanel.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/hud-players.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/renderpack/decay-lite-tight/viewer/summary.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/layers/palette.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/lite-frame-masks.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/renderpack/layers-lite-mask/manifest.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/font-msdf-mini.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/font-msdf-mini.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/ui-fonts.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui-afri/age-1.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui-afri/civ/malay.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/terrain/mip1/g_ds2.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/terrain/mip1/g_des.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/terrain/mip1/g_fm2.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/terrain/mip1/g_fm1.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/api/frame?i=0",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui/RecordedGamePauseActive.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui-afri/civ/portuguese.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui-afri/civ/byzantines.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui-afri/civ/celts.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui-afri/civ/inca.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui-afri/civ/teutons.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui-afri/civ/wei.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/uifonts/combined_0005.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/uifonts/combined_0004.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/uifonts/combined_0003.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/uifonts/combined_0001.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/uifonts/combined_0002.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/uifonts/combined_0000.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/terrain/mip1/g_fc1.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/terrain/mip1/g_fc2.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/terrain/mip1/g_for.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/terrain/mip1/g_fc3.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui-afri/age-2.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui-afri/age-3.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui-afri/age-4.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/ui-afri/civ/incas.png",
+      "status": 404
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/sprites/derived/sprites/object_stone_mine_102/neutral.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/sprites/derived/sprites/object_tree_bush_b_1053/neutral.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/sprites/derived/sprites/unit_villager_female_base_293_idle/color-0.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/sprites/derived/sprites/object_gold_mine_66/neutral.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/sprites/derived/sprites/object_tree_dragon_1051/neutral.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack-lite/viewer/sprite-8256.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/sprite-8482.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack-lite/viewer/sprite-10447.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/sprite-1301.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack-lite/viewer/sprite-1284.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/sprite-11202.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/sprite-213.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/sprite-1592.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/sprite-8489.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/sprite-8171.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/sprite-1197.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack-lite/viewer/sprite-1193.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/sprite-2197.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/sprite-435.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/sprite-3241.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack-lite/viewer/sprite-1976.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/sprite-3240.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/sprite-3239.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/api/visibility?frame=0&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/api/visibility?frame=1&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/api/visibility?frame=2&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack-lite/viewer/sprite-8497.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/sprite-207.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/sprite-2421.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/api/visibility?frame=6&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/api/visibility?frame=3&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/api/visibility?frame=4&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/api/visibility?frame=5&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/api/visibility?frame=7&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/api/visibility?frame=8&policy=union",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/api/visibility?frame=0&policy=team1",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/api/visibility?frame=4&policy=team1",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/api/visibility?frame=1&policy=team1",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/api/visibility?frame=2&policy=team1",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/api/visibility?frame=3&policy=team1",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack/sprites/11202/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack-lite/pages/8256/p000.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack-lite/pages/10447/p001.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack-lite/pages/1284/p001.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack/sprites/8482/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack/sprites/213/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack/sprites/1592/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack-lite/pages/10447/p003.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack/sprites/8489/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack/sprites/8171/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack-lite/pages/10447/p004.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack-lite/pages/10447/p000.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack/sprites/1197/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack-lite/pages/1193/p000.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack-lite/pages/1193/p002.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack/sprites/2197/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack/sprites/435/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack/sprites/3241/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack-lite/pages/1976/p006.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack/sprites/3240/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack-lite/pages/1284/p002.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack/sprites/3239/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack/sprites/207/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack-lite/pages/8497/p000.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack-lite/pages/1284/p003.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack/sprites/2421/atlas-main.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/assetpack-lite/pages/1976/p001.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/layers/11202/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/renderpack/layers-lite-mask/8256/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/layers/8482/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/renderpack/layers-lite-mask/8256/p0-mask.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/renderpack/layers-lite-mask/10447/p1-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/renderpack/layers-lite-mask/1284/p1-mask.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/renderpack/layers-lite-mask/1284/p1-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/layers/213/p0-player-7.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/layers/213/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/layers/1592/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/layers/8489/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/renderpack/layers-lite-mask/10447/p3-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/layers/8171/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/renderpack/layers-lite-mask/10447/p4-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/renderpack/layers-lite-mask/10447/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/layers/213/p0-player-0.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/layers/1197/p0-player-0.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/layers/1197/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/renderpack/layers-lite-mask/1193/p0-mask.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/renderpack/layers-lite-mask/1193/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/renderpack/layers-lite-mask/1193/p2-mask.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/renderpack/layers-lite-mask/1193/p2-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/layers/435/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/layers/435/p0-player-0.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/layers/2197/p0-player-0.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/layers/3241/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/layers/2197/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/renderpack/layers-lite-mask/1976/p6-mask.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/renderpack/layers-lite-mask/1976/p6-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/layers/3240/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/renderpack/layers-lite-mask/1284/p2-mask.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/renderpack/layers-lite-mask/1284/p2-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/layers/3239/p0-player-0.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/layers/3239/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/renderpack/layers-lite-mask/8497/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/layers/207/p0-player-0.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/layers/207/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/renderpack/layers-lite-mask/1284/p3-mask.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/renderpack/layers-lite-mask/1284/p3-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/layers/2421/p0-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/renderpack/layers-lite-mask/1976/p1-mask.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/renderpack/layers-lite-mask/1976/p1-shadow.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/assetpack/layers/213/p0-player-1.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/data/end/dialog_defeat2_ornaments.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/end-assets/buttons/ButtonRedNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-0",
+      "url": "/end-assets/buttons/ButtonRedHover.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/?mainmenu=1",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/app.css",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui-afri/CivAfriTopbar.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui-afri/CivAfriBottombar.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui-afri/CivAfriResourcePanel.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/ResourceWood.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui-fonts.js",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/ResourceFood.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/ResourceGold.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/ResourceStone.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/app.js",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/IdleVillagerNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/Population.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui-afri/CivAfriShieldDarkAgeNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/timeline.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/map.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/names.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/sprites.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/reference.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/chat.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/meta.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/sample-by-pict.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/assetpack/summary.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/logs.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/world-sprites.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/terrain/terrain-map.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/masters-mini.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/hud-extra.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/camera.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/reference-cameras.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui-afri/CivAfriSingleSelectionPanel.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui-afri/CivAfriMapPanel.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui-afri/CivAfriCommandPanelCollapsed.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/hud-players.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui-afri/civ/ethiopians.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/RecordedGamePreviousChapterNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui-afri/CivAfriMenuPanel.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/MinimapFilterAllNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/MinimapPlayerStatsNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/RecordedGameNextChapterNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/RecordedGamePlayChapterNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/RecordedGamePauseNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/RecordedGameDefaultSpeedNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/RecordedGameSpeedupExtraspeedupForwardNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/RecordedGameSpeedupForwardNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/RecordedGameCheckboxUncheckedNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/MenuObjectivesNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/MenuChatNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/MenuDiplomacyNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/MenuMenuNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/MenuSettingsNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/DropDownButtonClosedNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui-afri/CivAfriRecordPanelTableFull.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/CivAsiaSingleSelectionPanel.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/BlackPanel_TL.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/BlackPanel_BL.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/BlackPanel_BR.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/IdleVillagerDisabled.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/renderpack/decay-lite-tight/viewer/summary.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/RecordedGameNextChapterDisabled.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/RecordedGamePreviousChapterDisabled.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/MinimapFlareDisabled.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/assetpack/layers/palette.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/lite-frame-masks.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/renderpack/layers-lite-mask/manifest.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/font-msdf-mini.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/font-msdf-mini.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/ui-fonts.json",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/terrain/mip1/g_des.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/terrain/mip1/g_fm1.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/terrain/mip1/g_fm2.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/api/frame?i=0",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/uifonts/combined_0005.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/uifonts/combined_0003.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/uifonts/combined_0004.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/uifonts/combined_0001.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/uifonts/combined_0002.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/uifonts/combined_0000.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui-afri/age-1.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui-afri/civ/byzantines.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui-afri/civ/teutons.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui-afri/civ/malay.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui-afri/civ/celts.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui-afri/civ/wei.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui-afri/civ/inca.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui-afri/civ/portuguese.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui/RecordedGamePauseActive.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/terrain/mip1/g_ds2.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/terrain/mip1/g_fc2.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/terrain/mip1/g_fc1.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/terrain/mip1/g_fc3.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/terrain/mip1/g_for.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui-afri/age-3.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui-afri/age-2.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui-afri/civ/incas.png",
+      "status": 404
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/ui-afri/age-4.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/data/end/dialog_defeat2_ornaments.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/end-assets/buttons/ButtonRedNormal.png",
+      "status": 200
+    },
+    {
+      "phase": "mainmenu-1",
+      "url": "/end-assets/buttons/ButtonRedHover.png",
+      "status": 200
+    }
+  ],
+  "hashes": {
+    "snapshot-new/app.js": "4818bdd95e7333753d892c0f2ad90dc16edf1d4904acd8a1703e56626fa6cd32",
+    "snapshot-new/app.css": "84ef7e71c2af1e65bcf9ff8ccc08c862ee6494ec9f9b294bd01e19598ed42930",
+    "snapshot-new/index.html": "dc11d69d366a79f8703e5f6b7bbd28bb74d9bcd01b528bac0d7803e5c0e07f5b",
+    "snapshot-new/ui-fonts.js": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+    "public/app.js": "4818bdd95e7333753d892c0f2ad90dc16edf1d4904acd8a1703e56626fa6cd32",
+    "public/app.css": "84ef7e71c2af1e65bcf9ff8ccc08c862ee6494ec9f9b294bd01e19598ed42930",
+    "public/index.html": "dc11d69d366a79f8703e5f6b7bbd28bb74d9bcd01b528bac0d7803e5c0e07f5b",
+    "public/ui-fonts.js": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+    "server.mjs": "9f43af6f34547c327adef533b94c6b4c110ac2d2769860d6c325a5068c26a38e"
+  },
+  "ok": true,
+  "finishedAt": "2026-12-23T19:02:48.661Z"
+}

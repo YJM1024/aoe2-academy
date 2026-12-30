@@ -1,0 +1,15 @@
+{
+ "schema": "r38-fx/fx17-check/1",
+ "source": "cand/app.js",
+ "generatedAt": "2026-12-27T08:19:49.312Z",
+ "tests": {
+  "elapsed seconds = (tick-start)/1000 (0x292f67c-fcvt/0x447a0000)": true,
+  "progress: kind1 & elapsed<duration => elapsed/duration else 1 (0x292f690-6b0)": true,
+  "start fade: ended when passed>=dur, else progress*(1-passed/dur) (0x292f6bc-6ec)": true,
+  "fade trigger: only kind10==1 && kind18==3; remain>0=>0; else tick+max(0,trunc(remain*1000)) (0x292f6f0-734)": true,
+  "frame index: (trunc(rounds*perRound*progress) mod perRound)+first through table (0x292f8b0-8d8)": true,
+  "life mode1: elapsed<life => elapsed/life else stop(null); mode2: frac((elapsed+phase)/life) (0x292f7e4, 0x292f894)": true,
+  "wait countdown left-dt; type1 start tick = tick - trunc(f54*life*1000)": true
+ },
+ "ok": true
+}

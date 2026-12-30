@@ -1,0 +1,206 @@
+--- snapshot-prod/app.js	2026-12-25 16:09:28
++++ candidate/app.js	2026-12-25 18:50:14
+@@ -94,6 +94,35 @@
+   return o;
+ })();
+ window.__R19__ = R19;
++// ===== R28-C6 HUD-CLEAN (isolated candidate; evidence: playback/engine-spec/W3-R28-UI-EVIDENCE-2026-12-25.md) =====
++// default: right-side fitted score list removed (scorepanel.json has only a 400x400 BlackPanel and Font3/48, no row widgets).
++// ?oldsb=1 restores the old fitted visual + drawScoreboard for A/B comparison only.
++const OLDSB = new URLSearchParams(location.search).get('oldsb') === '1';
++if (OLDSB) { document.documentElement.classList.add('oldsb'); const _sp = document.getElementById('score-panel'); if (_sp) _sp.hidden = false; }
++window.__OLDSB__ = OLDSB;
++// default: stats-page reference-fit (background LUT, text gain/gamma, title placement) disabled; ?statfit=1 restores it for comparison.
++const STATFIT = new URLSearchParams(location.search).get('statfit') === '1';
++window.__STATFIT__ = STATFIT;
++// notification / chat / banner: real BlackPanel_* nine-slice pieces from widgetui (original /ui assets, 22px source -> 11px at 1080p).
++(function r28NineSlice() {
++  // 9-slice of the 22x22 BlackPanel_* pieces: corners 11x11, edges stretched between them (all explicit px strings).
++  const FULL = 'calc(100% - 22px)', R = 'calc(100% - 11px)';
++  const pos = {
++    TL: { left: '0px', top: '0px', width: '11px', height: '11px' }, TC: { left: '11px', top: '0px', width: FULL, height: '11px' }, TR: { left: R, top: '0px', width: '11px', height: '11px' },
++    CL: { left: '0px', top: '11px', width: '11px', height: FULL }, CC: { left: '11px', top: '11px', width: FULL, height: FULL }, CR: { left: R, top: '11px', width: '11px', height: FULL },
++    BL: { left: '0px', top: R, width: '11px', height: '11px' }, BC: { left: '11px', top: R, width: FULL, height: '11px' }, BR: { left: R, top: R, width: '11px', height: '11px' } };
++  const run = () => { for (const host of document.querySelectorAll('[data-bp9]')) {
++    if (host.querySelector(':scope > .bp9')) continue;
++    const ref = host.firstChild;
++    for (const k of ['TL', 'TC', 'TR', 'CL', 'CC', 'CR', 'BL', 'BC', 'BR']) {
++      const im = document.createElement('img'); im.className = 'bp9 bp9-' + k; im.alt = ''; im.draggable = false;
++      im.src = '/ui/BlackPanel_' + k + '.png';
++      const q = pos[k]; im.style.position = 'absolute'; im.style.left = q.left; im.style.top = q.top; im.style.width = q.width; im.style.height = q.height;
++      host.insertBefore(im, ref);
++    }
++  } };
++  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
++})();
+ if (HUDNEXT.minimap) {
+   const _stage = document.getElementById('stage') || document.body;
+   // opacity:0 keeps the placeholder imgs in the layer tree (pointer-events:none); a residual +-1..2 Chromium software-raster AA drift
+@@ -1556,7 +1585,12 @@
+ // CivAfri age shields, civ techtree emblems and player-colour number boxes (see updateRecordTableDom).
+ // R19: reference colour-box fills measured on the score table (pure 8-colour player palette; PCOL is the pastel HUD palette).
+ const R19_RTCOL = ['#405bff', '#ff0000', '#00ff00', '#ffff00', '#00ffff', '#ff00ff', '#797979', '#ff9600'];
+-const RT = { left: 258, top: 873, w: 684, h: 206.5, rowTop0: 58.2, rowPitch: 16.57, baseline0: 72.2, nameX: 97, numX: 55.5 };
++/* R28-C6: RT geometry now from commandpanel.json BackgroundRight (x=516 design override) StatTables Anchor(33,84) + ListBox TopLeft(33,116,1190x262)
++   linesize 30 linespacer 1.5, columns 30,30,30,30,330,154.. (all x0.5). Font0/30 -> 15px; TextColor (57,28,27); header Font2/32 -> 16px.
++   The old reference-fitted values (rowTop0 58.2 / pitch 16.57 / baseline 72.2 / nameX 97 / numX 55.5 / white self row) are gone and kept only as ?rtfit=1. */
++const RTFIT = new URLSearchParams(location.search).get('rtfit') === '1';
++const RT = RTFIT ? { left: 258, top: 873, w: 684, h: 206.5, rowTop0: 58.2, rowPitch: 16.57, baseline0: 72.2, nameX: 97, numX: 55.5 }
++  : { left: 258, top: 873, w: 684, h: 206.5, rowTop0: 58, rowPitch: 15.75, baseline0: 70, nameX: 78.5, numX: 23.5 };
+ const RT_AGE_FILE = ['Dark', 'Feudal', 'Castle', 'Imperial'];
+ // civId -> widgetui menu_techtree_<civ>.png basename for the 8 players of this replay (raw.civId; the derive
+ // civName table is stale and names Koreans/Khmer for ids 25/24 - names.civs + the reference icons agree on
+@@ -1589,21 +1623,25 @@
+ function drawRecordTable(ctx) {
+   const rows = recordTableRows(ST.frame).slice(0, 8);
+   if (!rows.length) return;
+-  const L = RT.left, T = RT.top, ink = '#3a1e1b';
+-  // header: 得分 is left-aligned at x=23; the other five labels are centred over their widget columns.
+-  drawText(ctx, '得分', L + 23, T + 54.0, 16, ink, {});
+-  for (const [label, cx] of [['得分总计', 264.5], ['军事', 341.5], ['经济', 419], ['科技', 496], ['社会', 573]]) drawText(ctx, label, L + cx, T + 54.0, 16, ink, { align: 'center' });
+-  const colCx = [279.5, 357, 434, 511, 588.5];
++  const L = RT.left, T = RT.top, ink = '#391c1b';
++  if (RTFIT) {
++    drawText(ctx, '得分', L + 23, T + 54.0, 16, '#3a1e1b', {});
++    for (const [label, cx] of [['得分总计', 264.5], ['军事', 341.5], ['经济', 419], ['科技', 496], ['社会', 573]]) drawText(ctx, label, L + cx, T + 54.0, 16, '#3a1e1b', { align: 'center' });
++  } else {
++    // commandpanel.json OverviewStats HeaderAnchor(33,84): HeaderLabel(0,0,420x30 CentreLeft, TextOffset x=10), then 154x30 CentreCentre labels.
++    drawText(ctx, '得分', L + 16.5 + 5, T + 42 + 11, 16, ink, {});
++    for (const [label, cx] of [['得分总计', 248.5], ['军事', 325.5], ['经济', 402.5], ['科技', 479.5], ['社会', 556.5]]) drawText(ctx, label, L + cx, T + 42 + 11, 16, ink, { align: 'center' });
++  }
++  const colCx = RTFIT ? [279.5, 357, 434, 511, 588.5] : [280, 357, 434, 511, 588];
+   rows.forEach((p, i) => {
+     const base = T + RT.baseline0 + i * RT.rowPitch, self = p.k === 1;
+-    const col = self ? '#fffdf8' : ink, vcol = self ? '#f6eee6' : ink;
+-    // R19.rt: ref row number is ~1-2px narrower/lower-left than the prototype's 16px draw; 14px at x=53.5, +0.5px baseline.
+-    if (R19.rt) drawText(ctx, String(p.k), L + 53.5, base + 0.5, 14, '#140c05', { align: 'center' });
+-    else drawText(ctx, String(p.k), L + RT.numX, base, 16, '#140c05', { align: 'center' });
+-    drawText(ctx, p.n, L + RT.nameX, base, 16, col, { maxWidth: 165 });
++    const col = RTFIT ? (self ? '#fffdf8' : '#3a1e1b') : ink, vcol = RTFIT ? (self ? '#f6eee6' : '#3a1e1b') : ink;
++    if (RTFIT && R19.rt) drawText(ctx, String(p.k), L + 53.5, base + 0.5, 14, '#140c05', { align: 'center' });
++    else drawText(ctx, String(p.k), L + RT.numX, base, RTFIT ? 16 : 15, RTFIT ? '#140c05' : ink, { align: 'center' });
++    drawText(ctx, p.n, L + RT.nameX, base, RTFIT ? 16 : 15, col, { maxWidth: 165 });
+     const sg = p.sg;
+     const vals = [sg ? sg.tot : p.score, sg ? sg.m : null, sg ? sg.e : null, sg ? sg.t : null, sg ? sg.s : null];
+-    for (let j = 0; j < 5; j++) drawText(ctx, vals[j] == null ? '—' : String(Math.round(vals[j])), L + colCx[j], base, 16, vcol, { align: 'center' });
++    for (let j = 0; j < 5; j++) drawText(ctx, vals[j] == null ? '—' : String(Math.round(vals[j])), L + colCx[j], base, RTFIT ? 16 : 15, vcol, { align: 'center' });
+   });
+ }
+ 
+@@ -1716,7 +1754,8 @@
+       NOT reproduced (it is not in the data; see W3-PRODUCTION-SELECTION-AUDIT.md). No HP bars / count text
+       are invented for the queue cells because q carries neither. Icon art is the untinted extracted original;
+       the game's blue player-colour recolour is not applied here. */
+-const SELCARD_MODE = new URLSearchParams(location.search).get('selcard') !== '0';
++// R28-C6: the selection card geometry/stat whitelist is reference-fitted (W3 §4-7); default OFF, ?selcard=1 restores it.
++const SELCARD_MODE = new URLSearchParams(location.search).get('selcard') === '1';
+ const SEL_STATS = {
+   109: [['StatIconsGarrison', '15/15'], ['StatIconsArmor', '4/6'], ['StatIconsPierceAttack', '5 (10)'], ['StatIconsRange', '6'], ['StatIconsReloadTime', '2']],
+   12: [['StatIconsArmor', '2/9']],
+@@ -1735,6 +1774,7 @@
+ }
+ function selObjectImg(name) { return selUiImg('objects/' + name + '.png'); }
+ function drawSelectionCard(ctx) {
++  if (!SELCARD_MODE) return; // R28-C6 default: no ref-fitted selection-card text/geometry
+   if (!ST.font) return;
+   const r = findRow(ST.selectedId); if (!r) return;
+   const o = ST.names.objects[String(r.m)] || {}; const name = o.zh || `对象 #${r.m}`;
+@@ -1825,14 +1865,16 @@
+   const f = ST.frame, p1 = ST.players.frames[f]?.p.find((p) => p.k === 1);
+   if (p1) {
+     const vals = [['#res-wood', fmtFloor(p1.w)], ['#res-food', fmtFloor(p1.f)], ['#res-gold', fmtFloor(p1.g)], ['#res-stone', fmtFloor(p1.s)], ['#res-pop', `${p1.pop}/${p1.cap ?? '—'}`]];
+-    for (const [sel, text] of vals) { const r = stageRect(sel); if (r) drawText(ctx, text, r.x, r.y + 19, 20, '#fbf3df', { shadow: true, maxWidth: r.w }); }
++    // resourcepanel.json: Font0/34 -> 17px, TextColor white, no shadow in JSON. AgeTextLabel Font2/44 -> 22px white.
++    for (const [sel, text] of vals) { const r = stageRect(sel); if (r) drawText(ctx, text, r.x, r.y + 16, 17, '#ffffff', { maxWidth: r.w }); }
+     const ar = stageRect('#hud-age'); const abs = ageBarState(ST.timeline.frameTimes[f], p1, ST.extra);
+-    if (ar) drawText(ctx, abs.label, ar.x + ar.w / 2, ar.y + 18, 22, '#fff0c0', { align: 'center', shadow: true });
++    if (ar) drawText(ctx, abs.label, ar.x + ar.w / 2, ar.y + 18, 22, '#ffffff', { align: 'center' });
+   }
+   // clock: single line "HH:MM:SS (快 - 2.0) (极限)" left-aligned at x=850, 22 px (reference 10/14/02). The two
+   // suffix labels are only mapped for this match's raw options (gameSpeed=2 -> "快 - 2.0", turboEnabled -> "极限");
+   // other values render no suffix rather than a guessed label. clockSpeedSuffix() returns '' without hud-extra.
+-  drawText(ctx, fmtHMS(ST.timeline.frameTimes[f]) + clockSpeedSuffix(), 850, 23, 22, '#ffedc4', { shadow: true });
++  // worldtimerpanel.json WorldTimerLabel TopLeft(0,12) 1000x40 -> (850,6,500x20) Font3/40 -> 20px white; no fitted suffix text.
++  drawText(ctx, fmtHMS(ST.timeline.frameTimes[f]), 850, 6 + 16, 20, '#ffffff', {});
+   // event log (last 5 mapped entries): real template text coloured by player; no timestamps (matches game log box text-only layout)
+   const lr = stageRect('#event-log'); const entries = ST.logs.entries.filter((e) => e.frame <= f).slice(-5);
+   if (lr) { let y = lr.y + 1; for (const e of entries) { const col = TEXTCOL[playerColorIndexByOwner(e.ownerId)] || '#eadfbe'; drawText(ctx, e.text, lr.x + 2, y + 16, 20, e.kind === 'field' ? '#f3e7c8' : col, { shadow: true, maxWidth: lr.w - 4 }); y += 21.4; } }
+@@ -1841,7 +1883,7 @@
+   if (chr) { let y = chr.y + 1; const lineH = 22; let used = 0; const maxLines = Math.floor(chr.h / lineH); for (const c of chats) { const p = pmap.find((x) => x.k === c.playerId); const nm = p ? `P${p.k} ${p.n || ''}` : '玩家'; const col = p ? (TEXTCOL[p.c] || '#ffd98a') : '#ffd98a'; const segRuns = (c.segments && c.segments.length) ? c.segments.map((s) => s.kind === 'player' ? { text: s.text, color: TEXTCOL[s.colorId] || '#ffd98a', size: 20 } : { text: s.text, color: '#f4ecd4', size: 20 }) : [{ text: c.text, color: '#f4ecd4', size: 20 }];
+       const runs = [{ text: nm + '：', color: col, size: 20 }, ...segRuns]; const n = drawRichWrapped(ctx, runs, chr.x + 2, y, chr.w - 4, lineH, maxLines - used); y += n * lineH; used += n; if (used >= maxLines) break; } }
+   // t84 scoreboard: player-colour rank blocks, dual score/team mean, civ + age badges, team grouping (see drawScoreboard)
+-  scoreboardLoadIcons(); drawScoreboard(ctx);
++  if (OLDSB) { scoreboardLoadIcons(); drawScoreboard(ctx); } // R28-C6: default off
+   // t80: default no-selection bottom panel = RecordPanelTableFull with real scoreGroups (debug mode keeps the old text).
+   if (ST.selectedId === null && !ST.debug) drawRecordTable(ctx);
+   else if (ST.selectedId !== null && !ST.debug) drawSelectionCard(ctx);
+@@ -1874,17 +1916,9 @@
+     $('#res-pop').textContent = `${p1.pop}/${p1.cap ?? '—'}`;
+     const abs = ageBarState(ms, p1, ST.extra);
+     $('#hud-age').textContent = abs.label;
+-    const ageBar = $('#age-bar'), ageFill = $('#age-bar-fill');
+-    if (ageBar) ageBar.hidden = abs.mode !== 'progress';
+-    if (ageFill) ageFill.style.width = abs.mode === 'progress' ? (abs.p * 100).toFixed(2) + '%' : '0';
+-    const ash = $('#age-shield');
+-    if (ash) {
+-      const ageFile = RT_AGE_FILE[clamp(Number(p1.age) || 0, 0, 3)];
+-      const want = (ST.skin === 'asia' ? '/ui/CivAsiaShield' : '/ui-afri/CivAfriShield') + ageFile + 'AgeNormal.png';
+-      if (ash.getAttribute('src') !== want) ash.setAttribute('src', want);
+-    }
++    // R28-C6: fitted age-bar progress fill and the CivAfri age shield are REMOVED from default (no engine data / no widget reference).
+   }
+-  $('#clock-main').textContent = fmtHMS(ms) + clockSpeedSuffix();
++  $('#clock-main').textContent = fmtHMS(ms);
+   $('#clock-state').textContent = ST.playing ? '回放中' : '已暂停';
+   $('#clock-frame').textContent = String(f);
+   $('#clock-speed').textContent = ST.speed + '×';
+@@ -1912,9 +1946,9 @@
+   // scoreboard DOM (opacity 0 in MSDF mode; canvas drawScoreboard is the visible copy; also the no-MSDF fallback):
+   // team grouping, dual score/team mean, player colours, civ + age badges.
+   const sbNow = scoreboardRows(f), rows = sbNow.rows;
+-  const host = $('#score-rows');
++  const host = OLDSB ? $('#score-rows') : null;
+   const key = rows.map((p) => `${p.k}:${Math.floor(p.score)}:${p.st}:${p.res}:${sbNow.base[String(teamOf(p.k))]}`).join('|') + '|' + ST.skin;
+-  if (host.dataset.key !== key) {
++  if (host && host.dataset.key !== key) {
+     host.dataset.key = key;
+     host.innerHTML = rows.map((p) => {
+       const col = SB_TEXT[p.c] || SB_TEXT[8], bg = SB_BG[p.c] || SB_BG[8];
+@@ -2307,7 +2341,7 @@
+ const ST_FOOTER_TEXT = { bucket: 22, sx: 1.02, sy: 1.04, color: 'rgb(237,206,178)' };
+ const ST_CA = { x: 1312, y: 913, w: 31, h: 29 };
+ const ST_BG_FIT = [[0.9883, 0.79], [0.9896, 0.58], [0.9925, 0.38]]; // per-channel luminance/dark-offset fit of the converted DefaultBackground against reference 04
+-const ST_TEXT_GAIN = 1.0, ST_TEXT_GAMMA = 0.55; // glyph alpha contrast calibration against reference 04 (stats page only)
++const ST_TEXT_GAIN = 1.0, ST_TEXT_GAMMA = 0.55; // reference-fit calibration, R28-C6: used only when ?statfit=1 (STATFIT)
+ const stGlyphCache = new Map();
+ let stBtnScaled = null;
+ function stButtonBitmap(img, w, h) {
+@@ -2425,7 +2459,7 @@
+   // the first glyph's ink box. (The HUD uses drawText/tintedGlyph instead and is unchanged by this helper.)
+   const gs = ST.font && ST.font.sizes[bucket]; if (!gs) return x;
+   const sx = opts.sx == null ? 1 : opts.sx, sy = opts.sy == null ? 1 : opts.sy;
+-  const gain = opts.gain == null ? ST_TEXT_GAIN : opts.gain, gamma = opts.gamma == null ? ST_TEXT_GAMMA : opts.gamma;
++  const gain = !STATFIT ? 1 : (opts.gain == null ? ST_TEXT_GAIN : opts.gain), gamma = !STATFIT ? 1 : (opts.gamma == null ? ST_TEXT_GAMMA : opts.gamma);
+   text = String(text);
+   let top = null, h = 0; for (const ch of text) { const g = gs[ch.codePointAt(0)]; if (g) { top = g[5]; h = g[3]; break; } }
+   if (top == null) { top = -Math.round(bucket * 0.75); h = bucket; }
+@@ -2699,16 +2733,15 @@
+   const img = (u) => ST.statsImages.get('/stats-assets/' + u);
+   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+   ctx.drawImage(img('materials/DefaultBackground.png'), 0, 0, 1920, 1080);
+-  {
+-    // background colour calibration: the converted DefaultBackground PNG is ~1% brighter than reference 04.
++  if (STATFIT) { // R28-C6: reference-fit background LUT disabled by default
+     const id = ctx.getImageData(0, 0, 1920, 1080), d = id.data;
+     const luts = ST_BG_FIT.map(([k, o]) => { const a = new Uint8Array(256); for (let i = 0; i < 256; i++) a[i] = Math.max(0, Math.min(255, Math.round(k * i + o))); return a; });
+     for (let i = 0; i < d.length; i += 4) { d[i] = luts[0][d[i]]; d[i + 1] = luts[1][d[i + 1]]; d[i + 2] = luts[2][d[i + 2]]; }
+     ctx.putImageData(id, 0, 0);
+   }
+-  ctx.drawImage(img('materials/BackgroundDecorationTitle.png'), ST_TITLE.deco[0], ST_TITLE.deco[1], ST_TITLE.deco[2], ST_TITLE.deco[3]);
++  if (STATFIT) ctx.drawImage(img('materials/BackgroundDecorationTitle.png'), ST_TITLE.deco[0], ST_TITLE.deco[1], ST_TITLE.deco[2], ST_TITLE.deco[3]);
+   for (let i = 0; i < ST_TABS.length; i++) { const im = img(`materials/Tab${i + 1}${ST.statsTab === i + 1 ? 'Active' : 'Normal'}.png`); if (im) ctx.drawImage(im, Math.round(ST_TAB_GEO.x0 + ST_TAB_GEO.step * i), 0, ST_TAB_GEO.w, ST_TAB_GEO.h); }
+-  stText(ctx, '统计', ST_TITLE.x, ST_TITLE.cy, ST_TITLE.bucket, '#391c1b', { k: 'title', align: 'center', sx: ST_TITLE.sx, sy: ST_TITLE.sy, gain: ST_TITLE.gain, gamma: ST_TITLE.gamma });
++  if (STATFIT) stText(ctx, '统计', ST_TITLE.x, ST_TITLE.cy, ST_TITLE.bucket, '#391c1b', { k: 'title', align: 'center', sx: ST_TITLE.sx, sy: ST_TITLE.sy, gain: ST_TITLE.gain, gamma: ST_TITLE.gamma });
+   stText(ctx, '时间:', ST_TIME.label.x, ST_TIME.label.cy, ST_TIME.label.bucket, '#391c1b', { k: 'timeLabel', sx: ST_TIME.label.sx, sy: ST_TIME.label.sy, gain: 1.08, gamma: 0.7 });
+   stText(ctx, fmtHMS(ST.timeline.frameTimes[9486]), ST_TIME.digits.x, ST_TIME.digits.cy, ST_TIME.digits.bucket, '#391c1b', { k: 'timeDigits', align: 'right', sx: ST_TIME.digits.sx, sy: ST_TIME.digits.sy, gain: 1.08, gamma: 0.7 });
+   for (let i = 0; i < ST_TABS.length; i++) { const L = ST_TAB_LABEL[i]; // t87: group gains from the shared offline scan (work/r5-group-scan.py): tabs/time 1.08/0.70, legend 1.08/0.55.

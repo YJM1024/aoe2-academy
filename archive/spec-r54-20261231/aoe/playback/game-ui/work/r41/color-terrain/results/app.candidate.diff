@@ -1,0 +1,151 @@
+--- public/app.js	2026-12-28 05:12:42
++++ work/r41/color-terrain/cand/app.js	2026-12-28 06:05:30
+@@ -12,6 +12,19 @@
+ const TPAL = { 0: '#5a7a3c', 1: '#2c6178', 2: '#b5a066', 4: '#3d7484', 6: '#8d7249', 7: '#7f8d3e', 8: '#8b9846', 27: '#8c8b84', 29: '#98934f', 30: '#98934f', 31: '#98934f', 48: '#866d46', 89: '#4b6837', 110: '#54703c' };
+ /* R30-DEFAULT TER-U2: world-aligned UV is an experiment only; default back to terrain thumbnails (phase and mip1 not established). */
+ const TERRAIN_UV_MODE = new URLSearchParams(location.search).get('terrain') !== 'legacy';
++
++/* R41-TER TER-08/TER-15: layer overlay on layered cells + native-size UV scale.
++ * TER-08 (TerrainSolidLayer_ps): out = base*(1-mask.r) + layer*mask.r, all sampled at the SAME v1 (world UV).
++ * Layer is another terrain type sharing the +0x390 texture table; mask = the layer type's own overlayMaskName
++ * (dirt.png for ids 3/6/11), empty name falls back to blend_mask_01.png (id 41) — TER-04/TER-16/R33 note.
++ * Only the four layer ids that occur in this replay's map.json are tabulated here; unknown ids stay base-only.
++ * TER-15 (CPU UV = (fmod(cell,10)+frac)/10, vertex shader divides by texture size): normalized UV is size-
++ * independent, so a 1024px source repeats every 10 cells too -> image px per cell = nativeW/10 (was fixed 204.8).
++ * NOT implemented here (unproven, stays out of the default): TER-09 blend texture red channel (no consumer found
++ * for that alpha), 3x3 neighbour blend-bucket priority, anisotropic sampler state / mip. */
++const TER_LAYER_MODE = new URLSearchParams(location.search).get('terlayer') !== '0';
++const TER_LAYER_TYPES = { 3: ['g_ds3', 'dirt.png'], 6: ['g_des', 'dirt.png'], 11: ['g_ds2', 'dirt.png'], 41: ['g_gr5', 'blend_mask_01.png'] };
++const TER_LAYER = { ready: false, pairs: new Map(), err: null, diag: null };
+ // W1 world-gap opt-in post-grade (default OFF; no ?grade= or ?grade=off = byte-identical old path). Evidence:
+ // playback/engine-spec/W1-WORLD-GAP-2026-12-22.md. Applied to the #map canvas after the soft vignette, before HP bars.
+ const GRADE_Q = new URLSearchParams(location.search).get('grade');
+@@ -731,8 +744,54 @@
+     ps.push(new Promise((res) => { im.onload = () => { TERRAIN_TEX[p] = im; requestRender(); res(); }; im.onerror = () => res(); }));
+     im.src = TERRAIN_UV_MODE ? ('/assetpack/terrain/textures/' + p + '.png') : ('/data/terrain/' + p + '.png');
+   }
+-  return Promise.all(ps);
++  return Promise.all(ps).then(() => loadTerrainLayerAssets());
+ }
++/* R41-TER: TER-08 layer overlay. Loads the layer textures and masks that are missing from the base terrain set,
++ * and builds, once per (base texture, layer id) pair actually used by this map, the composite
++ *     out.rgb = base.rgb * (1 - mask.r) + layer.rgb * mask.r
++ * at the base texture's native size, so the shared world UV (TER-15: 10 cells per repeat, normalized by texture
++ * size in the vertex shader) keeps mask and layer pixel-aligned with the base. Mask = red channel of the layer
++ * type's own overlayMaskName (dirt.png for ids 3/6/11); an empty name falls back to blend_mask_01.png (id 41)
++ * — TER-04/TER-16. Only the four layer ids occurring in this replay are tabulated (TER_LAYER_TYPES); any other
++ * layer id keeps the base-only path and is listed in TER_LAYER.diag.unk. */
++let TER_LAYER_BUSY = false;
++function terLayerLoadImg(src) {
++  return new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
++}
++async function loadTerrainLayerAssets() {
++  if (!TER_LAYER_MODE || !TERRAIN_UV_MODE || TER_LAYER.ready || TER_LAYER_BUSY || !ST.map || !ST.map.initial || !ST.terrainMap) return;
++  TER_LAYER_BUSY = true;
++  try {
++    const init = ST.map.initial, tmap = ST.terrainMap || {};
++    const want = new Set(); const unk = new Set();
++    const addCell = (tt, ly) => { if (ly === undefined || ly < 0) return; if (!TER_LAYER_TYPES[ly]) { unk.add(ly); return; } const bp = tmap[String(tt)]; if (bp) want.add(tt + '|' + ly); };
++    for (let i = 0; i < init.terrainType.length; i++) addCell(init.terrainType[i], init.layerType ? init.layerType[i] : -1);
++    for (const ch of (ST.map.changes || [])) for (const t of ch.tiles) addCell(t[4], t[3]);
++    const imgCache = {};
++    const imgOf = async (src) => { if (!(src in imgCache)) imgCache[src] = await terLayerLoadImg(src); return imgCache[src]; };
++    const pairs = new Map(), missing = [];
++    for (const key of want) {
++      const [ttS, lyS] = key.split('|'); const bp = tmap[ttS], ly = Number(lyS);
++      const [lp, mf] = TER_LAYER_TYPES[ly];
++      const base = TERRAIN_TEX[bp] || await imgOf('/assetpack/terrain/textures/' + bp + '.png');
++      const layer = await imgOf('/assets/terrain/textures/' + lp + '.png');
++      const mask = await imgOf('/assets/terrain/masks/' + mf);
++      if (!base || !layer || !mask) { missing.push(key); continue; }
++      const nw = base.naturalWidth || base.width, nh = base.naturalHeight || base.height;
++      const cv = document.createElement('canvas'); cv.width = nw; cv.height = nh;
++      const c = cv.getContext('2d', { willReadFrequently: true });
++      const grab = (im) => { c.clearRect(0, 0, nw, nh); c.imageSmoothingEnabled = true; c.drawImage(im, 0, 0, nw, nh); return c.getImageData(0, 0, nw, nh).data; };
++      const bd = grab(base), ld = grab(layer), md = grab(mask);
++      for (let i = 0; i < bd.length; i += 4) { const m = md[i] / 255; bd[i] = Math.round(bd[i] * (1 - m) + ld[i] * m); bd[i + 1] = Math.round(bd[i + 1] * (1 - m) + ld[i + 1] * m); bd[i + 2] = Math.round(bd[i + 2] * (1 - m) + ld[i + 2] * m); bd[i + 3] = 255; }
++      c.putImageData(new ImageData(bd, nw, nh), 0, 0);
++      pairs.set(bp + '|' + ly, cv);
++    }
++    TER_LAYER.pairs = pairs; TER_LAYER.ready = true;
++    TER_LAYER.diag = { pairs: [...pairs.keys()], missing, unknownLayerIds: [...unk] };
++    if (pairs.size) requestRender();
++  } catch (e) { TER_LAYER.err = String((e && e.message) || e); console.warn('[r41-ter] layer overlay disabled:', e); }
++  TER_LAYER_BUSY = false;
++}
+ // t82: assetpack budget / scheduler page slots / physical image cap defaults (fresh-Chrome A/B in README §10.8).
+ // t88 follow-up: imgCap raised 180→240 to fit the default lite single-mask+shadow layers (README §10.9); 48/60/180
+ // stays reproducible with ?lite-layers=0&apimgs=180. All three are overridable per load:
+@@ -848,6 +907,7 @@
+ const spriteLoading = new Map();
+ let terrain = null;
+ let terrainFrame = -1;
++let terrainLayer = null; /* R41-TER: layerType per cell (initial + changes t[3]) */
+ // R32-PERF: scratch buffers for the per-draw terrain vertex screen-coordinate table (Float64 = exact JS doubles).
+ let terrainScreenX = null;
+ let terrainScreenY = null;
+@@ -894,13 +954,14 @@
+   const m = ST.map;
+   if (!terrain || terrainFrame < 0 || f < terrainFrame) {
+     terrain = Uint16Array.from(m.initial.terrainType);
++    terrainLayer = Int16Array.from(m.initial.layerType || []); /* R41-TER */
+     terrainFrame = 0;
+-    for (const ch of m.changes) { if (ch.frame > f) break; for (const t of ch.tiles) terrain[t[0]] = t[4]; }
++    for (const ch of m.changes) { if (ch.frame > f) break; for (const t of ch.tiles) { terrain[t[0]] = t[4]; if (terrainLayer.length) terrainLayer[t[0]] = t[3]; } }
+     terrainFrame = f;
+     return true;
+   }
+   if (f > terrainFrame) {
+-    for (const ch of m.changes) { if (ch.frame > terrainFrame && ch.frame <= f) for (const t of ch.tiles) terrain[t[0]] = t[4]; }
++    for (const ch of m.changes) { if (ch.frame > terrainFrame && ch.frame <= f) for (const t of ch.tiles) { terrain[t[0]] = t[4]; if (terrainLayer && terrainLayer.length) terrainLayer[t[0]] = t[3]; } }
+     terrainFrame = f;
+     return true;
+   }
+@@ -1850,11 +1911,23 @@
+     terrPatterns = new Map();
+     const kk = 48 * s, p0 = cam.u - viewCx() / kk, q0 = 2 * (cam.v - viewCy() / kk); /* R30-CAM CAM-12 */
+     const wx = (p0 - q0) / 2, wy = (p0 + q0) / 2;
+-    const tx = wx * 204.8, ty = wy * 204.8;
+-    const am = 204.8 / (96 * s), bm = 204.8 / (48 * s), ipf = 1; // native 2048px g_* colour textures
+-    const tM = new DOMMatrix([am / ipf, am / ipf, -bm / ipf, bm / ipf, tx / ipf, ty / ipf]);
++    // R41-TER TER-15: normalized UV is independent of texture size, so the screen→texel scale uses the
++    // texture's own width / 10 cells (formerly fixed 204.8 for every texture; 1024px g_ds2/g_for were stretched).
++    const patFor = (tex, sum) => {
++      const nw = tex.naturalWidth || tex.width || 2048, ppc = nw / 10;
++      const tx = wx * ppc, ty = wy * ppc;
++      const am = ppc / (96 * s), bm = ppc / (48 * s);
++      const pat = ctx.createPattern(tex, 'repeat');
++      if (pat) { pat.setTransform(new DOMMatrix([am, am, -bm, bm, tx, ty])); sum++; }
++      return pat;
++    };
+     for (const [pict, tex] of Object.entries(TERRAIN_TEX)) {
+-      const pat = ctx.createPattern(tex, 'repeat'); if (pat) { pat.setTransform(tM); terrPatterns.set(pict, pat); }
++      const pat = patFor(tex); if (pat) terrPatterns.set(pict, pat);
++    }
++    if (TER_LAYER_MODE && TER_LAYER.ready && TER_LAYER.pairs.size) {
++      const lms = new Map();
++      for (const [key, cv] of TER_LAYER.pairs) { const pat = patFor(cv); if (pat) lms.set(key, pat); }
++      terrPatterns.layers = lms;
+     }
+   }
+   // R33-TER-MESH: solid terrain mesh per UpdateSolidVertices + vertexfill.
+@@ -1920,7 +1993,9 @@
+       const tex = pict ? TERRAIN_TEX[pict] : null;
+       ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.lineTo(cx, cy); ctx.lineTo(dx, dy); ctx.closePath();
+       // R28-C4: 贴图前先铺 TPAL 纯色底打底（无引擎证据，mip1 全不透明）已删。
+-      const terrainPat = terrPatterns && pict ? terrPatterns.get(pict) : null;
++      // R41-TER TER-08/TER-16: a layered cell (layerType != -1) draws the composite base*(1-mask.r)+layer*mask.r.
++      const ly = terrainLayer ? terrainLayer[y * W + x] : -1;
++      const terrainPat = terrPatterns && pict ? ((TER_LAYER_MODE && ly >= 0 && terrPatterns.layers && terrPatterns.layers.get(pict + '|' + ly)) || terrPatterns.get(pict)) : null;
+       if (terrainPat) { ctx.fillStyle = terrainPat; ctx.fill(); }
+       else if (tex) {
+         // real terrain thumbnail patch clipped to the cell quad (assetpack-independent v1 terrain)
+@@ -4588,6 +4663,8 @@
+     }
+     if (tl.frameTimes.length !== 9487) throw new Error('timeline frame count ' + tl.frameTimes.length + ' != 9487');
+     terrain = null; terrainFrame = -1;
++    terrainLayer = null;
++    TER_LAYER.ready = false; TER_LAYER.pairs = new Map(); TER_LAYER.diag = null;
+     // watch UI material image failures
+     for (const im of document.querySelectorAll('img.ui, img.bp')) im.addEventListener('error', () => { ST.missingUi.push(im.getAttribute('src')); });
+     bindEvents();

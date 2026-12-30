@@ -1,0 +1,25 @@
+ISGN:
+| Stream | Semantic                   | Reg | Mask | Used | Type         | Sysval                           |
+|--------|----------------------------|-----|------|------|--------------|----------------------------------|
+|      0 | POSITION                   |   0 | xyzw | xyz  | f32x4        | None                             | 
+|      0 | TEXCOORD                   |   1 | xy   | xy   | f32x2        | None                             | 
+
+OSGN:
+| Stream | Semantic                   | Reg | Mask | Used | Type         | Sysval                           |
+|--------|----------------------------|-----|------|------|--------------|----------------------------------|
+|      0 | SV_POSITION                |   0 | xyzw |      | f32x4        | Position                         | 
+|      0 | TEXCOORD                   |   1 | xy   |   zw | f32x2        | None                             | 
+
+vs_4_0 (56 tok):
+     1: dcl_constant_buffer cb0[4].xyzw
+     2: dcl_input v0.xyz
+     3: dcl_input v1.xy
+     4: dcl_output_siv o0.xyzw, position
+     5: dcl_output o1.xy
+     6: dcl_temps 1
+     7: mov o0.w, 1.000000f
+     8: add r0.xyz, v0.xyzx, cb0[3].xyzx
+     9: mad o0.xy, r0.xyxx, cb0[2].xyxx, cb0[2].zwzz
+    10: mov o0.z, r0.z
+    11: mov o1.xy, v1.xyxx
+    12: ret

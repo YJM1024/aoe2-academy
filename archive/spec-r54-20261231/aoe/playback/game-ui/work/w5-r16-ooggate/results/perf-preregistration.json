@@ -1,0 +1,88 @@
+{
+ "schema": "aoe-w5-r16-oogfix-perf-preregistration/1",
+ "registered_at": "2026-12-22T18:25:57+08:00",
+ "purpose": "W5-R16 OOG-gate perf gate for candidate oogfix (app 6519863f…): conservative same-method repeat of bench-final frame1200 playMs6000 --disable-gpu, N=6 sequential ITT. Only gate the candidate; production untouched.",
+ "registration_note": "Written by w5-r16-ooggate BEFORE launching any bench round. Design/thresholds fixed from R14 analyze_clean_perf_r14.py (same C1..C10), N reduced from 9 to 6 because this is a small-hunk candidate gate (one extra inG boolean in per-tile cache build, skips OOG multiplications, no new draws); load>8 rounds are flagged not-quiet and kept in ITT (not removed).",
+ "subject": {
+  "app_sha256": "6519863fca706dd707ff22c5b68be7ad1f6517e7b5bfd040523adf3f4109a10b",
+  "app_bytes": 251323,
+  "css_sha256": "0bf0da725a79a3fe6283ad93ff19b1d8997b80a1cf7bb826cd9b99045a9ed835",
+  "index_sha256": "a89aaf07c6815d57bba07a6dd41b1a42b5445072c98507e8c18040f0569ec2dd",
+  "ui_fonts_sha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+  "server_mjs_sha256": "8f03040b2b5fdde6fab3fc526b6232a06b1b4ba9aaa4659382e5a10e7d307c49",
+  "query": "",
+  "frame": 1200,
+  "playMs": 6000,
+  "disable_gpu": true,
+  "snapshot_note": "snapshot-candidate/ = R14 snapshot index/css/ui-fonts + candidate app.js 6519863f…; bench --app snapshot-candidate/app.js; snapshot/ holds the c6b32502 baseline copy created for the HUD A/B capture."
+ },
+ "harness": {
+  "bench_final_mjs_sha256": "c037c5fa6fc055095530fa01ec9ac625ae5be4f0213465e2bea48a15d6924cb9",
+  "bench_final_equals_r10": "c037c5fa6fc055095530fa01ec9ac625ae5be4f0213465e2bea48a15d6924cb9",
+  "runner_sha256": "d6526a6a89a4077a51eaa8126550882f3441e865436ced70b330670c55418a8e",
+  "analyzer": "w5-r16-ooggate/scripts/analyze_perf_oogfix_r16.py (adapted from R14 analyze_clean_perf_r14.py: labels/N, load>8 not-quiet flag, same C1..C10 thresholds)",
+  "analyzer_sha256": "bb9cfca37be9fe57d329ffffefcf8484fc8f554ce379583da5eb8bbf0a84bfbd",
+  "runner_sha256_verified": true,
+  "analyzer_frozen_at": "2026-12-22T18:35:00+08:00",
+  "runner_sha256_v1_superseded": "5e0565de9145c103abf6eb60eba9cf42c9942022dfa524e73d5556e1c98dcb29",
+  "runner_v2_note": "v1 (5e0565de…) was killed while still on round-1 wait (0 rounds launched, logs/perf-run.log shows only waiting lines). Root cause of permanent busy=1: pgrep -fl matched orphaned 8h-old shell wrapper pid 85280 (`bash -c … cp … live_capture.mjs …`), not a real probe. v2 detects busy only from real `node …probe` ps lines and makes the 240 s launch_anyway reachable; N/labels/thresholds/subject unchanged. Still BEFORE any bench round."
+ },
+ "design": {
+  "N": 6,
+  "labels": [
+   "r16-oogfix-r1",
+   "r16-oogfix-r2",
+   "r16-oogfix-r3",
+   "r16-oogfix-r4",
+   "r16-oogfix-r5",
+   "r16-oogfix-r6"
+  ],
+  "order": "sequential r1..r6",
+  "ITT": true,
+  "keep_all_rounds": true,
+  "launch_gate": "no other bench/smoke/capture/tour process active; prefer loadavg1 <= 8.0 (wait up to 240 s per round), record load at launch; if still >8.0 launch anyway and flag round not-quiet. not-quiet = load1 at start > 8.0 OR load1 at end > 8.0. not-quiet rounds stay in ITT; quiet_subset excludes them for diagnosis only.",
+  "outlier_rule": "same magnitude rule as R14 (playingDraws ±10%, trueDraw ±20% vs all-N median) recorded only; never dropped from ITT"
+ },
+ "r14_reference": {
+  "clean_n9_itt_median": {
+   "draws_rAF_playing_interp": 64,
+   "drawCountInWindow": 68,
+   "p50": 99.9,
+   "p90": 100,
+   "activePaintRate": 1,
+   "rafActiveRate": 0.9846,
+   "trueDrawMsPerDraw": 11.39
+  },
+  "clean_subset_n4_median": {
+   "draws_rAF_playing_interp": 68.5,
+   "drawCountInWindow": 72.5,
+   "p50": 83.4,
+   "p90": 100,
+   "activePaintRate": 1,
+   "rafActiveRate": 0.9856,
+   "trueDrawMsPerDraw": 10.79
+  },
+  "quiet_n4_itt_median": {
+   "draws_rAF_playing_interp": 67.5,
+   "drawCountInWindow": 71.5,
+   "p50": 83.4,
+   "p90": 100,
+   "activePaintRate": 1,
+   "rafActiveRate": 0.9854,
+   "trueDrawMsPerDraw": 10.835
+  }
+ },
+ "criteria": {
+  "C1": "6/6 rounds consoleErrors empty, fatal null",
+  "C2": "6/6 shot PNG 1920x1080 non-empty, one unique sha across all 6 (reproducible frame1200)",
+  "C3": "6/6 inputs: app 6519863f…, query \"\", frame 1200, playMs 6000, disableGpu true",
+  "C4": "median playingDraws >= 65",
+  "C5": "median raf p50 <= 83.5 ms",
+  "C6": "median raf p90 <= 100.2 ms",
+  "C7": "median activePaintRate >= 0.999",
+  "C8": "median rafActiveRate >= 0.98",
+  "C9": "median trueDraw within [10.27,11.35] ms",
+  "C10": "(informational) frame1200 shot differs from R14 HUD-NEXT baseline golden"
+ },
+ "decision_rule": "PASS perf gate if C1..C9 all pass on ITT N=6; primary regression metrics C4 (draws) and C9 (trueDraw). If any round not-quiet, report both ITT verdict and quiet-subset diagnosis; not-quiet rounds are never dropped from ITT."
+}

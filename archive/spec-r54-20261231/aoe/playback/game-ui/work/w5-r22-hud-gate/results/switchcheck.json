@@ -1,0 +1,1284 @@
+{
+  "schema": "aoe-w5-r22-switchcheck/1",
+  "generatedAt": "2026-12-23T01:29:55.728Z",
+  "checks": [
+    {
+      "name": "cand default: __R19__ = all four parts + btn true",
+      "ok": true,
+      "detail": "{\"rt\":true,\"idle\":true,\"btntop\":true,\"btnbot\":true,\"btn\":true}"
+    },
+    {
+      "name": "cand default: html classes r19-rt r19-idle r19-btntop r19-btnbot",
+      "ok": true,
+      "detail": "hudfix-score r19-btntop r19-btnbot r19-rt r19-idle"
+    },
+    {
+      "name": "cand default: top prev/next = RecordedGame Previous/NextChapterDisabled",
+      "ok": true,
+      "detail": "/ui/RecordedGamePreviousChapterDisabled.png | /ui/RecordedGameNextChapterDisabled.png"
+    },
+    {
+      "name": "cand default: restart = PreviousChapterNormal; play icon = PauseActive; #btn-play-go (button.img) = PlayChapterNormal",
+      "ok": true,
+      "detail": "{\"restart\":\"/ui/RecordedGamePreviousChapterNormal.png\",\"playIcon\":\"/ui/RecordedGamePauseActive.png\",\"playGo\":[{\"tag\":\"BUTTON\",\"id\":\"btn-play-go\",\"cls\":\"rg-btn\",\"title\":\"播放（开始回放）\",\"aria\":\"播放\",\"dataSpeed\":null,\"img\":[{\"src\":\"/ui/RecordedGamePlayChapterNormal.png\",\"cls\":\"\"}]}]}"
+    },
+    {
+      "name": "cand default: speed buttons 1x/2x/8x = DefaultSpeedNormal/SpeedupForwardNormal/SpeedupExtraspeedupForwardNormal (3 .speed-btn, 0.5x slot removed)",
+      "ok": true,
+      "detail": "[[\"1\",\"/ui/RecordedGameDefaultSpeedNormal.png\"],[\"2\",\"/ui/RecordedGameSpeedupForwardNormal.png\"],[\"8\",\"/ui/RecordedGameSpeedupExtraspeedupForwardNormal.png\"]]"
+    },
+    {
+      "name": "cand default: idle icon = IdleVillagerDisabled.png, text \"0\"",
+      "ok": true,
+      "detail": "/ui/IdleVillagerDisabled.png text=\"0\""
+    },
+    {
+      "name": "cand default: 8 rt rows; age tiles = /ui-afri/age-*.png (not CivAfriShield); 8 colour boxes = R19_RTCOL",
+      "ok": true,
+      "detail": "{\"rows\":8,\"ages\":[\"/ui-afri/age-1.png\"],\"bg\":[\"rgb(64, 91, 255)\",\"rgb(255, 0, 0)\",\"rgb(0, 255, 0)\",\"rgb(255, 255, 0)\",\"rgb(0, 255, 255)\",\"rgb(255, 0, 255)\",\"rgb(121, 121, 121)\",\"rgb(255, 150, 0)\"]}"
+    },
+    {
+      "name": "?r19=none: __R19__ all false; no r19-* html classes",
+      "ok": true,
+      "detail": "{\"r19\":{\"rt\":false,\"idle\":false,\"btntop\":false,\"btnbot\":false,\"btn\":false},\"htmlClass\":\"hudfix-score\"}"
+    },
+    {
+      "name": "?r19=none DOM signature == base (all captured elements/attrs/styles identical)",
+      "ok": true,
+      "detail": "differing keys: [] | base==none fingerprint 85155e845d6e3a40"
+    },
+    {
+      "name": "cand default DOM signature differs from base in HUD controls only as documented",
+      "ok": true,
+      "detail": "{\"basePrev\":\"/ui/RecordedGamePreviousChapterNormal.png\",\"candPrev\":\"/ui/RecordedGamePreviousChapterDisabled.png\",\"baseIdle\":\"/ui/IdleVillagerNormal.png\",\"candIdle\":\"/ui/IdleVillagerDisabled.png\"}"
+    },
+    {
+      "name": "?r19=rt: only rt true, only r19-rt class; prev/idle unchanged vs base",
+      "ok": true,
+      "detail": "{\"r19\":{\"rt\":true,\"idle\":false,\"btntop\":false,\"btnbot\":false,\"btn\":false},\"cls\":\"hudfix-score r19-rt\"}"
+    }
+  ],
+  "pages": [
+    {
+      "variant": "base",
+      "url": "/",
+      "sig": {
+        "r19": null,
+        "htmlClass": "hudfix-score",
+        "btnPrev": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui/RecordedGamePreviousChapterNormal.png",
+            "cls": "",
+            "title": null,
+            "aria": null
+          }
+        ],
+        "btnNext": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui/RecordedGameNextChapterNormal.png",
+            "cls": "",
+            "title": null,
+            "aria": null
+          }
+        ],
+        "btnRestart": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui/RecordedGamePlayChapterNormal.png",
+            "cls": "",
+            "title": null,
+            "aria": null
+          }
+        ],
+        "btnPlay": [
+          {
+            "tag": "IMG",
+            "id": "play-icon",
+            "src": "/ui/RecordedGameDefaultSpeedNormal.png",
+            "cls": "",
+            "title": null,
+            "aria": null
+          }
+        ],
+        "playGo": [],
+        "speedBtns": [
+          {
+            "dataSpeed": "0.5",
+            "cls": "rg-btn speed-btn",
+            "title": "慢速 0.5×（慢速图标用镜像的 DefaultSpeed：素材中无 Slow* 文件）",
+            "img": [
+              {
+                "src": "/ui/RecordedGameDefaultSpeedNormal.png",
+                "cls": "slow"
+              }
+            ]
+          },
+          {
+            "dataSpeed": "1",
+            "cls": "rg-btn speed-btn on",
+            "title": "正常 1×",
+            "img": [
+              {
+                "src": "/ui/RecordedGameDefaultSpeedNormal.png",
+                "cls": ""
+              }
+            ]
+          },
+          {
+            "dataSpeed": "2",
+            "cls": "rg-btn speed-btn",
+            "title": "快速 2×",
+            "img": [
+              {
+                "src": "/ui/RecordedGameSpeedupForwardNormal.png",
+                "cls": ""
+              }
+            ]
+          },
+          {
+            "dataSpeed": "8",
+            "cls": "rg-btn speed-btn",
+            "title": "极速 8×",
+            "img": [
+              {
+                "src": "/ui/RecordedGameSpeedupExtraspeedupForwardNormal.png",
+                "cls": ""
+              }
+            ]
+          }
+        ],
+        "speedGroup": [
+          {
+            "id": "",
+            "cls": "",
+            "title": null,
+            "img": []
+          },
+          {
+            "id": "",
+            "cls": "on",
+            "title": null,
+            "img": []
+          },
+          {
+            "id": "",
+            "cls": "",
+            "title": null,
+            "img": []
+          },
+          {
+            "id": "",
+            "cls": "",
+            "title": null,
+            "img": []
+          },
+          {
+            "id": "",
+            "cls": "",
+            "title": null,
+            "img": []
+          }
+        ],
+        "idleIco": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui/IdleVillagerNormal.png",
+            "cls": "ui idle-ico",
+            "title": "闲置村民（未绑定；占位）",
+            "aria": null
+          }
+        ],
+        "idleText": "—",
+        "rtAges": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/CivAfriShieldDarkAgeNormal.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/CivAfriShieldDarkAgeNormal.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/CivAfriShieldDarkAgeNormal.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/CivAfriShieldDarkAgeNormal.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/CivAfriShieldDarkAgeNormal.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/CivAfriShieldDarkAgeNormal.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/CivAfriShieldDarkAgeNormal.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/CivAfriShieldDarkAgeNormal.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          }
+        ],
+        "rtCiv": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/ethiopians.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/byzantines.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/malay.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/teutons.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/celts.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/inca.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/wei.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/portuguese.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          }
+        ],
+        "rtNumBg": [
+          "rgb(59, 123, 255)",
+          "rgb(255, 81, 72)",
+          "rgb(47, 209, 92)",
+          "rgb(236, 217, 74)",
+          "rgb(123, 231, 234)",
+          "rgb(168, 98, 255)",
+          "rgb(160, 168, 179)",
+          "rgb(255, 156, 59)"
+        ],
+        "playIcon": "/ui/RecordedGameDefaultSpeedNormal.png",
+        "rtRows": 8,
+        "frame": 0,
+        "ready": true
+      }
+    },
+    {
+      "variant": "cand",
+      "url": "/",
+      "sig": {
+        "r19": {
+          "rt": true,
+          "idle": true,
+          "btntop": true,
+          "btnbot": true,
+          "btn": true
+        },
+        "htmlClass": "hudfix-score r19-btntop r19-btnbot r19-rt r19-idle",
+        "btnPrev": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui/RecordedGamePreviousChapterDisabled.png",
+            "cls": "",
+            "title": null,
+            "aria": null
+          }
+        ],
+        "btnNext": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui/RecordedGameNextChapterDisabled.png",
+            "cls": "",
+            "title": null,
+            "aria": null
+          }
+        ],
+        "btnRestart": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui/RecordedGamePreviousChapterNormal.png",
+            "cls": "",
+            "title": null,
+            "aria": null
+          }
+        ],
+        "btnPlay": [
+          {
+            "tag": "IMG",
+            "id": "play-icon",
+            "src": "/ui/RecordedGamePauseActive.png",
+            "cls": "",
+            "title": null,
+            "aria": null
+          }
+        ],
+        "playGo": [
+          {
+            "tag": "BUTTON",
+            "id": "btn-play-go",
+            "cls": "rg-btn",
+            "title": "播放（开始回放）",
+            "aria": "播放",
+            "dataSpeed": null,
+            "img": [
+              {
+                "src": "/ui/RecordedGamePlayChapterNormal.png",
+                "cls": ""
+              }
+            ]
+          }
+        ],
+        "speedBtns": [
+          {
+            "dataSpeed": "1",
+            "cls": "rg-btn speed-btn on",
+            "title": "正常 1×",
+            "img": [
+              {
+                "src": "/ui/RecordedGameDefaultSpeedNormal.png",
+                "cls": ""
+              }
+            ]
+          },
+          {
+            "dataSpeed": "2",
+            "cls": "rg-btn speed-btn",
+            "title": "快速 2×",
+            "img": [
+              {
+                "src": "/ui/RecordedGameSpeedupForwardNormal.png",
+                "cls": ""
+              }
+            ]
+          },
+          {
+            "dataSpeed": "8",
+            "cls": "rg-btn speed-btn",
+            "title": "极速 8×",
+            "img": [
+              {
+                "src": "/ui/RecordedGameSpeedupExtraspeedupForwardNormal.png",
+                "cls": ""
+              }
+            ]
+          }
+        ],
+        "speedGroup": [
+          {
+            "id": "",
+            "cls": "",
+            "title": null,
+            "img": []
+          },
+          {
+            "id": "",
+            "cls": "on",
+            "title": null,
+            "img": []
+          },
+          {
+            "id": "",
+            "cls": "",
+            "title": null,
+            "img": []
+          },
+          {
+            "id": "",
+            "cls": "",
+            "title": null,
+            "img": []
+          },
+          {
+            "id": "",
+            "cls": "",
+            "title": null,
+            "img": []
+          }
+        ],
+        "idleIco": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui/IdleVillagerDisabled.png",
+            "cls": "ui idle-ico",
+            "title": "闲置村民 0（未绑定；占位）",
+            "aria": null
+          }
+        ],
+        "idleText": "0",
+        "rtAges": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/age-1.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/age-1.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/age-1.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/age-1.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/age-1.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/age-1.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/age-1.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/age-1.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          }
+        ],
+        "rtCiv": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/ethiopians.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/byzantines.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/malay.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/teutons.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/celts.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/inca.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/wei.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/portuguese.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          }
+        ],
+        "rtNumBg": [
+          "rgb(64, 91, 255)",
+          "rgb(255, 0, 0)",
+          "rgb(0, 255, 0)",
+          "rgb(255, 255, 0)",
+          "rgb(0, 255, 255)",
+          "rgb(255, 0, 255)",
+          "rgb(121, 121, 121)",
+          "rgb(255, 150, 0)"
+        ],
+        "playIcon": "/ui/RecordedGamePauseActive.png",
+        "rtRows": 8,
+        "frame": 0,
+        "ready": true
+      }
+    },
+    {
+      "variant": "cand",
+      "url": "/?r19=none",
+      "sig": {
+        "r19": {
+          "rt": false,
+          "idle": false,
+          "btntop": false,
+          "btnbot": false,
+          "btn": false
+        },
+        "htmlClass": "hudfix-score",
+        "btnPrev": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui/RecordedGamePreviousChapterNormal.png",
+            "cls": "",
+            "title": null,
+            "aria": null
+          }
+        ],
+        "btnNext": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui/RecordedGameNextChapterNormal.png",
+            "cls": "",
+            "title": null,
+            "aria": null
+          }
+        ],
+        "btnRestart": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui/RecordedGamePlayChapterNormal.png",
+            "cls": "",
+            "title": null,
+            "aria": null
+          }
+        ],
+        "btnPlay": [
+          {
+            "tag": "IMG",
+            "id": "play-icon",
+            "src": "/ui/RecordedGameDefaultSpeedNormal.png",
+            "cls": "",
+            "title": null,
+            "aria": null
+          }
+        ],
+        "playGo": [],
+        "speedBtns": [
+          {
+            "dataSpeed": "0.5",
+            "cls": "rg-btn speed-btn",
+            "title": "慢速 0.5×（慢速图标用镜像的 DefaultSpeed：素材中无 Slow* 文件）",
+            "img": [
+              {
+                "src": "/ui/RecordedGameDefaultSpeedNormal.png",
+                "cls": "slow"
+              }
+            ]
+          },
+          {
+            "dataSpeed": "1",
+            "cls": "rg-btn speed-btn on",
+            "title": "正常 1×",
+            "img": [
+              {
+                "src": "/ui/RecordedGameDefaultSpeedNormal.png",
+                "cls": ""
+              }
+            ]
+          },
+          {
+            "dataSpeed": "2",
+            "cls": "rg-btn speed-btn",
+            "title": "快速 2×",
+            "img": [
+              {
+                "src": "/ui/RecordedGameSpeedupForwardNormal.png",
+                "cls": ""
+              }
+            ]
+          },
+          {
+            "dataSpeed": "8",
+            "cls": "rg-btn speed-btn",
+            "title": "极速 8×",
+            "img": [
+              {
+                "src": "/ui/RecordedGameSpeedupExtraspeedupForwardNormal.png",
+                "cls": ""
+              }
+            ]
+          }
+        ],
+        "speedGroup": [
+          {
+            "id": "",
+            "cls": "",
+            "title": null,
+            "img": []
+          },
+          {
+            "id": "",
+            "cls": "on",
+            "title": null,
+            "img": []
+          },
+          {
+            "id": "",
+            "cls": "",
+            "title": null,
+            "img": []
+          },
+          {
+            "id": "",
+            "cls": "",
+            "title": null,
+            "img": []
+          },
+          {
+            "id": "",
+            "cls": "",
+            "title": null,
+            "img": []
+          }
+        ],
+        "idleIco": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui/IdleVillagerNormal.png",
+            "cls": "ui idle-ico",
+            "title": "闲置村民（未绑定；占位）",
+            "aria": null
+          }
+        ],
+        "idleText": "—",
+        "rtAges": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/CivAfriShieldDarkAgeNormal.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/CivAfriShieldDarkAgeNormal.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/CivAfriShieldDarkAgeNormal.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/CivAfriShieldDarkAgeNormal.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/CivAfriShieldDarkAgeNormal.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/CivAfriShieldDarkAgeNormal.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/CivAfriShieldDarkAgeNormal.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/CivAfriShieldDarkAgeNormal.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          }
+        ],
+        "rtCiv": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/ethiopians.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/byzantines.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/malay.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/teutons.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/celts.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/inca.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/wei.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/portuguese.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          }
+        ],
+        "rtNumBg": [
+          "rgb(59, 123, 255)",
+          "rgb(255, 81, 72)",
+          "rgb(47, 209, 92)",
+          "rgb(236, 217, 74)",
+          "rgb(123, 231, 234)",
+          "rgb(168, 98, 255)",
+          "rgb(160, 168, 179)",
+          "rgb(255, 156, 59)"
+        ],
+        "playIcon": "/ui/RecordedGameDefaultSpeedNormal.png",
+        "rtRows": 8,
+        "frame": 0,
+        "ready": true
+      }
+    },
+    {
+      "variant": "cand",
+      "url": "/?r19=rt",
+      "sig": {
+        "r19": {
+          "rt": true,
+          "idle": false,
+          "btntop": false,
+          "btnbot": false,
+          "btn": false
+        },
+        "htmlClass": "hudfix-score r19-rt",
+        "btnPrev": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui/RecordedGamePreviousChapterNormal.png",
+            "cls": "",
+            "title": null,
+            "aria": null
+          }
+        ],
+        "btnNext": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui/RecordedGameNextChapterNormal.png",
+            "cls": "",
+            "title": null,
+            "aria": null
+          }
+        ],
+        "btnRestart": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui/RecordedGamePlayChapterNormal.png",
+            "cls": "",
+            "title": null,
+            "aria": null
+          }
+        ],
+        "btnPlay": [
+          {
+            "tag": "IMG",
+            "id": "play-icon",
+            "src": "/ui/RecordedGameDefaultSpeedNormal.png",
+            "cls": "",
+            "title": null,
+            "aria": null
+          }
+        ],
+        "playGo": [],
+        "speedBtns": [
+          {
+            "dataSpeed": "0.5",
+            "cls": "rg-btn speed-btn",
+            "title": "慢速 0.5×（慢速图标用镜像的 DefaultSpeed：素材中无 Slow* 文件）",
+            "img": [
+              {
+                "src": "/ui/RecordedGameDefaultSpeedNormal.png",
+                "cls": "slow"
+              }
+            ]
+          },
+          {
+            "dataSpeed": "1",
+            "cls": "rg-btn speed-btn on",
+            "title": "正常 1×",
+            "img": [
+              {
+                "src": "/ui/RecordedGameDefaultSpeedNormal.png",
+                "cls": ""
+              }
+            ]
+          },
+          {
+            "dataSpeed": "2",
+            "cls": "rg-btn speed-btn",
+            "title": "快速 2×",
+            "img": [
+              {
+                "src": "/ui/RecordedGameSpeedupForwardNormal.png",
+                "cls": ""
+              }
+            ]
+          },
+          {
+            "dataSpeed": "8",
+            "cls": "rg-btn speed-btn",
+            "title": "极速 8×",
+            "img": [
+              {
+                "src": "/ui/RecordedGameSpeedupExtraspeedupForwardNormal.png",
+                "cls": ""
+              }
+            ]
+          }
+        ],
+        "speedGroup": [
+          {
+            "id": "",
+            "cls": "",
+            "title": null,
+            "img": []
+          },
+          {
+            "id": "",
+            "cls": "on",
+            "title": null,
+            "img": []
+          },
+          {
+            "id": "",
+            "cls": "",
+            "title": null,
+            "img": []
+          },
+          {
+            "id": "",
+            "cls": "",
+            "title": null,
+            "img": []
+          },
+          {
+            "id": "",
+            "cls": "",
+            "title": null,
+            "img": []
+          }
+        ],
+        "idleIco": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui/IdleVillagerNormal.png",
+            "cls": "ui idle-ico",
+            "title": "闲置村民（未绑定；占位）",
+            "aria": null
+          }
+        ],
+        "idleText": "—",
+        "rtAges": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/age-1.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/age-1.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/age-1.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/age-1.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/age-1.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/age-1.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/age-1.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/age-1.png",
+            "cls": "rt-age",
+            "title": null,
+            "aria": null
+          }
+        ],
+        "rtCiv": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/ethiopians.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/byzantines.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/malay.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/teutons.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/celts.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/inca.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/wei.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "src": "/ui-afri/civ/portuguese.png",
+            "cls": "rt-civ",
+            "title": null,
+            "aria": null
+          }
+        ],
+        "rtNumBg": [
+          "rgb(64, 91, 255)",
+          "rgb(255, 0, 0)",
+          "rgb(0, 255, 0)",
+          "rgb(255, 255, 0)",
+          "rgb(0, 255, 255)",
+          "rgb(255, 0, 255)",
+          "rgb(121, 121, 121)",
+          "rgb(255, 150, 0)"
+        ],
+        "playIcon": "/ui/RecordedGameDefaultSpeedNormal.png",
+        "rtRows": 8,
+        "frame": 0,
+        "ready": true
+      }
+    }
+  ],
+  "httpBad": [],
+  "consoleErrors": [],
+  "exceptions": [],
+  "loadavgAtStart": [
+    4.4296875,
+    4.521484375,
+    4.47509765625
+  ],
+  "headless": true,
+  "chromeArgs": [
+    "--headless=new",
+    "--autoplay-policy=no-user-gesture-required",
+    "--hide-scrollbars",
+    "--mute-audio",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-extensions",
+    "--disable-default-apps",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-sync",
+    "--disable-breakpad",
+    "--disable-crash-reporter",
+    "--password-store=basic",
+    "--use-mock-keychain",
+    "--window-size=1920,1080",
+    "--force-device-scale-factor=1",
+    "--remote-debugging-port=0",
+    "--user-data-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r22-hud-gate/tmp/switch/profile-2026-12-23T01-29-55-727Z",
+    "--disk-cache-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r22-hud-gate/tmp/switch/cache-2026-12-23T01-29-55-727Z",
+    "about:blank"
+  ],
+  "candDefaultHttp": {
+    "bad": [],
+    "total": 85
+  },
+  "signatureBaseVsNone": {
+    "keys": [
+      "btnPrev",
+      "btnNext",
+      "btnRestart",
+      "btnPlay",
+      "playGo",
+      "speedBtns",
+      "speedGroup",
+      "idleIco",
+      "idleText",
+      "rtAges",
+      "rtCiv",
+      "rtNumBg",
+      "playIcon",
+      "rtRows"
+    ],
+    "diffs": [],
+    "baseSigSha256": "85155e845d6e3a404ad031af3a10a146220e779a48c32416701bec9a9c975208",
+    "noneSigSha256": "85155e845d6e3a404ad031af3a10a146220e779a48c32416701bec9a9c975208"
+  },
+  "ok": true,
+  "loadavgAtEnd": [
+    3.5732421875,
+    4.20947265625,
+    4.35888671875
+  ]
+}

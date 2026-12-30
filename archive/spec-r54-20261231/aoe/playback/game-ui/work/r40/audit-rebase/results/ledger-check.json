@@ -1,0 +1,97 @@
+{
+ "generatedBy": "scripts/check_ledger.py",
+ "root": "/Users/yangjunmin/dsh-workspaces/aoe",
+ "hashes": {
+  "public/app.js": {
+   "sha256_16": "0e12652b268ea8ce",
+   "expected16": "0e12652b268ea8ce",
+   "match": true
+  },
+  "public/colorlight.js": {
+   "sha256_16": "705f9badc3ec00da",
+   "expected16": "705f9badc3ec00da",
+   "match": true
+  },
+  "public/colorpipe.js": {
+   "sha256_16": "8c274650bb384a79",
+   "expected16": "8c274650bb384a79",
+   "match": true
+  },
+  "public/index.html": {
+   "sha256_16": "cda778cb370bbee3",
+   "expected16": "cda778cb370bbee3",
+   "match": true
+  },
+  "public/app.css": {
+   "sha256_16": "097e7f91480112ed",
+   "expected16": "097e7f91480112ed",
+   "match": true
+  }
+ },
+ "expected": {
+  "public/app.js": "0e12652b268ea8ce",
+  "public/colorlight.js": "705f9badc3ec00da",
+  "public/colorpipe.js": "8c274650bb384a79",
+  "public/index.html": "cda778cb370bbee3",
+  "public/app.css": "097e7f91480112ed"
+ },
+ "tracks": {
+  "audio.tsv": {
+   "rows": 72,
+   "badRows": 0,
+   "counts": {
+    "PARTIAL": 43,
+    "ALIGNED": 8,
+    "UNPROVEN": 11,
+    "ABSENT": 10
+   }
+  },
+  "camera-state-controls-engine.tsv": {
+   "rows": 91,
+   "badRows": 0,
+   "counts": {
+    "ALIGNED": 38,
+    "ABSENT": 22,
+    "PARTIAL": 19,
+    "UNPROVEN": 9,
+    "OPTIN": 3
+   }
+  },
+  "hud-menus-overlays.tsv": {
+   "rows": 75,
+   "badRows": 0,
+   "counts": {
+    "ALIGNED": 21,
+    "PARTIAL": 34,
+    "ABSENT": 12,
+    "UNPROVEN": 8
+   }
+  },
+  "world-color-fog-terrain-sprites-fx.tsv": {
+   "rows": 113,
+   "badRows": 0,
+   "counts": {
+    "CONFLICT": 5,
+    "PARTIAL": 37,
+    "ALIGNED": 15,
+    "UNPROVEN": 12,
+    "ABSENT": 38,
+    "OPTIN": 6
+   }
+  }
+ },
+ "issues": [],
+ "warnings": [
+  "hud-menus-overlays.tsv:62 MEN-20: ref file not found: extract-hud-extra.mjs",
+  "hud-menus-overlays.tsv:63 MEN-22: ref file not found: options.js"
+ ],
+ "totals": {
+  "ABSENT": 82,
+  "ALIGNED": 82,
+  "CONFLICT": 5,
+  "OPTIN": 9,
+  "PARTIAL": 133,
+  "UNPROVEN": 40
+ },
+ "totalRows": 351
+}

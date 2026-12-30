@@ -1,0 +1,74 @@
+{
+ "schema": "r34-verify-summary/1",
+ "date": "2026-12-27",
+ "target": "public/ sha app.js 2a1092c75b106579 338149 B (== work/r34/verify/snap == work/r33/merge/snap)",
+ "checks": {
+  "smoke": {
+   "pass": 24,
+   "fail": 1,
+   "na": 1,
+   "fail_is_test_artifact": "ArrowRight 60ms race, probe-step-r34 shows dataFrame settles in 1-5ms"
+  },
+  "rules": {
+   "pass": 34,
+   "fail": 0,
+   "na": 1,
+   "ok": true
+  },
+  "c3": {
+   "pass": 107,
+   "fail": 0,
+   "sections": 13
+  },
+  "order_control": {
+   "pass": 11,
+   "fail": 0,
+   "ok": true
+  },
+  "behavior_run29": {
+   "pass": 48,
+   "fail": 13,
+   "na": 13,
+   "fail_note": "all 13 = legacy t90 music-preview assertions against removed HTMLAudioElement API (paused/userGesture/currentTrack/targetFileS); new Web Audio engine state shows enabled=true, playing=true, unlocked=true, phase=playing, starts=1, loopEndS=117.2519167, bufferDurationS=118.153854, error=null"
+  },
+  "stats_tabs": {
+   "tabs_ok": 5,
+   "full_ssim": [
+    0.983648,
+    0.983301,
+    0.981707,
+    0.982355,
+    0.983715
+   ],
+   "key_hud_9of9_all": true,
+   "anchor_eligible": false,
+   "screenshots_byte_identical_to_merge": true
+  },
+  "world18": {
+   "frames": 18,
+   "mean_full": {
+    "base": 0.5204,
+    "new": 0.5408
+   },
+   "mean_world": {
+    "base": 0.548,
+    "new": 0.5581
+   },
+   "min_full_new": 0.459,
+   "max_full_new": 0.6016,
+   "all_up": true,
+   "threshold_note": "0.98/0.95 far above; structural gap not regression"
+  },
+  "switches": {
+   "colorlight0": "sha == merge-colorlight0-f1200 (world MAE vs default 5.944)",
+   "hudfix0": "sha == merge-hudfix0-fixed-f1200 (world MAE 0.0, top 33.64, bottom 29.71)",
+   "gamemusic0": "enabled=false phase=disabled starts=0 after gesture",
+   "setMusicEnabled": true
+  }
+ },
+ "not_measured": [
+  "9487-anchor full tour (~60 min prior run, skipped)",
+  "speaker listening",
+  "real GPU frame time"
+ ]
+}

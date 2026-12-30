@@ -1,0 +1,182 @@
+{
+ "schema": "aoe-r50-world-fogpause/1",
+ "generated": "2026-12-29",
+ "premise_correction": {
+  "claim_in_round_plan": "frames 09-17 are \"paused\" in the oracle reference, so pause state disables the explored-not-visible dim",
+  "evidence": [
+   "playback/reference/README.md section 3 table: 09-17 captured 19:09:21-19:09:48, live replay (mapped world 367.9-403.7s)",
+   "playback/reference/evidence/gocade-capture-normal3.manifest.json oracle_gamepaused_history: paused=true only 11:04:32Z, 11:05:49-11:06:00Z, 11:06:57-11:07:03Z, 11:11:14Z+; none during 11:09:21-11:09:48Z",
+   "playback/game-ui/work/r45/ab/scripts/capture_merge.mjs line 168: const playing = spec.name <= \"hd-08\" -> only the WEB candidate 09-17 was paused/seeked"
+  ],
+  "conclusion": "The 0.986 group is live-play reference frames, not original-game paused frames; the web candidate is paused for all 09-18. No oracle-paused frame exists in the 18-frame set, so a pause gate cannot be inferred from it."
+ },
+ "static_trace": {
+  "visibility_update_0x10295ee1c": "reads map+0x5b81/+0x5b82, obj+0x89, global override 0x1033888d4 via 0x103386abc/0x103386ad8; caches at obj+0x558..0x580; on change re-encodes [obj+0x308] and sets obj+0x350=1; no pause/counter flag read found in this path",
+  "upload_0x10296398c": "calls 0x10295fb60->0x10295ee1c; if obj+0x521 or +0x522 set and obj+0x2f0/+0x300 nonzero -> 0x10323ab48(4*width bytes) -> 0x103441268; no pause read",
+  "caller_gate_0x1034f0654": "per-frame orchestrator: after 0x102caba98 reads vtable+0x40 of object [0x105708000+0x280]; if nonzero returns early, skipping 0x103236134/0x103236144 (visibility flush calls at 0x1034f0748 and 0x1034f07e0) and the g_FogWeakness writer 0x10290c5c0 call at 0x1034f0854. Object is runtime-initialised; slot semantic not resolvable statically (was not identified as a pause flag).",
+  "g_FogWeakness": "no second static writer to [obj+0x14c] exists beyond 0x102903750 reset (=1.515) and 0x10290c5c0 read; every frame combines 0x10343b308 from whichever path is reached"
+ },
+ "runtime_data_check": {
+  "visibility_grid_source": "work/w1-visibility/visibility_grids.json derived from playback/scene short-extra-fast scene.bin unifiedVisibleMap (bit semantics formally UNRECOVERED per FORMAT-v2.md:227)",
+  "policy_p1": "only bit 1 of lo/hi 15-bit halves: class1 fraction 0.20-0.30 (frames 1-8), 0.16-0.38 (9-17) -> ratios 0.685-0.719 vs 0.893-1.027",
+  "policy_union": "any of lo bits 0x1fe = visible; any of hi 0x1fe = explored: class1 fraction 0.20-0.30 (frames 1-8), 0.046-0.067 (9-17), 0.0 (18) -> ratio 0.685-0.722 (1-8), 0.837-0.948 (9-17)",
+  "union_interior_frames_11_17": {
+   "n_px": 6912,
+   "ratio": 0.773,
+   "note": "only interior erosion of class1 tiles; 09-10 interior empty"
+  },
+  "dark_pixel_share_in_union_c1_frames_1_8": "0.707-0.927",
+  "dark_pixel_share_in_union_c1_frames_9_17": "0.127-0.264",
+  "conclusion": "Under the multi-bit union reading the explored-not-visible area shrinks to ~5% at frames 09-17 and is absent at 18; that alone explains why the reference does not dim there. No pause gate is needed."
+ },
+ "offline_bound": {
+  "method": "candidate pixel * x*(w+y*(1-w)), w=0.5 (unverified; use only as an upper bound, mirrors r47/world-next/scripts/sim_fogweak.py), official measure_ssim.py",
+  "baseline": {
+   "world_mean": 0.608426,
+   "full_mean": 0.563877,
+   "perframe_world": [
+    0.56748,
+    0.577777,
+    0.561141,
+    0.631654,
+    0.645846,
+    0.633349,
+    0.630464,
+    0.633899,
+    0.6294,
+    0.629388,
+    0.620854,
+    0.632012,
+    0.630868,
+    0.632271,
+    0.604009,
+    0.600688,
+    0.633822,
+    0.456755
+   ],
+   "perframe_full": [
+    0.522475,
+    0.530529,
+    0.521701,
+    0.561739,
+    0.567047,
+    0.555993,
+    0.555716,
+    0.55855,
+    0.590035,
+    0.589649,
+    0.594073,
+    0.591929,
+    0.594683,
+    0.593995,
+    0.581687,
+    0.578313,
+    0.59555,
+    0.466126
+   ]
+  },
+  "p1": {
+   "w": 0.5,
+   "world_mean": 0.544073,
+   "full_mean": 0.459342,
+   "perframe_world": [
+    0.589407,
+    0.601796,
+    0.581869,
+    0.660014,
+    0.676074,
+    0.657092,
+    0.64558,
+    0.653216,
+    0.450513,
+    0.450216,
+    0.489572,
+    0.505023,
+    0.499828,
+    0.500089,
+    0.464573,
+    0.465779,
+    0.491668,
+    0.410996
+   ],
+   "perframe_full": [
+    0.526773,
+    0.536503,
+    0.528397,
+    0.572129,
+    0.580925,
+    0.565172,
+    0.559813,
+    0.564246,
+    0.366428,
+    0.366303,
+    0.3967,
+    0.402182,
+    0.408296,
+    0.408727,
+    0.390565,
+    0.387951,
+    0.400208,
+    0.306843
+   ]
+  },
+  "union": {
+   "w": 0.5,
+   "world_mean": 0.563841,
+   "full_mean": 0.487734,
+   "perframe_world": [
+    0.588446,
+    0.60154,
+    0.581869,
+    0.660014,
+    0.674229,
+    0.654843,
+    0.64437,
+    0.652007,
+    0.519632,
+    0.519621,
+    0.516282,
+    0.526034,
+    0.524556,
+    0.525939,
+    0.497526,
+    0.496692,
+    0.52919,
+    0.436352
+   ],
+   "perframe_full": [
+    0.527075,
+    0.53728,
+    0.533993,
+    0.578361,
+    0.586331,
+    0.569779,
+    0.56714,
+    0.571191,
+    0.43064,
+    0.430058,
+    0.440033,
+    0.435115,
+    0.440816,
+    0.440105,
+    0.427743,
+    0.425619,
+    0.442542,
+    0.395396
+   ]
+  }
+ },
+ "candidate_produced": false,
+ "candidate_reason": "Static original-engine rule not closed: (a) the pause premise is false for the reference; (b) the multi-bit union visibility policy is an inference from the replay scene data, not yet an engine-proven rule (bit semantics unrecovered in scene format); (c) the w for 0.698 still needs a runtime value; the offline bound under union is 0.563841 world / 0.487734 full, below the 0.608427 / 0.563877 baseline, so no evidence an implementation would help without further provenance.",
+ "next_runtime_probes_windows": [
+  "breakpoint at 0x10295ee1c entry/exit while paused and while playing (relocated by feature signature): read [map+0x5b81],[map+0x5b82], obj+0x2f0/+0x300/+0x350, the re-encode loop count, and the record bytes [obj+0x308];",
+  "watchpoint on [obj+0x14c] to capture any second writer during pause/seek and the value of cb0[4].z actually passed at 0x1034f0854/0x103519470;",
+  "identify vtable+0x40 of the object at [0x105708000+0x280] (returns nonzero -> skip visibility flush and fog weakness write): log its value on paused vs playing frames;",
+  "dump one frame each of visibility texture bytes and read [obj+0x308] record values (0xF/0x40/0x80/0) together with the 16-bit texture sample;",
+  "if a paused oracle frame is wanted: take screenshots while oracle reports paused=true and compare the same ROI before/after pause at identical world time"
+ ],
+ "static_trace_extra": {
+  "tile_query_0x10340e100": "per-tile visibility query used by 0x10295ee1c (bl at 0x10295f070 / tail-call 0x10295ee18): loads one 64-bit word per tile from a table reached through [map+0x5bb8] (w10=[x10+0x10], index=w10*y+x), tests bit 0x1d (tbnz w20 from ubfx x19,#0x3d,#1 -> word bit 61) and bit 0x1d (word bit 29) depending on obj+0x89; if map+0x5b81 or +0x5b82 nonzero forces the result to 1/full; global override 0x1033888d4 via 0x103386abc/0x103386ad8 rewrites the two flags to ne/eq; masks word with [map+0x1a8],[map+0x1b0]; returns 0xf or 0x40 class values; no pause/counter field read in the function.",
+  "return_codes": "0x10295ee1c writes byte (0x70 when result==0x40) into texture rows of [obj+0x308] sized 4*width; 0xf branch writes 0xff via csetm; 0 branch writes 0x00. So texture byte = 0x00 / 0x70 / 0x80? not fully enumerated; recorded as-is."
+ }
+}

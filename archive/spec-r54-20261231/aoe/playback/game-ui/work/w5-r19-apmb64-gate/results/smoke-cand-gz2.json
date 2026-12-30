@@ -1,0 +1,138 @@
+{
+ "schema": "aoe-w5-r19-apmb64-gate-smoke/1",
+ "kind": "smoke",
+ "generated_at": "2026-12-22T15:33:04.476Z",
+ "label": "smoke-cand-gz2",
+ "loadavgAtStart": [
+  4.845703125,
+  4.802734375,
+  6.09619140625
+ ],
+ "inputs": {
+  "mode": "headless=new",
+  "gpu": "on",
+  "app": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r19-apmb64-gate/variants/app-apmb64.js",
+  "appSha256": "1a142398382201a97f70fccbf5140e54debc43a3386646540c4da1121aec0fd6",
+  "expectBudgetMB": 64,
+  "chromeArgs": [
+   "--headless=new",
+   "--hide-scrollbars",
+   "--mute-audio",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-default-apps",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--disable-sync",
+   "--disable-breakpad",
+   "--disable-crash-reporter",
+   "--password-store=basic",
+   "--use-mock-keychain",
+   "--autoplay-policy=no-user-gesture-required",
+   "--disable-backgrounding-occluded-windows",
+   "--disable-renderer-backgrounding",
+   "--disable-background-timer-throttling",
+   "--disable-features=Translate,MediaRouter,OptimizationHints,CalculateNativeWinOcclusion",
+   "--window-size=1920,1080",
+   "--window-position=0,0",
+   "--force-device-scale-factor=1",
+   "--remote-debugging-port=0",
+   "--user-data-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r19-apmb64-gate/tmp/smoke/profile-smoke-cand-gz2-2026-12-22T15-33-06-672Z",
+   "--disk-cache-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r19-apmb64-gate/tmp/smoke/cache-smoke-cand-gz2-2026-12-22T15-33-06-672Z",
+   "--crash-dumps-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r19-apmb64-gate/tmp/smoke/crash",
+   "about:blank"
+  ]
+ },
+ "checks": [
+  {
+   "name": "fatal",
+   "ok": false,
+   "detail": "timeout ready"
+  }
+ ],
+ "consoleErrors": [
+  "timeout ready"
+ ],
+ "origin": {
+  "origin": "http://127.0.0.1:56913",
+  "upstreamPort": 56910,
+  "upstreamPid": 36203,
+  "servedAppBytes": 250927,
+  "servedAppSha256": "1a142398382201a97f70fccbf5140e54debc43a3386646540c4da1121aec0fd6",
+  "requestedApp": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r19-apmb64-gate/variants/app-apmb64.js",
+  "requestedAppSha256": "1a142398382201a97f70fccbf5140e54debc43a3386646540c4da1121aec0fd6",
+  "gzStats": {
+   "rawBytes": 273103,
+   "gzBytes": 94641,
+   "responses": 2,
+   "plainBytes": 278643,
+   "plainResponses": 39
+  }
+ },
+ "chromePid": 36211,
+ "chromeVersion": "Google Chrome 159.0.8154.108",
+ "gpuInfo": {
+  "browserVersion": {
+   "protocolVersion": "1.3",
+   "product": "Chrome/159.0.8154.108",
+   "revision": "@f26d35916422bec2c3e3f8447eb6ecd068c43095",
+   "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+   "jsVersion": "15.9.128.73"
+  },
+  "gpu": {
+   "modelName": "MacBookPro",
+   "modelVersion": "18.1",
+   "devices": [
+    {
+     "vendorId": 4203,
+     "deviceId": 0,
+     "vendorString": "Google Inc. (Apple)",
+     "deviceString": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Version 27.3 (Build 26C62))",
+     "driverVendor": "Apple",
+     "driverVersion": "27.3"
+    }
+   ],
+   "featureStatus": {
+    "2d_canvas": "enabled",
+    "direct_rendering_display_compositor": "disabled_off_ok",
+    "gpu_compositing": "enabled",
+    "multiple_raster_threads": "enabled_on",
+    "opengl": "enabled_on",
+    "rasterization": "enabled",
+    "skia_graphite": "enabled_on",
+    "trees_in_viz": "disabled_off",
+    "video_decode": "enabled",
+    "video_encode": "enabled",
+    "webgl": "enabled",
+    "webgpu": "enabled",
+    "webnn": "disabled_off"
+   },
+   "driverBugWorkarounds": [
+    "enable_webgl_timer_query_extensions",
+    "disabled_extension_GL_KHR_blend_equation_advanced",
+    "disabled_extension_GL_KHR_blend_equation_advanced_coherent"
+   ],
+   "auxAttributes": {
+    "displayType": "ANGLE_METAL",
+    "glVendor": "Google Inc. (Apple)",
+    "glRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Version 27.3 (Build 26C62))",
+    "glVersion": "OpenGL ES 3.0 (ANGLE 2.1.29422 git hash: a7c669049dfa)",
+    "directRenderingVersion": "",
+    "canSupportThreadedTextureMailbox": false
+   },
+   "commandLine": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --headless=new --hide-scrollbars --mute-audio --no-first-run --no-default-browser-check --disable-extensions --disable-default-apps --disable-background-networking --disable-component-update --disable-sync --disable-breakpad --disable-crash-reporter --password-store=basic --use-mock-keychain --autoplay-policy=no-user-gesture-required --disable-backgrounding-occluded-windows --disable-renderer-backgrounding --disable-background-timer-throttling --disable-features=Translate,MediaRouter,OptimizationHints,CalculateNativeWinOcclusion --window-size=1920,1080 --window-position=0,0 --force-device-scale-factor=1 --remote-debugging-port=0 --user-data-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r19-apmb64-gate/tmp/smoke/profile-smoke-cand-gz2-2026-12-22T15-33-06-672Z --disk-cache-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r19-apmb64-gate/tmp/smoke/cache-smoke-cand-gz2-2026-12-22T15-33-06-672Z --crash-dumps-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r19-apmb64-gate/tmp/smoke/crash --noerrdialogs --flag-switches-begin --flag-switches-end about:blank"
+  },
+  "webgl": {
+   "ok": true,
+   "unmaskedVendor": "Google Inc. (Apple)",
+   "unmaskedRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)",
+   "vendor": "WebKit",
+   "renderer": "WebKit WebGL",
+   "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  }
+ },
+ "fatal": "Error: timeout ready\n    at Object.waitFor (file:///Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r19-apmb64-gate/scripts/common.mjs:167:238)\n    at async file:///Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r19-apmb64-gate/scripts/smoke.mjs:28:17",
+ "pass": false,
+ "finishedAt": "2026-12-22T15:35:08.134Z"
+}

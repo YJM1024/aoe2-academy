@@ -1,0 +1,249 @@
+{
+ "generatedAt": "2026-12-28T13:44:15.845Z",
+ "data": {
+  "buses": 31,
+  "rtpcInit": 15,
+  "meterShares": 9,
+  "voiceKeys": 46
+ },
+ "flagOffInert": {
+  "mixRulesEnabled": false,
+  "constant": "no code path reads the module when flag is off"
+ },
+ "musicChain": [
+  {
+   "music": 100,
+   "global": 100,
+   "db": 0
+  },
+  {
+   "music": 50,
+   "global": 100,
+   "db": -8.5194
+  },
+  {
+   "music": 100,
+   "global": 50,
+   "db": -6.0206
+  },
+  {
+   "music": 0,
+   "global": 100,
+   "db": -96.3
+  }
+ ],
+ "musicChainOk": true,
+ "voiceLeafChains": [
+  {
+   "id": "938147212",
+   "ok": true,
+   "db": 0,
+   "chainLen": 3,
+   "curveTerms": [
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "3349501151",
+   "ok": true,
+   "db": 0,
+   "chainLen": 3,
+   "curveTerms": [
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "3821354766",
+   "ok": true,
+   "db": 0,
+   "chainLen": 3,
+   "curveTerms": [
+    2,
+    1,
+    1
+   ]
+  }
+ ],
+ "sfxMeterSweep": [
+  {
+   "param": "1075166330",
+   "value": -48,
+   "leaf938147212Db": 0,
+   "musicDb": 0
+  },
+  {
+   "param": "1075166330",
+   "value": -36,
+   "leaf938147212Db": -4.9269,
+   "musicDb": -4.9269
+  },
+  {
+   "param": "1075166330",
+   "value": -24,
+   "leaf938147212Db": -9.2489,
+   "musicDb": -9.2489
+  },
+  {
+   "param": "1075166330",
+   "value": -12,
+   "leaf938147212Db": -11.6046,
+   "musicDb": -11.6046
+  },
+  {
+   "param": "1075166330",
+   "value": 0,
+   "leaf938147212Db": -12,
+   "musicDb": -12
+  }
+ ],
+ "staticTerms": {
+  "30729851": 0,
+  "930427193": 0,
+  "3569007248": -5
+ },
+ "duckTimeline": {
+  "signal": [
+   0,
+   1000
+  ],
+  "fadeOutMs": 500,
+  "recoveryMs": 1000,
+  "fadeInMs": 500,
+  "duckVolumeDb": -15,
+  "samples": [
+   {
+    "ms": 0,
+    "duckDb": 0
+   },
+   {
+    "ms": 125,
+    "duckDb": -5.3033
+   },
+   {
+    "ms": 250,
+    "duckDb": -7.5
+   },
+   {
+    "ms": 375,
+    "duckDb": -9.6967
+   },
+   {
+    "ms": 500,
+    "duckDb": -15
+   },
+   {
+    "ms": 625,
+    "duckDb": -15
+   },
+   {
+    "ms": 750,
+    "duckDb": -15
+   },
+   {
+    "ms": 875,
+    "duckDb": -15
+   },
+   {
+    "ms": 1000,
+    "duckDb": -15
+   },
+   {
+    "ms": 1125,
+    "duckDb": -15
+   },
+   {
+    "ms": 1250,
+    "duckDb": -15
+   },
+   {
+    "ms": 1375,
+    "duckDb": -15
+   },
+   {
+    "ms": 1500,
+    "duckDb": -15
+   },
+   {
+    "ms": 1625,
+    "duckDb": -15
+   },
+   {
+    "ms": 1750,
+    "duckDb": -15
+   },
+   {
+    "ms": 1875,
+    "duckDb": -15
+   },
+   {
+    "ms": 2000,
+    "duckDb": -15
+   },
+   {
+    "ms": 2125,
+    "duckDb": -9.6967
+   },
+   {
+    "ms": 2250,
+    "duckDb": -7.5
+   },
+   {
+    "ms": 2375,
+    "duckDb": -5.3033
+   },
+   {
+    "ms": 2500,
+    "duckDb": 0
+   },
+   {
+    "ms": 2625,
+    "duckDb": 0
+   },
+   {
+    "ms": 2750,
+    "duckDb": 0
+   },
+   {
+    "ms": 2875,
+    "duckDb": 0
+   },
+   {
+    "ms": 3000,
+    "duckDb": 0
+   },
+   {
+    "ms": 3125,
+    "duckDb": 0
+   },
+   {
+    "ms": 3250,
+    "duckDb": 0
+   },
+   {
+    "ms": 3375,
+    "duckDb": 0
+   },
+   {
+    "ms": 3500,
+    "duckDb": 0
+   }
+  ]
+ },
+ "duckAt250": -7.5,
+ "duckTargets": [
+  "3991942870",
+  "393239870",
+  "1551306167",
+  "30729851"
+ ],
+ "notImplemented": [
+  "meter runtime measurement / BallisticParams smoothing (no proven evaluator)",
+  "Compressor 7077891 / EQ 6881283 / RoomVerb 7733251 FX processing (raw parameter blocks unparsed)",
+  "bus fader Volume (pID 0) for music sub-buses (not part of the documented page chain)",
+  "menu sounds 999 -> ... beyond mapped voice keys"
+ ]
+}

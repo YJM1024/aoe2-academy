@@ -1,0 +1,36 @@
+103434bcc: sub      sp, sp, #0x40
+103434bd0: stp      x20, x19, [sp, #0x20]
+103434bd4: stp      x29, x30, [sp, #0x30]
+103434bd8: add      x29, sp, #0x30
+103434bdc: mov      x8, x0
+103434be0: adrp     x9, #0x1047da000
+103434be4: ldr      x9, [x9, #0xb78]
+103434be8: ldr      x9, [x9]
+103434bec: str      x9, [sp, #0x18]
+103434bf0: adrp     x9, #0x105695000
+103434bf4: add      x9, x9, #0xe20
+103434bf8: ldr      x9, [x9]
+103434bfc: ldr      x0, [x9, #0x1a90]
+103434c00: ldr      x1, [x8, #0x88]
+103434c04: cmp      x1, #0
+103434c08: ccmp     x0, #0, #4, ne
+103434c0c: cset     w19, ne
+103434c10: b.eq     #0x103434c2c
+103434c14: stp      s0, s1, [sp, #8]
+103434c18: stp      s2, s3, [sp, #0x10]
+103434c1c: ldr      x8, [x0]
+103434c20: ldr      x8, [x8, #0x190]
+103434c24: add      x2, sp, #8
+103434c28: blr      x8
+103434c2c: ldr      x8, [sp, #0x18]
+103434c30: adrp     x9, #0x1047da000
+103434c34: ldr      x9, [x9, #0xb78]
+103434c38: ldr      x9, [x9]
+103434c3c: cmp      x9, x8
+103434c40: b.ne     #0x103434c58
+103434c44: mov      x0, x19
+103434c48: ldp      x29, x30, [sp, #0x30]
+103434c4c: ldp      x20, x19, [sp, #0x20]
+103434c50: add      sp, sp, #0x40
+103434c54: ret      
+103434c58: bl       #0x103dc2e24

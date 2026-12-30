@@ -1,0 +1,18 @@
+--- ../../../public/app.js	2026-12-27 14:18:57
++++ cand/app.js	2026-12-27 15:24:28
+@@ -2097,8 +2097,13 @@
+    linesize 30 linespacer 1.5, columns 30,30,30,30,330,154.. (all x0.5). Font0/30 -> 15px; TextColor (57,28,27); header Font2/32 -> 16px.
+    The old reference-fitted values (rowTop0 58.2 / pitch 16.57 / baseline 72.2 / nameX 97 / numX 55.5 / white self row) are gone and kept only as ?rtfit=1. */
+ const RTFIT = new URLSearchParams(location.search).get('rtfit') === '1';
+-const RT = RTFIT ? { left: 258, top: 873, w: 684, h: 206.5, rowTop0: 58.2, rowPitch: 16.57, baseline0: 72.2, nameX: 97, numX: 55.5 }
+-  : { left: 258, top: 873, w: 684, h: 206.5, rowTop0: 58, rowPitch: 15.75, baseline0: 70, nameX: 78.5, numX: 23.5 };
++/* R38-HUD-RECORD: row pitch = 2*linespacer + linesize = 2*1.5 + 30 = 33 design px -> 16.5 screen px.
++   Evidence: widgetui/commandpanel.json ListBox linesize 30 / linespacer 1.5 (four StatTables);
++   parser stores them at [x20,0x3e4] / [x20,0x3e8] (0x102aad320 / 0x102aad3f8); use site 0x102ab164c computes
++   2*linespacer + linesize. See work/p1-spec/p1-hud/THIRD.md section 2 and SPEC-FINAL.md HUD-F-08-07. */
++const RT_PITCH = 16.5;
++const RT = RTFIT ? { left: 258, top: 873, w: 684, h: 206.5, rowTop0: 58.2, rowPitch: RT_PITCH, baseline0: 72.2, nameX: 97, numX: 55.5 }
++  : { left: 258, top: 873, w: 684, h: 206.5, rowTop0: 58, rowPitch: RT_PITCH, baseline0: 70, nameX: 78.5, numX: 23.5 };
+ const RT_AGE_FILE = ['Dark', 'Feudal', 'Castle', 'Imperial'];
+ // civId -> widgetui menu_techtree_<civ>.png basename for the 8 players of this replay (raw.civId; the derive
+ // civName table is stale and names Koreans/Khmer for ids 25/24 - names.civs + the reference icons agree on

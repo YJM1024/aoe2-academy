@@ -1,0 +1,8 @@
+import fs from 'node:fs'; import zlib from 'node:zlib';
+function decode(p){const b=fs.readFileSync(p);let o=8,w=0,h=0,bd=0,ct=0;const idat=[];while(o<b.length){const len=b.readUInt32BE(o),type=b.toString('ascii',o+4,o+8);const data=b.subarray(o+8,o+8+len);if(type==='IHDR'){w=data.readUInt32BE(0);h=data.readUInt32BE(4);bd=data[8];ct=data[9];}else if(type==='IDAT')idat.push(data);o+=12+len;}
+ const raw=zlib.inflateSync(Buffer.concat(idat));const ch=ct===2?3:ct===6?4:1;const bpp=ch;const stride=w*ch;const out=Buffer.alloc(stride*h);let pos=0;for(let y=0;y<h;y++){const f=raw[pos++];const line=raw.subarray(pos,pos+stride);pos+=stride;const prev=y>0?out.subarray((y-1)*stride,y*stride):null;const cur=out.subarray(y*stride,(y+1)*stride);for(let x=0;x<stride;x++){const a=x>=bpp?cur[x-bpp]:0;const bb=prev?prev[x]:0;const c=(prev&&x>=bpp)?prev[x-bpp]:0;let v=line[x];if(f===1)v=(v+a)&255;else if(f===2)v=(v+bb)&255;else if(f===3)v=(v+((a+bb)>>1))&255;else if(f===4){const pa=Math.abs(bb-c),pb=Math.abs(a-c),pc=Math.abs(a+bb-2*c);v=(v+(pa<=pb&&pa<=pc?a:pb<=pc?bb:c))&255;}cur[x]=v;}}
+ return {w,h,ch,data:out};}
+const [pa,pb]=process.argv.slice(2);const A=decode(pa),B=decode(pb);
+if(A.w!==B.w||A.h!==B.h||A.ch!==B.ch){console.log('dim mismatch',A.w,A.h,A.ch,B.w,B.h,B.ch);process.exit(0);}
+let diff=0,max=0,sum=0,diff2=0,rows=new Set();for(let i=0;i<A.data.length;i++){const d=Math.abs(A.data[i]-B.data[i]);if(d){diff++;sum+=d;if(d>max)max=d;if(d>1)diff2++;rows.add(Math.floor(i/(A.w*A.ch)));}}
+console.log(JSON.stringify({fileA:pa.split('/').pop(),fileB:pb.split('/').pop(),w:A.w,h:A.h,channels:A.ch,diffBytes:diff,maxDiff:max,meanAbsDiff:diff?sum/diff:0,diffBytesOver1:diff2,rowsWithDiff:rows.size}));

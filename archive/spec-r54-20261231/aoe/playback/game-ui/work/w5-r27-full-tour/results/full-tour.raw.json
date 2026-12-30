@@ -1,0 +1,799 @@
+{
+  "schema": "aoe-w5-full-tour/1",
+  "generatedAt": "2026-12-25T02:58:11.975Z",
+  "target": {
+    "app": "public/app.js",
+    "sha256": "20d152b946870fe8d0a83fcfddde92954205f930aedfb20af2a42a92e6825cac",
+    "bytes": 278507,
+    "servedFrom": "frozen snapshot copy through in-process proxy; upstream game-ui server on ephemeral port for every other path",
+    "expectation": "R26 promoted default (no query; R26 MM_FOG mask path cache), frozen snapshot 20d152b9… / 278507 B; supersedes stale R26 full-tour evidence (which ran on frozen 4818bdd9)"
+  },
+  "node": "v26.13.1",
+  "platform": "darwin",
+  "browser": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "loadavgAtStart": null,
+  "loadavgAtEnd": [
+    11.779296875,
+    8.6201171875,
+    7.814453125
+  ],
+  "generatedAtLocal": "2026-12-25 10:58:11",
+  "checks": [
+    {
+      "name": "tested app.js snapshot is 20d152b9… (278507B) and was byte-identical to public/app.js at capture",
+      "ok": true,
+      "detail": "20d152b946870fe8d0a83fcfddde92954205f930aedfb20af2a42a92e6825cac/278507; disk at capture=20d152b946870fe8d0a83fcfddde92954205f930aedfb20af2a42a92e6825cac; disk at finalize=20d152b946870fe8d0a83fcfddde92954205f930aedfb20af2a42a92e6825cac"
+    },
+    {
+      "name": "served /app.js equals snapshot/disk hash (every captured segment)",
+      "ok": true,
+      "detail": "{\"served\":{\"sha256\":\"20d152b946870fe8d0a83fcfddde92954205f930aedfb20af2a42a92e6825cac\",\"bytes\":278507},\"stableAcrossSegments\":true,\"first\":{\"/app.js\":{\"sha256\":\"20d152b946870fe8d0a83fcfddde92954205f930aedfb20af2a42a92e6825cac\",\"bytes\":278507},\"/\":{\"sha256\":\"dc11d69d366a79f8703e5f6b7bbd28bb74d9bcd01b528bac0d7803e5c0e07f5b\",\"bytes\":13913},\"/app.css\":{\"sha256\":\"84ef7e71c2af1e65bcf9ff8ccc08c862ee6494ec9f9b294bd01e19598ed42930\",\"bytes\":26443},\"/ui-fonts.js\":{\"sha256\":\"10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b\",\"bytes\":14378}}}"
+    },
+    {
+      "name": "default load ready: frameCount=9487, frame=0, preset=native, debug=false",
+      "ok": true,
+      "detail": "{\"ready\":true,\"frame\":0,\"frameCount\":9487,\"preset\":\"native\",\"debug\":false,\"rows\":3877,\"renders\":7,\"loadMs\":1569,\"errors\":null,\"apLoaded\":70,\"heapMB\":129}"
+    },
+    {
+      "name": "traversal completed all 9487 frames in order 0..9486",
+      "ok": true,
+      "detail": "{\"requested\":9487,\"attempted\":9487,\"firstIndex\":0,\"lastIndex\":9486,\"completedInOrder\":true,\"dataOk\":9487,\"failed\":0,\"gaps\":0,\"drawObservedFrames\":9487,\"drawObservedPct\":100}"
+    },
+    {
+      "name": "every attempted frame: ST.frame===i && ST.dataFrame===i && rows>0 && no in-page error",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "no runtime exception / console.error / page window error during traversal",
+      "ok": true,
+      "detail": "{\"exceptions\":[],\"consoleErrors\":[],\"wErr\":[],\"rej\":[]}"
+    },
+    {
+      "name": "render pipeline stayed active: rAF callbacks and draws observed during traversal",
+      "ok": false,
+      "detail": "{\"rafCallbacksDuringTour\":0,\"renders0\":null,\"rendersEnd\":null,\"rendersDuringTour\":0}"
+    },
+    {
+      "name": "final frame auto-opened end prompt (title/buttons)",
+      "ok": true,
+      "detail": "{\"open\":true,\"title\":\"游戏回放已完成。\",\"buttons\":[\"返回地图\",\"离开地图\"]}"
+    }
+  ],
+  "hashes": {
+    "snapshot/app.js": {
+      "sha256": "20d152b946870fe8d0a83fcfddde92954205f930aedfb20af2a42a92e6825cac",
+      "bytes": 278507
+    },
+    "snapshot/index.html": {
+      "sha256": "dc11d69d366a79f8703e5f6b7bbd28bb74d9bcd01b528bac0d7803e5c0e07f5b",
+      "bytes": 13913
+    },
+    "snapshot/app.css": {
+      "sha256": "84ef7e71c2af1e65bcf9ff8ccc08c862ee6494ec9f9b294bd01e19598ed42930",
+      "bytes": 26443
+    },
+    "snapshot/ui-fonts.js": {
+      "sha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+      "bytes": 14378
+    },
+    "public/app.js": {
+      "sha256": "20d152b946870fe8d0a83fcfddde92954205f930aedfb20af2a42a92e6825cac",
+      "bytes": 278507,
+      "equalsSnapshot": true
+    },
+    "public/index.html": {
+      "sha256": "dc11d69d366a79f8703e5f6b7bbd28bb74d9bcd01b528bac0d7803e5c0e07f5b",
+      "bytes": 13913,
+      "equalsSnapshot": true
+    },
+    "public/app.css": {
+      "sha256": "84ef7e71c2af1e65bcf9ff8ccc08c862ee6494ec9f9b294bd01e19598ed42930",
+      "bytes": 26443,
+      "equalsSnapshot": true
+    },
+    "public/ui-fonts.js": {
+      "sha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+      "bytes": 14378,
+      "equalsSnapshot": true
+    },
+    "public/app.js@finalize": {
+      "sha256": "20d152b946870fe8d0a83fcfddde92954205f930aedfb20af2a42a92e6825cac",
+      "bytes": 278507
+    },
+    "public/index.html@finalize": {
+      "sha256": "dc11d69d366a79f8703e5f6b7bbd28bb74d9bcd01b528bac0d7803e5c0e07f5b",
+      "bytes": 13913
+    },
+    "public/app.css@finalize": {
+      "sha256": "84ef7e71c2af1e65bcf9ff8ccc08c862ee6494ec9f9b294bd01e19598ed42930",
+      "bytes": 26443
+    },
+    "public/ui-fonts.js@finalize": {
+      "sha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+      "bytes": 14378
+    },
+    "server.mjs@finalize": {
+      "sha256": "9f43af6f34547c327adef533b94c6b4c110ac2d2769860d6c325a5068c26a38e",
+      "bytes": 19258
+    },
+    "data/timeline.json@finalize": {
+      "sha256": "9e406e46fb9b16c9548ba16fd7fde79724335e7a70aaa715b33880c561999fed",
+      "bytes": 159704
+    },
+    "served:/app.js": {
+      "sha256": "20d152b946870fe8d0a83fcfddde92954205f930aedfb20af2a42a92e6825cac",
+      "bytes": 278507
+    }
+  },
+  "exceptions": [],
+  "consoleErrors": [],
+  "logEntries": [
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://127.0.0.1:64603/ui-afri/civ/incas.png"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://127.0.0.1:49827/ui-afri/civ/incas.png"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://127.0.0.1:50208/ui-afri/civ/incas.png"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+      "url": "http://127.0.0.1:50208/assetpack-lite/pages/703/p002.png"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+      "url": "http://127.0.0.1:50208/data/assetpack/layers/210/p0-player-0.png"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+      "url": "http://127.0.0.1:50208/assetpack/sprites/9202/atlas-main.png"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+      "url": "http://127.0.0.1:50208/renderpack/layers-lite-mask/937/p1-shadow.png"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+      "url": "http://127.0.0.1:50208/api/visibility?frame=6485&policy=team1"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+      "url": "http://127.0.0.1:50208/assetpack-lite/pages/19533/p004.png"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+      "url": "http://127.0.0.1:50208/api/visibility?frame=8031&policy=team1"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+      "url": "http://127.0.0.1:50208/renderpack/layers-lite-mask/2584/p6-shadow.png"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+      "url": "http://127.0.0.1:50208/api/visibility?frame=8617&policy=team1"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+      "url": "http://127.0.0.1:50208/renderpack/layers-lite-mask/2584/p5-shadow.png"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+      "url": "http://127.0.0.1:50208/renderpack/layers-lite-mask/1145/p7-shadow.png"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+      "url": "http://127.0.0.1:50208/assetpack-lite/pages/8930/p000.png"
+    }
+  ],
+  "logEntryCount": 15,
+  "networkFailures": [],
+  "networkFailuresCount": 0,
+  "windowErrors": [],
+  "unhandledRejections": [],
+  "exceptionCount": 0,
+  "consoleErrorCount": 0,
+  "snapshotManifest": {
+    "schema": "aoe-w5-current-fulltour-snapshot/1",
+    "capturedAt": "2026-12-25T02:58:05.357Z",
+    "purpose": "R27 full tour (target default 20d152b9): frozen identical-byte copy of the then-default public assets served through the in-process snapshot proxy during the tour. manifest reconstructed post hoc at finalize (run_tour_loop.sh never wrote it at start); hashes taken from disk now and cross-checked against servedAssets recorded in results/journal/segments.jsonl for every loaded segment (all 3 loaded segments: /app.js 20d152b9 / index dc11d69d / app.css 84ef7e71 / ui-fonts 10f6f4ed).",
+    "reconstructed": true,
+    "reconstructionScript": "scripts/reconstruct_manifest.py",
+    "snapshotDir": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r27-full-tour/snapshot",
+    "files": {
+      "snapshot/app.js": {
+        "sha256": "20d152b946870fe8d0a83fcfddde92954205f930aedfb20af2a42a92e6825cac",
+        "bytes": 278507
+      },
+      "public/app.js": {
+        "sha256": "20d152b946870fe8d0a83fcfddde92954205f930aedfb20af2a42a92e6825cac",
+        "bytes": 278507,
+        "equalsSnapshot": true
+      },
+      "snapshot/index.html": {
+        "sha256": "dc11d69d366a79f8703e5f6b7bbd28bb74d9bcd01b528bac0d7803e5c0e07f5b",
+        "bytes": 13913
+      },
+      "public/index.html": {
+        "sha256": "dc11d69d366a79f8703e5f6b7bbd28bb74d9bcd01b528bac0d7803e5c0e07f5b",
+        "bytes": 13913,
+        "equalsSnapshot": true
+      },
+      "snapshot/app.css": {
+        "sha256": "84ef7e71c2af1e65bcf9ff8ccc08c862ee6494ec9f9b294bd01e19598ed42930",
+        "bytes": 26443
+      },
+      "public/app.css": {
+        "sha256": "84ef7e71c2af1e65bcf9ff8ccc08c862ee6494ec9f9b294bd01e19598ed42930",
+        "bytes": 26443,
+        "equalsSnapshot": true
+      },
+      "snapshot/ui-fonts.js": {
+        "sha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+        "bytes": 14378
+      },
+      "public/ui-fonts.js": {
+        "sha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+        "bytes": 14378,
+        "equalsSnapshot": true
+      },
+      "server.mjs": {
+        "sha256": "9f43af6f34547c327adef533b94c6b4c110ac2d2769860d6c325a5068c26a38e",
+        "bytes": 19258
+      },
+      "data/timeline.json": {
+        "sha256": "9e406e46fb9b16c9548ba16fd7fde79724335e7a70aaa715b33880c561999fed",
+        "bytes": 159704
+      },
+      "data/map.json": {
+        "sha256": "5e17c5fea0e16148be2327f996c1b15783d13979251d21d372c1f3372c231d41",
+        "bytes": 304066
+      },
+      "data/meta.json": {
+        "sha256": "42dfe9cd505217190b4a5d1bee030d65ffdbd6f077cc3e0143e8edee848d9c22",
+        "bytes": 2895
+      }
+    },
+    "snapshotEqualsDiskAtCapture": true
+  },
+  "servedAssetsFirstSegment": {
+    "/app.js": {
+      "sha256": "20d152b946870fe8d0a83fcfddde92954205f930aedfb20af2a42a92e6825cac",
+      "bytes": 278507
+    },
+    "/": {
+      "sha256": "dc11d69d366a79f8703e5f6b7bbd28bb74d9bcd01b528bac0d7803e5c0e07f5b",
+      "bytes": 13913
+    },
+    "/app.css": {
+      "sha256": "84ef7e71c2af1e65bcf9ff8ccc08c862ee6494ec9f9b294bd01e19598ed42930",
+      "bytes": 26443
+    },
+    "/ui-fonts.js": {
+      "sha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+      "bytes": 14378
+    }
+  },
+  "servedAssetsStable": true,
+  "integrity": {
+    "snapshotUnchangedAtFinalize": true,
+    "snapshotProblems": [],
+    "diskEqualsSnapshotAtCapture": true,
+    "diskAppEqualsSnapshotAtFinalize": true,
+    "allServedAssetHashesMatchSnapshot": true
+  },
+  "initial": {
+    "ready": true,
+    "frame": 0,
+    "frameCount": 9487,
+    "preset": "native",
+    "debug": false,
+    "rows": 3877,
+    "renders": 7,
+    "loadMs": 1569,
+    "errors": null,
+    "apLoaded": 70,
+    "heapMB": 129
+  },
+  "coverage": {
+    "requested": 9487,
+    "attempted": 9487,
+    "firstIndex": 0,
+    "lastIndex": 9486,
+    "completedInOrder": true,
+    "dataOk": 9487,
+    "failed": 0,
+    "gaps": 0,
+    "drawObservedFrames": 9487,
+    "drawObservedPct": 100
+  },
+  "timing": {
+    "wallMs": 0,
+    "sumSeekMs": 3141197,
+    "avgMs": 331.11,
+    "p50Ms": 314.7,
+    "p90Ms": 536.1,
+    "p95Ms": 611.9,
+    "p99Ms": 991.1,
+    "maxMs": 1376.1,
+    "maxFrame": 5793,
+    "sumLastFetchMs": 615180,
+    "fetchP50": 9,
+    "fetchP95": 212,
+    "fetchMax": 528,
+    "resumedSegments": 0,
+    "calendarElapsedMs": null
+  },
+  "rows": {
+    "min": 2140,
+    "max": 5811,
+    "sum": 36650584,
+    "zero": 0
+  },
+  "liveness": {
+    "rafCallbacksDuringTour": 0,
+    "renders0": null,
+    "rendersEnd": null,
+    "rendersDuringTour": 0
+  },
+  "after": {
+    "ready": true,
+    "frame": 9486,
+    "timeMs": 773272,
+    "frameCount": 9487,
+    "playing": false,
+    "speed": 1,
+    "selectedId": null,
+    "rows": 5152,
+    "dataFrame": 9486,
+    "chat": 115,
+    "logEntries": 3968,
+    "loadMs": 1774,
+    "lastFetchMs": 427,
+    "renders": 14683,
+    "renderMsAvg": 96.7,
+    "lastRenderMs": 237.6,
+    "renderMsTotal": 1419154.799999863,
+    "renderTotalMs": 1429462.2999994457,
+    "renderTotalMsAvg": 97.4,
+    "lastRenderTotalMs": 238.5,
+    "minimapMs": 10302.39999961853,
+    "minimapMsAvg": 0.7,
+    "lastMinimapMs": 0.9,
+    "spritesLoaded": 59,
+    "spritesFailed": 0,
+    "missingUi": [],
+    "font": {
+      "baked": {
+        "10": 1328,
+        "13": 1328,
+        "14": 1328,
+        "16": 1328,
+        "20": 1328,
+        "22": 1328,
+        "26": 1328,
+        "30": 1328,
+        "100": 8
+      },
+      "buckets": [
+        10,
+        13,
+        14,
+        16,
+        20,
+        22,
+        26,
+        30,
+        100
+      ],
+      "missing": [
+        "缆"
+      ]
+    },
+    "ap": {
+      "loading": 0,
+      "loadedMeta": 300,
+      "failedMeta": 0,
+      "loadedImgs": 40987,
+      "failedImgs": 9,
+      "pixelsMB": 47.7,
+      "peakPixelsMB": 48,
+      "budgetMB": 48,
+      "maxImgs": 240,
+      "maxPages": 60,
+      "limitsDefault": {
+        "budgetMB": 48,
+        "pageSlots": 60,
+        "imgCap": 240
+      },
+      "limitsQuery": {
+        "apmb": null,
+        "appages": null,
+        "apimgs": null
+      },
+      "loadedCount": 155,
+      "inflight": 0,
+      "queued": 0,
+      "inflightMB": 0,
+      "peakInflight": 65,
+      "peakQueued": 0,
+      "peakCommittedMB": 48,
+      "peakTotalMB": 48.8,
+      "peakLiveCount": 160,
+      "admissionViolations": 0,
+      "admitted": 41017,
+      "evicted": 0,
+      "deferred": 0,
+      "pageSlots": 60,
+      "maxLayersPerPage": 3,
+      "mainLoaded": 51,
+      "shadowLoaded": 51,
+      "playerLoaded": 53,
+      "mainPixelsMB": 37.5,
+      "shadowPixelsMB": 2.3,
+      "playerPixelsMB": 7.8,
+      "auxPixelsMB": 10.2,
+      "scratchMB": 0.1,
+      "scratchPeakMB": 0.8,
+      "layers": {
+        "player": true,
+        "shadow": true,
+        "damage": false,
+        "requested": null,
+        "atlasAvailable": true,
+        "paletteError": null
+      },
+      "layerDraws": {
+        "shadow": 3578483,
+        "player": 2201860
+      },
+      "layerWanted": {
+        "shadow": 3651642,
+        "player": 2275627
+      },
+      "layerNotReady": {
+        "shadow": 73159,
+        "player": 73767
+      },
+      "baseUsable": 368,
+      "liteUsable": 297,
+      "liteEnabled": true,
+      "liteQuery": null,
+      "scheduler": {
+        "active": true,
+        "frame": 9486,
+        "budgetMB": 48,
+        "auxReserveMB": 0,
+        "mainBudgetMB": 48,
+        "demandPages": 94,
+        "demandBasePages": 48,
+        "demandLitePages": 46,
+        "demandDecayPages": 0,
+        "selectedPages": 51,
+        "selectedBasePages": 42,
+        "selectedLitePages": 9,
+        "selectedDecayPages": 0,
+        "selectedMainBytesMB": 37.5,
+        "selectedAuxCount": 104,
+        "selectedAuxBytesMB": 10.2,
+        "selectedEffectiveBytesMB": 47.7,
+        "selectedImages": 155,
+        "maxPages": 60,
+        "selectedShadow": 51,
+        "selectedPlayer": 53,
+        "selectedEntities": 263,
+        "selectedDrawables": 264,
+        "selectedBaseDrawables": 238,
+        "selectedLiteDrawables": 26,
+        "skippedPages": 43,
+        "pendingMeta": 0,
+        "baseBoost": 1.2,
+        "liteBoost": 1,
+        "alpha": 0.08,
+        "maxImgs": 240,
+        "effectiveCost": true
+      },
+      "schedEnabled": true,
+      "schedQuery": null,
+      "auxReserveMB": 0,
+      "planReleases": 40832,
+      "usable": 368,
+      "liteLoaded": 9,
+      "liteLoading": 0,
+      "litePixelsMB": 13.8,
+      "litePeakPageMB": 1.9,
+      "liteDrawCalls": 1153670,
+      "liteLayers": {
+        "enabled": true,
+        "query": null,
+        "error": null,
+        "playerDraws": 1083391,
+        "shadowDraws": 1086010,
+        "tintCalls": 1083391,
+        "tintPixels": 1366863888,
+        "tintMs": 50214.5,
+        "tintScratchPeakMB": 1.4,
+        "manifestLoaded": true,
+        "masksLoaded": true
+      },
+      "decayLite": {
+        "pack": "decay-lite-tight",
+        "requested": false,
+        "enabled": false,
+        "query": null,
+        "summaryLoaded": true,
+        "sprites": 48,
+        "merged": 0,
+        "error": null,
+        "drawables": 0,
+        "shadowDraws": 0,
+        "playerDraws": 0,
+        "tintCalls": 0
+      },
+      "terrainTypes": 10
+    },
+    "markersVisible": false,
+    "preset": "native",
+    "debug": false,
+    "skin": "afri",
+    "hudVisibility": {
+      "badge": false,
+      "clockSub": false,
+      "seekbar": false,
+      "recordTable": true,
+      "selection": false,
+      "ageShield": true,
+      "ageBar": {
+        "mode": "static",
+        "p": 0,
+        "to": null,
+        "label": "帝王时代"
+      }
+    },
+    "cam": {
+      "u": 174.7,
+      "v": -5.574999999999996,
+      "s": 0.95,
+      "manual": false,
+      "enabled": false,
+      "zoom": 0.95,
+      "hasTrack": true
+    },
+    "heap": {
+      "usedJSHeapSize": 190585459,
+      "totalJSHeapSize": 237654483
+    },
+    "errors": null
+  },
+  "endPromptAtFinal": {
+    "open": true,
+    "hover": null,
+    "note": "",
+    "drawn": true,
+    "drawMs": 7.1,
+    "title": "游戏回放已完成。",
+    "buttons": [
+      "返回地图",
+      "离开地图"
+    ],
+    "frame": 9486
+  },
+  "finalStateMeta": {
+    "writtenAt": "2026-12-25T02:54:04.816Z",
+    "seg": 3,
+    "replay": false,
+    "reason": "after final frame in same segment"
+  },
+  "bad": [],
+  "topSlow": [
+    {
+      "i": 5793,
+      "ms": 1376.1,
+      "fetch": 109,
+      "rows": 4178,
+      "draws": 3
+    },
+    {
+      "i": 9063,
+      "ms": 1283.3,
+      "fetch": 409,
+      "rows": 5284,
+      "draws": 4
+    },
+    {
+      "i": 7779,
+      "ms": 1252.5,
+      "fetch": 423,
+      "rows": 5320,
+      "draws": 4
+    },
+    {
+      "i": 8092,
+      "ms": 1244.3,
+      "fetch": 441,
+      "rows": 5514,
+      "draws": 4
+    },
+    {
+      "i": 8111,
+      "ms": 1229.1,
+      "fetch": 433,
+      "rows": 5546,
+      "draws": 4
+    },
+    {
+      "i": 8384,
+      "ms": 1225.2,
+      "fetch": 435,
+      "rows": 5606,
+      "draws": 4
+    },
+    {
+      "i": 8756,
+      "ms": 1221.8,
+      "fetch": 435,
+      "rows": 5661,
+      "draws": 4
+    },
+    {
+      "i": 8230,
+      "ms": 1213.5,
+      "fetch": 430,
+      "rows": 5630,
+      "draws": 4
+    },
+    {
+      "i": 8844,
+      "ms": 1212.1,
+      "fetch": 425,
+      "rows": 5667,
+      "draws": 4
+    },
+    {
+      "i": 8400,
+      "ms": 1209.2,
+      "fetch": 428,
+      "rows": 5576,
+      "draws": 4
+    },
+    {
+      "i": 9164,
+      "ms": 1207.9,
+      "fetch": 425,
+      "rows": 5424,
+      "draws": 4
+    },
+    {
+      "i": 9486,
+      "ms": 1207.4,
+      "fetch": 427,
+      "rows": 5152,
+      "draws": 4
+    },
+    {
+      "i": 8181,
+      "ms": 1202.4,
+      "fetch": 429,
+      "rows": 5519,
+      "draws": 4
+    },
+    {
+      "i": 8664,
+      "ms": 1199.6,
+      "fetch": 419,
+      "rows": 5442,
+      "draws": 4
+    },
+    {
+      "i": 8180,
+      "ms": 1199.1,
+      "fetch": 424,
+      "rows": 5561,
+      "draws": 4
+    },
+    {
+      "i": 8282,
+      "ms": 1195.9,
+      "fetch": 421,
+      "rows": 5576,
+      "draws": 4
+    },
+    {
+      "i": 7951,
+      "ms": 1193,
+      "fetch": 428,
+      "rows": 5497,
+      "draws": 4
+    },
+    {
+      "i": 8247,
+      "ms": 1193,
+      "fetch": 425,
+      "rows": 5555,
+      "draws": 4
+    },
+    {
+      "i": 8212,
+      "ms": 1192.5,
+      "fetch": 429,
+      "rows": 5639,
+      "draws": 4
+    },
+    {
+      "i": 8336,
+      "ms": 1189.3,
+      "fetch": 421,
+      "rows": 5545,
+      "draws": 4
+    },
+    {
+      "i": 8302,
+      "ms": 1188.7,
+      "fetch": 425,
+      "rows": 5492,
+      "draws": 4
+    },
+    {
+      "i": 9341,
+      "ms": 1185.7,
+      "fetch": 412,
+      "rows": 5295,
+      "draws": 4
+    },
+    {
+      "i": 8828,
+      "ms": 1182.7,
+      "fetch": 415,
+      "rows": 5698,
+      "draws": 4
+    },
+    {
+      "i": 8963,
+      "ms": 1180.4,
+      "fetch": 413,
+      "rows": 5295,
+      "draws": 4
+    },
+    {
+      "i": 9029,
+      "ms": 1180.3,
+      "fetch": 411,
+      "rows": 5262,
+      "draws": 4
+    }
+  ],
+  "resumability": {
+    "schema": "aoe-w5-current-fulltour-journal/1",
+    "segmentsStarted": 3,
+    "segmentsCompleted": 0,
+    "traverseSegments": [],
+    "finalVerifySegments": [],
+    "uncleanTerminations": [],
+    "uncleanCount": 0,
+    "duplicateFrameRecords": 0,
+    "badJournalLines": 0,
+    "journalRecords": 9487,
+    "archivedBeforeStart": false
+  },
+  "ok": false,
+  "finalizedAt": "2026-12-25T02:58:12.015Z"
+}

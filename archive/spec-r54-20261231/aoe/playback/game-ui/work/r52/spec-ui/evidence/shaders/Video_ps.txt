@@ -1,0 +1,21 @@
+ISGN:
+| Stream | Semantic                   | Reg | Mask | Used | Type         | Sysval                           |
+|--------|----------------------------|-----|------|------|--------------|----------------------------------|
+|      0 | SV_POSITION                |   0 | xyzw |      | f32x4        | Position                         | 
+|      0 | TEXCOORD                   |   1 | xy   | xy   | f32x2        | None                             | 
+
+OSGN:
+| Stream | Semantic                   | Reg | Mask | Used | Type         | Sysval                           |
+|--------|----------------------------|-----|------|------|--------------|----------------------------------|
+|      0 | SV_TARGET                  |   0 | xyzw |      | f32x4        | None                             | 
+
+ps_4_0 (37 tok):
+     1: dcl_sampler s0
+     2: dcl_resource t0, texture2d(float,float,float,float)
+     3: dcl_input (linear) v1.xy
+     4: dcl_output o0.xyzw
+     5: dcl_temps 1
+     6: sample r0.xyzw, v1.xyxx, t0.xyzw, s0
+     7: mov o0.xyz, r0.xyzx
+     8: mov o0.w, 1.000000f
+     9: ret

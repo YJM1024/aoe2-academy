@@ -1,0 +1,25 @@
+0x102b01efc: stp      x20, x19, [sp, #-0x20]!
+0x102b01f00: stp      x29, x30, [sp, #0x10]
+0x102b01f04: add      x29, sp, #0x10
+0x102b01f08: adrp     x8, #0x105708000
+0x102b01f0c: add      x8, x8, #0x7a8
+0x102b01f10: ldrb     w8, [x8]
+0x102b01f14: cbz      w8, #0x102b01f3c
+0x102b01f18: adrp     x8, #0x105708000
+0x102b01f1c: add      x8, x8, #0x788
+0x102b01f20: ldr      x0, [x8]
+0x102b01f24: adrp     x2, #0x10418b000
+0x102b01f28: add      x2, x2, #0xb2a   ; -> 0x10418bb2a "Terminating Wwise Manager"
+0x102b01f2c: mov      w1, #0
+0x102b01f30: mov      w3, #0
+0x102b01f34: mov      x4, #0
+0x102b01f38: bl       #0x102f8de48
+0x102b01f3c: adrp     x19, #0x10569c000
+0x102b01f40: ldr      x0, [x19, #0xd38]
+0x102b01f44: cbz      x0, #0x102b01f54
+0x102b01f48: bl       #0x102b019e0
+0x102b01f4c: bl       #0x103dc2c68
+0x102b01f50: str      xzr, [x19, #0xd38]
+0x102b01f54: ldp      x29, x30, [sp, #0x10]
+0x102b01f58: ldp      x20, x19, [sp], #0x20
+0x102b01f5c: ret      

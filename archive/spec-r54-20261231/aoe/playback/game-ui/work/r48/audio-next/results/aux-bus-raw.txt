@@ -1,0 +1,131 @@
+<object name="CAkAuxBus" index="35">
+				<field offset="4694" type="u8" name="eHircType" value="18" valuefmt="0x12 [Auxiliary Bus]"/>
+				<field offset="4695" type="u32" name="dwSectionSize" value="139" valuefmt="0x8B"/>
+				<field offset="4699" type="sid" name="ulID" value="4238406678"/>
+				<object name="BusInitialValues">
+					<field offset="4703" type="tid" name="OverrideBusId" value="3803692087"/>
+					<object name="BusInitialParams">
+						<object name="AkPropBundle&lt;AkPropValue,unsigned char&gt;">
+							<field offset="4707" type="u8" name="cProps" value="3"/>
+							<list name="pProps" count="3">
+								<object name="AkPropBundle" index="0">
+									<field offset="4708" type="u8" name="pID" value="4" valuefmt="0x04 [BusVolume]"/>
+									<field offset="4711" type="uni" name="pValue" value="-4.0"/>
+								</object>
+								<object name="AkPropBundle" index="1">
+									<field offset="4709" type="u8" name="pID" value="5" valuefmt="0x05 [MakeUpGain]"/>
+									<field offset="4715" type="uni" name="pValue" value="-4.0"/>
+								</object>
+								<object name="AkPropBundle" index="2">
+									<field offset="4710" type="u8" name="pID" value="43" valuefmt="0x2B [Positioning_CenterPercent]"/>
+									<field offset="4719" type="uni" name="pValue" value="100.0"/>
+								</object>
+							</list>
+						</object>
+						<object name="PositioningParams">
+							<field offset="4723" type="u8" name="uBitsPositioning" value="1" valuefmt="0x01">
+								<field type="bit0" name="bPositioningInfoOverrideParent" value="1"/>
+								<field type="bit1" name="bHasListenerRelativeRouting" value="0"/>
+								<field type="bit2" name="ePannerType" value="0" valuefmt="0 [DirectSpeakerAssignment]"/>
+								<field type="bit5" name="e3DPositionType" value="0" valuefmt="0 [Emitter]"/>
+							</field>
+						</object>
+						<object name="AuxParams">
+							<field offset="4724" type="u8" name="byBitVector" value="21" valuefmt="0x15">
+								<field type="bit2" name="bOverrideUserAuxSends" value="1"/>
+								<field type="bit3" name="bHasAux" value="0"/>
+								<field type="bit4" name="bOverrideReflectionsAuxBus" value="1"/>
+							</field>
+							<field offset="4725" type="tid" name="reflectionsAuxBus" value="0"/>
+						</object>
+						<field offset="4729" type="u8" name="byBitVector" value="0" valuefmt="0x00">
+							<field type="bit0" name="bKillNewest" value="0"/>
+							<field type="bit1" name="bUseVirtualBehavior" value="0"/>
+							<field type="bit2" name="bIsMaxNumInstIgnoreParent" value="0"/>
+							<field type="bit3" name="bIsBackgroundMusic" value="0"/>
+						</field>
+						<field offset="4730" type="u16" name="u16MaxNumInstance" value="0" valuefmt="0x00"/>
+						<field offset="4732" type="u32" name="uChannelConfig" value="0" valuefmt="0x00">
+							<field type="bit0" name="uNumChannels" value="0" valuefmt="0"/>
+							<field type="bit8" name="eConfigType" value="0" valuefmt="0 [Anonymous]"/>
+							<field type="bit12" name="uChannelMask" value="0" valuefmt="0x00000 [None]"/>
+						</field>
+						<field offset="4736" type="u8" name="byBitVector" value="0" valuefmt="0x00">
+							<field type="bit0" name="bIsHdrBus" value="0"/>
+							<field type="bit1" name="bHdrReleaseModeExponential" value="0"/>
+						</field>
+					</object>
+					<field offset="4737" type="s32" name="RecoveryTime" value="0"/>
+					<field offset="4741" type="f32" name="fMaxDuckVolume" value="-96.30000305175781"/>
+					<field offset="4745" type="u32" name="ulDucks" value="0"/>
+					<list name="ToDuckList" count="0"/>
+					<object name="BusInitialFxParams">
+						<field offset="4749" type="u8" name="uNumFx" value="1"/>
+						<field offset="4750" type="u8" name="bBypassAll" value="0" valuefmt="0x00"/>
+						<list name="pFXChunk" count="1">
+							<object name="FXChunk" index="0">
+								<field offset="4751" type="u8" name="uFXIndex" value="0"/>
+								<field offset="4752" type="tid" name="fxID" value="48620415"/>
+								<field offset="4756" type="u8" name="bitVector" value="2" valuefmt="0x02">
+									<field type="bit0" name="bBypass" value="0"/>
+									<field type="bit1" name="bShareSet" value="0"/>
+								</field>
+							</object>
+						</list>
+					</object>
+					<field offset="4757" type="u8" name="uNumFx" value="0"/>
+					<object name="InitialRTPC">
+						<field offset="4758" type="u16" name="uNumCurves" value="2"/>
+						<list name="pRTPCMgr" count="2">
+							<object name="RTPC" index="0">
+								<field offset="4760" type="tid" name="RTPCID" value="2295491857"/>
+								<field offset="4764" type="u8" name="rtpcType" value="0" valuefmt="0x00 [GameParameter]"/>
+								<field offset="4765" type="u8" name="rtpcAccum" value="2" valuefmt="0x02 [Additive]"/>
+								<field offset="4766" type="var" name="ParamID" value="4" valuefmt="0x04 [BusVolume]"/>
+								<field offset="4767" type="sid" name="rtpcCurveID" value="24793532"/>
+								<field offset="4771" type="u8" name="eScaling" value="2" valuefmt="0x02 [dB]"/>
+								<field offset="4772" type="u16" name="ulSize" value="2"/>
+								<list name="pRTPCMgr" count="2">
+									<object name="AkRTPCGraphPoint" index="0">
+										<field offset="4774" type="f32" name="From" value="0.0"/>
+										<field offset="4778" type="f32" name="To" value="-1.0"/>
+										<field offset="4782" type="u32" name="Interp" value="6" valuefmt="0x06 [Exp1]"/>
+									</object>
+									<object name="AkRTPCGraphPoint" index="1">
+										<field offset="4786" type="f32" name="From" value="100.0"/>
+										<field offset="4790" type="f32" name="To" value="0.0"/>
+										<field offset="4794" type="u32" name="Interp" value="4" valuefmt="0x04 [Linear]"/>
+									</object>
+								</list>
+							</object>
+							<object name="RTPC" index="1">
+								<field offset="4798" type="tid" name="RTPCID" value="1564184899"/>
+								<field offset="4802" type="u8" name="rtpcType" value="0" valuefmt="0x00 [GameParameter]"/>
+								<field offset="4803" type="u8" name="rtpcAccum" value="2" valuefmt="0x02 [Additive]"/>
+								<field offset="4804" type="var" name="ParamID" value="4" valuefmt="0x04 [BusVolume]"/>
+								<field offset="4805" type="sid" name="rtpcCurveID" value="983408149"/>
+								<field offset="4809" type="u8" name="eScaling" value="2" valuefmt="0x02 [dB]"/>
+								<field offset="4810" type="u16" name="ulSize" value="2"/>
+								<list name="pRTPCMgr" count="2">
+									<object name="AkRTPCGraphPoint" index="0">
+										<field offset="4812" type="f32" name="From" value="0.0"/>
+										<field offset="4816" type="f32" name="To" value="-1.0"/>
+										<field offset="4820" type="u32" name="Interp" value="6" valuefmt="0x06 [Exp1]"/>
+									</object>
+									<object name="AkRTPCGraphPoint" index="1">
+										<field offset="4824" type="f32" name="From" value="100.0"/>
+										<field offset="4828" type="f32" name="To" value="0.0"/>
+										<field offset="4832" type="u32" name="Interp" value="4" valuefmt="0x04 [Linear]"/>
+									</object>
+								</list>
+							</object>
+						</list>
+					</object>
+					<object name="StateChunk">
+						<field offset="4836" type="var" name="ulNumStateProps" value="0"/>
+						<list name="stateProps" count="0"/>
+						<field offset="4837" type="var" name="ulNumStateGroups" value="0"/>
+						<list name="pStateChunks" count="0"/>
+					</object>
+				</object>
+			</object>

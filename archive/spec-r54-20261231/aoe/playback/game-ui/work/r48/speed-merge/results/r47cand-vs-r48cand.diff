@@ -1,0 +1,37 @@
+--- r47/highspeed-fix/cand/app.js	2026-12-28 21:39:04
++++ r48/speed-merge/cand/app.js	2026-12-28 22:31:41
+@@ -3607,14 +3607,21 @@
+ // R39-HUD-F-09-06: the four speed multipliers have no engine evidence (SPEC-FINAL HUD-F-09-06). Default accepts only the
+ // normal (1x) rate; the legacy 0.5/1/2/4/8 set is kept behind ?speedfit=1 for comparison only.
+ const SPEEDFIT = new URLSearchParams(location.search).get('speedfit') === '1';
+-// R46-HUD-RESIDUAL HUD-F-09-06 candidate (default OFF, enable with ?speedmap=1): original ReplayButtons speed multipliers.
++// R48 default-on merge: the four engine speed slots and FASTCATCH are ON for a query-less URL.
++// ?speedmap=0 restores the previous 1x-only default; ?fastcatch=0 restores the old high-speed display path.
++// ?speedfit=1 without an explicit ?speedmap= still selects the legacy [0.5,1,2,4,8] comparison set.
++const SPEEDMAP_Q = new URLSearchParams(location.search).get('speedmap');
++const SPEEDMAP = SPEEDMAP_Q === null ? !SPEEDFIT : SPEEDMAP_Q === '1';
++const FASTCATCH_Q = new URLSearchParams(location.search).get('fastcatch');
++const FASTCATCH = FASTCATCH_Q === null ? true : FASTCATCH_Q === '1';
++// R46-HUD-RESIDUAL HUD-F-09-06 (R48: default ON; ?speedmap=0 restores the old 1x-only default): original ReplayButtons speed multipliers.
+ // Engine speed-rate switch 0x1032bff5c: index 0->0.5, 1->1.0, 2->4.0, 3->8.0 (16.0 only when FASTREPLAY byte 0x105601de1 != 0; default 0).
+ // Button writes to index +0x7c: Slow 0x1032fd8f0=0, Normal 0x1032fd8a0=1, Fast 0x1032fde1c=2, Faster 0x1032fe2a0=3. See cand/speed-map.js.
+-const SPEEDMAP = new URLSearchParams(location.search).get('speedmap') === '1';
++// R48: SPEEDMAP is computed above (default ON unless ?speedmap=0 or legacy ?speedfit=1).
+ const SPEED_SLOT_ENGINE = { slow: 0.5, normal: 1, fast: 4, faster: 8 };
+ 
+-/* ------------------- R47 FASTCATCH: high-speed display catch-up (default OFF) ------------------- */
+-// Enable with ?fastcatch=1 (independent of ?speedmap=1; only matters while playing above 1x).
++/* ------------------- R47 FASTCATCH: high-speed display catch-up (R48: default ON; ?fastcatch=0 restores the old path) ------------------- */
++// R48 default ON (independent of speedmap; only matters while playing above 1x); ?fastcatch=0 turns it off.
+ // Observed defect (work/r47/speedmap-gate/REPORT.md §5): at 4x/8x tick() asked showFrame() for a new clock target on
+ // every rAF; showFrame recorded ST.frame=f at once and issued /api/frame?i=f. Before that response resolved the next
+ // tick replaced ST.frame again, so the token guard in showFrame (token !== showFrame.token || ST.frame !== f) threw
+@@ -3646,7 +3653,7 @@
+     showFrame(f);   // ensureFrame(f) is in frameCache now: ST.frame, ST.dataFrame and ST.rows move together (microtask)
+   }).catch((e) => { if (seq === ST.fcSeq) ST.fcWant = 0; console.warn('[game-ui] fastcatch frame ' + f + ' failed', e); });
+ }
+-const FASTCATCH = new URLSearchParams(location.search).get('fastcatch') === '1';
++// R48: FASTCATCH is computed above (default ON unless ?fastcatch=0).
+ 
+ function speedAllowed(v) { if (SPEEDMAP) return [0.5, 1, 4, 8].includes(v); return SPEEDFIT ? [0.5, 1, 2, 4, 8].includes(v) : v === 1; }
+ // Legacy comparison values for the three non-normal slots exist only behind ?speedfit=1; the default DOM carries no multiplier for them.

@@ -1,0 +1,11 @@
+# R52 声音线：全量 bank 提取（本轮）
+- 源：/Users/yangjunmin/Library/Application Support/Steam/steamapps/common/AoE2DE/AgeOfEmpires2Data/wwise/**/*.pck
+- 提取：scripts/pck_banks.py -> results/pck-banks.json（18 pck，32 bank）
+- scripts/extract_banks.py -> banks/<pck名>__<bankid>.bnk（32 个）
+- wwiser 2025 XML：banks_xml/<同名>.xml（153 MB，v172；/private/tmp/wwiser-master/wwiser.py -d xml -dn NAME -gd bank）
+- scripts/hirc_inventory.py -> results/hirc-inventory.json：8241 个事件（8244 对象，3 个重号），18220 Sound，3276 RanSeq，385 SwitchCntr，532 ActorMixer，143 MusicSegment，140 MusicTrack，107 Stinger，17 MusicRanSeqCntr，3 MusicSwitchCntr，7 DialogueEvent，11 LayerCntr，41 ConversionTable，31 Bus，12 FxShareSet，1 FxCustom，1 AuxBus，13 Attenuation，3 AudioDevice。
+- scripts/extract_mix_graph.py -> results/init-mix-graph.json（总线树/静态音量/FX/RTPC 曲线）。scripts/extract_events.py -> results/events-actions.json（事件→动作→目标）。
+- 二进制：/Users/yangjunmin/Library/Application Support/Steam/steamapps/common/AoE2DE/Age Of Empires II.app/Contents/MacOS/Age Of Empires II（arm64，VA-0x100000000=文件偏移；capstone 在 /private/tmp/pycam，sys.path.insert(0,'/private/tmp/pycam')）。
+- 老工具：work/r50/audio-musicstate/scripts/cfixlib.py（chained fixup 指针）、r50 的反汇编脚本；work/p1-spec/p1-music|p1-sfx|p1-voice 旧规范（只作核对参考）；r46/bgm-mix、r49/audio-next2、r47/audio-mixrules 报告。
+- 语言层 bank：只解出 Base 与 en（en/Base.pck 等）。zh 语音 bank 在游戏安装中未找到（之前记录在别处或在 en 下缺失）；如需要见 work/p1-spec/p1-voice/evidence/zh-pck（此前解过）。
+- 规则：只静态分析，不启动游戏/Capture Age，不改 public，不删已有文件。产物只放本线目录（sub/<name>/）。数值/函数地址等写进内部文档，最终对外汇报按 AGENTS.md 表达要求。

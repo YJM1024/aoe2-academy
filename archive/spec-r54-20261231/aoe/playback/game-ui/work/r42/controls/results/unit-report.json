@@ -1,0 +1,282 @@
+{
+ "source": "cand/app.js ageBarState",
+ "cases": [
+  {
+   "name": "no player",
+   "ok": true,
+   "got": null,
+   "want": null,
+   "errs": []
+  },
+  {
+   "name": "idle dark age, no rows",
+   "ok": true,
+   "got": {
+    "mode": "static",
+    "label": "黑暗时代",
+    "to": null,
+    "p": 0,
+    "ageIdx": 0
+   },
+   "want": {
+    "mode": "static",
+    "label": "黑暗时代",
+    "to": null,
+    "p": 0,
+    "ageIdx": 0
+   },
+   "errs": []
+  },
+  {
+   "name": "idle feudal",
+   "ok": true,
+   "got": {
+    "mode": "static",
+    "label": "封建时代",
+    "to": null,
+    "p": 0,
+    "ageIdx": 1
+   },
+   "want": {
+    "mode": "static",
+    "label": "封建时代",
+    "p": 0,
+    "ageIdx": 1
+   },
+   "errs": []
+  },
+  {
+   "name": "idle imperial",
+   "ok": true,
+   "got": {
+    "mode": "static",
+    "label": "帝王时代",
+    "to": null,
+    "p": 0,
+    "ageIdx": 3
+   },
+   "want": {
+    "mode": "static",
+    "label": "帝王时代",
+    "p": 0,
+    "ageIdx": 3
+   },
+   "errs": []
+  },
+  {
+   "name": "unknown age 9 -> dash, no bar",
+   "ok": true,
+   "got": {
+    "mode": "static",
+    "label": "—",
+    "to": null,
+    "p": 0,
+    "ageIdx": 3
+   },
+   "want": {
+    "mode": "static",
+    "label": "—",
+    "to": null,
+    "p": 0
+   },
+   "errs": []
+  },
+  {
+   "name": "research started (progress 0.18/130)",
+   "ok": true,
+   "got": {
+    "mode": "progress",
+    "label": "封建时代",
+    "to": 1,
+    "p": 0.0013846153846153845,
+    "ageIdx": 0
+   },
+   "want": {
+    "mode": "progress",
+    "label": "封建时代",
+    "to": 1,
+    "p": 0.0013846153846153845,
+    "ageIdx": 0
+   },
+   "errs": []
+  },
+  {
+   "name": "frame 1425 116.42/130",
+   "ok": true,
+   "got": {
+    "mode": "progress",
+    "label": "封建时代",
+    "to": 1,
+    "p": 0.8955384615384615,
+    "ageIdx": 0
+   },
+   "want": {
+    "mode": "progress",
+    "label": "封建时代",
+    "to": 1,
+    "p": 0.8955384615384615,
+    "ageIdx": 0
+   },
+   "errs": []
+  },
+  {
+   "name": "clamp >1 to 1",
+   "ok": true,
+   "got": {
+    "mode": "progress",
+    "label": "封建时代",
+    "to": 1,
+    "p": 1,
+    "ageIdx": 0
+   },
+   "want": {
+    "mode": "progress",
+    "label": "封建时代",
+    "p": 1,
+    "ageIdx": 0
+   },
+   "errs": []
+  },
+  {
+   "name": "zero progress -> idle label",
+   "ok": true,
+   "got": {
+    "mode": "static",
+    "label": "封建时代",
+    "to": null,
+    "p": 0,
+    "ageIdx": 1
+   },
+   "want": {
+    "mode": "static",
+    "label": "封建时代",
+    "to": null,
+    "p": 0
+   },
+   "errs": []
+  },
+  {
+   "name": "wrong tech for current age ignored",
+   "ok": true,
+   "got": {
+    "mode": "static",
+    "label": "黑暗时代",
+    "to": null,
+    "p": 0,
+    "ageIdx": 0
+   },
+   "want": {
+    "mode": "static",
+    "label": "黑暗时代",
+    "p": 0
+   },
+   "errs": []
+  },
+  {
+   "name": "other player ignored",
+   "ok": true,
+   "got": {
+    "mode": "static",
+    "label": "黑暗时代",
+    "to": null,
+    "p": 0,
+    "ageIdx": 0
+   },
+   "want": {
+    "mode": "static",
+    "label": "黑暗时代",
+    "p": 0
+   },
+   "errs": []
+  },
+  {
+   "name": "other action model ignored",
+   "ok": true,
+   "got": {
+    "mode": "static",
+    "label": "黑暗时代",
+    "to": null,
+    "p": 0,
+    "ageIdx": 0
+   },
+   "want": {
+    "mode": "static",
+    "label": "黑暗时代",
+    "p": 0
+   },
+   "errs": []
+  },
+  {
+   "name": "stale rows (dataFrame != f) ignored",
+   "ok": true,
+   "got": {
+    "mode": "static",
+    "label": "黑暗时代",
+    "to": null,
+    "p": 0,
+    "ageIdx": 0
+   },
+   "want": {
+    "mode": "static",
+    "label": "黑暗时代",
+    "p": 0
+   },
+   "errs": []
+  },
+  {
+   "name": "multiple rows: take max",
+   "ok": true,
+   "got": {
+    "mode": "progress",
+    "label": "封建时代",
+    "to": 1,
+    "p": 0.46153846153846156,
+    "ageIdx": 0
+   },
+   "want": {
+    "mode": "progress",
+    "p": 0.46153846153846156
+   },
+   "errs": []
+  },
+  {
+   "name": "castle age research (102, 116.19/160)",
+   "ok": true,
+   "got": {
+    "mode": "progress",
+    "label": "城堡时代",
+    "to": 2,
+    "p": 0.7261875,
+    "ageIdx": 1
+   },
+   "want": {
+    "mode": "progress",
+    "label": "城堡时代",
+    "to": 2,
+    "p": 0.7261875,
+    "ageIdx": 1
+   },
+   "errs": []
+  },
+  {
+   "name": "imperial age research (103, 140.98/190)",
+   "ok": true,
+   "got": {
+    "mode": "progress",
+    "label": "帝王时代",
+    "to": 3,
+    "p": 0.742,
+    "ageIdx": 2
+   },
+   "want": {
+    "mode": "progress",
+    "label": "帝王时代",
+    "to": 3,
+    "p": 0.742,
+    "ageIdx": 2
+   },
+   "errs": []
+  }
+ ],
+ "failed": 0
+}

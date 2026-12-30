@@ -1,0 +1,14 @@
+--- snap/base/app.css	2026-12-27 12:24:53
++++ snap/cand/app.css	2026-12-27 12:52:26
+@@ -89,7 +89,10 @@
+ #watch-player .wp-l { left: 0; width: 11px; }
+ #watch-player .wp-m { left: 11px; width: 149.5px; }
+ #watch-player .wp-r { left: 160.5px; width: 11px; }
+-#watch-player .wp-t { position: absolute; left: 4px; top: 0; line-height: 20.5px; white-space: nowrap; z-index: 1; }
++/* R36-HUD CAND-B: watch row repainted per reference hd-01..18 (R27 measurement, re-applied on current default):
++   player-colour rank tile at x36..49,y928..939 and dark name ink; the white "观看：P1 …" label is hidden from pixels but kept for a11y. */
++#watch-rank { position: absolute; left: 13px; top: 3px; width: 15px; height: 15px; box-sizing: border-box; background: linear-gradient(180deg, rgb(41,58,163) 0px, rgb(64,91,255) 2px, rgb(64,91,255) calc(100% - 2px), rgb(59,84,236) 100%); border: 1px solid rgb(22,32,89); border-bottom-color: rgb(8,12,34); color: transparent; font-size: 0; font-style: normal; pointer-events: none; z-index: 2; }
++#watch-player #watch-name { position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: hidden; color: transparent; font-size: 0; pointer-events: none; }
+ #watch-player .wp-b { position: absolute; left: 149px; top: 6px; width: 15.5px; height: 11.5px; pointer-events: none; }
+ /* R30-HUD HUD-F-09-02: commandpanel.json CheckBoxes: Image 35x35 → 17.5x17.5 at control top-left, Label TopLeft(43,0,300x35)
+    Font0/PointSize 35 → 17.5px white, i.e. text starts 21.5px from the control's left edge (gap 4px after the 17.5px box).

@@ -1,0 +1,114 @@
+rule_id	statement	status	impl_ref	evidence	gap	note
+COL-01	全屏合成程序把地形色、场景色、调制色合成为一帧，光照、阴影、雾、晕影、后处理按固定次序在同一段完成	CONFLICT	public/app.js:1937-2194;public/app.js:2445;public/colorlight.js:91	规范COL-01；R41 后仍是逐格贴图→乘性光照层→精灵叠画→整幅 applyPost（COL-07 五步已按引擎次序逐步截断）；不存在场景/元数据/属性表面，缺阴影、场景色、距离雾/视野雾、晕影段；COLORPIPE 为 opt-in	缺统一合成程序及阴影、场景、雾、晕影段	R41 复核：结构冲突仍在
+COL-02	光照色=散射项×光照贴图第一通道+环境项+基础项，作用于地表	PARTIAL	public/app.js:2133-2142;public/app.js:1048-1052;public/colorlight.js:14,71-72	规范COL-02；R42：三项常量已从原版二进制取到（0x104614660 起 9 个 float：diffuse 1.25/1.10/1.00、ambient .30/.30/.35、base .05/.10/.15），colorlight.lightColour 与之一致且仅乘到地形画布；R42 compose 候选仍默认关闭；精灵另用系数	三项常量已有原版依据；默认路径仍未进入统一合成（COL-01），精灵系数另记	R44 核对：旧 gap「无常量依据」撤销
+COL-03	单位/建筑只用一个光照系数1−0.05·sat(光照贴图+0.25)²并乘入精灵颜色	ALIGNED	public/app.js:976-977;public/app.js:2285-2286;public/colorlight.js:334-367	规范COL-03；spriteCoeff公式一致，默认R33_LIGHT_ON开且ST.r33LightApplied为真时启用；光图3W×3H双线性采样、高度场4次定点反抬升	采样为自定义近似反演；未做着色器逐位对照	w1-r28-world-evidence 2026-12-27 15:49 复核确认 ALIGNED：公式/条件/作用对象与 Sprites_ps 一致；按四边形中心单点采样、高度反抬升两步近似、越界/2D 回退返回 1 属第二步精度记录
+COL-04	旧说“光照贴图每格一组9权重”已作废，正确读法见COL-24/25	UNPROVEN	public/colorlight.js:16-60	规范COL-04已明示作废、不得引用；现行实现按COL-24/25走全局固定权重	条文已作废，无独立可实现要求	
+COL-05	阴影权重取元数据w夹到0–0.375后×2，颜色校正开再乘g_ShadowStrength，按round(w×32)奇偶交替施加并lerp阴影色	ABSENT	未找到;public/colorpipe.js:111-115	规范COL-05；默认无元数据表面/扫描；colorpipe.shadowWeight与shadowApply纯函数未被app.js调用	缺阴影表面与合成阶段暗化；默认行为为空	
+COL-06	光照后地形色与阴影后场景色按场景alpha混合：c=地形色+α(scene−地形色)	ABSENT	未找到;public/colorpipe.js:119	规范COL-06；默认以2D画布直接叠画精灵替代一次性合成；colorpipe.mixScene纯函数未被页面调用	缺场景色表面与α合成	
+COL-07	后处理固定五步：亮度守恒饱和→对比度→亮度乘→色调混合→截断，由颜色校正开关门控	ALIGNED	public/colorlight.js:138-148;public/colorlight.js:286-303;public/app.js:2382	规范COL-07；R41：GPU 片元与 2D 回退两路均按引擎 mad_sat/mul_sat 逐步 clamp（饱和 0.99→对比 1.01→亮度 0.95→色调混合→截断），色调混合改 gPostTintColor 逐通道 (1-tf)(c-tc)+tc；默认参数取 Default 预设、γ=1 恒等；色调因子 0 时该步为恒等	常量为 Default 表写死、无预设加载（归 COL-16）；CC 开关恒开（COL-17 未证）	R41 晋升
+COL-08	伽马exp(log(abs(c))×g_OptionGammaIntensity)不受颜色校正开关门控	PARTIAL	public/colorlight.js:131-153	规范COL-08；公式存在但gammaIntensity写死1.0恒等，从未以非1值执行；无选项到参数的换算	gamma固定1；未实现选项驱动	
+COL-09	只有合成程序的像素着色器读后处理常量；界面与单位本身不经过后处理	ALIGNED	public/app.js:2323-2336;public/app.js:2496-2498;public/colorlight.js:470	R39 证据纠偏（work/r39/color-scope）：合成程序先采 t2 场景色再于 566-576 做五步；世界绘制期间 RT=Scene RGB，精灵像素确实经过后处理；界面（血条/DOM HUD）在其后绘制不受影响，作用范围一致	原冲突撤销；结构差距（非独立合成程序）归 COL-01/TER-01，不在本条	w1-r28-world-evidence 2026-12-27 15:49 复核确认（先记PARTIAL，后按规范更正为CONFLICT）
+COL-10	晕影按四角距离与可见度算权重，仅g_OptionVignette≠0时施加，颜色取g_VignetteColor	ABSENT	未找到;public/colorpipe.js:141-152	规范COL-10；app.js仅注释“未接入”；colorpipe.vignette纯函数无任何调用点	默认路径无晕影	
+COL-11	独立辉光后处理：降采样4、高斯模糊四档(4/8/12/16)横纵各4抽、CopyDirect相加	ABSENT	未找到;public/colorpipe.js:165-200	规范COL-11/26/29；colorpipe有bloomKernel/bloomTaps/downsample4纯函数，未被app.js调用；默认无辉光	默认路径无辉光中间表面	
+COL-12	独立抗锯齿/锐化程序（边缘检测与混合）	ABSENT	未找到	规范COL-12；app.js与colorlight/colorpipe中均无该程序的实现	默认路径无AA/锐化后处理	
+COL-13	水面独立着色：法线贴图三采样、斜率×波幅×深度后归一化	ABSENT	未找到;public/colorpipe.js:202-208	规范COL-13；默认无水面着色路径；colorpipe.waterColour仅有结构占位且未被调用	默认路径无水面管线	
+COL-14	水色=海底×强度+天空×强度×色按深度alpha合成+高光，岸滩混合取第四分量	ABSENT	未找到	规范COL-14；默认无水体合成，岸滩混合强度表面不存在	默认路径无水面管线	
+COL-15	21种命名水体定义与全套系数映射	ABSENT	未找到	规范COL-15；默认未读取任何水体定义	默认路径无水面管线	
+COL-16	颜色配置由19套预设之一驱动；Default含43字段全套数值	PARTIAL	public/colorlight.js:74-104;public/app.js:2382-2385	规范COL-16；R41 后默认仍只用 Default 的饱和.99/对比1.01/亮度.95/色调因子0/色调色(1,1,1) 写入代码常量，其余 40 字段与 19 套预设未加载	仅 4 字段且写死；无预设加载	
+COL-17	参考采集机选项：颜色校正开、晕影关、伽马界面1.00	UNPROVEN	public/app.js:2495;public/app.js:44-66	规范COL-17；网页默认applyPost等效常开、γ固定1、无晕影；规范仅记录采集机设置，无网页对照实测数据	静态无法判定与参考机选项是否等价	
+COL-18	十张中间表面固定格式（BGRA8 UNORM，阴影/水岸A8，两张1/4分辨率）	ABSENT	未找到	规范COL-18；网页直接画2D画布，无任何中间表面	默认路径无中间表面	
+COL-19	选项整数到着色器参数换算：强度÷100、颜色校正强度÷200、边缘模糊÷66、gamma取倒数	ABSENT	未找到	规范COL-19；网页无选项对象到着色参数路径，gamma硬编码1.0	默认路径无换算	
+COL-20	选项字段与合成常量字段一一对齐（入参对象首址+0x10）	ABSENT	未找到	规范COL-20；网页无此对象模型	默认路径无对应结构	
+COL-21	颜色校正总开关与五步常量只被世界合成读取；界面、精灵、粒子程序本身不读	ALIGNED	public/app.js:2323-2336;public/app.js:2496-2498;public/colorlight.js:470	R39 证据纠偏（work/r39/color-scope）：五步常量只被合成读取，作用对象是合成后的整帧（含场景/精灵）；界面不经过后处理一项符合；当前默认作用范围对	原冲突撤销；统一合成结构缺失归 COL-01	w1-r28-world-evidence 2026-12-27 15:49 复核确认：已接但含冲突（精灵被覆盖）
+COL-22	颜色预设共19套、结构一致，可切换	PARTIAL	public/colorpresets.json;public/app.js:85	规范COL-22；R42：public/colorpresets.json 19 套、794 字段与安装目录 原版 colorcorrection.json 逐字段 0 差异、名称顺序一致；默认路径只取 Default 一份供 opt-in COLORPIPE 读取，无切换与选择规则	数据原样在盘、无差异；默认路径无切换/选择（预设选择规则 COL-U-07 未证）	R44 改判：ABSENT→PARTIAL（数据落地，行为未接）
+COL-23	GRADE_PRESETS/TINT_PRESETS为拟合参数，只可默认关闭作实验	ALIGNED	public/app.js:44-71;public/app.js:2498-2501	规范COL-23；?grade=/?tint=显式才生效，默认GRADE_MODE/TINT_MODE为null；applyPost用Default表而非拟合表	—	
+COL-24	光照贴图生成三步：每格高度→每格法线→3×3放大单通道	ALIGNED	public/colorlight.js:32-60;public/app.js:2133-2142	规范COL-24；build以(elev+核(0,0))×0.4082483建高度场、四邻差分叉积归一化、3×3固定权重放大写3W×3H Uint8	高度场只用形状核在(0,0)的单值，未做3×3顶点细分与16类分支	
+COL-25	3×3放大用全局固定权重（角.057118267/边.12475775/心.27249599），×255+0.5取整	ALIGNED	public/colorlight.js:16-60	规范COL-25；W9九项数值逐项相同，floor(sum×255+0.5)写Uint8单通道	—	
+COL-26	辉光核为步长1高斯采样：r=trunc(3σ)−1、阈值0.000125、按总和归一化，σ取bloom_sigma	ABSENT	未找到;public/colorpipe.js:165-184	规范COL-26；colorpipe有bloomKernel纯函数，未被页面调用	默认路径无辉光	
+COL-27	游戏持有当前/目标两套预设可切换并渐变，回放文件记录预设编号	ABSENT	未找到	规范COL-27；网页只写死Default四项	默认路径无预设切换/渐变	
+COL-28	合成输出后没有第二段sRGB转换；唯一曲线为选项gamma	PARTIAL	public/colorlight.js:131-152;public/colorlight.js:286-303	规范COL-28；R41 后五步逐步截断已一致，但网页最终仍写入浏览器 sRGB 2D 画布，不存在 UNORM 中间表面；未插第二段 sRGB 转换	交换链格式未证(COL-U-01)；浏览器色彩空间未处理	
+COL-29	辉光抽样项四分量（横向偏移,纵向偏移,权重,0），横用x纵用y权重用z，垂直末乘gBloomTintColor	ABSENT	未找到;public/colorpipe.js:185-200	规范COL-29；colorpipe.bloomTaps纯函数未调用	默认路径无辉光	
+COL-30	光照贴图生成按地形类型16路分支取角权重并用MT19937抖动，输出逐像素标量	ABSENT	public/colorlight.js:22-31;public/colorpipe.js:10-65	规范COL-30；默认colorlight只用固定核K(0,0)；colorpipe有temper/lmBranch/lmScalarProvisional（自述非忠实、SIMD合并未闭合）纯函数未调用	默认未实现16路分支与抖动	
+FOG-01	每格调用查询函数，按四值表填字节1/2：0→00/00、40→70/70、F→FF/FF、80→00/FF	OPTIN	public/app.js:297-299;public/app.js:413;public/app.js:481	规范FOG-01；R30_FOG含查询/编码/表安装，仅?fog=engine启用（FOG_ENGINE默认false），默认不写逐格记录	默认不生效，仅试验开关	
+FOG-02	查询函数四返回码0/0x40/0xF/0x80条件式（可见位61、探索位29、双掩码、全局开关）	OPTIN	public/app.js:413;public/app.js:481	规范FOG-02；R30_FOG按掩码位实现查询条件式，仅?fog=engine载入；语义命名规范仍待验证	默认关；规范语义待验证	
+FOG-03	对象持有可见度纹理、3倍纹理、每格4字节记录缓冲、3W×3H 9×4缓冲与类别缓冲	OPTIN	public/app.js:413;public/app.js:481	规范FOG-03；R30_FOG状态含可见度网格与缓冲，仅?fog=engine启用；默认无这些表面	默认关	
+FOG-04	状态逐格归为类别0–6，按表基址步长0xc取颜色字与类别字节	OPTIN	public/app.js:413;public/app.js:481	规范 FOG-04；R30_FOG 有分类与表访问路径，仅 ?fog=engine 启用；R33/R34 纠偏：该表是水体类型记录（water_def.json），非颜色表，字节 0/3 是 reflectivity/height_mult	默认关；条目按规范修订前的口径保留，待规范改文	
+FOG-05	迷雾调色表本体：七类×三字段颜色值	UNPROVEN	未找到	规范 FOG-05 标为未解；R33/R34 纠偏：不存在「状态→颜色」调色表，取到的是水体类型记录；雾色来自合成着色器常量 g_FogTintColor 与噪声	规范未解；原问题前提被纠偏推翻，待规范修订	
+TER-01	地形=颜色缓冲+属性缓冲+合成三段，三个颜色程序共用顶点输出语义	CONFLICT	public/app.js:1937-2194	规范TER-01/02；R41 后默认仍是单段 2D 画布：逐格贴图→乘法光照层→精灵叠画；有图层叠加但无属性缓冲与合成段	缺三段结构	R41 复核
+TER-02	三个颜色着色程序（单层/叠层/混合）共用一套顶点输出语义（齐次坐标、归一化坐标、基准UV）	ABSENT	未找到	规范TER-02；默认仅一条2D逐格路径，无三个程序与顶点输出语义	缺三个颜色程序	
+TER-03	可见度与光照属性只依赖归一化地图坐标采样	PARTIAL	public/colorlight.js:32-60;public/app.js:2084-2093	规范TER-03；光照贴图按世界投影/屏幕网格栅格化，与地图归一化UV不是同一路径；无属性纹理	无属性缓冲；光照UV路径不同	
+TER-04	134条地形类型带贴图名、绘制层级/类别、遮罩名、小地图三色	PARTIAL	public/app.js:55-62;public/app.js:2010-2154	规范TER-04；用 ST.terrainMap 取贴图名与 TPAL 色；R41 起对图层 id 3/6/11/41 使用 overlayMaskName 选遮罩（空回落 blend_mask_01.png），遮罩名已接入；绘制层级/类别、小地图三色仍未用	仅用贴图名+遮罩名；绘制层级/类别与小地图三色未使用	
+TER-05	回放地图每格给shape/elevLevel/layerType/terrainType；shape与高程全程不变	PARTIAL	public/app.js:2057-2058;public/app.js:2078	规范TER-05；默认读terrainType与map.initial的elevLevel/shape；layerType与混合id未读	layerType、混合id未消费	
+TER-06	85张地形贴图与9张固定混合纹理；遮罩与贴图按id从同一地形表加载	PARTIAL	public/app.js:55-62;public/app.js:822-871	规范TER-06；R41 起贴图加载 nativeWidth/10 UV，并对 4 个图层 id 加载遮罩（dirt.png / blend_mask_01.png）；9 张固定混合纹理仍无混合实现，遮罩只用于图层叠加	混合纹理（红通道 alpha）仍未用	
+TER-07	单层：一次各向异性采样、原样输出、不透明实心，不参与光照/雾/描边	PARTIAL	public/app.js:2111-2114;public/app.js:2133-2143	规范TER-07；UV模式按terrainType连续贴图不透明填充（各向异性未证），但默认colorlight光层叠乘其上（单层本不参与光照）	单层被施以光照贴图；无各向异性采样	
+TER-08	叠层：out=底色·(1−遮罩红)+图层·遮罩红，图层底色各向异性、遮罩双线性、不透明	PARTIAL	public/app.js:55-62;public/app.js:822-871;public/app.js:2042-2046;public/app.js:2112-2114	规范TER-08；R41：默认（?terlayer=0 可关）按回放状态 layerType（initial + changes[].tiles[i][3]）与底色贴图合成 out=base*(1-mask.r)+layer*mask.r（CPU 一次合成，取遮罩红通道）；只登记本录像出现的 4 个图层 id（3/6/11/41）与各自 overlayMaskName（dirt.png，空回落 blend_mask_01.png）；未知 id 保持底色	各向异性采样/双线性语义未做；其余地形 id 未登记	R41 晋升
+TER-09	混合：第二套坐标采混合纹理仅红通道作alpha；g_OverlayForEdges>0.1走图层+遮罩，否则前三通道=底色	ABSENT	未找到	规范TER-09；无混合id与混合纹理采样	无混合实现	
+TER-10	g_OverlayForEdges逐记录：+4≠−1置1.0否则0.0	ABSENT	未找到	规范TER-10；无逐记录图层标识处理	无实现	
+TER-11	可见度两通道各−0.5，按1.5/5（边界开）或2/2映射夹0–1；光照取红绿通道	OPTIN	public/app.js:403-481	规范 TER-11；R30_FOG 含可见度重分布曲线，仅 ?fog=engine 启用（默认无属性缓冲，光照用自定义 lightmap）；曲线输入 R=反射率字节 0、G=可见码字节 1	默认关；未与光照接口衔接	
+TER-12	地形色受地形色调（默认白）与辉光修正0.95影响，再进入雾/阴影插值	ABSENT	未找到	规范TER-12；默认无地形色调与辉光修正步骤	无实现	
+TER-13	属性缓冲驱动雾/阴影/距离插值，最后执行完整五步后处理	ABSENT	未找到	规范TER-13；默认无属性缓冲；后处理是不完整的applyPost	无实现	
+TER-14	高度=(elevLevel+形状核)×0.4082483；每格3×3顶点、16项形状表、四角掩码×0.8426970	PARTIAL	public/app.js:2057-2093;public/colorlight.js:18-31	规范TER-14；默认用(elev+TER_K[shape](0,0))×0.4082483得每格单高度与网格顶点、屏幕抬升；无形状四角高度表、×0.8426970、3×3细分	缺形状四角高度、0.8426970与3×3顶点	
+TER-15	顶点UV由CPU：u=(fmod(列,10)+偏移)/10，v=(fmod(行,10)+偏移)/10，每10格重复	PARTIAL	public/app.js:2031-2042;public/app.js:2112-2114	规范TER-15；R41：纹素/格=贴图 naturalWidth/10（2048→204.8，1024→102.4，本图 g_for 森林为 1024），与 UV=(fmod(格,10)+frac)/10 除纹理尺寸等价；无显式 fmod 格内相位、mip/各向异性未证	无显式格内相位；mip/各向异性未证	R41 晋升
+TER-16	g_OverlayForEdges逐地形记录动态设1.0/0.0	ABSENT	public/app.js:56-75;public/app.js:822-871	规范TER-16；R42 把 TER_LAYER_TYPES 由 4 条补为引擎全量 134 条（terrain-types.json），但只是登记面；g_OverlayForEdges 逐记录动态设 1.0/0.0 未实现（全部图层恒开，无属性缓冲字段）	无逐记录开关；登记面已补齐不等于本条实现	R44 复核：状态仍 ABSENT（terrain 线自评亦不建议记 CONSISTENT）
+TER-17	混合纹理固定九张按编号（WaterWater…Reserved）取图	ABSENT	未找到	规范TER-17；app.js不加载任何混合纹理	无实现	
+TER-18	遮罩与地形贴图都按id从同一地形条目表取名字加载，缺名回落blend_mask_01	PARTIAL	public/app.js:56-75;public/app.js:822-871	规范TER-18；R42：134 条地形表自带 pictName 与 overlayMaskName，遮罩名按表加载、55 条空名回退 blend_mask_01.png，18 张遮罩在盘；85 个贴图名中仅 10 张在 extracted（其余 75 若被引用 404→回退 base）	登记/回退分支已落地；75 张贴图缺失、表为静态内嵌非动态查表	R44 改判：ABSENT→PARTIAL
+TER-19	崖壁是独立图形对象（type10、ownerId0、57条、23–25朝、绘制层2、本场18个spriteId1575）	PARTIAL	public/app.js:1652-1658;public/app.js:2169;public/app.js:2202	规范TER-19；代码无崖壁专用分支，崖壁作为世界精灵表条目走通用绘制；页面按drawLevel准入与排序（dl取ws[5]，升序）	未运行验证18个崖壁对象进入默认drawList	
+TER-20	高度场法线是邻域高差的几何法线，归一化并每格存12字节	ALIGNED	public/colorlight.js:32-52	规范TER-20；build按中心与上下左右高差叉积求和归一化得每格法线，结构一致；存为JS数组非12字节块	存储形态不同，语义等价	
+SP-01	SLDX v4逐帧存画布宽高、热点、图层掩码与五层（主图、阴影、未解层、受损层、玩家色层）	PARTIAL	public/app.js:1266-1302;public/app.js:2160-2284	规范SP-01/SP-32；网页图集只有主图、阴影、玩家色掩码三层，无受损层、0x04层、元数据层	缺两层	
+SP-02	帧寻址 index=facet×frameNum+frame；578个运行时精灵的匹配统计	ALIGNED	public/app.js:1529-1576	规范SP-02及§1.6“已一致”：图集按行=facet、列=frame取格	—	
+SP-03	facet含义随精灵而变（16/36/54/7向等），按facetNum归一化；facetNum=1可带遗留值	UNPROVEN	public/app.js:1529-1576	规范SP-03标待验证（原版行为）；静态无法判定网页归一化是否一致	规范未证原版行为	
+SP-04	锚点=世界投影屏幕点+偏移−单元格锚点（热点−图层包围盒左上角）	ALIGNED	public/app.js:1741-1745	规范SP-04与§1.6：app.js锚点公式一致	—	
+SP-05	一个对象可多个活动精灵，须展开活动精灵表+复合绘制表，空列表回退	ALIGNED	public/app.js:1529-1576	规范SP-05与§1.6：复合展开与回退实现一致	—	
+SP-06	子精灵负朝向沿用对象朝向；帧号为负或等于自身沿用父活动精灵帧	UNPROVEN	public/app.js:1529-1576	规范SP-06标待验证（语义），已按一致假设实现	原版语义未证	
+SP-07	绘制次序：绘制层级→屏幕纵深→对象内次序（主体60/旗90）→对象编号→展开序号	PARTIAL	public/app.js:2202;public/app.js:2169-2185	规范SP-07；默认五级sort按dl、depth、order、实体id、idx，dl取ws[5]；遮挡缓冲/资源编号分桶未实现（规范称CA侧与状态，部分已证实）	缺遮挡缓冲与资源编号排序	
+SP-08	精灵定位=投影点+按比例偏移−锚点×比例；比例取原版unitTexScale等常量	PARTIAL	public/app.js:1741-1747	规范SP-08与§1.6：锚点定位一致；缩放比例引用CA侧配置，原版unitTexScale常数待验证(U-04)	原版缩放常数未证	
+SP-09	个别死亡/腐烂帧阴影包围盒越出画布约2像素；空帧合法	UNPROVEN	public/app.js:2251-2296	规范SP-09为数据侧事实；网页未逐帧核对越界与空帧处理	静态无法逐帧核对	
+SP-10	帧号与朝向由回放状态下发，渲染端不按时间或duration重算	ALIGNED	public/app.js:660;public/app.js:1529	规范SP-10与§1.6：取回放状态帧号/朝向，不按时间重算	—	
+SP-11	多帧精灵不都是时间动画（房屋3帧为离散外观；占位/旋转90–180帧由状态给帧号）	ALIGNED	public/app.js:1529-1534	规范SP-11；客户端按状态帧号取图，不自行解释帧语义	—	
+SP-12	建筑燃烧不改主体：按损血比例互斥选一个damageSprites条目（阈值25/50/75），叶子20帧×0.05s循环；?flm=1结构一致默认关	OPTIN	public/app.js:542-595;public/app.js:2270-2289;public/app.js:2160-2166	规范SP-12；flm仅?flm=1开启（默认ST.flmEnabled=false）；flmSelectedEntry取flag===0且dmgPct≥damagePercent的最大一条，互斥单条目	默认关，仅试验开关	
+SP-13	SLD受损层是另一张位图：伤害强度>0时由着色程序按三通道权重clamp0.65乘法变暗，非叠色、与火焰无关	ABSENT	未找到;public/app.js:1218	规范SP-13；图集无受损层，代码注释“damage/unknown04 are not drawn”	缺受损层与着色	
+SP-14	朝向编号的朝向语义	UNPROVEN	未找到	规范SP-14标未解（朝向编号语义无原版数据）	规范未解	
+SP-15	顶点属性决定全部输入：队伍/描边/着色索引、alpha、伤害强度、地形属性模式、描边模式、裁剪深度、图集坐标、图层切片、换色使能	ABSENT	未找到	规范SP-15；网页无此顶点属性体系	无实现	
+SP-16	队伍色与描边色为两组各9个float色，启动时写入着色常量	PARTIAL	public/app.js:1237-1252;public/app.js:2138	规范SP-16；R42：队伍色 8 项 RGB（R38_TEAM_INIT）+ 描边色 8 项 RGB（R42_OUTLINE_INIT，原版 G+0x210 表）均在候选；每像素由 JS 求值，无 9 项 float4（缺 Gaia 项白值之外的 .w 槽）写入着色常量的路径	两表已内置、仍无整套 9×float4 上传；Gaia 默认回白	
+SP-17	主通道pass1完整公式：黑→队→白三点色带、蒙版权重、alpha≥0.5硬切、地形光照、tint、颜色校正、damage三通道权重	PARTIAL	public/app.js:1247-1263;public/app.js:1356-1381;public/app.js:2287-2300;public/app.js:4761	规范SP-17；R42 默认开启（?r42alpha=0 回退）：队伍色 .w 的 a 槽由 1 改为 r42TeamAlpha(T)=0.299r+0.587g+0.114b（原版 setter 写 .w 整表上传）；默认仍走 r38PlayerComposite/r39PlayerCrop 三点色带+蒙版权重+ alpha<128 硬切；tint、颜色校正、damage 三通道权重仍未并入	主通道仍缺 tint/颜色校正/damage 权重；旧近似式只留 ?r38=0	R44 复核：R42 队伍色 alpha 已进默认，状态不变
+SP-18	描边pass2：元数据2位码+四邻域alpha边缘检测（偏移1/视口宽），不是加轮廓图	ABSENT	未找到	规范SP-18；默认无描边pass	无实现	
+SP-19	阴影是独立着色程序：采阴影层一通道输出(s,s,s,s)，meta alpha奇偶决定丢弃	PARTIAL	public/app.js:1382-1419;public/app.js:2271;public/app.js:4761	规范SP-19；R40：默认用全分辨率原始阴影层经 r38ShadowDraw：w=min(s,0.375)*2，乘数图 255*(1-w) 以 multiply 叠入；不是独立着色程序输出 (s,s,s,s)，meta alpha 奇偶丢弃未实现（无逐帧元数据表面，SP-29）	缺独立阴影程序与 meta 奇偶丢弃；1/4 近似层只在 ?r38=0 回退	
+SP-20	高清图走Sprites_ps：主图16位索引查1024×64调色板，不用队伍色蒙版；本机只有SLD走SLD路径	ABSENT	未找到	规范SP-20；本机仅SLD，网页无HD调色板路径	不适用本机范围	
+SP-21	主图alpha硬切：<0.5丢弃、≥0.5置1；半透明只在描边/阴影	ALIGNED	public/app.js:1372;public/app.js:1271-1277;public/app.js:2287-2300;public/app.js:4761	规范SP-21；默认精确路径 r38PlayerComposite 对 alpha<128 置 0、其余置 255；R42 对全部 lite 主图页做全像素 alpha 扫描（assetpack-lite/pages 2905、decay-lite-tight 171、decay-lite 374，非 0/255 像素 0）→ lite 页直接 drawImage 与 ≥0.5 硬切逐像素等价；回退 ?r38=0 仍为旧直接绘制	默认与 lite 路径均等价成立；回退 ?r38=0 不保证	R44 改判：PARTIAL→ALIGNED（数据二值性被全量扫描证明）
+SP-22	摧毁切_destruction_精灵播状态帧；播完状态5/7/8保持末帧后消失；_rubble_从不使用	PARTIAL	public/app.js:2160-2249	规范SP-22；按回放活动精灵表通用绘制，未见专用摧毁状态机	状态机行为未证	
+SP-23	尸体/腐烂state5，帧号随状态推进到末帧保持，朝向保持死亡方向	PARTIAL	public/app.js:2240-2284	规范SP-23；有decay-lite渲染包叠加绘制路径，走通用状态帧	无独立腐烂规则核对	
+SP-24	建造中=foundation_精灵（frameNum1,facetNum3），进度约1/3、2/3时facet 0→1→2，完工切成品，不逐帧淡入	PARTIAL	public/app.js:2160-2249	规范SP-24；依赖回放活动精灵表提供foundation_与facet，客户端无进度→facet推算	未证facet推进与切换	
+SP-25	年龄/文明替换由引擎完成（_age2_x1等），客户端不推导	ALIGNED	public/app.js:2160-2208	规范SP-25；客户端只用回放下发精灵表，不做文明/年龄替换推导	—	
+SP-26	树砍倒后state3切n_tree_felled_generic_x1（1帧6向），活动精灵表为空	PARTIAL	public/app.js:2160-2249	规范SP-26；按回放精灵表通用绘制；空列表回退master/raw spriteId（app.js:1557）	空列表回退规则是否与规范一致未证	
+SP-27	同一精灵着色程序按pass常量分四支输出：pass0/3坐标数据、pass1主着色、pass2描边，其余丢弃	ABSENT	未找到	规范SP-27；网页无pass分派结构	无实现	
+SP-28	每帧清零Shadow Surface与Sprite depth/metadata buffer两张全屏表面（A8/BGRA8，非sRGB）	ABSENT	未找到	规范SP-28；无这两种表面	无实现	
+SP-29	描边与阴影奇偶用元数据来自每帧重建的屏幕空间缓冲，不是.sld图层	ABSENT	未找到	规范SP-29；网页无元数据缓冲	无实现	
+SP-30	按名取常量句柄，每绘制一次精灵层写一次常量；脉动频率0.0025/ms（周期约2513ms）	ABSENT	未找到	规范SP-30；网页无着色常量写入路径	无实现	
+SP-31	阴影暗化在合成程序：读阴影表面alpha夹0.375再×2，CC开乘g_ShadowStrength，lerp(场景,场景×shadowColor,w)，由meta alpha奇偶决定	PARTIAL	public/app.js:1382-1419;public/app.js:2271;public/app.js:4761	规范SP-31；R40：默认合成暗化按 w=min(s,0.375)*2、乘数=255*(1-w) 以 multiply 实现 lerp(场景,场景×黑,w)，g_ShadowStrength=1 恒等；按 meta alpha 奇偶决定是否施加未实现；颜色校正开关未门控该步	缺 meta 奇偶；CC 对 g_ShadowStrength 的门控未实现	
+SP-32	网页图集仅主图、阴影、玩家色掩码三类，无受损层/0x04层/元数据层（sld.py:312默认main/shadow/player）	ALIGNED	public/app.js:1266-1302;public/app.js:2160-2284	规范SP-32数据清点；与网页图集现状一致	—	
+SP-33	DamageSpriteInfo字段spriteId/damagePercent/flag；3428条带damageSprites中仅70条flag=2、无flag=1	ALIGNED	public/app.js:548	规范SP-33数据分布；flmSelectedEntry只取flag===0条目，与无flag=1样本一致	—	
+SP-34	绘制描述对象即全局渲染对象（0x1d68单例），每次绘制经x1传设常量函数	ABSENT	未找到	规范SP-34；网页无对应单例对象	无实现	
+SP-35	全局对象构造默认gTeamLuminance=1.0、gTeamColorMode=1等，运行期是否改写未证	UNPROVEN	未找到	规范SP-35为构造路径已证、运行期未解；网页无此常量体系与运行期读数	无运行期数据	
+SP-36	队伍/描边色两套来源：内置9×float4表与spritecolors.json（数值不同）；绘制时附亮度alpha并整套写常量，最终采用哪套未解	PARTIAL	public/app.js:1237-1252;public/app.js:1370-1375	规范SP-36；R42：R38_TEAM_INIT 8 项 RGB 于 0x102903750 表、R42_OUTLINE_INIT 8 项 RGB 于 G+0x210 表；队伍色 .w 由 setter 公式 0.299r+0.587g+0.114b 按项算出；最终采用内置表还是 spritecolors.json 未解，无整套常量上传与 Gaia 项	两表数值已有；最终来源（内置 vs JSON）未解；无 GPU 常量写入	
+FX-01	顶点着色器只做相机变换：r0=v0.y·cb0[2]+v0.x·cb0[1]+v0.z·cb0[3]+cb0[4]，输出(x,y,0,w)，无时间/寿命	PARTIAL	public/app.js:613-621	规范FX-01；fxParticleClip纯函数实现相机变换；无粒子绘制，getFxRules仅诊断（app.js:485-496）	纯函数未接入绘制路径	
+FX-02	PS先深度比较再图集色×顶点色：深度UV、解码((R·65280+G·255)·0.000015+B·255)·0.030303、v3.y≥解码保留	PARTIAL	public/app.js:622-633	规范FX-02；fxParticleDepthUV/Decode/Pass/Color纯函数存在；未接入绘制	纯函数未接入绘制路径	
+FX-03	粒子定义是53字段JSON，共183份，含AtlasFile/Type/ImageFirst/ImageCount/Duration/Timer/ImageAngles/Scale等	ABSENT	未找到	规范FX-03；网页不加载任何粒子定义JSON，无粒子系统	无实现	
+FX-04	帧寻址两种来源：图集（AtlasFile+ImageFirst+ImageCount）与散图（AtlasImagesRaw）；ImageAngles/ImageRepeat处理	PARTIAL	public/app.js:634-652	规范FX-04；fxParticleFrameSource/fxParticleRawName纯函数；未接入	纯函数未接入绘制路径	
+FX-05	血迹类5份定义用Sprites数组（3段，起帧0/300/600各300帧、Once、10s、缩放0.4、淡入淡出1s）+Emitter{Once,Sprite1:0,Sprite2:2}	PARTIAL	public/app.js:653-660	规范FX-05；fxParticleStageSummary纯函数；未接入	纯函数未接入绘制路径	
+FX-06	场景精灵按粒子效果名挂接；回放粒子段全0，粒子由渲染端按定义+时间推算	ABSENT	未找到	规范FX-06；app.js无粒子绘制/推算路径	默认路径无粒子绘制	
+FX-07	Capture Age模拟渲染器在GS内做寿命/帧序/缩放/旋转/淡入淡出/雾（304B常量缓冲）	UNPROVEN	未找到	规范FX-07~10为合并条且“仅CA”；CA模拟器非原版引擎依据，不可照抄	仅CA参考，非原版依据	规范FX-07~10合并为一条（仅CA）
+FX-08	Capture Age简单渲染器直接使用已备帧与颜色	UNPROVEN	未找到	规范FX-07~10合并条“仅CA”；非原版引擎依据	仅CA参考，非原版依据	规范FX-07~10合并为一条（仅CA）
+FX-09	Capture Age片元按v3.x>10分流两个渲染目标	UNPROVEN	未找到	规范FX-07~10合并条“仅CA”；非原版引擎依据	仅CA参考，非原版依据	规范FX-07~10合并为一条（仅CA）
+FX-10	Capture Age过滤开关切换线性/点采样	UNPROVEN	未找到	规范FX-07~10合并条“仅CA”；非原版引擎依据	仅CA参考，非原版依据	规范FX-07~10合并为一条（仅CA）
+FX-11	火星片元按屏幕线段距离平方衰减：t=clamp(dot(a,b)/dot(b,b))、closest=a+t·b、d=len(v1.zw−closest)、fade=1−(d/(1−v1.x))²	PARTIAL	public/app.js:661-687	规范FX-11；fxEmberVS/fxEmberFade/fxEmberColor纯函数；未接入绘制	纯函数未接入绘制路径	
+FX-12	启动时一次建乳静态资源：实例池16384、默认图集4096×4096、顶点缓冲65536×48B、32位索引0x18000	PARTIAL	public/app.js:605-612	规范FX-12；FX_RULES常量表记有实例数/步长/图集/顶点参数；无实际静态资源与绘制	仅有常量，无资源创建	
+FX-13	每帧构建顶点先短路：两指针与两计数均0即返回不做绑定绘制	PARTIAL	public/app.js:688-697	规范 FX-13；fxParticleDrawGate 纯函数（618-622）未被绘制路径调用	纯函数未接入绘制路径	
+FX-15	实例池固定容量16384，步长0x140，按基址+槽号×0x140分配	PARTIAL	public/app.js:605-612;public/app.js:688-689	规范FX-15；FX_RULES与fxParticleSlotOffset纯函数；无实例分配器	仅有常量/纯函数	
+FX-16	每实例每帧判[+0x24]==1且[+0x25]==1才推进	PARTIAL	public/app.js:692	规范FX-16；fxParticleAdvanceGate纯函数；未接入	纯函数未接入绘制路径	
+FX-17	轨迹步三型：等待倒计时、随机帧、活动型进度/淡入/寿命/相位/速度sin-cos/当前帧写绘制列表	PARTIAL	public/app.js:698-743	规范 FX-17；r38-fx 按指令更正：fxTrajElapsedSec/Progress/StartFade/FrameIndex/Life 等纯函数（623-668）给出秒制与淡入/取帧规则；未接入绘制路径	纯函数未接入绘制路径（默认行为无粒子轨迹步）	
+FX-18	跨平台粒子与ember四个着色器文件两端逐字节一致，文件头DXBC	ABSENT	未找到	规范FX-18；网页无粒子着色器文件	无实现	
+FX-19	定义实例表按名查找、引用计数，命中+1、归零加锁摘除	PARTIAL	public/app.js:744-753	规范FX-19；fxDefTableFind/fxDefTableRelease纯函数；未接入	纯函数未接入绘制路径	
+FX-20	Spawn入口位置边界钳制，越界返回已有实例；合法取池实例并公共初始化	PARTIAL	public/app.js:755-757	规范FX-20；fxSpawnInBounds纯函数；未接入	纯函数未接入绘制路径	
+FX-21	Timer语义0=Real/1=Game/2=Pausable；按选择子索引两组时间表	PARTIAL	public/app.js:758-759	规范FX-21；fxTimerSelector/fxTimerSample纯函数；未接入	纯函数未接入绘制路径	
+FX-22	火星在生成端复用普通粒子管线（Spawn调用后写[+0xc8]=s10、[+0xcc]=0）	PARTIAL	public/app.js:661-687	规范FX-22；仅ember着色纯函数，没有Spawn调用与实例写入	纯函数未接入绘制路径	
+FX-23	生成入口直接调用点共10处（读入2、火星1、删除/同步1、未归类7）	ABSENT	未找到	规范FX-23为原版二进制的调用点数据；网页无对应生成入口	无实现	

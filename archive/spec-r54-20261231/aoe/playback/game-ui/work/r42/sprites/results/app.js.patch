@@ -1,0 +1,36 @@
+--- snap-base/app.js	2026-12-28 08:41:07
++++ cand/app.js	2026-12-28 08:42:07
+@@ -1199,9 +1199,23 @@
+    The per-frame meta texture, tint/terrain-attribute vertex inputs, colour correction and damage inputs are absent from
+    the web pipeline; only the team block + hard alpha cut are applied here (see REPORT.md boundary list). */
+ const R38_TEAM_INIT = [[0, 0, 1], [1, 0.094, 0.094], [0.039, 0.659, 0.137], [0.855, 0.855, 0.114], [0.452, 0.903, 0.903], [0.572, 0.106, 1], [0.5, 0.5, 0.5], [0.96, 0.58, 0.072]];
++/* R42-SP SP-16/36: built-in outline palette 9×float4, G+0x210, same key order (P1,P2,P3,P4,P8,P5,P6,P7,Gaia);
++   values from evidence/round3/key-values.txt (table 0x1046144e0). Kept for the outline pass (SP-18, not
++   implemented); no draw path reads it yet. */
++const R42_OUTLINE_INIT = [[0, 0, 1], [1, 0, 0], [0.016, 0.647, 0.078], [0.843, 0.843, 0.118], [0.494, 0.949, 0.882], [0.588, 0.059, 0.98], [0.388, 0.404, 0.439], [1, 0.588, 0.02]];
++function r42OutlineColour(cid) { return R42_OUTLINE_INIT[cid] || [1, 1, 1]; }
++/* R42-SP SP-17/36: the per-draw setter writes every team entry's .w (G+0x18c+16i) = 0.299r+0.587g+0.114b
++   before uploading the 9×float4 array to g_spriteTeamColors (0x10295806c..0x1029580a8, then handle 0xd8).
++   The shader reads that slot as 'a' (cb0[9+idx].w); R38 assumed a=1 from the JSON's raw alpha.  ?r42alpha=0
++   restores the R38 behaviour for A/B. */
++function r42TeamAlphaOn() {
++  if (ST.r42TeamAlpha === undefined) { const v = new URLSearchParams(location.search).get('r42alpha'); ST.r42TeamAlpha = !(v !== null && ['0', 'false', 'off', 'no'].includes(String(v).toLowerCase())); }
++  return ST.r42TeamAlpha;
++}
++function r42TeamAlpha(T) { return 0.299 * T[0] + 0.587 * T[1] + 0.114 * T[2]; }
+ function r38TeamColour(cid) { return R38_TEAM_INIT[cid] || [1, 1, 1]; }
+ function r38TeamPixel(R, G, B, M, T) {
+-  const a = 1, gl = 1, mode = 1;
++  const a = r42TeamAlphaOn() ? r42TeamAlpha(T) : 1, gl = 1, mode = 1;
+   const L = gl * (0.299 * R + 0.587 * G + 0.114 * B);
+   let t1, t2;
+   if (mode > 0) { t1 = a + M * (0.5 - a); t2 = 0.5 + M * (a - 0.5); } else { t1 = a; t2 = 0.5; }
+@@ -1211,6 +1225,8 @@
+   const sd = [R * gl * fac, G * gl * fac, B * gl * fac];
+   return [M * shaded[0] + (1 - M) * sd[0], M * shaded[1] + (1 - M) * sd[1], M * shaded[2] + (1 - M) * sd[2]];
+ }
++/* R42-SP diagnostics only: read-only handles for the self-test harness (no behaviour change). */
++window.__R42__ = { r38TeamPixel: r38TeamPixel, r38TeamColour: r38TeamColour, r42OutlineColour: r42OutlineColour, r42TeamAlpha: r42TeamAlpha, r42TeamAlphaOn: r42TeamAlphaOn };
+ /* R39-SP candidate: per-crop composite caches for the exact sprite path (?r38=1).
+    Every pixel of the player composite depends only on that pixel of the main page and the mask page
+    (r38TeamPixel is pixel-local), and the shadow factor f=round(255*(1-w)), w=min(s,0.375)*2 is pixel-local too.

@@ -1,0 +1,571 @@
+{
+ "schema": "aoe-w5-perf-final-summary/1",
+ "generated_at": "2026-12-21T18:01:27.304820+00:00",
+ "decision": {
+  "adopted": "P1 + P2 prefetch200 as default",
+  "decided_by": "lead review m00389",
+  "date_local": "2026-12-22",
+  "note": "P2 is not strict Pareto vs P1-only; accepted tradeoff for activePaintRate 2.9%->100%, draws 88->71, rAF p50 66.7->83.4ms, true draw 2.14->10.69ms; vs pre-P1 baseline (4 draws, 478.97ms true draw, 500ms rAF) overall large gain."
+ },
+ "final": {
+  "publicApp": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/public/app.js",
+  "sha256": "67945546f661db5e2bf71ac13d69e16ea611c44556b9f5efdb9cf8eca2c2104c",
+  "lines": 2661,
+  "frozenCopy": "work/w5-perf/app.p1p2.js",
+  "n5ValidatedVariant": "work/w5-perf/variants/after-p1-prefetch200.js",
+  "byteIdenticalToVariant": true,
+  "p1OnlyRollback": "work/w5-perf/app.after-p1.js",
+  "p1OnlySha256": "f6e4a11a442a6ae6a84b300f885e7a1d4c471ef9b3b55b85a2b50b8009331bf6",
+  "preP1Sha256": "6bd100c88f70b00029e45fc5d01b6730d9b956d7f456d4a62bb7e411d4a1c80d",
+  "diff": "work/w5-perf/app-p1p2.diff",
+  "changedHunk": "tick(): const leadEnd = Math.min(last - 1, frameAtTime(times, target + 200)); for (let k = fr + 2; k <= Math.min(last, leadEnd + 1); k++) ensureFrame(k).catch(() => {});",
+  "indexHtmlSha256": "df761e72d13ddf8a481af5e02a9e1ed1cbe0b0107a1d1122207277b00dd97942",
+  "appCssSha256": "43e0fcdb7b8b5322a427bbb9d7098ba98f059378bc6e28b5462793bccef31521",
+  "nodeCheck": "passed",
+  "screenshots": {
+   "default": "a710706354a1deb3de6a9f1b827ade315b51027e6d3571bfdb34e0a173e58a7d",
+   "gradeWarm": "dec7eb6a19ad4eaa9dd416cc3f932782a30fd505d2e98637dbd31bc46a4fa307",
+   "gradeWarm86m4_P1Only": "119e5481cc50e0f9a9b7a57b5bcb96fb221844b90f220ea124f4a45e74a06b70"
+  }
+ },
+ "n5": {
+  "beforeP1": {
+   "draws6s": {
+    "median": 4,
+    "values": [
+     13,
+     11,
+     4,
+     3,
+     3
+    ]
+   },
+   "rafP50": {
+    "median": 500,
+    "values": [
+     500,
+     500,
+     500.1,
+     16.7,
+     16.7
+    ]
+   },
+   "rafP90": {
+    "median": 500,
+    "values": [
+     500,
+     516.6,
+     500.1,
+     16.7,
+     16.7
+    ]
+   },
+   "legacyRenderMsPerDraw": null,
+   "trueDrawMsPerDraw": null,
+   "minimapMsPerDraw": null,
+   "tintCalls": {
+    "median": 60,
+    "values": [
+     60,
+     60,
+     60,
+     60,
+     60
+    ]
+   },
+   "activeRaw": "10/29",
+   "activePaintRateAggregate": 0.3448,
+   "activePerRun": [
+    "2/12",
+    "2/10",
+    "2/3",
+    "2/2",
+    "2/2"
+   ],
+   "screenshotsAllSha256": [
+    "a710706354a1deb3de6a9f1b827ade315b51027e6d3571bfdb34e0a173e58a7d"
+   ],
+   "consoleErrors": 0
+  },
+  "beforeP1Instrumented": {
+   "draws6s": {
+    "median": 3,
+    "values": [
+     12,
+     3,
+     3,
+     4,
+     3
+    ]
+   },
+   "rafP50": {
+    "median": 16.7,
+    "values": [
+     500,
+     16.7,
+     16.7,
+     500,
+     16.7
+    ]
+   },
+   "rafP90": {
+    "median": 16.7,
+    "values": [
+     516.6,
+     16.7,
+     16.7,
+     500,
+     16.7
+    ]
+   },
+   "legacyRenderMsPerDraw": {
+    "median": 10.73,
+    "values": [
+     4.1,
+     10.87,
+     10.73,
+     8.57,
+     10.97
+    ]
+   },
+   "trueDrawMsPerDraw": {
+    "median": 478.97,
+    "values": [
+     445.28,
+     478.97,
+     484.37,
+     472.57,
+     491.67
+    ]
+   },
+   "minimapMsPerDraw": {
+    "median": 468.1,
+    "values": [
+     441.18,
+     468.1,
+     473.63,
+     464,
+     480.7
+    ]
+   },
+   "tintCalls": {
+    "median": 60,
+    "values": [
+     60,
+     60,
+     60,
+     60,
+     60
+    ]
+   },
+   "activeRaw": "10/20",
+   "activePaintRateAggregate": 0.5,
+   "activePerRun": [
+    "2/11",
+    "2/2",
+    "2/2",
+    "2/3",
+    "2/2"
+   ],
+   "screenshotsAllSha256": [
+    "a710706354a1deb3de6a9f1b827ade315b51027e6d3571bfdb34e0a173e58a7d"
+   ],
+   "consoleErrors": 0
+  },
+  "p1Only": {
+   "draws6s": {
+    "median": 88,
+    "values": [
+     88,
+     21,
+     83,
+     89,
+     90
+    ]
+   },
+   "rafP50": {
+    "median": 66.7,
+    "values": [
+     66.7,
+     66.7,
+     66.7,
+     66.7,
+     66.7
+    ]
+   },
+   "rafP90": {
+    "median": 83.3,
+    "values": [
+     83.3,
+     83.4,
+     66.7,
+     83.3,
+     66.7
+    ]
+   },
+   "legacyRenderMsPerDraw": {
+    "median": 2.01,
+    "values": [
+     1.99,
+     5.04,
+     1.93,
+     2.01,
+     3.43
+    ]
+   },
+   "trueDrawMsPerDraw": {
+    "median": 2.14,
+    "values": [
+     2.12,
+     5.2,
+     2.05,
+     2.14,
+     3.61
+    ]
+   },
+   "minimapMsPerDraw": {
+    "median": 0.13,
+    "values": [
+     0.13,
+     0.16,
+     0.13,
+     0.13,
+     0.17
+    ]
+   },
+   "tintCalls": {
+    "median": 157,
+    "values": [
+     157,
+     201,
+     150,
+     157,
+     202
+    ]
+   },
+   "activeRaw": "10/346",
+   "activePaintRateAggregate": 0.0289,
+   "activePerRun": [
+    "2/83",
+    "2/15",
+    "2/79",
+    "2/84",
+    "2/85"
+   ],
+   "screenshotsAllSha256": [
+    "a710706354a1deb3de6a9f1b827ade315b51027e6d3571bfdb34e0a173e58a7d"
+   ],
+   "consoleErrors": 0
+  },
+  "p1p2": {
+   "draws6s": {
+    "median": 71,
+    "values": [
+     71,
+     71,
+     71,
+     70,
+     73
+    ]
+   },
+   "rafP50": {
+    "median": 83.4,
+    "values": [
+     83.4,
+     83.4,
+     83.4,
+     83.4,
+     83.3
+    ]
+   },
+   "rafP90": {
+    "median": 100,
+    "values": [
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   },
+   "legacyRenderMsPerDraw": {
+    "median": 10.54,
+    "values": [
+     10.57,
+     10.65,
+     10.43,
+     10.54,
+     10.41
+    ]
+   },
+   "trueDrawMsPerDraw": {
+    "median": 10.69,
+    "values": [
+     10.74,
+     10.79,
+     10.58,
+     10.69,
+     10.61
+    ]
+   },
+   "minimapMsPerDraw": {
+    "median": 0.15,
+    "values": [
+     0.16,
+     0.14,
+     0.15,
+     0.15,
+     0.19
+    ]
+   },
+   "tintCalls": {
+    "median": 2000,
+    "values": [
+     2004,
+     1997,
+     2000,
+     1952,
+     2053
+    ]
+   },
+   "activeRaw": "336/336",
+   "activePaintRateAggregate": 1.0,
+   "activePerRun": [
+    "67/67",
+    "67/67",
+    "67/67",
+    "66/66",
+    "69/69"
+   ],
+   "screenshotsAllSha256": [
+    "a710706354a1deb3de6a9f1b827ade315b51027e6d3571bfdb34e0a173e58a7d"
+   ],
+   "consoleErrors": 0
+  }
+ },
+ "finalSmoke": {
+  "defaultRerun": {
+   "consoleErrors": [],
+   "query": "",
+   "draws": 71,
+   "renders": [
+    13,
+    84
+   ],
+   "frames": [
+    1200,
+    1318
+   ],
+   "windowMs": 6461,
+   "activeRaw": "67/67",
+   "activePaintRate": 1,
+   "activeFrames": [
+    1200,
+    1201,
+    1203,
+    1205,
+    1206,
+    1208,
+    1210,
+    1212,
+    1214,
+    1215,
+    1217,
+    1219,
+    1220,
+    1222,
+    1224,
+    1226,
+    1227,
+    1229,
+    1231,
+    1233,
+    1235,
+    1236,
+    1238,
+    1240,
+    1242,
+    1244,
+    1246,
+    1247,
+    1249,
+    1251,
+    1253,
+    1255,
+    1256,
+    1258,
+    1260,
+    1262,
+    1264,
+    1266,
+    1268,
+    1269,
+    1271,
+    1273,
+    1274,
+    1276,
+    1278,
+    1280,
+    1282,
+    1284,
+    1286,
+    1287,
+    1289,
+    1291,
+    1293,
+    1294,
+    1296,
+    1298,
+    1300,
+    1302,
+    1304,
+    1306,
+    1307,
+    1309,
+    1311,
+    1313,
+    1315,
+    1317
+   ],
+   "rafP50": 83.4,
+   "rafP90": 100,
+   "legacyRenderMsPerDraw": 10.48,
+   "trueDrawMsPerDraw": 10.62,
+   "minimapMsPerDraw": 0.15,
+   "tintCalls": 1977,
+   "tintMs": 104.2,
+   "shotSha256": "a710706354a1deb3de6a9f1b827ade315b51027e6d3571bfdb34e0a173e58a7d",
+   "cleanJson": "final-p1p2-default-smoke-rerun.clean.json"
+  },
+  "defaultFirstTruncated": {
+   "consoleErrors": [],
+   "query": "",
+   "draws": 4,
+   "renders": [
+    13,
+    17
+   ],
+   "frames": [
+    1200,
+    1203
+   ],
+   "windowMs": 8689,
+   "activeRaw": "3/3",
+   "activePaintRate": 1,
+   "activeFrames": [
+    1200,
+    1202
+   ],
+   "rafP50": 83.3,
+   "rafP90": 83.3,
+   "legacyRenderMsPerDraw": 14.05,
+   "trueDrawMsPerDraw": 14.25,
+   "minimapMsPerDraw": 0.2,
+   "tintCalls": 120,
+   "tintMs": 14.4,
+   "shotSha256": "a710706354a1deb3de6a9f1b827ade315b51027e6d3571bfdb34e0a173e58a7d",
+   "cleanJson": "final-p1p2-default-smoke.clean.json"
+  },
+  "gradeWarm": {
+   "consoleErrors": [],
+   "query": "?grade=warm",
+   "draws": 60,
+   "renders": [
+    15,
+    75
+   ],
+   "frames": [
+    1200,
+    1307
+   ],
+   "windowMs": 13946,
+   "activeRaw": "51/55",
+   "activePaintRate": 0.9273,
+   "activeFrames": [
+    1200,
+    1202,
+    1204,
+    1206,
+    1208,
+    1210,
+    1212,
+    1214,
+    1218,
+    1220,
+    1222,
+    1224,
+    1231,
+    1233,
+    1235,
+    1237,
+    1239,
+    1241,
+    1243,
+    1245,
+    1247,
+    1249,
+    1251,
+    1253,
+    1254,
+    1257,
+    1258,
+    1260,
+    1262,
+    1264,
+    1266,
+    1268,
+    1270,
+    1272,
+    1274,
+    1276,
+    1278,
+    1282,
+    1284,
+    1286,
+    1288,
+    1290,
+    1291,
+    1293,
+    1295,
+    1297,
+    1299,
+    1301,
+    1303,
+    1305
+   ],
+   "rafP50": 100,
+   "rafP90": 100.1,
+   "legacyRenderMsPerDraw": 87.23,
+   "trueDrawMsPerDraw": 87.39,
+   "minimapMsPerDraw": 0.16,
+   "tintCalls": 1509,
+   "tintMs": 74.6,
+   "shotSha256": "dec7eb6a19ad4eaa9dd416cc3f932782a30fd505d2e98637dbd31bc46a4fa307",
+   "cleanJson": "final-p1p2-grade-warm-smoke.clean.json"
+  },
+  "gradeWarmP1OnlyReference": {
+   "activeRaw": "2/75",
+   "activePaintRate": 0.0267,
+   "draws": 81,
+   "rafP50": 83.3,
+   "trueDrawMsPerDraw": 69.41,
+   "shotSha256": "dec7eb6a19ad4eaa9dd416cc3f932782a30fd505d2e98637dbd31bc46a4fa307"
+  },
+  "rawJsonNote": "raw final-p1p2-*.json had only the inputs.app header line overwritten mid-write by an external process inserting \"W5 report -> <file>\"; *.clean.json are header-repaired parse copies, all metric fields unchanged; inputs.appSha256 recomputed from final file."
+ },
+ "gate": {
+  "recommended": "N>=5 fresh processes, median 6s draws >=60, true draw ms/draw <=16.7, activePaintRate >=0.50, baseline screenshot byte-identical, consoleErrors=0",
+  "defaultFinalPasses": true,
+  "caveat": "rAF p50 83.4ms / p90 100ms does NOT meet 16.7ms frame interval; accepted tradeoff; ~12 FPS headless scheduling, not 60 FPS."
+ },
+ "unverified": [
+  "?grade=warm86m4 with P2",
+  "visible Chrome / real GPU / Windows",
+  "2x/4x/8x speed",
+  "pause in-flight prefetch cancellation / end-of-playback clamp / long play",
+  "8-slot frameCache eviction under high speed or slow network",
+  "seek interactions and memory/network overhead",
+  "200ms constant is hard-coded"
+ ],
+ "report": "playback/engine-spec/W5-PERF-AUDIT-2026-12-22.md"
+}

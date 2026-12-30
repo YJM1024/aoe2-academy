@@ -1,0 +1,98 @@
+--- public/app.js	2026-12-28 02:33:25
++++ work/r40/hud-counters/cand/app.js	2026-12-28 04:34:21
+@@ -2880,21 +2880,60 @@
+   }
+   return out;
+ }
+-/* R30-CTL CTL-11: string events + blink state machine (StartPopFlash now+1200; stop clears; LowPop half-second phase;
+-   blink period 200 ms before expiry / 500 ms after, Idle button state bits = (n & 3) << 3). */
++/* R30-CTL CTL-11 (R40-HUD-C41 corrected against disasm_resourcepanel_queue.txt):
++   - ctor sets Idle state bit3 (orr x1,x8,#8) at 0x10362b574; StopPopFlash also sets bit3 (0x10362b8d4), so the Idle
++     state word is 8 by default and restored to 8 when the flash ends.
++   - StartPopFlash: flashUntil = now + 1200 ms (0x10362bb74, add #0x4b0).
++   - Idle blinking bit: ubfiz w8,w8,#3,#1 -> only the parity of the quotient reaches the state word; period is 200 ms
++     while flashUntil > now and 500 ms once expired (csel w9,w10,w9,gt with w10=0xc8, w9=0x1f4).
++   - LowPopWhileBuildingFlash: cset lo of (ms % 2000) < 1000 -> colour 2 or 0 written to the PopulationCount child
++     when its byte +0xc0 == 1; the colour target material is unproven, so it is not rendered. */
+ const CTL_POP_FLASH_MS = 1200, CTL_LOWPOP_PERIOD_MS = 2000, CTL_LOWPOP_HALF_MS = 1000;
++const CTL_IDLE_BASE_BITS = 8;
+ function ctlResourceEvent(st, ev, now) {
+-  const s = { flashUntil: st && st.flashUntil || 0, lowPopColor: st && st.lowPopColor || 0, idleStateBits: 0 };
++  const s = { flashUntil: st && st.flashUntil || 0, lowPopColor: st && st.lowPopColor || 0, idleStateBits: CTL_IDLE_BASE_BITS };
+   if (ev === 'StartPopFlash') s.flashUntil = now + CTL_POP_FLASH_MS;
+-  else if (ev === 'StopPopFlash') { s.flashUntil = 0; s.idleStateBits = 0; }
++  else if (ev === 'StopPopFlash') { s.flashUntil = 0; s.idleStateBits = CTL_IDLE_BASE_BITS; }
+   else if (ev === 'LowPopWhileBuildingFlash') s.lowPopColor = (now % CTL_LOWPOP_PERIOD_MS < CTL_LOWPOP_HALF_MS) ? 2 : 0;
+   return s;
+ }
+ function ctlResourceBlink(flashUntil, now) {
+-  if (!flashUntil) return 0;
++  if (!flashUntil) return CTL_IDLE_BASE_BITS;
+   const period = flashUntil > now ? 200 : 500, n = Math.floor(Math.abs(flashUntil - now) / period);
+-  return (n & 3) << 3;
++  // engine clears bit3 first (and x9,x9,#~8) and ORs in only the parity bit
++  return (n & 1) << 3;
+ }
++/* R40-HUD-C41: " MIR" display contract (pure; rendered only when a MIR body exists).
++   resourcepanel.json: FoodStorage/FoodWorkers/WoodStorage/WoodWorkers/StoneStorage/StoneWorkers/GoldStorage/GoldWorkers
++   are Labels with Font0/32 -> 16px white + black outline; IdleWorkers Label (1044,56,60x32) TopRight, Font0/32, outline
++   0.01; Idle Button (1080,57,70x70) four StateMaterials. Engine's display list (0x104a1a668, 12 entries) shows the
++   worker labels and IdleWorkers as visible items when their state bit is raised; Population/Workers is the hidden
++   duplicate (item 9) and the unnamed entry (item 10) is never shown. Without a MIR body every item's state word stays
++   clear (ctor only sets Idle bit3), so nothing is drawn - matching the current no-MIR recording.
++   The bit -> StateMaterial mapping for the Idle button is NOT proven; only the JSON table is reported. */
++const CTL_IDLE_FACES = Object.freeze({ StateNormal: 'IdleVillagerNormal', StateHover: 'IdleVillagerHover', StatePressed: 'IdleVillagerActive', StateDisabled: 'IdleVillagerDisabled' });
++const CTL_RESOURCE_LABELS = Object.freeze([
++  Object.freeze({ id: 'FoodStorage', key: 'food', x: 54, y: 21.5, w: 50, h: 17, size: 17, anchor: 'left' }),
++  Object.freeze({ id: 'FoodWorkers', key: 'foodWorkers', x: 107.5 + 16, y: 7.5 + 55, w: 60, h: 32, size: 16, anchor: 'right' }),
++  Object.freeze({ id: 'WoodStorage', key: 'wood', x: 7.5, y: 21.5, w: 50, h: 17, size: 17, anchor: 'left' }),
++  Object.freeze({ id: 'WoodWorkers', key: 'woodWorkers', x: 7.5 + 16, y: 7.5 + 55, w: 60, h: 32, size: 16, anchor: 'right' }),
++  Object.freeze({ id: 'StoneStorage', key: 'stone', x: 355, y: 21.5, w: 50, h: 17, size: 17, anchor: 'left' }),
++  Object.freeze({ id: 'StoneWorkers', key: 'stoneWorkers', x: 307.5 + 16, y: 7.5 + 55, w: 60, h: 32, size: 16, anchor: 'right' }),
++  Object.freeze({ id: 'GoldStorage', key: 'gold', x: 254, y: 21.5, w: 50, h: 17, size: 17, anchor: 'left' }),
++  Object.freeze({ id: 'GoldWorkers', key: 'goldWorkers', x: 207.5 + 16, y: 7.5 + 55, w: 60, h: 32, size: 16, anchor: 'right' }),
++  Object.freeze({ id: 'IdleWorkers', key: 'idleWorkers', x: 522, y: 28, w: 30, h: 16, size: 16, anchor: 'right' }),
++]);
++function ctlResourceBarDisplay(mir, st, now) {
++  if (!mir) return null;
++  const labels = [];
++  for (const L of CTL_RESOURCE_LABELS) {
++    const v = Number(mir[L.key]);
++    if (!Number.isFinite(v)) return null;
++    labels.push({ id: L.id, text: String(Math.trunc(v)), x: L.x, y: L.y, w: L.w, size: L.size, anchor: L.anchor });
++  }
++  const bits = st ? ctlResourceBlink(st.flashUntil, now) : CTL_IDLE_BASE_BITS;
++  return { labels, idleStateBits: bits, idleFaces: CTL_IDLE_FACES, idleFaceUnproven: true };
++}
+ /* R30-CTL CTL-13: MapPanel / MapView / MapView.Image domains at 1920x1080 (0.5 of the 3840x2160 widgetui design). */
+ const CTL_MAPVIEW = Object.freeze({
+   panel: Object.freeze({ x: 1489.5, y: 873, w: 430, h: 206.5 }),
+@@ -2916,7 +2955,7 @@
+ }
+ function ctlSelfTest() {
+   const q = ctlQueueLayout(64), hp = ctlHpState(100, 400), h0 = ctlHpState(5, 0), c = ctlChargeState(0.25), r = ctlHpRateIcon(-3), pf = ctlPopulationFlash(0), ev = ctlResourceEvent(null, 'StartPopFlash', 1000);
+-  return { queue: q.entries === 64 && q.placed === 63 && q.overflow === 1 && q.cells[14].col === 0 && q.cells[14].row === 1 && q.cells[14].x === 15 && q.cells[14].y === 49 && q.cells[0].x === 15, hp: hp.visible && hp.progress === 0.25 && hp.text === '100/400' && !h0.visible && h0.progress === 0, charge: c.visible && c.progress === 0.25, rateIcon: !!r && r.icon === 'StatIconsHpLoss' && r.value === 3, popFlash: !!pf && pf.visible && pf.text === '0', flash: ev.flashUntil === 2200 };
++  return { queue: q.entries === 64 && q.placed === 63 && q.overflow === 1 && q.cells[14].col === 0 && q.cells[14].row === 1 && q.cells[14].x === 15 && q.cells[14].y === 49 && q.cells[0].x === 15, hp: hp.visible && hp.progress === 0.25 && hp.text === '100/400' && !h0.visible && h0.progress === 0, charge: c.visible && c.progress === 0.25, rateIcon: !!r && r.icon === 'StatIconsHpLoss' && r.value === 3, popFlash: !!pf && pf.visible && pf.text === '0', flash: ev.flashUntil === 2200 && ev.idleStateBits === 8, stopRestoresIdle: ctlResourceEvent({ flashUntil: 500, idleStateBits: 0 }, 'StopPopFlash', 900).idleStateBits === 8, blinkParity: ctlResourceBlink(1000, 800) === 8 && ctlResourceBlink(1000, 600) === 0 && ctlResourceBlink(1000, 400) === 8 && ctlResourceBlink(1000, 1200) === 0 && ctlResourceBlink(1000, 1500) === 8 && ctlResourceBlink(1000, 2000) === 0 && ctlResourceBlink(0, 900) === 8, mirNoData: ctlResourceBarDisplay(null) === null };
+ }
+ function drawSelectionCard(ctx) {
+   if (!SELCARD_MODE) return; // R28-C6 default: no ref-fitted selection-card text/geometry
+@@ -4918,7 +4957,7 @@
+   /* R33-CTL: evidence-only selection-card candidate state for the currently selected row (read-only; opt-in ?ctl=1 for drawing). */
+   getCtlSelectionState() { const r = ST.selectedId != null ? findRow(ST.selectedId) : null; const p = r && r.o ? playerOf(r.o) : null; return { mode: CTL_CARD_MODE ? 'ctl-candidate' : 'off', selcard2: SELCARD2_MODE, selectedId: ST.selectedId, state: ctlSelectState(r, p) }; },
+   getControlRules() { /* R30-CTL CTL-02/05/06/07/10/11/12/13 */
+-    return { queue: ctlQueueLayout(64), queueSlots: CTL_QUEUE, hp: ctlHpState(ST.selectedId != null ? (findRow(ST.selectedId)?.hp) : null, ST.selectedId != null ? (findRow(ST.selectedId)?.mh) : null), charge: ctlChargeState(0), hpRate: ctlHpRateIcon(0), popFlash: ctlPopulationFlash(null), mapView: CTL_MAPVIEW, buttons: CTL_BUTTONS, mirFields: CTL_MIR_FIELDS, selfTest: ctlSelfTest() };
++    return { queue: ctlQueueLayout(64), queueSlots: CTL_QUEUE, hp: ctlHpState(ST.selectedId != null ? (findRow(ST.selectedId)?.hp) : null, ST.selectedId != null ? (findRow(ST.selectedId)?.mh) : null), charge: ctlChargeState(0), hpRate: ctlHpRateIcon(0), popFlash: ctlPopulationFlash(null), mapView: CTL_MAPVIEW, buttons: CTL_BUTTONS, mirFields: CTL_MIR_FIELDS, resourceBar: ctlResourceBarDisplay(null), resourceLabels: CTL_RESOURCE_LABELS, idleFaces: CTL_IDLE_FACES, selfTest: ctlSelfTest() };
+   },
+   /* R31-FX: read-only access to the closed particle / ember rules (pure values; no rendering side effects). */
+   getFxRules() { return { rules: FX_RULES, selfTest: fxSelfTest() }; },
+--- public/index.html	2026-12-28 01:46:41
++++ work/r40/hud-counters/cand/index.html	2026-12-28 04:32:33
+@@ -21,7 +21,7 @@
+   <img class="ui res-ico" src="/ui/ResourceFood.png" style="left:107.5px;top:7.5px" alt="食物" title="食物">
+   <img class="ui res-ico" src="/ui/ResourceGold.png" style="left:207.5px;top:7.5px" alt="黄金" title="黄金">
+   <img class="ui res-ico" src="/ui/ResourceStone.png" style="left:307.5px;top:7.5px" alt="石料" title="石料">
+-  <img class="ui res-ico" src="/ui/Population.png" style="left:406.5px;top:9px" alt="人口" title="人口">
++  <img class="ui res-ico" src="/ui/Population.png" style="left:406.5px;top:7.5px" alt="人口" title="人口">
+   <div class="hud-num res-val" id="res-wood" style="left:54px">—</div>
+   <div class="hud-num res-val" id="res-food" style="left:154px">—</div>
+   <div class="hud-num res-val" id="res-gold" style="left:254px">—</div>

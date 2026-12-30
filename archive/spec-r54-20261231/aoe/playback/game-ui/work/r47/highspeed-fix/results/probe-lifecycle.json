@@ -1,0 +1,263 @@
+{
+ "schema": "aoe-r47-highspeed-fix-life/1",
+ "at": "2026-12-28T13:44:36.588Z",
+ "runs": [
+  {
+   "name": "pause-resume-speedchange-seek",
+   "steps": [
+    {
+     "step": "play 4x",
+     "t": 3208,
+     "frame": 1047,
+     "timeMs": 52502,
+     "dataFrame": 1047,
+     "playing": true,
+     "speed": 4,
+     "renders": 19
+    },
+    {
+     "step": "pause",
+     "t": 3554,
+     "frame": 1047,
+     "timeMs": 52502,
+     "dataFrame": 1047,
+     "playing": false,
+     "speed": 4,
+     "renders": 22
+    },
+    {
+     "step": "resume",
+     "t": 4069,
+     "frame": 1065,
+     "timeMs": 53406,
+     "dataFrame": 1065,
+     "playing": true,
+     "speed": 4,
+     "renders": 27
+    },
+    {
+     "step": "pause2",
+     "t": 4348,
+     "frame": 1073,
+     "timeMs": 53774,
+     "dataFrame": 1073,
+     "playing": false,
+     "speed": 4,
+     "renders": 30
+    },
+    {
+     "step": "play 8x",
+     "t": 5006,
+     "frame": 1119,
+     "timeMs": 56104,
+     "dataFrame": 1119,
+     "playing": true,
+     "speed": 8,
+     "renders": 37
+    },
+    {
+     "step": "reject 1.5",
+     "speedAllowed": 8
+    },
+    {
+     "step": "during 8x->1x",
+     "t": 5769,
+     "frame": 1215,
+     "timeMs": 60900,
+     "dataFrame": 1215,
+     "playing": true,
+     "speed": 1,
+     "renders": 45
+    },
+    {
+     "step": "pause3",
+     "t": 6072,
+     "frame": 1217,
+     "timeMs": 61000,
+     "dataFrame": 1217,
+     "playing": false,
+     "speed": 1,
+     "renders": 48
+    },
+    {
+     "step": "seek while playing -> 3000",
+     "t": 7016,
+     "frame": 3000,
+     "timeMs": 150938,
+     "dataFrame": 3000,
+     "playing": false,
+     "speed": 4,
+     "renders": 58
+    },
+    {
+     "step": "play after seek",
+     "t": 7546,
+     "frame": 3008,
+     "timeMs": 151352,
+     "dataFrame": 3008,
+     "playing": true,
+     "speed": 4,
+     "renders": 63
+    }
+   ],
+   "final": {
+    "t": 7915,
+    "frame": 3025,
+    "timeMs": 152174,
+    "dataFrame": 3025,
+    "playing": false,
+    "speed": 4,
+    "renders": 67
+   },
+   "errors": {
+    "console": [],
+    "exceptions": [],
+    "http": [],
+    "networkFailed": []
+   },
+   "cleanup": {
+    "bytes": 146431573,
+    "deleted": true,
+    "aliveAfterClose": false
+   }
+  },
+  {
+   "name": "end-4x",
+   "end": {
+    "t": 5571,
+    "frame": 9486,
+    "timeMs": 773272,
+    "dataFrame": 9486,
+    "playing": false,
+    "speed": 4,
+    "renders": 44
+   },
+   "endState": {
+    "endOpen": true,
+    "endDrawn": true,
+    "note": "",
+    "frame": 9486,
+    "dataFrame": 9486,
+    "playing": false,
+    "timeMs": 773272
+   },
+   "shotEnd": {
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r47/highspeed-fix/shots/life-cand-fc-end-4x-f9486.png",
+    "bytes": 1276080,
+    "width": 1920,
+    "height": 1080,
+    "sha256": "f1fbbd9a660024b625d2a00e26713907f316407a112945a9a1847663de1bc1e9"
+   },
+   "errors": {
+    "console": [],
+    "exceptions": [],
+    "http": [],
+    "networkFailed": []
+   },
+   "cleanup": {
+    "bytes": 145663802,
+    "deleted": true,
+    "aliveAfterClose": false
+   }
+  }
+ ],
+ "reached": [
+  {
+   "tag": "cand-fc",
+   "who": "cand",
+   "query": "?speedmap=1&fastcatch=1",
+   "reached": {
+    "t": 9382,
+    "frame": 1124,
+    "timeMs": 56324,
+    "dataFrame": 1124,
+    "playing": false,
+    "speed": 1,
+    "renders": 79
+   },
+   "shotPlayed": {
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r47/highspeed-fix/shots/reached-cand-fc-f1124-1920x1080.png",
+    "bytes": 3050225,
+    "width": 1920,
+    "height": 1080,
+    "sha256": "45da2ce92ff925dbe1ba8ca49d287e896f94fa690a634ee27a1e043e770c07ba"
+   },
+   "shotSeek": {
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r47/highspeed-fix/shots/reached-cand-fc-f1124-reseek-1920x1080.png",
+    "bytes": 3050225,
+    "width": 1920,
+    "height": 1080,
+    "sha256": "45da2ce92ff925dbe1ba8ca49d287e896f94fa690a634ee27a1e043e770c07ba"
+   },
+   "playedVsSeek": {
+    "identical": true,
+    "ssimGray": 1,
+    "diffPixels": 0
+   },
+   "errors": {
+    "console": [],
+    "exceptions": [],
+    "http": [],
+    "networkFailed": []
+   },
+   "cleanup": {
+    "bytes": 143041323,
+    "deleted": true,
+    "aliveAfterClose": false
+   }
+  },
+  {
+   "tag": "public-default",
+   "who": "public",
+   "query": "",
+   "reached": {
+    "t": 9557,
+    "frame": 1125,
+    "timeMs": 56390,
+    "dataFrame": 1125,
+    "playing": false,
+    "speed": 1,
+    "renders": 80
+   },
+   "shotPlayed": {
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r47/highspeed-fix/shots/reached-public-default-f1125-1920x1080.png",
+    "bytes": 3050109,
+    "width": 1920,
+    "height": 1080,
+    "sha256": "53e8eea35be580045f937638a72bb794c6b417c7b882caa346cc5aaafca67dc6"
+   },
+   "shotSeek": {
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r47/highspeed-fix/shots/reached-public-default-f1125-reseek-1920x1080.png",
+    "bytes": 3050109,
+    "width": 1920,
+    "height": 1080,
+    "sha256": "53e8eea35be580045f937638a72bb794c6b417c7b882caa346cc5aaafca67dc6"
+   },
+   "playedVsSeek": {
+    "identical": true,
+    "ssimGray": 1,
+    "diffPixels": 0
+   },
+   "errors": {
+    "console": [],
+    "exceptions": [],
+    "http": [],
+    "networkFailed": []
+   },
+   "cleanup": {
+    "bytes": 142453513,
+    "deleted": true,
+    "aliveAfterClose": false
+   }
+  }
+ ],
+ "reachedCompare": {
+  "candFrame": 1124,
+  "publicFrame": 1125,
+  "sameFrame": false,
+  "candSha": "45da2ce92ff925dbe1ba8ca49d287e896f94fa690a634ee27a1e043e770c07ba",
+  "publicSha": "53e8eea35be580045f937638a72bb794c6b417c7b882caa346cc5aaafca67dc6",
+  "identical": false
+ },
+ "finished_at": "2026-12-28T13:45:16.556Z"
+}

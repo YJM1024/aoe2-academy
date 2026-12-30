@@ -1,0 +1,11 @@
+[assistant • bash]
+{"description":"List r52 work and p1-spec root","command":"ls playback/game-ui/work/r52 2>/dev/null; echo ---; ls work/p1-spec/ | head -50; echo ---; ls playback/game-ui/work/r52/spec-fx 2>/dev/null"}
+
+[assistant • bash]
+{"description":"Inspect coverage and canonical fx dirs","command":"head -80 work/p1-spec/p1-arch/integration/COVERAGE.md; echo ....; ls work/p1-spec/p1-arch/merged/canonical/p1-fx work/p1-spec/p1-arch/merged/canonical/p1-sprites work/p1-spec/p1-arch/merged/canonical/p1-fog 2>/dev/null"}
+
+[assistant • bash]
+{"description":"Read canonical p1-fx spec","command":"wc -l work/p1-spec/p1-arch/merged/canonical/p1-fx/SPEC.md work/p1-spec/p1-arch/merged/canonical/p1-sprites/SPEC.md work/p1-spec/p1-arch/merged/canonical/p1-fog/SPEC.md work/p1-spec/p1-arch/merged/canonical/p1-terrain/SPEC.md work/p1-spec/p1-arch/merged/canonical/p1-overlays/SPEC.md; cat work/p1-spec/p1-arch/merged/canonical/p1-fx/SPEC.md"}
+
+[assistant • bash]
+{"description":"Look at p1-fx track files and R52 plan","command":"ls -R work/p1-spec/p1-fx | head -80; echo ---; cat playback/game-ui/work/r52/ROUND-PLAN.md 2>/dev/null | head -120"}

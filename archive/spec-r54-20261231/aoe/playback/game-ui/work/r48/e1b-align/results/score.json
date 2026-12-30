@@ -1,0 +1,3127 @@
+{
+ "schema": "aoe-r48-e1b-align-score/1",
+ "generatedAt": "2026-12-28T23:12:26",
+ "method": "natural playback -> real click pause -> neutral pointer -> paused screenshot  vs  fresh target seekFrame(same real frame) -> screenshot (paused). Offline byte + RGB pixel compare; SSIM via verification/pixel-baseline/measure_ssim.py unchanged; key HUD regions via verification/pixel-baseline/regions.json unchanged.",
+ "scope": "candidate self-consistency (natural-paused state == seek state). NOT a reference-vs-candidate comparison.",
+ "thresholds": {
+  "full_screen_ssim": 0.98,
+  "key_hud_ssim": 0.95,
+  "rule": "整屏 SSIM>=0.98，且下列每个 key_hud_regions 的 SSIM>=0.95；只作数值门槛，是否有效锚点另判。"
+ },
+ "pairs": [
+  {
+   "kind": "anchor",
+   "target": 120,
+   "frame": 127,
+   "naturalShot": "nat-0127.png",
+   "seekShot": "seek-0127.png",
+   "exist": true,
+   "bytePixel": {
+    "shaA": "ba96bd9578867f3fa8a20079d1f7d24190838f57a6033a97c8ecc78c94aed4e6",
+    "shaB": "ba96bd9578867f3fa8a20079d1f7d24190838f57a6033a97c8ecc78c94aed4e6",
+    "bytesA": 2667742,
+    "bytesB": 2667742,
+    "byteIdenticalFile": true,
+    "diffPixels": 0,
+    "totalPixels": 2073600,
+    "diffPct": 0.0,
+    "maxAbsDiff": 0,
+    "meanAbsDiffRGB": 0.0,
+    "bbox": null,
+    "pixelIdenticalRGB": true
+   },
+   "ssim": {
+    "full": {
+     "ssim": 1.0,
+     "threshold": 0.98,
+     "metricPass": true,
+     "mae_rgb": 0.0,
+     "fraction_ssim_lt_0_90": 0.0,
+     "fraction_ssim_lt_0_50": 0.0
+    },
+    "keyHud": {
+     "threshold": 0.95,
+     "regionsTotal": 9,
+     "regionsPass": 9,
+     "allPass": true,
+     "minRegion": "resource_bar",
+     "minSsim": 1.0,
+     "areaWeightedMeanDiagnosticOnly": 1.0,
+     "regions": [
+      {
+       "rect": [
+        0,
+        0,
+        875,
+        138
+       ],
+       "pixels": 120750,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "resource_bar",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        850,
+        0,
+        500,
+        56
+       ],
+       "pixels": 28000,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "world_timer",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        1542,
+        0,
+        378,
+        138
+       ],
+       "pixels": 52164,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "menu_buttons",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        20,
+        152,
+        300,
+        126
+       ],
+       "pixels": 37800,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "event_log",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        20,
+        303,
+        300,
+        250
+       ],
+       "pixels": 75000,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "chat",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        1564,
+        685,
+        354,
+        188
+       ],
+       "pixels": 66552,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "score_panel",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        1490,
+        873,
+        430,
+        207
+       ],
+       "pixels": 89010,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "minimap",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        7,
+        889,
+        243,
+        183
+       ],
+       "pixels": 44469,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "replay_controls",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        258,
+        873,
+        684,
+        207
+       ],
+       "pixels": 141588,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "selection_panel",
+       "threshold": 0.95,
+       "metricPass": true
+      }
+     ]
+    },
+    "diagnosticRegions": [
+     {
+      "rect": [
+       320,
+       138,
+       1244,
+       547
+      ],
+      "pixels": 680468,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "world_center"
+     },
+     {
+      "rect": [
+       942,
+       873,
+       547,
+       207
+      ],
+      "pixels": 113229,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "bottom_gap"
+     },
+     {
+      "rect": [
+       0,
+       0,
+       875,
+       56
+      ],
+      "pixels": 49000,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "resource_bar_visible56"
+     },
+     {
+      "rect": [
+       0,
+       0,
+       540,
+       56
+      ],
+      "pixels": 30240,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "resource_icons_values_only"
+     },
+     {
+      "rect": [
+       560,
+       0,
+       315,
+       56
+      ],
+      "pixels": 17640,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "age_area_only"
+     },
+     {
+      "rect": [
+       20,
+       152,
+       300,
+       115
+      ],
+      "pixels": 34500,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "event_log_observed_height"
+     },
+     {
+      "rect": [
+       20,
+       303,
+       300,
+       240
+      ],
+      "pixels": 72000,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "chat_observed_height"
+     }
+    ]
+   },
+   "grid": [
+    {
+     "row": 0,
+     "col": 0,
+     "rect": [
+      0,
+      0,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "rect": [
+      480,
+      0,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "rect": [
+      960,
+      0,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "rect": [
+      1440,
+      0,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "rect": [
+      0,
+      270,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "rect": [
+      480,
+      270,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "rect": [
+      960,
+      270,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "rect": [
+      1440,
+      270,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "rect": [
+      0,
+      540,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "rect": [
+      480,
+      540,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "rect": [
+      960,
+      540,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "rect": [
+      1440,
+      540,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "rect": [
+      0,
+      810,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "rect": [
+      480,
+      810,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "rect": [
+      960,
+      810,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "rect": [
+      1440,
+      810,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    }
+   ],
+   "naturalState": {
+    "frameAtShot": 127,
+    "dataFrame": 127,
+    "playing": false,
+    "interpT": 0,
+    "interpActive": false,
+    "btnState": "Normal",
+    "cam": {
+     "u": 174,
+     "v": -6,
+     "s": 1
+    },
+    "track": {
+     "u": 174,
+     "v": -6
+    },
+    "camEqualsTrack": true,
+    "shotStable": true,
+    "postShotFrame": 127,
+    "postShotRenders": 96,
+    "preShotRenders": 96,
+    "seekCallsDuringNatural": 0,
+    "wallElapsedMs": 7811,
+    "beforeClickFrame": 121
+   },
+   "seekState": {
+    "frameAtShot": 127,
+    "dataFrame": 127,
+    "playing": false,
+    "interpT": 0,
+    "interpActive": false,
+    "btnState": "Normal",
+    "cam": {
+     "u": 174,
+     "v": -6,
+     "s": 1
+    },
+    "track": {
+     "u": 174,
+     "v": -6
+    },
+    "camEqualsTrack": true,
+    "renders": 12,
+    "postShotFrame": 127,
+    "postShotRenders": 12
+   },
+   "eligibleForPixelRegression": true
+  },
+  {
+   "kind": "anchor",
+   "target": 4740,
+   "frame": 4749,
+   "naturalShot": "nat-4749.png",
+   "seekShot": "seek-4749.png",
+   "exist": true,
+   "bytePixel": {
+    "shaA": "400428fd3fefa24c408713d4ae117ca6731429110ae61d96bcc585b47d54b185",
+    "shaB": "bc6121c8648ff3e67159ac3fb1f1cc6b24615bbc84c65a1556050abd1dd82e46",
+    "bytesA": 3478814,
+    "bytesB": 3479503,
+    "byteIdenticalFile": false,
+    "diffPixels": 5979,
+    "totalPixels": 2073600,
+    "diffPct": 0.288339,
+    "maxAbsDiff": 173,
+    "meanAbsDiffRGB": 0.176548,
+    "bbox": [
+     666,
+     361,
+     1136,
+     742
+    ],
+    "meanAbsDiffRGB_inChangedPixels": [
+     81.274,
+     61.406,
+     41.007
+    ],
+    "pixelIdenticalRGB": false
+   },
+   "ssim": {
+    "full": {
+     "ssim": 0.996172,
+     "threshold": 0.98,
+     "metricPass": true,
+     "mae_rgb": 0.176548,
+     "fraction_ssim_lt_0_90": 0.005819,
+     "fraction_ssim_lt_0_50": 0.003865
+    },
+    "keyHud": {
+     "threshold": 0.95,
+     "regionsTotal": 9,
+     "regionsPass": 9,
+     "allPass": true,
+     "minRegion": "resource_bar",
+     "minSsim": 1.0,
+     "areaWeightedMeanDiagnosticOnly": 1.0,
+     "regions": [
+      {
+       "rect": [
+        0,
+        0,
+        875,
+        138
+       ],
+       "pixels": 120750,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "resource_bar",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        850,
+        0,
+        500,
+        56
+       ],
+       "pixels": 28000,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "world_timer",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        1542,
+        0,
+        378,
+        138
+       ],
+       "pixels": 52164,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "menu_buttons",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        20,
+        152,
+        300,
+        126
+       ],
+       "pixels": 37800,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "event_log",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        20,
+        303,
+        300,
+        250
+       ],
+       "pixels": 75000,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "chat",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        1564,
+        685,
+        354,
+        188
+       ],
+       "pixels": 66552,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "score_panel",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        1490,
+        873,
+        430,
+        207
+       ],
+       "pixels": 89010,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "minimap",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        7,
+        889,
+        243,
+        183
+       ],
+       "pixels": 44469,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "replay_controls",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        258,
+        873,
+        684,
+        207
+       ],
+       "pixels": 141588,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "selection_panel",
+       "threshold": 0.95,
+       "metricPass": true
+      }
+     ]
+    },
+    "diagnosticRegions": [
+     {
+      "rect": [
+       320,
+       138,
+       1244,
+       547
+      ],
+      "pixels": 680468,
+      "ssim": 0.991521,
+      "mae_rgb": 0.383702,
+      "mae_luma": 0.397463,
+      "id": "world_center"
+     },
+     {
+      "rect": [
+       942,
+       873,
+       547,
+       207
+      ],
+      "pixels": 113229,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "bottom_gap"
+     },
+     {
+      "rect": [
+       0,
+       0,
+       875,
+       56
+      ],
+      "pixels": 49000,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "resource_bar_visible56"
+     },
+     {
+      "rect": [
+       0,
+       0,
+       540,
+       56
+      ],
+      "pixels": 30240,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "resource_icons_values_only"
+     },
+     {
+      "rect": [
+       560,
+       0,
+       315,
+       56
+      ],
+      "pixels": 17640,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "age_area_only"
+     },
+     {
+      "rect": [
+       20,
+       152,
+       300,
+       115
+      ],
+      "pixels": 34500,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "event_log_observed_height"
+     },
+     {
+      "rect": [
+       20,
+       303,
+       300,
+       240
+      ],
+      "pixels": 72000,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "chat_observed_height"
+     }
+    ]
+   },
+   "grid": [
+    {
+     "row": 0,
+     "col": 0,
+     "rect": [
+      0,
+      0,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "rect": [
+      480,
+      0,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "rect": [
+      960,
+      0,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "rect": [
+      1440,
+      0,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "rect": [
+      0,
+      270,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "rect": [
+      480,
+      270,
+      480,
+      270
+     ],
+     "diffPixels": 280,
+     "maxAbsDiff": 140
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "rect": [
+      960,
+      270,
+      480,
+      270
+     ],
+     "diffPixels": 2492,
+     "maxAbsDiff": 173
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "rect": [
+      1440,
+      270,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "rect": [
+      0,
+      540,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "rect": [
+      480,
+      540,
+      480,
+      270
+     ],
+     "diffPixels": 2562,
+     "maxAbsDiff": 158
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "rect": [
+      960,
+      540,
+      480,
+      270
+     ],
+     "diffPixels": 645,
+     "maxAbsDiff": 168
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "rect": [
+      1440,
+      540,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "rect": [
+      0,
+      810,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "rect": [
+      480,
+      810,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "rect": [
+      960,
+      810,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "rect": [
+      1440,
+      810,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    }
+   ],
+   "naturalState": {
+    "frameAtShot": 4749,
+    "dataFrame": 4749,
+    "playing": false,
+    "interpT": 0,
+    "interpActive": false,
+    "btnState": "Normal",
+    "cam": {
+     "u": 173.758514,
+     "v": -6.595566000000005,
+     "s": 1
+    },
+    "track": {
+     "u": 173.758514,
+     "v": -6.595566
+    },
+    "camEqualsTrack": true,
+    "shotStable": true,
+    "postShotFrame": 4749,
+    "postShotRenders": 2643,
+    "preShotRenders": 2643,
+    "seekCallsDuringNatural": 0,
+    "wallElapsedMs": 241885,
+    "beforeClickFrame": 4740
+   },
+   "seekState": {
+    "frameAtShot": 4749,
+    "dataFrame": 4749,
+    "playing": false,
+    "interpT": 0,
+    "interpActive": false,
+    "btnState": "Normal",
+    "cam": {
+     "u": 173.758514,
+     "v": -6.595566000000005,
+     "s": 1
+    },
+    "track": {
+     "u": 173.758514,
+     "v": -6.595566
+    },
+    "camEqualsTrack": true,
+    "renders": 20,
+    "postShotFrame": 4749,
+    "postShotRenders": 20
+   },
+   "eligibleForPixelRegression": true
+  },
+  {
+   "kind": "anchor",
+   "target": 6490,
+   "frame": 6495,
+   "naturalShot": "nat-6495.png",
+   "seekShot": "seek-6495.png",
+   "exist": true,
+   "bytePixel": {
+    "shaA": "602818e22741b1ec5d2a73354f9a52d5ad8172e4cc5220aa8679bb19bdb783be",
+    "shaB": "bf794b7f3052ea6a27cafae94afbbc4910cf5b0e01427831909d7866407de6d8",
+    "bytesA": 3521262,
+    "bytesB": 3522072,
+    "byteIdenticalFile": false,
+    "diffPixels": 8544,
+    "totalPixels": 2073600,
+    "diffPct": 0.412037,
+    "maxAbsDiff": 203,
+    "meanAbsDiffRGB": 0.245094,
+    "bbox": [
+     0,
+     57,
+     1369,
+     530
+    ],
+    "meanAbsDiffRGB_inChangedPixels": [
+     77.0,
+     59.966,
+     41.484
+    ],
+    "pixelIdenticalRGB": false
+   },
+   "ssim": {
+    "full": {
+     "ssim": 0.994484,
+     "threshold": 0.98,
+     "metricPass": true,
+     "mae_rgb": 0.245094,
+     "fraction_ssim_lt_0_90": 0.008416,
+     "fraction_ssim_lt_0_50": 0.005474
+    },
+    "keyHud": {
+     "threshold": 0.95,
+     "regionsTotal": 9,
+     "regionsPass": 9,
+     "allPass": true,
+     "minRegion": "event_log",
+     "minSsim": 0.996449,
+     "areaWeightedMeanDiagnosticOnly": 0.99915,
+     "regions": [
+      {
+       "rect": [
+        0,
+        0,
+        875,
+        138
+       ],
+       "pixels": 120750,
+       "ssim": 0.996501,
+       "mae_rgb": 0.141965,
+       "mae_luma": 0.148565,
+       "id": "resource_bar",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        850,
+        0,
+        500,
+        56
+       ],
+       "pixels": 28000,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "world_timer",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        1542,
+        0,
+        378,
+        138
+       ],
+       "pixels": 52164,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "menu_buttons",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        20,
+        152,
+        300,
+        126
+       ],
+       "pixels": 37800,
+       "ssim": 0.996449,
+       "mae_rgb": 0.064683,
+       "mae_luma": 0.067262,
+       "id": "event_log",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        20,
+        303,
+        300,
+        250
+       ],
+       "pixels": 75000,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "chat",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        1564,
+        685,
+        354,
+        188
+       ],
+       "pixels": 66552,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "score_panel",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        1490,
+        873,
+        430,
+        207
+       ],
+       "pixels": 89010,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "minimap",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        7,
+        889,
+        243,
+        183
+       ],
+       "pixels": 44469,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "replay_controls",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        258,
+        873,
+        684,
+        207
+       ],
+       "pixels": 141588,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "selection_panel",
+       "threshold": 0.95,
+       "metricPass": true
+      }
+     ]
+    },
+    "diagnosticRegions": [
+     {
+      "rect": [
+       320,
+       138,
+       1244,
+       547
+      ],
+      "pixels": 680468,
+      "ssim": 0.984555,
+      "mae_rgb": 0.70004,
+      "mae_luma": 0.725139,
+      "id": "world_center"
+     },
+     {
+      "rect": [
+       942,
+       873,
+       547,
+       207
+      ],
+      "pixels": 113229,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "bottom_gap"
+     },
+     {
+      "rect": [
+       0,
+       0,
+       875,
+       56
+      ],
+      "pixels": 49000,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "resource_bar_visible56"
+     },
+     {
+      "rect": [
+       0,
+       0,
+       540,
+       56
+      ],
+      "pixels": 30240,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "resource_icons_values_only"
+     },
+     {
+      "rect": [
+       560,
+       0,
+       315,
+       56
+      ],
+      "pixels": 17640,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "age_area_only"
+     },
+     {
+      "rect": [
+       20,
+       152,
+       300,
+       115
+      ],
+      "pixels": 34500,
+      "ssim": 0.996109,
+      "mae_rgb": 0.07087,
+      "mae_luma": 0.073696,
+      "id": "event_log_observed_height"
+     },
+     {
+      "rect": [
+       20,
+       303,
+       300,
+       240
+      ],
+      "pixels": 72000,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "chat_observed_height"
+     }
+    ]
+   },
+   "grid": [
+    {
+     "row": 0,
+     "col": 0,
+     "rect": [
+      0,
+      0,
+      480,
+      270
+     ],
+     "diffPixels": 403,
+     "maxAbsDiff": 127
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "rect": [
+      480,
+      0,
+      480,
+      270
+     ],
+     "diffPixels": 1183,
+     "maxAbsDiff": 203
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "rect": [
+      960,
+      0,
+      480,
+      270
+     ],
+     "diffPixels": 434,
+     "maxAbsDiff": 177
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "rect": [
+      1440,
+      0,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "rect": [
+      0,
+      270,
+      480,
+      270
+     ],
+     "diffPixels": 550,
+     "maxAbsDiff": 140
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "rect": [
+      480,
+      270,
+      480,
+      270
+     ],
+     "diffPixels": 1134,
+     "maxAbsDiff": 159
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "rect": [
+      960,
+      270,
+      480,
+      270
+     ],
+     "diffPixels": 4840,
+     "maxAbsDiff": 170
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "rect": [
+      1440,
+      270,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "rect": [
+      0,
+      540,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "rect": [
+      480,
+      540,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "rect": [
+      960,
+      540,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "rect": [
+      1440,
+      540,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "rect": [
+      0,
+      810,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "rect": [
+      480,
+      810,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "rect": [
+      960,
+      810,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "rect": [
+      1440,
+      810,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    }
+   ],
+   "naturalState": {
+    "frameAtShot": 6495,
+    "dataFrame": 6495,
+    "playing": false,
+    "interpT": 0,
+    "interpActive": false,
+    "btnState": "Normal",
+    "cam": {
+     "u": 170.872246,
+     "v": -5.370311999999998,
+     "s": 1
+    },
+    "track": {
+     "u": 170.872246,
+     "v": -5.370312
+    },
+    "camEqualsTrack": true,
+    "shotStable": true,
+    "postShotFrame": 6495,
+    "postShotRenders": 4115,
+    "preShotRenders": 4115,
+    "seekCallsDuringNatural": 0,
+    "wallElapsedMs": 391561,
+    "beforeClickFrame": 6491
+   },
+   "seekState": {
+    "frameAtShot": 6495,
+    "dataFrame": 6495,
+    "playing": false,
+    "interpT": 0,
+    "interpActive": false,
+    "btnState": "Normal",
+    "cam": {
+     "u": 170.872246,
+     "v": -5.370311999999998,
+     "s": 1
+    },
+    "track": {
+     "u": 170.872246,
+     "v": -5.370312
+    },
+    "camEqualsTrack": true,
+    "renders": 25,
+    "postShotFrame": 6495,
+    "postShotRenders": 25
+   },
+   "eligibleForPixelRegression": true
+  },
+  {
+   "kind": "anchor",
+   "target": 7985,
+   "frame": 7990,
+   "naturalShot": "nat-7990.png",
+   "seekShot": "seek-7990.png",
+   "exist": true,
+   "bytePixel": {
+    "shaA": "b1feedb3c498df368f73e5d0c74d728b341b3be9c48f876382a876259f3ac082",
+    "shaB": "b1feedb3c498df368f73e5d0c74d728b341b3be9c48f876382a876259f3ac082",
+    "bytesA": 3401065,
+    "bytesB": 3401065,
+    "byteIdenticalFile": true,
+    "diffPixels": 0,
+    "totalPixels": 2073600,
+    "diffPct": 0.0,
+    "maxAbsDiff": 0,
+    "meanAbsDiffRGB": 0.0,
+    "bbox": null,
+    "pixelIdenticalRGB": true
+   },
+   "ssim": {
+    "full": {
+     "ssim": 1.0,
+     "threshold": 0.98,
+     "metricPass": true,
+     "mae_rgb": 0.0,
+     "fraction_ssim_lt_0_90": 0.0,
+     "fraction_ssim_lt_0_50": 0.0
+    },
+    "keyHud": {
+     "threshold": 0.95,
+     "regionsTotal": 9,
+     "regionsPass": 9,
+     "allPass": true,
+     "minRegion": "resource_bar",
+     "minSsim": 1.0,
+     "areaWeightedMeanDiagnosticOnly": 1.0,
+     "regions": [
+      {
+       "rect": [
+        0,
+        0,
+        875,
+        138
+       ],
+       "pixels": 120750,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "resource_bar",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        850,
+        0,
+        500,
+        56
+       ],
+       "pixels": 28000,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "world_timer",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        1542,
+        0,
+        378,
+        138
+       ],
+       "pixels": 52164,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "menu_buttons",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        20,
+        152,
+        300,
+        126
+       ],
+       "pixels": 37800,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "event_log",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        20,
+        303,
+        300,
+        250
+       ],
+       "pixels": 75000,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "chat",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        1564,
+        685,
+        354,
+        188
+       ],
+       "pixels": 66552,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "score_panel",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        1490,
+        873,
+        430,
+        207
+       ],
+       "pixels": 89010,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "minimap",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        7,
+        889,
+        243,
+        183
+       ],
+       "pixels": 44469,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "replay_controls",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        258,
+        873,
+        684,
+        207
+       ],
+       "pixels": 141588,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "selection_panel",
+       "threshold": 0.95,
+       "metricPass": true
+      }
+     ]
+    },
+    "diagnosticRegions": [
+     {
+      "rect": [
+       320,
+       138,
+       1244,
+       547
+      ],
+      "pixels": 680468,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "world_center"
+     },
+     {
+      "rect": [
+       942,
+       873,
+       547,
+       207
+      ],
+      "pixels": 113229,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "bottom_gap"
+     },
+     {
+      "rect": [
+       0,
+       0,
+       875,
+       56
+      ],
+      "pixels": 49000,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "resource_bar_visible56"
+     },
+     {
+      "rect": [
+       0,
+       0,
+       540,
+       56
+      ],
+      "pixels": 30240,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "resource_icons_values_only"
+     },
+     {
+      "rect": [
+       560,
+       0,
+       315,
+       56
+      ],
+      "pixels": 17640,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "age_area_only"
+     },
+     {
+      "rect": [
+       20,
+       152,
+       300,
+       115
+      ],
+      "pixels": 34500,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "event_log_observed_height"
+     },
+     {
+      "rect": [
+       20,
+       303,
+       300,
+       240
+      ],
+      "pixels": 72000,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "chat_observed_height"
+     }
+    ]
+   },
+   "grid": [
+    {
+     "row": 0,
+     "col": 0,
+     "rect": [
+      0,
+      0,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "rect": [
+      480,
+      0,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "rect": [
+      960,
+      0,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "rect": [
+      1440,
+      0,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "rect": [
+      0,
+      270,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "rect": [
+      480,
+      270,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "rect": [
+      960,
+      270,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "rect": [
+      1440,
+      270,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "rect": [
+      0,
+      540,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "rect": [
+      480,
+      540,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "rect": [
+      960,
+      540,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "rect": [
+      1440,
+      540,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "rect": [
+      0,
+      810,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "rect": [
+      480,
+      810,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "rect": [
+      960,
+      810,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "rect": [
+      1440,
+      810,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    }
+   ],
+   "naturalState": {
+    "frameAtShot": 7990,
+    "dataFrame": 7990,
+    "playing": false,
+    "interpT": 0,
+    "interpActive": false,
+    "btnState": "Normal",
+    "cam": {
+     "u": 203,
+     "v": 7,
+     "s": 1
+    },
+    "track": {
+     "u": 203,
+     "v": 7
+    },
+    "camEqualsTrack": true,
+    "shotStable": true,
+    "postShotFrame": 7990,
+    "postShotRenders": 5617,
+    "preShotRenders": 5617,
+    "seekCallsDuringNatural": 0,
+    "wallElapsedMs": 564256,
+    "beforeClickFrame": 7985
+   },
+   "seekState": {
+    "frameAtShot": 7990,
+    "dataFrame": 7990,
+    "playing": false,
+    "interpT": 0,
+    "interpActive": false,
+    "btnState": "Normal",
+    "cam": {
+     "u": 203,
+     "v": 7,
+     "s": 1
+    },
+    "track": {
+     "u": 203,
+     "v": 7
+    },
+    "camEqualsTrack": true,
+    "renders": 30,
+    "postShotFrame": 7990,
+    "postShotRenders": 30
+   },
+   "eligibleForPixelRegression": true
+  },
+  {
+   "kind": "anchor",
+   "target": 8110,
+   "frame": 8116,
+   "naturalShot": "nat-8116.png",
+   "seekShot": "seek-8116.png",
+   "exist": true,
+   "bytePixel": {
+    "shaA": "34bd2a5bf0ca5ea5da451baa2115fbaf72496c7019346af1fb918eb04508172a",
+    "shaB": "34bd2a5bf0ca5ea5da451baa2115fbaf72496c7019346af1fb918eb04508172a",
+    "bytesA": 3990946,
+    "bytesB": 3990946,
+    "byteIdenticalFile": true,
+    "diffPixels": 0,
+    "totalPixels": 2073600,
+    "diffPct": 0.0,
+    "maxAbsDiff": 0,
+    "meanAbsDiffRGB": 0.0,
+    "bbox": null,
+    "pixelIdenticalRGB": true
+   },
+   "ssim": {
+    "full": {
+     "ssim": 1.0,
+     "threshold": 0.98,
+     "metricPass": true,
+     "mae_rgb": 0.0,
+     "fraction_ssim_lt_0_90": 0.0,
+     "fraction_ssim_lt_0_50": 0.0
+    },
+    "keyHud": {
+     "threshold": 0.95,
+     "regionsTotal": 9,
+     "regionsPass": 9,
+     "allPass": true,
+     "minRegion": "resource_bar",
+     "minSsim": 1.0,
+     "areaWeightedMeanDiagnosticOnly": 1.0,
+     "regions": [
+      {
+       "rect": [
+        0,
+        0,
+        875,
+        138
+       ],
+       "pixels": 120750,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "resource_bar",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        850,
+        0,
+        500,
+        56
+       ],
+       "pixels": 28000,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "world_timer",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        1542,
+        0,
+        378,
+        138
+       ],
+       "pixels": 52164,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "menu_buttons",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        20,
+        152,
+        300,
+        126
+       ],
+       "pixels": 37800,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "event_log",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        20,
+        303,
+        300,
+        250
+       ],
+       "pixels": 75000,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "chat",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        1564,
+        685,
+        354,
+        188
+       ],
+       "pixels": 66552,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "score_panel",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        1490,
+        873,
+        430,
+        207
+       ],
+       "pixels": 89010,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "minimap",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        7,
+        889,
+        243,
+        183
+       ],
+       "pixels": 44469,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "replay_controls",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        258,
+        873,
+        684,
+        207
+       ],
+       "pixels": 141588,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "selection_panel",
+       "threshold": 0.95,
+       "metricPass": true
+      }
+     ]
+    },
+    "diagnosticRegions": [
+     {
+      "rect": [
+       320,
+       138,
+       1244,
+       547
+      ],
+      "pixels": 680468,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "world_center"
+     },
+     {
+      "rect": [
+       942,
+       873,
+       547,
+       207
+      ],
+      "pixels": 113229,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "bottom_gap"
+     },
+     {
+      "rect": [
+       0,
+       0,
+       875,
+       56
+      ],
+      "pixels": 49000,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "resource_bar_visible56"
+     },
+     {
+      "rect": [
+       0,
+       0,
+       540,
+       56
+      ],
+      "pixels": 30240,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "resource_icons_values_only"
+     },
+     {
+      "rect": [
+       560,
+       0,
+       315,
+       56
+      ],
+      "pixels": 17640,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "age_area_only"
+     },
+     {
+      "rect": [
+       20,
+       152,
+       300,
+       115
+      ],
+      "pixels": 34500,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "event_log_observed_height"
+     },
+     {
+      "rect": [
+       20,
+       303,
+       300,
+       240
+      ],
+      "pixels": 72000,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "chat_observed_height"
+     }
+    ]
+   },
+   "grid": [
+    {
+     "row": 0,
+     "col": 0,
+     "rect": [
+      0,
+      0,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "rect": [
+      480,
+      0,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "rect": [
+      960,
+      0,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "rect": [
+      1440,
+      0,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "rect": [
+      0,
+      270,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "rect": [
+      480,
+      270,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "rect": [
+      960,
+      270,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "rect": [
+      1440,
+      270,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "rect": [
+      0,
+      540,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "rect": [
+      480,
+      540,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "rect": [
+      960,
+      540,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "rect": [
+      1440,
+      540,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "rect": [
+      0,
+      810,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "rect": [
+      480,
+      810,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "rect": [
+      960,
+      810,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "rect": [
+      1440,
+      810,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    }
+   ],
+   "naturalState": {
+    "frameAtShot": 8116,
+    "dataFrame": 8116,
+    "playing": false,
+    "interpT": 0,
+    "interpActive": false,
+    "btnState": "Normal",
+    "cam": {
+     "u": 185.257767,
+     "v": 4.760627999999997,
+     "s": 1
+    },
+    "track": {
+     "u": 185.257767,
+     "v": 4.760628
+    },
+    "camEqualsTrack": true,
+    "shotStable": true,
+    "postShotFrame": 8116,
+    "postShotRenders": 5725,
+    "preShotRenders": 5725,
+    "seekCallsDuringNatural": 0,
+    "wallElapsedMs": 577840,
+    "beforeClickFrame": 8111
+   },
+   "seekState": {
+    "frameAtShot": 8116,
+    "dataFrame": 8116,
+    "playing": false,
+    "interpT": 0,
+    "interpActive": false,
+    "btnState": "Normal",
+    "cam": {
+     "u": 185.257767,
+     "v": 4.760627999999997,
+     "s": 1
+    },
+    "track": {
+     "u": 185.257767,
+     "v": 4.760628
+    },
+    "camEqualsTrack": true,
+    "renders": 35,
+    "postShotFrame": 8116,
+    "postShotRenders": 35
+   },
+   "eligibleForPixelRegression": true
+  },
+  {
+   "kind": "anchor",
+   "target": 9400,
+   "frame": 9402,
+   "naturalShot": "nat-9402.png",
+   "seekShot": "seek-9402.png",
+   "exist": true,
+   "bytePixel": {
+    "shaA": "af63f1542299183a99987da8baa4fb94f1498fc2b8a6fe33aaf4b8a5994d340c",
+    "shaB": "0f383e167a6660d1f341da3e77c8170b63969fbb79a8bc51e28525ef8162b24b",
+    "bytesA": 3579762,
+    "bytesB": 3579534,
+    "byteIdenticalFile": false,
+    "diffPixels": 4255,
+    "totalPixels": 2073600,
+    "diffPct": 0.205199,
+    "maxAbsDiff": 207,
+    "meanAbsDiffRGB": 0.105015,
+    "bbox": [
+     0,
+     69,
+     1495,
+     370
+    ],
+    "meanAbsDiffRGB_inChangedPixels": [
+     69.279,
+     46.995,
+     37.258
+    ],
+    "pixelIdenticalRGB": false
+   },
+   "ssim": {
+    "full": {
+     "ssim": 0.997654,
+     "threshold": 0.98,
+     "metricPass": true,
+     "mae_rgb": 0.105015,
+     "fraction_ssim_lt_0_90": 0.003933,
+     "fraction_ssim_lt_0_50": 0.002147
+    },
+    "keyHud": {
+     "threshold": 0.95,
+     "regionsTotal": 9,
+     "regionsPass": 9,
+     "allPass": true,
+     "minRegion": "event_log",
+     "minSsim": 0.984341,
+     "areaWeightedMeanDiagnosticOnly": 0.996269,
+     "regions": [
+      {
+       "rect": [
+        0,
+        0,
+        875,
+        138
+       ],
+       "pixels": 120750,
+       "ssim": 0.984917,
+       "mae_rgb": 0.668756,
+       "mae_luma": 0.634261,
+       "id": "resource_bar",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        850,
+        0,
+        500,
+        56
+       ],
+       "pixels": 28000,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "world_timer",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        1542,
+        0,
+        378,
+        138
+       ],
+       "pixels": 52164,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "menu_buttons",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        20,
+        152,
+        300,
+        126
+       ],
+       "pixels": 37800,
+       "ssim": 0.984341,
+       "mae_rgb": 0.344339,
+       "mae_luma": 0.305759,
+       "id": "event_log",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        20,
+        303,
+        300,
+        250
+       ],
+       "pixels": 75000,
+       "ssim": 0.999574,
+       "mae_rgb": 0.023627,
+       "mae_luma": 0.025164,
+       "id": "chat",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        1564,
+        685,
+        354,
+        188
+       ],
+       "pixels": 66552,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "score_panel",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        1490,
+        873,
+        430,
+        207
+       ],
+       "pixels": 89010,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "minimap",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        7,
+        889,
+        243,
+        183
+       ],
+       "pixels": 44469,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "replay_controls",
+       "threshold": 0.95,
+       "metricPass": true
+      },
+      {
+       "rect": [
+        258,
+        873,
+        684,
+        207
+       ],
+       "pixels": 141588,
+       "ssim": 1.0,
+       "mae_rgb": 0.0,
+       "mae_luma": 0.0,
+       "id": "selection_panel",
+       "threshold": 0.95,
+       "metricPass": true
+      }
+     ]
+    },
+    "diagnosticRegions": [
+     {
+      "rect": [
+       320,
+       138,
+       1244,
+       547
+      ],
+      "pixels": 680468,
+      "ssim": 0.997561,
+      "mae_rgb": 0.123598,
+      "mae_luma": 0.119212,
+      "id": "world_center"
+     },
+     {
+      "rect": [
+       942,
+       873,
+       547,
+       207
+      ],
+      "pixels": 113229,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "bottom_gap"
+     },
+     {
+      "rect": [
+       0,
+       0,
+       875,
+       56
+      ],
+      "pixels": 49000,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "resource_bar_visible56"
+     },
+     {
+      "rect": [
+       0,
+       0,
+       540,
+       56
+      ],
+      "pixels": 30240,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "resource_icons_values_only"
+     },
+     {
+      "rect": [
+       560,
+       0,
+       315,
+       56
+      ],
+      "pixels": 17640,
+      "ssim": 1.0,
+      "mae_rgb": 0.0,
+      "mae_luma": 0.0,
+      "id": "age_area_only"
+     },
+     {
+      "rect": [
+       20,
+       152,
+       300,
+       115
+      ],
+      "pixels": 34500,
+      "ssim": 0.982844,
+      "mae_rgb": 0.377275,
+      "mae_luma": 0.335005,
+      "id": "event_log_observed_height"
+     },
+     {
+      "rect": [
+       20,
+       303,
+       300,
+       240
+      ],
+      "pixels": 72000,
+      "ssim": 0.999556,
+      "mae_rgb": 0.024611,
+      "mae_luma": 0.026213,
+      "id": "chat_observed_height"
+     }
+    ]
+   },
+   "grid": [
+    {
+     "row": 0,
+     "col": 0,
+     "rect": [
+      0,
+      0,
+      480,
+      270
+     ],
+     "diffPixels": 1921,
+     "maxAbsDiff": 206
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "rect": [
+      480,
+      0,
+      480,
+      270
+     ],
+     "diffPixels": 1673,
+     "maxAbsDiff": 207
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "rect": [
+      960,
+      0,
+      480,
+      270
+     ],
+     "diffPixels": 231,
+     "maxAbsDiff": 133
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "rect": [
+      1440,
+      0,
+      480,
+      270
+     ],
+     "diffPixels": 231,
+     "maxAbsDiff": 175
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "rect": [
+      0,
+      270,
+      480,
+      270
+     ],
+     "diffPixels": 199,
+     "maxAbsDiff": 31
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "rect": [
+      480,
+      270,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "rect": [
+      960,
+      270,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "rect": [
+      1440,
+      270,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "rect": [
+      0,
+      540,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "rect": [
+      480,
+      540,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "rect": [
+      960,
+      540,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "rect": [
+      1440,
+      540,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "rect": [
+      0,
+      810,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "rect": [
+      480,
+      810,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "rect": [
+      960,
+      810,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "rect": [
+      1440,
+      810,
+      480,
+      270
+     ],
+     "diffPixels": 0,
+     "maxAbsDiff": 0
+    }
+   ],
+   "naturalState": {
+    "frameAtShot": 9402,
+    "dataFrame": 9402,
+    "playing": false,
+    "interpT": 0,
+    "interpActive": false,
+    "btnState": "Normal",
+    "cam": {
+     "u": 132.93399,
+     "v": -34.006332,
+     "s": 1
+    },
+    "track": {
+     "u": 132.93399,
+     "v": -34.006332
+    },
+    "camEqualsTrack": true,
+    "shotStable": true,
+    "postShotFrame": 9402,
+    "postShotRenders": 7484,
+    "preShotRenders": 7484,
+    "seekCallsDuringNatural": 0,
+    "wallElapsedMs": 766086,
+    "beforeClickFrame": 9400
+   },
+   "seekState": {
+    "frameAtShot": 9402,
+    "dataFrame": 9402,
+    "playing": false,
+    "interpT": 0,
+    "interpActive": false,
+    "btnState": "Normal",
+    "cam": {
+     "u": 132.93399,
+     "v": -34.006332,
+     "s": 1
+    },
+    "track": {
+     "u": 132.93399,
+     "v": -34.006332
+    },
+    "camEqualsTrack": true,
+    "renders": 41,
+    "postShotFrame": 9402,
+    "postShotRenders": 41
+   },
+   "eligibleForPixelRegression": true
+  }
+ ],
+ "aggregate": {
+  "anchorsTotal": 6,
+  "eligible": 6,
+  "allByteIdentical": false,
+  "allPixelIdentical": false,
+  "eligibleAllByteIdentical": false,
+  "eligibleAllPixelIdentical": false,
+  "eligibleFullSsimMin": 0.994484,
+  "eligibleFullSsimMax": 1.0,
+  "eligibleKeyHudMinSsim": 0.984341,
+  "eligibleKeyHudAllPass": true
+ }
+}

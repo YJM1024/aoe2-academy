@@ -1,0 +1,2408 @@
+{
+  "schema": "aoe-r50-hpwin-merge-probe/1",
+  "generatedAt": "2026-12-28T17:53:49.822Z",
+  "snapshot": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r50/hpwin-merge/cand/snapshot",
+  "snapshotExists": true,
+  "checks": [
+    {
+      "name": "default (no query): page loads, all target frames reachable, 0 exceptions/console errors/http errors/failed requests",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"exceptions\":0,\"consoleErrors\":0,\"logErrors\":0,\"httpErrors\":0,\"networkFailures\":0}"
+    },
+    {
+      "name": "default: hp-window-drops.json fetched with 200 (rebuild table loaded)",
+      "ok": true,
+      "status": "PASS",
+      "detail": "[{\"url\":\"/hp-window-drops.json\",\"status\":200}]"
+    },
+    {
+      "name": "fallback ?hpwin=legacy: no hp-window-drops.json request; 0 errors",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"req\":[],\"err\":{\"exceptions\":0,\"consoleErrors\":0,\"logErrors\":0,\"httpErrors\":0,\"networkFailures\":0}}"
+    },
+    {
+      "name": "fallback ?hpwin=off: no hp-window-drops.json request; 0 errors",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"req\":[],\"err\":{\"exceptions\":0,\"consoleErrors\":0,\"logErrors\":0,\"httpErrors\":0,\"networkFailures\":0}}"
+    },
+    {
+      "name": "frame 4749: default draws >=1 hp bar",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"bars\":30}"
+    },
+    {
+      "name": "frame 6495: default draws >=1 hp bar",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"bars\":27}"
+    },
+    {
+      "name": "frame 9402: default draws >=1 hp bar",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"bars\":8}"
+    },
+    {
+      "name": "frames 0 / 126 (no drawable active damage window): default draws 0 bars and matches legacy + unpatched baseline",
+      "ok": true,
+      "status": "PASS",
+      "detail": "[{\"f\":0,\"def\":0,\"leg\":0,\"same\":true},{\"f\":126,\"def\":0,\"leg\":0,\"same\":true}]"
+    },
+    {
+      "name": "frames 4749/6495/9402: default and fallback bar sets differ (window rebuild actually changes drawn bars)",
+      "ok": true,
+      "status": "PASS",
+      "detail": "[{\"f\":0,\"def\":0,\"leg\":0,\"off\":0},{\"f\":126,\"def\":0,\"leg\":0,\"off\":0},{\"f\":4749,\"def\":30,\"leg\":5,\"off\":5},{\"f\":6495,\"def\":27,\"leg\":29,\"off\":29},{\"f\":9402,\"def\":8,\"leg\":30,\"off\":30}]"
+    },
+    {
+      "name": "legacy and off produce identical screenshot hashes at all frames",
+      "ok": true,
+      "status": "PASS",
+      "detail": "[{\"f\":0,\"leg\":\"a7d827170a\",\"off\":\"a7d827170a\"},{\"f\":126,\"leg\":\"7368d5de0d\",\"off\":\"7368d5de0d\"},{\"f\":4749,\"leg\":\"bc6121c864\",\"off\":\"bc6121c864\"},{\"f\":6495,\"leg\":\"bf794b7f30\",\"off\":\"bf794b7f30\"},{\"f\":9402,\"leg\":\"6f7aaa5277\",\"off\":\"6f7aaa5277\"}]"
+    },
+    {
+      "name": "default vs legacy screenshots differ at 4749/6495/9402 (rebuild changes pixels)",
+      "ok": true,
+      "status": "PASS",
+      "detail": "[{\"f\":0,\"def\":\"a7d827170a\",\"leg\":\"a7d827170a\"},{\"f\":126,\"def\":\"7368d5de0d\",\"leg\":\"7368d5de0d\"},{\"f\":4749,\"def\":\"400428fd3f\",\"leg\":\"bc6121c864\"},{\"f\":6495,\"def\":\"602818e227\",\"leg\":\"bf794b7f30\"},{\"f\":9402,\"def\":\"af63f15422\",\"leg\":\"6f7aaa5277\"}]"
+    },
+    {
+      "name": "frame 0 (no active damage window): candidate default screenshot byte-identical to unpatched public 0710984e",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"base0\":\"a7d827170ab021ae36d7272b02f925a6e28b202dd4704afed7b1628153f45736\",\"cand0\":\"a7d827170ab021ae36d7272b02f925a6e28b202dd4704afed7b1628153f45736\",\"baseBars\":0,\"candBars\":0}"
+    }
+  ],
+  "measurements": {},
+  "phases": [],
+  "network": {},
+  "exceptions": [],
+  "consoleErrors": [],
+  "logErrors": [],
+  "httpErrors": [],
+  "shotFiles": [],
+  "variants": {
+    "default": {
+      "label": "cand-default",
+      "query": "",
+      "snap": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r50/hpwin-merge/cand/snapshot",
+      "frames": [
+        {
+          "frame": 0,
+          "info": {
+            "frame": 0,
+            "dataFrame": 0,
+            "playing": false,
+            "timeMs": 124,
+            "rows": 3877,
+            "hp": {
+              "enabled": true,
+              "mode": "default",
+              "bars": 0,
+              "ids": [],
+              "skipped": {},
+              "windowMs": 3000,
+              "worldMs": 124
+            },
+            "errors": null
+          },
+          "shot": "shots/cand-default-f0.png",
+          "sha256": "a7d827170ab021ae36d7272b02f925a6e28b202dd4704afed7b1628153f45736",
+          "errorsDelta": {
+            "exceptions": 0,
+            "consoleErrors": 0,
+            "logErrors": 0,
+            "httpErrors": 0
+          }
+        },
+        {
+          "frame": 126,
+          "info": {
+            "frame": 126,
+            "dataFrame": 126,
+            "playing": false,
+            "timeMs": 6438,
+            "rows": 2148,
+            "hp": {
+              "enabled": true,
+              "mode": "default",
+              "bars": 0,
+              "ids": [],
+              "skipped": {},
+              "windowMs": 3000,
+              "worldMs": 6438
+            },
+            "errors": null
+          },
+          "shot": "shots/cand-default-f126.png",
+          "sha256": "7368d5de0d8d50c48f0339265a438531051b8f3cdaab68b0cde210aa8e8b2ae7",
+          "errorsDelta": {
+            "exceptions": 0,
+            "consoleErrors": 0,
+            "logErrors": 0,
+            "httpErrors": 0
+          }
+        },
+        {
+          "frame": 4749,
+          "info": {
+            "frame": 4749,
+            "dataFrame": 4749,
+            "playing": false,
+            "timeMs": 239026,
+            "rows": 3543,
+            "hp": {
+              "enabled": true,
+              "mode": "default",
+              "bars": 30,
+              "ids": [
+                {
+                  "id": 2751,
+                  "x": 955.5913280000004,
+                  "y": 493,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.9797916666666666
+                },
+                {
+                  "id": 2752,
+                  "x": 955.5913280000004,
+                  "y": 445,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.9797916666666666
+                },
+                {
+                  "id": 2753,
+                  "x": 955.5913280000004,
+                  "y": 517,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.9797916666666666
+                },
+                {
+                  "id": 2755,
+                  "x": 955.5913280000004,
+                  "y": 541,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.9797916666666666
+                },
+                {
+                  "id": 3968,
+                  "x": 971.9113279999992,
+                  "y": 579,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff00ff",
+                  "ratio": 0.7
+                },
+                {
+                  "id": 3998,
+                  "x": 1103.4313279999997,
+                  "y": 508,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.4444444444444444
+                },
+                {
+                  "id": 4098,
+                  "x": 965.1913279999999,
+                  "y": 677,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff00ff",
+                  "ratio": 0.525
+                },
+                {
+                  "id": 4155,
+                  "x": 875.4313279999997,
+                  "y": 730,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff00ff",
+                  "ratio": 0.125
+                },
+                {
+                  "id": 4175,
+                  "x": 879.7513279999998,
+                  "y": 666,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.2
+                },
+                {
+                  "id": 4218,
+                  "x": 722.7913280000007,
+                  "y": 713,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff00ff",
+                  "ratio": 0.4
+                },
+                {
+                  "id": 4263,
+                  "x": 1066.4713280000005,
+                  "y": 511,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.7222222222222222
+                },
+                {
+                  "id": 4359,
+                  "x": 692.071328,
+                  "y": 623,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff00ff",
+                  "ratio": 0.55
+                },
+                {
+                  "id": 4453,
+                  "x": 842.3113279999998,
+                  "y": 735,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff00ff",
+                  "ratio": 0.85
+                },
+                {
+                  "id": 4590,
+                  "x": 813.991328000001,
+                  "y": 722,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff00ff",
+                  "ratio": 0.55
+                },
+                {
+                  "id": 5013,
+                  "x": 785.6713279999994,
+                  "y": 731,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.8888888888888888
+                },
+                {
+                  "id": 5024,
+                  "x": 943.1113280000009,
+                  "y": 565,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.4222222222222222
+                },
+                {
+                  "id": 5126,
+                  "x": 958.9513280000001,
+                  "y": 388,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.37777777777777777
+                },
+                {
+                  "id": 5182,
+                  "x": 735.7513279999998,
+                  "y": 726,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.3333333333333333
+                },
+                {
+                  "id": 5798,
+                  "x": 666.1513280000004,
+                  "y": 734,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.4666666666666667
+                },
+                {
+                  "id": 5850,
+                  "x": 1005.0313280000005,
+                  "y": 482,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.2
+                },
+                {
+                  "id": 5899,
+                  "x": 1036.7113280000003,
+                  "y": 405,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.7111111111111111
+                },
+                {
+                  "id": 5918,
+                  "x": 981.991328000001,
+                  "y": 400,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.6888888888888889
+                },
+                {
+                  "id": 5968,
+                  "x": 670.4713280000005,
+                  "y": 715,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.06666666666666667
+                },
+                {
+                  "id": 6006,
+                  "x": 955.5913280000004,
+                  "y": 367,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.26666666666666666
+                },
+                {
+                  "id": 6058,
+                  "x": 1029.0313280000005,
+                  "y": 529,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.26153846153846155
+                },
+                {
+                  "id": 6061,
+                  "x": 1062.6313280000013,
+                  "y": 382,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.4444444444444444
+                },
+                {
+                  "id": 6094,
+                  "x": 941.6713279999994,
+                  "y": 577,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.2
+                },
+                {
+                  "id": 6136,
+                  "x": 881.6713279999994,
+                  "y": 532,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.7111111111111111
+                },
+                {
+                  "id": 6167,
+                  "x": 984.3913280000015,
+                  "y": 379,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.8444444444444444
+                },
+                {
+                  "id": 6257,
+                  "x": 1046.3113279999998,
+                  "y": 361,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.8666666666666667
+                }
+              ],
+              "skipped": {
+                "offscreen": 1
+              },
+              "windowMs": 3000,
+              "worldMs": 239026
+            },
+            "errors": null
+          },
+          "shot": "shots/cand-default-f4749.png",
+          "sha256": "400428fd3fefa24c408713d4ae117ca6731429110ae61d96bcc585b47d54b185",
+          "errorsDelta": {
+            "exceptions": 0,
+            "consoleErrors": 0,
+            "logErrors": 0,
+            "httpErrors": 0
+          }
+        },
+        {
+          "frame": 6495,
+          "info": {
+            "frame": 6495,
+            "dataFrame": 6495,
+            "playing": false,
+            "timeMs": 387132,
+            "rows": 5364,
+            "hp": {
+              "enabled": true,
+              "mode": "default",
+              "bars": 27,
+              "ids": [
+                {
+                  "id": 4063,
+                  "x": 1142.1321920000005,
+                  "y": 146,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.31905555555555554
+                },
+                {
+                  "id": 4082,
+                  "x": 1052.3721920000003,
+                  "y": 477,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.5333333333333333
+                },
+                {
+                  "id": 4094,
+                  "x": 1176.6921920000004,
+                  "y": 369,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.48833333333333334
+                },
+                {
+                  "id": 5781,
+                  "x": 1016.3721920000003,
+                  "y": 334,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.7090909090909091
+                },
+                {
+                  "id": 6044,
+                  "x": 1025.4921920000002,
+                  "y": 532,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.39090909090909093
+                },
+                {
+                  "id": 6083,
+                  "x": 525.3321920000008,
+                  "y": 275,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.6333333333333333
+                },
+                {
+                  "id": 6121,
+                  "x": 510.9321920000016,
+                  "y": 289,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.37142857142857144
+                },
+                {
+                  "id": 6226,
+                  "x": 926.612192,
+                  "y": 416,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.9
+                },
+                {
+                  "id": 6250,
+                  "x": 1223.2521920000004,
+                  "y": 369,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.8333333333333334
+                },
+                {
+                  "id": 6253,
+                  "x": 879.5721919999992,
+                  "y": 389,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.2571428571428571
+                },
+                {
+                  "id": 6872,
+                  "x": 421.6521920000009,
+                  "y": 265,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.42857142857142855
+                },
+                {
+                  "id": 6957,
+                  "x": 1076.3721920000003,
+                  "y": 507,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.36666666666666664
+                },
+                {
+                  "id": 7145,
+                  "x": 1086.9321920000002,
+                  "y": 523,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.2833333333333333
+                },
+                {
+                  "id": 7223,
+                  "x": 487.41219200000114,
+                  "y": 219,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#00ff00",
+                  "ratio": 0.06666666666666667
+                },
+                {
+                  "id": 7371,
+                  "x": 1221.8121920000003,
+                  "y": 291,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.7083333333333334
+                },
+                {
+                  "id": 7881,
+                  "x": 590.612192,
+                  "y": 72,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.17636363636363636
+                },
+                {
+                  "id": 7967,
+                  "x": 806.1321920000005,
+                  "y": 348,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.49166666666666664
+                },
+                {
+                  "id": 8085,
+                  "x": 409.17219200000136,
+                  "y": 42,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.35714285714285715
+                },
+                {
+                  "id": 8425,
+                  "x": 410.61219200000005,
+                  "y": 51,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.8
+                },
+                {
+                  "id": 8766,
+                  "x": 863.2521920000004,
+                  "y": 375,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.95
+                },
+                {
+                  "id": 8801,
+                  "x": 1110.9321920000002,
+                  "y": 440,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.55
+                },
+                {
+                  "id": 9218,
+                  "x": 989.9721919999997,
+                  "y": 381,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.7333333333333333
+                },
+                {
+                  "id": 9569,
+                  "x": 1179.5721920000005,
+                  "y": 314,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.6333333333333333
+                },
+                {
+                  "id": 9926,
+                  "x": 1040.8521919999998,
+                  "y": 314,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.2222222222222222
+                },
+                {
+                  "id": 10022,
+                  "x": 1312.532192000001,
+                  "y": 313,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.8
+                },
+                {
+                  "id": 11408,
+                  "x": 729.3321920000008,
+                  "y": 312,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.125
+                },
+                {
+                  "id": 11691,
+                  "x": 1336.0521920000015,
+                  "y": 332,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.7818181818181819
+                }
+              ],
+              "skipped": {
+                "offscreen": 99
+              },
+              "windowMs": 3000,
+              "worldMs": 387132
+            },
+            "errors": null
+          },
+          "shot": "shots/cand-default-f6495.png",
+          "sha256": "602818e22741b1ec5d2a73354f9a52d5ad8172e4cc5220aa8679bb19bdb783be",
+          "errorsDelta": {
+            "exceptions": 0,
+            "consoleErrors": 0,
+            "logErrors": 0,
+            "httpErrors": 0
+          }
+        },
+        {
+          "frame": 9402,
+          "info": {
+            "frame": 9402,
+            "dataFrame": 9402,
+            "playing": false,
+            "timeMs": 756472,
+            "rows": 5073,
+            "hp": {
+              "enabled": true,
+              "mode": "default",
+              "bars": 8,
+              "ids": [
+                {
+                  "id": 6636,
+                  "x": 419.1684800000003,
+                  "y": 9,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#575757",
+                  "ratio": 0.9676767676767677
+                },
+                {
+                  "id": 8440,
+                  "x": 462.36847999999986,
+                  "y": 116,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#00ff00",
+                  "ratio": 0.8276923076923076
+                },
+                {
+                  "id": 10174,
+                  "x": 227.16848000000027,
+                  "y": 153,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#575757",
+                  "ratio": 0.10645833333333334
+                },
+                {
+                  "id": 22022,
+                  "x": 536.2884800000002,
+                  "y": 118,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#00ff00",
+                  "ratio": 0.938
+                },
+                {
+                  "id": 33110,
+                  "x": 500.7684799999997,
+                  "y": 119,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#00ff00",
+                  "ratio": 0.9307692307692308
+                },
+                {
+                  "id": 35207,
+                  "x": 455.6484800000005,
+                  "y": 151,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#00ff00",
+                  "ratio": 0.9966666666666667
+                },
+                {
+                  "id": 35277,
+                  "x": 526.68848,
+                  "y": 135,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#00ff00",
+                  "ratio": 0.8907692307692308
+                },
+                {
+                  "id": 35878,
+                  "x": 547.8084800000006,
+                  "y": 158,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#00ff00",
+                  "ratio": 0.9846153846153847
+                }
+              ],
+              "skipped": {
+                "offscreen": 12
+              },
+              "windowMs": 3000,
+              "worldMs": 756472
+            },
+            "errors": null
+          },
+          "shot": "shots/cand-default-f9402.png",
+          "sha256": "af63f1542299183a99987da8baa4fb94f1498fc2b8a6fe33aaf4b8a5994d340c",
+          "errorsDelta": {
+            "exceptions": 0,
+            "consoleErrors": 0,
+            "logErrors": 0,
+            "httpErrors": 0
+          }
+        }
+      ],
+      "networkDropsFetch": 0,
+      "networkHttp": [],
+      "requests": [
+        {
+          "url": "/hp-window-drops.json",
+          "status": 200
+        }
+      ],
+      "errors": {
+        "exceptions": 0,
+        "consoleErrors": 0,
+        "logErrors": 0,
+        "httpErrors": 0,
+        "networkFailures": 0
+      },
+      "preflight": {
+        "minFreeGateMB": 300,
+        "freeMB": 3183,
+        "checkedAt": "2026-12-28T17:53:49.824Z",
+        "memBeforeChrome": 3038,
+        "memAtDevtools": 2864,
+        "memAtWsOpen": 2845
+      }
+    },
+    "legacy": {
+      "label": "cand-legacy",
+      "query": "?hpwin=legacy",
+      "snap": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r50/hpwin-merge/cand/snapshot",
+      "frames": [
+        {
+          "frame": 0,
+          "info": {
+            "frame": 0,
+            "dataFrame": 0,
+            "playing": false,
+            "timeMs": 124,
+            "rows": 3877,
+            "hp": {
+              "enabled": true,
+              "mode": "default",
+              "bars": 0,
+              "ids": [],
+              "skipped": {},
+              "windowMs": 3000,
+              "worldMs": 124
+            },
+            "errors": null
+          },
+          "shot": "shots/cand-legacy-f0.png",
+          "sha256": "a7d827170ab021ae36d7272b02f925a6e28b202dd4704afed7b1628153f45736",
+          "errorsDelta": {
+            "exceptions": 0,
+            "consoleErrors": 0,
+            "logErrors": 0,
+            "httpErrors": 0
+          }
+        },
+        {
+          "frame": 126,
+          "info": {
+            "frame": 126,
+            "dataFrame": 126,
+            "playing": false,
+            "timeMs": 6438,
+            "rows": 2148,
+            "hp": {
+              "enabled": true,
+              "mode": "default",
+              "bars": 0,
+              "ids": [],
+              "skipped": {},
+              "windowMs": 3000,
+              "worldMs": 6438
+            },
+            "errors": null
+          },
+          "shot": "shots/cand-legacy-f126.png",
+          "sha256": "7368d5de0d8d50c48f0339265a438531051b8f3cdaab68b0cde210aa8e8b2ae7",
+          "errorsDelta": {
+            "exceptions": 0,
+            "consoleErrors": 0,
+            "logErrors": 0,
+            "httpErrors": 0
+          }
+        },
+        {
+          "frame": 4749,
+          "info": {
+            "frame": 4749,
+            "dataFrame": 4749,
+            "playing": false,
+            "timeMs": 239026,
+            "rows": 3543,
+            "hp": {
+              "enabled": true,
+              "mode": "default",
+              "bars": 5,
+              "ids": [
+                {
+                  "id": 2751,
+                  "x": 955.5913280000004,
+                  "y": 493,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.9797916666666666
+                },
+                {
+                  "id": 2752,
+                  "x": 955.5913280000004,
+                  "y": 445,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.9797916666666666
+                },
+                {
+                  "id": 2753,
+                  "x": 955.5913280000004,
+                  "y": 517,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.9797916666666666
+                },
+                {
+                  "id": 2755,
+                  "x": 955.5913280000004,
+                  "y": 541,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.9797916666666666
+                },
+                {
+                  "id": 2957,
+                  "x": 480.8713280000011,
+                  "y": 1038,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.64
+                }
+              ],
+              "skipped": {
+                "offscreen": 3
+              },
+              "windowMs": 3000,
+              "worldMs": 239026
+            },
+            "errors": null
+          },
+          "shot": "shots/cand-legacy-f4749.png",
+          "sha256": "bc6121c8648ff3e67159ac3fb1f1cc6b24615bbc84c65a1556050abd1dd82e46",
+          "errorsDelta": {
+            "exceptions": 0,
+            "consoleErrors": 0,
+            "logErrors": 0,
+            "httpErrors": 0
+          }
+        },
+        {
+          "frame": 6495,
+          "info": {
+            "frame": 6495,
+            "dataFrame": 6495,
+            "playing": false,
+            "timeMs": 387132,
+            "rows": 5364,
+            "hp": {
+              "enabled": true,
+              "mode": "default",
+              "bars": 29,
+              "ids": [
+                {
+                  "id": 2751,
+                  "x": 1094.1321920000005,
+                  "y": 434,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.9777083333333333
+                },
+                {
+                  "id": 2752,
+                  "x": 1094.1321920000005,
+                  "y": 386,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.9777083333333333
+                },
+                {
+                  "id": 2753,
+                  "x": 1094.1321920000005,
+                  "y": 458,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.9777083333333333
+                },
+                {
+                  "id": 2755,
+                  "x": 1094.1321920000005,
+                  "y": 482,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.9777083333333333
+                },
+                {
+                  "id": 3758,
+                  "x": -9.867807999999513,
+                  "y": 290,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.8550000000000001
+                },
+                {
+                  "id": 3848,
+                  "x": -9.867807999999513,
+                  "y": 286,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.8975
+                },
+                {
+                  "id": 4041,
+                  "x": 1092.2121919999995,
+                  "y": 307,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.5616666666666668
+                },
+                {
+                  "id": 4063,
+                  "x": 1142.1321920000005,
+                  "y": 146,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.31905555555555554
+                },
+                {
+                  "id": 4082,
+                  "x": 1052.3721920000003,
+                  "y": 477,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.5333333333333333
+                },
+                {
+                  "id": 4094,
+                  "x": 1176.6921920000004,
+                  "y": 369,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.48833333333333334
+                },
+                {
+                  "id": 4141,
+                  "x": 1162.292192,
+                  "y": 344,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.32166666666666666
+                },
+                {
+                  "id": 4159,
+                  "x": 1223.2521920000004,
+                  "y": 315,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.55
+                },
+                {
+                  "id": 4555,
+                  "x": 1228.532192000001,
+                  "y": 352,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.65
+                },
+                {
+                  "id": 4674,
+                  "x": 947.2521920000004,
+                  "y": 321,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.5883333333333333
+                },
+                {
+                  "id": 4789,
+                  "x": 1208.3721920000003,
+                  "y": 383,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.03076923076923077
+                },
+                {
+                  "id": 4905,
+                  "x": 806.1321920000005,
+                  "y": 156,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.7166666666666667
+                },
+                {
+                  "id": 4989,
+                  "x": 956.3721920000003,
+                  "y": 164,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.7454545454545455
+                },
+                {
+                  "id": 5395,
+                  "x": 746.1321920000005,
+                  "y": 238,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.3333333333333333
+                },
+                {
+                  "id": 5603,
+                  "x": 1001.4921920000002,
+                  "y": 317,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.12727272727272726
+                },
+                {
+                  "id": 5618,
+                  "x": 98.61219200000005,
+                  "y": 230,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.6363636363636364
+                },
+                {
+                  "id": 5781,
+                  "x": 1016.3721920000003,
+                  "y": 334,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.7090909090909091
+                },
+                {
+                  "id": 5812,
+                  "x": 721.172192,
+                  "y": 259,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.509090909090909
+                },
+                {
+                  "id": 6044,
+                  "x": 1025.4921920000002,
+                  "y": 532,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.39090909090909093
+                },
+                {
+                  "id": 6083,
+                  "x": 525.3321920000008,
+                  "y": 275,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.6333333333333333
+                },
+                {
+                  "id": 6121,
+                  "x": 510.9321920000016,
+                  "y": 289,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.37142857142857144
+                },
+                {
+                  "id": 6185,
+                  "x": 943.8921920000007,
+                  "y": 448,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.5666666666666667
+                },
+                {
+                  "id": 6236,
+                  "x": 972.6921920000004,
+                  "y": 137,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.7272727272727273
+                },
+                {
+                  "id": 6253,
+                  "x": 879.5721919999992,
+                  "y": 389,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.2571428571428571
+                },
+                {
+                  "id": 6268,
+                  "x": 416.37219200000027,
+                  "y": 456,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.7714285714285715
+                }
+              ],
+              "skipped": {
+                "offscreen": 94
+              },
+              "windowMs": 3000,
+              "worldMs": 387132
+            },
+            "errors": null
+          },
+          "shot": "shots/cand-legacy-f6495.png",
+          "sha256": "bf794b7f3052ea6a27cafae94afbbc4910cf5b0e01427831909d7866407de6d8",
+          "errorsDelta": {
+            "exceptions": 0,
+            "consoleErrors": 0,
+            "logErrors": 0,
+            "httpErrors": 0
+          }
+        },
+        {
+          "frame": 9402,
+          "info": {
+            "frame": 9402,
+            "dataFrame": 9402,
+            "playing": false,
+            "timeMs": 756472,
+            "rows": 5073,
+            "hp": {
+              "enabled": true,
+              "mode": "default",
+              "bars": 30,
+              "ids": [
+                {
+                  "id": 4060,
+                  "x": 204.60848000000033,
+                  "y": 233,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#00ff00",
+                  "ratio": 0.36666666666666664
+                },
+                {
+                  "id": 4277,
+                  "x": 225.24848000000065,
+                  "y": 75,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffff00",
+                  "ratio": 0.6014285714285714
+                },
+                {
+                  "id": 5405,
+                  "x": 940.4484799999996,
+                  "y": 83,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.6885714285714286
+                },
+                {
+                  "id": 5412,
+                  "x": 559.8084800000006,
+                  "y": 91,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#00ff00",
+                  "ratio": 0.2723076923076923
+                },
+                {
+                  "id": 5711,
+                  "x": 145.56848000000014,
+                  "y": 151,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffff00",
+                  "ratio": 0.8
+                },
+                {
+                  "id": 5919,
+                  "x": 578.52848,
+                  "y": 338,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.4342857142857143
+                },
+                {
+                  "id": 6059,
+                  "x": 75.00848000000019,
+                  "y": 128,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffff00",
+                  "ratio": 0.5666666666666667
+                },
+                {
+                  "id": 6207,
+                  "x": -24.831519999999728,
+                  "y": 111,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffff00",
+                  "ratio": 0.8714285714285714
+                },
+                {
+                  "id": 6315,
+                  "x": 474.36848000000055,
+                  "y": 174,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#00ff00",
+                  "ratio": 0.525
+                },
+                {
+                  "id": 6421,
+                  "x": 913.0884799999999,
+                  "y": 68,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.5328571428571428
+                },
+                {
+                  "id": 6513,
+                  "x": -4.1915199999994,
+                  "y": 245,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffff00",
+                  "ratio": 0.8357142857142857
+                },
+                {
+                  "id": 6621,
+                  "x": 577.5684800000008,
+                  "y": 142,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.4714285714285714
+                },
+                {
+                  "id": 6636,
+                  "x": 419.1684800000003,
+                  "y": 9,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#575757",
+                  "ratio": 0.9676767676767677
+                },
+                {
+                  "id": 6637,
+                  "x": 575.1684800000003,
+                  "y": 123,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#00ff00",
+                  "ratio": 0.5953333333333333
+                },
+                {
+                  "id": 6706,
+                  "x": 736.9284800000005,
+                  "y": 168,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.6242857142857143
+                },
+                {
+                  "id": 7136,
+                  "x": 1081.5684800000008,
+                  "y": 87,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.8
+                },
+                {
+                  "id": 7260,
+                  "x": 602.0484800000004,
+                  "y": 35,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#00ff00",
+                  "ratio": 0.6791666666666667
+                },
+                {
+                  "id": 8201,
+                  "x": 38.52848000000063,
+                  "y": 29,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#00ff00",
+                  "ratio": 0.7
+                },
+                {
+                  "id": 8440,
+                  "x": 462.36847999999986,
+                  "y": 116,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#00ff00",
+                  "ratio": 0.8276923076923076
+                },
+                {
+                  "id": 8580,
+                  "x": 83.16848000000027,
+                  "y": 225,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#575757",
+                  "ratio": 0.9729166666666667
+                },
+                {
+                  "id": 8585,
+                  "x": 725.40848,
+                  "y": 36,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#00ff00",
+                  "ratio": 0.78
+                },
+                {
+                  "id": 9181,
+                  "x": 983.1684800000003,
+                  "y": 27,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.7328571428571428
+                },
+                {
+                  "id": 9439,
+                  "x": 418.2084799999998,
+                  "y": 100,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#00ff00",
+                  "ratio": 0.28
+                },
+                {
+                  "id": 10188,
+                  "x": 587.1684800000003,
+                  "y": 124,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.84
+                },
+                {
+                  "id": 10560,
+                  "x": 314.0484800000004,
+                  "y": 69,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.7
+                },
+                {
+                  "id": 10880,
+                  "x": 1184.2884800000002,
+                  "y": 133,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.36142857142857143
+                },
+                {
+                  "id": 11487,
+                  "x": 1350.3684800000005,
+                  "y": 235,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.48624999999999996
+                },
+                {
+                  "id": 11510,
+                  "x": 657.2484800000007,
+                  "y": 72,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.074
+                },
+                {
+                  "id": 12160,
+                  "x": 1011.4884800000004,
+                  "y": 37,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.4266666666666667
+                },
+                {
+                  "id": 12683,
+                  "x": 921.2484800000007,
+                  "y": 242,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.6857142857142857
+                }
+              ],
+              "skipped": {
+                "offscreen": 69
+              },
+              "windowMs": 3000,
+              "worldMs": 756472
+            },
+            "errors": null
+          },
+          "shot": "shots/cand-legacy-f9402.png",
+          "sha256": "6f7aaa527732a8219de9278acf8868ee7b998c58def30754a76d17af331b2c28",
+          "errorsDelta": {
+            "exceptions": 0,
+            "consoleErrors": 0,
+            "logErrors": 0,
+            "httpErrors": 0
+          }
+        }
+      ],
+      "networkDropsFetch": 0,
+      "networkHttp": [],
+      "requests": [],
+      "errors": {
+        "exceptions": 0,
+        "consoleErrors": 0,
+        "logErrors": 0,
+        "httpErrors": 0,
+        "networkFailures": 0
+      },
+      "preflight": {
+        "minFreeGateMB": 300,
+        "freeMB": 2388,
+        "checkedAt": "2026-12-28T17:54:06.689Z",
+        "memBeforeChrome": 2682,
+        "memAtDevtools": 2606,
+        "memAtWsOpen": 2544
+      }
+    },
+    "off": {
+      "label": "cand-off",
+      "query": "?hpwin=off",
+      "snap": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r50/hpwin-merge/cand/snapshot",
+      "frames": [
+        {
+          "frame": 0,
+          "info": {
+            "frame": 0,
+            "dataFrame": 0,
+            "playing": false,
+            "timeMs": 124,
+            "rows": 3877,
+            "hp": {
+              "enabled": true,
+              "mode": "default",
+              "bars": 0,
+              "ids": [],
+              "skipped": {},
+              "windowMs": 3000,
+              "worldMs": 124
+            },
+            "errors": null
+          },
+          "shot": "shots/cand-off-f0.png",
+          "sha256": "a7d827170ab021ae36d7272b02f925a6e28b202dd4704afed7b1628153f45736",
+          "errorsDelta": {
+            "exceptions": 0,
+            "consoleErrors": 0,
+            "logErrors": 0,
+            "httpErrors": 0
+          }
+        },
+        {
+          "frame": 126,
+          "info": {
+            "frame": 126,
+            "dataFrame": 126,
+            "playing": false,
+            "timeMs": 6438,
+            "rows": 2148,
+            "hp": {
+              "enabled": true,
+              "mode": "default",
+              "bars": 0,
+              "ids": [],
+              "skipped": {},
+              "windowMs": 3000,
+              "worldMs": 6438
+            },
+            "errors": null
+          },
+          "shot": "shots/cand-off-f126.png",
+          "sha256": "7368d5de0d8d50c48f0339265a438531051b8f3cdaab68b0cde210aa8e8b2ae7",
+          "errorsDelta": {
+            "exceptions": 0,
+            "consoleErrors": 0,
+            "logErrors": 0,
+            "httpErrors": 0
+          }
+        },
+        {
+          "frame": 4749,
+          "info": {
+            "frame": 4749,
+            "dataFrame": 4749,
+            "playing": false,
+            "timeMs": 239026,
+            "rows": 3543,
+            "hp": {
+              "enabled": true,
+              "mode": "default",
+              "bars": 5,
+              "ids": [
+                {
+                  "id": 2751,
+                  "x": 955.5913280000004,
+                  "y": 493,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.9797916666666666
+                },
+                {
+                  "id": 2752,
+                  "x": 955.5913280000004,
+                  "y": 445,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.9797916666666666
+                },
+                {
+                  "id": 2753,
+                  "x": 955.5913280000004,
+                  "y": 517,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.9797916666666666
+                },
+                {
+                  "id": 2755,
+                  "x": 955.5913280000004,
+                  "y": 541,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.9797916666666666
+                },
+                {
+                  "id": 2957,
+                  "x": 480.8713280000011,
+                  "y": 1038,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.64
+                }
+              ],
+              "skipped": {
+                "offscreen": 3
+              },
+              "windowMs": 3000,
+              "worldMs": 239026
+            },
+            "errors": null
+          },
+          "shot": "shots/cand-off-f4749.png",
+          "sha256": "bc6121c8648ff3e67159ac3fb1f1cc6b24615bbc84c65a1556050abd1dd82e46",
+          "errorsDelta": {
+            "exceptions": 0,
+            "consoleErrors": 0,
+            "logErrors": 0,
+            "httpErrors": 0
+          }
+        },
+        {
+          "frame": 6495,
+          "info": {
+            "frame": 6495,
+            "dataFrame": 6495,
+            "playing": false,
+            "timeMs": 387132,
+            "rows": 5364,
+            "hp": {
+              "enabled": true,
+              "mode": "default",
+              "bars": 29,
+              "ids": [
+                {
+                  "id": 2751,
+                  "x": 1094.1321920000005,
+                  "y": 434,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.9777083333333333
+                },
+                {
+                  "id": 2752,
+                  "x": 1094.1321920000005,
+                  "y": 386,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.9777083333333333
+                },
+                {
+                  "id": 2753,
+                  "x": 1094.1321920000005,
+                  "y": 458,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.9777083333333333
+                },
+                {
+                  "id": 2755,
+                  "x": 1094.1321920000005,
+                  "y": 482,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.9777083333333333
+                },
+                {
+                  "id": 3758,
+                  "x": -9.867807999999513,
+                  "y": 290,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.8550000000000001
+                },
+                {
+                  "id": 3848,
+                  "x": -9.867807999999513,
+                  "y": 286,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.8975
+                },
+                {
+                  "id": 4041,
+                  "x": 1092.2121919999995,
+                  "y": 307,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.5616666666666668
+                },
+                {
+                  "id": 4063,
+                  "x": 1142.1321920000005,
+                  "y": 146,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.31905555555555554
+                },
+                {
+                  "id": 4082,
+                  "x": 1052.3721920000003,
+                  "y": 477,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.5333333333333333
+                },
+                {
+                  "id": 4094,
+                  "x": 1176.6921920000004,
+                  "y": 369,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.48833333333333334
+                },
+                {
+                  "id": 4141,
+                  "x": 1162.292192,
+                  "y": 344,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.32166666666666666
+                },
+                {
+                  "id": 4159,
+                  "x": 1223.2521920000004,
+                  "y": 315,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.55
+                },
+                {
+                  "id": 4555,
+                  "x": 1228.532192000001,
+                  "y": 352,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.65
+                },
+                {
+                  "id": 4674,
+                  "x": 947.2521920000004,
+                  "y": 321,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.5883333333333333
+                },
+                {
+                  "id": 4789,
+                  "x": 1208.3721920000003,
+                  "y": 383,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.03076923076923077
+                },
+                {
+                  "id": 4905,
+                  "x": 806.1321920000005,
+                  "y": 156,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.7166666666666667
+                },
+                {
+                  "id": 4989,
+                  "x": 956.3721920000003,
+                  "y": 164,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.7454545454545455
+                },
+                {
+                  "id": 5395,
+                  "x": 746.1321920000005,
+                  "y": 238,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.3333333333333333
+                },
+                {
+                  "id": 5603,
+                  "x": 1001.4921920000002,
+                  "y": 317,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.12727272727272726
+                },
+                {
+                  "id": 5618,
+                  "x": 98.61219200000005,
+                  "y": 230,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.6363636363636364
+                },
+                {
+                  "id": 5781,
+                  "x": 1016.3721920000003,
+                  "y": 334,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.7090909090909091
+                },
+                {
+                  "id": 5812,
+                  "x": 721.172192,
+                  "y": 259,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.509090909090909
+                },
+                {
+                  "id": 6044,
+                  "x": 1025.4921920000002,
+                  "y": 532,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.39090909090909093
+                },
+                {
+                  "id": 6083,
+                  "x": 525.3321920000008,
+                  "y": 275,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.6333333333333333
+                },
+                {
+                  "id": 6121,
+                  "x": 510.9321920000016,
+                  "y": 289,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.37142857142857144
+                },
+                {
+                  "id": 6185,
+                  "x": 943.8921920000007,
+                  "y": 448,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.5666666666666667
+                },
+                {
+                  "id": 6236,
+                  "x": 972.6921920000004,
+                  "y": 137,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffb415",
+                  "ratio": 0.7272727272727273
+                },
+                {
+                  "id": 6253,
+                  "x": 879.5721919999992,
+                  "y": 389,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.2571428571428571
+                },
+                {
+                  "id": 6268,
+                  "x": 416.37219200000027,
+                  "y": 456,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.7714285714285715
+                }
+              ],
+              "skipped": {
+                "offscreen": 94
+              },
+              "windowMs": 3000,
+              "worldMs": 387132
+            },
+            "errors": null
+          },
+          "shot": "shots/cand-off-f6495.png",
+          "sha256": "bf794b7f3052ea6a27cafae94afbbc4910cf5b0e01427831909d7866407de6d8",
+          "errorsDelta": {
+            "exceptions": 0,
+            "consoleErrors": 0,
+            "logErrors": 0,
+            "httpErrors": 0
+          }
+        },
+        {
+          "frame": 9402,
+          "info": {
+            "frame": 9402,
+            "dataFrame": 9402,
+            "playing": false,
+            "timeMs": 756472,
+            "rows": 5073,
+            "hp": {
+              "enabled": true,
+              "mode": "default",
+              "bars": 30,
+              "ids": [
+                {
+                  "id": 4060,
+                  "x": 204.60848000000033,
+                  "y": 233,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#00ff00",
+                  "ratio": 0.36666666666666664
+                },
+                {
+                  "id": 4277,
+                  "x": 225.24848000000065,
+                  "y": 75,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffff00",
+                  "ratio": 0.6014285714285714
+                },
+                {
+                  "id": 5405,
+                  "x": 940.4484799999996,
+                  "y": 83,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.6885714285714286
+                },
+                {
+                  "id": 5412,
+                  "x": 559.8084800000006,
+                  "y": 91,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#00ff00",
+                  "ratio": 0.2723076923076923
+                },
+                {
+                  "id": 5711,
+                  "x": 145.56848000000014,
+                  "y": 151,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffff00",
+                  "ratio": 0.8
+                },
+                {
+                  "id": 5919,
+                  "x": 578.52848,
+                  "y": 338,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.4342857142857143
+                },
+                {
+                  "id": 6059,
+                  "x": 75.00848000000019,
+                  "y": 128,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffff00",
+                  "ratio": 0.5666666666666667
+                },
+                {
+                  "id": 6207,
+                  "x": -24.831519999999728,
+                  "y": 111,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffff00",
+                  "ratio": 0.8714285714285714
+                },
+                {
+                  "id": 6315,
+                  "x": 474.36848000000055,
+                  "y": 174,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#00ff00",
+                  "ratio": 0.525
+                },
+                {
+                  "id": 6421,
+                  "x": 913.0884799999999,
+                  "y": 68,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.5328571428571428
+                },
+                {
+                  "id": 6513,
+                  "x": -4.1915199999994,
+                  "y": 245,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ffff00",
+                  "ratio": 0.8357142857142857
+                },
+                {
+                  "id": 6621,
+                  "x": 577.5684800000008,
+                  "y": 142,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.4714285714285714
+                },
+                {
+                  "id": 6636,
+                  "x": 419.1684800000003,
+                  "y": 9,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#575757",
+                  "ratio": 0.9676767676767677
+                },
+                {
+                  "id": 6637,
+                  "x": 575.1684800000003,
+                  "y": 123,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#00ff00",
+                  "ratio": 0.5953333333333333
+                },
+                {
+                  "id": 6706,
+                  "x": 736.9284800000005,
+                  "y": 168,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.6242857142857143
+                },
+                {
+                  "id": 7136,
+                  "x": 1081.5684800000008,
+                  "y": 87,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.8
+                },
+                {
+                  "id": 7260,
+                  "x": 602.0484800000004,
+                  "y": 35,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#00ff00",
+                  "ratio": 0.6791666666666667
+                },
+                {
+                  "id": 8201,
+                  "x": 38.52848000000063,
+                  "y": 29,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#00ff00",
+                  "ratio": 0.7
+                },
+                {
+                  "id": 8440,
+                  "x": 462.36847999999986,
+                  "y": 116,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#00ff00",
+                  "ratio": 0.8276923076923076
+                },
+                {
+                  "id": 8580,
+                  "x": 83.16848000000027,
+                  "y": 225,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#575757",
+                  "ratio": 0.9729166666666667
+                },
+                {
+                  "id": 8585,
+                  "x": 725.40848,
+                  "y": 36,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#00ff00",
+                  "ratio": 0.78
+                },
+                {
+                  "id": 9181,
+                  "x": 983.1684800000003,
+                  "y": 27,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.7328571428571428
+                },
+                {
+                  "id": 9439,
+                  "x": 418.2084799999998,
+                  "y": 100,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#00ff00",
+                  "ratio": 0.28
+                },
+                {
+                  "id": 10188,
+                  "x": 587.1684800000003,
+                  "y": 124,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.84
+                },
+                {
+                  "id": 10560,
+                  "x": 314.0484800000004,
+                  "y": 69,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.7
+                },
+                {
+                  "id": 10880,
+                  "x": 1184.2884800000002,
+                  "y": 133,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.36142857142857143
+                },
+                {
+                  "id": 11487,
+                  "x": 1350.3684800000005,
+                  "y": 235,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.48624999999999996
+                },
+                {
+                  "id": 11510,
+                  "x": 657.2484800000007,
+                  "y": 72,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.074
+                },
+                {
+                  "id": 12160,
+                  "x": 1011.4884800000004,
+                  "y": 37,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#ff0000",
+                  "ratio": 0.4266666666666667
+                },
+                {
+                  "id": 12683,
+                  "x": 921.2484800000007,
+                  "y": 242,
+                  "w": 32,
+                  "h": 7,
+                  "color": "#4a79d0",
+                  "ratio": 0.6857142857142857
+                }
+              ],
+              "skipped": {
+                "offscreen": 69
+              },
+              "windowMs": 3000,
+              "worldMs": 756472
+            },
+            "errors": null
+          },
+          "shot": "shots/cand-off-f9402.png",
+          "sha256": "6f7aaa527732a8219de9278acf8868ee7b998c58def30754a76d17af331b2c28",
+          "errorsDelta": {
+            "exceptions": 0,
+            "consoleErrors": 0,
+            "logErrors": 0,
+            "httpErrors": 0
+          }
+        }
+      ],
+      "networkDropsFetch": 0,
+      "networkHttp": [],
+      "requests": [],
+      "errors": {
+        "exceptions": 0,
+        "consoleErrors": 0,
+        "logErrors": 0,
+        "httpErrors": 0,
+        "networkFailures": 0
+      },
+      "preflight": {
+        "minFreeGateMB": 300,
+        "freeMB": 2542,
+        "checkedAt": "2026-12-28T17:54:23.202Z",
+        "memBeforeChrome": 2711,
+        "memAtDevtools": 2605,
+        "memAtWsOpen": 2528
+      }
+    },
+    "base0": {
+      "label": "base-default",
+      "query": "",
+      "snap": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r50/hpwin-merge/cand/base-snapshot",
+      "frames": [
+        {
+          "frame": 0,
+          "info": {
+            "frame": 0,
+            "dataFrame": 0,
+            "playing": false,
+            "timeMs": 124,
+            "rows": 3877,
+            "hp": {
+              "enabled": true,
+              "mode": "default",
+              "bars": 0,
+              "ids": [],
+              "skipped": {},
+              "windowMs": 3000,
+              "worldMs": 124
+            },
+            "errors": null
+          },
+          "shot": "shots/base-default-f0.png",
+          "sha256": "a7d827170ab021ae36d7272b02f925a6e28b202dd4704afed7b1628153f45736",
+          "errorsDelta": {
+            "exceptions": 0,
+            "consoleErrors": 0,
+            "logErrors": 0,
+            "httpErrors": 0
+          }
+        }
+      ],
+      "networkDropsFetch": 0,
+      "networkHttp": [],
+      "requests": [],
+      "errors": {
+        "exceptions": 0,
+        "consoleErrors": 0,
+        "logErrors": 0,
+        "httpErrors": 0,
+        "networkFailures": 0
+      },
+      "preflight": {
+        "minFreeGateMB": 300,
+        "freeMB": 2462,
+        "checkedAt": "2026-12-28T17:54:39.752Z",
+        "memBeforeChrome": 2630,
+        "memAtDevtools": 2531,
+        "memAtWsOpen": 2459
+      }
+    }
+  },
+  "ok": true
+}

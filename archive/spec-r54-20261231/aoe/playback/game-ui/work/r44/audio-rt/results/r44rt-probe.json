@@ -1,0 +1,2707 @@
+{
+ "schema": "r44-audio-rt-probe/1",
+ "generatedAt": "2026-12-28T04:13:02.328Z",
+ "checks": [
+  {
+   "name": "page ready: state.ready true, frameCount 9487",
+   "ok": true,
+   "status": "PASS",
+   "detail": "{\"ready\":true,\"frame\":0,\"fc\":9487}"
+  },
+  {
+   "name": "pre-gesture: music AudioContext exists, buffer decoded, not yet playing (browser autoplay)",
+   "ok": false,
+   "status": "FAIL",
+   "detail": "{\"playing\":false,\"phase\":\"ready-waiting-gesture\",\"unlocked\":false,\"ctxState\":\"running\",\"bufferDurationS\":118.15385416666666,\"sampleRate\":48000,\"channels\":2,\"elapsedS\":null,\"mediaStatus\":200,\"error\":null}"
+  },
+  {
+   "name": "pre-gesture: no AudioBufferSourceNode started yet",
+   "ok": true,
+   "status": "PASS",
+   "detail": "{\"started\":0,\"taps\":0}"
+  },
+  {
+   "name": "GESTURE: #btn-prev click unlocked music: ctx running, music playing, source started",
+   "ok": true,
+   "status": "PASS",
+   "detail": "{\"playing\":true,\"phase\":\"playing\",\"ctxState\":\"running\",\"gesture\":\"pointerdown\",\"starts\":1,\"err\":null}"
+  },
+  {
+   "name": "REALTIME: AudioContext.currentTime advanced over ~1.5 s of wall time",
+   "ok": false,
+   "status": "FAIL",
+   "detail": "{\"before\":0.005333333333333333,\"after\":0.005333333333333333,\"delta\":0,\"state\":\"running\"}"
+  },
+  {
+   "name": "REALTIME OUTPUT: tapped music output non-silent after gesture (tap0 RMS > -60 dBFS)",
+   "ok": false,
+   "status": "FAIL",
+   "detail": "{\"chunks\":0,\"rms\":0,\"peak\":0,\"startAt\":null,\"endAt\":null}"
+  },
+  {
+   "name": "UI click sound: #btn-statview click -> voice log entry status playing, key ?button_ui",
+   "ok": false,
+   "status": "FAIL",
+   "detail": "[{\"status\":\"playing\",\"ref\":\"?button_ui\",\"key\":\"button_ui\",\"eventId\":\"0x60896e13\",\"name\":\"Play_Button_UI\",\"via\":\"sound_list\",\"channel\":8,\"durationS\":0.2394375,\"contextState\":\"running\"}]"
+  }
+ ],
+ "measurements": {},
+ "phases": [
+  {
+   "label": "default-load",
+   "at": "2026-12-28T04:24:03.041Z"
+  }
+ ],
+ "exceptions": [],
+ "consoleErrors": [],
+ "logErrors": [],
+ "httpErrors": [],
+ "network": {
+  "responses": [
+   {
+    "phase": "default-load",
+    "url": "/",
+    "status": 200,
+    "mime": "text/html",
+    "type": "Document"
+   },
+   {
+    "phase": "default-load",
+    "url": "/app.css",
+    "status": 200,
+    "mime": "text/css",
+    "type": "Stylesheet"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-afri/CivAfriResourcePanel.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/ResourceFood.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/ResourceGold.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/ResourceStone.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/ResourceWood.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/Population.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-afri/CivAfriShieldDarkAgeNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/IdleVillagerNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/MenuObjectivesNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/MenuChatNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/IconsMenuTechtreeAztecs.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-afri/CivAfriMenuPanel.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/MenuSettingsNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/MenuDiplomacyNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/MenuMenuNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-afri/CivAfriMapPanel.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/MinimapFlareNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/MinimapPlayerStatsNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/MinimapFilterEconomyNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-afri/CivAfriCommandPanelCollapsed.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/DropDownMidValueNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/DropDownRightValueNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/DropDownLeftValueNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/RecordedGameCheckboxUncheckedNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/DropDownButtonClosedNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/RecordedGamePreviousChapterNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/MinimapFilterAllNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/RecordedGamePauseNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/RecordedGameNextChapterNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/RecordedGameSpeedupExtraspeedupForwardNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/RecordedGamePlayChapterNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/audio-sfx-events.js",
+    "status": 200,
+    "mime": "text/javascript",
+    "type": "Script"
+   },
+   {
+    "phase": "default-load",
+    "url": "/audio-volume.js",
+    "status": 200,
+    "mime": "text/javascript",
+    "type": "Script"
+   },
+   {
+    "phase": "default-load",
+    "url": "/audio-voice.js",
+    "status": 200,
+    "mime": "text/javascript",
+    "type": "Script"
+   },
+   {
+    "phase": "default-load",
+    "url": "/audio-game-music.js",
+    "status": 200,
+    "mime": "text/javascript",
+    "type": "Script"
+   },
+   {
+    "phase": "default-load",
+    "url": "/audio-music.js",
+    "status": 200,
+    "mime": "text/javascript",
+    "type": "Script"
+   },
+   {
+    "phase": "default-load",
+    "url": "/mainmenu/options/options-data.js",
+    "status": 200,
+    "mime": "text/javascript",
+    "type": "Script"
+   },
+   {
+    "phase": "default-load",
+    "url": "/colorpipe.js",
+    "status": 200,
+    "mime": "text/javascript",
+    "type": "Script"
+   },
+   {
+    "phase": "default-load",
+    "url": "/audio-sfx.js",
+    "status": 200,
+    "mime": "text/javascript",
+    "type": "Script"
+   },
+   {
+    "phase": "default-load",
+    "url": "/mainmenu/options/hotkeys-data.js",
+    "status": 200,
+    "mime": "text/javascript",
+    "type": "Script"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-fonts.js",
+    "status": 200,
+    "mime": "text/javascript",
+    "type": "Script"
+   },
+   {
+    "phase": "default-load",
+    "url": "/mainmenu/options/options.js",
+    "status": 200,
+    "mime": "text/javascript",
+    "type": "Script"
+   },
+   {
+    "phase": "default-load",
+    "url": "/app.js",
+    "status": 200,
+    "mime": "text/javascript",
+    "type": "Script"
+   },
+   {
+    "phase": "default-load",
+    "url": "/audio-ui-sounds.js",
+    "status": 200,
+    "mime": "text/javascript",
+    "type": "Script"
+   },
+   {
+    "phase": "default-load",
+    "url": "/colorcompose.js",
+    "status": 200,
+    "mime": "text/javascript",
+    "type": "Script"
+   },
+   {
+    "phase": "default-load",
+    "url": "/colorlight.js",
+    "status": 200,
+    "mime": "text/javascript",
+    "type": "Script"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/RecordedGameSpeedupForwardNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/RecordedGameDefaultSpeedNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/ExpandButtonNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/CollapseButtonNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-afri/CivAfriSingleSelectionPanel.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/audio-music-data.js",
+    "status": 200,
+    "mime": "text/javascript",
+    "type": "Script"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-afri/CivAfriRecordPanelTableFull.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/audio/voice-manifest.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/timeline.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/map.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/names.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/sprites.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/chat.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/meta.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/reference.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/sample-by-pict.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/assetpack/summary.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/audio/music/0x31d0f452.flac",
+    "status": 200,
+    "mime": "audio/flac",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/world-sprites.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/logs.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/terrain/terrain-map.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/BlackPanel_CL.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/BlackPanel_TL.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/BlackPanel_BR.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/BlackPanel_CC.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/BlackPanel_TR.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/BlackPanel_CR.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/masters-mini.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/hud-extra.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/reference-cameras.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/camera.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/BlackPanel_TC.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/BlackPanel_BC.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/BlackPanel_BL.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/hud-players.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/audio/voice/button_select.wav",
+    "status": 200,
+    "mime": "audio/wav",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/audio/voice/button_ui.wav",
+    "status": 200,
+    "mime": "audio/wav",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/audio/voice/button_tab.wav",
+    "status": 200,
+    "mime": "audio/wav",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/audio/voice/button_gfx.wav",
+    "status": 200,
+    "mime": "audio/wav",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/renderpack/decay-lite-tight/viewer/summary.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/assetpack/layers/palette.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/font-msdf-mini.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/font-msdf-mini.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/ui-fonts.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/api/frame?i=0",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-afri/civ/malay.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-afri/civ/inca.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-afri/civ/byzantines.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/terrain/textures/g_ds2.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/terrain/textures/g_fm2.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/RecordedGameCheckboxCheckedNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/terrain/textures/g_des.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/terrain/textures/g_fc1.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-afri/civ/portuguese.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/terrain/textures/g_fm1.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-afri/civ/wei.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-afri/civ/ethiopians.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-afri/civ/celts.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-afri/civ/teutons.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/uifonts/combined_0005.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/uifonts/combined_0003.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/uifonts/combined_0004.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/uifonts/combined_0001.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/uifonts/combined_0002.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/uifonts/combined_0000.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/terrain/textures/g_for.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/terrain/textures/g_fc2.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/terrain/textures/g_fc3.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assets/terrain/textures/g_ds3.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assets/terrain/masks/dirt.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assets/terrain/textures/g_des.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assets/terrain/textures/g_ds2.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assets/terrain/textures/g_gr5.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assets/terrain/masks/blend_mask_01.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-afri/age-1.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-afri/age-2.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-afri/age-3.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-afri/age-4.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-player/player_blue.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-player/player_red.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-player/player_green.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-player/player_yellow.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-player/player_cyan.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-player/player_grey.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-player/player_orange.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-player/player_purple.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui-player/player_lightyellow.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/sprites/derived/sprites/object_stone_mine_102/neutral.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/sprites/derived/sprites/object_tree_bush_b_1053/neutral.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/sprites/derived/sprites/object_gold_mine_66/neutral.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/sprites/derived/sprites/unit_villager_female_base_293_idle/color-0.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/sprites/derived/sprites/object_tree_dragon_1051/neutral.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/assetpack/sprite-11202.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/assetpack/sprite-8482.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/assetpack/sprite-1592.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/assetpack/sprite-1301.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/assetpack/sprite-213.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack-lite/viewer/sprite-1284.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/assetpack/sprite-8489.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/assetpack/sprite-8171.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack-lite/viewer/sprite-10447.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/assetpack/sprite-1197.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack-lite/viewer/sprite-1193.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/assetpack/sprite-435.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/assetpack/sprite-2197.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/assetpack/sprite-3241.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack-lite/viewer/sprite-1976.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/assetpack/sprite-3239.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/assetpack/sprite-3240.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack-lite/viewer/sprite-8497.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/assetpack/sprite-2421.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/assetpack/sprite-207.json",
+    "status": 200,
+    "mime": "application/json",
+    "type": "Fetch"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/11202/atlas-main.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/1592/atlas-main.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/8482/atlas-main.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack-lite/pages/1284/p001.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/213/atlas-main.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/8489/atlas-main.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/8171/atlas-main.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack-lite/pages/10447/p003.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack-lite/pages/10447/p004.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack-lite/pages/1193/p000.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/435/atlas-main.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack-lite/pages/1193/p002.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/3241/atlas-main.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/2197/atlas-main.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/3240/atlas-main.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack-lite/pages/1976/p006.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/3239/atlas-main.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack-lite/pages/1284/p002.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack-lite/pages/8497/p000.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack-lite/pages/1284/p003.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/207/atlas-main.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/2421/atlas-main.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack-lite/pages/1976/p001.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/213/atlas-mask.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/213/atlas-shadow.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/11202/atlas-shadow.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/8482/atlas-shadow.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/1592/atlas-shadow.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/8489/atlas-shadow.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/435/atlas-mask.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/8171/atlas-shadow.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/435/atlas-shadow.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/2197/atlas-mask.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/3241/atlas-shadow.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/2197/atlas-shadow.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/3239/atlas-shadow.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/3239/atlas-mask.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/3240/atlas-shadow.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/207/atlas-mask.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/2421/atlas-shadow.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/assetpack/sprites/207/atlas-shadow.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/data/end/dialog_defeat2_ornaments.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/end-assets/buttons/ButtonRedNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/end-assets/buttons/ButtonRedHover.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/RecordedGamePreviousChapterHover.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/RecordedGamePreviousChapterActive.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/MinimapFilterAllHover.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/ui/MinimapFilterAllActive.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/ButtonRedNormal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/ButtonRedHover.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/BackgroundDecorationTitle.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/ButtonRedClicked.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/ButtonRedDisabled.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/BetaSticker.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/StarIcon.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/CAIconGold.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/WinnerIcon.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/MVPIcon.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/DefaultBackground.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/extras/timeline/team_shield_01.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/extras/timeline/team_shield_02.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/Tab1Active.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/Tab1Normal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/Tab2Normal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/Tab3Normal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/Tab2Active.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/Tab3Active.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/Tab4Normal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/Tab4Active.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/Tab5Normal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/Tab6Normal.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/Tab6Active.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/Tab5Active.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/banners/poststatistics_player_banner_blue_middle.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/banners/poststatistics_player_banner_blue_left.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/banners/poststatistics_player_banner_blue_right.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/banners/poststatistics_player_banner_red_left.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/banners/poststatistics_player_banner_green_left.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/banners/poststatistics_player_banner_red_middle.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/banners/poststatistics_player_banner_red_right.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/banners/poststatistics_player_banner_green_middle.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/banners/poststatistics_player_banner_yellow_left.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/banners/poststatistics_player_banner_green_right.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/banners/poststatistics_player_banner_yellow_middle.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/banners/poststatistics_player_banner_yellow_right.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/banners/poststatistics_player_banner_cyan_left.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/banners/poststatistics_player_banner_cyan_middle.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/banners/poststatistics_player_banner_purple_middle.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/banners/poststatistics_player_banner_cyan_right.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/banners/poststatistics_player_banner_purple_right.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/banners/poststatistics_player_banner_purple_left.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/banners/poststatistics_player_banner_grey_left.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/banners/poststatistics_player_banner_grey_right.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/banners/poststatistics_player_banner_orange_left.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/banners/poststatistics_player_banner_grey_middle.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/banners/poststatistics_player_banner_orange_middle.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/civs/ethiopians.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/civs/byzantines.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/banners/poststatistics_player_banner_orange_right.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/civs/malay.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/civs/teutons.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/civs/celts.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/civs/incas.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/civs/wei.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   },
+   {
+    "phase": "default-load",
+    "url": "/stats-assets/materials/civs/portuguese.png",
+    "status": 200,
+    "mime": "image/png",
+    "type": "Image"
+   }
+  ],
+  "failures": []
+ },
+ "preflight": {
+  "memBeforeChrome": {
+   "vm": {
+    "page": 16384,
+    "freeMB": 65,
+    "reclaimMB": 10876,
+    "availableMB": 10940
+   },
+   "osFreeMB": 60,
+   "at": "2026-12-28T04:24:02.391Z"
+  },
+  "profileDirRel": "tmp/probe-78151-1798431842389",
+  "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "memAtWsOpen": {
+   "vm": {
+    "page": 16384,
+    "freeMB": 65,
+    "reclaimMB": 10592,
+    "availableMB": 10657
+   },
+   "osFreeMB": 61,
+   "at": "2026-12-28T04:24:02.973Z"
+  }
+ },
+ "hashes": {
+  "app.js": {
+   "sha256": "494cd0d57120b459af3a37ed10ee397c0f7a6f403044ff216eb4a2f5d191a8ef",
+   "bytes": 418276
+  },
+  "audio-music.js": {
+   "sha256": "7f28509e9866c3427ee658752ffba6deb4ccd62a8801061353c2fc3cf97309f8",
+   "bytes": 16073
+  },
+  "audio-game-music.js": {
+   "sha256": "82b0f20ed14edb54e9483550c8ae579a2d16c236d1aeff52aa53ad3b4ee0cdd3",
+   "bytes": 23454
+  },
+  "audio-volume.js": {
+   "sha256": "599f8baf82ddbd82e84a3259f41e5857266c84bfa2850c9be964dd450751371d",
+   "bytes": 10781
+  },
+  "audio-sfx.js": {
+   "sha256": "886d0f0249dec2fa764dcc9c8963c0a81581b5446875cd31e669dac3d3997117",
+   "bytes": 19929
+  },
+  "audio-sfx-events.js": {
+   "sha256": "50afed92c4b4591fdb345e6ba28614dbe2393ed2a7d33a0ddcde5eaaf32c7f31",
+   "bytes": 9893
+  },
+  "audio-voice.js": {
+   "sha256": "ba5b8f1cb4a4ff0e1ce10f0dbeb173b4e33ae77bb721c55527520e6f48727351",
+   "bytes": 21332
+  },
+  "audio-ui-sounds.js": {
+   "sha256": "b6b728dbcef883169b35dd26065c5313f7931debbe7f19b0756d9e9ffc7b722c",
+   "bytes": 16747
+  },
+  "audio-music-data.js": {
+   "sha256": "18ef0ae85dbf2071246ebf204aac29de99adf79bd61cca6b1dfd881bafc92044",
+   "bytes": 29822
+  },
+  "index.html": {
+   "sha256": "68584084ddc37b849bf687b752cf121672d6ed5a2c32d94fc95c3258e9dd245a",
+   "bytes": 21839
+  }
+ },
+ "liveOrigin": "http://127.0.0.1:54420",
+ "lockLog": [
+  "[lock] busy (2026-12-28T04:13:02.332Z) attempt=1 — retry in 30 s",
+  "[lock] busy (2026-12-28T04:13:32.335Z) attempt=2 — retry in 30 s",
+  "[lock] busy (2026-12-28T04:14:02.338Z) attempt=3 — retry in 30 s",
+  "[lock] busy (2026-12-28T04:14:32.340Z) attempt=4 — retry in 30 s",
+  "[lock] busy (2026-12-28T04:15:02.343Z) attempt=5 — retry in 30 s",
+  "[lock] busy (2026-12-28T04:15:32.345Z) attempt=6 — retry in 30 s",
+  "[lock] busy (2026-12-28T04:16:02.349Z) attempt=7 — retry in 30 s",
+  "[lock] busy (2026-12-28T04:16:32.350Z) attempt=8 — retry in 30 s",
+  "[lock] busy (2026-12-28T04:17:02.352Z) attempt=9 — retry in 30 s",
+  "[lock] busy (2026-12-28T04:17:32.355Z) attempt=10 — retry in 30 s",
+  "[lock] busy (2026-12-28T04:18:02.358Z) attempt=11 — retry in 30 s",
+  "[lock] busy (2026-12-28T04:18:32.359Z) attempt=12 — retry in 30 s",
+  "[lock] busy (2026-12-28T04:19:02.362Z) attempt=13 — retry in 30 s",
+  "[lock] busy (2026-12-28T04:19:32.364Z) attempt=14 — retry in 30 s",
+  "[lock] busy (2026-12-28T04:20:02.367Z) attempt=15 — retry in 30 s",
+  "[lock] busy (2026-12-28T04:20:32.369Z) attempt=16 — retry in 30 s",
+  "[lock] busy (2026-12-28T04:21:02.371Z) attempt=17 — retry in 30 s",
+  "[lock] busy (2026-12-28T04:21:32.374Z) attempt=18 — retry in 30 s",
+  "[lock] busy (2026-12-28T04:22:02.376Z) attempt=19 — retry in 30 s",
+  "[lock] busy (2026-12-28T04:22:32.378Z) attempt=20 — retry in 30 s",
+  "[lock] busy (2026-12-28T04:23:02.381Z) attempt=21 — retry in 30 s",
+  "[lock] busy (2026-12-28T04:23:32.383Z) attempt=22 — retry in 30 s",
+  "[lock] acquired /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r44/.chrome-lock attempt=23 at 2026-12-28T04:24:02.385Z"
+ ],
+ "chromeArgs": [
+  "--headless=new",
+  "--no-proxy-server",
+  "--disable-renderer-backgrounding",
+  "--disable-backgrounding-occluded-windows",
+  "--disable-background-timer-throttling",
+  "--no-first-run",
+  "--no-default-browser-check",
+  "--hide-scrollbars",
+  "--autoplay-policy=document-user-activation-required",
+  "--password-store=basic",
+  "--use-mock-keychain",
+  "--window-size=1920,1080",
+  "--force-device-scale-factor=1",
+  "--remote-debugging-port=0",
+  "--user-data-dir=<profile>",
+  "about:blank"
+ ],
+ "chromePid": 81529,
+ "chromeStderr": "logs/chrome-stderr-probe.log",
+ "instrument": {
+  "length": 4337,
+  "identifier": "1"
+ },
+ "bootMs": {
+  "default-load": 1937
+ },
+ "beforeGestureAtMs": 1945,
+ "preGesture": {
+  "music": {
+   "playing": false,
+   "phase": "ready-waiting-gesture",
+   "unlocked": false,
+   "ctxState": "running",
+   "bufferDurationS": 118.15385416666666,
+   "sampleRate": 48000,
+   "channels": 2,
+   "elapsedS": null,
+   "mediaStatus": 200,
+   "error": null
+  },
+  "inst": {
+   "taps": [],
+   "errors": [],
+   "gains": 0,
+   "started": 0,
+   "decodeCtx": 0
+  },
+  "vol": {
+   "options": {
+    "music": 100,
+    "sound": 100,
+    "voice": 100,
+    "narrator": 100
+   },
+   "rtpc": {
+    "global": 100,
+    "music": 100,
+    "sound": 100,
+    "voice": 100,
+    "narrator": 100
+   },
+   "gain": {
+    "music": {
+     "applied": true,
+     "graph": true,
+     "db": -2
+    },
+    "sound": {
+     "applied": true,
+     "graph": false,
+     "db": null,
+     "reason": "no-bus-graph-for-channel"
+    },
+    "voice": {
+     "applied": true,
+     "graph": false,
+     "db": null,
+     "reason": "no-bus-graph-for-channel"
+    },
+    "narrator": {
+     "applied": true,
+     "graph": false,
+     "db": null,
+     "reason": "no-bus-graph-for-channel"
+    }
+   }
+  }
+ },
+ "afterGesture": {
+  "music": {
+   "playing": true,
+   "phase": "playing",
+   "unlocked": true,
+   "gesture": "pointerdown",
+   "ctxState": "running",
+   "elapsedS": 0,
+   "starts": 1,
+   "sampleRate": 48000,
+   "channels": 2,
+   "bufferDurationS": 118.15385416666666,
+   "mix": {
+    "totalDb": -2,
+    "amp": 0.794328235
+   }
+  },
+  "ts": {
+   "at": 3326.5,
+   "ctx": [
+    {
+     "state": "running",
+     "currentTime": 0.005333333333333333,
+     "sampleRate": 48000,
+     "baseLatency": 0.005333333333333333
+    },
+    {
+     "state": "running",
+     "currentTime": 0.005333333333333333,
+     "sampleRate": 48000,
+     "baseLatency": 0.005333333333333333
+    }
+   ]
+  },
+  "voice": {
+   "log": [
+    {
+     "status": "playing",
+     "ref": "?button_ui",
+     "key": "button_ui",
+     "eventId": "0x60896e13",
+     "name": "Play_Button_UI",
+     "via": "sound_list",
+     "channel": 8,
+     "durationS": 0.2394375,
+     "contextState": "running"
+    }
+   ],
+   "ctx": {
+    "state": "running",
+    "currentTime": 0.005333333333333333
+   }
+  }
+ },
+ "musicAfter2500ms": {
+  "music": {
+   "playing": true,
+   "ctxState": "running",
+   "elapsedS": 0,
+   "startedAtCtxTime": 0.005333333333333333,
+   "mix": {
+    "totalDb": -2,
+    "amp": 0.794328235,
+    "stateDb": -2,
+    "musicDb": 0,
+    "masterDb": 0
+   }
+  },
+  "tap0": {
+   "id": 0,
+   "chunks": 0,
+   "rms": 0,
+   "peak": 0,
+   "npm": [],
+   "startAt": null,
+   "endAt": null
+  },
+  "ts": {
+   "at": 4829.100000023842,
+   "ctx": [
+    {
+     "state": "running",
+     "currentTime": 0.005333333333333333,
+     "sampleRate": 48000,
+     "baseLatency": 0.005333333333333333
+    },
+    {
+     "state": "running",
+     "currentTime": 0.005333333333333333,
+     "sampleRate": 48000,
+     "baseLatency": 0.005333333333333333
+    }
+   ]
+  },
+  "inst": {
+   "taps": [
+    {
+     "id": 0,
+     "from": "GainNode",
+     "chunks": 0,
+     "total": 0
+    },
+    {
+     "id": 1,
+     "from": "GainNode",
+     "chunks": 0,
+     "total": 0
+    }
+   ],
+   "errors": [],
+   "gains": 8,
+   "started": 2,
+   "decodeCtx": 0
+  }
+ },
+ "clickStatview": {
+  "voiceLog": [
+   {
+    "status": "playing",
+    "key": "button_ui",
+    "ref": "?button_ui",
+    "eventId": "0x60896e13",
+    "name": "Play_Button_UI",
+    "durationS": 0.2394375,
+    "ctxState": "running",
+    "via": "sound_list"
+   }
+  ],
+  "ctx": {
+   "state": "running",
+   "currentTime": 0.005333333333333333
+  }
+ },
+ "afterPlayClick": {
+  "voiceLog": [
+   {
+    "status": "playing",
+    "key": "button_ui",
+    "ref": "?button_ui"
+   }
+  ],
+  "state": {
+   "playing": false,
+   "frame": 0,
+   "speed": 1
+  }
+ },
+ "volumeLadder": [
+  {
+   "label": "music=100% (internal 1.0)",
+   "rtpc": {
+    "global": 100,
+    "music": 100,
+    "sound": 100,
+    "voice": 100,
+    "narrator": 100
+   },
+   "mix": {
+    "totalDb": -2,
+    "amp": 0.794328235,
+    "musicDb": 0,
+    "masterDb": 0
+   },
+   "graphGains": {
+    "input": 0.7943282127380371,
+    "buses": [
+     {
+      "id": "1053990387",
+      "name": "music-switch",
+      "gain": 1
+     },
+     {
+      "id": "2222654536",
+      "name": "music-parent",
+      "gain": 1
+     },
+     {
+      "id": "3991942870",
+      "name": "music",
+      "gain": 1
+     },
+     {
+      "id": "3803692087",
+      "name": "master",
+      "gain": 1
+     }
+    ],
+    "sumDb": -2.0000002404171053,
+    "mixTotalDb": -2
+   },
+   "tap": {
+    "id": 0,
+    "n": 0,
+    "rms": 0,
+    "peak": 0,
+    "from": "GainNode",
+    "total": 0
+   },
+   "rmsDb": null
+  },
+  {
+   "label": "music=0.7",
+   "rtpc": {
+    "global": 100,
+    "music": 70,
+    "sound": 100,
+    "voice": 100,
+    "narrator": 100
+   },
+   "mix": {
+    "totalDb": -6.509661,
+    "amp": 0.472625275,
+    "musicDb": -4.509661137889643,
+    "masterDb": 0
+   },
+   "graphGains": {
+    "input": 0.7943282127380371,
+    "buses": [
+     {
+      "id": "1053990387",
+      "name": "music-switch",
+      "gain": 1
+     },
+     {
+      "id": "2222654536",
+      "name": "music-parent",
+      "gain": 1
+     },
+     {
+      "id": "3991942870",
+      "name": "music",
+      "gain": 0.5949999690055847
+     },
+     {
+      "id": "3803692087",
+      "name": "master",
+      "gain": 1
+     }
+    ],
+    "sumDb": -6.509661378306749,
+    "mixTotalDb": -6.509661137889643
+   },
+   "tap": {
+    "id": 0,
+    "n": 0,
+    "rms": 0,
+    "peak": 0,
+    "from": "GainNode",
+    "total": 0
+   },
+   "rmsDb": null
+  },
+  {
+   "label": "music=0.45",
+   "rtpc": {
+    "global": 100,
+    "music": 45,
+    "sound": 100,
+    "voice": 100,
+    "narrator": 100
+   },
+   "mix": {
+    "totalDb": -11.728991,
+    "amp": 0.259149552,
+    "musicDb": -9.728990735626413,
+    "masterDb": 0
+   },
+   "graphGains": {
+    "input": 0.7943282127380371,
+    "buses": [
+     {
+      "id": "1053990387",
+      "name": "music-switch",
+      "gain": 1
+     },
+     {
+      "id": "2222654536",
+      "name": "music-parent",
+      "gain": 1
+     },
+     {
+      "id": "3991942870",
+      "name": "music",
+      "gain": 0.32624995708465576
+     },
+     {
+      "id": "3803692087",
+      "name": "master",
+      "gain": 1
+     }
+    ],
+    "sumDb": -11.72899097604352,
+    "mixTotalDb": -11.728990735626413
+   },
+   "tap": {
+    "id": 0,
+    "n": 0,
+    "rms": 0,
+    "peak": 0,
+    "from": "GainNode",
+    "total": 0
+   },
+   "rmsDb": null
+  },
+  {
+   "label": "music=0.3",
+   "rtpc": {
+    "global": 100,
+    "music": 30,
+    "sound": 100,
+    "voice": 100,
+    "narrator": 100
+   },
+   "mix": {
+    "totalDb": -16.199308,
+    "amp": 0.154894,
+    "musicDb": -14.199308091346179,
+    "masterDb": 0
+   },
+   "graphGains": {
+    "input": 0.7943282127380371,
+    "buses": [
+     {
+      "id": "1053990387",
+      "name": "music-switch",
+      "gain": 1
+     },
+     {
+      "id": "2222654536",
+      "name": "music-parent",
+      "gain": 1
+     },
+     {
+      "id": "3991942870",
+      "name": "music",
+      "gain": 0.19499999284744263
+     },
+     {
+      "id": "3803692087",
+      "name": "master",
+      "gain": 1
+     }
+    ],
+    "sumDb": -16.199308331763284,
+    "mixTotalDb": -16.19930809134618
+   },
+   "tap": {
+    "id": 0,
+    "n": 0,
+    "rms": 0,
+    "peak": 0,
+    "from": "GainNode",
+    "total": 0
+   },
+   "rmsDb": null
+  },
+  {
+   "label": "music=0.1",
+   "rtpc": {
+    "global": 100,
+    "music": 10,
+    "sound": 100,
+    "voice": 100,
+    "narrator": 100
+   },
+   "mix": {
+    "totalDb": -27.192745,
+    "amp": 0.043688059,
+    "musicDb": -25.19274508054567,
+    "masterDb": 0
+   },
+   "graphGains": {
+    "input": 0.7943282127380371,
+    "buses": [
+     {
+      "id": "1053990387",
+      "name": "music-switch",
+      "gain": 1
+     },
+     {
+      "id": "2222654536",
+      "name": "music-parent",
+      "gain": 1
+     },
+     {
+      "id": "3991942870",
+      "name": "music",
+      "gain": 0.05500000715255737
+     },
+     {
+      "id": "3803692087",
+      "name": "master",
+      "gain": 1
+     }
+    ],
+    "sumDb": -27.19274532096278,
+    "mixTotalDb": -27.19274508054567
+   },
+   "tap": {
+    "id": 0,
+    "n": 0,
+    "rms": 0,
+    "peak": 0,
+    "from": "GainNode",
+    "total": 0
+   },
+   "rmsDb": null
+  },
+  {
+   "label": "global=0.5",
+   "rtpc": {
+    "global": 50,
+    "music": 10,
+    "sound": 100,
+    "voice": 100,
+    "narrator": 100
+   },
+   "mix": {
+    "totalDb": -33.213345,
+    "amp": 0.021844029,
+    "musicDb": -25.19274508054567,
+    "masterDb": -6.020599913279624
+   },
+   "graphGains": {
+    "input": 0.7943282127380371,
+    "buses": [
+     {
+      "id": "1053990387",
+      "name": "music-switch",
+      "gain": 1
+     },
+     {
+      "id": "2222654536",
+      "name": "music-parent",
+      "gain": 1
+     },
+     {
+      "id": "3991942870",
+      "name": "music",
+      "gain": 0.05500000715255737
+     },
+     {
+      "id": "3803692087",
+      "name": "master",
+      "gain": 0.5
+     }
+    ],
+    "sumDb": -33.2133452342424,
+    "mixTotalDb": -33.213344993825295
+   },
+   "tap": {
+    "id": 0,
+    "n": 0,
+    "rms": 0,
+    "peak": 0,
+    "from": "GainNode",
+    "total": 0
+   },
+   "rmsDb": null
+  },
+  {
+   "label": "global=0.25",
+   "rtpc": {
+    "global": 25,
+    "music": 10,
+    "sound": 100,
+    "voice": 100,
+    "narrator": 100
+   },
+   "mix": {
+    "totalDb": -39.233945,
+    "amp": 0.010922015,
+    "musicDb": -25.19274508054567,
+    "masterDb": -12.041199826559248
+   },
+   "graphGains": {
+    "input": 0.7943282127380371,
+    "buses": [
+     {
+      "id": "1053990387",
+      "name": "music-switch",
+      "gain": 1
+     },
+     {
+      "id": "2222654536",
+      "name": "music-parent",
+      "gain": 1
+     },
+     {
+      "id": "3991942870",
+      "name": "music",
+      "gain": 0.05500000715255737
+     },
+     {
+      "id": "3803692087",
+      "name": "master",
+      "gain": 0.25
+     }
+    ],
+    "sumDb": -39.23394514752202,
+    "mixTotalDb": -39.23394490710492
+   },
+   "tap": {
+    "id": 0,
+    "n": 0,
+    "rms": 0,
+    "peak": 0,
+    "from": "GainNode",
+    "total": 0
+   },
+   "rmsDb": null
+  },
+  {
+   "label": "restored music=100 global=100",
+   "rtpc": {
+    "global": 100,
+    "music": 100,
+    "sound": 100,
+    "voice": 100,
+    "narrator": 100
+   },
+   "mix": {
+    "totalDb": -2,
+    "amp": 0.794328235,
+    "musicDb": 0,
+    "masterDb": 0
+   },
+   "graphGains": {
+    "input": 0.7943282127380371,
+    "buses": [
+     {
+      "id": "1053990387",
+      "name": "music-switch",
+      "gain": 1
+     },
+     {
+      "id": "2222654536",
+      "name": "music-parent",
+      "gain": 1
+     },
+     {
+      "id": "3991942870",
+      "name": "music",
+      "gain": 1
+     },
+     {
+      "id": "3803692087",
+      "name": "master",
+      "gain": 1
+     }
+    ],
+    "sumDb": -2.0000002404171053,
+    "mixTotalDb": -2
+   },
+   "tap": {
+    "id": 0,
+    "n": 0,
+    "rms": 0,
+    "peak": 0,
+    "from": "GainNode",
+    "total": 0
+   },
+   "rmsDb": null
+  }
+ ],
+ "timeApi": [
+  "getDisplayPosition",
+  "seekFrame",
+  "play",
+  "pause",
+  "setSpeed"
+ ],
+ "eventRun": {
+  "state": {
+   "frame": 0,
+   "playing": false,
+   "speed": 1
+  },
+  "eventLog": [],
+  "dispatchLog": [
+   {
+    "status": "playing",
+    "ref": "?button_ui",
+    "key": "button_ui",
+    "eventId": "0x60896e13",
+    "name": "Play_Button_UI",
+    "via": "sound_list",
+    "channel": 8,
+    "durationS": 0.2394375,
+    "contextState": "running"
+   }
+  ],
+  "voiceLog": [
+   {
+    "status": "playing",
+    "key": "button_ui",
+    "ref": "?button_ui",
+    "eventId": "0x60896e13",
+    "name": "Play_Button_UI",
+    "durationS": 0.2394375,
+    "via": "sound_list",
+    "ctx": "running"
+   }
+  ]
+ },
+ "elapsedMs": 735058,
+ "ok": false
+}

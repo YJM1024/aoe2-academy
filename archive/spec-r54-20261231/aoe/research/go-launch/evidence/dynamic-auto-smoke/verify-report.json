@@ -1,0 +1,1005 @@
+{
+  "tool": "gocade",
+  "command": "verify",
+  "verified_utc": "2026-12-17T13:28:58.2324662Z",
+  "session_dir": "E:\\dsh_home\\workspaces\\aoe\\.tmp\\go-launch\\dynamic-auto-smoke",
+  "manifest_sha256": "26105976df058092d36dcfbafb1a8be5d699eabb9cb7ecd083fc6a1bea561311",
+  "ok": false,
+  "counts": {
+    "fail": 2,
+    "na": 5,
+    "pass": 57,
+    "warn": 0
+  },
+  "checks": [
+    {
+      "id": "manifest_parse",
+      "group": "manifest",
+      "status": "pass",
+      "detail": "manifest.json parsed (31212 bytes, sha256=26105976df058092d36dcfbafb1a8be5d699eabb9cb7ecd083fc6a1bea561311, format=gocade-capture-1, run_id=dynamic-auto-smoke)"
+    },
+    {
+      "id": "manifest_version",
+      "group": "manifest",
+      "status": "pass",
+      "detail": "manifest_version=1 format=\"gocade-capture-1\""
+    },
+    {
+      "id": "manifest_sha256_file",
+      "group": "manifest",
+      "status": "pass",
+      "detail": "manifest.sha256 matches manifest.json content (26105976df058092d36dcfbafb1a8be5d699eabb9cb7ecd083fc6a1bea561311)"
+    },
+    {
+      "id": "index_seal",
+      "group": "index",
+      "status": "pass",
+      "detail": "messages.jsonl size=142634 sha256=696057bc465e914a4a356e862ccee4433ddcfbf98a77b2ac7b578fab41223456 lines=289 matches manifest"
+    },
+    {
+      "id": "index_message_count",
+      "group": "index",
+      "status": "pass",
+      "detail": "index lines=289 equals totals.messages"
+    },
+    {
+      "id": "index_sequence_and_headers",
+      "group": "index",
+      "status": "pass",
+      "detail": "seq is contiguous 1..289; every grpc_frame_header_hex is 00 + big-endian uint32(payload_len) and frame_len=5+payload_len"
+    },
+    {
+      "id": "chunks_set",
+      "group": "chunks",
+      "status": "pass",
+      "detail": "2 chunk files on disk match manifest entries exactly"
+    },
+    {
+      "id": "chunk:chunks/c2s-0001.bin",
+      "group": "chunks",
+      "status": "pass",
+      "detail": "file=chunks/c2s-0001.bin messages=5 payload_bytes=117 frame_bytes=142 sha256=0e9778a398bceb8b5e89fd4b311af3da8c562ca4243093bcc2ea64df40560939 matches manifest; all headers, offsets and payload hashes verified"
+    },
+    {
+      "id": "chunk:chunks/s2c-0001.bin",
+      "group": "chunks",
+      "status": "pass",
+      "detail": "file=chunks/s2c-0001.bin messages=284 payload_bytes=10948430 frame_bytes=10949850 sha256=47e8c7019d359724a0f33f8626cc9d70effc2b5019469b79c66815deac22fda0 matches manifest; all headers, offsets and payload hashes verified"
+    },
+    {
+      "id": "payload_decode_all",
+      "group": "decode",
+      "status": "pass",
+      "detail": "all 289 payloads decoded with the reconstructed schema; decoded counts: {request:AccessFlag=1, request:Frames=1, request:Info=1, request:LoadGame=1, request:Oracle=1, response:AccessFlag=1, response:Info=1, response:LoadGame=1, stream:Frames=272, stream:Oracle=9}"
+    },
+    {
+      "id": "rpc_whitelist",
+      "group": "decode",
+      "status": "pass",
+      "detail": "only the expected RPCs appear: Info, Oracle, AccessFlag, LoadGame, Frames and optional SetGameSpeed (no StartScenario)"
+    },
+    {
+      "id": "chunks_sha256sums",
+      "group": "chunks",
+      "status": "pass",
+      "detail": "chunks/SHA256SUMS lists 2 chunk hashes and matches the manifest"
+    },
+    {
+      "id": "totals_match",
+      "group": "index",
+      "status": "pass",
+      "detail": "recomputed totals match manifest: messages=289 payload_bytes=10948547 frame_bytes=10949992; by_direction={c2s{messages:5,payload_bytes:117,frame_bytes:142}, s2c{messages:284,payload_bytes:10948430,frame_bytes:10949850}}"
+    },
+    {
+      "id": "info_response_vs_manifest",
+      "group": "control",
+      "status": "pass",
+      "detail": "InfoResponse raw payload (seq=2, 1859 bytes, sha256=dbb8b7ea6a55d4a182203817917658d5bb235f8706f4275c11f7e01d99b53909) decodes to exactly the manifest.engine values"
+    },
+    {
+      "id": "baseline_info_values",
+      "group": "baseline",
+      "status": "pass",
+      "detail": "InfoResponse matches task-3 baseline: gameversion=188329 apiversion=22 enabledmoddirectories=8 disabledmoddirectories=8 languagecode=zh selectedgame=2(EMPIRES2)"
+    },
+    {
+      "id": "oracle_inforequest",
+      "group": "control",
+      "status": "pass",
+      "detail": "Oracle C2S payload (seq=3) is exactly OraclePrayer{inforequest:{}} = 1a00"
+    },
+    {
+      "id": "accessflag_request_readonly",
+      "group": "control",
+      "status": "pass",
+      "detail": "AccessFlag request (seq=4) is the empty message (flag=DISABLE_CAPTUREAGE_WARNINGS=0 omitted, set=false, value=false) = 0 bytes; response (seq=8) success=true value=false"
+    },
+    {
+      "id": "loadgame_success",
+      "group": "control",
+      "status": "pass",
+      "detail": "LoadGame response (seq=10, 0 bytes) code=SUCCESS(0)"
+    },
+    {
+      "id": "loadgame_request",
+      "group": "control",
+      "status": "pass",
+      "detail": "LoadGame request (seq=9, 83 bytes) is exactly loadreplay{filepath=\"E:\\\\dsh_home\\\\workspaces\\\\aoe\\\\replay\\\\527798394\\\\AgeIIDE_Replay_527798394.aoe2record\", cloud=false}, confirm=false, timeoutseconds unset"
+    },
+    {
+      "id": "frames_request",
+      "group": "control",
+      "status": "pass",
+      "detail": "Frames request (seq=11, 32 bytes) is byte-identical to the documented apiversion=22 CA defaults: 5 resolution entries (50/100/1000/0/500), disablecommands=false, disableparticles=true, disableparticleculling=false, processattacknotificationsforallplayers=true, resolvestickyunitlists=false, whitelist empty"
+    },
+    {
+      "id": "c2s_request_counts",
+      "group": "control",
+      "status": "pass",
+      "detail": "exactly one client request per expected RPC: map[AccessFlag:1 Frames:1 Info:1 LoadGame:1 Oracle:1]"
+    },
+    {
+      "id": "call_sequence",
+      "group": "sequence",
+      "status": "pass",
+      "detail": "RPC call order is Info -\u003e Oracle -\u003e AccessFlag -\u003e LoadGame -\u003e Frames (Info -\u003e Oracle -\u003e AccessFlag -\u003e LoadGame -\u003e Frames) and every request/response sequence resolves to the captured raw record with matching bytes and SHA-256"
+    },
+    {
+      "id": "call_outcomes",
+      "group": "sequence",
+      "status": "pass",
+      "detail": "call outcomes are as expected: control unary calls OK; streaming Oracle/Frames ended by active cancel (or server EOF)"
+    },
+    {
+      "id": "speed_control",
+      "group": "speed",
+      "status": "na",
+      "detail": "--speed none: no SetGameSpeed call was made; acceleration measurement is still reported below"
+    },
+    {
+      "id": "acceleration_measurement",
+      "group": "speed",
+      "status": "pass",
+      "detail": "acceleration recomputed from raw data: world_span=14846 ms / wall_span=8045 ms =\u003e average ratio 1.845x; after speed applied at : world_span=0 ms / wall_span=0 ms =\u003e 0.000x; load-\u003elast Frames message=27244 ms (CA task-3 reference 1694294 ms) =\u003e 62.19x vs CA; load-\u003eend decision=27261 ms; 272 frames at 33.8 frames/wall-second; frame-time delta histogram={0-50=40, 101-500=25, 51-100=206}"
+    },
+    {
+      "id": "acceleration_observed",
+      "group": "speed",
+      "status": "na",
+      "detail": "--speed none: playback ran at the engine's current speed (average ratio 1.845x, speedup vs CA 62.19x)"
+    },
+    {
+      "id": "timestep_skip_analysis",
+      "group": "speed",
+      "status": "pass",
+      "detail": "strict tick lattice verified: frames=272 + listed skippedtimesteps=696 = 968 tick marks / 967 tick gaps; base tick=13 ms (mode); alternate tick=0 ms occurs only in 0 contiguous drift-episode run(s) of 0..0 gaps (allowed 16..128); every other tick gap is exactly the base tick (no gap inside the old loose 13..19 range is accepted unless it is the alternate tick); warmup frames=25 with unlisted multiple gaps up to 104 ms, allowed only before the first listed frame (index 27); timestepsskipped sum=0; listed skippedtimesteps all strictly between previous and current Frame.time (invalid=0); non-tick gaps=0 (inside listed frames=0, unlisted after warmup=0); tick gap histogram={104ms=25, 13ms=942}. A reallocated list such as 17/17/18 or a last frame nudged +6 ms (13/13/19) produces a gap that is neither base nor alternate and fails here."
+    },
+    {
+      "id": "oracle_decoded",
+      "group": "oracle",
+      "status": "pass",
+      "detail": "9 OracleMessage payloads decoded; content counts={currentreplay=1, currentscreenstate=1, currentwindowstate=1, gamepaused=2, gamestate=1, gametype=1, inforesponse=1, selectedgame=1}; gamestate history and gamepaused history match the manifest"
+    },
+    {
+      "id": "oracle_stream_totals",
+      "group": "oracle",
+      "status": "pass",
+      "detail": "streams.oracle matches decoded messages: messages=9 payload_bytes=153 frame_bytes=198 first_seq=5 last_seq=17"
+    },
+    {
+      "id": "frames_decoded",
+      "group": "frames",
+      "status": "pass",
+      "detail": "all 272 Frames messages decoded: frames=272, time 104..14950 ms (max 14950), payload_bytes=10946416, frame_bytes=10947776, events=0, commands=52, patch_bytes=10916091; first/last/max/last-hash all match the manifest"
+    },
+    {
+      "id": "frames_stream_totals",
+      "group": "frames",
+      "status": "pass",
+      "detail": "streams.frames matches decoded Frames: messages=272 payload_bytes=10946416 frame_bytes=10947776 seq 18..289 frame_time 104..14950 ms"
+    },
+    {
+      "id": "frames_progress_monotonic",
+      "group": "frames",
+      "status": "pass",
+      "detail": "Frame.time is non-decreasing across all 272 frames (272 messages); first=104 ms last=14950 ms max=14950 ms"
+    },
+    {
+      "id": "frames_progress_gaps",
+      "group": "frames",
+      "status": "pass",
+      "detail": "tick gaps are exactly base=13 ms or alternate=0 ms in bounded drift episodes (0 runs, 0..0 gaps); largest frame-time delta=104 ms (at seq 19); timestepsskipped=0 skippedtimesteps=696; frame delta histogram={0-50=40, 101-500=25, 51-100=206}"
+    },
+    {
+      "id": "end_rule",
+      "group": "end",
+      "status": "pass",
+      "detail": "end rule=\"smoke_duration\"; decided at 2026-12-17T13:28:50.5256648Z (elapsed 64600.1 ms); summary: smoke test duration 8.0s elapsed after first Frames message"
+    },
+    {
+      "id": "end_rule_evidence",
+      "group": "end",
+      "status": "pass",
+      "detail": "smoke stop after 8.00s from first Frames message (first=2026-12-17T13:28:42.463597Z decided=2026-12-17T13:28:50.5256648Z); 272 Frames messages captured"
+    },
+    {
+      "id": "frames_cancel_semantics",
+      "group": "end",
+      "status": "pass",
+      "detail": "active stop: framesCancel() at 2026-12-17T13:28:50.5256648Z -\u003e RecvMsg returned grpc code Canceled at 2026-12-17T13:28:50.5256648Z after 0.0 ms (not EOF, not treated as replay failure)"
+    },
+    {
+      "id": "oracle_cancel_semantics",
+      "group": "end",
+      "status": "pass",
+      "detail": "oracleCancel() at 2026-12-17T13:28:50.5256648Z -\u003e Oracle RecvMsg returned at 2026-12-17T13:28:50.5256648Z with code Canceled (eof=false)"
+    },
+    {
+      "id": "teardown_order",
+      "group": "end",
+      "status": "pass",
+      "detail": "teardown order verified: end decision -\u003e framesCancel() -\u003e Frames Canceled -\u003e oracleCancel() -\u003e Oracle returned -\u003e conn.Close() -\u003e recorder finalize -\u003e manifest write"
+    },
+    {
+      "id": "last_frame_no_loss",
+      "group": "end",
+      "status": "pass",
+      "detail": "last Frames message is seq=289 (payload=1741 bytes, sha256=ac9bbe625c51195355acf9be12dae719d3b5c42c88481bf7c837f14a25ad669d, last Frame.time=14950 ms); every Frames message delivered by RecvMsg is present in the chunk/index (messages=272, after_decision=0, after_cancel=0); no Frames message lies after RecvMsg returned; last message precedes the cancel call"
+    },
+    {
+      "id": "baseline_worldtime_reached",
+      "group": "baseline",
+      "status": "na",
+      "detail": "partial/diagnostic or externally stopped capture (rule=\"smoke_duration\", no Oracle DONE): our max Frame.time=14950 ms has not reached task-3 CA's final worldTime=2775760 ms; not counted as a complete replay"
+    },
+    {
+      "id": "baseline_tls_endpoint",
+      "group": "baseline",
+      "status": "pass",
+      "detail": "mTLS endpoint matches task-3: target=127.0.0.1:4341 peer=127.0.0.1:4341 TLS=TLS 1.3 ALPN=h2 SNI=ca-game-api; server leaf DER sha256=896e6aae0457b971b2a84f4421a1b2f3ee3afe0cb08d519244db48b2655caf14; client cert DER sha256=5fc9547d7f0bdec8562c87ca7e9b0393b7a1bd2c51695945d1aecf0c7df7fe4c; root PEM sha256=00a2c777b4ec9a5fa7689570cf22e083975d31dd5c6a2cdc585e159052ba0fd8; verified_chains=1; cipher=TLS_AES_128_GCM_SHA256"
+    },
+    {
+      "id": "baseline_replay",
+      "group": "baseline",
+      "status": "pass",
+      "detail": "replay path=\"E:\\\\dsh_home\\\\workspaces\\\\aoe\\\\replay\\\\527798394\\\\AgeIIDE_Replay_527798394.aoe2record\" size=6427193 sha256=255b1f9d3969fd60b4096dcb774b0364d3116d75f41699fa982adf27b5f1b7dd matches the task replay and on-disk file; loaded=true via loadreplay{filepath,cloud=false}"
+    },
+    {
+      "id": "runtime_settings_summary",
+      "group": "baseline",
+      "status": "pass",
+      "detail": "runtime-settings decrypted in memory: file sha256=2c830a95374e2b66e1b8c2c2b322ea677d8a50cbc1e9bd2fcd3756f32b207377 aes_key_bytes=32 rsa_bits=1024 top_level_keys=28 grpcSsl_keys=[clientCertificate clientKey rootCertificate sslTargetNameOverride] target_name_override=\"ca-game-api\" root PEM sha256=00a2c777b4ec9a5fa7689570cf22e083975d31dd5c6a2cdc585e159052ba0fd8; no key material stored"
+    },
+    {
+      "id": "preflight_single_session",
+      "group": "engine",
+      "status": "pass",
+      "detail": "preflight confirmed no Capture Age process and at most one game session (game pids seen=[], listeners 4341=[], target reachable before=false)"
+    },
+    {
+      "id": "engine_lifecycle",
+      "group": "engine",
+      "status": "pass",
+      "detail": "engine lifecycle recorded: requested=auto resolved=launch original_pids=[] stop_method=\"\" stopped_utc=\"\" launch_command=\"ShellExecuteExW(open) steam://rungameid/813780\" launched_utc=\"2026-12-17T13:27:46.0021535Z\" new_pids=[360740] target_reachable_utc=\"2026-12-17T13:28:20.9766926Z\" wait_ms=34975"
+    },
+    {
+      "id": "session_time_consistency",
+      "group": "session",
+      "status": "pass",
+      "detail": "session started=2026-12-17T13:27:45.9255776Z ended=2026-12-17T13:28:50.5262676Z duration=64600.7 ms; first/last record timestamps and manifest times are consistent"
+    },
+    {
+      "id": "records_within_session",
+      "group": "session",
+      "status": "pass",
+      "detail": "all record timestamps lie within [started, ended]"
+    },
+    {
+      "id": "security_no_secrets",
+      "group": "security",
+      "status": "pass",
+      "detail": "scanned 5 text artifacts (manifest.json, manifest.sha256, messages.jsonl, session.log, chunks\\SHA256SUMS) for PEM private-key blocks and value-bearing credential JSON fields (clientKey/aesKey/clientCertificate, compact or spaced): none present; manifest only records paths, hashes and certificate fingerprints"
+    },
+    {
+      "id": "capture_result",
+      "group": "result",
+      "status": "pass",
+      "detail": "manifest.result records clean success (outcome_schema=2): status=success exit_code=0 normal_stop=true end_rule=\"smoke_duration\"; no failure stage/kind/error"
+    },
+    {
+      "id": "capture_config_consistency",
+      "group": "manifest",
+      "status": "pass",
+      "detail": "capture_config consistent with recorded fields: speed=\"none\" == speed.requested=\"none\" (value=-1 name=NONE, attempts=0, skip_load=false); smoke_seconds=8 quiet_timeout_ms=180000 drain_after_done_ms=15000 agree with end_detection; skip_load/Frames presence and rule \"smoke_duration\" requirements agree; completeness is derived from the end rule and observed DONE/EOF, not from these self-reported fields"
+    },
+    {
+      "id": "record_routing",
+      "group": "sequence",
+      "status": "pass",
+      "detail": "all 289 records match the allowed (dir, stream, RPC, full path, kind) routing table; no StartScenario record exists anywhere"
+    },
+    {
+      "id": "record_call_attribution",
+      "group": "sequence",
+      "status": "pass",
+      "detail": "all 289 records are attributed to a CallRecord: request/response seqs match, every unary response is referenced by exactly one call, no extra/orphan request or response exists (incl. SetGameSpeed)"
+    },
+    {
+      "id": "strict_timeline_continuity",
+      "group": "end",
+      "status": "pass",
+      "detail": "tick lattice passed [diagnostic/controlled partial: final alternate-tick run may be truncated (non-final runs and all other lattice rules unchanged)]: 272 frames, 696 listed skipped timesteps, 968 tick marks, 967 gaps; base=13 ms; alternate tick=0 ms in 0 drift run(s) (0..0 contiguous gaps, allowed 16..128; short final run allowed only for diagnostic tails); warmup frames=25 (max gap=104 ms, before first listed frame index 27); time decreases=0; invalid listed steps=0; non-tick gaps=0"
+    },
+    {
+      "id": "last_frame_to_done_gap",
+      "group": "end",
+      "status": "na",
+      "detail": "diagnostic/controlled partial capture (rule=\"smoke_duration\", no Oracle DONE): DONE-relative gap check not applicable"
+    },
+    {
+      "id": "cancel_inflight_accounting",
+      "group": "end",
+      "status": "pass",
+      "detail": "diagnostic immediate-cancel: in-flight Frames recorded after end decision=0 and after cancel call=0; these are messages already returned by RecvMsg and are recorded (not lost), not hidden. The '0 after decision/cancel' guarantee applies only to full DONE-drain captures, where it is checked strictly."
+    },
+    {
+      "id": "oracle_expected_events",
+      "group": "oracle",
+      "status": "fail",
+      "detail": "Oracle event semantics invalid: no currentscreenstate observed before PLAYING (first at 2026-12-17T13:28:42.1753888Z, PLAYING at 2026-12-17T13:28:35.5062299Z)"
+    },
+    {
+      "id": "teardown_complete",
+      "group": "end",
+      "status": "pass",
+      "detail": "all teardown timestamps present and ordered: end decision -\u003e framesCancel -\u003e Frames returned -\u003e oracleCancel -\u003e Oracle returned -\u003e conn.Close -\u003e recorder finalize -\u003e manifest write"
+    },
+    {
+      "id": "record_timestamps_valid",
+      "group": "session",
+      "status": "pass",
+      "detail": "all 289 records have valid RFC3339 ts_utc, consistent ts_unix_nano/t_ms, and lie within [session start-50ms, session end+50ms]"
+    },
+    {
+      "id": "stream_totals_strict",
+      "group": "frames",
+      "status": "pass",
+      "detail": "streams.frames and streams.oracle first/last message UTC/TMS/seq, payload/frame bytes, message counts and returned UTC all match the decoded records"
+    },
+    {
+      "id": "frames_last_message_fields",
+      "group": "frames",
+      "status": "pass",
+      "detail": "final Frames message (seq=289) fields all match the decoded last FrameSequence and manifest: frames=1, first=14950, last=14950, max=14950 ms, payload=1741 bytes sha256=ac9bbe625c51195355acf9be12dae719d3b5c42c88481bf7c837f14a25ad669d; a zero-frame final message is rejected"
+    },
+    {
+      "id": "frames_tail_evidence",
+      "group": "end",
+      "status": "na",
+      "detail": "diagnostic capture (rule=\"smoke_duration\"): final Frames message is a mid-playback cut-off, not the engine's drained tail; terminal tail anchor applies to complete replays only"
+    },
+    {
+      "id": "preflight_strict",
+      "group": "engine",
+      "status": "fail",
+      "detail": "preflight single-session evidence incomplete: game process count=0 want 1 for a single captured game session; single_game_session=true reachable_before=false; no 4341 listener recorded"
+    },
+    {
+      "id": "manifest_write_time",
+      "group": "manifest",
+      "status": "pass",
+      "detail": "manifest_written_utc=2026-12-17T13:28:50.5352007Z equals the pinned manifest.json mtime=2026-12-17T13:28:50.5352007Z (+0 ms) [outcome_schema=2]. Definition: manifest_written_utc is the mtime of the provisional manifest after its fsync (first complete write); the final manifest is then written in place and its mtime is pinned to that same instant. It is a real fsync'd write-time anchor, NOT the timestamp of the final in-place write (which happens a few ms later) and not a pre-Finalize self-report"
+    },
+    {
+      "id": "security_scan_full",
+      "group": "security",
+      "status": "pass",
+      "detail": "full-directory secret scan: 7 files / 11133445 bytes scanned (every file under the session dir except the report at the recorded report path itself, including chunks/*.bin, messages.jsonl, decoded/, session.log, manifests); WalkDir/read errors are fatal; required files present; no PEM private-key blocks or value-bearing credential JSON fields found (compact or spaced spelling)"
+    }
+  ],
+  "facts": {
+    "acceleration_measurement": {
+      "first_frame_time_ms": 104,
+      "last_frame_time_ms": 14950,
+      "world_span_ms": 14846,
+      "first_frame_message_utc": "2026-12-17T13:28:42.463597Z",
+      "last_frame_message_utc": "2026-12-17T13:28:50.5091074Z",
+      "wall_span_ms": 8045,
+      "average_acceleration_ratio": 1.845369794903667,
+      "frames_per_wall_second": 33.809819763828465,
+      "load_requested_utc": "2026-12-17T13:28:23.2643545Z",
+      "load_to_last_frames_message_ms": 27244,
+      "load_to_end_decision_ms": 27261,
+      "ca_reference_load_to_data_end_ms": 1694294,
+      "speedup_vs_ca": 62.189619732785204,
+      "frame_time_delta_histogram": {
+        "0-50": 40,
+        "101-500": 25,
+        "51-100": 206
+      },
+      "frames_with_timestepsskipped": 0,
+      "frames_with_skippedtimesteps": 245,
+      "timestepsskipped_sum": 0,
+      "skippedtimesteps_count": 696,
+      "max_timestepsskipped_per_frame": 0,
+      "expected_ticks_at_50ms": 297,
+      "frames": 272,
+      "frame_coverage_ratio_vs_50ms": 0.9158249158249159,
+      "estimated_missing_frames_at_50ms": 25,
+      "max_frame_time_delta_ms": 104,
+      "time_decreases": 0,
+      "gaps_over_50ms": 231,
+      "skipped_timestep_fields_note": ""
+    },
+    "accessflag_response": {
+      "payload_len": 2,
+      "seq": 8,
+      "success": true,
+      "value": false
+    },
+    "baseline_comparison": {
+      "reference": "task-3 capture-baseline/baseline.md §7: last apiMetrics worldTime=2,775,760 ms at 16:03:54.089; gameWatchedToEnd at 16:04:19.306; last conn#2 S2C byte at 16:04:21.939; prior 02:24 full run last metric=2,797,548 ms",
+      "ca_this_run_last_worldtime_ms": 2775760,
+      "ca_prior_run_last_worldtime_ms": 2797548,
+      "ca_game_watched_to_end_to_last_frames_byte_ms": 2633,
+      "our_done_to_last_frames_data_ms": -1,
+      "our_last_frame_time_ms": 14950,
+      "our_max_frame_time_ms": 14950,
+      "our_last_frame_time_minus_ca_this_run_ms": -2760810,
+      "our_last_frame_time_minus_ca_prior_run_ms": -2782598,
+      "reached_baseline_worldtime": false,
+      "reached_prior_run_worldtime": false,
+      "notes": [
+        "CA's apiMetrics worldTime is sampled from the UI/renderer at write time; our figure is the maximum/last Frame.time decoded from every Frames message, so the two are expected to differ slightly but should be of the same end-of-replay magnitude.",
+        "CA this-run last worldTime=2,775,760 ms; the same replay's prior 02:24 full run last metric=2,797,548 ms.",
+        "task-3 measured gameWatchedToEnd -\u003e last conn#2 S2C byte = 2.633 s; our DoneAt -\u003e last Frames message gap is recorded as our_done_to_last_frames_data_ms when Oracle reported DONE."
+      ]
+    },
+    "calls": [
+      {
+        "call_id": 1,
+        "duration_ms": 39.5671,
+        "ended_utc": "2026-12-17T13:28:23.2609921Z",
+        "grpc_code": "OK",
+        "grpc_code_num": 0,
+        "kind": "unary",
+        "method": "/cade_api.rpc.CadeRemote/Info",
+        "outcome": "OK",
+        "request_bytes": 0,
+        "request_seq": 1,
+        "response_bytes": 1859,
+        "response_seq": 2,
+        "rpc": "Info",
+        "started_utc": "2026-12-17T13:28:23.221425Z"
+      },
+      {
+        "call_id": 2,
+        "duration_ms": 27262.4498,
+        "ended_utc": "2026-12-17T13:28:50.5256648Z",
+        "grpc_code": "Canceled",
+        "grpc_code_num": 1,
+        "kind": "bidi_stream",
+        "method": "/cade_api.rpc.CadeRemote/Oracle",
+        "outcome": "Canceled(active stop)",
+        "request_bytes": 2,
+        "request_seq": 3,
+        "response_bytes": 0,
+        "response_seq": 0,
+        "rpc": "Oracle",
+        "started_utc": "2026-12-17T13:28:23.263215Z"
+      },
+      {
+        "call_id": 3,
+        "duration_ms": 1.1395,
+        "ended_utc": "2026-12-17T13:28:23.2643545Z",
+        "grpc_code": "OK",
+        "grpc_code_num": 0,
+        "kind": "unary",
+        "method": "/cade_api.rpc.CadeRemote/AccessFlag",
+        "outcome": "OK",
+        "request_bytes": 0,
+        "request_seq": 4,
+        "response_bytes": 2,
+        "response_seq": 8,
+        "rpc": "AccessFlag",
+        "started_utc": "2026-12-17T13:28:23.263215Z"
+      },
+      {
+        "call_id": 4,
+        "duration_ms": 10.4156,
+        "ended_utc": "2026-12-17T13:28:23.2747701Z",
+        "grpc_code": "OK",
+        "grpc_code_num": 0,
+        "kind": "unary",
+        "method": "/cade_api.rpc.CadeRemote/LoadGame",
+        "outcome": "OK",
+        "request_bytes": 83,
+        "request_seq": 9,
+        "response_bytes": 0,
+        "response_seq": 10,
+        "rpc": "LoadGame",
+        "started_utc": "2026-12-17T13:28:23.2643545Z"
+      },
+      {
+        "call_id": 5,
+        "duration_ms": 27250.8947,
+        "ended_utc": "2026-12-17T13:28:50.5256648Z",
+        "grpc_code": "Canceled",
+        "grpc_code_num": 1,
+        "kind": "server_stream",
+        "method": "/cade_api.rpc.CadeRemote/Frames",
+        "outcome": "Canceled(active stop)",
+        "request_bytes": 32,
+        "request_seq": 11,
+        "response_bytes": 0,
+        "response_seq": 0,
+        "rpc": "Frames",
+        "started_utc": "2026-12-17T13:28:23.2747701Z"
+      }
+    ],
+    "compared_to_baseline": {
+      "ca_relay_capture_c2s_tls_bytes_conn1": 174995,
+      "ca_relay_capture_c2s_tls_bytes_conn2": 2461212,
+      "ca_relay_capture_c2s_tls_bytes_total": 2636207,
+      "ca_relay_capture_s2c_tls_bytes_conn1": 174303,
+      "ca_relay_capture_s2c_tls_bytes_conn2": 378801791,
+      "ca_relay_capture_s2c_tls_bytes_total": 378976094,
+      "note": "CA task-3 byte counts are TLS-encrypted relay bytes including HTTP/2/TLS overhead on two connections (conn#1 control 174,303 S2C + 174,995 C2S; conn#2 Frames 378,801,791 S2C + 2,461,212 C2S); totals are S2C 378,976,094 and C2S 2,636,207 (capture-baseline/baseline.md §7). Our counts are plaintext gRPC message frames captured at the codec on one connection, so equality is neither expected nor required.",
+      "our_total_frame_bytes": 10947776,
+      "our_total_payload_bytes": 10946416
+    },
+    "end_detection": {
+      "cancel": {
+        "frames_cancel_called_utc": "2026-12-17T13:28:50.5256648Z",
+        "frames_cancel_called_elapsed_ms": 64600.0872,
+        "frames_recv_returned_utc": "2026-12-17T13:28:50.5256648Z",
+        "frames_recv_returned_elapsed_ms": 64600.0872,
+        "frames_recv_return_error": "rpc error: code = Canceled desc = context canceled",
+        "frames_recv_return_grpc_code": "Canceled",
+        "frames_recv_return_grpc_code_num": 1,
+        "frames_returned_io_eof": false,
+        "frames_cancel_to_recv_return_ms": 0,
+        "oracle_cancel_called_utc": "2026-12-17T13:28:50.5256648Z",
+        "oracle_cancel_called_elapsed_ms": 64600.0872,
+        "oracle_recv_returned_utc": "2026-12-17T13:28:50.5256648Z",
+        "oracle_recv_return_error": "rpc error: code = Canceled desc = context canceled",
+        "oracle_recv_return_grpc_code": "Canceled",
+        "oracle_returned_io_eof": false,
+        "conn_close_utc": "2026-12-17T13:28:50.5256648Z",
+        "cancel_order": [
+          "end decision \"smoke_duration\" at 2026-12-17T13:28:50.5256648Z",
+          "framesCancel() at 2026-12-17T13:28:50.5256648Z",
+          "Frames RecvMsg returned at 2026-12-17T13:28:50.5256648Z: eof=false code=Canceled",
+          "oracleCancel() at 2026-12-17T13:28:50.5256648Z",
+          "Oracle RecvMsg returned at 2026-12-17T13:28:50.5256648Z: eof=false code=Canceled",
+          "conn.Close() at 2026-12-17T13:28:50.5256648Z"
+        ]
+      },
+      "decided_elapsed_ms": 64600.0872,
+      "decided_utc": "2026-12-17T13:28:50.5256648Z",
+      "drain_after_done_ms": 15000,
+      "frames": {
+        "messages": 272,
+        "frames": 272,
+        "first_frame_time_ms": 104,
+        "last_frame_time_ms": 14950,
+        "max_frame_time_ms": 14950,
+        "first_message_utc": "2026-12-17T13:28:42.463597Z",
+        "last_message_utc": "2026-12-17T13:28:50.5091074Z",
+        "first_seq": 18,
+        "last_seq": 289,
+        "payload_bytes": 10946416,
+        "frame_bytes": 10947776,
+        "patch_bytes": 10916091,
+        "reversepatch_bytes": 0,
+        "events": 0,
+        "commands": 52,
+        "metrics": 2992,
+        "timestepsskipped_sum": 0,
+        "skippedtimesteps_count": 696,
+        "last_payload_sha256": "ac9bbe625c51195355acf9be12dae719d3b5c42c88481bf7c837f14a25ad669d",
+        "last_payload_len": 1741,
+        "time_decreases": 0,
+        "max_gap_ms": 104,
+        "max_gap_at_seq": 19,
+        "frame_delta_histogram": {
+          "0-50": 40,
+          "101-500": 25,
+          "51-100": 206
+        },
+        "gaps_over_50_ms": 231,
+        "frames_with_timestepsskipped": 0,
+        "frames_with_skippedtimesteps": 245,
+        "max_timestepsskipped_per_frame": 0,
+        "listed_skips_invalid": 0,
+        "tick_gap_histogram_ms": {
+          "104": 25,
+          "13": 942
+        },
+        "base_tick_ms_mode": 13,
+        "tick_gaps_total": 967,
+        "tick_marks_total": 968,
+        "unlisted_large_gaps_before_first_skip": 25,
+        "unlisted_large_gaps_after_first_skip": 0,
+        "first_listed_skip_frame_ordinal": 28,
+        "timeline_ok": true,
+        "timeline_tail_relaxed": true,
+        "timeline_violations": [],
+        "timeline_base_tick_ms": 13,
+        "timeline_max_regular_tick_gap_ms": 19,
+        "timeline_alt_tick_ms": 0,
+        "timeline_alt_tick_gaps": 0,
+        "timeline_alt_tick_runs": 0,
+        "timeline_alt_tick_run_min_len": 0,
+        "timeline_alt_tick_run_max_len": 0,
+        "timeline_first_listed_frame_index": 27,
+        "timeline_warmup_frames": 25,
+        "timeline_warmup_max_gap_ms": 104,
+        "timeline_gaps_outside_regular": 0,
+        "timeline_unlisted_large_gaps_after_warmup": 0,
+        "timeline_large_residual_gaps_in_listed_frames": 0,
+        "timeline_min_tick_gap_ms": 13,
+        "timeline_max_tick_gap_ms": 104
+      },
+      "quiet_timeout_ms": 180000,
+      "rule": "smoke_duration",
+      "signals": [
+        "smoke_seconds=8.000",
+        "elapsed_since_first_frame_s=8.062"
+      ],
+      "summary": "smoke test duration 8.0s elapsed after first Frames message"
+    },
+    "endpoint": {
+      "target": "127.0.0.1:4341",
+      "peer_addr": "127.0.0.1:4341",
+      "tls_version": "TLS 1.3",
+      "tls_cipher_suite": "TLS_AES_128_GCM_SHA256",
+      "alpn": "h2",
+      "server_name": "ca-game-api",
+      "server_certificate_subject": "CN=ca-game-api,O=CaptureAge BV",
+      "server_certificate_der_sha256": "896e6aae0457b971b2a84f4421a1b2f3ee3afe0cb08d519244db48b2655caf14",
+      "server_certificate_not_before": "2020-11-13T14:52:21Z",
+      "server_certificate_not_after": "2040-11-08T14:52:21Z",
+      "server_certificate_dns_names": null,
+      "client_certificate_subject": "CN=cade-client,O=CaptureAge BV",
+      "client_certificate_der_sha256": "5fc9547d7f0bdec8562c87ca7e9b0393b7a1bd2c51695945d1aecf0c7df7fe4c",
+      "client_certificate_serial": "14AE5CA17F3420B0A5FF5C1C4A8758D29CE068DA",
+      "root_certificate_pem_sha256": "00a2c777b4ec9a5fa7689570cf22e083975d31dd5c6a2cdc585e159052ba0fd8",
+      "verified_chains_count": 1,
+      "certificate_verification": "pinned-root X.509 chain verification + CN/SAN identity check in tls.Config.VerifyConnection, because Go's standard verifier rejects the legacy CN-only server certificate (no SAN)",
+      "peer_observed_on": "Info unary response (grpc.Peer AuthInfo TLSInfo)"
+    },
+    "engine_lifecycle": {
+      "requested_mode": "auto",
+      "resolved_mode": "launch",
+      "target": "127.0.0.1:4341",
+      "reachable_before": false,
+      "launch_command": [
+        "ShellExecuteExW(open)",
+        "steam://rungameid/813780"
+      ],
+      "launched_utc": "2026-12-17T13:27:46.0021535Z",
+      "new_pids": [
+        360740
+      ],
+      "target_reachable_utc": "2026-12-17T13:28:20.9766926Z",
+      "target_wait_ms": 34974.5391,
+      "events": [
+        {
+          "utc": "2026-12-17T13:27:46.0021535Z",
+          "elapsed_ms": 76.5759,
+          "event": "launching engine via pure-Go ShellExecuteExW: ShellExecuteExW(open) steam://rungameid/813780"
+        },
+        {
+          "utc": "2026-12-17T13:28:20.9772394Z",
+          "elapsed_ms": 35051.6618,
+          "event": "target 127.0.0.1:4341 reachable after 34975 ms"
+        },
+        {
+          "utc": "2026-12-17T13:28:21.0041791Z",
+          "elapsed_ms": 35078.6015,
+          "event": "new engine process(es) observed: [360740]"
+        }
+      ]
+    },
+    "frames": {
+      "messages": 272,
+      "frames": 272,
+      "first_frame_time_ms": 104,
+      "last_frame_time_ms": 14950,
+      "max_frame_time_ms": 14950,
+      "first_message_utc": "2026-12-17T13:28:42.463597Z",
+      "last_message_utc": "2026-12-17T13:28:50.5091074Z",
+      "first_seq": 18,
+      "last_seq": 289,
+      "payload_bytes": 10946416,
+      "frame_bytes": 10947776,
+      "patch_bytes": 10916091,
+      "reversepatch_bytes": 0,
+      "events": 0,
+      "commands": 52,
+      "metrics": 2992,
+      "timestepsskipped_sum": 0,
+      "skippedtimesteps_count": 696,
+      "last_payload_sha256": "ac9bbe625c51195355acf9be12dae719d3b5c42c88481bf7c837f14a25ad669d",
+      "last_payload_len": 1741,
+      "time_decreases": 0,
+      "max_gap_ms": 104,
+      "max_gap_at_seq": 19,
+      "frame_delta_histogram": {
+        "0-50": 40,
+        "101-500": 25,
+        "51-100": 206
+      },
+      "gaps_over_50_ms": 231,
+      "frames_with_timestepsskipped": 0,
+      "frames_with_skippedtimesteps": 245,
+      "max_timestepsskipped_per_frame": 0,
+      "listed_skips_invalid": 0,
+      "tick_gap_histogram_ms": {
+        "104": 25,
+        "13": 942
+      },
+      "base_tick_ms_mode": 13,
+      "tick_gaps_total": 967,
+      "tick_marks_total": 968,
+      "unlisted_large_gaps_before_first_skip": 25,
+      "unlisted_large_gaps_after_first_skip": 0,
+      "first_listed_skip_frame_ordinal": 28,
+      "timeline_ok": true,
+      "timeline_tail_relaxed": true,
+      "timeline_violations": [],
+      "timeline_base_tick_ms": 13,
+      "timeline_max_regular_tick_gap_ms": 19,
+      "timeline_alt_tick_ms": 0,
+      "timeline_alt_tick_gaps": 0,
+      "timeline_alt_tick_runs": 0,
+      "timeline_alt_tick_run_min_len": 0,
+      "timeline_alt_tick_run_max_len": 0,
+      "timeline_first_listed_frame_index": 27,
+      "timeline_warmup_frames": 25,
+      "timeline_warmup_max_gap_ms": 104,
+      "timeline_gaps_outside_regular": 0,
+      "timeline_unlisted_large_gaps_after_warmup": 0,
+      "timeline_large_residual_gaps_in_listed_frames": 0,
+      "timeline_min_tick_gap_ms": 13,
+      "timeline_max_tick_gap_ms": 104
+    },
+    "frames_gap_histogram": {
+      "0-50": 40,
+      "101-500": 25,
+      "51-100": 206
+    },
+    "frames_request_decoded": {
+      "desiredresolutions": [
+        {
+          "gametimeresolution": 50
+        },
+        {
+          "gametimeresolution": 100,
+          "key": "LOW_PRIORITY"
+        },
+        {
+          "gametimeresolution": 1000,
+          "key": "SLEEPING_UNIT"
+        },
+        {
+          "key": "PARTICLES_SIMULATION_OUTPUT"
+        },
+        {
+          "gametimeresolution": 500,
+          "key": "LOW_PRIORITY_2"
+        }
+      ],
+      "disableparticles": true,
+      "processattacknotificationsforallplayers": true
+    },
+    "index": {
+      "lines": 289,
+      "sha256": "696057bc465e914a4a356e862ccee4433ddcfbf98a77b2ac7b578fab41223456",
+      "size": 142634
+    },
+    "info_response": {
+      "apiversion": 22,
+      "basedirectory": "E:\\Steam\\steamapps\\common\\AoE2DE",
+      "disabledmoddirectories_count": 8,
+      "enabledmoddirectories_count": 8,
+      "gameversion": 188329,
+      "languagecode": "zh",
+      "selectedgame.enumvalue": 2
+    },
+    "oracle": {
+      "content_counts": {
+        "currentreplay": 1,
+        "currentscreenstate": 1,
+        "currentwindowstate": 1,
+        "gamepaused": 2,
+        "gamestate": 1,
+        "gametype": 1,
+        "inforesponse": 1,
+        "selectedgame": 1
+      },
+      "done_after_loadgame": false,
+      "done_at": "",
+      "gamepaused_history": [
+        {
+          "seq": 12,
+          "utc": "2026-12-17T13:28:23.2965003Z",
+          "elapsed_ms": 37370.9227,
+          "paused": true,
+          "nomoredata": false,
+          "pausedbyplayerid": -1
+        },
+        {
+          "seq": 15,
+          "utc": "2026-12-17T13:28:35.5062299Z",
+          "elapsed_ms": 49580.6523,
+          "paused": false,
+          "nomoredata": false,
+          "pausedbyplayerid": 1
+        }
+      ],
+      "gamestate_history": [
+        {
+          "seq": 14,
+          "utc": "2026-12-17T13:28:35.5062299Z",
+          "elapsed_ms": 49580.6523,
+          "gamestate": 2,
+          "gamestate_name": "PLAYING",
+          "after_loadgame_request": true
+        }
+      ],
+      "messages": 9,
+      "saw_playing_after_loadgame": true
+    },
+    "report_path": "E:\\dsh_home\\workspaces\\aoe\\.tmp\\go-launch\\dynamic-auto-smoke\\verify-report.json",
+    "shutdown_order": [
+      {
+        "utc": "2026-12-17T13:28:23.263215Z",
+        "elapsed_ms": 37337.6374,
+        "event": "Info OK"
+      },
+      {
+        "utc": "2026-12-17T13:28:23.2747701Z",
+        "elapsed_ms": 37349.1925,
+        "event": "LoadGame SUCCESS"
+      },
+      {
+        "utc": "2026-12-17T13:28:50.5256648Z",
+        "elapsed_ms": 64600.0872,
+        "event": "end decision: smoke_duration"
+      },
+      {
+        "utc": "2026-12-17T13:28:50.5256648Z",
+        "elapsed_ms": 64600.0872,
+        "event": "framesCancel()"
+      },
+      {
+        "utc": "2026-12-17T13:28:50.5256648Z",
+        "elapsed_ms": 64600.0872,
+        "event": "oracleCancel()"
+      },
+      {
+        "utc": "2026-12-17T13:28:50.5256648Z",
+        "elapsed_ms": 64600.0872,
+        "event": "conn.Close()"
+      },
+      {
+        "utc": "2026-12-17T13:28:50.5368347Z",
+        "elapsed_ms": 64611.2571,
+        "event": "manifest write"
+      }
+    ],
+    "speed": {
+      "attempts": [],
+      "effective_speed": "",
+      "effective_success": false,
+      "effective_value": 0,
+      "fallback_reason": "",
+      "fallback_used": false,
+      "measurement": {
+        "first_frame_time_ms": 104,
+        "last_frame_time_ms": 14950,
+        "world_span_ms": 14846,
+        "first_frame_message_utc": "2026-12-17T13:28:42.463597Z",
+        "last_frame_message_utc": "2026-12-17T13:28:50.5091074Z",
+        "wall_span_ms": 8045,
+        "average_acceleration_ratio": 1.845369794903667,
+        "frames_per_wall_second": 33.809819763828465,
+        "load_requested_utc": "2026-12-17T13:28:23.2643545Z",
+        "load_to_last_frames_message_ms": 27244,
+        "load_to_end_decision_ms": 27261,
+        "ca_reference_load_to_data_end_ms": 1694294,
+        "speedup_vs_ca": 62.189619732785204,
+        "frame_time_delta_histogram": {
+          "0-50": 40,
+          "101-500": 25,
+          "51-100": 206
+        },
+        "frames_with_timestepsskipped": 0,
+        "frames_with_skippedtimesteps": 245,
+        "timestepsskipped_sum": 0,
+        "skippedtimesteps_count": 696,
+        "max_timestepsskipped_per_frame": 0,
+        "expected_ticks_at_50ms": 297,
+        "frames": 272,
+        "frame_coverage_ratio_vs_50ms": 0.9158249158249159,
+        "estimated_missing_frames_at_50ms": 25,
+        "max_frame_time_delta_ms": 104,
+        "time_decreases": 0,
+        "gaps_over_50ms": 231,
+        "skipped_timestep_fields_note": "Counts are decoded from every Frame: timestepsskipped is a per-frame uint32 counter (observed 0) and skippedtimesteps is the packed repeated list of intermediate simulation-tick timestamps folded into that Frame's patch (observed at both --speed normal and --speed extra-fast). Tick marks = every Frame.time plus every listed skipped timestep. 'frames' counts delivered Frame messages; 'expected_ticks_at_50ms' is only a 50 ms-grid reference and is not the engine's tick size in this capture (base tick observed ~13 ms, four ticks per Frame after warmup). gocade verify checks tick-lattice completeness and the acceptance report explains the observed semantics."
+      },
+      "plan": [],
+      "requested": "none"
+    },
+    "speed_attempts": [],
+    "teardown": {
+      "cancel_order": [
+        "end decision \"smoke_duration\" at 2026-12-17T13:28:50.5256648Z",
+        "framesCancel() at 2026-12-17T13:28:50.5256648Z",
+        "Frames RecvMsg returned at 2026-12-17T13:28:50.5256648Z: eof=false code=Canceled",
+        "oracleCancel() at 2026-12-17T13:28:50.5256648Z",
+        "Oracle RecvMsg returned at 2026-12-17T13:28:50.5256648Z: eof=false code=Canceled",
+        "conn.Close() at 2026-12-17T13:28:50.5256648Z"
+      ],
+      "conn_close_utc": "2026-12-17T13:28:50.5256648Z",
+      "decision_utc": "2026-12-17T13:28:50.5256648Z",
+      "frames_cancel_utc": "2026-12-17T13:28:50.5256648Z",
+      "frames_returned_utc": "2026-12-17T13:28:50.5256648Z",
+      "manifest_written_utc": "2026-12-17T13:28:50.5352007Z",
+      "oracle_cancel_utc": "2026-12-17T13:28:50.5256648Z",
+      "oracle_returned_utc": "2026-12-17T13:28:50.5256648Z",
+      "recorder_finalized_utc": "2026-12-17T13:28:50.5262676Z"
+    },
+    "timestep_skip_analysis": {
+      "alt_tick_gaps": 0,
+      "alt_tick_ms": 0,
+      "alt_tick_run_max_len": 0,
+      "alt_tick_run_min_len": 0,
+      "alt_tick_runs": 0,
+      "base_tick_ms_mode": 13,
+      "estimated_missing_frames_at_50ms": 25,
+      "expected_ticks_at_50ms": 297,
+      "first_listed_frame_index": 27,
+      "first_listed_skip_frame_ordinal": 28,
+      "frame_coverage_ratio_vs_50ms": 0.9158249158249159,
+      "frame_time_delta_histogram": {
+        "0-50": 40,
+        "101-500": 25,
+        "51-100": 206
+      },
+      "frames": 272,
+      "frames_with_skippedtimesteps": 245,
+      "frames_with_timestepsskipped": 0,
+      "gaps_over_50ms": 231,
+      "interpretation": "skippedtimesteps is a per-frame list of intermediate simulation-tick timestamps folded into that Frame's patch; timestepsskipped is the per-frame numeric skip counter (observed 0 throughout). Tick marks = every Frame.time plus every listed skipped timestep; when the list is fully populated the tick timeline has no missing instant, so the frames are bundled ticks, not lost RPC data. expected_ticks_at_50ms is only a 50 ms-grid reference and is not the applicable tick size when the engine reports a different base tick at accelerated speed.",
+      "listed_skips_invalid": 0,
+      "max_frame_time_delta_ms": 104,
+      "max_timestepsskipped_per_frame": 0,
+      "skippedtimesteps_count": 696,
+      "tick_gap_histogram_ms": {
+        "104": 25,
+        "13": 942
+      },
+      "tick_gaps_total": 967,
+      "tick_marks_total": 968,
+      "time_decreases": 0,
+      "timestepsskipped_sum": 0,
+      "unlisted_large_gaps_after_first_skip": 0,
+      "unlisted_large_gaps_before_first_skip": 25
+    },
+    "total_message_counts": {
+      "request:AccessFlag": 1,
+      "request:Frames": 1,
+      "request:Info": 1,
+      "request:LoadGame": 1,
+      "request:Oracle": 1,
+      "response:AccessFlag": 1,
+      "response:Info": 1,
+      "response:LoadGame": 1,
+      "stream:Frames": 272,
+      "stream:Oracle": 9
+    }
+  }
+}

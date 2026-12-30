@@ -1,0 +1,85 @@
+{
+  "round": "r45-compose-rt",
+  "date": "2026-12-28",
+  "binary": "/Users/yangjunmin/Library/Application Support/Steam/steamapps/common/AoE2DE/Age Of Empires II.app/Contents/MacOS/Age Of Empires II",
+  "segments": {
+    "__TEXT_VA": "0x100014000",
+    "file_off": "0x14000",
+    "size": "0x3daaa80"
+  },
+  "vtable_refs_header": "tmp/d3d11.h",
+  "vtable_slots": {
+    "ID3D11Device.CreateBlendState": "0xa0 (index 20)",
+    "ID3D11DeviceContext.OMSetBlendState": "0x118 (index 35)",
+    "ID3D11DeviceContext.OMSetDepthStencilState": "0x120 (index 36)",
+    "ID3D11DeviceContext.OMSetRenderTargets": "0x108 (index 33)",
+    "ID3D11DeviceContext.RSSetViewports": "0x160 (index 44)",
+    "ID3D11DeviceContext.RSSetState": "0x158 (index 43)",
+    "ID3D11DeviceContext.PSSetSamplers": "0x50 (index 10)",
+    "ID3D11DeviceContext.IASetPrimitiveTopology": "0xc0 (index 24)",
+    "ID3D11DeviceContext.IASetInputLayout": "0x88 (index 17)",
+    "ID3D11DeviceContext.IASetVertexBuffers": "0x90 (index 18)",
+    "ID3D11DeviceContext.IASetIndexBuffer": "0x98 (index 19)"
+  },
+  "functions": {
+    "blend_factory": "0x103435aac (10 states into [ctx+0x1c10], device vt +0xa0)",
+    "blend_select": "0x10343722c(ctx,w1): [ctx+0x1c28]==w1? return : store w1, state=[ctx+0x1c10+8*w1], OMSetBlendState(dev,state,0,0xffffffff) via vt +0x118",
+    "restore_state": "0x103437850: re-applies cached blend [ctx+0x1c28] via +0x118, raster [ctx+0x1bf8+8*0x1c2c], samplers, topology, IA",
+    "set_target": "0x1034372c0(ctx,x1): reads idx [ctx+0x5e8] -> depth-stencil [ctx+0x1c40+8*idx] via vt +0x120; render target via +0x108; viewport via +0x160; NOT blend",
+    "sprite_submit": "0x102957e94(renderer, ctx, w2, x3, x4): channel=w2&7, flag=w2&0x18; channel 3 -> blend_select w1=5 at 0x102958218; then 0x1034372c0 at 0x1029582bc",
+    "sprite_flush": "0x102957bd0.. (part of 0x102957910): blend_select w1=0 at 0x102957c20; 0x103437944 w1=0 w2=0x20 at 0x102957c30; 0x103437e64 at 0x102957c68; 12 submit calls, channel sequence 0,0,0,1,1,1,2,2,2,3",
+    "alt_entry": "0x102957e78: blend_select w1=0 then tail 0x103437944"
+  },
+  "closure_scan": {
+    "roots": [
+      "0x102957e94",
+      "0x102957bd0",
+      "0x102957e78"
+    ],
+    "reachable_functions": 2473,
+    "max_depth": 25,
+    "blend_select_calls_in_closure": [
+      "0x102958218 (w1=5)",
+      "0x102957c20 (w1=0)",
+      "0x102957e78 (w1=0)"
+    ],
+    "restore_state_calls_in_closure": [],
+    "direct_ctx_slot_0x118_loads_in_closure": [
+      "0x10295830c (device wrapper field x28+0x118, not D3D ctx vtable)"
+    ],
+    "all_0x118_ldr_str_sites_in_text": 2600,
+    "sites_inside_closure": [
+      "0x1000c43dc",
+      "0x1000c4400",
+      "0x1002863dc",
+      "0x100286460",
+      "0x100591548",
+      "0x102947cb4",
+      "0x10295830c"
+    ],
+    "reachable_functions_direct_BL_only_469": 469,
+    "note": "2473 = BL plus B tail-call edges, depth<=30; BL-only was 469. Same 3 call sites of blend_select remain (0x102958218, 0x102957c20, 0x102957e78); restore 0x103437850: 0 calls."
+  },
+  "field_0x1c28_write_sites": [
+    "0x10343723c (selector)",
+    "0x103434f5c (ctor, str 0)",
+    "0x103434ffc (ctor, str 0)"
+  ],
+  "closure_virtual_calls_note": "The closure still contains indirect calls through wrapper-object vtables (not the raw D3D11 device context); their targets are not enumerable statically, so runtime capture remains the decisive evidence for a hard proof.",
+  "option_defaults": {
+    "getter": "0x1028ebff0 (hashed table lookup in state object x0: +0x30 hash table, +0x38 mask, +0x48 count)",
+    "setter": "0x1028ec36c (13 callers: 0x1028eaaa4,0x1028eb984,0x1028eb994,0x1028ebfa8,0x1028ec440,0x1028ed4cc,0x1028ed5a4,0x1028ed668,0x1028ed7c8,0x1028ed8a0,0x1028ed8d4,0x1028ed918,0x1028edd70)",
+    "widget_definition": "AgeOfEmpires2Data/widgetui/screenoptions.json: GammaIntensity slider has only Name/Help/Type/Text/MinText/MaxText; no default value field",
+    "status": "UNPROVEN (no factory-default value found)"
+  },
+  "depth_state_vtable": {
+    "object_vtable": "0x104a0d4f8",
+    "slot_0x38": "0x102910048 (setter of 0x5e8/0x5ec = depth-stencil state cache)",
+    "note": "0x1034372c0 reads [ctx+0x5e8] -> [ctx+0x1c40+8*idx] and calls ctx vt +0x120 = OMSetDepthStencilState; not blend"
+  },
+  "blend_packaging": {
+    "blend_select": "0x10343722c uses ctx vt +0x118",
+    "wrapper_create_blend": "0x103437214 uses dev vt +0xa0",
+    "restore": "0x103437850 uses ctx vt +0x118"
+  }
+}

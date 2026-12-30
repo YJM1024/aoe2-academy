@@ -1,0 +1,139 @@
+{
+ "spriteTintColors": {
+  "va": "0x104d2fab8",
+  "section": "__DATA_CONST",
+  "items": [
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.75
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.5
+   ],
+   [
+    1.0,
+    1.0,
+    1.0,
+    0.3
+   ],
+   [
+    1.0,
+    1.0,
+    1.0,
+    0.15
+   ],
+   [
+    1.0,
+    1.0,
+    0.2,
+    0.45
+   ],
+   [
+    0.8,
+    0.65,
+    0.65,
+    0.6
+   ],
+   [
+    0.3,
+    0.3,
+    0.3,
+    0.7
+   ]
+  ],
+  "raw_hex": "000000000000000000000000000000000000803f00000000000000000000403f0000000000000000000000000000003f0000803f0000803f0000803f9a99993e0000803f0000803f0000803f9a99193e0000803f0000803fcdcc4c3e6666e63ecdcc4c3f6666263f6666263f9a99193f9a99993e9a99993e9a99993e3333333f",
+  "segment": "__DATA (fileoff 0x4d2fab8); section __data (0x104b07f60..), table statically initialised",
+  "getter": {
+   "addr": "0x10290a71c",
+   "clamp": "idx<8 else entry0",
+   "copyCaller": "0x102958054",
+   "copyBytes": "8*16"
+  }
+ },
+ "terrainTint": {
+  "getter": "0x102906f98",
+  "copyCaller": "0x102957fb0",
+  "copyTo": "g_terrainTintColor",
+  "status": "source object fields unresolved",
+  "optionRead": {
+   "getter": "0x102906f98",
+   "optionId": "0x23 = 35",
+   "optionName": "AO_ColorCorrection",
+   "optionLookup": "0x1028ebf54",
+   "flag": "x1 bit32 = ([obj+0x84] != 0)",
+   "tintPtr": "x0 = [obj+0x7c] when option true; else [[obj+0x2c0]+0x7c]",
+   "setter": "0x102957fb0: stp x0,x1,[sp+0x18]; tst x1,#0x100000000; fcsel s0,1.0,0.0 -> g_optionColorCorrection; memcpy(handle,sp+0x18) -> g_terrainTintColor"
+  }
+ },
+ "damageLayers": {
+  "assetpack_sprites_total": 1306,
+  "assetpack_damage_present": 262,
+  "assetpack_unknown04_present": 863,
+  "lite_sprite_json_total": 368,
+  "lite_sprite_json_with_damage": 0
+ },
+ "damageAtlasSample": {
+  "9006": {
+   "size": [
+    384,
+    272
+   ],
+   "channels": 4,
+   "pixels": 104448,
+   "alpha_nonzero": 31847,
+   "rgb_nonzero_alpha": 31284,
+   "mean_rgb": [
+    66.14,
+    50.84,
+    23.52
+   ],
+   "top_r_values": [
+    [
+     8,
+     2179
+    ],
+    [
+     0,
+     2113
+    ],
+    [
+     16,
+     2088
+    ],
+    [
+     24,
+     1656
+    ],
+    [
+     33,
+     1331
+    ],
+    [
+     41,
+     1297
+    ]
+   ]
+  }
+ },
+ "optionTable": {
+  "table": "0x1049c7300",
+  "rowBytes": 16,
+  "id35Rows": [
+   40
+  ],
+  "id35NamePointers": [
+   "0x4174562"
+  ]
+ }
+}

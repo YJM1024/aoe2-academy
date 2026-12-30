@@ -1,0 +1,155 @@
+{
+ "schema": "aoe-w5-r21-partial-tour/1",
+ "generatedAt": "2026-12-23T07:48:34+08:00",
+ "status": "PARTIAL",
+ "statusNote": "9487-frame sequential traversal NOT completed: stopped at Lead decision 2026-12-22T23:40:51Z after production was rolled back to stock c6; it is supplementary archiving for the frozen 85d7aa84 opt2 snapshot only. full-tour.json / full-tour-perframe.json / final-state.json were NOT produced (finalize-only checks did not run). Per-frame ms/fetch are transport-dominated and MUST NOT be used as performance evidence.",
+ "expectedFrames": 9487,
+ "covered": 719,
+ "coveragePct": 7.58,
+ "firstIndex": 0,
+ "lastIndex": 718,
+ "contiguousFromZero": true,
+ "missingCount": 8768,
+ "firstMissingIndex": 719,
+ "badCount": 0,
+ "badIndices": [],
+ "perFrameMs": {
+  "avg": 658.6,
+  "median": 339.7,
+  "p90": 1757.72,
+  "p95": 1857.27,
+  "p99": 2072.97,
+  "max": 4079.3,
+  "maxFrame": 1
+ },
+ "fetchMs": {
+  "avg": 566.0,
+  "median": 245,
+  "p90": 1660.2,
+  "max": 3971,
+  "maxFrame": 1
+ },
+ "firstRecordTs": "2026-12-22T22:06:02.465Z",
+ "lastRecordTs": "2026-12-22T23:42:14.649Z",
+ "calendarElapsedSec": 5772.2,
+ "perSegment": [
+  {
+   "seg": 1,
+   "records": 3,
+   "firstIndex": 0,
+   "lastIndex": 2,
+   "firstTs": "2026-12-22T22:06:02.465Z",
+   "lastTs": "2026-12-22T22:06:08.806Z",
+   "ok": 3,
+   "bad": 0,
+   "msAvg": 2062.1,
+   "msMedian": 2026.5,
+   "msP90": 3668.74,
+   "msMax": 4079.3,
+   "fetchAvg": 1965.7
+  },
+  {
+   "seg": 2,
+   "records": 159,
+   "firstIndex": 3,
+   "lastIndex": 161,
+   "firstTs": "2026-12-22T23:28:50.770Z",
+   "lastTs": "2026-12-22T23:33:33.417Z",
+   "ok": 159,
+   "bad": 0,
+   "msAvg": 1698.7,
+   "msMedian": 1747,
+   "msP90": 1990.88,
+   "msMax": 2128.2,
+   "fetchAvg": 1601.2
+  },
+  {
+   "seg": 3,
+   "records": 557,
+   "firstIndex": 162,
+   "lastIndex": 718,
+   "firstTs": "2026-12-22T23:37:55.575Z",
+   "lastTs": "2026-12-22T23:42:14.649Z",
+   "ok": 557,
+   "bad": 0,
+   "msAvg": 354.1,
+   "msMedian": 333.2,
+   "msP90": 440.1,
+   "msMax": 608.8,
+   "fetchAvg": 263.0
+  }
+ ],
+ "journalSegmentsStarted": [
+  {
+   "seg": 1,
+   "phase": "started",
+   "startIndex": 0,
+   "startedAt": "2026-12-22T22:04:53.130Z",
+   "limit": 3,
+   "hasEndEvent": true
+  },
+  {
+   "seg": 2,
+   "phase": "started",
+   "startIndex": 3,
+   "startedAt": "2026-12-22T23:27:38.135Z",
+   "limit": null,
+   "hasEndEvent": false
+  },
+  {
+   "seg": 3,
+   "phase": "started",
+   "startIndex": 162,
+   "startedAt": "2026-12-22T23:36:44.541Z",
+   "limit": null,
+   "hasEndEvent": false
+  }
+ ],
+ "wrapperInvocationLog": [
+  "2026-12-22T23:27:38Z invoking node segment (wrapper invocation #1)",
+  "2026-12-22T23:27:38.136Z SEGMENT 2 START kind=traverse startIndex=3 coveredBefore=3/9487 pid=97804 node=v26.13.1 loadavg=4.87939453125/4.8818359375/5.04638671875",
+  "2026-12-22T23:36:44Z invoking node segment (wrapper invocation #1)",
+  "2026-12-22T23:36:44.542Z SEGMENT 3 START kind=traverse startIndex=162 coveredBefore=162/9487 pid=99773 node=v26.13.1 loadavg=5.89453125/5.73779296875/5.4677734375"
+ ],
+ "transport": {
+  "mode": "loopback-gzip-static-proxy + /api/frame frame-cache (gzip snapshot of pure api.seekFrame(i) responses)",
+  "frameCache": {
+   "entries": 9487,
+   "dir": "results/frames-cache",
+   "index": "results/frames-cache/index.json",
+   "appSha256AtCapture": "85d7aa842841e0106cff9e216fcf30910d533312155aa36afe1463d24b56b97e",
+   "note": "captured 23:03:09Z–23:23:26Z from a fresh private read-only server.mjs --port 0 (conc 32); rows>0 and rawSha256 recorded per frame in manifest.jsonl"
+  },
+  "repairNote": "first two traversal attempts (seg2 from index 3, plus start of seg3) used a transport build whose gzip test regex was double-escaped and never matched, so frame-cache answers were served gunzipped raw (slow single-write path, ~1.7s/frame). At 23:36Z transport.mjs was fixed to /\\bgzip\\b/ and to stream the cache bytes in 8KB chunks with event-loop yields (same bytes, same content-length/headers, write granularity only). After that per-frame ms dropped to ~330ms (fetch ~240ms). No frame data changed; journal records are identical in shape.",
+  "history": "logs/tour-node.log, logs/frames-cache.log, scripts/transport.mjs"
+ },
+ "resume": {
+  "firstMissingIndex": 719,
+  "mechanism": "journal-based resume: rerun scripts/run_tour_loop.sh; it restarts at the first index without a frames.jsonl record (fresh page/server); --fresh would archive and restart from 0"
+ },
+ "checksExecuted": [
+  "per-frame observation: frame/dataFrame===i, rows>0, drawDelta, no page errors; all recorded ok in frames.jsonl"
+ ],
+ "checksNotRun": [
+  "finalize-only: full coverage 9487/9487",
+  "end-prompt final-state replay in a fresh page",
+  "post-run liveness/lock checks",
+  "final 8-check full-tour.json verdict"
+ ],
+ "journalFiles": {
+  "events.jsonl": {
+   "bytes": 41523
+  },
+  "frames.jsonl": {
+   "bytes": 123473
+  },
+  "segments.jsonl": {
+   "bytes": 3332
+  },
+  "transport.jsonl": {
+   "bytes": 309
+  }
+ },
+ "evidence": "results/partial-tour-summary.json (this file); per-frame rows in results/journal/frames.jsonl",
+ "leadDecision": "Lead message 2026-12-22T23:40:51Z: stop after this segment at a natural boundary; do not start a new long traversal; mark full tour PARTIAL; finalize report."
+}

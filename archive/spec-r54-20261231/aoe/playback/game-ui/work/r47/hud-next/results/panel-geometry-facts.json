@@ -1,0 +1,49 @@
+{
+  "schema": "aoe-commandpanel-geometry-facts/1",
+  "date": "2026-12-28",
+  "line": "r47-hud-next",
+  "status": "facts-only-no-candidate",
+  "alignment_enum": {
+    "source": "parser switch 0x102a8e3a0..0x102a8e5a0 (string literal -> enum stored at [record+0x28]); enum read again at 0x102a8e800",
+    "map": {
+      "1": "TopLeft", "2": "TopCentre", "3": "TopRight",
+      "4": "CentreLeft", "5": "CentreCentre", "6": "CentreRight",
+      "7": "BottomLeft", "8": "BottomCentre", "9": "BottomRight"
+    },
+    "bounds": {"x": "float at record+0x2c", "y": "float at record+0x30", "w": "float at record+0x34", "h": "float at record+0x38"}
+  },
+  "anchor_to_topleft": {
+    "source": "helper 0x102a9028c..0x102a90390 (inputs: anchor x,y in v0; w,h at +0x34/+0x38; enum at +0x28; output stored at [x8])",
+    "formula": {
+      "1":  "(x, y)",
+      "2":  "(x - w/2, y)",
+      "3":  "(x - w, y)",
+      "4":  "(x, y - h/2)",
+      "5":  "(x - w/2, y - h/2)",
+      "6":  "(x - w, y - h/2)",
+      "7":  "(x, y - h)",
+      "8":  "(x - w/2, y - h)",
+      "9":  "(x - w, y - h)"
+    },
+    "note": "0x102a6a760 is the widget-level caller: loads local offset s8=[x0+0x380], s9=[x0+0x384], enum=[x0+0x388], then adds this helper's result to the parent rect obtained from vtable+0x58."
+  },
+  "commandpanel_application": {
+    "collection_viewport": {"alignment": "BottomLeft", "xorigin": 0, "yorigin": 2159, "width": 2246, "height": 413},
+    "derived_panel_top_left_design": [0, 1746],
+    "screenshot_scale": 0.5,
+    "derived_panel_top_left_px": [0, 873],
+    "observed_panel_top_px": 873,
+    "background_right": {"alignment": "TopRight", "width": 1888, "height": 413, "image": {"width": 1368, "height": 413}},
+    "xopen": 2404, "xclosed": 1178, "xclip": 560,
+    "xopen_under_topright": {"left_design": 516, "left_px": 258},
+    "observed_open_left_px": 258,
+    "xclosed_under_topright": {"left_design": -710, "left_px": -355, "image_right_px": 329},
+    "collapsed_screen_overlap": "left control panel occupies 0..330 px (BackgroundLeft 660 design wide), so the collapsed right panel sits behind it",
+    "verdict": "consistent with the engine's TopRight alignment formula, but the object written by the animation (frame-anim 0x103554188 writes [+0x38] of [x19+0x464]) has not yet been proven to be the same record the helper resolves"
+  },
+  "clip_rule": {
+    "source": "0x103554328..0x103554360",
+    "code": "s0 = [rect.x] + [rect.w] - [x19+0x73c]  ; stored at [Clipped+0x54] with second word at +0x58",
+    "open": "which rect the vtable+0x48 returns and whether +0x54 is width or an edge coordinate"
+  }
+}

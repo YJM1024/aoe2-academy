@@ -1,0 +1,119 @@
+{
+ "schema": "aoe-r32-perf-fix-summary/1",
+ "generatedAt": "2026-12-26T18:43:55.995Z",
+ "base": {
+  "appSha256": "37ddf06e78a55bcd4127ffabf5686ea6a97292ab509c2bf3ab574fbd498207ff",
+  "note": "current public default measured in ../perf/REPORT.md"
+ },
+ "candidate": {
+  "appSha256": "7738a650d38268424480ff90f4f26a3b6cf2eed16e68e1a5ebf3ec11ba3bbd26",
+  "note": "public default + R32-PERF vertex screen-coordinate table only"
+ },
+ "runs": {
+  "smoke30s": {
+   "appSha256": "7738a650d38268424480ff90f4f26a3b6cf2eed16e68e1a5ebf3ec11ba3bbd26",
+   "playMs": 30000,
+   "warmedBy": "(default)",
+   "fpsSteady": 60,
+   "fpsOverall": 59.99,
+   "rafIntervals": {
+    "n": 1799,
+    "min": 16.5,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "mean": 16.67,
+    "sd": 0.06,
+    "over50": 0,
+    "over100": 0,
+    "over250": 0
+   },
+   "rafCallbacks": 1800,
+   "draws": 1799,
+   "drawsPerSec": 59.96,
+   "trueDrawMsPerDraw": 6.951,
+   "legacyPreMinimapMsPerDraw": 5.178,
+   "minimapMsPerDraw": 1.772,
+   "frameAdvance": 599,
+   "contentAdvanceMs": 29942,
+   "consoleErrors": 0,
+   "afterErrors": null,
+   "hostCpuPercentWindow": 34.9,
+   "rssAfterGcMB": 1473.3,
+   "heapAfterGcMB": 33.4,
+   "activeRafRate": 0.9994,
+   "oldActivePaintRate": 1,
+   "oldRateNote": "old metric counts only unit 2959 presence in trace x; mid-run unit leaves rows -> not an interpolation failure; activeRafRate is authoritative"
+  },
+  "long120s": {
+   "appSha256": "7738a650d38268424480ff90f4f26a3b6cf2eed16e68e1a5ebf3ec11ba3bbd26",
+   "playMs": 120000,
+   "warmedBy": "(default)",
+   "fpsSteady": 60,
+   "fpsOverall": 60,
+   "rafIntervals": {
+    "n": 7200,
+    "min": 16.5,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "mean": 16.67,
+    "sd": 0.06,
+    "over50": 0,
+    "over100": 0,
+    "over250": 0
+   },
+   "rafCallbacks": 7201,
+   "draws": 7200,
+   "drawsPerSec": 60,
+   "trueDrawMsPerDraw": 7.265,
+   "legacyPreMinimapMsPerDraw": 5.511,
+   "minimapMsPerDraw": 1.754,
+   "frameAdvance": 2383,
+   "contentAdvanceMs": 119936,
+   "consoleErrors": 0,
+   "afterErrors": null,
+   "hostCpuPercentWindow": 31.5,
+   "rssAfterGcMB": 1852.3,
+   "heapAfterGcMB": 35.45,
+   "activeRafRate": 0.9999,
+   "oldActivePaintRate": 0.3085,
+   "oldRateNote": "old metric counts only unit 2959 presence in trace x; mid-run unit leaves rows -> not an interpolation failure; activeRafRate is authoritative"
+  }
+ },
+ "pixelDiff": {
+  "smoke_vs_r32_default_30s": {
+   "diffBytes": 0,
+   "maxDiff": 0
+  },
+  "long120_end_vs_r32_default_120s": {
+   "diffBytes": 0,
+   "maxDiff": 0
+  }
+ },
+ "reference": {
+  "r32_default_30s_n9_median": {
+   "fpsSteady": 59.44,
+   "trueDrawMsPerDraw": 13.489,
+   "legacyPreMinimapMsPerDraw": 11.711,
+   "minimapMsPerDraw": 1.828,
+   "rafMax": 33.4
+  },
+  "r32_default_120s": {
+   "fpsOverall": 58.71,
+   "trueDraw": 13.895,
+   "legacy": 12.038,
+   "minimap": 1.856,
+   "rafMax": 33.5
+  },
+  "r30_default_120s": {
+   "fpsOverall": 60,
+   "trueDraw": 8.418,
+   "legacy": 6.641,
+   "minimap": 1.776,
+   "rafMax": 16.8
+  }
+ }
+}

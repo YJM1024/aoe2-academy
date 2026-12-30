@@ -1,0 +1,88 @@
+program	file	stage	target	cbuffer	cb_size	variables(name@offset:size)	srvs(name@bindPoint)	samplers
+CombineTerrainSpriteSMP	CombineTerrainSpriteSMP_ps.so	ps	0xffff0400	$Globals	336	g_default_transform@0:16 | g_OptionBloom@16:4 | g_OptionBloomIntensity@20:4 | g_OptionColorCorrectionIntensity@24:4 | g_OptionColorCorrection@28:4 | g_OptionDistanceFog@32:4 | g_OptionDistanceFogIntensity@36:4 | g_OptionFog@40:4 | g_OptionFogIntensity@44:4 | g_OptionFogBorder@48:4 | g_OptionFogBorderIntensity@52:4 | g_OptionVignette@56:4 | g_OptionVignetteIntensity@60:4 | g_OptionGammaIntensity@64:4 | g_OptionDamage@68:4 | g_FogWeakness@72:4 | g_Time@76:4 | g_FogTintColor@80:12 | g_FogScreenULOffsets@96:8 | g_Res@112:16 | g_fogFadeAmount@128:4 | g_fogCellSize@132:4 | gPostGamma@136:4 | gPostSaturation@140:4 | gPostContrast@144:4 | gPostBrightness@148:4 | gPostTintFactor@152:4 | gPostTintColor@160:12 | g_TerrainTintColor@176:12 | g_BloomTerrainCorrection@188:4 | g_ShadowStrength@192:4 | g_ShadowColor@196:12 | g_DistanceFogVisibleIntensity@208:4 | g_DistanceFogColor@212:12 | g_CloudStrength@224:4 | g_CloudSize@228:4 | g_CloudVector@232:8 | g_VignetteIntensity@240:4 | g_VignetteBorder@244:8 | g_VignetteRadius@252:4 | g_VignetteSmoothness@256:4 | g_VignetteColor@260:12 | g_zoom@272:4 | g_SpriteResolution@276:4 | g_smpUVoffset@280:8 | vLightColorDiffuse@288:12 | vLightColorAmbient@304:12 | vLightColorBase@320:12	g_TerrainTexture@t0 | g_TerrainAttributeTexture@t1 | g_SceneRGBTexture@t2 | g_ModulationTexture@t3 | g_MetaTexture@t4	sPoint,sBilinear
+CombineTerrainSpriteSMP	CombineTerrainSpriteSMP_vs.so	vs	0xfffe0400	$Globals	336	g_default_transform@0:16 | g_OptionBloom@16:4 | g_OptionBloomIntensity@20:4 | g_OptionColorCorrectionIntensity@24:4 | g_OptionColorCorrection@28:4 | g_OptionDistanceFog@32:4 | g_OptionDistanceFogIntensity@36:4 | g_OptionFog@40:4 | g_OptionFogIntensity@44:4 | g_OptionFogBorder@48:4 | g_OptionFogBorderIntensity@52:4 | g_OptionVignette@56:4 | g_OptionVignetteIntensity@60:4 | g_OptionGammaIntensity@64:4 | g_OptionDamage@68:4 | g_FogWeakness@72:4 | g_Time@76:4 | g_FogTintColor@80:12 | g_FogScreenULOffsets@96:8 | g_Res@112:16 | g_fogFadeAmount@128:4 | g_fogCellSize@132:4 | gPostGamma@136:4 | gPostSaturation@140:4 | gPostContrast@144:4 | gPostBrightness@148:4 | gPostTintFactor@152:4 | gPostTintColor@160:12 | g_TerrainTintColor@176:12 | g_BloomTerrainCorrection@188:4 | g_ShadowStrength@192:4 | g_ShadowColor@196:12 | g_DistanceFogVisibleIntensity@208:4 | g_DistanceFogColor@212:12 | g_CloudStrength@224:4 | g_CloudSize@228:4 | g_CloudVector@232:8 | g_VignetteIntensity@240:4 | g_VignetteBorder@244:8 | g_VignetteRadius@252:4 | g_VignetteSmoothness@256:4 | g_VignetteColor@260:12 | g_zoom@272:4 | g_SpriteResolution@276:4 | g_smpUVoffset@280:8 | vLightColorDiffuse@288:12 | vLightColorAmbient@304:12 | vLightColorBase@320:12		
+CopyDirect	CopyDirect_ps.so	ps	0xffff0400	$Globals	32	g_default_transform@0:16 | gDoBloom@16:4	g_Texture@t0 | g_BloomTexture@t1	sPoint,sBilinear
+CopyDirect	CopyDirect_vs.so	vs	0xfffe0400	$Globals	32	g_default_transform@0:16 | gDoBloom@16:4		
+HUDIcons	HUDIcons_ps.so	ps	0xffff0400				g_icon@t0	sPoint
+HUDIcons	HUDIcons_vs.so	vs	0xfffe0400	$Globals	16	g_default_transform@0:16		
+HUDOverlayWires	HUDOverlayWires_ps.so	ps	0xffff0400					
+HUDOverlayWires	HUDOverlayWires_vs.so	vs	0xfffe0400	$Globals	32	g_default_transform@0:16 | g_viewSizes@16:8		
+HUDStatusBars	HUDStatusBars_ps.so	ps	0xffff0400					
+HUDStatusBars	HUDStatusBars_vs.so	vs	0xfffe0400	$Globals	16	g_default_transform@0:16		
+HUDTerrainWires	HUDTerrainWires_ps.so	ps	0xffff0400				g_metaTexture@t0	sPoint
+HUDTerrainWires	HUDTerrainWires_vs.so	vs	0xfffe0400	$Globals	32	g_default_transform@0:16 | g_viewResXY@16:8		
+ImGui_SLD	ImGui_SLD_ps.so	ps	0xffff0400	$Globals	112	g_default_transform@0:16 | ProjectionMatrix@16:64 | g_TeamColor@80:16 | g_bHasTeamTexture@96:4 | g_TeamLuminance@100:4 | g_bTeamColorLegacyMode@104:4	g_DiffuseTexture@t0 | g_TeamTexture@t1	sPoint
+ImGui_SLD	ImGui_SLD_vs.so	vs	0xfffe0400	$Globals	112	g_default_transform@0:16 | ProjectionMatrix@16:64 | g_TeamColor@80:16 | g_bHasTeamTexture@96:4 | g_TeamLuminance@100:4 | g_bTeamColorLegacyMode@104:4		
+ImGui_SMX	ImGui_SMX_ps.so	ps	0xffff0400	$Globals	96	g_default_transform@0:16 | ProjectionMatrix@16:64 | g_PaletteIndex@80:4 | g_TeamColorIndex@84:4	g_HDNTexture@t0 | g_HDNPaletteTexture@t1	sPoint
+ImGui_SMX	ImGui_SMX_vs.so	vs	0xfffe0400	$Globals	96	g_default_transform@0:16 | ProjectionMatrix@16:64 | g_PaletteIndex@80:4 | g_TeamColorIndex@84:4		
+MouseIcon	MouseIcon_ps.so	ps	0xffff0400				g_icon@t0	sPoint
+MouseIcon	MouseIcon_vs.so	vs	0xfffe0400	$Globals	80	g_default_transform@0:16 | g_pos_scale@16:16 | g_pos_base@32:16 | g_uv_scale@48:8 | g_uv_base@56:8 | g_color@64:16		
+Particles	Particles_ps.so	ps	0xffff0400	$Globals	128	g_default_transform@0:16 | g_mWorldViewProjection@16:64 | g_DepthTransform@80:16 | g_smpUVoffset@96:8 | g_XYRes@104:8 | g_Zoom@112:4	g_DepthTexture@t0 | g_AtlasTexture@t1	sPoint
+Particles	Particles_vs.so	vs	0xfffe0400	$Globals	128	g_default_transform@0:16 | g_mWorldViewProjection@16:64 | g_DepthTransform@80:16 | g_smpUVoffset@96:8 | g_XYRes@104:8 | g_Zoom@112:4		
+SpriteShadows	SpriteShadows_ps.so	ps	0xffff0400				g_shadowAtlases@t0 | g_metaTexture@t8	sPoint
+SpriteShadows	SpriteShadows_vs.so	vs	0xfffe0400	$Globals	16	g_default_transform@0:16		
+SpritesSLD	SpritesSLD_ps.so	ps	0xffff0400	$Globals	496	g_default_transform@0:16 | g_spriteTintColors@16:128 | g_spriteTeamColors@144:144 | g_spriteOutlineColors@288:144 | g_viewSizes@432:16 | g_passID@448:4 | g_terrainTintColor@452:12 | g_optionColorCorrection@464:4 | g_timeMillis@468:4 | g_tintPulseFreq@472:4 | g_damageAtlasOffset@476:4 | g_teamAtlasOffset@480:4 | gTeamLuminance@484:4 | gTeamColorMode@488:4	g_diffuseAtlases@t0 | g_damageAtlases@t5 | g_teamAtlases@t9 | g_metaTexture@t14 | g_terrainAttrSurface@t15	sPoint
+SpritesSLD	SpritesSLD_vs.so	vs	0xfffe0400	$Globals	496	g_default_transform@0:16 | g_spriteTintColors@16:128 | g_spriteTeamColors@144:144 | g_spriteOutlineColors@288:144 | g_viewSizes@432:16 | g_passID@448:4 | g_terrainTintColor@452:12 | g_optionColorCorrection@464:4 | g_timeMillis@468:4 | g_tintPulseFreq@472:4 | g_damageAtlasOffset@476:4 | g_teamAtlasOffset@480:4 | gTeamLuminance@484:4 | gTeamColorMode@488:4		
+Sprites	Sprites_ps.so	ps	0xffff0400	$Globals	208	g_default_transform@0:16 | g_spriteTintColors@16:128 | g_viewSizes@144:16 | g_passID@160:4 | g_terrainTintColor@164:12 | g_optionColorCorrection@176:4 | g_timeMillis@180:4 | g_tintPulseFreq@184:4 | g_damageAtlasOffset@188:4 | g_teamAtlasOffset@192:4	g_diffuseAtlases@t0 | g_damageAtlases@t5 | g_metaTexture@t9 | g_HDNPaletteTexture@t10 | g_terrainAttrSurface@t11	sPoint
+Sprites	Sprites_vs.so	vs	0xfffe0400	$Globals	208	g_default_transform@0:16 | g_spriteTintColors@16:128 | g_viewSizes@144:16 | g_passID@160:4 | g_terrainTintColor@164:12 | g_optionColorCorrection@176:4 | g_timeMillis@180:4 | g_tintPulseFreq@184:4 | g_damageAtlasOffset@188:4 | g_teamAtlasOffset@192:4		
+TerrainAttributes	TerrainAttributes_ps.so	ps	0xffff0400	$Globals	32	g_default_transform@0:16 | g_OptionFogBorder@16:4	g_VisibilityTexture@t0 | g_LightmapTexture@t1	sBilinear
+TerrainBlend	TerrainBlend_ps.so	ps	0xffff0400	$Globals	32	g_default_transform@0:16 | g_OverlayForEdges@16:4	g_TileTexture@t0 | g_LayerTexture@t1 | g_MaskTexture@t2 | g_BlendTexture@t3	sBilinear,sAnisotropic
+TerrainBlend	TerrainBlend_vs.so	vs	0xfffe0400	$Globals	96	g_default_transform@0:16 | g_mWorldViewProjection@16:64 | g_mapWidth@80:4 | g_mapHeight@84:4		
+TerrainLightmapDebug	TerrainLightmapDebug_ps.so	ps	0xffff0400				g_LightmapTexture@t0	sBilinear
+TerrainSelect	TerrainSelect_ps.so	ps	0xffff0400	$Globals	32	g_default_transform@0:16 | g_SelectionIntensity@16:4		
+TerrainSolidLayer	TerrainSolidLayer_ps.so	ps	0xffff0400				g_TileTexture@t0 | g_LayerTexture@t1 | g_MaskTexture@t2	sBilinear,sAnisotropic
+TerrainSolid	TerrainSolid_ps.so	ps	0xffff0400				g_TileTexture@t0	sAnisotropic
+TerrainSolid	TerrainSolid_vs.so	vs	0xfffe0400	$Globals	80	g_mWorldViewProjection@0:64 | g_mapWidth@64:4 | g_mapHeight@68:4		
+TerrainWireframe	TerrainWireframe_ps.so	ps	0xffff0400	$Globals	32	g_default_transform@0:16 | g_Color@16:16		
+TestPositionColorRot	TestPositionColorRot_ps.so	ps	0xffff0400					
+TestPositionColorRot	TestPositionColorRot_vs.so	vs	0xfffe0400	$Globals	16	g_vertexRot@0:8		
+TestPositionUv	TestPositionUv_ps.so	ps	0xffff0400				gTexture@t0	sPoint
+TestPositionUv	TestPositionUv_vs.so	vs	0xfffe0400					
+TransformPCT	TransformPCT_ps.so	ps	0xffff0400				gTexture@t0	sPoint
+TransformPCT	TransformPCT_vs.so	vs	0xfffe0400	$Globals	80	g_default_transform@0:16 | gWorldViewProjection@16:64		
+TriangleTest	TriangleTest_ps.so	ps	0xffff0400	$Globals	16	g_VertexTestFloat@0:8 | g_PixelTestFloat@8:4	g_Texture@t0	sPoint
+TriangleTest	TriangleTest_vs.so	vs	0xfffe0400	$Globals	16	g_VertexTestFloat@0:8 | g_PixelTestFloat@8:4		
+VideoSubtitleElement	VideoSubtitleElement_ps.so	ps	0xffff0400	$Globals	32	g_default_transform@0:16 | g_Color@16:16	g_Texture@t0	sBilinear
+VideoSubtitleElement	VideoSubtitleElement_vs.so	vs	0xfffe0400					
+VideoWebM	VideoWebM_ps.so	ps	0xffff0400				g_Texture@t0	sPoint
+VideoWebM	VideoWebM_vs.so	vs	0xfffe0400					
+Video	Video_ps.so	ps	0xffff0400				g_Texture@t0	sPoint
+Video	Video_vs.so	vs	0xfffe0400					
+WaterBlend	WaterBlend_ps.so	ps	0xffff0400				g_BlendTexture@t0	sBilinear
+WaterBlend	WaterBlend_vs.so	vs	0xfffe0400	$Globals	80	g_default_transform@0:16 | g_mWorldViewProjection@16:64		
+Water	Water_ps.so	ps	0xffff0400	$Globals	160	g_default_transform@0:16 | g_seaFloorIntensity@16:4 | g_skyIntensity@20:4 | g_specularIntensity@24:4 | g_specularPower@28:4 | g_waveAnimationSpeed@32:4 | g_waveRepeatLength@36:4 | g_waveAmplitude@40:4 | g_mapScale@44:4 | g_seaFloorScale@48:4 | g_lightDirection@52:12 | g_specularColor@64:12 | g_waterColour@80:12 | g_skyColor@96:12 | g_skyDomeMtx@112:24 | g_time@136:4 | g_terrainScale@140:4 | g_SampleBlendTexture@144:4	g_WaterSurfaceTexture@t0 | g_SeaFloorTexture@t1 | g_SkyDomeTexture@t2 | g_VisibilityTexture@t3 | g_WaterDepthTexture@t4 | g_WaterBeachBlendStrengthSurface@t5	sBilinear,sBilinearWrap
+Water	Water_vs.so	vs	0xfffe0400	$Globals	112	g_default_transform@0:16 | g_mapWidth@16:4 | g_mapHeight@20:4 | g_EyePos@32:12 | g_mWorldViewProjection@48:64		
+WaveAnim	WaveAnim_ps.so	ps	0xffff0400				g_WaterAnim1a@t0 | g_WaterAnim1b@t1 | g_WaterAnim1c@t2 | g_WaterAnim1d@t3	sBilinear
+WaveAnim	WaveAnim_vs.so	vs	0xfffe0400	$Globals	64	g_mWorldViewProjection@0:64		
+antialias	antialias_ps.so	ps	0xffff0400	$Globals	80	g_default_transform@0:16 | gScreenDim@16:8 | g_OptionAntiAlias@24:4 | g_OptionEdgeBlur@28:4 | g_OptionEdgeBlurIntensity@32:4 | g_OptionUnsharp@36:4 | g_OptionUnsharpIntensity@40:4 | g_BlurBorder@48:8 | g_BlurRadius@56:4 | g_BlurSmoothness@60:4 | g_BlurIntensity@64:4 | g_AASampleSize@68:4	gTexture0@t0	sBilinear
+antialias	antialias_vs.so	vs	0xfffe0400	$Globals	80	g_default_transform@0:16 | gScreenDim@16:8 | g_OptionAntiAlias@24:4 | g_OptionEdgeBlur@28:4 | g_OptionEdgeBlurIntensity@32:4 | g_OptionUnsharp@36:4 | g_OptionUnsharpIntensity@40:4 | g_BlurBorder@48:8 | g_BlurRadius@56:4 | g_BlurSmoothness@60:4 | g_BlurIntensity@64:4 | g_AASampleSize@68:4		
+bloomfilterhorz12	bloomfilterhorz12_ps.so	ps	0xffff0400	$Globals	272	g_default_transform@0:16 | gBloomFilterTapSamplesAndScales@16:256	gTexture0@t0	sBilinear
+bloomfilterhorz12	bloomfilterhorz12_vs.so	vs	0xfffe0400	$Globals	272	g_default_transform@0:16 | gBloomFilterTapSamplesAndScales@16:256		
+bloomfilterhorz16	bloomfilterhorz16_ps.so	ps	0xffff0400	$Globals	272	g_default_transform@0:16 | gBloomFilterTapSamplesAndScales@16:256	gTexture0@t0	sBilinear
+bloomfilterhorz16	bloomfilterhorz16_vs.so	vs	0xfffe0400	$Globals	272	g_default_transform@0:16 | gBloomFilterTapSamplesAndScales@16:256		
+bloomfilterhorz4	bloomfilterhorz4_ps.so	ps	0xffff0400	$Globals	272	g_default_transform@0:16 | gBloomFilterTapSamplesAndScales@16:256	gTexture0@t0	sBilinear
+bloomfilterhorz4	bloomfilterhorz4_vs.so	vs	0xfffe0400	$Globals	272	g_default_transform@0:16 | gBloomFilterTapSamplesAndScales@16:256		
+bloomfilterhorz8	bloomfilterhorz8_ps.so	ps	0xffff0400	$Globals	272	g_default_transform@0:16 | gBloomFilterTapSamplesAndScales@16:256	gTexture0@t0	sBilinear
+bloomfilterhorz8	bloomfilterhorz8_vs.so	vs	0xfffe0400	$Globals	272	g_default_transform@0:16 | gBloomFilterTapSamplesAndScales@16:256		
+bloomfiltervert12	bloomfiltervert12_ps.so	ps	0xffff0400	$Globals	288	g_default_transform@0:16 | gBloomFilterTapSamplesAndScales@16:256 | gBloomTintColor@272:12	gTexture0@t0	sBilinear
+bloomfiltervert12	bloomfiltervert12_vs.so	vs	0xfffe0400	$Globals	288	g_default_transform@0:16 | gBloomFilterTapSamplesAndScales@16:256 | gBloomTintColor@272:12		
+bloomfiltervert16	bloomfiltervert16_ps.so	ps	0xffff0400	$Globals	288	g_default_transform@0:16 | gBloomFilterTapSamplesAndScales@16:256 | gBloomTintColor@272:12	gTexture0@t0	sBilinear
+bloomfiltervert16	bloomfiltervert16_vs.so	vs	0xfffe0400	$Globals	288	g_default_transform@0:16 | gBloomFilterTapSamplesAndScales@16:256 | gBloomTintColor@272:12		
+bloomfiltervert4	bloomfiltervert4_ps.so	ps	0xffff0400	$Globals	288	g_default_transform@0:16 | gBloomFilterTapSamplesAndScales@16:256 | gBloomTintColor@272:12	gTexture0@t0	sBilinear
+bloomfiltervert4	bloomfiltervert4_vs.so	vs	0xfffe0400	$Globals	288	g_default_transform@0:16 | gBloomFilterTapSamplesAndScales@16:256 | gBloomTintColor@272:12		
+bloomfiltervert8	bloomfiltervert8_ps.so	ps	0xffff0400	$Globals	288	g_default_transform@0:16 | gBloomFilterTapSamplesAndScales@16:256 | gBloomTintColor@272:12	gTexture0@t0	sBilinear
+bloomfiltervert8	bloomfiltervert8_vs.so	vs	0xfffe0400	$Globals	288	g_default_transform@0:16 | gBloomFilterTapSamplesAndScales@16:256 | gBloomTintColor@272:12		
+colorPT	colorPT_ps.so	ps	0xffff0400	$Globals	32	g_default_transform@0:16 | gConstantColor@16:16	gTexture@t0	sPoint
+colorPT	colorPT_vs.so	vs	0xfffe0400					
+downsample4	downsample4_ps.so	ps	0xffff0400	$Globals	128	g_default_transform@0:16 | g_OptionBloomIntensity@16:4 | gDownSample4Offsets@32:64 | gBloomSceneIntensity@96:12 | gBloomThreshold@108:4 | gBloomTintColor@112:12 | gBloomSaturation@124:4	gTexture0@t0	sBilinear
+downsample4	downsample4_vs.so	vs	0xfffe0400	$Globals	128	g_default_transform@0:16 | g_OptionBloomIntensity@16:4 | gDownSample4Offsets@32:64 | gBloomSceneIntensity@96:12 | gBloomThreshold@108:4 | gBloomTintColor@112:12 | gBloomSaturation@124:4		
+ember	ember_ps.so	ps	0xffff0400					
+ember	ember_vs.so	vs	0xfffe0400	$Globals	16	Aspect@0:4		
+font	font_ps.so	ps	0xffff0400	$Globals	80	g_default_transform@0:16 | g_color@16:16 | g_transform@32:16 | g_offset@48:12 | g_smooth@64:8	g_texture@t0	sBilinear
+font	font_vs.so	vs	0xfffe0400	$Globals	80	g_default_transform@0:16 | g_color@16:16 | g_transform@32:16 | g_offset@48:12 | g_smooth@64:8		
+mdsf_font_multiple	mdsf_font_multiple_ps.so	ps	0xffff0400	$Globals	112	g_default_transform@0:16 | offsetPosition@16:12 | srcTextureWidth@28:4 | fontColor@32:16 | outlineWidth@48:4 | outlineColor@64:16 | transform@80:16 | filtering@96:4	diffuseTexture1@t0 | diffuseTexture2@t1 | diffuseTexture3@t2 | diffuseTexture4@t3 | diffuseTexture5@t4 | diffuseTexture6@t5	sBilinear
+mdsf_font_multiple	mdsf_font_multiple_vs.so	vs	0xfffe0400	$Globals	112	g_default_transform@0:16 | offsetPosition@16:12 | srcTextureWidth@28:4 | fontColor@32:16 | outlineWidth@48:4 | outlineColor@64:16 | transform@80:16 | filtering@96:4		
+mdsf_font	mdsf_font_ps.so	ps	0xffff0400	$Globals	96	g_default_transform@0:16 | offsetPosition@16:12 | srcTextureWidth@28:4 | fontColor@32:16 | outlineWidth@48:4 | outlineColor@64:16 | transform@80:16	diffuseTexture1@t0	sBilinear
+mdsf_font	mdsf_font_vs.so	vs	0xfffe0400	$Globals	96	g_default_transform@0:16 | offsetPosition@16:12 | srcTextureWidth@28:4 | fontColor@32:16 | outlineWidth@48:4 | outlineColor@64:16 | transform@80:16		
+widgetui	widgetui_ps.so	ps	0xffff0400	$Globals	32	g_default_transform@0:16 | g_ColorOnly@16:4 | g_FilterEnable@20:4	g_Texture@t0	sBilinear
+widgetui	widgetui_vs.so	vs	0xfffe0400	$Globals	32	g_default_transform@0:16 | g_ColorOnly@16:4 | g_FilterEnable@20:4		

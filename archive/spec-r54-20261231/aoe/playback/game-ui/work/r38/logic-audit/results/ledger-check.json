@@ -1,0 +1,100 @@
+{
+ "generatedBy": "scripts/check_ledger.py",
+ "root": "/Users/yangjunmin/dsh-workspaces/aoe",
+ "hashes": {
+  "public/app.js": {
+   "sha256_16": "b4812c6d6bc71f0c",
+   "expected16": "b4812c6d6bc71f0c",
+   "match": true
+  },
+  "public/colorlight.js": {
+   "sha256_16": "705f9badc3ec00da",
+   "expected16": "705f9badc3ec00da",
+   "match": true
+  },
+  "public/colorpipe.js": {
+   "sha256_16": "8c274650bb384a79",
+   "expected16": "8c274650bb384a79",
+   "match": true
+  },
+  "public/index.html": {
+   "sha256_16": "d4cf14ca4a59bcc5",
+   "expected16": "d4cf14ca4a59bcc5",
+   "match": true
+  },
+  "public/app.css": {
+   "sha256_16": "8c4cb97c2218f3e5",
+   "expected16": "8c4cb97c2218f3e5",
+   "match": true
+  }
+ },
+ "expected": {
+  "public/app.js": "b4812c6d6bc71f0c",
+  "public/colorlight.js": "705f9badc3ec00da",
+  "public/colorpipe.js": "8c274650bb384a79",
+  "public/index.html": "d4cf14ca4a59bcc5",
+  "public/app.css": "8c4cb97c2218f3e5"
+ },
+ "tracks": {
+  "audio.tsv": {
+   "rows": 72,
+   "badRows": 0,
+   "counts": {
+    "PARTIAL": 40,
+    "ALIGNED": 8,
+    "UNPROVEN": 11,
+    "ABSENT": 13
+   }
+  },
+  "camera-state-controls-engine.tsv": {
+   "rows": 91,
+   "badRows": 0,
+   "counts": {
+    "ALIGNED": 36,
+    "ABSENT": 25,
+    "CONFLICT": 2,
+    "UNPROVEN": 9,
+    "PARTIAL": 16,
+    "OPTIN": 3
+   }
+  },
+  "hud-menus-overlays.tsv": {
+   "rows": 75,
+   "badRows": 0,
+   "counts": {
+    "ALIGNED": 15,
+    "PARTIAL": 28,
+    "ABSENT": 13,
+    "UNPROVEN": 8,
+    "CONFLICT": 8,
+    "OPTIN": 3
+   }
+  },
+  "world-color-fog-terrain-sprites-fx.tsv": {
+   "rows": 113,
+   "badRows": 0,
+   "counts": {
+    "CONFLICT": 7,
+    "PARTIAL": 37,
+    "ALIGNED": 13,
+    "UNPROVEN": 12,
+    "ABSENT": 38,
+    "OPTIN": 6
+   }
+  }
+ },
+ "issues": [],
+ "warnings": [
+  "hud-menus-overlays.tsv:62 MEN-20: ref file not found: extract-hud-extra.mjs",
+  "hud-menus-overlays.tsv:63 MEN-22: ref file not found: options.js"
+ ],
+ "totals": {
+  "ABSENT": 89,
+  "ALIGNED": 72,
+  "CONFLICT": 17,
+  "OPTIN": 12,
+  "PARTIAL": 121,
+  "UNPROVEN": 40
+ },
+ "totalRows": 351
+}

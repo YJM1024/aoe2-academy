@@ -1,0 +1,118 @@
+{
+ "schema": "aoe-w5-r14-clean-perf-preregistration/1",
+ "registered_at": "2026-12-22T15:42:33+08:00",
+ "registration_note": "Design constants (labels, ITT/outlier rule, launch gate, C1..C10 thresholds) were fixed in scripts/run_perf_clean_r14.sh + scripts/analyze_clean_perf_r14.py (copied from R12 with only label/app-hash changes) before the rounds; this JSON was materialized from those constants after the 9 rounds completed, because the R14 adapter had not emitted it. Not a blind timestamped pre-registration; no label or threshold was changed after observing data. Round slot r4: first attempt hung after play-sleep and was killed (rc 143); rerun into the same slot r14-hudnext-clean-r4; see report for details.",
+ "purpose": "R14 HUD-NEXT promotion acceptance: quiet-window perf audit of the NEW DEFAULT (no query) = HUD-NEXT minimap icons on (plus pre-existing HUD fix/underlays), same design/口径 as R12/R10 (N=9, ITT, bench-final frame1200 playMs6000 --disable-gpu).",
+ "subject": {
+  "app_sha256": "c6b3250278ccae2afc9d4492c81f04f8142cb67ab3bf2a48915c4985aeac723b",
+  "app_bytes": 250927,
+  "css_sha256": "0bf0da725a79a3fe6283ad93ff19b1d8997b80a1cf7bb826cd9b99045a9ed835",
+  "index_sha256": "a89aaf07c6815d57bba07a6dd41b1a42b5445072c98507e8c18040f0569ec2dd",
+  "ui_fonts_sha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+  "server_mjs_sha256": "8f03040b2b5fdde6fab3fc526b6232a06b1b4ba9aaa4659382e5a10e7d307c49",
+  "query": "",
+  "frame": 1200,
+  "playMs": 6000,
+  "disable_gpu": true,
+  "snapshot_note": "snapshot/ = byte copy of playback/game-ui/public at 14:49 CST; bench-final --app points at snapshot/app.js, index/css/ui-fonts read from snapshot/ (same isolation as R10/R12).",
+  "snapshot_matches_public": true
+ },
+ "harness": {
+  "bench_final_mjs_sha256": "c037c5fa6fc055095530fa01ec9ac625ae5be4f0213465e2bea48a15d6924cb9",
+  "bench_final_equals_r10": true,
+  "runner_sha256": "019978fbcc3d736686de9deb5d02247c573c97298ba6b0c708c608a4d61397e9",
+  "analyzer_sha256": "40883ced2656172111a5171017e231445760f17da300e9392e6ffe201558d4db"
+ },
+ "design": {
+  "N": 9,
+  "labels": [
+   "r14-hudnext-clean-r1",
+   "r14-hudnext-clean-r2",
+   "r14-hudnext-clean-r3",
+   "r14-hudnext-clean-r4",
+   "r14-hudnext-clean-r5",
+   "r14-hudnext-clean-r6",
+   "r14-hudnext-clean-r7",
+   "r14-hudnext-clean-r8",
+   "r14-hudnext-clean-r9"
+  ],
+  "order": "sequential r1..r9 (r4 slot rerun once after a hung first attempt)",
+  "ITT": true,
+  "keep_all_rounds": true,
+  "launch_gate": "loadavg1 <= 8.0 and no other bench-final/w5_smoke/w5_full_tour_current/run29_mac/final_live/w1_live_ab/w5_cold_verify/capture18_r14 process; gate sampled immediately before each launch (R12/R10 same gate).",
+  "outliers": "pre-defined (same as R10/R12): |draw deviation from median|>10% or |trueDraw deviation from median|>20% -> flagged outlier, excluded from CLEAN subset only; still in ITT.",
+  "clean_subset": "rounds not flagged outlier and meeting clean-subset criteria (p50<=83.5, p90<=100.2, rafActive>=0.98, draws>=65, paint>=0.999)",
+  "expected_golden": {
+   "note": "R14 default changes HUD pixels vs R12 default golden 825393… (3 static minimap icons); new-default golden sha is NOT known before the run. Criterion: all 9 rounds produce byte-identical PNG sha equal to round 1 (9/9 stability). The 18-frame capture separately proved default shots byte-identical to R13 opt-in all-hd-*.png and optout shots identical to R12 default shots."
+  }
+ },
+ "r10_reference_itt": {
+  "N": 9,
+  "median_playingDraws": 69,
+  "p50": 83.3,
+  "p90": 100.0,
+  "activePaintRate": 1.0,
+  "rafActiveRate": 0.9857,
+  "trueDrawMsPerDraw": 10.81,
+  "clean_n": 7,
+  "errors": 0
+ },
+ "r12_reference_itt": {
+  "N": 9,
+  "median_playingDraws": 69,
+  "drawCountInWindow": 73,
+  "p50": 83.3,
+  "p90": 100.0,
+  "activePaintRate": 1.0,
+  "rafActiveRate": 0.9857,
+  "trueDrawMsPerDraw": 10.77,
+  "windowMs": 6489,
+  "rafPlayingFrames": 70,
+  "clean_n": 6,
+  "errors": 0,
+  "golden": "825393222706209e48aeeb612f1ff875675247fdf7d5dd28f910a6b0d32b4937"
+ },
+ "prereg_criteria": [
+  {
+   "id": "C1",
+   "text": "9/9 rounds: consoleErrors empty, fatal null"
+  },
+  {
+   "id": "C2",
+   "text": "9/9 rounds: shot PNG 1920x1080 non-empty; shot sha256 identical across all 9 and equal to round-1 sha (new-default frame1200 golden reproducible 9/9)"
+  },
+  {
+   "id": "C3",
+   "text": "9/9 rounds inputs: appSha256=c6b32502…(250927B), query=\"\", frame=1200, playMs=6000, disableGpu=true"
+  },
+  {
+   "id": "C4",
+   "text": "median playingDraws (interp.playingDraws) >= 65"
+  },
+  {
+   "id": "C5",
+   "text": "median rAF interval p50 <= 83.5 ms"
+  },
+  {
+   "id": "C6",
+   "text": "median rAF interval p90 <= 100.2 ms"
+  },
+  {
+   "id": "C7",
+   "text": "median activePaintRate >= 0.999"
+  },
+  {
+   "id": "C8",
+   "text": "median rafActiveRate >= 0.98"
+  },
+  {
+   "id": "C9",
+   "text": "median trueDrawMsPerDraw within [10.27, 11.35] ms (R10 10.81 ±5%); >11.35 = perf regression; below 10.27 faster-not-regression"
+  },
+  {
+   "id": "C10",
+   "text": "informational: default frame1200 shot sha != R12 default golden 825393… (HUDNEXT changed pixels on default route)"
+  }
+ ],
+ "decision_rule": "GO if C1–C9 all met (C10 informational). Any FAIL -> report honestly + recommend NO-GO/rollback to lead."
+}

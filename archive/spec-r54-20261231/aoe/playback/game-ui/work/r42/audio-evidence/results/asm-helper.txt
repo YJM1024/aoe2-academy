@@ -1,0 +1,147 @@
+0x10112b72c: movi	d4, #0000000000000000
+0x10112b730: cmp	w0, #4
+0x10112b734: b.gt	#0x10112b798
+0x10112b738: cmp	w0, #1
+0x10112b73c: b.gt	#0x10112b7bc
+0x10112b740: cbz	w0, #0x10112b868
+0x10112b744: cmp	w0, #1
+0x10112b748: b.ne	#0x10112b860
+0x10112b74c: mov	w8, #0xf983
+0x10112b750: movk	w8, #0x3fa2, lsl #16
+0x10112b754: fmov	s2, w8
+0x10112b758: fmul	s4, s0, s0
+0x10112b75c: mov	w8, #0x817a
+0x10112b760: movk	w8, #0xbecf, lsl #16
+0x10112b764: fmov	s5, w8
+0x10112b768: fmul	s4, s4, s5
+0x10112b76c: fmadd	s0, s0, s2, s4
+0x10112b770: mov	w8, #0x6666
+0x10112b774: movk	w8, #0x3e66, lsl #16
+0x10112b778: fmov	s2, w8
+0x10112b77c: mov	w8, #0x6666
+0x10112b780: movk	w8, #0x3f46, lsl #16
+0x10112b784: fmov	s4, w8
+0x10112b788: fmadd	s2, s0, s2, s4
+0x10112b78c: fmul	s0, s0, s3
+0x10112b790: fmadd	s0, s0, s2, s1
+0x10112b794: ret	
+0x10112b798: cmp	w0, #6
+0x10112b79c: b.gt	#0x10112b840
+0x10112b7a0: cmp	w0, #5
+0x10112b7a4: b.eq	#0x10112b880
+0x10112b7a8: cmp	w0, #6
+0x10112b7ac: b.ne	#0x10112b860
+0x10112b7b0: fmadd	s0, s0, s0, s0
+0x10112b7b4: fmadd	s0, s0, s3, s1
+0x10112b7b8: ret	
+0x10112b7bc: cmp	w0, #2
+0x10112b7c0: b.eq	#0x10112b8d0
+0x10112b7c4: cmp	w0, #3
+0x10112b7c8: b.ne	#0x10112b860
+0x10112b7cc: mov	w8, #0xfdb
+0x10112b7d0: movk	w8, #0x3fc9, lsl #16
+0x10112b7d4: fmov	s2, w8
+0x10112b7d8: fcmp	s0, s2
+0x10112b7dc: b.le	#0x10112b92c
+0x10112b7e0: mov	w8, #0xfdb
+0x10112b7e4: movk	w8, #0x4049, lsl #16
+0x10112b7e8: fmov	s2, w8
+0x10112b7ec: fsub	s0, s2, s0
+0x10112b7f0: fmul	s2, s0, s0
+0x10112b7f4: mov	w8, #0x8e8f
+0x10112b7f8: movk	w8, #0x38c0, lsl #16
+0x10112b7fc: fmov	s4, w8
+0x10112b800: mov	w8, #0x1741
+0x10112b804: movk	w8, #0xbb88, lsl #16
+0x10112b808: fmov	s5, w8
+0x10112b80c: fmadd	s4, s2, s4, s5
+0x10112b810: mov	w8, #0xa5d9
+0x10112b814: movk	w8, #0x3daa, lsl #16
+0x10112b818: fmov	s5, w8
+0x10112b81c: fmadd	s4, s4, s2, s5
+0x10112b820: mov	w8, #0xffc7
+0x10112b824: movk	w8, #0xbeff, lsl #16
+0x10112b828: fmov	s5, w8
+0x10112b82c: fmadd	s2, s4, s2, s5
+0x10112b830: fmul	s0, s2, s0
+0x10112b834: fmadd	s0, s0, s3, s3
+0x10112b838: fadd	s4, s0, s1
+0x10112b83c: b	#0x10112b860
+0x10112b840: cmp	w0, #7
+0x10112b844: b.eq	#0x10112b8e4
+0x10112b848: cmp	w0, #8
+0x10112b84c: b.ne	#0x10112b860
+0x10112b850: fmul	s2, s0, s0
+0x10112b854: fmul	s0, s0, s3
+0x10112b858: fmadd	s0, s2, s0, s1
+0x10112b85c: ret	
+0x10112b860: fmov	s0, s4
+0x10112b864: ret	
+0x10112b868: fmov	s1, #1.00000000
+0x10112b86c: fsub	s1, s1, s0
+0x10112b870: fmsub	s1, s0, s1, s1
+0x10112b874: fmsub	s0, s0, s1, s1
+0x10112b878: fmsub	s0, s0, s3, s2
+0x10112b87c: ret	
+0x10112b880: fmul	s0, s0, s0
+0x10112b884: mov	w8, #0x3151
+0x10112b888: movk	w8, #0x39fe, lsl #16
+0x10112b88c: fmov	s2, w8
+0x10112b890: mov	w8, #0xad34
+0x10112b894: movk	w8, #0xbca0, lsl #16
+0x10112b898: fmov	s4, w8
+0x10112b89c: fmadd	s2, s0, s2, s4
+0x10112b8a0: mov	w8, #0x9e76
+0x10112b8a4: movk	w8, #0x3e7d, lsl #16
+0x10112b8a8: fmov	s4, w8
+0x10112b8ac: fmadd	s2, s2, s0, s4
+0x10112b8b0: mov	w8, #0xa2e4
+0x10112b8b4: movk	w8, #0x3a36, lsl #16
+0x10112b8b8: fmov	s4, w8
+0x10112b8bc: fmadd	s0, s2, s0, s4
+0x10112b8c0: fmov	s2, #1.00000000
+0x10112b8c4: fminnm	s0, s0, s2
+0x10112b8c8: fmadd	s0, s0, s3, s1
+0x10112b8cc: ret	
+0x10112b8d0: fmov	s2, #-3.00000000
+0x10112b8d4: fadd	s2, s0, s2
+0x10112b8d8: fmul	s0, s0, s3
+0x10112b8dc: fmadd	s0, s2, s0, s1
+0x10112b8e0: ret	
+0x10112b8e4: fmul	s0, s0, s0
+0x10112b8e8: mov	w8, #0x9eb6
+0x10112b8ec: movk	w8, #0x3aa6, lsl #16
+0x10112b8f0: fmov	s1, w8
+0x10112b8f4: mov	w8, #0xef0f
+0x10112b8f8: movk	w8, #0xbd29, lsl #16
+0x10112b8fc: fmov	s4, w8
+0x10112b900: fmadd	s1, s0, s1, s4
+0x10112b904: mov	w8, #0xf486
+0x10112b908: movk	w8, #0x3eff, lsl #16
+0x10112b90c: fmov	s4, w8
+0x10112b910: fmadd	s1, s1, s0, s4
+0x10112b914: mov	w8, #0xff90
+0x10112b918: movk	w8, #0xbf7f, lsl #16
+0x10112b91c: fmov	s4, w8
+0x10112b920: fmadd	s0, s1, s0, s4
+0x10112b924: fmadd	s0, s0, s3, s2
+0x10112b928: ret	
+0x10112b92c: fmul	s2, s0, s0
+0x10112b930: mov	w8, #0x8e8f
+0x10112b934: movk	w8, #0xb8c0, lsl #16
+0x10112b938: fmov	s4, w8
+0x10112b93c: mov	w8, #0x1741
+0x10112b940: movk	w8, #0x3b88, lsl #16
+0x10112b944: fmov	s5, w8
+0x10112b948: fmadd	s4, s2, s4, s5
+0x10112b94c: mov	w8, #0xa5d9
+0x10112b950: movk	w8, #0xbdaa, lsl #16
+0x10112b954: fmov	s5, w8
+0x10112b958: fmadd	s4, s4, s2, s5
+0x10112b95c: mov	w8, #0xffc7
+0x10112b960: movk	w8, #0x3eff, lsl #16
+0x10112b964: fmov	s5, w8
+0x10112b968: fmadd	s2, s4, s2, s5
+0x10112b96c: fmul	s0, s3, s0
+0x10112b970: fmadd	s0, s0, s2, s1
+0x10112b974: ret	

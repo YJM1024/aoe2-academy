@@ -1,0 +1,45 @@
+{
+ "rule": "HUD-F-09-06",
+ "binary": "macOS arm64 Age Of Empires II (shipped app bundle)",
+ "replay_speed_index_field": "+0x7c of object returned by 0x102d0e564 (singleton slot 0x1056a05d8+0x328)",
+ "button_writes": {
+  "Slow (help 300110)": {
+   "index": 0,
+   "at": "0x1032fd89c call getter; 0x1032fd8f0 str wzr [x0,#0x7c]"
+  },
+  "Normal (help 300111)": {
+   "index": 1,
+   "at": "0x1032fd8a0 mov w8,#1; 0x1032fe2a4 str w8 [x0,#0x7c]"
+  },
+  "Fast (help 300112)": {
+   "index": 2,
+   "at": "0x1032fde1c mov w8,#2; 0x1032fe2a4 str w8 [x0,#0x7c]"
+  },
+  "Faster (help 300113)": {
+   "index": 3,
+   "at": "0x1032fe2a0 mov w8,#3; 0x1032fe2a4 str w8 [x0,#0x7c]"
+  }
+ },
+ "multiplier_switch": {
+  "at": "0x1032bff5c, index read 0x1032c00fc, branches 0x1032c00c4..0x1032c0158",
+  "index_0": 0.5,
+  "index_1": 1.0,
+  "index_2": 4.0,
+  "index_3": {
+   "value": "8.0 normally; 16.0 when byte 0x105601de1 != 0",
+   "byte_init_zero": "0x102a0e630 strb wzr,[x11,#0xde1]",
+   "option_string": "0x104213070 'FASTREPLAY', 0x104213090 'Super fast replays during extra fast speed'"
+  }
+ },
+ "inc_dec_functions": {
+  "inc 0x102d01408": "w8=[x0+0x7c]; if w8<2 then w8=2; w8+=1; store. From button range 0..3: 0->3,1->3,2->3,3->4 (index 4 maps to 1.0 in the multiplier switch; no button writes 4).",
+  "dec 0x102d01424": "w8=[x0+0x7c]; if w8>1 keep else 1; w8-=1; store. From 0..3: 0->0,1->0,2->1,3->2 (min 0)."
+ },
+ "widgets": "AgeOfEmpires2Data/widgetui/commandpanel.json ReplayButtons: Slow/Normal/Fast/Faster help 300110-300113, hotkeys REPLAY_SPEED_SLOW/_DEFAULT/_FAST/_FASTER, state materials RecordedGamePlayChapter / DefaultSpeed / SpeedupForward / SpeedupExtraspeedupForward",
+ "text_ids": "help 300110..300113 confirmed in resources/zh/strings key-value file",
+ "not_confirmed": [
+  "Whether the game allows other index values by hotkeys (only the four buttons were traced); speedAllowed in the candidate accepts exactly the four mapped values.",
+  "The FASTREPLAY option UI default is inferred from zero-init of byte 0x105601de1 (0x102a0e630), not from an options menu screenshot."
+ ],
+ "current_web_default": "public/app.js: SPEEDFIT flag, default speedAllowed only v===1; ?speedfit=1 legacy set [0.5,1,2,4,8], SPEED_SLOT_FIT={slow:0.5,fast:2,faster:8}"
+}

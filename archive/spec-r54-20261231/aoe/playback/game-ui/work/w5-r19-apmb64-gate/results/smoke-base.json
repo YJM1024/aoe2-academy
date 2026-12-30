@@ -1,0 +1,343 @@
+{
+ "schema": "aoe-w5-r19-apmb64-gate-smoke/1",
+ "kind": "smoke",
+ "generated_at": "2026-12-22T13:52:06.547Z",
+ "label": "smoke-base",
+ "loadavgAtStart": [
+  18.67041015625,
+  26.94189453125,
+  52.4404296875
+ ],
+ "inputs": {
+  "mode": "headless=new",
+  "gpu": "on",
+  "app": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r19-apmb64-gate/variants/app-baseline.js",
+  "appSha256": "c6b3250278ccae2afc9d4492c81f04f8142cb67ab3bf2a48915c4985aeac723b",
+  "expectBudgetMB": 48,
+  "chromeArgs": [
+   "--headless=new",
+   "--hide-scrollbars",
+   "--mute-audio",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-default-apps",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--disable-sync",
+   "--disable-breakpad",
+   "--disable-crash-reporter",
+   "--password-store=basic",
+   "--use-mock-keychain",
+   "--autoplay-policy=no-user-gesture-required",
+   "--disable-backgrounding-occluded-windows",
+   "--disable-renderer-backgrounding",
+   "--disable-background-timer-throttling",
+   "--disable-features=Translate,MediaRouter,OptimizationHints,CalculateNativeWinOcclusion",
+   "--window-size=1920,1080",
+   "--window-position=0,0",
+   "--force-device-scale-factor=1",
+   "--remote-debugging-port=0",
+   "--user-data-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r19-apmb64-gate/tmp/smoke/profile-smoke-base-2026-12-22T13-52-07-433Z",
+   "--disk-cache-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r19-apmb64-gate/tmp/smoke/cache-smoke-base-2026-12-22T13-52-07-433Z",
+   "--crash-dumps-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r19-apmb64-gate/tmp/smoke/crash",
+   "about:blank"
+  ]
+ },
+ "checks": [
+  {
+   "name": "ready",
+   "ok": true,
+   "detail": {
+    "ready": true,
+    "loadMs": 2590
+   }
+  },
+  {
+   "name": "budget",
+   "ok": true,
+   "detail": {
+    "budgetMB": 48,
+    "expect": 48,
+    "limitsDefault": {
+     "budgetMB": 48,
+     "pageSlots": 60,
+     "imgCap": 240
+    }
+   }
+  },
+  {
+   "name": "seek@0",
+   "ok": true,
+   "detail": {
+    "frame": 0,
+    "rows": 3877,
+    "waitOk": true
+   }
+  },
+  {
+   "name": "seek@1200",
+   "ok": true,
+   "detail": {
+    "frame": 1200,
+    "rows": 2354,
+    "waitOk": true
+   }
+  },
+  {
+   "name": "seek@1666",
+   "ok": true,
+   "detail": {
+    "frame": 1666,
+    "rows": 2469,
+    "waitOk": true
+   }
+  },
+  {
+   "name": "seek@7413",
+   "ok": true,
+   "detail": {
+    "frame": 7413,
+    "rows": 5641,
+    "waitOk": true
+   }
+  },
+  {
+   "name": "manualCamera",
+   "ok": true,
+   "detail": {
+    "manual": true,
+    "enabled": false,
+    "u": 200,
+    "v": -10,
+    "zoom": 0.95
+   }
+  },
+  {
+   "name": "screenshot-1920x1080",
+   "ok": true,
+   "detail": {
+    "width": 1920,
+    "height": 1080
+   }
+  },
+  {
+   "name": "map-nonblank",
+   "ok": true,
+   "detail": {
+    "w": 1920,
+    "h": 1080,
+    "samples": 21378,
+    "meanLuma": 94.7,
+    "sdLuma": 57.53,
+    "distinctColors": 1752
+   }
+  },
+  {
+   "name": "play-advances",
+   "ok": true,
+   "detail": {
+    "before": 7413,
+    "during": 7422,
+    "playing": true
+   }
+  },
+  {
+   "name": "pause-stops",
+   "ok": true,
+   "detail": {
+    "playing": false,
+    "frame": 7424
+   }
+  },
+  {
+   "name": "no-page-errors",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "admission-violations-0",
+   "ok": true,
+   "detail": {
+    "admissionViolations": 0
+   }
+  },
+  {
+   "name": "no-console-errors",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "consoleErrors": [],
+ "origin": {
+  "origin": "http://127.0.0.1:61726",
+  "upstreamPort": 61725,
+  "upstreamPid": 91304,
+  "servedAppBytes": 250927,
+  "servedAppSha256": "c6b3250278ccae2afc9d4492c81f04f8142cb67ab3bf2a48915c4985aeac723b",
+  "requestedApp": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r19-apmb64-gate/variants/app-baseline.js",
+  "requestedAppSha256": "c6b3250278ccae2afc9d4492c81f04f8142cb67ab3bf2a48915c4985aeac723b"
+ },
+ "chromePid": 91307,
+ "chromeVersion": "Google Chrome 159.0.8154.108",
+ "gpuInfo": {
+  "browserVersion": {
+   "protocolVersion": "1.3",
+   "product": "Chrome/159.0.8154.108",
+   "revision": "@f26d35916422bec2c3e3f8447eb6ecd068c43095",
+   "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+   "jsVersion": "15.9.128.73"
+  },
+  "gpu": {
+   "modelName": "MacBookPro",
+   "modelVersion": "18.1",
+   "devices": [
+    {
+     "vendorId": 4203,
+     "deviceId": 0,
+     "vendorString": "Google Inc. (Apple)",
+     "deviceString": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Version 27.3 (Build 26C62))",
+     "driverVendor": "Apple",
+     "driverVersion": "27.3"
+    }
+   ],
+   "featureStatus": {
+    "2d_canvas": "enabled",
+    "direct_rendering_display_compositor": "disabled_off_ok",
+    "gpu_compositing": "enabled",
+    "multiple_raster_threads": "enabled_on",
+    "opengl": "enabled_on",
+    "rasterization": "enabled",
+    "skia_graphite": "enabled_on",
+    "trees_in_viz": "disabled_off",
+    "video_decode": "enabled",
+    "video_encode": "enabled",
+    "webgl": "enabled",
+    "webgpu": "enabled",
+    "webnn": "disabled_off"
+   },
+   "driverBugWorkarounds": [
+    "enable_webgl_timer_query_extensions",
+    "disabled_extension_GL_KHR_blend_equation_advanced",
+    "disabled_extension_GL_KHR_blend_equation_advanced_coherent"
+   ],
+   "auxAttributes": {
+    "displayType": "ANGLE_METAL",
+    "glVendor": "Google Inc. (Apple)",
+    "glRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Version 27.3 (Build 26C62))",
+    "glVersion": "OpenGL ES 3.0 (ANGLE 2.1.29422 git hash: a7c669049dfa)",
+    "directRenderingVersion": "",
+    "canSupportThreadedTextureMailbox": false
+   },
+   "commandLine": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --headless=new --hide-scrollbars --mute-audio --no-first-run --no-default-browser-check --disable-extensions --disable-default-apps --disable-background-networking --disable-component-update --disable-sync --disable-breakpad --disable-crash-reporter --password-store=basic --use-mock-keychain --autoplay-policy=no-user-gesture-required --disable-backgrounding-occluded-windows --disable-renderer-backgrounding --disable-background-timer-throttling --disable-features=Translate,MediaRouter,OptimizationHints,CalculateNativeWinOcclusion --window-size=1920,1080 --window-position=0,0 --force-device-scale-factor=1 --remote-debugging-port=0 --user-data-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r19-apmb64-gate/tmp/smoke/profile-smoke-base-2026-12-22T13-52-07-433Z --disk-cache-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r19-apmb64-gate/tmp/smoke/cache-smoke-base-2026-12-22T13-52-07-433Z --crash-dumps-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r19-apmb64-gate/tmp/smoke/crash --noerrdialogs --flag-switches-begin --flag-switches-end about:blank"
+  },
+  "webgl": {
+   "ok": true,
+   "unmaskedVendor": "Google Inc. (Apple)",
+   "unmaskedRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)",
+   "vendor": "WebKit",
+   "renderer": "WebKit WebGL",
+   "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  }
+ },
+ "loadTiming": {
+  "navStartWall": 1797947528642,
+  "readyObservedMs": 2656,
+  "appLoadMs": 2590
+ },
+ "frameCount": 9487,
+ "seeks": [
+  {
+   "target": 0,
+   "frame": 0,
+   "rows": 3877,
+   "renders": 14,
+   "ms": 469,
+   "waitOk": true,
+   "errors": null,
+   "peakPixelsMB": 44.3,
+   "loadedImgs": 70
+  },
+  {
+   "target": 1200,
+   "frame": 1200,
+   "rows": 2354,
+   "renders": 33,
+   "ms": 1091,
+   "waitOk": true,
+   "errors": null,
+   "peakPixelsMB": 46.6,
+   "loadedImgs": 115
+  },
+  {
+   "target": 1666,
+   "frame": 1666,
+   "rows": 2469,
+   "renders": 46,
+   "ms": 1028,
+   "waitOk": true,
+   "errors": null,
+   "peakPixelsMB": 47.3,
+   "loadedImgs": 156
+  },
+  {
+   "target": 7413,
+   "frame": 7413,
+   "rows": 5641,
+   "renders": 85,
+   "ms": 1866,
+   "waitOk": true,
+   "errors": null,
+   "peakPixelsMB": 47.7,
+   "loadedImgs": 288
+  }
+ ],
+ "shot": {
+  "file": "shots/smoke-base.png",
+  "bytes": 3359001,
+  "width": 1920,
+  "height": 1080,
+  "sha256": "3f085b4255ea0d1414d429dad0a2419040fd3e36019b4e3ffc590cbe06d61cc8"
+ },
+ "mapStats": {
+  "w": 1920,
+  "h": 1080,
+  "samples": 21378,
+  "meanLuma": 94.7,
+  "sdLuma": 57.53,
+  "distinctColors": 1752
+ },
+ "play": {
+  "frameBefore": 7413,
+  "frameAfterPlay": 7422,
+  "frameAdvancing": true,
+  "frameAfterPause": 7424,
+  "playingAfterPause": false,
+  "rendersDelta": 46
+ },
+ "finalAp": {
+  "budgetMB": 48,
+  "peakPixelsMB": 48,
+  "peakCommittedMB": 48,
+  "peakTotalMB": 48.7,
+  "loadedImgs": 357,
+  "failedImgs": 0,
+  "admissionViolations": 0,
+  "evicted": 0,
+  "errors": null
+ },
+ "finalStateSummary": {
+  "ready": true,
+  "frame": 7424,
+  "rows": 5704,
+  "frameCount": 9487,
+  "renders": 150
+ },
+ "loadavgAtEnd": [
+  22.68310546875,
+  27.41845703125,
+  52.1640625
+ ],
+ "pass": true,
+ "finishedAt": "2026-12-22T13:52:26.313Z"
+}

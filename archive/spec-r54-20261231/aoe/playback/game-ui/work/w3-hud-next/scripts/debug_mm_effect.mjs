@@ -1,0 +1,32 @@
+// Debug: isolate which DOM change in ?hudnext=minimap causes the ±1 scoreboard-text diffs (frame 09, isolated copy, port 54512).
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import crypto from 'node:crypto';
+import { launchLive } from './cdplib_fast.mjs';
+const WORK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const OUT = path.join(WORK, 'tmp/debug-mm'); fs.mkdirSync(OUT, { recursive: true });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const live = await launchLive('http://127.0.0.1:54512/');
+await live.ev('(async()=>{ await window.__GAME_UI__.api.waitAssets(20000); return 1; })()', true); await sleep(500);
+console.log('hudnext', await live.ev('JSON.stringify(window.__HUD_NEXT__)'));
+const spec = { frame: 6306, u: 204.58287867197785, v: -10.395887679807455, s: 1.0000110678108556 };
+await live.ev(`window.__GAME_UI__.api.seekFrame(${spec.frame})`); await sleep(120);
+await live.ev(`window.__GAME_UI__.api.setManualCamera(${spec.u},${spec.v},${spec.s})`); await sleep(900);
+await live.shot(path.join(OUT, 'A-default.png'));
+await live.ev(`(()=>{ for (const el of document.querySelectorAll('.mini-btn')) el.hidden = true; return 1; })()`); await sleep(1000);
+await live.shot(path.join(OUT, 'B-old-hidden.png'));
+await live.ev(`(()=>{ const stage=document.getElementById('stage');
+ const add=(id,src,x,y,w,h,op)=>{const im=document.createElement('img'); im.id=id; im.className='ui mini-btn hudnext-mini'; im.src=src; im.alt=''; im.draggable=false; im.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;opacity:'+op+';pointer-events:none'; stage.appendChild(im);};
+ add('hudnext-mm-flare','/ui/MinimapFlareDisabled.png',1565,920,34,34,0.92);
+ add('hudnext-mm-stats','/ui/MinimapPlayerStatsNormal.png',1860,920,35,35,1);
+ add('hudnext-mm-filter','/ui/MinimapFilterAllNormal.png',1861,1015,34,34,1);
+ return 1; })()`); await sleep(1000);
+await live.shot(path.join(OUT, 'C-new-icons-appended.png'));
+await sleep(1000);
+await live.shot(path.join(OUT, 'D-after-extra-wait.png'));
+// reload the page in the same session: default fresh state again (is the diff stable across reloads?)
+await live.ev('location.reload()'); await sleep(4000);
+await live.ev('(async()=>{ await window.__GAME_UI__.api.waitAssets(20000); return 1; })()', true); await sleep(500);
+await live.ev(`window.__GAME_UI__.api.seekFrame(${spec.frame})`); await sleep(120);
+await live.ev(`window.__GAME_UI__.api.setManualCamera(${spec.u},${spec.v},${spec.s})`); await sleep(900);
+await live.shot(path.join(OUT, 'E-after-reload.png'));
+console.log('exceptions', JSON.stringify(live.exceptions));
+await live.close();

@@ -1,0 +1,38 @@
+[assistant • bash]
+{"description":"Inspect audio spec and sfx event data structure","command":"cd playback; ls engine-spec/sound; echo ---; ls engine-spec/sound/events-44.md engine-spec/sound/data | head; echo ---; wc -l game-ui/public/audio-sfx.js game-ui/public/audio-sfx-events.js; echo ---; head -c 3000 game-ui/public/audio-sfx-events.js"}
+
+[assistant • bash]
+{"description":"List historical sfx work directories","command":"cd playback/game-ui/work; ls r37/sfx r36/sfx r35/sfx r38/sfx-notif r33/sfx-events 2>/dev/null | head -80; echo ---; ls r30 2>/dev/null | head -30"}
+
+[assistant • bash]
+{"description":"Read full sfx events module","command":"cd playback/game-ui/public; cat audio-sfx-events.js"}
+
+[assistant • bash]
+{"description":"List r37 sfx deliverables","command":"cd playback/game-ui/work/r37/sfx; ls -R cand results tools | head -40; echo ---; head -120 REPORT.md"}
+
+[assistant • bash]
+{"description":"Check scripts loaded by index.html","command":"cd playback/game-ui/public; grep -n 'script' index.html | head -40; echo ---; cat ../work/r38/sfx-notif/REPORT.md | head -120"}
+
+[assistant • bash]
+{"description":"Read 44 events spec and p1-sfx docs","command":"cd playback; sed -n 1,160p engine-spec/sound/events-44.md; echo ======; ls game-ui/work/p1-sfx 2>/dev/null | head; find game-ui/work -maxdepth 2 -iname '*p1-sfx*' -o -maxdepth 2 -iname '*p1-voice*' | head"}
+
+[assistant • bash]
+{"description":"Find R44 work dirs and B1 text in ledger","command":"cd playback/game-ui; ls work/r44 | tr '\\n' ' '; echo; ls work/r45 | tr '\\n' ' '; echo ---; grep -rl 'B1' --include='*.md' --include='*.json' work/r44 2>/dev/null | head -20"}
+
+[assistant • bash]
+{"description":"Inspect sfx module head and ui sounds module","command":"cd playback/game-ui/public; sed -n 1,80p audio-sfx.js; echo ....; grep -n 'export\\|window\\.' audio-sfx.js | head -40"}
+
+[assistant • bash]
+{"description":"Read R44 audio-rt summary and report head","command":"cd playback/game-ui/work/r44/audio-rt; ls -R | head -60; echo ---; cat SUMMARY-TO-LEAD.md; echo ---; sed -n 1,120p REPORT.md"}
+
+[assistant • bash]
+{"description":"Locate audio ledger B leaves","command":"cd playback; ls engine-spec/metrics 2>/dev/null | head; grep -rl '\"B1\"' --include='*.json' --include='*.md' . 2>/dev/null | grep -v node_modules | head -20"}
+
+[assistant • bash]
+{"description":"Extract R45 audio leaves from ledger text","command":"cd playback; cat game-ui/work/r45/audio-b/results/v220-audio-leaves.txt 2>/dev/null | head -80; echo =====; grep -n 'B1\\|B4a\\|B3b' game-ui/work/r45/ab/*.md 2>/dev/null | head -30"}
+
+[assistant • bash]
+{"description":"Check R45 other audio dir and p1-sfx spec","command":"cd playback; ls game-ui/work/r45/ab; echo ---; ls engine-spec/work | grep -i 'sfx\\|voice\\|audio' | head -30; echo ---; grep -rn 'MUS-01' engine-spec --include='*.md' -l | head -10"}
+
+[assistant • bash]
+{"description":"Search audio rules for trigger timing","command":"cd playback; grep -rn 'trigger timing\\|触发时刻\\|soundList' engine-spec/sound/*.md | head -30; echo ---; grep -rn 'SFX-15\\|SFX-04\\|SFX-05' engine-spec --include='*.md' | head -20"}

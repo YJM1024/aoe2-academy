@@ -1,0 +1,55 @@
+{
+ "schema": "r41-merge/asset-intake/1",
+ "formalRoot": "playback/assets/extracted/terrain",
+ "candRoot": "work/r41/merge/cand/assets/terrain",
+ "items": [
+  {
+   "rel": "textures/g_ds3.png",
+   "state": "new",
+   "candSha256": "9833ecff4903bb5ba5314170b9d5a27a8fa5580e2f478387000fbdf3aa3510c6",
+   "formalSha256": "9833ecff4903bb5ba5314170b9d5a27a8fa5580e2f478387000fbdf3aa3510c6",
+   "candBytes": 7428076,
+   "formalBytes": 7428076,
+   "formalMtime": "2026-12-27T22:22:38.128Z",
+   "equal": true
+  },
+  {
+   "rel": "textures/g_gr5.png",
+   "state": "new",
+   "candSha256": "8ad2a9f20c7e9cbad4ecede56ae3bd3a7b38d6331cda2a46f945823575225e6a",
+   "formalSha256": "8ad2a9f20c7e9cbad4ecede56ae3bd3a7b38d6331cda2a46f945823575225e6a",
+   "candBytes": 6892854,
+   "formalBytes": 6892854,
+   "formalMtime": "2026-12-27T22:22:38.134Z",
+   "equal": true
+  },
+  {
+   "rel": "masks/dirt.png",
+   "state": "pre-existing identical",
+   "candSha256": "f815356c81a5d20f78907b07f321674e5519bba038a5262ace9e081db8a1ab1e",
+   "formalSha256": "f815356c81a5d20f78907b07f321674e5519bba038a5262ace9e081db8a1ab1e",
+   "candBytes": 527085,
+   "formalBytes": 527085,
+   "formalMtime": "2026-12-18T03:09:56.000Z",
+   "equal": true
+  },
+  {
+   "rel": "masks/blend_mask_01.png",
+   "state": "pre-existing identical",
+   "candSha256": "66d524c7fd8b8444d9b4733101b71d908defa33d746671ef16041d5db8a1ce1b",
+   "formalSha256": "66d524c7fd8b8444d9b4733101b71d908defa33d746671ef16041d5db8a1ce1b",
+   "candBytes": 526377,
+   "formalBytes": 526377,
+   "formalMtime": "2026-12-18T03:09:56.000Z",
+   "equal": true
+  }
+ ],
+ "terrainTypesJson": {
+  "formalExists": false,
+  "candSha256": "8f78d344a573ead7ae9e28ecfeaae310e7ed9570ef7d36885c29c03edd8fee4b",
+  "referencedByAppJs": false
+ },
+ "serverNeedsChange": false,
+ "serverEvidence": "server.mjs:261-262 already maps /assets/* to playback/assets/extracted (unchanged, sha 4035fee9...); live server 127.0.0.1:54420 GET /assets/terrain/{textures/g_ds3,textures/g_gr5,masks/dirt,masks/blend_mask_01}.png all HTTP 200 with size 7428076/6892854/527085/526377",
+ "manifestNote": "playback/assets/extracted/manifest.json terrain.textures still lists 8 old textures and lacks g_ds3/g_gr5 and dirt/blend mask entries; not updated (Lead to do)."
+}

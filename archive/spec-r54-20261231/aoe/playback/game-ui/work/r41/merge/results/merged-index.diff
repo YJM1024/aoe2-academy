@@ -1,0 +1,61 @@
+--- ../../../public/index.html	2026-12-28 05:12:42
++++ cand/index.html	2026-12-28 06:18:13
+@@ -17,10 +17,10 @@
+   <!-- ============ top resource bar (real material CivAfriResourcePanel 875x138; ?skin=asia keeps CivAsia) ============ -->
+   <img class="ui res-bg" data-afri="/ui-afri/CivAfriResourcePanel.png" data-asia="/ui/CivAsiaResourcePanel.png" src="/ui-afri/CivAfriResourcePanel.png" alt="" draggable="false">
+   <!-- final 21:50 layout: Wood, Food, Gold, Stone, Population (centres 28.5/128.5/228.5/328.5/428 x 28.5) -->
+-  <img class="ui res-ico" src="/ui/ResourceWood.png" style="left:7.5px;top:7.5px" alt="木材" title="木材">
+-  <img class="ui res-ico" src="/ui/ResourceFood.png" style="left:107.5px;top:7.5px" alt="食物" title="食物">
+-  <img class="ui res-ico" src="/ui/ResourceGold.png" style="left:207.5px;top:7.5px" alt="黄金" title="黄金">
+-  <img class="ui res-ico" src="/ui/ResourceStone.png" style="left:307.5px;top:7.5px" alt="石料" title="石料">
++  <img class="ui res-ico" src="/ui/ResourceWood.png" style="left:7.5px;top:7.5px" alt="木材储存量" title="木材储存量">
++  <img class="ui res-ico" src="/ui/ResourceFood.png" style="left:107.5px;top:7.5px" alt="食物储存量" title="食物储存量">
++  <img class="ui res-ico" src="/ui/ResourceGold.png" style="left:207.5px;top:7.5px" alt="黄金储存量" title="黄金储存量">
++  <img class="ui res-ico" src="/ui/ResourceStone.png" style="left:307.5px;top:7.5px" alt="石料储存量" title="石料储存量">
+   <img class="ui res-ico" src="/ui/Population.png" style="left:406.5px;top:7.5px" alt="人口" title="人口">
+   <div class="hud-num res-val" id="res-wood" style="left:54px">—</div>
+   <div class="hud-num res-val" id="res-food" style="left:154px">—</div>
+@@ -32,7 +32,7 @@
+   <img class="ui age-shield" id="age-shield" src="/ui-afri/CivAfriShieldDarkAgeNormal.png" alt="" draggable="false">
+   <div class="hud-age" id="hud-age">—</div>
+   <!-- resourcepanel.json Idle Button (1080,57) 70x70 -> (522.5,11,35x35), Normal state; no forced Disabled face, no placeholder count. -->
+-  <img class="ui idle-ico" src="/ui/IdleVillagerNormal.png" alt="" title="闲置村民（未绑定；Normal 态原素材）">
++  <img class="ui idle-ico" src="/ui/IdleVillagerNormal.png" data-r41faces="/ui/IdleVillagerNormal.png,/ui/IdleVillagerHover.png,/ui/IdleVillagerActive.png" alt="">
+   <!-- R39: AgeUp shield restored above (material CivAfriShield<Age>AgeNormal / CivAsiaShield<Age>AgeNormal). -->
+ 
+   <!-- ============ top clock / replay clock ============ -->
+@@ -44,13 +44,13 @@
+   <!-- ============ top right menu (real CivAfriMenuPanel + real menu icons) ============ -->
+   <img class="ui menu-bg" data-afri="/ui-afri/CivAfriMenuPanel.png" data-asia="/ui/CivAsiaMenuPanel.png" src="/ui-afri/CivAfriMenuPanel.png" alt="" draggable="false">
+   <!-- R39-HUD-F-04-03: the menupanel.json has no civ round emblem; the only widget at (1599,2) 52x52 is the Techtree button, material IconsMenuTechtreeAztecs{Normal,Hover,Pressed} (HUD-F-04-01). -->
+-  <img class="ui menu-ico" id="menu-civ-ico" src="/ui/IconsMenuTechtreeAztecs.png" style="left:1599px;top:2px;width:52px;height:52px" alt="完整科技树" title="完整科技树">
++  <img class="ui menu-ico" id="menu-civ-ico" src="/ui/IconsMenuTechtreeAztecs.png" data-r41faces="/ui/IconsMenuTechtreeAztecs.png,/ui/IconsMenuTechtreeAztecsHover.png,/ui/IconsMenuTechtreeAztecsPressed.png" style="left:1599px;top:2px;width:52px;height:52px" alt="完整科技树" title="完整科技树" aria-label="完整科技树">
+   <!-- final 21:50 layout order: Objectives(1688.5), Chat(1732.5), Diplomacy(1776), Settings(1819), Menu(1862.5) -->
+-  <img class="ui menu-ico" src="/ui/MenuObjectivesNormal.png" style="left:1688.5px;top:12px;width:32px;height:32px" alt="目标" title="目标（装饰）">
+-  <img class="ui menu-ico" src="/ui/MenuChatNormal.png" style="left:1732.5px;top:12px;width:32px;height:32px" alt="聊天" title="聊天">
+-  <img class="ui menu-ico" src="/ui/MenuDiplomacyNormal.png" style="left:1776px;top:12px;width:32px;height:32px" alt="外交" title="外交（装饰）">
+-  <img class="ui menu-ico" src="/ui/MenuSettingsNormal.png" style="left:1819px;top:12px;width:32px;height:32px" alt="设置" title="设置（装饰）">
+-  <img class="ui menu-ico" id="menu-open" src="/ui/MenuMenuNormal.png" style="left:1862.5px;top:12px;width:32px;height:32px" alt="菜单" title="菜单（装饰）">
++  <img class="ui menu-ico" src="/ui/MenuObjectivesNormal.png" data-r41faces="/ui/MenuObjectivesNormal.png,/ui/MenuObjectivesHover.png,/ui/MenuObjectivesActive.png" style="left:1688.5px;top:12px;width:32px;height:32px" alt="任务" title="任务" aria-label="任务">
++  <img class="ui menu-ico" src="/ui/MenuChatNormal.png" data-r41faces="/ui/MenuChatNormal.png,/ui/MenuChatHover.png,/ui/MenuChatActive.png" style="left:1732.5px;top:12px;width:32px;height:32px" alt="聊天" title="聊天" aria-label="聊天">
++  <img class="ui menu-ico" src="/ui/MenuDiplomacyNormal.png" data-r41faces="/ui/MenuDiplomacyNormal.png,/ui/MenuDiplomacyHover.png,/ui/MenuDiplomacyActive.png" style="left:1776px;top:12px;width:32px;height:32px" alt="外交" title="外交" aria-label="外交">
++  <img class="ui menu-ico" src="/ui/MenuSettingsNormal.png" data-r41faces="/ui/MenuSettingsNormal.png,/ui/MenuSettingsHover.png,/ui/MenuSettingsActive.png" style="left:1819px;top:12px;width:32px;height:32px" alt="设置" title="设置" aria-label="设置">
++  <img class="ui menu-ico" id="menu-open" src="/ui/MenuMenuNormal.png" data-r41faces="/ui/MenuMenuNormal.png,/ui/MenuMenuHover.png,/ui/MenuMenuActive.png" style="left:1862.5px;top:12px;width:32px;height:32px" alt="菜单" title="菜单" aria-label="菜单">
+ 
+   <!-- ============ left: event log + chat ============ -->
+   <div class="side-panel bp9-host" id="event-panel" data-bp9 style="left:20px;top:152.5px;width:300px;height:125px">
+@@ -73,10 +73,10 @@
+   <canvas id="minimap" width="348" height="188"></canvas>
+   <!-- mappanel.json minimap buttons: CentreCentre (185,129)/(776,129)/(776,318)/(185,318) 69x69 -> 34.5x34.5 at 1080p.
+        ButtonFilter and ButtonColor BOTH use MinimapFilterEconomy* in mappanel.json. Decorative (no handler in this prototype). -->
+-  <img class="ui mini-btn" id="mm-btn-flare" src="/ui/MinimapFlareNormal.png" style="left:1564.75px;top:920.25px;width:34.5px;height:34.5px" alt="" title="小地图信号（Mappanel ButtonFlare / MinimapFlareNormal）">
+-  <img class="ui mini-btn" id="mm-btn-player" src="/ui/MinimapPlayerStatsNormal.png" style="left:1860.25px;top:920.25px;width:34.5px;height:34.5px" alt="" title="玩家统计（Mappanel ButtonPlayer / MinimapPlayerStatsNormal）">
+-  <img class="ui mini-btn" id="mm-btn-filter" src="/ui/MinimapFilterEconomyNormal.png" style="left:1860.25px;top:1014.75px;width:34.5px;height:34.5px" alt="" title="小地图过滤（Mappanel ButtonFilter / MinimapFilterEconomyNormal）">
+-  <img class="ui mini-btn" id="mm-btn-color" src="/ui/MinimapFilterEconomyNormal.png" style="left:1564.75px;top:1014.75px;width:34.5px;height:34.5px" alt="" title="小地图颜色（Mappanel ButtonColor / MinimapFilterEconomyNormal）">
++  <img class="ui mini-btn" id="mm-btn-flare" src="/ui/MinimapFlareNormal.png" data-r41faces="/ui/MinimapFlareNormal.png,/ui/MinimapFlareHover.png,/ui/MinimapFlareActive.png" style="left:1564.75px;top:920.25px;width:34.5px;height:34.5px" alt="" title="发信号给同盟">
++  <img class="ui mini-btn" id="mm-btn-player" src="/ui/MinimapPlayerStatsNormal.png" data-r41faces="/ui/MinimapPlayerStatsNormal.png,/ui/MinimapPlayerStatsHover.png,/ui/MinimapPlayerStatsActive.png" style="left:1860.25px;top:920.25px;width:34.5px;height:34.5px" alt="" title="统计">
++  <img class="ui mini-btn" id="mm-btn-filter" src="/ui/MinimapFilterEconomyNormal.png" data-r41faces="/ui/MinimapFilterEconomyNormal.png,/ui/MinimapFilterEconomyHover.png,/ui/MinimapFilterEconomyActive.png" style="left:1860.25px;top:1014.75px;width:34.5px;height:34.5px" alt="" title="切换小型地图模式。一般、作战、经济">
++  <img class="ui mini-btn" id="mm-btn-color" src="/ui/MinimapFilterEconomyNormal.png" data-r41faces="/ui/MinimapFilterEconomyNormal.png,/ui/MinimapFilterEconomyHover.png,/ui/MinimapFilterEconomyActive.png" style="left:1564.75px;top:1014.75px;width:34.5px;height:34.5px" alt="" title="切换小型地图地形筛选器。完整地形、简单地形、无地形">
+ 
+   <!-- ============ bottom-left: REAL replay chrome at [7..250]×[889..1072], controls per final layout ============ -->
+   <div id="replay-chrome">

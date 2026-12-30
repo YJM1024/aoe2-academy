@@ -1,0 +1,103 @@
+{
+ "leaf": "E1a",
+ "target": {
+  "app_js_sha256": "2ec6dd0a45c6f46efce2738a34ef2a70442e316843b036cfb33942cfd224449d",
+  "app_js_bytes": 426255
+ },
+ "threshold": "9,487 帧逐个顺序 seek：每帧 dataOk、frame/dataFrame 一致、drawDelta ≥ 1、0 failed / 0 gaps",
+ "state": "PASS",
+ "ratio": 1.0,
+ "ratio_rule": "PASS -> 1.0；FAIL -> drawDelta ≥ 1 的帧数 / 9487（沿用 v2.13 比例口径 9486/9487=0.9998946）",
+ "score_raw_at_weight_4": 4.0,
+ "counts": {
+  "requested": 9487,
+  "attempted": 9487,
+  "dataOk": 9487,
+  "failed": 0,
+  "gaps": 0,
+  "completedInOrder": true,
+  "drawObservedFrames": 9487,
+  "drawObservedPct": 100.0,
+  "drawZeroFrames": 0,
+  "uncoveredIndexes": []
+ },
+ "drawDeltaHistogram": {
+  "1": 4652,
+  "2": 3809,
+  "3": 952,
+  "4": 72,
+  "5": 2
+ },
+ "zeroDrawFrames": [],
+ "seekMs": {
+  "avg": 164.83,
+  "p50": 161.2,
+  "p90": 261.8,
+  "p95": 306.9,
+  "p99": 357.3,
+  "max": 600.3
+ },
+ "maxFrame": 8204,
+ "report_ok": true,
+ "checks": [
+  {
+   "name": "tested app.js snapshot is 2ec6dd0a… (426255B) and was byte-identical to public/app.js at capture (R51 new default)",
+   "ok": true
+  },
+  {
+   "name": "all 460 snapshot files are unchanged at finalize and every sampled static asset matches the snapshot",
+   "ok": true
+  },
+  {
+   "name": "served /app.js equals snapshot/disk hash (every captured segment)",
+   "ok": true
+  },
+  {
+   "name": "default load ready: frameCount=9487, frame=0, preset=native, debug=false",
+   "ok": true
+  },
+  {
+   "name": "traversal completed all 9487 frames in order 0..9486",
+   "ok": true
+  },
+  {
+   "name": "every attempted frame: ST.frame===i && ST.dataFrame===i && rows>0 && no in-page error",
+   "ok": true
+  },
+  {
+   "name": "no runtime exception / console.error / page window error during traversal",
+   "ok": true
+  },
+  {
+   "name": "render pipeline stayed active: rAF callbacks and draws observed during traversal",
+   "ok": true
+  },
+  {
+   "name": "final frame auto-opened end prompt (title/buttons)",
+   "ok": true
+  }
+ ],
+ "traverseSegments": 1,
+ "failedSegments": [
+  {
+   "seg": 1,
+   "error": "Error: websocket closed while awaiting Runtime.evaluate\n    at WebSocket.<anonymous> (file:///Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r51/tour/scripts/w5_full_tour_r51.mjs:593:107)\n "
+  }
+ ],
+ "exceptionCount": 0,
+ "consoleErrorCount": 0,
+ "windowErrorCount": 0,
+ "unhandledRejectionCount": 0,
+ "logEntryCount": 9,
+ "networkFailureCount": 0,
+ "e1b": {
+  "state": "NOT_RUN",
+  "ratio": 0.0,
+  "reason": "顺序 seek 遍历不产生逐帧像素对照，也不是自然连续播放全片"
+ },
+ "e4": {
+  "state": "NOT_RUN",
+  "ratio": 0.0,
+  "reason": "本轮遍历不产生新的像素锚点；E4 只计当前默认上实测的像素锚点"
+ }
+}

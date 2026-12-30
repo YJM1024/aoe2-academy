@@ -1,0 +1,203 @@
+{
+  "schema": "aoe-game-ui-run29-hud/2",
+  "variant": "prod-r24-2ec6dd0a",
+  "variantSnapshot": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r51/gates/snapshot-cand",
+  "generated_at": "2026-12-28T19:31:49.823Z",
+  "run": "2026-12-28T19-31-49-822Z",
+  "browser": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "preflight": {
+    "freeMB": 1509,
+    "minFreeGateMB": 200,
+    "envGate": "200",
+    "memBeforeChrome": {
+      "freeMB": 1508,
+      "memoryPressureFreePct": "53%",
+      "vmStatFreeMB": 1504,
+      "at": "2026-12-28T19:31:50.043Z"
+    }
+  },
+  "launchAttempts": [
+    {
+      "at": "2026-12-28T19:31:50.043Z",
+      "memBeforeChrome": {
+        "freeMB": 1508,
+        "memoryPressureFreePct": "53%",
+        "vmStatFreeMB": 1504,
+        "at": "2026-12-28T19:31:50.043Z"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "hud-extra.json loaded: schema 2.1, teams = raw resolvedTeamId-1 (P1-4=1 / P5-8=2), gameSpeed 2, turbo true, 8 players",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"schema\":\"hud-extra/2.1\",\"teams\":{\"1\":1,\"2\":1,\"3\":1,\"4\":1,\"5\":2,\"6\":2,\"7\":2,\"8\":2},\"rawResolvedTeamId\":[2,2,2,2,3,3,3,3],\"rawMinus1\":[1,1,1,1,2,2,2,2],\"gameSpeed\":2,\"turboEnabled\":true,\"players\":8,\"wondersP1\":0,\"researchPct\":59}"
+    },
+    {
+      "name": "t93: decay-lite is OFF by default (summary read=48, merged=0, liteUsable=297, limits 48/60/240)",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"pack\":\"decay-lite-tight\",\"requested\":false,\"enabled\":false,\"query\":null,\"summaryLoaded\":true,\"sprites\":48,\"merged\":0,\"error\":null,\"drawables\":0,\"shadowDraws\":0,\"playerDraws\":0,\"tintCalls\":0} liteUsable=297"
+    }
+  ],
+  "shots": [],
+  "consoleErrors": [
+    "Error: cdp ws not open (Runtime.evaluate)\n    at file:///Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r51/gates/scripts/run29_mac.mjs:27:115\n    at new Promise (<anonymous>)\n    at cdp (file:///Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r51/gates/scripts/run29_mac.mjs:27:44)\n    at js (file:///Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r51/gates/scripts/r"
+  ],
+  "cleanup": {
+    "count": 0,
+    "totalMB": 0,
+    "maxRendererMB": 0,
+    "procs": [],
+    "serverExited": true,
+    "remainingRun29Chrome": 0,
+    "freeMBAfterCleanup": 1604
+  },
+  "envOverrides": {
+    "W5_VARIANT": "prod-r24-2ec6dd0a",
+    "RUN29_SNAPSHOT": null,
+    "RUN29_SHOTS": "run29-2ec6dd0a",
+    "RUN29_MIN_FREE": "200"
+  },
+  "upstream": {
+    "pid": 83087,
+    "port": 61723
+  },
+  "origin": "http://127.0.0.1:61724",
+  "transport": {
+    "mode": "loopback-gzip-static-proxy",
+    "staticHits": 335,
+    "staticGz": 115,
+    "staticRawBytes": 137985910,
+    "staticSentBytes": 111559158,
+    "apiForwarded": 2,
+    "apiGz": 2,
+    "apiRawBytes": 1189942,
+    "apiSentBytes": 161996,
+    "staticMisses": [],
+    "apiErrors": [],
+    "hpwinDropsServed": 1,
+    "hpwinDropsSha256": "518f32e5136aa2baf8345fc2461309c30cb8aa2510c447347975e58dfab64aca"
+  },
+  "snapshotHashes": {
+    "app.js": "2ec6dd0a45c6f46e 426255",
+    "app.css": "868f40f1c0d7f4b9 29308",
+    "index.html": "68584084ddc37b84 21839",
+    "ui-fonts.js": "10f6f4ed3a24eed1 14378"
+  },
+  "servedHashes": {
+    "app.js": "2ec6dd0a45c6f46e",
+    "index.html": "68584084ddc37b84",
+    "app.css": "868f40f1c0d7f4b9",
+    "ui-fonts.js": "10f6f4ed3a24eed1",
+    "colorlight.js": "8a22c920201ddb16",
+    "colorcompose.js": "3f1904942b9e305c",
+    "audio-music.js": "7f28509e9866c342",
+    "audio-game-music.js": "82b0f20ed14edb54",
+    "audio-volume.js": "599f8baf82ddbd82",
+    "audio-music-data.js": "18ef0ae85dbf2071",
+    "server.mjs": "a235339dbf823876"
+  },
+  "transportDeviation": "same as R21 smoke: gzip static loopback proxy, byte-identical files, API forwarded to ephemeral server.mjs; raw loopback measured ~100KB/s; wait budgets extended (fonts) because this host loads ~15x slower than R14; flags as R14 (headless=new, --disable-gpu) plus --disable-audio-output (headless audio clock; see flagsDeviation).",
+  "headless": true,
+  "chromeArgs": [
+    "--headless=new",
+    "--autoplay-policy=no-user-gesture-required",
+    "--disable-gpu",
+    "--disable-audio-output",
+    "--hide-scrollbars",
+    "--mute-audio",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-extensions",
+    "--disable-default-apps",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-sync",
+    "--disable-breakpad",
+    "--disable-crash-reporter",
+    "--password-store=basic",
+    "--use-mock-keychain",
+    "--disable-features=Translate,MediaRouter,OptimizationHints,CalculateNativeWinOcclusion",
+    "--window-size=1920,1080",
+    "--force-device-scale-factor=1",
+    "--remote-debugging-port=0",
+    "--user-data-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r51/gates/tmp/run29/run29-profile-2026-12-28T19-31-49-822Z",
+    "--disk-cache-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r51/gates/tmp/run29/run29-cache-2026-12-28T19-31-49-822Z",
+    "--crash-dumps-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r51/gates/tmp/run29/crash",
+    "about:blank"
+  ],
+  "flagsDeviation": "+ --disable-audio-output: in this headless host Chrome AudioContext.currentTime freezes (~0.005s after resume, 0 chunks) under every other variant tested (work/r44/audio-rt/results/r44rt-clock-probe.json); with audio output disabled the clock advances (1.509s/1.6s, 17 chunks). Audio-only flag; behavior assertions unchanged.",
+  "chromePid": 83100,
+  "fontWaits": [
+    {
+      "waitedMs": 1,
+      "pages": 6,
+      "decodes": 6
+    }
+  ],
+  "extra": {
+    "schema": "hud-extra/2.1",
+    "teams": {
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 2,
+      "6": 2,
+      "7": 2,
+      "8": 2
+    },
+    "rawResolvedTeamId": [
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3
+    ],
+    "rawMinus1": [
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "gameSpeed": 2,
+    "turboEnabled": true,
+    "players": 8,
+    "wondersP1": 0,
+    "researchPct": 59
+  },
+  "fatal": "Error: cdp ws not open (Runtime.evaluate)\n    at file:///Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r51/gates/scripts/run29_mac.mjs:27:115\n    at new Promise (<anonymous>)\n    at cdp (file:///Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r51/gates/scripts/run29_mac.mjs:27:44)\n    at js (file:///Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r51/gates/scripts/run29_mac.mjs:28:52)\n    at api (file:///Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r51/gates/scripts/run29_mac.mjs:29:31)\n    at gotoFrame (file:///Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r51/gates/scripts/run29_mac.mjs:71:239)\n    at async file:///Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r51/gates/scripts/run29_mac.mjs:95:3",
+  "ok": false,
+  "chromeExit": {
+    "code": 0,
+    "sig": null,
+    "at": "2026-12-28T19:32:07.591Z"
+  },
+  "finished_at": "2026-12-28T19:32:09.843Z",
+  "summary": {
+    "total": 2,
+    "pass": 2,
+    "fail": 0,
+    "na": 0,
+    "oldList": {
+      "total": 2,
+      "pass": 2,
+      "fail": 0,
+      "na": 0
+    },
+    "supplementary": {
+      "total": 0,
+      "pass": 0,
+      "fail": 0
+    }
+  }
+}

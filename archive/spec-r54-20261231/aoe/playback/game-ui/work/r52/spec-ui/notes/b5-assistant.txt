@@ -1,0 +1,68 @@
+[assistant • bash]
+{"description":"Create work dir and list sound spec","command":"mkdir -p playback/game-ui/work/r46/audio-default/{cand,results,scripts} && cd playback/engine-spec/sound && ls -la; echo ---; ls data evidence tools 2>/dev/null | head -60"}
+
+[assistant • bash]
+{"description":"Find p1-sfx spec files","command":"cd playback/game-ui/public; wc -c audio-sfx.js audio-sfx-events.js audio-voice.js audio-ui-sounds.js audio-game-music.js audio-music.js; grep -rn \"p1-sfx\\|P1-SFX\" /Users/yangjunmin/dsh-workspaces/aoe/playback --include=*.md -l | head -10"}
+
+[assistant • bash]
+{"description":"Grep SFX entries in sound README","command":"cd playback/engine-spec/sound; grep -n \"SFX-\\|MUS-\" README.md | head -80"}
+
+[assistant • bash]
+{"description":"Outline sound README headings","command":"cd playback/engine-spec/sound; grep -n \"^#\\|^##\" README.md | head -60; echo ---; grep -rn \"SFX-11\\|SFX-15\\|MUS-01\\|SFX-30\" --include=*.md ../../.. 2>/dev/null | grep -v \"work/r\" | head -30"}
+
+[assistant • bash]
+{"description":"Read p1-music final spec","command":"cd playback/work/p1-spec/p1-music 2>/dev/null || cd /Users/yangjunmin/dsh-workspaces/aoe/playback/work/p1-spec/p1-music; pwd; wc -l SPEC-FINAL.md; sed -n 1,95p SPEC-FINAL.md"}
+
+[assistant • bash]
+{"description":"Locate p1-music spec dir","command":"cd /Users/yangjunmin/dsh-workspaces/aoe; ls work 2>/dev/null | head; find . -maxdepth 5 -type d -name \"p1-music\" 2>/dev/null | head -3"}
+
+[assistant • bash]
+{"description":"Read p1-music final spec","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/work/p1-spec/p1-music; ls; wc -l SPEC-FINAL.md; sed -n 1,120p SPEC-FINAL.md"}
+
+[assistant • bash]
+{"description":"Inspect index.html script wiring","command":"cd playback/game-ui/public; grep -n \"audio-\" index.html | head -40; echo ---; grep -n \"audio-game-music\\|GAME_MUSIC\\|setMusicState\\|musicState\" app.js | head -40"}
+
+[assistant • bash]
+{"description":"Grep music state handling in game-music","command":"cd playback/game-ui/public; grep -n \"frontend\\|mainmenu\\|main-menu\\|mainMenu\\|menu\" audio-game-music.js | head -30; echo ---; grep -n \"frontend\\|MUS-U-01\\|state\" audio-game-music.js | sed -n 1,60p"}
+
+[assistant • bash]
+{"description":"List public root and main menu dir","command":"cd playback/game-ui/public; ls -la | head -60; echo ---; ls mainmenu | head -30"}
+
+[assistant • bash]
+{"description":"Read R44 audio-rt report header","command":"cd playback/game-ui/work/r44/audio-rt; ls; echo ---; sed -n 1,140p REPORT.md"}
+
+[assistant • bash]
+{"description":"Read SFX spec and search event-variants","command":"cd /Users/yangjunmin/dsh-workspaces/aoe; find . -name \"event-variants.json\" -not -path \"*/node_modules/*\" 2>/dev/null | head; echo ---; wc -l work/p1-spec/p1-sfx/*.md; grep -n \"^###\\|^##\" work/p1-spec/p1-sfx/SPEC.md | head -50"}
+
+[assistant • bash]
+{"description":"Read p1-sfx spec first half","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/work/p1-spec/p1-sfx; sed -n 1,203p SPEC.md"}
+
+[assistant • bash]
+{"description":"Inspect audio manifest and web previews","command":"cd playback/game-ui/public/audio; ls; ls ../audio-web 2>/dev/null | head; echo ---; python3 - <<'EOF'\nimport json\nm=json.load(open('manifest.json'))\nprint(list(m.keys()))\nfor k in m:\n    v=m[k]\n    print(k, type(v).__name__, (len(v) if hasattr(v,'__len__') else v))\naw=m.get('audio_web') or m.get('previewMusic') or [x for x in m.get('items',[]) if False]\nprint(json.dumps(m.get('audio_web_preview', m.get('bgm_preview', '')), ensure_ascii=False)[:1500])\nEOF"}
+
+[assistant • bash]
+{"description":"Read manifest bgm and event-variants header","command":"cd playback/game-ui/public/audio; python3 - <<'EOF'\nimport json\nm=json.load(open('manifest.json'))\nprint(m['bgm_source_note']); print(json.dumps(m['bgm'],ensure_ascii=False)[:1200])\ne=m['events'][0]; print(json.dumps(e,ensure_ascii=False)[:800])\nev=json.load(open('event-variants.json'))\nprint(type(ev), list(ev.keys())[:10] if isinstance(ev,dict) else len(ev))\nEOF\ncat voice-manifest.json | head -c 1200"}
+
+[assistant • bash]
+{"description":"Inspect voice entries and UI sounds manifest","command":"cd playback/game-ui/public/audio; python3 - <<'EOF'\nimport json\nm=json.load(open('voice-manifest.json'))\nprint([e['key'] for e in m['entries']])\nprint(len(m['entries']), len(m.get('keys',{})) if isinstance(m.get('keys'),dict) else '')\n# list any other manifest files\nimport os\nprint(os.listdir('voice'))\nfor e in m['entries']:\n    print(e['key'], e.get('name'), e.get('status'), e.get('wav'), e.get('candidateCount'))\nEOF"}
+
+[assistant • bash]
+{"description":"Read B1 history in v2.18 ledger","command":"cd playback/engine-spec/metrics; python3 - <<'EOF'\nimport json\nd=json.load(open('replica-metrics-v2.18.json'))\ndef walk(o):\n    if isinstance(o,dict):\n        if o.get('id')=='B1':\n            print(json.dumps(o,ensure_ascii=False)[:3000]); print('====')\n        for v in o.values(): walk(v)\n    elif isinstance(o,list):\n        for x in o: walk(x)\nwalk(d)\nEOF"}
+
+[assistant • bash]
+{"description":"Read W4 audio sprint leaf B1 definition","command":"cd playback/engine-spec; grep -n \"B1\\|B3b\\|B4a\" W4-AUDIO-SPRINT-2026-12-22.md | head -30"}
+
+[assistant • bash]
+{"description":"Search B1 definition across engine-spec","command":"cd playback/engine-spec; ls | grep -i \"W4-AUDIO\\|audio-sprint\"; grep -rln \"首探针 2.5 s\" . --include=*.md --include=*.py --include=*.json 2>/dev/null | head -8"}
+
+[assistant • bash]
+{"description":"Read W4 audio sprint doc","command":"cd playback/engine-spec; wc -l W4-AUDIO-SPRINT-2026-12-22.md; grep -n \"实时\\|BGM\\|候选\\|事件\" W4-AUDIO-SPRINT-2026-12-22.md | head -50"}
+
+[assistant • bash]
+{"description":"Survey r30/r37/r38 sfx work artifacts","command":"cd playback/game-ui/work; ls r30/wave1/r30-sfx r37/sfx r38/sfx-notif 2>/dev/null | head -60; echo ---; ls r30/wave1/r30-sfx/tools 2>/dev/null | head -30"}
+
+[assistant • bash]
+{"description":"Read r37 sfx report and tools","command":"cd playback/game-ui/work; ls r37/sfx/tools r37/sfx/cand r37/sfx/results r38/sfx-notif/tools | head -50; echo ---; sed -n 1,80p r37/sfx/REPORT.md"}
+
+[assistant • bash]
+{"description":"Find frame state fetch endpoints in app.js","command":"cd playback/game-ui/public; grep -n \"logs\\b\\|logs\\.\\|entries\" app.js | head -40; echo ---; grep -n \"fetch(\\|/api/\" app.js | head -40"}

@@ -1,0 +1,49 @@
+[2026-12-17T13:27:45.932Z +     0.007s] gocade 1.0.0 (capture format gocade-capture-1); go=go1.27.5 windows/amd64
+[2026-12-17T13:27:45.932Z +     0.007s] command: C:\Users\YJM1024\AppData\Local\Temp\gocade-candidate\gocade.exe E:\dsh_home\workspaces\aoe\replay\527798394\AgeIIDE_Replay_527798394.aoe2record --out E:\dsh_home\workspaces\aoe\.tmp\go-launch\dynamic-auto-smoke --engine auto --speed none --smoke-seconds 8 --start-timeout 90s --progress-interval 2s --run-label research candidate one-command auto launch smoke (Medium copy, smoke 8s after first frame)
+[2026-12-17T13:27:45.932Z +     0.007s] runtime-settings: path="C:\\Users\\YJM1024\\AppData\\Local\\Programs\\CaptureAge\\resources\\app\\runtime-settings.json" sha256=2c830a95374e2b66e1b8c2c2b322ea677d8a50cbc1e9bd2fcd3756f32b207377 top_level_keys=28 grpcssl_keys=4 target_name_override="ca-game-api" aes_key_bytes=32 rsa_bits=1024
+[2026-12-17T13:27:45.933Z +     0.008s] fingerprints: root_pem_sha256=00a2c777b4ec9a5fa7689570cf22e083975d31dd5c6a2cdc585e159052ba0fd8 root_der_sha256=7288334da2b1d9aa37200a5c24460fe4a439e1f875b3abddf5209701cdc1aaa8 client_cert_der_sha256=5fc9547d7f0bdec8562c87ca7e9b0393b7a1bd2c51695945d1aecf0c7df7fe4c client_subject="CN=cade-client,O=CaptureAge BV"
+[2026-12-17T13:27:45.934Z +     0.008s] replay: path="E:\\dsh_home\\workspaces\\aoe\\replay\\527798394\\AgeIIDE_Replay_527798394.aoe2record" size=6427193 sha256=255b1f9d3969fd60b4096dcb774b0364d3116d75f41699fa982adf27b5f1b7dd
+[2026-12-17T13:27:45.934Z +     0.008s] speed: --speed none; no SetGameSpeed call will be made
+[2026-12-17T13:27:45.980Z +     0.055s] preflight: captureage_processes(tasklist)=[] game_processes(tasklist+netstat)=[] listeners_4341=[] client_connections_4341=[] other_clients=[] target=127.0.0.1:4341 reachable=false
+[2026-12-17T13:27:46.002Z +     0.077s] engine: launching engine via pure-Go ShellExecuteExW: ShellExecuteExW(open) steam://rungameid/813780
+[2026-12-17T13:27:46.002Z +     0.077s] engine: launching via pure-Go ShellExecuteExW: open steam://rungameid/813780
+[2026-12-17T13:27:46.390Z +     0.465s] engine: ShellExecuteExW success=true last_error=0 last_error_text="" hinst=0x2a hprocess=true pid=49396 process_exited=true exit_code=0 err=<nil>
+[2026-12-17T13:28:20.977Z +    35.052s] engine: target 127.0.0.1:4341 reachable after 34975 ms
+[2026-12-17T13:28:21.004Z +    35.079s] engine: new engine process(es) observed: [360740]
+[2026-12-17T13:28:23.221Z +    37.296s] engine: readiness Info RPC succeeded after 1 attempt(s) (1859 response bytes)
+[2026-12-17T13:28:23.263Z +    37.338s] Info: OK in 39.6 ms; gameversion=188329 apiversion=22 enabledmods=8 disabledmods=8 languagecode="zh" selectedgame=EMPIRES2(2) basedirectory="E:\\Steam\\steamapps\\common\\AoE2DE"
+[2026-12-17T13:28:23.263Z +    37.338s] TLS: peer=127.0.0.1:4341 version=TLS 1.3 cipher=TLS_AES_128_GCM_SHA256 alpn="h2" server_name="ca-game-api" server_cert_der_sha256=896e6aae0457b971b2a84f4421a1b2f3ee3afe0cb08d519244db48b2655caf14 verified_chains=1
+[2026-12-17T13:28:23.263Z +    37.338s] Oracle: bidi stream opened (call_id=2, peer=); inforequest sent (seq=3, payload=2 bytes, empty InfoRequest)
+[2026-12-17T13:28:23.264Z +    37.339s] Oracle: seq=5 {"content":"currentwindowstate","focus":true,"foreground":false,"height":807,"mode":1,"mode_name":"NORMAL","renderscale":100,"width":1382}
+[2026-12-17T13:28:23.264Z +    37.339s] Oracle: seq=6 {"content":"selectedgame","enumvalue":2,"enumvalue_name":"EMPIRES2","modepath":""}
+[2026-12-17T13:28:23.264Z +    37.339s] Oracle: seq=7 {"content":"inforesponse","localplayerrelicid":"19380217","restorewindowondisconnect":false}
+[2026-12-17T13:28:23.264Z +    37.339s] AccessFlag: read-only request payload=0 bytes (flag=DISABLE_CAPTUREAGE_WARNINGS=0, set unset, value unset); response success=true value=false
+[2026-12-17T13:28:23.264Z +    37.339s] LoadGame: sending loadreplay{filepath="E:\\dsh_home\\workspaces\\aoe\\replay\\527798394\\AgeIIDE_Replay_527798394.aoe2record", cloud=false} confirm=false timeoutseconds unset (call_id=4, seq=9, 83 bytes)
+[2026-12-17T13:28:23.274Z +    37.349s] LoadGame: response after 10.4 ms: code=SUCCESS(0) payload=0 bytes
+[2026-12-17T13:28:23.275Z +    37.350s] Frames: stream opened (call_id=5, peer=); request seq=11 payload=32 bytes; disableparticles=true disableparticleculling=false disablecommands=false whitelist=omitted; apiversion=22
+[2026-12-17T13:28:23.296Z +    37.371s] Oracle: seq=12 gamepaused paused=true nomoredata=false pausedbyplayerid=-1
+[2026-12-17T13:28:25.275Z +    39.350s] progress: elapsed=39.4s frames_msgs=0 frames=0 last_worldtime_ms=0 (0.0s) max_worldtime_ms=0 last_msg_age=9223372036.85s frames_bytes=0 (0.00 MiB) oracle_gamestate=NONE paused=true
+[2026-12-17T13:28:27.275Z +    41.350s] progress: elapsed=41.4s frames_msgs=0 frames=0 last_worldtime_ms=0 (0.0s) max_worldtime_ms=0 last_msg_age=9223372036.85s frames_bytes=0 (0.00 MiB) oracle_gamestate=NONE paused=true
+[2026-12-17T13:28:29.525Z +    43.600s] progress: elapsed=43.6s frames_msgs=0 frames=0 last_worldtime_ms=0 (0.0s) max_worldtime_ms=0 last_msg_age=9223372036.85s frames_bytes=0 (0.00 MiB) oracle_gamestate=NONE paused=true
+[2026-12-17T13:28:31.525Z +    45.600s] progress: elapsed=45.6s frames_msgs=0 frames=0 last_worldtime_ms=0 (0.0s) max_worldtime_ms=0 last_msg_age=9223372036.85s frames_bytes=0 (0.00 MiB) oracle_gamestate=NONE paused=true
+[2026-12-17T13:28:33.525Z +    47.600s] progress: elapsed=47.6s frames_msgs=0 frames=0 last_worldtime_ms=0 (0.0s) max_worldtime_ms=0 last_msg_age=9223372036.85s frames_bytes=0 (0.00 MiB) oracle_gamestate=NONE paused=true
+[2026-12-17T13:28:35.265Z +    49.340s] Oracle: seq=13 gametype=REPLAYING(3)
+[2026-12-17T13:28:35.506Z +    49.581s] Oracle: seq=14 gamestate=PLAYING(2) after_loadgame=true
+[2026-12-17T13:28:35.506Z +    49.581s] Oracle: seq=15 gamepaused paused=false nomoredata=false pausedbyplayerid=1
+[2026-12-17T13:28:35.506Z +    49.581s] Oracle: seq=16 currentreplay="E:\\dsh_home\\workspaces\\aoe\\replay\\527798394\\AgeIIDE_Replay_527798394.aoe2record"
+[2026-12-17T13:28:35.775Z +    49.850s] progress: elapsed=49.8s frames_msgs=0 frames=0 last_worldtime_ms=0 (0.0s) max_worldtime_ms=0 last_msg_age=9223372036.85s frames_bytes=0 (0.00 MiB) oracle_gamestate=PLAYING paused=false
+[2026-12-17T13:28:37.775Z +    51.850s] progress: elapsed=51.9s frames_msgs=0 frames=0 last_worldtime_ms=0 (0.0s) max_worldtime_ms=0 last_msg_age=9223372036.85s frames_bytes=0 (0.00 MiB) oracle_gamestate=PLAYING paused=false
+[2026-12-17T13:28:40.025Z +    54.100s] progress: elapsed=54.1s frames_msgs=0 frames=0 last_worldtime_ms=0 (0.0s) max_worldtime_ms=0 last_msg_age=9223372036.85s frames_bytes=0 (0.00 MiB) oracle_gamestate=PLAYING paused=false
+[2026-12-17T13:28:42.025Z +    56.100s] progress: elapsed=56.1s frames_msgs=0 frames=0 last_worldtime_ms=0 (0.0s) max_worldtime_ms=0 last_msg_age=9223372036.85s frames_bytes=0 (0.00 MiB) oracle_gamestate=PLAYING paused=false
+[2026-12-17T13:28:42.178Z +    56.253s] Oracle: seq=17 currentscreenstate=GAME_SCREEN(2)
+[2026-12-17T13:28:42.496Z +    56.571s] Frames: first message seq=18 recv=2026-12-17T13:28:42.463597Z payload=10394030 bytes frames=1 time=104..104 sendingworldtime=104 queued=0
+[2026-12-17T13:28:44.025Z +    58.100s] progress: elapsed=58.1s frames_msgs=52 frames=52 last_worldtime_ms=3952 (4.0s) max_worldtime_ms=3952 last_msg_age=0.01s frames_bytes=10529379 (10.04 MiB) oracle_gamestate=PLAYING paused=false
+[2026-12-17T13:28:46.025Z +    60.100s] progress: elapsed=60.1s frames_msgs=120 frames=120 last_worldtime_ms=7358 (7.4s) max_worldtime_ms=7358 last_msg_age=0.01s frames_bytes=10655685 (10.16 MiB) oracle_gamestate=PLAYING paused=false
+[2026-12-17T13:28:48.275Z +    62.350s] progress: elapsed=62.4s frames_msgs=196 frames=196 last_worldtime_ms=11154 (11.2s) max_worldtime_ms=11154 last_msg_age=0.01s frames_bytes=10802722 (10.30 MiB) oracle_gamestate=PLAYING paused=false
+[2026-12-17T13:28:50.275Z +    64.350s] progress: elapsed=64.4s frames_msgs=263 frames=263 last_worldtime_ms=14508 (14.5s) max_worldtime_ms=14508 last_msg_age=0.02s frames_bytes=10928283 (10.42 MiB) oracle_gamestate=PLAYING paused=false
+[2026-12-17T13:28:50.525Z +    64.600s] END DECISION: rule=smoke_duration at 2026-12-17T13:28:50.5256648Z (smoke test duration 8.0s elapsed after first Frames message); signals: smoke_seconds=8.000; elapsed_since_first_frame_s=8.062
+[2026-12-17T13:28:50.525Z +    64.600s] shutdown: calling framesCancel() after end decision "smoke_duration"
+[2026-12-17T13:28:50.525Z +    64.600s] shutdown: Frames recv returned at 2026-12-17T13:28:50.5256648Z: eof=false err=rpc error: code = Canceled desc = context canceled grpc_code=Canceled outcome=Canceled(active stop)
+[2026-12-17T13:28:50.525Z +    64.600s] shutdown: cancelling Oracle stream (context cancel; cancelAt=2026-12-17T13:28:50.5256648Z)
+[2026-12-17T13:28:50.525Z +    64.600s] shutdown: Oracle recv returned at 2026-12-17T13:28:50.5256648Z: eof=false err=rpc error: code = Canceled desc = context canceled grpc_code=Canceled
+[2026-12-17T13:28:50.537Z +    64.612s] manifest: wrote manifest.json (31212 bytes) sha256=26105976df058092d36dcfbafb1a8be5d699eabb9cb7ecd083fc6a1bea561311; messages=289 payload_bytes=10948547 frame_bytes=10949992 chunks=2; manifest.sha256 written; manifest_written_utc=2026-12-17T13:28:50.5352007Z (mtime-anchored)

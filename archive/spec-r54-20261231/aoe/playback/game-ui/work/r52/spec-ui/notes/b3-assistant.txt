@@ -1,0 +1,47 @@
+[assistant • bash]
+{"description":"Check venv python and capstone availability","command":"cd /Users/yangjunmin/dsh-workspaces/aoe && ls .venv-mac/bin/python 2>/dev/null && .venv-mac/bin/python -c \"import capstone; print(capstone.__version__)\"; mkdir -p playback/game-ui/work/r52/spec-state/{scripts,evidence,logs} && echo ok"}
+
+[assistant • bash]
+{"description":"Inspect existing helper scripts","command":"cd /Users/yangjunmin/dsh-workspaces/aoe && for f in playback/game-ui/work/r52/world-next/scripts/find_bl.py playback/game-ui/work/r52/world-next/scripts/scan_adrp.py playback/game-ui/work/r52/world-next/scripts/scan_offsets.py; do echo \"=== $f\"; head -50 \"$f\"; done"}
+
+[assistant • bash]
+{"description":"Dump function list of r52-spec-state scripts","command":"cd /Users/yangjunmin/dsh-workspaces/aoe && cat > playback/game-ui/work/r52/spec-state/scripts/lib.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Shared read-only helpers for the Mac AoE2DE binary (arm64).\"\"\"\nimport struct\nfrom capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM\nBIN=\"/Users/yangjunmin/Library/Application Support/Steam/steamapps/common/AoE2DE/Age Of Empires II.app/Contents/MacOS/Age Of Empires II\"\nDATA=open(BIN,'rb').read()\n# Mach-O segment map\ndef _segs():\n    magic=struct.unpack_from('<I',DATA,0)[0]\n    assert magic==0xfeedfacf\n    ncmds=struct.unpack_from('<I',DATA,16)[0]; off=32; out=[]\n    for _ in range(ncmds):\n        cmd,cmdsize=struct.unpack_from('<II',DATA,off)\n        if cmd==0x19:\n            seg=DATA[off+8:off+24].split(b'\\0')[0].decode()\n            vmaddr,vmsize,fileoff,filesize=struct.unpack_from('<QQQQ',DATA,off+24)\n            out.append((seg,vmaddr,vmsize,fileoff,filesize))\n        off+=cmdsize\n    return out\nSEGS=_segs()\nTEXT=[s for s in SEGS if s[0]=='__TEXT'][0]\nTEXT_VA=TEXT[1]; TEXT_OFF=TEXT[3]; TEXT_SIZE=TEXT[2]\nTEXTBUF=DATA[TEXT_OFF:TEXT_OFF+TEXT_SIZE]\ndef vaoff(va):\n    for seg,va0,sz,fo,fs in SEGS:\n        if va0<=va<va0+sz: return fo+(va-va0)\n    raise SystemExit(\"unmapped %x\"%va)\ndef read(va,n): o=vaoff(va); return DATA[o:o+n]\ndef dis(va,n,count=0):\n    md=Cs(CS_ARCH_ARM64, CS_MODE_ARM)\n    out=[]; end=va+n\n    for ci in md.disasm(read(va,n), va):\n        out.append(\"%x: %-8s %s\"%(ci.address,ci.mnemonic,ci.op_str))\n        if count and len(out)>=count: break\n    return '\\n'.join(out)\nif __name__=='__main__':\n    import sys\n    print('TEXT',hex(TEXT_VA),hex(TEXT_OFF),hex(TEXT_SIZE))\n    for s in SEGS: print(s[0],hex(s[1]),hex(s[2]),hex(s[3]),hex(s[4]))\nEOF\n.venv-mac/bin/python playback/game-ui/work/r52/spec-state/scripts/lib.py"}
+
+[assistant • bash]
+{"description":"Find unresolved items in engine/terrain canonical","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/work/p1-spec/p1-arch/merged/canonical && ls; grep -n \"未解\\|未闭合\\|U-0\\|U-1\\|待验证\\|开放\" p1-engine/SPEC.md | head -60"}
+
+[assistant • bash]
+{"description":"Terrain unresolved items","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/work/p1-spec/p1-arch/merged/canonical && grep -n \"未解\\|未闭合\\|U-1\\|U-2\\|U-3\\|U-4\\|U-5\\|U-6\\|U-7\\|待验证\\|开放\" p1-terrain/SPEC.md | head -60; wc -l p1-engine/SPEC.md p1-terrain/SPEC.md"}
+
+[assistant • bash]
+{"description":"Disassemble projection function start","command":"cd /Users/yangjunmin/dsh-workspaces/aoe && PY=.venv-mac/bin/python; S=playback/game-ui/work/r52/spec-state/scripts; $PY - <<'EOF'\nimport sys; sys.path.insert(0,'playback/game-ui/work/r52/spec-state/scripts')\nfrom lib import *\nprint(dis(0x102fb16a4,0x400,160))\nEOF"}
+
+[assistant • bash]
+{"description":"Disassemble HealthBarDraw start region","command":"cd /Users/yangjunmin/dsh-workspaces/aoe && PY=.venv-mac/bin/python; $PY - <<'EOF' > playback/game-ui/work/r52/spec-state/evidence/disasm_0x1030cae38_healthbardraw.txt\nimport sys; sys.path.insert(0,'playback/game-ui/work/r52/spec-state/scripts')\nfrom lib import *\nprint(dis(0x1030cae38,0x6e0,0x1000))\nEOF\nwc -l playback/game-ui/work/r52/spec-state/evidence/disasm_0x1030cae38_healthbardraw.txt; sed -n '1,60p' playback/game-ui/work/r52/spec-state/evidence/disasm_0x1030cae38_healthbardraw.txt"}
+
+[assistant • bash]
+{"description":"Disassemble context around scale writer","command":"cd /Users/yangjunmin/dsh-workspaces/aoe && PY=.venv-mac/bin/python; $PY - <<'EOF'\nimport sys; sys.path.insert(0,'playback/game-ui/work/r52/spec-state/scripts')\nfrom lib import *\nprint(dis(0x102f9f7e0,0xd0,80))\nEOF"}
+
+[assistant • bash]
+{"description":"Read middle of HealthBarDraw disasm","command":"cd /Users/yangjunmin/dsh-workspaces/aoe && sed -n '58,175p' playback/game-ui/work/r52/spec-state/evidence/disasm_0x1030cae38_healthbardraw.txt"}
+
+[assistant • bash]
+{"description":"Read remaining HealthBarDraw disasm","command":"cd /Users/yangjunmin/dsh-workspaces/aoe && sed -n '175,330p' playback/game-ui/work/r52/spec-state/evidence/disasm_0x1030cae38_healthbardraw.txt"}
+
+[assistant • bash]
+{"description":"Scan callers of projection and healthbar functions","command":"cd /Users/yangjunmin/dsh-workspaces/aoe && cat > playback/game-ui/work/r52/spec-state/scripts/find_bl.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Find BL callers of target VA(s) in __TEXT (arm64).\"\"\"\nimport sys, struct\nsys.path.insert(0,'/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-state/scripts')\nfrom lib import TEXTBUF, TEXT_VA\ndef callers(tgt):\n    out=[]\n    n=len(TEXTBUF)\n    for i in range(0,n-4,4):\n        w=int.from_bytes(TEXTBUF[i:i+4],'little')\n        if (w & 0xfc000000)==0x94000000:\n            imm=w & 0x03ffffff\n            if imm & 0x02000000: imm-=0x04000000\n            t=TEXT_VA+i+imm*4\n            if t==tgt: out.append(TEXT_VA+i)\n    return out\nif __name__=='__main__':\n    for a in sys.argv[1:]:\n        tgt=int(a,0); c=callers(tgt)\n        print(\"target %x callers=%d\"%(tgt,len(c)))\n        for x in c[:80]: print(\"   %x\"%x)\nEOF\n.venv-mac/bin/python playback/game-ui/work/r52/spec-state/scripts/find_bl.py 0x1030cae38 0x1030ca7b0 0x102fb16a4"}
+
+[assistant • bash]
+{"description":"Find writer function start and prologue","command":"cd /Users/yangjunmin/dsh-workspaces/aoe && .venv-mac/bin/python - <<'EOF'\nimport sys; sys.path.insert(0,'playback/game-ui/work/r52/spec-state/scripts')\nfrom lib import *\n# search backwards for typical prologue 'sub sp, sp' or 'stp x29'\nva=0x102f9f880\nimport capstone\nmd=capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)\n# disassemble a window starting at page-ish 0x102f9e000 to find fn starts heuristically: locate 'stp x29, x30' preceded by? simpler: print instructions around 0x102f9f5c0-0x102f9f890\nprint(dis(0x102f9f600, 0x280, 400)[:12000])\nEOF"}
+
+[assistant • bash]
+{"description":"Find function start prologue before scale writer","command":"cd /Users/yangjunmin/dsh-workspaces/aoe && .venv-mac/bin/python - <<'EOF'\nimport sys,struct; sys.path.insert(0,'playback/game-ui/work/r52/spec-state/scripts')\nfrom lib import *\n# search backwards in 4-byte steps for 'stp x29, x30' or 'sub sp, sp' preceded by ret-ish\nlo=0x102f9e000; hi=0x102f9f880\nbuf=TEXTBUF[lo-TEXT_VA:hi-TEXT_VA]\n# locate candidate prologues: 'sub sp, sp, #imm' 0xd10003ff-ish? just find common patterns: stp x20,x19,[sp,#-..]! ; and sub sp,sp\nimport capstone\nmd=capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)\ncands=[]\nfor ins in md.disasm(buf, lo):\n    if ins.mnemonic in ('stp','sub') and ('sp, sp' in ins.op_str or (ins.mnemonic=='stp' and '[sp, #-' in ins.op_str)):\n        cands.append((ins.address,ins.mnemonic,ins.op_str))\nprint(cands[-25:])\nEOF"}
+
+[assistant • bash]
+{"description":"Find enclosing function boundaries","command":"cd /Users/yangjunmin/dsh-workspaces/aoe && .venv-mac/bin/python - <<'EOF'\nimport sys; sys.path.insert(0,'playback/game-ui/work/r52/spec-state/scripts')\nfrom lib import *\nfrom find_bl import callers\nfor v in (4344901008,4344903108):\n    print(hex(v))\n    print('callers:', [hex(c) for c in callers(v)])\nprint(dis(0x102f9f880,0x100,40))\nEOF"}
+
+[assistant • bash]
+{"description":"Read function prologue before scale writer","command":"cd /Users/yangjunmin/dsh-workspaces/aoe && .venv-mac/bin/python - <<'EOF'\nimport sys; sys.path.insert(0,'playback/game-ui/work/r52/spec-state/scripts')\nfrom lib import *\nprint(dis(0x102f9f5c4,0x80,40))\nEOF"}
+
+[assistant • bash]
+{"description":"View remaining lines of healthbar disasm","command":"cd /Users/yangjunmin/dsh-workspaces/aoe && grep -n \"\" playback/game-ui/work/r52/spec-state/evidence/disasm_0x1030cae38_healthbardraw.txt | sed -n '250,440p'"}

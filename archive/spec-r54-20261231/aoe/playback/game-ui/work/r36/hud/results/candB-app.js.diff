@@ -1,0 +1,22 @@
+--- snap/base/app.js	2026-12-27 12:24:54
++++ snap/cand/app.js	2026-12-27 12:52:26
+@@ -2515,6 +2515,9 @@
+     for (const [sel, text] of vals) { const r = stageRect(sel); if (r) drawText(ctx, text, r.x, r.y + 16, 17, '#ffffff', { maxWidth: r.w }); }
+     const ar = stageRect('#hud-age'); const abs = ageBarState(ST.timeline.frameTimes[f], p1, ST.extra);
+     if (ar) drawText(ctx, abs.label, ar.x + ar.w / 2, ar.y + 18, 22, '#ffffff', { align: 'center' });
++    // R36-HUD CAND-B: watch row text drawn on the MSDF text layer, dark ink on the parchment dropdown (measured from reference hd-01..18; same placement as R27)
++    drawText(ctx, String(p1.k), 40, 937, 14, '#000000', {});
++    if (p1.n) drawText(ctx, p1.n, 76, 937, 13, '#5d3e36', { maxWidth: 88 });
+   }
+   // clock: single line "HH:MM:SS (快 - 2.0) (极限)" left-aligned at x=850, 22 px (reference 10/14/02). The two
+   // suffix labels are only mapped for this match's raw options (gameSpeed=2 -> "快 - 2.0", turboEnabled -> "极限");
+@@ -2586,7 +2589,8 @@
+   // R30-HUD HUD-F-09-05: Pause is its own button; its face is RecordedGamePause{Normal,Hover,Active} only (never DefaultSpeed).
+   // Which of Hover / GroupActive(Active face) is shown at a given moment has no engine evidence (HUD-F-09-06): the art layer
+   // only swaps on the browser's own :hover/:active (CSS), and the GroupActive semantics stay open (see REPORT.md).
+-  const watchName = $('#watch-name'); if (watchName) watchName.textContent = p1 ? `P1 ${p1.n || ''}`.trim() : 'P1';
++  const watchName = $('#watch-name'); if (watchName) watchName.textContent = p1 ? (p1.n || '') : '';
++  const watchRank = $('#watch-rank'); if (watchRank) watchRank.textContent = p1 ? String(p1.k) : '1';
+   const cs2 = $('#clock-state2'); if (cs2) cs2.textContent = ST.playing ? '回放中' : '已暂停';
+   // R30-HUD HUD-F-09-05: no R19 slot rewriting. Visible .speed-btn show .on for their data-speed; #speed-group buttons (debug
+   // seek bar) keep the same comparison. Faces are static per-button files from the final map; only the .on highlight moves.

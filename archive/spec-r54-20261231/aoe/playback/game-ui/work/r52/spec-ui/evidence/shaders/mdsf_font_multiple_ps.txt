@@ -1,0 +1,925 @@
+ISGN:
+| Stream | Semantic                   | Reg | Mask | Used | Type         | Sysval                           |
+|--------|----------------------------|-----|------|------|--------------|----------------------------------|
+|      0 | SV_POSITION                |   0 | xyzw |      | f32x4        | Position                         | 
+|      0 | TEXCOORD                   |   1 | xy   | xy   | f32x2        | None                             | 
+|      0 | TEXCOORD1                  |   1 |   zw |   zw | f32x2        | None                             | 
+|      0 | TEXCOORD2                  |   2 | xy   | x    | f32x2        | None                             | 
+|      0 | TEXCOORD3                  |   2 |   zw |   zw | f32x2        | None                             | 
+
+OSGN:
+| Stream | Semantic                   | Reg | Mask | Used | Type         | Sysval                           |
+|--------|----------------------------|-----|------|------|--------------|----------------------------------|
+|      0 | SV_TARGET                  |   0 | xyzw |      | f32x4        | None                             | 
+
+ps_4_0 (5643 tok):
+     1: customdata
+     2: dcl_constant_buffer cb0[7].xyzw
+     3: dcl_sampler s1
+     4: dcl_resource t0, texture2d(float,float,float,float)
+     5: dcl_resource t1, texture2d(float,float,float,float)
+     6: dcl_resource t2, texture2d(float,float,float,float)
+     7: dcl_resource t3, texture2d(float,float,float,float)
+     8: dcl_resource t4, texture2d(float,float,float,float)
+     9: dcl_resource t5, texture2d(float,float,float,float)
+    10: dcl_input (linear) v1.xy
+    11: dcl_input (linear) v1.zw
+    12: dcl_input (linear) v2.x
+    13: dcl_input (linear) v2.zw
+    14: dcl_output o0.xyzw
+    15: dcl_temps 22
+    16: ine r0.x, cb0[6].x, 0
+    17: ieq r0.x, r0.x, 0xffffffff
+    18: if_nz r0.x
+    19:   ge r0.x, v2.x, 5.000000f
+    20:   if_nz r0.x
+    21:     resinfo_float r1.xyzw, 0, t5.xyzw
+    22:   else
+    23:     ge r0.y, v2.x, 4.000000f
+    24:     if_nz r0.y
+    25:       resinfo_float r1.xyzw, 0, t4.xyzw
+    26:     else
+    27:       ge r0.y, v2.x, 3.000000f
+    28:       if_nz r0.y
+    29:         resinfo_float r1.xyzw, 0, t3.xyzw
+    30:       else
+    31:         ge r0.y, v2.x, 2.000000f
+    32:         if_nz r0.y
+    33:           resinfo_float r1.xyzw, 0, t2.xyzw
+    34:         else
+    35:           ge r0.y, v2.x, 1.000000f
+    36:           if_nz r0.y
+    37:             resinfo_float r1.xyzw, 0, t1.xyzw
+    38:           else
+    39:             resinfo_float r1.xyzw, 0, t0.xyzw
+    40:           endif
+    41:         endif
+    42:       endif
+    43:     endif
+    44:   endif
+    45:   mul r0.yz, r1.xxyx, v1.xxyx
+    46:   mul r1.zw, r1.xxxy, v2.zzzw
+    47:   lt r2.xy, (2.500000f, 2.500000f, 0.000000f, 0.000000f), r1.zwzz
+    48:   or r0.w, r2.y, r2.x
+    49:   if_nz r0.w
+    50:     ftou r2.xy, r1.zwzz
+    51:     umin r2.xy, r2.xyxx, (10, 10, 0, 0)
+    52:     ushr r2.xy, r2.xyxx, 1
+    53:     and r2.zw, r2.xxxy, (0, 0, 1, 1)
+    54:     iadd r3.xy, r2.xyxx, (1, 1, 0, 0)
+    55:     movc r2.xy, r2.zwzz, r3.xyxx, r2.xyxx
+    56:     utof r2.zw, r2.xxxy
+    57:     mad r2.zw, r2.zzzw, (0.000000f, 0.000000f, 2.000000f, 2.000000f), (0.000000f, 0.000000f, 1.000000f, 1.000000f)
+    58:     div r2.zw, (1.000000f, 1.000000f, 1.000000f, 1.000000f), r2.zzzw
+    59:     ishl r2.xy, r2.xyxx, 1
+    60:     ftoi r3.xy, r0.yzyy
+    61:     add r4.xyzw, cb0[2].xyzw, -cb0[4].xyzw
+    62:     ge r5.xyzw, v2.xxxx, (4.000000f, 3.000000f, 2.000000f, 1.000000f)
+    63:     mov r6.zw, (0, 0, 0, 0)
+    64:     mov r7.zw, (0, 0, 0, 0)
+    65:     mov r8.zw, (0, 0, 0, 0)
+    66:     mov r9.zw, (0, 0, 0, 0)
+    67:     mov r10.zw, (0, 0, 0, 0)
+    68:     mov r11.zw, (0, 0, 0, 0)
+    69:     mov r12.xyzw, (0, 0, 0, 0)
+    70:     mov r0.w, 0
+    71:     loop
+    72:       ult r3.z, r2.x, r0.w
+    73:       breakc_nz r3.z
+    74:       mov r13.xyzw, r12.xyzw
+    75:       mov r3.z, 0
+    76:       loop
+    77:         ult r3.w, r2.y, r3.z
+    78:         breakc_nz r3.w
+    79:         if_nz r0.x
+    80:           mov r14.xyzw, (0, 0, 0, 0)
+    81:           mov r15.x, -2
+    82:           loop
+    83:             ilt r3.w, 2, r15.x
+    84:             breakc_nz r3.w
+    85:             iadd r3.w, r3.x, r15.x
+    86:             itof r3.w, r3.w
+    87:             max r3.w, r3.w, 0.000000f
+    88:             min r3.w, r1.x, r3.w
+    89:             iadd r15.xy, r15.xxxx, (1, 2, 0, 0)
+    90:             ftoi r6.x, r3.w
+    91:             mov r16.xyzw, r14.xyzw
+    92:             mov r15.z, -2
+    93:             loop
+    94:               ilt r3.w, 2, r15.z
+    95:               breakc_nz r3.w
+    96:               iadd r3.w, r3.y, r15.z
+    97:               itof r3.w, r3.w
+    98:               max r3.w, r3.w, 0.000000f
+    99:               min r3.w, r1.y, r3.w
+   100:               ftoi r6.y, r3.w
+   101:               ld r17.xyzw, r6.xyzw, t5.xyzw
+   102:               min r3.w, r17.y, r17.x
+   103:               max r6.y, r17.y, r17.x
+   104:               min r6.y, r17.z, r6.y
+   105:               max r3.w, r3.w, r6.y
+   106:               mad r17.xyzw, r3.wwww, r4.xyzw, cb0[4].xyzw
+   107:               add r6.y, -r3.w, cb0[3].x
+   108:               add r18.x, r3.w, cb0[3].x
+   109:               add r18.x, -r6.y, r18.x
+   110:               add r3.w, r3.w, -r6.y
+   111:               div r6.y, (1.000000f, 1.000000f, 1.000000f, 1.000000f), r18.x
+   112:               mul_sat r3.w, r3.w, r6.y
+   113:               mad r6.y, r3.w, -2.000000f, 3.000000f
+   114:               mul r3.w, r3.w, r3.w
+   115:               mul r3.w, r3.w, r6.y
+   116:               mul r3.w, r3.w, cb0[2].w
+   117:               mul r17.w, r3.w, r17.w
+   118:               iadd r15.zw, r15.zzzz, (0, 0, 1, 2)
+   119:               mul r3.w, icb[r15.w].x, icb[r15.y].x
+   120:               mad r16.xyzw, r17.xyzw, r3.wwww, r16.xyzw
+   121:             endloop
+   122:             mov r14.xyzw, r16.xyzw
+   123:           endloop
+   124:         else
+   125:           if_nz r5.x
+   126:             mov r14.xyzw, (0, 0, 0, 0)
+   127:             mov r6.x, -2
+   128:             loop
+   129:               ilt r3.w, 2, r6.x
+   130:               breakc_nz r3.w
+   131:               iadd r3.w, r3.x, r6.x
+   132:               itof r3.w, r3.w
+   133:               max r3.w, r3.w, 0.000000f
+   134:               min r3.w, r1.x, r3.w
+   135:               iadd r6.xy, r6.xxxx, (1, 2, 0, 0)
+   136:               ftoi r7.x, r3.w
+   137:               mov r15.xyzw, r14.xyzw
+   138:               mov r17.x, -2
+   139:               loop
+   140:                 ilt r3.w, 2, r17.x
+   141:                 breakc_nz r3.w
+   142:                 iadd r3.w, r3.y, r17.x
+   143:                 itof r3.w, r3.w
+   144:                 max r3.w, r3.w, 0.000000f
+   145:                 min r3.w, r1.y, r3.w
+   146:                 ftoi r7.y, r3.w
+   147:                 ld r18.xyzw, r7.xyzw, t4.xyzw
+   148:                 min r3.w, r18.y, r18.x
+   149:                 max r7.y, r18.y, r18.x
+   150:                 min r7.y, r18.z, r7.y
+   151:                 max r3.w, r3.w, r7.y
+   152:                 mad r18.xyzw, r3.wwww, r4.xyzw, cb0[4].xyzw
+   153:                 add r7.y, -r3.w, cb0[3].x
+   154:                 add r17.z, r3.w, cb0[3].x
+   155:                 add r17.z, -r7.y, r17.z
+   156:                 add r3.w, r3.w, -r7.y
+   157:                 div r7.y, (1.000000f, 1.000000f, 1.000000f, 1.000000f), r17.z
+   158:                 mul_sat r3.w, r3.w, r7.y
+   159:                 mad r7.y, r3.w, -2.000000f, 3.000000f
+   160:                 mul r3.w, r3.w, r3.w
+   161:                 mul r3.w, r3.w, r7.y
+   162:                 mul r3.w, r3.w, cb0[2].w
+   163:                 mul r18.w, r3.w, r18.w
+   164:                 iadd r17.xy, r17.xxxx, (1, 2, 0, 0)
+   165:                 mul r3.w, icb[r17.y].x, icb[r6.y].x
+   166:                 mad r15.xyzw, r18.xyzw, r3.wwww, r15.xyzw
+   167:               endloop
+   168:               mov r14.xyzw, r15.xyzw
+   169:             endloop
+   170:           else
+   171:             if_nz r5.y
+   172:               mov r14.xyzw, (0, 0, 0, 0)
+   173:               mov r6.x, -2
+   174:               loop
+   175:                 ilt r3.w, 2, r6.x
+   176:                 breakc_nz r3.w
+   177:                 iadd r3.w, r3.x, r6.x
+   178:                 itof r3.w, r3.w
+   179:                 max r3.w, r3.w, 0.000000f
+   180:                 min r3.w, r1.x, r3.w
+   181:                 iadd r6.xy, r6.xxxx, (1, 2, 0, 0)
+   182:                 ftoi r8.x, r3.w
+   183:                 mov r17.xyzw, r14.xyzw
+   184:                 mov r7.x, -2
+   185:                 loop
+   186:                   ilt r3.w, 2, r7.x
+   187:                   breakc_nz r3.w
+   188:                   iadd r3.w, r3.y, r7.x
+   189:                   itof r3.w, r3.w
+   190:                   max r3.w, r3.w, 0.000000f
+   191:                   min r3.w, r1.y, r3.w
+   192:                   ftoi r8.y, r3.w
+   193:                   ld r18.xyzw, r8.xyzw, t3.xyzw
+   194:                   min r3.w, r18.y, r18.x
+   195:                   max r8.y, r18.y, r18.x
+   196:                   min r8.y, r18.z, r8.y
+   197:                   max r3.w, r3.w, r8.y
+   198:                   mad r18.xyzw, r3.wwww, r4.xyzw, cb0[4].xyzw
+   199:                   add r8.y, -r3.w, cb0[3].x
+   200:                   add r19.x, r3.w, cb0[3].x
+   201:                   add r19.x, -r8.y, r19.x
+   202:                   add r3.w, r3.w, -r8.y
+   203:                   div r8.y, (1.000000f, 1.000000f, 1.000000f, 1.000000f), r19.x
+   204:                   mul_sat r3.w, r3.w, r8.y
+   205:                   mad r8.y, r3.w, -2.000000f, 3.000000f
+   206:                   mul r3.w, r3.w, r3.w
+   207:                   mul r3.w, r3.w, r8.y
+   208:                   mul r3.w, r3.w, cb0[2].w
+   209:                   mul r18.w, r3.w, r18.w
+   210:                   iadd r7.xy, r7.xxxx, (1, 2, 0, 0)
+   211:                   mul r3.w, icb[r7.y].x, icb[r6.y].x
+   212:                   mad r17.xyzw, r18.xyzw, r3.wwww, r17.xyzw
+   213:                 endloop
+   214:                 mov r14.xyzw, r17.xyzw
+   215:               endloop
+   216:             else
+   217:               if_nz r5.z
+   218:                 mov r14.xyzw, (0, 0, 0, 0)
+   219:                 mov r6.x, -2
+   220:                 loop
+   221:                   ilt r3.w, 2, r6.x
+   222:                   breakc_nz r3.w
+   223:                   iadd r3.w, r3.x, r6.x
+   224:                   itof r3.w, r3.w
+   225:                   max r3.w, r3.w, 0.000000f
+   226:                   min r3.w, r1.x, r3.w
+   227:                   iadd r6.xy, r6.xxxx, (1, 2, 0, 0)
+   228:                   ftoi r9.x, r3.w
+   229:                   mov r18.xyzw, r14.xyzw
+   230:                   mov r7.x, -2
+   231:                   loop
+   232:                     ilt r3.w, 2, r7.x
+   233:                     breakc_nz r3.w
+   234:                     iadd r3.w, r3.y, r7.x
+   235:                     itof r3.w, r3.w
+   236:                     max r3.w, r3.w, 0.000000f
+   237:                     min r3.w, r1.y, r3.w
+   238:                     ftoi r9.y, r3.w
+   239:                     ld r19.xyzw, r9.xyzw, t2.xyzw
+   240:                     min r3.w, r19.y, r19.x
+   241:                     max r8.x, r19.y, r19.x
+   242:                     min r8.x, r19.z, r8.x
+   243:                     max r3.w, r3.w, r8.x
+   244:                     mad r19.xyzw, r3.wwww, r4.xyzw, cb0[4].xyzw
+   245:                     add r8.x, -r3.w, cb0[3].x
+   246:                     add r8.y, r3.w, cb0[3].x
+   247:                     add r8.y, -r8.x, r8.y
+   248:                     add r3.w, r3.w, -r8.x
+   249:                     div r8.x, (1.000000f, 1.000000f, 1.000000f, 1.000000f), r8.y
+   250:                     mul_sat r3.w, r3.w, r8.x
+   251:                     mad r8.x, r3.w, -2.000000f, 3.000000f
+   252:                     mul r3.w, r3.w, r3.w
+   253:                     mul r3.w, r3.w, r8.x
+   254:                     mul r3.w, r3.w, cb0[2].w
+   255:                     mul r19.w, r3.w, r19.w
+   256:                     iadd r7.xy, r7.xxxx, (1, 2, 0, 0)
+   257:                     mul r3.w, icb[r7.y].x, icb[r6.y].x
+   258:                     mad r18.xyzw, r19.xyzw, r3.wwww, r18.xyzw
+   259:                   endloop
+   260:                   mov r14.xyzw, r18.xyzw
+   261:                 endloop
+   262:               else
+   263:                 if_nz r5.w
+   264:                   mov r14.xyzw, (0, 0, 0, 0)
+   265:                   mov r6.x, -2
+   266:                   loop
+   267:                     ilt r3.w, 2, r6.x
+   268:                     breakc_nz r3.w
+   269:                     iadd r3.w, r3.x, r6.x
+   270:                     itof r3.w, r3.w
+   271:                     max r3.w, r3.w, 0.000000f
+   272:                     min r3.w, r1.x, r3.w
+   273:                     iadd r6.xy, r6.xxxx, (1, 2, 0, 0)
+   274:                     ftoi r10.x, r3.w
+   275:                     mov r19.xyzw, r14.xyzw
+   276:                     mov r7.x, -2
+   277:                     loop
+   278:                       ilt r3.w, 2, r7.x
+   279:                       breakc_nz r3.w
+   280:                       iadd r3.w, r3.y, r7.x
+   281:                       itof r3.w, r3.w
+   282:                       max r3.w, r3.w, 0.000000f
+   283:                       min r3.w, r1.y, r3.w
+   284:                       ftoi r10.y, r3.w
+   285:                       ld r20.xyzw, r10.xyzw, t1.xyzw
+   286:                       min r3.w, r20.y, r20.x
+   287:                       max r8.x, r20.y, r20.x
+   288:                       min r8.x, r20.z, r8.x
+   289:                       max r3.w, r3.w, r8.x
+   290:                       mad r20.xyzw, r3.wwww, r4.xyzw, cb0[4].xyzw
+   291:                       add r8.x, -r3.w, cb0[3].x
+   292:                       add r8.y, r3.w, cb0[3].x
+   293:                       add r8.y, -r8.x, r8.y
+   294:                       add r3.w, r3.w, -r8.x
+   295:                       div r8.x, (1.000000f, 1.000000f, 1.000000f, 1.000000f), r8.y
+   296:                       mul_sat r3.w, r3.w, r8.x
+   297:                       mad r8.x, r3.w, -2.000000f, 3.000000f
+   298:                       mul r3.w, r3.w, r3.w
+   299:                       mul r3.w, r3.w, r8.x
+   300:                       mul r3.w, r3.w, cb0[2].w
+   301:                       mul r20.w, r3.w, r20.w
+   302:                       iadd r7.xy, r7.xxxx, (1, 2, 0, 0)
+   303:                       mul r3.w, icb[r7.y].x, icb[r6.y].x
+   304:                       mad r19.xyzw, r20.xyzw, r3.wwww, r19.xyzw
+   305:                     endloop
+   306:                     mov r14.xyzw, r19.xyzw
+   307:                   endloop
+   308:                 else
+   309:                   mov r14.xyzw, (0, 0, 0, 0)
+   310:                   mov r6.x, -2
+   311:                   loop
+   312:                     ilt r3.w, 2, r6.x
+   313:                     breakc_nz r3.w
+   314:                     iadd r3.w, r3.x, r6.x
+   315:                     itof r3.w, r3.w
+   316:                     max r3.w, r3.w, 0.000000f
+   317:                     min r3.w, r1.x, r3.w
+   318:                     iadd r6.xy, r6.xxxx, (1, 2, 0, 0)
+   319:                     ftoi r11.x, r3.w
+   320:                     mov r20.xyzw, r14.xyzw
+   321:                     mov r7.x, -2
+   322:                     loop
+   323:                       ilt r3.w, 2, r7.x
+   324:                       breakc_nz r3.w
+   325:                       iadd r3.w, r3.y, r7.x
+   326:                       itof r3.w, r3.w
+   327:                       max r3.w, r3.w, 0.000000f
+   328:                       min r3.w, r1.y, r3.w
+   329:                       ftoi r11.y, r3.w
+   330:                       ld r21.xyzw, r11.xyzw, t0.xyzw
+   331:                       min r3.w, r21.y, r21.x
+   332:                       max r8.x, r21.y, r21.x
+   333:                       min r8.x, r21.z, r8.x
+   334:                       max r3.w, r3.w, r8.x
+   335:                       mad r21.xyzw, r3.wwww, r4.xyzw, cb0[4].xyzw
+   336:                       add r8.x, -r3.w, cb0[3].x
+   337:                       add r8.y, r3.w, cb0[3].x
+   338:                       add r8.y, -r8.x, r8.y
+   339:                       add r3.w, r3.w, -r8.x
+   340:                       div r8.x, (1.000000f, 1.000000f, 1.000000f, 1.000000f), r8.y
+   341:                       mul_sat r3.w, r3.w, r8.x
+   342:                       mad r8.x, r3.w, -2.000000f, 3.000000f
+   343:                       mul r3.w, r3.w, r3.w
+   344:                       mul r3.w, r3.w, r8.x
+   345:                       mul r3.w, r3.w, cb0[2].w
+   346:                       mul r21.w, r3.w, r21.w
+   347:                       iadd r7.xy, r7.xxxx, (1, 2, 0, 0)
+   348:                       mul r3.w, icb[r7.y].x, icb[r6.y].x
+   349:                       mad r20.xyzw, r21.xyzw, r3.wwww, r20.xyzw
+   350:                     endloop
+   351:                     mov r14.xyzw, r20.xyzw
+   352:                   endloop
+   353:                 endif
+   354:               endif
+   355:             endif
+   356:           endif
+   357:         endif
+   358:         mov_sat r14.xyzw, r14.xyzw
+   359:         mul r21.xyzw, r2.zzzz, r14.xyzw
+   360:         mad r13.xyzw, r21.xyzw, r2.wwww, r13.xyzw
+   361:         iadd r3.z, r3.z, 1
+   362:       endloop
+   363:       mov r12.xyzw, r13.xyzw
+   364:       iadd r0.w, r0.w, 1
+   365:     endloop
+   366:     mad o0.xyzw, r12.xyzw, (1.000000f, 1.000000f, 1.000000f, 1.300000f), (0.000000f, 0.000000f, 0.000000f, -0.050000f)
+   367:   else
+   368:     lt r1.zw, (0.000000f, 0.000000f, 2.000000f, 2.000000f), r1.zzzw
+   369:     or r0.w, r1.w, r1.z
+   370:     if_nz r0.w
+   371:       if_nz r0.x
+   372:         ftoi r1.zw, r0.yyyz
+   373:         add r2.xyzw, cb0[2].xyzw, -cb0[4].xyzw
+   374:         mov r3.zw, (0, 0, 0, 0)
+   375:         mov r4.xyzw, (0, 0, 0, 0)
+   376:         mov r5.x, -2
+   377:         loop
+   378:           ilt r0.w, 2, r5.x
+   379:           breakc_nz r0.w
+   380:           iadd r0.w, r1.z, r5.x
+   381:           itof r0.w, r0.w
+   382:           max r0.w, r0.w, 0.000000f
+   383:           min r0.w, r1.x, r0.w
+   384:           iadd r5.xy, r5.xxxx, (1, 2, 0, 0)
+   385:           ftoi r3.x, r0.w
+   386:           mov r6.xyzw, r4.xyzw
+   387:           mov r5.z, -2
+   388:           loop
+   389:             ilt r0.w, 2, r5.z
+   390:             breakc_nz r0.w
+   391:             iadd r0.w, r1.w, r5.z
+   392:             itof r0.w, r0.w
+   393:             max r0.w, r0.w, 0.000000f
+   394:             min r0.w, r1.y, r0.w
+   395:             ftoi r3.y, r0.w
+   396:             ld r7.xyzw, r3.xyzw, t5.xyzw
+   397:             min r0.w, r7.y, r7.x
+   398:             max r3.y, r7.y, r7.x
+   399:             min r3.y, r7.z, r3.y
+   400:             max r0.w, r0.w, r3.y
+   401:             mad r7.xyzw, r0.wwww, r2.xyzw, cb0[4].xyzw
+   402:             add r3.y, -r0.w, cb0[3].x
+   403:             add r8.x, r0.w, cb0[3].x
+   404:             add r8.x, -r3.y, r8.x
+   405:             add r0.w, r0.w, -r3.y
+   406:             div r3.y, (1.000000f, 1.000000f, 1.000000f, 1.000000f), r8.x
+   407:             mul_sat r0.w, r0.w, r3.y
+   408:             mad r3.y, r0.w, -2.000000f, 3.000000f
+   409:             mul r0.w, r0.w, r0.w
+   410:             mul r0.w, r0.w, r3.y
+   411:             mul r0.w, r0.w, cb0[2].w
+   412:             mul r7.w, r0.w, r7.w
+   413:             iadd r5.zw, r5.zzzz, (0, 0, 1, 2)
+   414:             mul r0.w, icb[r5.w].y, icb[r5.y].y
+   415:             mad r6.xyzw, r7.xyzw, r0.wwww, r6.xyzw
+   416:           endloop
+   417:           mov r4.xyzw, r6.xyzw
+   418:         endloop
+   419:       else
+   420:         ge r0.w, v2.x, 4.000000f
+   421:         if_nz r0.w
+   422:           ftoi r1.zw, r0.yyyz
+   423:           add r2.xyzw, cb0[2].xyzw, -cb0[4].xyzw
+   424:           mov r3.zw, (0, 0, 0, 0)
+   425:           mov r4.xyzw, (0, 0, 0, 0)
+   426:           mov r5.x, -2
+   427:           loop
+   428:             ilt r0.w, 2, r5.x
+   429:             breakc_nz r0.w
+   430:             iadd r0.w, r1.z, r5.x
+   431:             itof r0.w, r0.w
+   432:             max r0.w, r0.w, 0.000000f
+   433:             min r0.w, r1.x, r0.w
+   434:             iadd r5.xy, r5.xxxx, (1, 2, 0, 0)
+   435:             ftoi r3.x, r0.w
+   436:             mov r6.xyzw, r4.xyzw
+   437:             mov r5.z, -2
+   438:             loop
+   439:               ilt r0.w, 2, r5.z
+   440:               breakc_nz r0.w
+   441:               iadd r0.w, r1.w, r5.z
+   442:               itof r0.w, r0.w
+   443:               max r0.w, r0.w, 0.000000f
+   444:               min r0.w, r1.y, r0.w
+   445:               ftoi r3.y, r0.w
+   446:               ld r7.xyzw, r3.xyzw, t4.xyzw
+   447:               min r0.w, r7.y, r7.x
+   448:               max r3.y, r7.y, r7.x
+   449:               min r3.y, r7.z, r3.y
+   450:               max r0.w, r0.w, r3.y
+   451:               mad r7.xyzw, r0.wwww, r2.xyzw, cb0[4].xyzw
+   452:               add r3.y, -r0.w, cb0[3].x
+   453:               add r8.x, r0.w, cb0[3].x
+   454:               add r8.x, -r3.y, r8.x
+   455:               add r0.w, r0.w, -r3.y
+   456:               div r3.y, (1.000000f, 1.000000f, 1.000000f, 1.000000f), r8.x
+   457:               mul_sat r0.w, r0.w, r3.y
+   458:               mad r3.y, r0.w, -2.000000f, 3.000000f
+   459:               mul r0.w, r0.w, r0.w
+   460:               mul r0.w, r0.w, r3.y
+   461:               mul r0.w, r0.w, cb0[2].w
+   462:               mul r7.w, r0.w, r7.w
+   463:               iadd r5.zw, r5.zzzz, (0, 0, 1, 2)
+   464:               mul r0.w, icb[r5.w].y, icb[r5.y].y
+   465:               mad r6.xyzw, r7.xyzw, r0.wwww, r6.xyzw
+   466:             endloop
+   467:             mov r4.xyzw, r6.xyzw
+   468:           endloop
+   469:         else
+   470:           ge r0.w, v2.x, 3.000000f
+   471:           if_nz r0.w
+   472:             ftoi r1.zw, r0.yyyz
+   473:             add r2.xyzw, cb0[2].xyzw, -cb0[4].xyzw
+   474:             mov r3.zw, (0, 0, 0, 0)
+   475:             mov r4.xyzw, (0, 0, 0, 0)
+   476:             mov r5.x, -2
+   477:             loop
+   478:               ilt r0.w, 2, r5.x
+   479:               breakc_nz r0.w
+   480:               iadd r0.w, r1.z, r5.x
+   481:               itof r0.w, r0.w
+   482:               max r0.w, r0.w, 0.000000f
+   483:               min r0.w, r1.x, r0.w
+   484:               iadd r5.xy, r5.xxxx, (1, 2, 0, 0)
+   485:               ftoi r3.x, r0.w
+   486:               mov r6.xyzw, r4.xyzw
+   487:               mov r5.z, -2
+   488:               loop
+   489:                 ilt r0.w, 2, r5.z
+   490:                 breakc_nz r0.w
+   491:                 iadd r0.w, r1.w, r5.z
+   492:                 itof r0.w, r0.w
+   493:                 max r0.w, r0.w, 0.000000f
+   494:                 min r0.w, r1.y, r0.w
+   495:                 ftoi r3.y, r0.w
+   496:                 ld r7.xyzw, r3.xyzw, t3.xyzw
+   497:                 min r0.w, r7.y, r7.x
+   498:                 max r3.y, r7.y, r7.x
+   499:                 min r3.y, r7.z, r3.y
+   500:                 max r0.w, r0.w, r3.y
+   501:                 mad r7.xyzw, r0.wwww, r2.xyzw, cb0[4].xyzw
+   502:                 add r3.y, -r0.w, cb0[3].x
+   503:                 add r8.x, r0.w, cb0[3].x
+   504:                 add r8.x, -r3.y, r8.x
+   505:                 add r0.w, r0.w, -r3.y
+   506:                 div r3.y, (1.000000f, 1.000000f, 1.000000f, 1.000000f), r8.x
+   507:                 mul_sat r0.w, r0.w, r3.y
+   508:                 mad r3.y, r0.w, -2.000000f, 3.000000f
+   509:                 mul r0.w, r0.w, r0.w
+   510:                 mul r0.w, r0.w, r3.y
+   511:                 mul r0.w, r0.w, cb0[2].w
+   512:                 mul r7.w, r0.w, r7.w
+   513:                 iadd r5.zw, r5.zzzz, (0, 0, 1, 2)
+   514:                 mul r0.w, icb[r5.w].y, icb[r5.y].y
+   515:                 mad r6.xyzw, r7.xyzw, r0.wwww, r6.xyzw
+   516:               endloop
+   517:               mov r4.xyzw, r6.xyzw
+   518:             endloop
+   519:           else
+   520:             ge r0.w, v2.x, 2.000000f
+   521:             if_nz r0.w
+   522:               ftoi r1.zw, r0.yyyz
+   523:               add r2.xyzw, cb0[2].xyzw, -cb0[4].xyzw
+   524:               mov r3.zw, (0, 0, 0, 0)
+   525:               mov r4.xyzw, (0, 0, 0, 0)
+   526:               mov r5.x, -2
+   527:               loop
+   528:                 ilt r0.w, 2, r5.x
+   529:                 breakc_nz r0.w
+   530:                 iadd r0.w, r1.z, r5.x
+   531:                 itof r0.w, r0.w
+   532:                 max r0.w, r0.w, 0.000000f
+   533:                 min r0.w, r1.x, r0.w
+   534:                 iadd r5.xy, r5.xxxx, (1, 2, 0, 0)
+   535:                 ftoi r3.x, r0.w
+   536:                 mov r6.xyzw, r4.xyzw
+   537:                 mov r5.z, -2
+   538:                 loop
+   539:                   ilt r0.w, 2, r5.z
+   540:                   breakc_nz r0.w
+   541:                   iadd r0.w, r1.w, r5.z
+   542:                   itof r0.w, r0.w
+   543:                   max r0.w, r0.w, 0.000000f
+   544:                   min r0.w, r1.y, r0.w
+   545:                   ftoi r3.y, r0.w
+   546:                   ld r7.xyzw, r3.xyzw, t2.xyzw
+   547:                   min r0.w, r7.y, r7.x
+   548:                   max r3.y, r7.y, r7.x
+   549:                   min r3.y, r7.z, r3.y
+   550:                   max r0.w, r0.w, r3.y
+   551:                   mad r7.xyzw, r0.wwww, r2.xyzw, cb0[4].xyzw
+   552:                   add r3.y, -r0.w, cb0[3].x
+   553:                   add r8.x, r0.w, cb0[3].x
+   554:                   add r8.x, -r3.y, r8.x
+   555:                   add r0.w, r0.w, -r3.y
+   556:                   div r3.y, (1.000000f, 1.000000f, 1.000000f, 1.000000f), r8.x
+   557:                   mul_sat r0.w, r0.w, r3.y
+   558:                   mad r3.y, r0.w, -2.000000f, 3.000000f
+   559:                   mul r0.w, r0.w, r0.w
+   560:                   mul r0.w, r0.w, r3.y
+   561:                   mul r0.w, r0.w, cb0[2].w
+   562:                   mul r7.w, r0.w, r7.w
+   563:                   iadd r5.zw, r5.zzzz, (0, 0, 1, 2)
+   564:                   mul r0.w, icb[r5.w].y, icb[r5.y].y
+   565:                   mad r6.xyzw, r7.xyzw, r0.wwww, r6.xyzw
+   566:                 endloop
+   567:                 mov r4.xyzw, r6.xyzw
+   568:               endloop
+   569:             else
+   570:               ge r0.w, v2.x, 1.000000f
+   571:               if_nz r0.w
+   572:                 ftoi r1.zw, r0.yyyz
+   573:                 add r2.xyzw, cb0[2].xyzw, -cb0[4].xyzw
+   574:                 mov r3.zw, (0, 0, 0, 0)
+   575:                 mov r4.xyzw, (0, 0, 0, 0)
+   576:                 mov r5.x, -2
+   577:                 loop
+   578:                   ilt r0.w, 2, r5.x
+   579:                   breakc_nz r0.w
+   580:                   iadd r0.w, r1.z, r5.x
+   581:                   itof r0.w, r0.w
+   582:                   max r0.w, r0.w, 0.000000f
+   583:                   min r0.w, r1.x, r0.w
+   584:                   iadd r5.xy, r5.xxxx, (1, 2, 0, 0)
+   585:                   ftoi r3.x, r0.w
+   586:                   mov r6.xyzw, r4.xyzw
+   587:                   mov r5.z, -2
+   588:                   loop
+   589:                     ilt r0.w, 2, r5.z
+   590:                     breakc_nz r0.w
+   591:                     iadd r0.w, r1.w, r5.z
+   592:                     itof r0.w, r0.w
+   593:                     max r0.w, r0.w, 0.000000f
+   594:                     min r0.w, r1.y, r0.w
+   595:                     ftoi r3.y, r0.w
+   596:                     ld r7.xyzw, r3.xyzw, t1.xyzw
+   597:                     min r0.w, r7.y, r7.x
+   598:                     max r3.y, r7.y, r7.x
+   599:                     min r3.y, r7.z, r3.y
+   600:                     max r0.w, r0.w, r3.y
+   601:                     mad r7.xyzw, r0.wwww, r2.xyzw, cb0[4].xyzw
+   602:                     add r3.y, -r0.w, cb0[3].x
+   603:                     add r8.x, r0.w, cb0[3].x
+   604:                     add r8.x, -r3.y, r8.x
+   605:                     add r0.w, r0.w, -r3.y
+   606:                     div r3.y, (1.000000f, 1.000000f, 1.000000f, 1.000000f), r8.x
+   607:                     mul_sat r0.w, r0.w, r3.y
+   608:                     mad r3.y, r0.w, -2.000000f, 3.000000f
+   609:                     mul r0.w, r0.w, r0.w
+   610:                     mul r0.w, r0.w, r3.y
+   611:                     mul r0.w, r0.w, cb0[2].w
+   612:                     mul r7.w, r0.w, r7.w
+   613:                     iadd r5.zw, r5.zzzz, (0, 0, 1, 2)
+   614:                     mul r0.w, icb[r5.w].y, icb[r5.y].y
+   615:                     mad r6.xyzw, r7.xyzw, r0.wwww, r6.xyzw
+   616:                   endloop
+   617:                   mov r4.xyzw, r6.xyzw
+   618:                 endloop
+   619:               else
+   620:                 ftoi r0.yz, r0.yyzy
+   621:                 add r2.xyzw, cb0[2].xyzw, -cb0[4].xyzw
+   622:                 mov r3.zw, (0, 0, 0, 0)
+   623:                 mov r4.xyzw, (0, 0, 0, 0)
+   624:                 mov r1.z, -2
+   625:                 loop
+   626:                   ilt r0.w, 2, r1.z
+   627:                   breakc_nz r0.w
+   628:                   iadd r0.w, r0.y, r1.z
+   629:                   itof r0.w, r0.w
+   630:                   max r0.w, r0.w, 0.000000f
+   631:                   min r0.w, r1.x, r0.w
+   632:                   iadd r1.zw, r1.zzzz, (0, 0, 1, 2)
+   633:                   ftoi r3.x, r0.w
+   634:                   mov r5.xyzw, r4.xyzw
+   635:                   mov r6.x, -2
+   636:                   loop
+   637:                     ilt r0.w, 2, r6.x
+   638:                     breakc_nz r0.w
+   639:                     iadd r0.w, r0.z, r6.x
+   640:                     itof r0.w, r0.w
+   641:                     max r0.w, r0.w, 0.000000f
+   642:                     min r0.w, r1.y, r0.w
+   643:                     ftoi r3.y, r0.w
+   644:                     ld r7.xyzw, r3.xyzw, t0.xyzw
+   645:                     min r0.w, r7.y, r7.x
+   646:                     max r3.y, r7.y, r7.x
+   647:                     min r3.y, r7.z, r3.y
+   648:                     max r0.w, r0.w, r3.y
+   649:                     mad r7.xyzw, r0.wwww, r2.xyzw, cb0[4].xyzw
+   650:                     add r3.y, -r0.w, cb0[3].x
+   651:                     add r6.z, r0.w, cb0[3].x
+   652:                     add r6.z, -r3.y, r6.z
+   653:                     add r0.w, r0.w, -r3.y
+   654:                     div r3.y, (1.000000f, 1.000000f, 1.000000f, 1.000000f), r6.z
+   655:                     mul_sat r0.w, r0.w, r3.y
+   656:                     mad r3.y, r0.w, -2.000000f, 3.000000f
+   657:                     mul r0.w, r0.w, r0.w
+   658:                     mul r0.w, r0.w, r3.y
+   659:                     mul r0.w, r0.w, cb0[2].w
+   660:                     mul r7.w, r0.w, r7.w
+   661:                     iadd r6.xy, r6.xxxx, (1, 2, 0, 0)
+   662:                     mul r0.w, icb[r6.y].y, icb[r1.w].y
+   663:                     mad r5.xyzw, r7.xyzw, r0.wwww, r5.xyzw
+   664:                   endloop
+   665:                   mov r4.xyzw, r5.xyzw
+   666:                 endloop
+   667:               endif
+   668:             endif
+   669:           endif
+   670:         endif
+   671:       endif
+   672:       mov_sat r4.xyzw, r4.xyzw
+   673:       mad o0.xyzw, r4.xyzw, (1.000000f, 1.000000f, 1.000000f, 1.600000f), (0.000000f, 0.000000f, 0.000000f, -0.100000f)
+   674:     else
+   675:       if_nz r0.x
+   676:         sample r0.xyzw, v1.xyxx, t5.zxyw, s1
+   677:         mov r1.xw, (0, 0, 0, 0)
+   678:         mov r1.yz, v1.wwzw
+   679:         add r1.xyzw, r1.xyzw, v1.xyxy
+   680:         sample r2.xyzw, r1.xyxx, t5.zxyw, s1
+   681:         sample r1.xyzw, r1.zwzz, t5.yxzw, s1
+   682:         mov r3.xy, r0.yzyy
+   683:         mov r0.y, r1.y
+   684:         mov r4.x, r1.z
+   685:         mov r4.yz, r2.yyzy
+   686:       else
+   687:         ge r3.z, v2.x, 4.000000f
+   688:         if_nz r3.z
+   689:           sample r0.xyzw, v1.xyxx, t4.zxyw, s1
+   690:           mov r5.xw, (0, 0, 0, 0)
+   691:           mov r5.yz, v1.wwzw
+   692:           add r5.xyzw, r5.xyzw, v1.xyxy
+   693:           sample r2.xyzw, r5.xyxx, t4.zxyw, s1
+   694:           sample r1.xyzw, r5.zwzz, t4.yxzw, s1
+   695:           mov r3.xy, r0.yzyy
+   696:           mov r0.y, r1.y
+   697:           mov r4.x, r1.z
+   698:           mov r4.yz, r2.yyzy
+   699:         else
+   700:           ge r3.z, v2.x, 3.000000f
+   701:           if_nz r3.z
+   702:             sample r0.xyzw, v1.xyxx, t3.zxyw, s1
+   703:             mov r5.xw, (0, 0, 0, 0)
+   704:             mov r5.yz, v1.wwzw
+   705:             add r5.xyzw, r5.xyzw, v1.xyxy
+   706:             sample r2.xyzw, r5.xyxx, t3.zxyw, s1
+   707:             sample r1.xyzw, r5.zwzz, t3.yxzw, s1
+   708:             mov r3.xy, r0.yzyy
+   709:             mov r0.y, r1.y
+   710:             mov r4.x, r1.z
+   711:             mov r4.yz, r2.yyzy
+   712:           else
+   713:             ge r3.z, v2.x, 2.000000f
+   714:             if_nz r3.z
+   715:               sample r0.xyzw, v1.xyxx, t2.zxyw, s1
+   716:               mov r5.xw, (0, 0, 0, 0)
+   717:               mov r5.yz, v1.wwzw
+   718:               add r5.xyzw, r5.xyzw, v1.xyxy
+   719:               sample r2.xyzw, r5.xyxx, t2.zxyw, s1
+   720:               sample r1.xyzw, r5.zwzz, t2.yxzw, s1
+   721:               mov r3.xy, r0.yzyy
+   722:               mov r0.y, r1.y
+   723:               mov r4.x, r1.z
+   724:               mov r4.yz, r2.yyzy
+   725:             else
+   726:               ge r3.z, v2.x, 1.000000f
+   727:               if_nz r3.z
+   728:                 sample r0.xyzw, v1.xyxx, t1.zxyw, s1
+   729:                 mov r5.xw, (0, 0, 0, 0)
+   730:                 mov r5.yz, v1.wwzw
+   731:                 add r5.xyzw, r5.xyzw, v1.xyxy
+   732:                 sample r2.xyzw, r5.xyxx, t1.zxyw, s1
+   733:                 sample r1.xyzw, r5.zwzz, t1.yxzw, s1
+   734:                 mov r3.xy, r0.yzyy
+   735:                 mov r0.y, r1.y
+   736:                 mov r4.x, r1.z
+   737:                 mov r4.yz, r2.yyzy
+   738:               else
+   739:                 sample r0.xyzw, v1.xyxx, t0.zxyw, s1
+   740:                 mov r5.xw, (0, 0, 0, 0)
+   741:                 mov r5.yz, v1.wwzw
+   742:                 add r5.xyzw, r5.xyzw, v1.xyxy
+   743:                 sample r2.xyzw, r5.xyxx, t0.zxyw, s1
+   744:                 sample r1.xyzw, r5.zwzz, t0.yxzw, s1
+   745:                 mov r3.xy, r0.yzyy
+   746:                 mov r0.y, r1.y
+   747:                 mov r4.x, r1.z
+   748:                 mov r4.yz, r2.yyzy
+   749:               endif
+   750:             endif
+   751:           endif
+   752:         endif
+   753:       endif
+   754:       min r0.z, r3.y, r3.x
+   755:       max r0.w, r3.y, r3.x
+   756:       min r0.x, r0.x, r0.w
+   757:       max r0.x, r0.x, r0.z
+   758:       min r0.z, r0.y, r1.x
+   759:       max r0.y, r0.y, r1.x
+   760:       min r0.y, r4.x, r0.y
+   761:       max r0.y, r0.y, r0.z
+   762:       min r0.z, r4.z, r4.y
+   763:       max r0.w, r4.z, r4.y
+   764:       min r0.w, r2.x, r0.w
+   765:       max r0.z, r0.w, r0.z
+   766:       add r0.yz, -r0.yyzy, r0.xxxx
+   767:       add r0.y, |r0.z|, |r0.y|
+   768:       add r0.z, -r0.y, 0.500000f
+   769:       add r0.w, r0.y, 0.500000f
+   770:       add r0.w, -r0.z, r0.w
+   771:       add r0.z, -r0.z, r0.x
+   772:       div r0.w, (1.000000f, 1.000000f, 1.000000f, 1.000000f), r0.w
+   773:       mul_sat r0.z, r0.w, r0.z
+   774:       mad r0.w, r0.z, -2.000000f, 3.000000f
+   775:       mul r0.z, r0.z, r0.z
+   776:       mul r0.z, r0.z, r0.w
+   777:       add r1.xyzw, cb0[2].xyzw, -cb0[4].xyzw
+   778:       mad r1.xyzw, r0.zzzz, r1.xyzw, cb0[4].xyzw
+   779:       add r0.z, -r0.y, cb0[3].x
+   780:       add r0.y, r0.y, cb0[3].x
+   781:       add r0.xy, -r0.zzzz, r0.xyxx
+   782:       div r0.y, (1.000000f, 1.000000f, 1.000000f, 1.000000f), r0.y
+   783:       mul_sat r0.x, r0.y, r0.x
+   784:       mad r0.y, r0.x, -2.000000f, 3.000000f
+   785:       mul r0.x, r0.x, r0.x
+   786:       mul r0.x, r0.x, r0.y
+   787:       mul r0.x, r0.x, r1.w
+   788:       mul o0.w, r0.x, cb0[2].w
+   789:       mov o0.xyz, r1.xyzx
+   790:     endif
+   791:   endif
+   792: else
+   793:   ge r0.x, v2.x, 5.000000f
+   794:   if_nz r0.x
+   795:     sample r0.xyzw, v1.xyxx, t5.zxyw, s1
+   796:     mov r1.xw, (0, 0, 0, 0)
+   797:     mov r1.yz, v1.wwzw
+   798:     add r1.xyzw, r1.xyzw, v1.xyxy
+   799:     sample r2.xyzw, r1.xyxx, t5.zxyw, s1
+   800:     sample r1.xyzw, r1.zwzz, t5.yxzw, s1
+   801:     mov r3.xy, r0.yzyy
+   802:     mov r0.y, r1.y
+   803:     mov r4.x, r1.z
+   804:     mov r4.yz, r2.yyzy
+   805:   else
+   806:     ge r3.z, v2.x, 4.000000f
+   807:     if_nz r3.z
+   808:       sample r0.xyzw, v1.xyxx, t4.zxyw, s1
+   809:       mov r5.xw, (0, 0, 0, 0)
+   810:       mov r5.yz, v1.wwzw
+   811:       add r5.xyzw, r5.xyzw, v1.xyxy
+   812:       sample r2.xyzw, r5.xyxx, t4.zxyw, s1
+   813:       sample r1.xyzw, r5.zwzz, t4.yxzw, s1
+   814:       mov r3.xy, r0.yzyy
+   815:       mov r0.y, r1.y
+   816:       mov r4.x, r1.z
+   817:       mov r4.yz, r2.yyzy
+   818:     else
+   819:       ge r3.z, v2.x, 3.000000f
+   820:       if_nz r3.z
+   821:         sample r0.xyzw, v1.xyxx, t3.zxyw, s1
+   822:         mov r5.xw, (0, 0, 0, 0)
+   823:         mov r5.yz, v1.wwzw
+   824:         add r5.xyzw, r5.xyzw, v1.xyxy
+   825:         sample r2.xyzw, r5.xyxx, t3.zxyw, s1
+   826:         sample r1.xyzw, r5.zwzz, t3.yxzw, s1
+   827:         mov r3.xy, r0.yzyy
+   828:         mov r0.y, r1.y
+   829:         mov r4.x, r1.z
+   830:         mov r4.yz, r2.yyzy
+   831:       else
+   832:         ge r3.z, v2.x, 2.000000f
+   833:         if_nz r3.z
+   834:           sample r0.xyzw, v1.xyxx, t2.zxyw, s1
+   835:           mov r5.xw, (0, 0, 0, 0)
+   836:           mov r5.yz, v1.wwzw
+   837:           add r5.xyzw, r5.xyzw, v1.xyxy
+   838:           sample r2.xyzw, r5.xyxx, t2.zxyw, s1
+   839:           sample r1.xyzw, r5.zwzz, t2.yxzw, s1
+   840:           mov r3.xy, r0.yzyy
+   841:           mov r0.y, r1.y
+   842:           mov r4.x, r1.z
+   843:           mov r4.yz, r2.yyzy
+   844:         else
+   845:           ge r3.z, v2.x, 1.000000f
+   846:           if_nz r3.z
+   847:             sample r0.xyzw, v1.xyxx, t1.zxyw, s1
+   848:             mov r5.xw, (0, 0, 0, 0)
+   849:             mov r5.yz, v1.wwzw
+   850:             add r5.xyzw, r5.xyzw, v1.xyxy
+   851:             sample r2.xyzw, r5.xyxx, t1.zxyw, s1
+   852:             sample r1.xyzw, r5.zwzz, t1.yxzw, s1
+   853:             mov r3.xy, r0.yzyy
+   854:             mov r0.y, r1.y
+   855:             mov r4.x, r1.z
+   856:             mov r4.yz, r2.yyzy
+   857:           else
+   858:             sample r0.xyzw, v1.xyxx, t0.zxyw, s1
+   859:             mov r5.xw, (0, 0, 0, 0)
+   860:             mov r5.yz, v1.wwzw
+   861:             add r5.xyzw, r5.xyzw, v1.xyxy
+   862:             sample r2.xyzw, r5.xyxx, t0.zxyw, s1
+   863:             sample r1.xyzw, r5.zwzz, t0.yxzw, s1
+   864:             mov r3.xy, r0.yzyy
+   865:             mov r0.y, r1.y
+   866:             mov r4.x, r1.z
+   867:             mov r4.yz, r2.yyzy
+   868:           endif
+   869:         endif
+   870:       endif
+   871:     endif
+   872:   endif
+   873:   min r0.z, r3.y, r3.x
+   874:   max r0.w, r3.y, r3.x
+   875:   min r0.x, r0.x, r0.w
+   876:   max r0.x, r0.x, r0.z
+   877:   min r0.z, r0.y, r1.x
+   878:   max r0.y, r0.y, r1.x
+   879:   min r0.y, r4.x, r0.y
+   880:   max r0.y, r0.y, r0.z
+   881:   min r0.z, r4.z, r4.y
+   882:   max r0.w, r4.z, r4.y
+   883:   min r0.w, r2.x, r0.w
+   884:   max r0.z, r0.w, r0.z
+   885:   add r0.yz, -r0.yyzy, r0.xxxx
+   886:   add r0.y, |r0.z|, |r0.y|
+   887:   add r0.z, -r0.y, 0.500000f
+   888:   add r0.w, r0.y, 0.500000f
+   889:   add r0.w, -r0.z, r0.w
+   890:   add r0.z, -r0.z, r0.x
+   891:   div r0.w, (1.000000f, 1.000000f, 1.000000f, 1.000000f), r0.w
+   892:   mul_sat r0.z, r0.w, r0.z
+   893:   mad r0.w, r0.z, -2.000000f, 3.000000f
+   894:   mul r0.z, r0.z, r0.z
+   895:   mul r0.z, r0.z, r0.w
+   896:   add r1.xyzw, cb0[2].xyzw, -cb0[4].xyzw
+   897:   mad r1.xyzw, r0.zzzz, r1.xyzw, cb0[4].xyzw
+   898:   add r0.z, -r0.y, cb0[3].x
+   899:   add r0.y, r0.y, cb0[3].x
+   900:   add r0.xy, -r0.zzzz, r0.xyxx
+   901:   div r0.y, (1.000000f, 1.000000f, 1.000000f, 1.000000f), r0.y
+   902:   mul_sat r0.x, r0.y, r0.x
+   903:   mad r0.y, r0.x, -2.000000f, 3.000000f
+   904:   mul r0.x, r0.x, r0.x
+   905:   mul r0.x, r0.x, r0.y
+   906:   mul r0.x, r0.x, r1.w
+   907:   mul o0.w, r0.x, cb0[2].w
+   908:   mov o0.xyz, r1.xyzx
+   909: endif
+   910: ret

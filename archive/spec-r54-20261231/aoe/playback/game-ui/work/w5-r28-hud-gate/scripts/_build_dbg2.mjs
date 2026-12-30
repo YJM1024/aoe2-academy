@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+const dir = new URL('.', import.meta.url);
+const r28 = fs.readFileSync(new URL('./r28_smoke.mjs', dir), 'utf8').split('\n');
+const headEnd = r28.findIndex((l) => l.startsWith('  // ============ A. default-load'));
+const tailStart = r28.findIndex((l) => l.startsWith('} catch (e) {'));
+let h = r28.slice(0, headEnd).join('\n').replace("w5-r28-hud-gate/smoke/1", "w5-r28-hud-gate/dbg/1").replace("r28-c6-hud-clean-candidate", "r28-dbg");
+const body = fs.readFileSync(new URL('./dbg2_body.txt', dir), 'utf8');
+let t = r28.slice(tailStart).join('\n').replace(/r28-smoke\.json/g, 'r28-dbg2.json').replace(/r28-smoke-server\.log/g, 'r28-dbg2-server.log');
+fs.writeFileSync(new URL('./dbg2_r28.mjs', dir), [h, body, t].join('\n'));
+console.log('written');

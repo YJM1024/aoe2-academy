@@ -1,0 +1,74 @@
+[assistant • bash]
+{"description":"Disassemble state helper functions","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-fx && PY=/Users/yangjunmin/dsh-workspaces/aoe/.venv-mac/bin/python && for a in 0x10343722c 0x1034372c0 0x103437620 0x1034376b4; do echo \"=== $a\"; $PY tools/dx.py dis $a 0x90; done"}
+
+[assistant • bash]
+{"description":"Check shader names referenced in init function","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-fx && PY=/Users/yangjunmin/dsh-workspaces/aoe/.venv-mac/bin/python && $PY ../../r52/spec-flow/scripts/fstr.py 0x1029552b8 2>/dev/null | head -40; echo ====; $PY tools/dx.py funcinfo 0x1029552b8; $PY tools/dx.py funcinfo 0x10292c968; $PY tools/dx.py funcinfo 0x102958e6c; $PY tools/dx.py funcinfo 0x10290b754"}
+
+[assistant • bash]
+{"description":"Disassemble thunks for sprite/particle/terrain","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-fx && PY=/Users/yangjunmin/dsh-workspaces/aoe/.venv-mac/bin/python && $PY tools/dx.py dis 0x1029552b8 0x5c; echo ====; $PY tools/dx.py dis 0x10292c968 0x5c; echo ====; $PY tools/dx.py dis 0x102958e6c 0x5c"}
+
+[assistant • bash]
+{"description":"Write string finder helper","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-fx && PY=/Users/yangjunmin/dsh-workspaces/aoe/.venv-mac/bin/python && cat > tools/strs.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Find ascii strings in DATA and optionally xrefs (adrp/add) that point at them.\"\"\"\nimport sys, struct\nsys.path.insert(0,'/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-flow/scripts')\nfrom lib import DATA, SEGS\ndef find_str(s, limit=20):\n    b=s.encode() if isinstance(s,str) else s\n    out=[]; i=0\n    while True:\n        j=DATA.find(b,i)\n        if j<0: break\n        outc=DATA.find(b'\\0',j)\n        out.append((j, DATA[j:outc+\"0\".encode().__len__()] if False else DATA[j:outc][:80]))\n        i=j+1\n        if len(out)>limit: break\n    return out\ndef off_to_va(off):\n    for seg,va0,sz,fo,fs in SEGS:\n        if seg=='__PAGEZERO': continue\n        if fo<=off<fo+fs: return va0+(off-fo)\n    return None\nif __name__=='__main__':\n    for s in sys.argv[1:]:\n        for off,b in find_str(s):\n            print(hex(off), hex(off_to_va(off) or 0), b[:60])\nEOF\n$PY tools/strs.py \"Sprites_ps\" \"Particles_ps\" \"TerrainAttributes_ps\" \"CombineTerrainSpriteSMP\" \"g_passID\" \"g_OptionFogBorder\" | head -30"}
+
+[assistant • bash]
+{"description":"Disassemble constant-setter helper functions","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-fx && PY=/Users/yangjunmin/dsh-workspaces/aoe/.venv-mac/bin/python && for a in 0x10343b2a8 0x10343b308 0x10343b420 0x10343b440 0x10343b460; do echo \"=== $a\"; $PY tools/dx.py dis $a 0x50; done 2>&1 | head -90"}
+
+[assistant • bash]
+{"description":"Inspect helper functions for textures/draw","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-fx && PY=/Users/yangjunmin/dsh-workspaces/aoe/.venv-mac/bin/python && for a in 0x10343b214 0x10343af8c 0x10343b24c; do echo \"=== $a\"; $PY tools/dx.py dis $a 0x36; done"}
+
+[assistant • bash]
+{"description":"List calls of post-world functions and frame tail","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-fx && PY=/Users/yangjunmin/dsh-workspaces/aoe/.venv-mac/bin/python && for a in 0x1029164c4 0x102915eb4; do echo \"=== $a\"; $PY tools/dx.py funcinfo $a; $PY tools/dx.py calls $a | head -40; done"}
+
+[assistant • bash]
+{"description":"Disassemble post-world wrappers","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-fx && PY=/Users/yangjunmin/dsh-workspaces/aoe/.venv-mac/bin/python && $PY tools/dx.py dis 0x1029164c4 0x100; echo ====; $PY tools/dx.py dis 0x102915eb4 0x84; echo ====; $PY tools/dx.py calls 0x1029164d4 | head"}
+
+[assistant • bash]
+{"description":"Read frame function around world and post calls","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-fx && PY=/Users/yangjunmin/dsh-workspaces/aoe/.venv-mac/bin/python && $PY tools/dx.py dis 0x10290c5c0 0x140 | sed -n '1,110p'"}
+
+[assistant • bash]
+{"description":"Survey string xref index for render names","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/work/p1-spec/p1-engine/evidence && grep -n \"Sprites\\|Particles\\|TerrainAttributes\\|CombineTerrain\" render_string_xrefs.md | head -30"}
+
+[assistant • bash]
+{"description":"Check caller of terrain attribute constant writer","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-fx && PY=/Users/yangjunmin/dsh-workspaces/aoe/.venv-mac/bin/python && $PY tools/dx.py funcinfo 0x1032359fc; $PY tools/dx.py calls 0x1032359fc | head -40; echo ==callers; $PY tools/dx.py callers 0x1032359fc"}
+
+[assistant • bash]
+{"description":"Find callers of world-pass and look for other passes","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-fx && PY=/Users/yangjunmin/dsh-workspaces/aoe/.venv-mac/bin/python && $PY tools/dx.py callers 0x102957e94; echo ==; $PY tools/dx.py calls 0x102957910 | head; echo ===; $PY ../../r52/spec-flow/scripts/fstr.py 0x102955314 2>/dev/null | head -30"}
+
+[assistant • bash]
+{"description":"Scan binary for stores to render-state fields","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-fx && cat > tools/scanoff.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Scan __text for unsigned-offset load/store instructions with a given immediate (byte offset).\nUsage: scanoff.py 0x1c10 [0x1bf8 ...]\"\"\"\nimport sys, struct\nsys.path.insert(0,'/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-flow/scripts')\nfrom lib import TEXTBUF, TEXT_VA\ndef scan(off):\n    hits=[]\n    for i in range(0,len(TEXTBUF)-4,4):\n        w=struct.unpack_from('<I',TEXTBUF,i)[0]\n        # 64-bit unsigned imm load/store: size bits 31:30 = 11, opc 29:27, fixed bits...\n        op=(w>>21)&0xf\n        if (w & 0x3b000000)==0x39000000:  # LDR/STR/PRFM imm family (U bit 24=1 for unsigned off)\n            imm12=((w>>10)&0xfff)*8\n            if imm12==off:\n                hits.append((TEXT_VA+i,w))\n    return hits\nif __name__=='__main__':\n    for a in sys.argv[1:]:\n        off=int(a,0); h=scan(off)\n        print(\"offset %#x hits=%d\"%(off,len(h)))\n        for va,w in h[:40]:\n            print(\"   %x  %08x\"%(va,w))\nEOF\nPY=/Users/yangjunmin/dsh-workspaces/aoe/.venv-mac/bin/python\n$PY tools/scanoff.py 0x1c10 0x1bf8 0x1c28 0x1c2c 2>&1 | head -40"}
+
+[assistant • bash]
+{"description":"Grep symbols for D3D state functions","command":"cd /Users/yangjunmin/dsh-workspaces/aoe && grep -i \"Blend\\|DepthStencil\\|Depth\\|Rasterizer\\|SamplerState\" playback/game-ui/work/r52/spec-inventory/data/symbols-demangled.txt | grep -v \"AVUI\\|WPFUI\\|tsl::\" | head -50"}
+
+[assistant • bash]
+{"description":"Check sibling spec-flow progress and notes","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-flow && ls -la evidence scripts *.md 2>/dev/null | head -30; ls -la . "}
+
+[assistant • bash]
+{"description":"Read sprite draw visitor state functions","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-flow/evidence && cat fn-10343a6d8.txt | head -100; echo ====; cat fn-103437620.txt"}
+
+[assistant • bash]
+{"description":"Inspect RTTI type list for render classes","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-inventory/data && wc -l rtti-types.txt && grep -i \"blend\\|depth\\|raster\\|render\\|state\\|material\\|shader\\|pass\" rtti-types.txt | head -60"}
+
+[assistant • bash]
+{"description":"Inspect frame rtw setup and AA/bloom code regions","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-fx && PY=/Users/yangjunmin/dsh-workspaces/aoe/.venv-mac/bin/python && $PY tools/dx.py dis 0x10290c6f0 0x380 | sed -n '1,140p'"}
+
+[assistant • search_context]
+{"query":"r52-spec-fx 任务 指令 精灵 特效 规范"}
+
+[assistant • decompress]
+{"blockId":"b1"}
+
+[assistant • bash]
+{"description":"Read first lines of original assignment block","command":"head -c 3000 /var/folders/78/j_p6s8354dxb3362qpk1gntm0000gn/T/acp-decompress-b1-073d5c5c-4469-4928-bc49-3f414c506f96.txt"}
+
+[assistant • bash]
+{"description":"List r52 work and p1-spec root","command":"ls playback/game-ui/work/r52 2>/dev/null; echo ---; ls work/p1-spec/ | head -50; echo ---; ls playback/game-ui/work/r52/spec-fx 2>/dev/null"}
+
+[assistant • bash]
+{"description":"Inspect coverage and canonical fx dirs","command":"head -80 work/p1-spec/p1-arch/integration/COVERAGE.md; echo ....; ls work/p1-spec/p1-arch/merged/canonical/p1-fx work/p1-spec/p1-arch/merged/canonical/p1-sprites work/p1-spec/p1-arch/merged/canonical/p1-fog 2>/dev/null"}
+
+[assistant • bash]
+{"description":"Extract rule titles from old finals","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/work/p1-spec && grep -n \"^#\\{1,3\\} \\|^| [A-Z]\\+-[0-9]\" p1-sprites/SPEC-FINAL.md | cut -c1-200 | head -60"}
+
+[assistant • bash]
+{"description":"Search old docs for render state helper mentions","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/work/p1-spec && grep -rn \"1034376b4\\|10343762\\|10343720\\|103437944\\|1034372c0\\|103434bbc\" --include=*.md . 2>/dev/null | cut -c1-220 | head -30"}

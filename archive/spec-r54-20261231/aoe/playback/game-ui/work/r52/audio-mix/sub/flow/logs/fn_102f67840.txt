@@ -1,0 +1,69 @@
+0x102f67840: stp      d9, d8, [sp, #-0x30]!
+0x102f67844: stp      x20, x19, [sp, #0x10]
+0x102f67848: stp      x29, x30, [sp, #0x20]
+0x102f6784c: add      x29, sp, #0x20
+0x102f67850: bl       #0x102b01f60
+0x102f67854: bl       #0x102b01f80
+0x102f67858: bl       #0x102b01f60
+0x102f6785c: bl       #0x102b032fc
+0x102f67860: bl       #0x102b01f60
+0x102f67864: bl       #0x102b07038
+0x102f67868: bl       #0x102b01f60
+0x102f6786c: bl       #0x102b03d3c
+0x102f67870: bl       #0x102b01f60
+0x102f67874: mov      w1, #0x1ff
+0x102f67878: mov      w2, #0
+0x102f6787c: bl       #0x102b056c4
+0x102f67880: bl       #0x102b01f60
+0x102f67884: bl       #0x102b04154
+0x102f67888: bl       #0x102b01f60
+0x102f6788c: mov      x19, x0
+0x102f67890: adrp     x20, #0x1047df000
+0x102f67894: ldr      x20, [x20, #0x10]
+0x102f67898: ldr      x0, [x20]
+0x102f6789c: mov      w1, #5
+0x102f678a0: bl       #0x1028ebf54
+0x102f678a4: scvtf    s0, w0
+0x102f678a8: mov      w8, #0x42c80000
+0x102f678ac: fmov     s8, w8
+0x102f678b0: fdiv     s0, s0, s8
+0x102f678b4: mov      x0, x19
+0x102f678b8: bl       #0x102b08044
+0x102f678bc: bl       #0x102b01f60
+0x102f678c0: mov      x19, x0
+0x102f678c4: ldr      x0, [x20]
+0x102f678c8: mov      w1, #4
+0x102f678cc: bl       #0x1028ebf54
+0x102f678d0: scvtf    s0, w0
+0x102f678d4: fdiv     s0, s0, s8
+0x102f678d8: mov      x0, x19
+0x102f678dc: bl       #0x102b07dd4
+0x102f678e0: bl       #0x102b01f60
+0x102f678e4: mov      x19, x0
+0x102f678e8: ldr      x0, [x20]
+0x102f678ec: mov      w1, #9
+0x102f678f0: bl       #0x1028ebf54
+0x102f678f4: scvtf    s0, w0
+0x102f678f8: fdiv     s0, s0, s8
+0x102f678fc: mov      x0, x19
+0x102f67900: bl       #0x102b07ea4
+0x102f67904: bl       #0x102b01f60
+0x102f67908: mov      x19, x0
+0x102f6790c: ldr      x0, [x20]
+0x102f67910: mov      w1, #0x35
+0x102f67914: bl       #0x1028ebf54
+0x102f67918: scvtf    s0, w0
+0x102f6791c: fdiv     s0, s0, s8
+0x102f67920: mov      x0, x19
+0x102f67924: bl       #0x102b07f74
+0x102f67928: bl       #0x102ac3738
+0x102f6792c: mov      x19, x0
+0x102f67930: ldr      x0, [x20]
+0x102f67934: mov      w1, #0x35
+0x102f67938: bl       #0x1028ebf54
+0x102f6793c: and      w1, w0, #0xffff
+0x102f67940: mov      x0, x19
+0x102f67944: ldp      x29, x30, [sp, #0x20]
+0x102f67948: ldp      x20, x19, [sp, #0x10]
+0x102f6794c: ldp      d9, d8, [sp], #0x30
+0x102f67950: b        #0x102ac617c

@@ -1,0 +1,33 @@
+import fs from 'node:fs'; import path from 'node:path';
+import { createHarness, makeReport, sleep } from '../tools/gpu_lib.mjs';
+const HERE = path.dirname(new URL(import.meta.url).pathname);
+const report = makeReport('dbg', path.resolve(HERE, '..', 'cand', 'snap'));
+report.checks = []; report.measurements = {};
+const H = createHarness(report, { snap: report.snapshot, minFree: 20, liveOrigin: 'http://127.0.0.1:54420' });
+const JS = `(async () => {
+  const im = new Image(); im.src = '/assetpack/sprites/10/atlas-main.png'; await im.decode();
+  const out = { w: im.naturalWidth, h: im.naturalHeight, errs: [] };
+  const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+  const gl = c.getContext('webgl2', { preserveDrawingBuffer: true, premultipliedAlpha: false, antialias: false });
+  out.gl = !!gl; if (!gl) return out;
+  const dbg = gl.getExtension('WEBGL_debug_renderer_info'); out.renderer = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+  const p = gl.createProgram(); const VS = '#version 300 es\\nin vec2 aPos; out vec2 vUv; void main(){ vUv = aPos*0.5+0.5; gl_Position = vec4(aPos,0.,1.); }';
+  const FS = '#version 300 es\\nprecision highp float; in vec2 vUv; out vec4 o; uniform sampler2D uMain; void main(){ o = texture(uMain, vUv); }';
+  gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(p, 'aPos'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, im); out.err1 = gl.getError();
+  gl.viewport(0,0,c.width,c.height); gl.useProgram(p); gl.uniform1i(gl.getUniformLocation(p,'uMain'), 0); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); out.err2 = gl.getError();
+  const px = new Uint8Array(4); gl.readPixels(131, gl.drawingBufferHeight-1-4, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); out.pxDefault = Array.from(px); out.err3 = gl.getError();
+  out.dim = [gl.drawingBufferWidth, gl.drawingBufferHeight];
+  // FBO variant
+  const fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,c.width,c.height,0,gl.RGBA,gl.UNSIGNED_BYTE,null); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tx, 0); out.fbStatus = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+  gl.bindTexture(gl.TEXTURE_2D, t); gl.useProgram(p); gl.uniform1i(gl.getUniformLocation(p,'uMain'),0); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); out.err4 = gl.getError();
+  gl.readPixels(131, 4, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); out.pxFbo = Array.from(px); out.err5 = gl.getError();
+  return out;
+})()`;
+const r = await H.start().then(() => H.goto(H.origin + '/', 'boot')).then(() => H.ev(JS, true)).catch(e => ({ err: String(e) }));
+console.log(JSON.stringify(r));
+await H.close();

@@ -1,0 +1,1236 @@
+{
+ "schema": "aoe-w5-r7-clean-window-analysis/1",
+ "generated_at": "2026-12-22T01:42:40.674Z",
+ "prereg_file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r7-finalregression/results/perf-clean-preregistration.json",
+ "prereg_sha256": "2524a933b4ef4af2645e96cc460f42b305eb1f793b02bbb2b72f2f86a454bc48",
+ "golden_shot_sha256": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91",
+ "note_on_endpoint_names": "W1-FOG-SINGLEPASS report §3.2/§3.3 defines its expected 'draws (playingDraws)' = 67 as interp.playingDraws, and explicitly says render.drawCountInWindow includes pause cleanup and should not be mixed with draws. The prereg success rule uses interp.playingDraws. render.drawCountInWindow is reported as a secondary direction reference only (all N=7 median 68) and is NOT a W1 success criterion. The prereg rule was not edited after seeing data.",
+ "w1_expected_reference": {
+  "note": "Reference only, from W1 report/lead: previous 538 default, N=10. This retest runs 419c943a and its frame1200 golden is f74397a7..., not W1's 538 bd82cca0....",
+  "playingDraws": 67,
+  "raf_p50_ms": 83.4,
+  "raf_p90_ms": 100,
+  "activePaintRate": 1,
+  "trueDrawMsPerDraw_approx": 10.81,
+  "consoleErrors": 0,
+  "shot_sha256_538": "bd82cca02b77017d1d5d45d8b7da387d1e9a570e989c9f4efbe8ed1d53090d74"
+ },
+ "rounds": [
+  {
+   "idx": 1,
+   "label": "r7-419-clean-r1",
+   "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r7-finalregression/results/perf/r7-419-clean-r1.json",
+   "file_sha256": "6ff9ade8d43bb5733d9658c0111f353f76cf6db5aef229505522565357778999",
+   "generated_at": "2026-12-22T01:38:31.265Z",
+   "finished_at": "2026-12-22T01:38:47.411Z",
+   "inputs_app_sha256": "419c943ac7c5426df4feb1fac8689144d4cafd46a3e1d3a78eb8e7b88424328f",
+   "inputs_query": "",
+   "inputs_frame": 1200,
+   "inputs_playMs": 6000,
+   "inputs_disableGpu": true,
+   "windowMs": 10090,
+   "draws_rAF_playing_interp": 18,
+   "draws_rAF_active_interp": 18,
+   "drawCountInWindow": 23,
+   "activePaintRate": 1,
+   "rafActiveRate": 0.9474,
+   "rafPlayingFrames": 19,
+   "rafActiveFrames": 18,
+   "raf_totalFrames": 34,
+   "p50": 83.4,
+   "p90": 100,
+   "p99": 100,
+   "max": 266.7,
+   "mean": 92.59,
+   "trueDrawMsPerDraw": 10.69,
+   "legacyRenderMsPerDraw": 10.55,
+   "minimapMsPerDraw": 0.14,
+   "tintMs": 42.6,
+   "loadStart": [
+    6.81,
+    7.29,
+    6.23
+   ],
+   "loadEnd": [
+    6.91,
+    7.31,
+    6.24
+   ],
+   "load1Start": 6.81,
+   "load1End": 6.91,
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "shot": {
+    "sha256": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91",
+    "bytes": 3429125,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r7-finalregression/shots/perf/r7-419-clean-r1-frame1200.png",
+    "exists": true,
+    "sha256_on_disk": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91"
+   },
+   "shot_is_golden": true,
+   "inputs_ok": true,
+   "meets_clean_subset_criteria": false,
+   "meets_strict_clean_plus_paint_1": false,
+   "meets_w1_clean_rule_for_reference": false
+  },
+  {
+   "idx": 2,
+   "label": "r7-419-clean-r2",
+   "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r7-finalregression/results/perf/r7-419-clean-r2.json",
+   "file_sha256": "cf6c408b01329d3126a747abcd3924a5df1c8df9dd1a5f5f3d7f03c29028dab7",
+   "generated_at": "2026-12-22T01:38:57.228Z",
+   "finished_at": "2026-12-22T01:39:17.527Z",
+   "inputs_app_sha256": "419c943ac7c5426df4feb1fac8689144d4cafd46a3e1d3a78eb8e7b88424328f",
+   "inputs_query": "",
+   "inputs_frame": 1200,
+   "inputs_playMs": 6000,
+   "inputs_disableGpu": true,
+   "windowMs": 6455,
+   "draws_rAF_playing_interp": 69,
+   "draws_rAF_active_interp": 69,
+   "drawCountInWindow": 73,
+   "activePaintRate": 1,
+   "rafActiveRate": 0.9857,
+   "rafPlayingFrames": 70,
+   "rafActiveFrames": 69,
+   "raf_totalFrames": 80,
+   "p50": 83.3,
+   "p90": 100,
+   "p99": 100,
+   "max": 100,
+   "mean": 85.99,
+   "trueDrawMsPerDraw": 10.76,
+   "legacyRenderMsPerDraw": 10.62,
+   "minimapMsPerDraw": 0.14,
+   "tintMs": 113.9,
+   "loadStart": [
+    6.07,
+    7.11,
+    6.18
+   ],
+   "loadEnd": [
+    6.86,
+    7.26,
+    6.25
+   ],
+   "load1Start": 6.07,
+   "load1End": 6.86,
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "shot": {
+    "sha256": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91",
+    "bytes": 3429125,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r7-finalregression/shots/perf/r7-419-clean-r2-frame1200.png",
+    "exists": true,
+    "sha256_on_disk": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91"
+   },
+   "shot_is_golden": true,
+   "inputs_ok": true,
+   "meets_clean_subset_criteria": true,
+   "meets_strict_clean_plus_paint_1": true,
+   "meets_w1_clean_rule_for_reference": true
+  },
+  {
+   "idx": 3,
+   "label": "r7-419-clean-r3",
+   "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r7-finalregression/results/perf/r7-419-clean-r3.json",
+   "file_sha256": "0e02c271757b276414fef6c0f9ed010afbaf04b079c47e7d4b7f7a0ad316ff2e",
+   "generated_at": "2026-12-22T01:39:29.865Z",
+   "finished_at": "2026-12-22T01:39:42.027Z",
+   "inputs_app_sha256": "419c943ac7c5426df4feb1fac8689144d4cafd46a3e1d3a78eb8e7b88424328f",
+   "inputs_query": "",
+   "inputs_frame": 1200,
+   "inputs_playMs": 6000,
+   "inputs_disableGpu": true,
+   "windowMs": 6455,
+   "draws_rAF_playing_interp": 64,
+   "draws_rAF_active_interp": 62,
+   "drawCountInWindow": 68,
+   "activePaintRate": 0.9688,
+   "rafActiveRate": 0.9538,
+   "rafPlayingFrames": 65,
+   "rafActiveFrames": 62,
+   "raf_totalFrames": 75,
+   "p50": 83.3,
+   "p90": 100,
+   "p99": 100.1,
+   "max": 216.6,
+   "mean": 88.02,
+   "trueDrawMsPerDraw": 10.32,
+   "legacyRenderMsPerDraw": 10.19,
+   "minimapMsPerDraw": 0.14,
+   "tintMs": 96.8,
+   "loadStart": [
+    6.39,
+    7.16,
+    6.22
+   ],
+   "loadEnd": [
+    6.69,
+    7.19,
+    6.24
+   ],
+   "load1Start": 6.39,
+   "load1End": 6.69,
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "shot": {
+    "sha256": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91",
+    "bytes": 3429125,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r7-finalregression/shots/perf/r7-419-clean-r3-frame1200.png",
+    "exists": true,
+    "sha256_on_disk": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91"
+   },
+   "shot_is_golden": true,
+   "inputs_ok": true,
+   "meets_clean_subset_criteria": false,
+   "meets_strict_clean_plus_paint_1": false,
+   "meets_w1_clean_rule_for_reference": true
+  },
+  {
+   "idx": 4,
+   "label": "r7-419-clean-r4",
+   "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r7-finalregression/results/perf/r7-419-clean-r4.json",
+   "file_sha256": "d06a11473bd065d1986c372f89ce9e373c3767c69fad1aefdeeb96b3d6c0c612",
+   "generated_at": "2026-12-22T01:39:44.921Z",
+   "finished_at": "2026-12-22T01:39:57.111Z",
+   "inputs_app_sha256": "419c943ac7c5426df4feb1fac8689144d4cafd46a3e1d3a78eb8e7b88424328f",
+   "inputs_query": "",
+   "inputs_frame": 1200,
+   "inputs_playMs": 6000,
+   "inputs_disableGpu": true,
+   "windowMs": 6443,
+   "draws_rAF_playing_interp": 69,
+   "draws_rAF_active_interp": 69,
+   "drawCountInWindow": 73,
+   "activePaintRate": 1,
+   "rafActiveRate": 0.9857,
+   "rafPlayingFrames": 70,
+   "rafActiveFrames": 69,
+   "raf_totalFrames": 80,
+   "p50": 83.3,
+   "p90": 100,
+   "p99": 100,
+   "max": 100.1,
+   "mean": 85.99,
+   "trueDrawMsPerDraw": 10.8,
+   "legacyRenderMsPerDraw": 10.58,
+   "minimapMsPerDraw": 0.22,
+   "tintMs": 110.5,
+   "loadStart": [
+    6.63,
+    7.17,
+    6.24
+   ],
+   "loadEnd": [
+    6.53,
+    7.13,
+    6.24
+   ],
+   "load1Start": 6.63,
+   "load1End": 6.53,
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "shot": {
+    "sha256": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91",
+    "bytes": 3429125,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r7-finalregression/shots/perf/r7-419-clean-r4-frame1200.png",
+    "exists": true,
+    "sha256_on_disk": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91"
+   },
+   "shot_is_golden": true,
+   "inputs_ok": true,
+   "meets_clean_subset_criteria": true,
+   "meets_strict_clean_plus_paint_1": true,
+   "meets_w1_clean_rule_for_reference": true
+  },
+  {
+   "idx": 5,
+   "label": "r7-419-clean-r5",
+   "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r7-finalregression/results/perf/r7-419-clean-r5.json",
+   "file_sha256": "a08199197c9ead0273539be4847efd2e832292dd6e8ec7948a179c7d9ef3374a",
+   "generated_at": "2026-12-22T01:40:00.604Z",
+   "finished_at": "2026-12-22T01:40:12.759Z",
+   "inputs_app_sha256": "419c943ac7c5426df4feb1fac8689144d4cafd46a3e1d3a78eb8e7b88424328f",
+   "inputs_query": "",
+   "inputs_frame": 1200,
+   "inputs_playMs": 6000,
+   "inputs_disableGpu": true,
+   "windowMs": 6467,
+   "draws_rAF_playing_interp": 46,
+   "draws_rAF_active_interp": 44,
+   "drawCountInWindow": 49,
+   "activePaintRate": 0.9565,
+   "rafActiveRate": 0.9362,
+   "rafPlayingFrames": 47,
+   "rafActiveFrames": 44,
+   "raf_totalFrames": 61,
+   "p50": 83.3,
+   "p90": 100,
+   "p99": 116.7,
+   "max": 200,
+   "mean": 88.4,
+   "trueDrawMsPerDraw": 10.96,
+   "legacyRenderMsPerDraw": 10.83,
+   "minimapMsPerDraw": 0.13,
+   "tintMs": 79.1,
+   "loadStart": [
+    6.09,
+    7.03,
+    6.21
+   ],
+   "loadEnd": [
+    6.23,
+    7.03,
+    6.22
+   ],
+   "load1Start": 6.09,
+   "load1End": 6.23,
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "shot": {
+    "sha256": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91",
+    "bytes": 3429125,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r7-finalregression/shots/perf/r7-419-clean-r5-frame1200.png",
+    "exists": true,
+    "sha256_on_disk": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91"
+   },
+   "shot_is_golden": true,
+   "inputs_ok": true,
+   "meets_clean_subset_criteria": false,
+   "meets_strict_clean_plus_paint_1": false,
+   "meets_w1_clean_rule_for_reference": true
+  },
+  {
+   "idx": 6,
+   "label": "r7-419-clean-r6",
+   "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r7-finalregression/results/perf/r7-419-clean-r6.json",
+   "file_sha256": "78bfc0f5ba1858692c49a3680bac8382a13c9481af3b1a205db6dcaee6d7fe02",
+   "generated_at": "2026-12-22T01:40:15.776Z",
+   "finished_at": "2026-12-22T01:40:27.943Z",
+   "inputs_app_sha256": "419c943ac7c5426df4feb1fac8689144d4cafd46a3e1d3a78eb8e7b88424328f",
+   "inputs_query": "",
+   "inputs_frame": 1200,
+   "inputs_playMs": 6000,
+   "inputs_disableGpu": true,
+   "windowMs": 6429,
+   "draws_rAF_playing_interp": 64,
+   "draws_rAF_active_interp": 62,
+   "drawCountInWindow": 67,
+   "activePaintRate": 0.9688,
+   "rafActiveRate": 0.9538,
+   "rafPlayingFrames": 65,
+   "rafActiveFrames": 62,
+   "raf_totalFrames": 80,
+   "p50": 83.4,
+   "p90": 100,
+   "p99": 116.7,
+   "max": 216.6,
+   "mean": 89.06,
+   "trueDrawMsPerDraw": 10.69,
+   "legacyRenderMsPerDraw": 10.45,
+   "minimapMsPerDraw": 0.24,
+   "tintMs": 102.4,
+   "loadStart": [
+    5.73,
+    6.91,
+    6.18
+   ],
+   "loadEnd": [
+    6.29,
+    6.98,
+    6.21
+   ],
+   "load1Start": 5.73,
+   "load1End": 6.29,
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "shot": {
+    "sha256": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91",
+    "bytes": 3429125,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r7-finalregression/shots/perf/r7-419-clean-r6-frame1200.png",
+    "exists": true,
+    "sha256_on_disk": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91"
+   },
+   "shot_is_golden": true,
+   "inputs_ok": true,
+   "meets_clean_subset_criteria": false,
+   "meets_strict_clean_plus_paint_1": false,
+   "meets_w1_clean_rule_for_reference": true
+  },
+  {
+   "idx": 7,
+   "label": "r7-419-clean-r7",
+   "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r7-finalregression/results/perf/r7-419-clean-r7.json",
+   "file_sha256": "f89ca57af8186f313f4a941e14cd4f4e3633daf52592aa60a0349894c9ffc485",
+   "generated_at": "2026-12-22T01:40:31.043Z",
+   "finished_at": "2026-12-22T01:40:43.609Z",
+   "inputs_app_sha256": "419c943ac7c5426df4feb1fac8689144d4cafd46a3e1d3a78eb8e7b88424328f",
+   "inputs_query": "",
+   "inputs_frame": 1200,
+   "inputs_playMs": 6000,
+   "inputs_disableGpu": true,
+   "windowMs": 6470,
+   "draws_rAF_playing_interp": 69,
+   "draws_rAF_active_interp": 68,
+   "drawCountInWindow": 73,
+   "activePaintRate": 0.9855,
+   "rafActiveRate": 0.9857,
+   "rafPlayingFrames": 70,
+   "rafActiveFrames": 69,
+   "raf_totalFrames": 80,
+   "p50": 83.4,
+   "p90": 100,
+   "p99": 100,
+   "max": 100.1,
+   "mean": 86.47,
+   "trueDrawMsPerDraw": 10.62,
+   "legacyRenderMsPerDraw": 10.41,
+   "minimapMsPerDraw": 0.2,
+   "tintMs": 110.2,
+   "loadStart": [
+    7.06,
+    7.13,
+    6.27
+   ],
+   "loadEnd": [
+    6.51,
+    7.01,
+    6.24
+   ],
+   "load1Start": 7.06,
+   "load1End": 6.51,
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "shot": {
+    "sha256": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91",
+    "bytes": 3429125,
+    "width": 1920,
+    "height": 1080,
+    "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r7-finalregression/shots/perf/r7-419-clean-r7-frame1200.png",
+    "exists": true,
+    "sha256_on_disk": "f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91"
+   },
+   "shot_is_golden": true,
+   "inputs_ok": true,
+   "meets_clean_subset_criteria": true,
+   "meets_strict_clean_plus_paint_1": false,
+   "meets_w1_clean_rule_for_reference": true
+  }
+ ],
+ "all_n7": {
+  "n": 7,
+  "labels": [
+   "r1",
+   "r2",
+   "r3",
+   "r4",
+   "r5",
+   "r6",
+   "r7"
+  ],
+  "drawCountInWindow": {
+   "median": 68,
+   "min": 23,
+   "max": 73,
+   "values_in_label_order": [
+    23,
+    73,
+    68,
+    73,
+    49,
+    67,
+    73
+   ]
+  },
+  "draws_rAF_playing_interp": {
+   "median": 64,
+   "min": 18,
+   "max": 69,
+   "values_in_label_order": [
+    18,
+    69,
+    64,
+    69,
+    46,
+    64,
+    69
+   ]
+  },
+  "draws_rAF_active_interp": {
+   "median": 62,
+   "min": 18,
+   "max": 69,
+   "values_in_label_order": [
+    18,
+    69,
+    62,
+    69,
+    44,
+    62,
+    68
+   ]
+  },
+  "activePaintRate": {
+   "median": 0.9855,
+   "min": 0.9565,
+   "max": 1,
+   "values_in_label_order": [
+    1,
+    1,
+    0.9688,
+    1,
+    0.9565,
+    0.9688,
+    0.9855
+   ]
+  },
+  "rafActiveRate": {
+   "median": 0.9538,
+   "min": 0.9362,
+   "max": 0.9857,
+   "values_in_label_order": [
+    0.9474,
+    0.9857,
+    0.9538,
+    0.9857,
+    0.9362,
+    0.9538,
+    0.9857
+   ]
+  },
+  "rafPlayingFrames": {
+   "median": 65,
+   "min": 19,
+   "max": 70,
+   "values_in_label_order": [
+    19,
+    70,
+    65,
+    70,
+    47,
+    65,
+    70
+   ]
+  },
+  "p50": {
+   "median": 83.3,
+   "min": 83.3,
+   "max": 83.4,
+   "values_in_label_order": [
+    83.4,
+    83.3,
+    83.3,
+    83.3,
+    83.3,
+    83.4,
+    83.4
+   ]
+  },
+  "p90": {
+   "median": 100,
+   "min": 100,
+   "max": 100,
+   "values_in_label_order": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+   ]
+  },
+  "p99": {
+   "median": 100,
+   "min": 100,
+   "max": 116.7,
+   "values_in_label_order": [
+    100,
+    100,
+    100.1,
+    100,
+    116.7,
+    116.7,
+    100
+   ]
+  },
+  "max": {
+   "median": 200,
+   "min": 100,
+   "max": 266.7,
+   "values_in_label_order": [
+    266.7,
+    100,
+    216.6,
+    100.1,
+    200,
+    216.6,
+    100.1
+   ]
+  },
+  "mean": {
+   "median": 88.02,
+   "min": 85.99,
+   "max": 92.59,
+   "values_in_label_order": [
+    92.59,
+    85.99,
+    88.02,
+    85.99,
+    88.4,
+    89.06,
+    86.47
+   ]
+  },
+  "trueDrawMsPerDraw": {
+   "median": 10.69,
+   "min": 10.32,
+   "max": 10.96,
+   "values_in_label_order": [
+    10.69,
+    10.76,
+    10.32,
+    10.8,
+    10.96,
+    10.69,
+    10.62
+   ]
+  },
+  "legacyRenderMsPerDraw": {
+   "median": 10.55,
+   "min": 10.19,
+   "max": 10.83,
+   "values_in_label_order": [
+    10.55,
+    10.62,
+    10.19,
+    10.58,
+    10.83,
+    10.45,
+    10.41
+   ]
+  },
+  "minimapMsPerDraw": {
+   "median": 0.14,
+   "min": 0.13,
+   "max": 0.24,
+   "values_in_label_order": [
+    0.14,
+    0.14,
+    0.14,
+    0.22,
+    0.13,
+    0.24,
+    0.2
+   ]
+  },
+  "windowMs": {
+   "median": 6455,
+   "min": 6429,
+   "max": 10090,
+   "values_in_label_order": [
+    10090,
+    6455,
+    6455,
+    6443,
+    6467,
+    6429,
+    6470
+   ]
+  },
+  "tintMs": {
+   "median": 102.4,
+   "min": 42.6,
+   "max": 113.9,
+   "values_in_label_order": [
+    42.6,
+    113.9,
+    96.8,
+    110.5,
+    79.1,
+    102.4,
+    110.2
+   ]
+  },
+  "load1Start": {
+   "median": 6.39,
+   "min": 5.73,
+   "max": 7.06,
+   "values_in_label_order": [
+    6.81,
+    6.07,
+    6.39,
+    6.63,
+    6.09,
+    5.73,
+    7.06
+   ]
+  },
+  "load1End": {
+   "median": 6.53,
+   "min": 6.23,
+   "max": 6.91,
+   "values_in_label_order": [
+    6.91,
+    6.86,
+    6.69,
+    6.53,
+    6.23,
+    6.29,
+    6.51
+   ]
+  },
+  "total_consoleErrors": 0,
+  "fatal_count": 0,
+  "golden_shot_count": 7,
+  "inputs_ok_count": 7,
+  "meets_clean_count": 3,
+  "meets_strict_clean_count": 2
+ },
+ "clean_subset": {
+  "n": 3,
+  "labels": [
+   "r2",
+   "r4",
+   "r7"
+  ],
+  "drawCountInWindow": {
+   "median": 73,
+   "min": 73,
+   "max": 73,
+   "values_in_label_order": [
+    73,
+    73,
+    73
+   ]
+  },
+  "draws_rAF_playing_interp": {
+   "median": 69,
+   "min": 69,
+   "max": 69,
+   "values_in_label_order": [
+    69,
+    69,
+    69
+   ]
+  },
+  "draws_rAF_active_interp": {
+   "median": 69,
+   "min": 68,
+   "max": 69,
+   "values_in_label_order": [
+    69,
+    69,
+    68
+   ]
+  },
+  "activePaintRate": {
+   "median": 1,
+   "min": 0.9855,
+   "max": 1,
+   "values_in_label_order": [
+    1,
+    1,
+    0.9855
+   ]
+  },
+  "rafActiveRate": {
+   "median": 0.9857,
+   "min": 0.9857,
+   "max": 0.9857,
+   "values_in_label_order": [
+    0.9857,
+    0.9857,
+    0.9857
+   ]
+  },
+  "rafPlayingFrames": {
+   "median": 70,
+   "min": 70,
+   "max": 70,
+   "values_in_label_order": [
+    70,
+    70,
+    70
+   ]
+  },
+  "p50": {
+   "median": 83.3,
+   "min": 83.3,
+   "max": 83.4,
+   "values_in_label_order": [
+    83.3,
+    83.3,
+    83.4
+   ]
+  },
+  "p90": {
+   "median": 100,
+   "min": 100,
+   "max": 100,
+   "values_in_label_order": [
+    100,
+    100,
+    100
+   ]
+  },
+  "p99": {
+   "median": 100,
+   "min": 100,
+   "max": 100,
+   "values_in_label_order": [
+    100,
+    100,
+    100
+   ]
+  },
+  "max": {
+   "median": 100.1,
+   "min": 100,
+   "max": 100.1,
+   "values_in_label_order": [
+    100,
+    100.1,
+    100.1
+   ]
+  },
+  "mean": {
+   "median": 85.99,
+   "min": 85.99,
+   "max": 86.47,
+   "values_in_label_order": [
+    85.99,
+    85.99,
+    86.47
+   ]
+  },
+  "trueDrawMsPerDraw": {
+   "median": 10.76,
+   "min": 10.62,
+   "max": 10.8,
+   "values_in_label_order": [
+    10.76,
+    10.8,
+    10.62
+   ]
+  },
+  "legacyRenderMsPerDraw": {
+   "median": 10.58,
+   "min": 10.41,
+   "max": 10.62,
+   "values_in_label_order": [
+    10.62,
+    10.58,
+    10.41
+   ]
+  },
+  "minimapMsPerDraw": {
+   "median": 0.2,
+   "min": 0.14,
+   "max": 0.22,
+   "values_in_label_order": [
+    0.14,
+    0.22,
+    0.2
+   ]
+  },
+  "windowMs": {
+   "median": 6455,
+   "min": 6443,
+   "max": 6470,
+   "values_in_label_order": [
+    6455,
+    6443,
+    6470
+   ]
+  },
+  "tintMs": {
+   "median": 110.5,
+   "min": 110.2,
+   "max": 113.9,
+   "values_in_label_order": [
+    113.9,
+    110.5,
+    110.2
+   ]
+  },
+  "load1Start": {
+   "median": 6.63,
+   "min": 6.07,
+   "max": 7.06,
+   "values_in_label_order": [
+    6.07,
+    6.63,
+    7.06
+   ]
+  },
+  "load1End": {
+   "median": 6.53,
+   "min": 6.51,
+   "max": 6.86,
+   "values_in_label_order": [
+    6.86,
+    6.53,
+    6.51
+   ]
+  },
+  "total_consoleErrors": 0,
+  "fatal_count": 0,
+  "golden_shot_count": 3,
+  "inputs_ok_count": 3,
+  "meets_clean_count": 3,
+  "meets_strict_clean_count": 2
+ },
+ "strict_clean_paint1_subset": {
+  "n": 2,
+  "labels": [
+   "r2",
+   "r4"
+  ],
+  "drawCountInWindow": {
+   "median": 73,
+   "min": 73,
+   "max": 73,
+   "values_in_label_order": [
+    73,
+    73
+   ]
+  },
+  "draws_rAF_playing_interp": {
+   "median": 69,
+   "min": 69,
+   "max": 69,
+   "values_in_label_order": [
+    69,
+    69
+   ]
+  },
+  "draws_rAF_active_interp": {
+   "median": 69,
+   "min": 69,
+   "max": 69,
+   "values_in_label_order": [
+    69,
+    69
+   ]
+  },
+  "activePaintRate": {
+   "median": 1,
+   "min": 1,
+   "max": 1,
+   "values_in_label_order": [
+    1,
+    1
+   ]
+  },
+  "rafActiveRate": {
+   "median": 0.9857,
+   "min": 0.9857,
+   "max": 0.9857,
+   "values_in_label_order": [
+    0.9857,
+    0.9857
+   ]
+  },
+  "rafPlayingFrames": {
+   "median": 70,
+   "min": 70,
+   "max": 70,
+   "values_in_label_order": [
+    70,
+    70
+   ]
+  },
+  "p50": {
+   "median": 83.3,
+   "min": 83.3,
+   "max": 83.3,
+   "values_in_label_order": [
+    83.3,
+    83.3
+   ]
+  },
+  "p90": {
+   "median": 100,
+   "min": 100,
+   "max": 100,
+   "values_in_label_order": [
+    100,
+    100
+   ]
+  },
+  "p99": {
+   "median": 100,
+   "min": 100,
+   "max": 100,
+   "values_in_label_order": [
+    100,
+    100
+   ]
+  },
+  "max": {
+   "median": 100.05,
+   "min": 100,
+   "max": 100.1,
+   "values_in_label_order": [
+    100,
+    100.1
+   ]
+  },
+  "mean": {
+   "median": 85.99,
+   "min": 85.99,
+   "max": 85.99,
+   "values_in_label_order": [
+    85.99,
+    85.99
+   ]
+  },
+  "trueDrawMsPerDraw": {
+   "median": 10.78,
+   "min": 10.76,
+   "max": 10.8,
+   "values_in_label_order": [
+    10.76,
+    10.8
+   ]
+  },
+  "legacyRenderMsPerDraw": {
+   "median": 10.6,
+   "min": 10.58,
+   "max": 10.62,
+   "values_in_label_order": [
+    10.62,
+    10.58
+   ]
+  },
+  "minimapMsPerDraw": {
+   "median": 0.18,
+   "min": 0.14,
+   "max": 0.22,
+   "values_in_label_order": [
+    0.14,
+    0.22
+   ]
+  },
+  "windowMs": {
+   "median": 6449,
+   "min": 6443,
+   "max": 6455,
+   "values_in_label_order": [
+    6455,
+    6443
+   ]
+  },
+  "tintMs": {
+   "median": 112.2,
+   "min": 110.5,
+   "max": 113.9,
+   "values_in_label_order": [
+    113.9,
+    110.5
+   ]
+  },
+  "load1Start": {
+   "median": 6.35,
+   "min": 6.07,
+   "max": 6.63,
+   "values_in_label_order": [
+    6.07,
+    6.63
+   ]
+  },
+  "load1End": {
+   "median": 6.695,
+   "min": 6.53,
+   "max": 6.86,
+   "values_in_label_order": [
+    6.86,
+    6.53
+   ]
+  },
+  "total_consoleErrors": 0,
+  "fatal_count": 0,
+  "golden_shot_count": 2,
+  "inputs_ok_count": 2,
+  "meets_clean_count": 2,
+  "meets_strict_clean_count": 2
+ },
+ "w1_style_clean_subset_for_reference_only": {
+  "rule": "6300 <= windowMs <= 6600 AND minimapMsPerDraw < 1.0 (W1 report mechanical clean rule, not our prereg rule)",
+  "labels": [
+   "r2",
+   "r3",
+   "r4",
+   "r5",
+   "r6",
+   "r7"
+  ],
+  "n": 6,
+  "medians": {
+   "drawCountInWindow": 70.5,
+   "playingDraws": 66.5,
+   "activePaintRate": 0.9772,
+   "rafActiveRate": 0.9698,
+   "p50": 83.3,
+   "p90": 100,
+   "trueDrawMsPerDraw": 10.725,
+   "legacyRenderMsPerDraw": 10.515,
+   "windowMs": 6455
+  }
+ },
+ "outliers": [
+  {
+   "label": "r7-419-clean-r1",
+   "is_outlier_by_magnitude": true,
+   "is_outlier_any_rule": true,
+   "playingDraws_rel_pct": -71.87,
+   "drawCount_rel_pct": -66.18,
+   "trueDraw_rel_pct": 0,
+   "reasons": [
+    "playingDraws 18 vs median 64 (-71.9% >10%)",
+    "fails clean-subset criteria"
+   ]
+  },
+  {
+   "label": "r7-419-clean-r2",
+   "is_outlier_by_magnitude": false,
+   "is_outlier_any_rule": false,
+   "playingDraws_rel_pct": 7.81,
+   "drawCount_rel_pct": 7.35,
+   "trueDraw_rel_pct": 0.65,
+   "reasons": []
+  },
+  {
+   "label": "r7-419-clean-r3",
+   "is_outlier_by_magnitude": false,
+   "is_outlier_any_rule": true,
+   "playingDraws_rel_pct": 0,
+   "drawCount_rel_pct": 0,
+   "trueDraw_rel_pct": -3.46,
+   "reasons": [
+    "fails clean-subset criteria"
+   ]
+  },
+  {
+   "label": "r7-419-clean-r4",
+   "is_outlier_by_magnitude": false,
+   "is_outlier_any_rule": false,
+   "playingDraws_rel_pct": 7.81,
+   "drawCount_rel_pct": 7.35,
+   "trueDraw_rel_pct": 1.03,
+   "reasons": []
+  },
+  {
+   "label": "r7-419-clean-r5",
+   "is_outlier_by_magnitude": true,
+   "is_outlier_any_rule": true,
+   "playingDraws_rel_pct": -28.12,
+   "drawCount_rel_pct": -27.94,
+   "trueDraw_rel_pct": 2.53,
+   "reasons": [
+    "playingDraws 46 vs median 64 (-28.1% >10%)",
+    "fails clean-subset criteria"
+   ]
+  },
+  {
+   "label": "r7-419-clean-r6",
+   "is_outlier_by_magnitude": false,
+   "is_outlier_any_rule": true,
+   "playingDraws_rel_pct": 0,
+   "drawCount_rel_pct": -1.47,
+   "trueDraw_rel_pct": 0,
+   "reasons": [
+    "fails clean-subset criteria"
+   ]
+  },
+  {
+   "label": "r7-419-clean-r7",
+   "is_outlier_by_magnitude": false,
+   "is_outlier_any_rule": false,
+   "playingDraws_rel_pct": 7.81,
+   "drawCount_rel_pct": 7.35,
+   "trueDraw_rel_pct": -0.65,
+   "reasons": []
+  }
+ ],
+ "prereg_criteria_eval": [
+  {
+   "id": "no_fatal_no_consoleErrors_all7",
+   "rule": "0 errors/fatal on 7/7",
+   "actual": "0 consoleErrors, 0 fatal over 7",
+   "pass": true
+  },
+  {
+   "id": "golden_shot_all7",
+   "rule": "shot sha == f74397a710ba... on 7/7 (file hash verified)",
+   "actual": "7/7",
+   "pass": true
+  },
+  {
+   "id": "median_playingDraws_W1_draws_in_65_69",
+   "rule": "median interp.playingDraws in [65,69] (W1 \"draws (playingDraws)\" = 67; W1 says render.drawCountInWindow includes pause cleanup and must not be mixed with draws)",
+   "actual": 64,
+   "pass": false
+  },
+  {
+   "id": "median_p50_le_83_5",
+   "rule": "median raf p50 <= 83.5 ms",
+   "actual": 83.3,
+   "pass": true
+  },
+  {
+   "id": "median_p90_le_100_2",
+   "rule": "median raf p90 <= 100.2 ms",
+   "actual": 100,
+   "pass": true
+  },
+  {
+   "id": "median_activePaintRate_ge_0_999",
+   "rule": "median interp.activePaintRate >= 0.999 (W1 expected active 1.0)",
+   "actual": 0.9855,
+   "pass": false
+  },
+  {
+   "id": "median_rafActiveRate_ge_0_98",
+   "rule": "median raf.activeRafRate >= 0.98",
+   "actual": 0.9538,
+   "pass": false
+  },
+  {
+   "id": "median_trueDraw_in_10_31_11_31",
+   "rule": "median trueDrawMsPerDraw in [10.31, 11.31] ms (W1 approx 10.81 +/- 0.5)",
+   "actual": 10.69,
+   "pass": true
+  }
+ ],
+ "prereg_criteria_passed": 5,
+ "prereg_criteria_total": 8,
+ "prereg_success_rule_met_all": false,
+ "counts": {
+  "rounds": 7,
+  "clean_subset": 3,
+  "strict_clean": 2,
+  "outliers_by_magnitude": 2
+ }
+}

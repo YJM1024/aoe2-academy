@@ -1,0 +1,24 @@
+{
+  "line": "r48-world-next2",
+  "direction": "R47-fog-weakness §4: visibility texture R curve -> table (+0xec, entry 0x120, stride 0xc, words +0x18/+0x1c/+0x20) -> composition",
+  "candidate_produced": false,
+  "reason": "runtime w (cb0[4].z) and runtime table/visibility channel values still not statically derivable; no 18-frame A/B run",
+  "static_closed": [
+    "visibility upload 0x10323ab48: for class w24 in 0..6, entry = f([terrain+0xec]) where f=0x103245a00 returns base+index*0x120; reads w9=[entry+w24*0xc+0x18], w10=[entry+w24*0xc+0x1c], w8=[entry+w24*0xc+0x20]; writes byte0=w9, byte3=w10, category byte=w8; 4-byte record buffer is uploaded unchanged as 4 bytes/pixel into texture format 7",
+    "0x103245a00 indexes the global array at [0x1059eeaf8]+0x90 loaded from water_json/water_def.json by 0x1032429c4/0x103242c14: 21 water_types entries x 0x120 bytes; each entry carries the water type name and a 7-row water_types_def (0x103243820 sets w21=7; each row 0x68 bytes parsed from keys height_mult/reflectivity/opacity at 0x10324465c..0x1032447c4)",
+    "object +0xec is an index (0..N-1, -1 invalid), not a pointer; its writers 0x103236674..0x1032366f4 are an incrementer (index+1 modulo count 0x1032459dc) that also sets the global dirty flag [+0x88]=1",
+    "record bytes 1/2 are filled by 0x10295f0d8/0x10295f1c4 from the 4-value table 0->(0,0),0x40->(0x70,0x70),0xF->(0xFF,0xFF),0x80->(0x00,0xFF); the upload overwrites byte0/byte3/category but not bytes 1/2",
+    "entry+0x18+class*0xc+{0,4,8} 对应解析器写入 height_mult/reflectivity/opacity 三个 int 的 7x12 表（暂存 sp+0x140 的 +0x18..+0x6c，拷贝构造原样复制）；按写点：+0x18=reflectivity, +0x1c=height_mult, +0x20=opacity。上传把它们写成记录字节0、字节3与类别缓冲字节；结论：所谓『雾调色表』实为水类型数值表，FOG-04/FOG-05 的『状态→颜色』解读作废（待运行期表值确认命名）"
+  ],
+  "not_closed": [
+    "texture channel order (byte0->R?) and hence whether shader R really carries the visibility code or the table word",
+    "cb0[4].z g_FogWeakness runtime value (1.515 static reset only)",
+    "pause semantics (why paused reference frames show ratio 0.986)",
+    "运行时 [terrain+0xec] 的实际取值、以及记录字节0/3与类别字节被水类型数值改写后对最终像素的影响（需运行期读）"
+  ],
+  "next_runtime_evidence": [
+    "at 0x10323ad98/0x103245a00: read [terrain+0xec] and entry bytes +0x18..+0x6c on a playing frame",
+    "read 4 bytes of record at a class1 cell after upload, and the RGBA of +0x2f0 at that cell",
+    "read cb0[4].z after 0x10343b308 g_FogWeakness upload (playing and paused)"
+  ]
+}

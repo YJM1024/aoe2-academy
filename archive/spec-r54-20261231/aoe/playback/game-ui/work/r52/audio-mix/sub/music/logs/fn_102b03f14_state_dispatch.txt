@@ -1,0 +1,72 @@
+0x102b03f14: stp      x22, x21, [sp, #-0x30]!
+0x102b03f18: stp      x20, x19, [sp, #0x10]
+0x102b03f1c: stp      x29, x30, [sp, #0x20]
+0x102b03f20: add      x29, sp, #0x20
+0x102b03f24: mov      x20, x2
+0x102b03f28: mov      x21, x1
+0x102b03f2c: mov      x19, x0
+0x102b03f30: bl       #0x101158e8c
+0x102b03f34: cbz      w0, #0x102b04024
+0x102b03f38: ldr      x8, [x19, #0xb0]
+0x102b03f3c: cbz      x8, #0x102b04024
+0x102b03f40: ldr      x0, [x19, #0xb8]
+0x102b03f44: cbz      x0, #0x102b04024
+0x102b03f48: stp      w21, w20, [x19, #0xa8]
+0x102b03f4c: cmp      w21, #8
+0x102b03f50: b.eq     #0x102b03fa8
+0x102b03f54: ldr      w9, [x8, #8]
+0x102b03f58: cbz      w9, #0x102b03f68
+0x102b03f5c: mov      x0, x8
+0x102b03f60: bl       #0x102b0d880
+0x102b03f64: ldr      x0, [x19, #0xb8]
+0x102b03f68: ldr      x8, [x0]
+0x102b03f6c: ldr      x8, [x8, #0x18]
+0x102b03f70: mov      x1, x21
+0x102b03f74: blr      x8
+0x102b03f78: mov      x8, x0
+0x102b03f7c: ldr      x0, [x19, #0xb8]
+0x102b03f80: cbz      w8, #0x102b03fa8
+0x102b03f84: ldr      x8, [x0]
+0x102b03f88: ldr      x8, [x8, #0x20]
+0x102b03f8c: mov      w1, #0
+0x102b03f90: blr      x8
+0x102b03f94: ldr      x0, [x19, #0xb8]
+0x102b03f98: bl       #0x102b0debc
+0x102b03f9c: ldrb     w8, [x19, #0xa0]
+0x102b03fa0: tbz      w8, #0, #0x102b03fc8
+0x102b03fa4: b        #0x102b03ff4
+0x102b03fa8: ldr      x8, [x0]
+0x102b03fac: ldr      x8, [x8, #0x20]
+0x102b03fb0: mov      x1, x21
+0x102b03fb4: blr      x8
+0x102b03fb8: ldr      x0, [x19, #0xb8]
+0x102b03fbc: bl       #0x102b0d880
+0x102b03fc0: ldrb     w8, [x19, #0xa0]
+0x102b03fc4: tbnz     w8, #0, #0x102b03ff4
+0x102b03fc8: ldr      w0, [x19, #0xc0]
+0x102b03fcc: mov      w22, #1
+0x102b03fd0: mov      w1, #1
+0x102b03fd4: mov      w2, #0
+0x102b03fd8: mov      x3, #0
+0x102b03fdc: mov      x4, #0
+0x102b03fe0: mov      w5, #0
+0x102b03fe4: mov      x6, #0
+0x102b03fe8: mov      w7, #0
+0x102b03fec: bl       #0x10115eb98
+0x102b03ff0: strb     w22, [x19, #0xa0]
+0x102b03ff4: cmp      w21, #8
+0x102b03ff8: b.ne     #0x102b04024
+0x102b03ffc: ldr      x0, [x19, #0xb0]
+0x102b04000: ldr      x8, [x0]
+0x102b04004: ldr      x8, [x8, #0x18]
+0x102b04008: mov      x1, x20
+0x102b0400c: blr      x8
+0x102b04010: ldr      x0, [x19, #0xb0]
+0x102b04014: ldp      x29, x30, [sp, #0x20]
+0x102b04018: ldp      x20, x19, [sp, #0x10]
+0x102b0401c: ldp      x22, x21, [sp], #0x30
+0x102b04020: b        #0x102b0debc
+0x102b04024: ldp      x29, x30, [sp, #0x20]
+0x102b04028: ldp      x20, x19, [sp, #0x10]
+0x102b0402c: ldp      x22, x21, [sp], #0x30
+0x102b04030: ret      

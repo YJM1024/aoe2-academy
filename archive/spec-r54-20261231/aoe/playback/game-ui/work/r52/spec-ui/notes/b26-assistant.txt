@@ -1,0 +1,56 @@
+[assistant • bash]
+{"description":"Survey existing spec docs and round plan","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/work/p1-spec && wc -l p1-color/SPEC-FINAL.md p1-fog/SPEC.md p1-terrain/SPEC-FINAL.md p1-fx/SPEC-FINAL.md p1-sprites/SPEC.md 2>/dev/null; ls p1-color p1-fog p1-terrain p1-fx | head -60; echo ===; sed -n 1,40p /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/ROUND-PLAN.md"}
+
+[assistant • bash]
+{"description":"Read color spec final","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/work/p1-spec && cat p1-color/SPEC-FINAL.md"}
+
+[assistant • bash]
+{"description":"Survey engine-spec docs for pipeline info","command":"cd /Users/yangjunmin/dsh-workspaces/aoe && ls playback/engine-spec 2>/dev/null | head -40; ls playback/research 2>/dev/null | head; grep -rln \"0x10290c5c0\\|帧顺序\\|管线\" playback/engine-spec 2>/dev/null | head -20"}
+
+[assistant • bash]
+{"description":"Read fog spec","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/work/p1-spec && cat p1-fog/SPEC.md | sed -n 1,140p"}
+
+[assistant • bash]
+{"description":"List color evidence and find frame-order evidence E-12","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/work/p1-spec/p1-color && ls evidence | head -60; echo ===; grep -rn \"E-12\" SPEC.md | head -5; grep -n \"0x10290e7b0\\|0x10290c5c0\\|帧级\\|调用序列\" SPEC.md THIRD.md FOURTH.md | head -30"}
+
+[assistant • bash]
+{"description":"Look at E-12 description and disasm list","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/work/p1-spec/p1-color && grep -n \"E-12\\|^## \\|^### \" SPEC.md | head -60; ls evidence/disasm evidence/asm | head -40"}
+
+[assistant • bash]
+{"description":"Read frame pipeline doc","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/work/p1-spec && ls p1-engine 2>/dev/null | head; wc -l p1-engine/evidence/frame-pipeline.md 2>/dev/null; sed -n 1,120p p1-engine/evidence/frame-pipeline.md 2>/dev/null"}
+
+[assistant • bash]
+{"description":"Locate spec directory structure","command":"cd /Users/yangjunmin/dsh-workspaces/aoe && ls work/ | head -30; ls work/p1-spec/ ; ls work/r52/ | head; ls playback/game-ui/work/r52/world-next/scripts; grep -rn \"def \\|^BIN\" playback/game-ui/work/r52/world-next/scripts/disasm_range.py | head"}
+
+[assistant • bash]
+{"description":"Dump frame-level function start","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/world-next && PY=/Users/yangjunmin/dsh-workspaces/aoe/.venv-mac/bin/python; $PY scripts/disasm_range.py 0x10290c5c0 0x10290c5c0 2>&1 | head; cat scripts/disasm_range.py | head -30"}
+
+[assistant • bash]
+{"description":"Find current consolidated spec location","command":"cd /Users/yangjunmin/dsh-workspaces/aoe && ls playback/engine-spec | head -60; ls playback | head -30; find playback -maxdepth 2 -iname \"*spec*\" -type d 2>/dev/null | head; ls work/p1-spec/p1-engine/evidence | head -30"}
+
+[assistant • bash]
+{"description":"Inspect r52 sibling tracks for conventions","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52 && ls; echo ===; ls spec-fx spec-ui spec-state 2>/dev/null; echo ===; cat ROUND-PLAN.md | tail -30"}
+
+[assistant • bash]
+{"description":"Check spec-flow track and shader inventory","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52 && ls -R spec-flow | head -30; ls spec-fx/tools | head; ls /Users/yangjunmin/dsh-workspaces/aoe/work/p1-spec/p1-engine/evidence/shader-inventory.json; head -c 600 /Users/yangjunmin/dsh-workspaces/aoe/work/p1-spec/p1-engine/evidence/shader-inventory.md"}
+
+[assistant • bash]
+{"description":"Dump frame function and world function call lists","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/world-next && PY=/Users/yangjunmin/dsh-workspaces/aoe/.venv-mac/bin/python; $PY scripts/disasm_range.py 0x10290c5c0 0x10290d2dc > logs/f_10290c5c0.txt; wc -l logs/f_10290c5c0.txt; cat > scripts/bls.py <<'EOF'\nimport sys,re\n# print bl targets from disasm log with line numbers\nfor ln in open(sys.argv[1]):\n    m=re.search(r'bl\\s+#0x([0-9a-f]+)',ln)\n    if m: print(ln.split(':')[0], m.group(1))\nEOF\n$PY scripts/bls.py logs/f_10290c5c0.txt | head -80"}
+
+[assistant • bash]
+{"description":"List shader inventory rows","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/work/p1-spec/p1-engine/evidence && cut -d'|' -f1,2 shader-inventory.md | sed -n 1,120p"}
+
+[assistant • bash]
+{"description":"Inspect sibling spec tracks output format","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52 && ls -la spec-flow spec-fx spec-ui spec-state | head -60; ls ../ | tail -20"}
+
+[assistant • bash]
+{"description":"Read frame function around world call","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/world-next && sed -n 1,120p logs/f_10290c5c0.txt"}
+
+[assistant • bash]
+{"description":"Dump world render function and list calls","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/world-next && PY=/Users/yangjunmin/dsh-workspaces/aoe/.venv-mac/bin/python; $PY scripts/disasm_range.py 0x102957910 0x102958500 > logs/f_102957910.txt; wc -l logs/f_102957910.txt; $PY scripts/bls.py logs/f_102957910.txt | head -60"}
+
+[assistant • bash]
+{"description":"Read world render function start","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/world-next && sed -n 1,60p logs/f_102957910.txt"}
+
+[assistant • bash]
+{"description":"Read remainder of world render function","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/world-next && sed -n 380,764p logs/f_102957910.txt | cut -c1-90 | sed -n 1,200p"}

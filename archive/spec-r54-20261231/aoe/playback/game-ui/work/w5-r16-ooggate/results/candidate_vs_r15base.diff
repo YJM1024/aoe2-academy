@@ -1,0 +1,28 @@
+--- playback/game-ui/work/w1-r15-world-probe/variants/base.js	2026-12-22 18:02:36
++++ playback/game-ui/work/w1-r15-world-probe/variants/oogfix.js	2026-12-22 18:05:17
+@@ -159,8 +159,12 @@
+     const ty = ty0 + ly;
+     for (let lx = 0; lx < w; lx++) {
+       const tx = tx0 + lx;
+-      const c = (tx >= 0 && tx < 120 && ty >= 0 && ty < 120) ? grid[ty * 120 + tx] : 0;
++      const inG = (tx >= 0 && tx < 120 && ty >= 0 && ty < 120);
++      const c = inG ? grid[ty * 120 + tx] : 0;
+       const p = (ly * w + lx) * 4;
++      // W1-R15 OOG: out-of-map pixels get NO fog darkening: ref09-17 draw sprites (8951 roof etc.) extending past the 120x120
++      // map edge at full brightness over the (8,4,0) unexplored base. Keep only the folded warm tint there.
++      if (!inG) { if (TW) { fogData[p] = TW[0]; fogData[p + 1] = TW[1]; fogData[p + 2] = TW[2]; fogData[p + 3] = 255; } continue; }
+       if (c === 1) { fogData[p] = DIM[0]; fogData[p + 1] = DIM[1]; fogData[p + 2] = DIM[2]; fogData[p + 3] = 255; }
+       else if (c === 0) { fogData[p] = DARK[0]; fogData[p + 1] = DARK[1]; fogData[p + 2] = DARK[2]; fogData[p + 3] = 255; }
+       else if (TW) { fogData[p] = VIS[0]; fogData[p + 1] = VIS[1]; fogData[p + 2] = VIS[2]; fogData[p + 3] = 255; }
+@@ -880,9 +884,8 @@
+   applyFrameCamera(f, ST.interpT);
+   applyTerrainTo(f);
+   ctx.setTransform(1, 0, 0, 1, 0, 0);
+-  const bg = ctx.createLinearGradient(0, 0, 0, 1080);
+-  bg.addColorStop(0, '#15130e'); bg.addColorStop(1, '#0a0a07');
+-  ctx.fillStyle = bg; ctx.fillRect(0, 0, 1920, 1080);
++  // W1-R15 OOG: out-of-map base = ref measured unexplored core (8,4,0); gradient was only ever visible out-of-map.
++  ctx.fillStyle = '#080400'; ctx.fillRect(0, 0, 1920, 1080);
+   const s = cam.s, hw = 48 * s, hh = 24 * s, W = 120, H = 120;
+   // Opt-in W1 terrain UV: world-aligned g_* colour texture (10 tiles per 2048 repeat, mip1 1024px).
+   // Evidence: playback/engine-spec/terrain/README.md; legacy remains default until full-scene A/B.

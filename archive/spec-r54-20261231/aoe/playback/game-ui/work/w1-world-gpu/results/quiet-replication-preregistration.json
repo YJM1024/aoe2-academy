@@ -1,0 +1,157 @@
+{
+ "schema": "w1-world-gpu-perf-gate-quiet-replication-prereg/2",
+ "created_at": "2026-12-22T02:47:37.260Z",
+ "created_at_cst": "2026-12-22T10:47:37.260+08:00",
+ "supersedes": "results/quiet-replication-preregistration.json (v1, candidate gpu-tint.js; superseded BEFORE any run, per lead decision of 10:47 to make the zero-added-draw gpu-fogfold the final candidate)",
+ "replicates": "results/perf-gate-preregistration.json (sha256 93ef53f13ebcecafdb403660c8ecab6ca883b05ef7cba16e58709c92db564c22); same gates G0-G5, same ITT, same N=7 interleaved design",
+ "why_rerun": "First pre-registered primary window (10:38:30-10:41:50 +08) ran under host contention: loadavg 6.26->11.08->9.55, system daemons XProtectRemediatorColdSnap (~29% CPU) and trustd (~14%) active, plus concurrent w3-ui font test. Same-window BASELINE median playingDraws 54 (< its own W5 P0 budget 60) and activePaintRate .685; baseline p50 wandered 83-183 ms across rounds. The first-round ITT result (overall FAIL: G4 fail [base draws 54<60; cand draws 49, p50 116.7, activePaintRate .3265], G5 fail [p50 +16.7 == one rAF tick], trueDraw ratio 0.9788, G0/G1/G2/G3 pass) is KEPT AS-IS as disturbed evidence and is NOT discarded or overwritten. This replication re-runs on the IDENTICAL harness, gates and ITT once w3-ui has finished and host load is low (lead decides when to start): the reason for re-running is the same-window baseline missing its own P0 budget, not picking a favourable result.",
+ "candidate_switch_note": "Candidate is gpu-fogfold.js (same t3 warm tint [255,236,212] folded into the EXISTING fog singlepass multiply layer; ZERO extra draw calls / no getImageData / no extra fillRect). Lead decision 10:47: prefer the zero-added-draw variant as final candidate. Its 18-frame SSIM was measured BEFORE this preregistration: world .590764 (+.005929 vs 419, min +.003804), full .574275 (+.003881, min +.001856), 18/18 positive, pixel meanabs 0.031 vs tested gpu-tint t3. The gpu-tint t3 candidate (c3611ce5..) keeps its own 18-frame (+.005870/+.003986) and first-round disturbed perf evidence; it is NOT part of this gate.",
+ "first_round_evidence": {
+  "prereg_sha256": "93ef53f13ebcecafdb403660c8ecab6ca883b05ef7cba16e58709c92db564c22",
+  "analysis_file": "results/perf-gate-analysis.json",
+  "overall": "FAIL",
+  "summary": {
+   "base": {
+    "n": 7,
+    "trueDraw": 10.86,
+    "legacy": 10.69,
+    "draws": 54,
+    "activePaintRate": 0.6852,
+    "drawCountInWindow": 59,
+    "p50": 100,
+    "p90": 133.3000000000011,
+    "rafActive": 0.6727,
+    "rafPlaying": 55
+   },
+   "cand": {
+    "n": 7,
+    "trueDraw": 10.63,
+    "legacy": 10.45,
+    "draws": 49,
+    "activePaintRate": 0.3265,
+    "drawCountInWindow": 53,
+    "p50": 116.70000000000073,
+    "p90": 150,
+    "rafActive": 0.32,
+    "rafPlaying": 50
+   }
+  },
+  "gates": {
+   "G0": true,
+   "G1": true,
+   "G2": true,
+   "G3": true,
+   "G4": false,
+   "G5": false
+  },
+  "candidate_tested": "variants/gpu-tint.js sha256 c3611ce5f5908a3999365436bcb5ca34e890266d6233521af8a6464cee6a9a25"
+ },
+ "tint_t3_evidence": {
+  "file": "variants/gpu-tint.js",
+  "sha256": "c3611ce5f5908a3999365436bcb5ca34e890266d6233521af8a6464cee6a9a25",
+  "ss18": "results/gpu18-t3-score.json"
+ },
+ "fogfold_ss18": "results/gpu18-fogfold-score.json",
+ "hypothesis": "W1-WORLD-GPU: default-on warm tint t3 [255,236,212] folded into the existing fog singlepass multiply layer (gpu-fogfold: zero extra draw calls, no getImageData / JS loop, no extra fillRect) keeps the 419 baseline draw cadence/rAF and trueDraw within W5 P0 budget while retaining the robust SSIM gain (18-frame world +.005929 / full +.003881, 18/18 positive).",
+ "candidate": {
+  "file": "variants/gpu-fogfold.js",
+  "bytes": 245921,
+  "sha256": "511bae5bbb78a7779792a7d5065a33167ec2960feb477a8eeead82c8a0268607"
+ },
+ "baseline": {
+  "file": "snapshot/app.js",
+  "bytes": 244654,
+  "sha256": "419c943ac7c5426df4feb1fac8689144d4cafd46a3e1d3a78eb8e7b88424328f"
+ },
+ "diff": {
+  "file": "variants/gpu-fogfold.diff",
+  "bytes": 3207,
+  "sha256": "8a6e367de3be8ced698b99b5cfdba31a7357c6207e1aa8084042e1bdd99ac98f"
+ },
+ "design": {
+  "N": 7,
+  "pairs": 14,
+  "order": [
+   {
+    "round": 1,
+    "seq": [
+     "base",
+     "cand"
+    ]
+   },
+   {
+    "round": 2,
+    "seq": [
+     "cand",
+     "base"
+    ]
+   },
+   {
+    "round": 3,
+    "seq": [
+     "base",
+     "cand"
+    ]
+   },
+   {
+    "round": 4,
+    "seq": [
+     "cand",
+     "base"
+    ]
+   },
+   {
+    "round": 5,
+    "seq": [
+     "base",
+     "cand"
+    ]
+   },
+   {
+    "round": 6,
+    "seq": [
+     "cand",
+     "base"
+    ]
+   },
+   {
+    "round": 7,
+    "seq": [
+     "base",
+     "cand"
+    ]
+   }
+  ],
+  "interleaved": true,
+  "itt": "all 14 runs included, no exclusion/replacement/rerun for anomalies",
+  "arm_base": "snapshot/app.js (419c943a..., default URL, no query)",
+  "arm_cand": "variants/gpu-tint.js (default URL: TINT_MODE=t3 -> rgb(255,236,212) multiply fillRect)",
+  "harness": "scripts/bench-final.mjs (verbatim copy from w1-r8-perf/scripts, sha256 c037c5fa...): fresh upstream server + snapshot proxy + fresh headless Chrome (--headless=new --disable-gpu), frame 1200, playMs 6000, 1920x1080 DPR1",
+  "run_one": "scripts/run_one.sh <label> <app-rel-path> [query]",
+  "shots": "shots/perf/<label>-frame1200.png",
+  "candidate_arm": "variants/gpu-fogfold.js (default URL: TINT_MODE=t3 folded into fog layer colors)",
+  "labels_prefix": "gpu2-",
+  "quiet_eligibility": {
+   "declared_before_start": true,
+   "rule": "start only after lead signals w3-ui finished AND host loadavg(1m) <= 5.0 sampled immediately before round 1; record loadavgAtStart/End per run; if load rises above 8.0 during the window the window is flagged as not-quiet (still reported ITT, no exclusion)",
+   "run_window_log": "logs/quiet-window.log"
+  }
+ },
+ "gates_pre_registered": {
+  "G0_inputs": "14/14 runs: inputs.appSha256 matches arm; query empty; frame 1200; playMs 6000; disableGpu true; no fatal",
+  "G1_console": "14/14: fatal=null and consoleErrors=[]",
+  "G2_baseline_golden": "7/7 baseline screenshots identical sha256 (expected f74397a710ba69b4be98d5cc329ec5c05d9d33dda66d031109cf80969176ab91)",
+  "G3_candidate_determinism": "7/7 candidate screenshots identical sha256; differs from baseline (expected visual change)",
+  "G4_w5_p0_budgets_median": "median(N=7) per arm: render.trueDrawMsPerDraw <= 16.7 ms; interp.playingDraws >= 60; raf.intervalsMs.p50 <= 100 ms; interp.activePaintRate >= 0.50",
+  "G5_relative_no_regression": "median(N=7): trueDrawMsPerDraw(cand)/trueDrawMsPerDraw(base) <= 1.25; playingDraws(cand)/playingDraws(base) >= 0.85; raf p50(cand) <= p50(base)+16.7; raf p90(cand) <= p90(base)+16.7 (boundary <= passes)",
+  "overall": "PASS only if G0..G5 all pass; otherwise FAIL -> do not recommend promotion"
+ },
+ "primary_estimand": "per-arm median over N=7 + per-round paired differences (cand - base)",
+ "secondary": {
+  "trueDrawMsPerDraw": "(renderTotalMs_after - renderTotalMs_before)/drawCountInWindow (full draw() incl grade/fog/minimap)",
+  "playingDraws": "interp.playingDraws = trace.filter(s => s.ms <= pauseInfo.pauseMs).length",
+  "p90": "raf.intervalsMs.p90",
+  "activeRafRate": "raf.activeRafRate",
+  "drawCountInWindow": "rendersAfter - rendersBefore (secondary only)"
+ }
+}

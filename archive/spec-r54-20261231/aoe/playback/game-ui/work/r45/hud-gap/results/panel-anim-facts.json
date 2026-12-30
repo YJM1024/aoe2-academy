@@ -1,0 +1,31 @@
+{
+  "rule": "HUD-F-08-10 command panel open/close",
+  "evidence": "macOS 版 Age of Empires II 二进制静态反汇编 /private/tmp/aoedis.txt（行号见 logs）",
+  "json_source": "widgetui/commandpanel.json Collection: xclosed=1178, xopen=2404, xclip=560",
+  "object_fields": {
+    "0x350(848)": "anim state: 0=open/expanded resting, 1=expanding, 2=collapsed resting, 3=collapsing (初始为0, 见 ctor 0x103552204 str wzr)",
+    "0x734(1844)": "xclosed float (rapidjson -> 0x10355a058)",
+    "0x738(1848)": "xopen float (0x10355a1d8)",
+    "0x73c(1852)": "xclip float (0x10355a358)",
+    "0x1e0(480)": "ButtonCollapse widget ptr (str x0 [x19,#480], ctor 0x10355133c)",
+    "0x1e8(488)": "ButtonExpand widget ptr (0x103551350)",
+    "0x1c8(456)": "BackgroundLeft ptr (0x103551300)",
+    "0x1d0(464)": "BackgroundRight ptr (0x103551314)",
+    "0x1f0(496)": "Clipped ptr (0x103551364)"
+  },
+  "rate": "frame dt s = x20 (ms) * 0.001 (0x3a83126f); 展开 state1: x = x + dt_s * 2000.0 (0x44fa0000); 收拢 state3: x = x + dt_s * (-2000.0) (0xc4fa0000，此前误读的 0xbb060000 为 mov 立即数截断错误)",
+  "transitions": {
+    "state1_expanding": "新 x < xopen 则继续 (0x10355426c->store)；新 x >= xopen 时 state=0、BackgroundRight/userstate切到折叠按钮可见态并 clamp x=xopen (0x103554274->0x1035542f4 存 s9=xopen)",
+    "state3_collapsing": "新 x >= xclosed 则继续；新 x < xclosed 时 state=2、切按钮可见性并 clamp x=xclosed (0x1035541c4 载 s9=xclosed；0x1035542f4 存 s9)",
+    "state0_state2": "不动画 (0x103554308 继续每帧其他更新)"
+  },
+  "buttons_visibility": "vtable +0x68(104) 为显示/隐藏 setter（ctor: Collapse=1, Expand=0；JSON ButtonExpand show:false）；vtable +0x70(112) 为第二标志 setter。展开完成(->state0) 令 Expand 隐藏、Collapse 显示；收拢完成(->state2) 反之。",
+  "click_handlers": "0x1035537e8: x0==ButtonCollapse → state=3、Collapse显示、Expand隐藏；x0==ButtonExpand → BackgroundLeft UserState 置1（+0xc0==1 时写 +0x88=1=Extended）、state=1、Collapse显示、Expand隐藏。0x103553c98 亦置 state=3，0x103553d18 亦置 state=1 并置 BackgroundLeft userstate=1。",
+  "ctor_init": "0x103552040: BackgroundRight (+0x464) 若 +0xc0==1 则 userstate 0，位置字段 [+0x38]=[+0x738] (xopen) 并标脏 +0x2e8=1。",
+  "xclip": "每帧 0x103554328–0x103554360：取 [x19,#496] (Clipped) 经 vtable+72 返回的矩形 x、w，算 x + w - xclip 与高，写 [+0x54]/[+0x58]（疑似 ClipArea 的裁剪区参数）。精确语义（哪两个字段、裁剪哪一边）未闭合。",
+  "open_gaps": [
+    "位置字段 [+0x38] 用的坐标系：按 ViewPort TopRight，x=2404 时右缘 2404、左缘 516 design = 258px 与实拍吻合，但未取得引擎里 TopRight 坐标变换的完整代码证明，不得据此出候选。",
+    "收拢到 x=1178 时右面板可见范围如何被左面板/裁剪遮住，未定。",
+    "BackgroundRight userstate 何时从 0(SingleSelection) 切到 1(RecordPanelTableFull)，本轮未找到写入点。"
+  ]
+}

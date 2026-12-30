@@ -1,0 +1,2491 @@
+{
+ "schema": "aoe-w5-r18-gpu-mem-baseline/1",
+ "generated_at": "2026-12-26T23:49:47.718Z",
+ "label": "force2d",
+ "loadavgAtStart": [
+  8.5361328125,
+  8.84814453125,
+  8.109375
+ ],
+ "env": {
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v26.13.1",
+  "cpus": 10,
+  "totalMemBytes": 34359738368,
+  "hostname": "yangjunmindeMacBook-Pro.local"
+ },
+ "inputs": {
+  "mode": "headless",
+  "headless": true,
+  "disableGpu": false,
+  "extraFlags": [],
+  "app": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r35/color-merge/snap/app.js",
+  "appSha256": "443891f4225b1569e563aab8b770b375b0deab065d643256aec95ffc49ce7704",
+  "indexHtmlSha256": "9c92e39a100cf2b5dc4fef5ff5c1c029989423003f724bdccd71a29266ce0ba1",
+  "appCssSha256": "250187b1718580dce5f913344970db8cd41627797de4c0c67ab517f740ab0115",
+  "uiFontsJsSha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+  "serverMjs": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/server.mjs",
+  "serverMjsSha256": "4ff6629082e5ba9328df1c33eb46a54c54aefd25f73060dcc19b99274117ed55",
+  "query": "",
+  "frame": 1200,
+  "traceId": 2959,
+  "playMs": 300,
+  "steadySkipMs": 5000,
+  "sampleMs": 0,
+  "jumps": [],
+  "postJumpPlayMs": 0,
+  "viewport": {
+   "width": 1920,
+   "height": 1080,
+   "deviceScaleFactor": 1
+  },
+  "liveUrl": null,
+  "chromeArgs": [
+   "--headless=new",
+   "--hide-scrollbars",
+   "--mute-audio",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-default-apps",
+   "--disable-background-networking",
+   "--disable-component-update",
+   "--disable-sync",
+   "--disable-breakpad",
+   "--disable-crash-reporter",
+   "--password-store=basic",
+   "--use-mock-keychain",
+   "--autoplay-policy=no-user-gesture-required",
+   "--disable-backgrounding-occluded-windows",
+   "--disable-renderer-backgrounding",
+   "--disable-background-timer-throttling",
+   "--disable-features=Translate,MediaRouter,OptimizationHints,CalculateNativeWinOcclusion",
+   "--window-size=1920,1080",
+   "--window-position=0,0",
+   "--force-device-scale-factor=1",
+   "--remote-debugging-port=0",
+   "--user-data-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r35/color-merge/tmp/bench/profile-force2d-2026-12-26T23-49-48-036Z",
+   "--disk-cache-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r35/color-merge/tmp/bench/cache-force2d-2026-12-26T23-49-48-036Z",
+   "--crash-dumps-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r35/color-merge/tmp/bench/crash",
+   "about:blank"
+  ],
+  "profileDir": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r35/color-merge/tmp/bench/profile-force2d-2026-12-26T23-49-48-036Z"
+ },
+ "consoleErrors": [],
+ "upstream": {
+  "port": 54382,
+  "pid": 46705
+ },
+ "origin": "http://127.0.0.1:54383",
+ "url": "http://127.0.0.1:54383/",
+ "chromeVersion": "Google Chrome 159.0.8154.113",
+ "chromePid": 46707,
+ "browserVersion": {
+  "protocolVersion": "1.3",
+  "product": "Chrome/159.0.8154.113",
+  "revision": "@d5259508ce2741a8a95a777bc5322901f84ffbf2",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "jsVersion": "15.9.128.73"
+ },
+ "gpu": {
+  "modelName": "MacBookPro",
+  "modelVersion": "18.1",
+  "devices": [
+   {
+    "vendorId": 4203,
+    "deviceId": 0,
+    "vendorString": "Google Inc. (Apple)",
+    "deviceString": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Version 27.3 (Build 26C62))",
+    "driverVendor": "Apple",
+    "driverVersion": "27.3"
+   }
+  ],
+  "featureStatus": {
+   "2d_canvas": "enabled",
+   "direct_rendering_display_compositor": "disabled_off_ok",
+   "gpu_compositing": "enabled",
+   "multiple_raster_threads": "enabled_on",
+   "opengl": "enabled_on",
+   "rasterization": "enabled",
+   "skia_graphite": "enabled_on",
+   "trees_in_viz": "disabled_off",
+   "video_decode": "enabled",
+   "video_encode": "enabled",
+   "webgl": "enabled",
+   "webgpu": "enabled",
+   "webnn": "disabled_off"
+  },
+  "driverBugWorkarounds": [
+   "enable_webgl_timer_query_extensions",
+   "disabled_extension_GL_KHR_blend_equation_advanced",
+   "disabled_extension_GL_KHR_blend_equation_advanced_coherent"
+  ],
+  "auxAttributes": {
+   "displayType": "ANGLE_METAL",
+   "glVendor": "Google Inc. (Apple)",
+   "glRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Version 27.3 (Build 26C62))",
+   "glVersion": "OpenGL ES 3.0 (ANGLE 2.1.29422 git hash: a7c669049dfa)",
+   "directRenderingVersion": "",
+   "canSupportThreadedTextureMailbox": false
+  },
+  "commandLine": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --headless=new --hide-scrollbars --mute-audio --no-first-run --no-default-browser-check --disable-extensions --disable-default-apps --disable-background-networking --disable-component-update --disable-sync --disable-breakpad --disable-crash-reporter --password-store=basic --use-mock-keychain --autoplay-policy=no-user-gesture-required --disable-backgrounding-occluded-windows --disable-renderer-backgrounding --disable-background-timer-throttling --disable-features=Translate,MediaRouter,OptimizationHints,CalculateNativeWinOcclusion --window-size=1920,1080 --window-position=0,0 --force-device-scale-factor=1 --remote-debugging-port=0 --user-data-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r35/color-merge/tmp/bench/profile-force2d-2026-12-26T23-49-48-036Z --disk-cache-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r35/color-merge/tmp/bench/cache-force2d-2026-12-26T23-49-48-036Z --crash-dumps-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r35/color-merge/tmp/bench/crash --noerrdialogs --flag-switches-begin --flag-switches-end about:blank"
+ },
+ "webgl": {
+  "ok": true,
+  "unmaskedVendor": "Google Inc. (Apple)",
+  "unmaskedRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)",
+  "vendor": "WebKit",
+  "renderer": "WebKit WebGL",
+  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+ },
+ "chromeGpuText": "GPU Internals\n:root {\n    color-scheme: light dark;\n  }\n  * {\n    box-sizing: border-box;\n    user-select: none;\n  }\n\n  body {\n    cursor: default;\n    font-family: sans-serif;\n    margin: 8px;\n    padding: 0;\n  }\n:host{--green:#080;--yellow:#880;--red:#f00;--gray:#888;--bg-yellow:#ff0;display:block;flex:1;overflow:auto;padding:10px}@media (prefers-color-scheme:dark){:host{--green:#0F0;--yellow:#FF0;--red:#f00;--gray:#888;--bg-yellow:#880}}:host *{user-select:text}:host([selected]){display:flex;flex-direction:column}h3,ul{margin-bottom:0;margin-top:0}#content>div,#download-to-file{margin-bottom:1em}.feature-green{color:var(--green)}.feature-yellow{color:var(--yellow)}.feature-red{color:var(--red)}.feature-gray{color:var(--gray)}.bg-yellow{background-color:var(--bg-yellow)}#vulkan-info-value{white-space:pre}#download-to-file{font:inherit;min-height:2em;user-select:none}h4.dawn-info-header{color:var(--yellow);margin-bottom:2px;margin-top:10px}table.info-table{border-collapse:collapse;table-layout:fixed;width:100%}.info-table td{border:1px solid #777;vertical-align:top;overflow-x:auto}.info-table td:nth-child(1){font-weight:bold;width:25%}.info-table td:nth-child(2){font-weight:bold;width:75%}.copy{display:none}\nDownload Report to File\nGPU Info\nGraphics Feature Status\n=======================\n*\nCanvas:\nHardware accelerated\n*\nDirect Rendering Display Compositor:\nDisabled\n*\nCompositing:\nHardware accelerated\n*\nMultiple Raster Threads:\nEnabled\n*\nOpenGL:\nEnabled\n*\nRasterization:\nHardware accelerated\n*\nSkia Graphite:\nEnabled\n*\nTreesInViz:\nDisabled\n*\nVideo Decode:\nHardware accelerated\n*\nVideo Encode:\nHardware accelerated\n*\nWebGL:\nHardware accelerated\n*\nWebGPU:\nHardware accelerated\n*\nWebNN:\nDisabled\nVersion Information\n===================\nData exported\n:\n2026-12-26T23:49:49.041Z\nChrome version\n:\nChrome/159.0.8154.113\nOperating system\n:\nMac OS X 27.3.0\nSoftware rendering list URL\n:\nhttps://chromium.googlesource.com/chromium/src/+/d5259508ce2741a8a95a777bc5322901f84ffbf2/gpu/config/software_rendering_list.json\nDriver bug list URL\n:\nhttps://chromium.googlesource.com/chromium/src/+/d5259508ce2741a8a95a777bc5322901f84ffbf2/gpu/config/gpu_driver_bug_list.json\nANGLE commit id\n:\na7c669049dfa\n2D graphics backend\n:\nSkia/159 9512aca3e71f1f5b9d8148e3936b43e7213d3c91\nCommand Line\n:\n/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --headless=new --hide-scrollbars --mute-audio --no-first-run --no-default-browser-check --disable-extensions --disable-default-apps --disable-background-networking --disable-component-update --disable-sync --disable-breakpad --disable-crash-reporter --password-store=basic --use-mock-keychain --autoplay-policy=no-user-gesture-required --disable-backgrounding-occluded-windows --disable-renderer-backgrounding --disable-background-timer-throttling --disable-features=Translate,MediaRouter,OptimizationHints,CalculateNativeWinOcclusion --window-size=1920,1080 --window-position=0,0 --force-device-scale-factor=1 --remote-debugging-port=0 --user-data-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r35/color-merge/tmp/bench/profile-force2d-2026-12-26T23-49-48-036Z --disk-cache-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r35/color-merge/tmp/bench/cache-force2d-2026-12-26T23-49-48-036Z --crash-dumps-dir=/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r35/color-merge/tmp/bench/crash --noerrdialogs --flag-switches-begin --flag-switches-end about:blank\nDriver Information\n==================\nInitialization time\n:\n39\nIn-process GPU\n:\nfalse\nSkia Backend\n:\nGraphiteDawnMetal\nPassthrough Command Decoder\n:\ntrue\nSandboxed\n:\ntrue\nGPU0\n:\nVENDOR= 0x106b [Google Inc. (Apple)], DEVICE=0x0000 [ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Version 27.3 (Build 26C62))], DRIVER_VENDOR=Apple, DRIVER_VERSION=27.3 *ACTIVE*\nOptimus\n:\nfalse\nAMD switchable\n:\nfalse\nPixel shader version\n:\n3.00\nVertex shader version\n:\n3.00\nMachine model name\n:\nMacBookPro\nMachine model version\n:\n18.1\nGL implementation parts\n:\n(gl=egl-angle,angle=metal)\nDisplay type\n:\nANGLE_METAL\nGL_VENDOR\n:\nGoogle Inc. (Apple)\nGL_RENDERER\n:\nANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Version 27.3 (Build 26C62))\nGL_VERSION\n:\nOpenGL ES 3.0 (ANGLE 2.1.29422 git hash: a7c669049dfa)\nGL_EXTENSIONS\n:\nGL_AMD_performance_monitor GL_ANGLE_base_vertex_base_instance_shader_builtin GL_ANGLE_blob_cache GL_ANGLE_client_arrays GL_ANGLE_clip_cull_distance GL_ANGLE_compressed_texture_etc GL_ANGLE_depth_texture GL_ANGLE_framebuffer_blit GL_ANGLE_framebuffer_multisample GL_ANGLE_get_serialized_context_string GL_ANGLE_get_tex_level_parameter GL_ANGLE_instanced_arrays GL_ANGLE_memory_size GL_ANGLE_pack_reverse_row_order GL_ANGLE_polygon_mode GL_ANGLE_program_binary_readiness_query GL_ANGLE_program_cache_control GL_ANGLE_provoking_vertex GL_ANGLE_renderability_validation GL_ANGLE_request_extension GL_ANGLE_rgbx_internal_format GL_ANGLE_robust_client_memory GL_ANGLE_shader_pixel_local_storage GL_ANGLE_shader_pixel_local_storage_coherent GL_ANGLE_stencil_texturing GL_ANGLE_texture_compression_dxt3 GL_ANGLE_texture_compression_dxt5 GL_ANGLE_texture_multisample GL_ANGLE_translated_shader_source GL_ANGLE_trim_memory GL_APPLE_clip_distance GL_ARM_rgba8 GL_CHROMIUM_bind_generates_resource GL_CHROMIUM_bind_uniform_location GL_CHROMIUM_copy_texture GL_CHROMIUM_lose_context GL_EXT_base_instance GL_EXT_blend_func_extended GL_EXT_blend_minmax GL_EXT_clip_control GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_compressed_ETC1_RGB8_sub_texture GL_EXT_conservative_depth GL_EXT_debug_label GL_EXT_debug_marker GL_EXT_depth_clamp GL_EXT_discard_framebuffer GL_EXT_disjoint_timer_query GL_EXT_draw_buffers GL_EXT_draw_buffers_indexed GL_EXT_draw_elements_base_vertex GL_EXT_float_blend GL_EXT_frag_depth GL_EXT_instanced_arrays GL_EXT_map_buffer_range GL_EXT_multisampled_render_to_texture GL_EXT_occlusion_query_boolean GL_EXT_polygon_offset_clamp GL_EXT_pvrtc_sRGB GL_EXT_read_format_bgra GL_EXT_render_snorm GL_EXT_robustness GL_EXT_sRGB GL_EXT_shader_texture_lod GL_EXT_texture_compression_bptc GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_rgtc GL_EXT_texture_compression_s3tc_srgb GL_EXT_texture_filter_anisotropic GL_EXT_texture_format_BGRA8888 GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm16 GL_EXT_texture_rg GL_EXT_texture_sRGB_R8 GL_EXT_texture_sRGB_RG8 GL_EXT_texture_shadow_lod GL_EXT_texture_storage GL_IMG_texture_compression_pvrtc GL_KHR_debug GL_KHR_parallel_shader_compile GL_KHR_robustness GL_KHR_texture_compression_astc_hdr GL_KHR_texture_compression_astc_ldr GL_KHR_texture_compression_astc_sliced_3d GL_MESA_framebuffer_flip_y GL_NV_fence GL_NV_framebuffer_blit GL_NV_pixel_buffer_object GL_NV_shader_noperspective_interpolation GL_OES_EGL_image GL_OES_EGL_sync GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth24 GL_OES_depth32 GL_OES_depth_texture GL_OES_draw_buffers_indexed GL_OES_draw_elements_base_vertex GL_OES_element_index_uint GL_OES_fbo_render_mipmap GL_OES_get_program_binary GL_OES_mapbuffer GL_OES_packed_depth_stencil GL_OES_required_internalformat GL_OES_rgb8_rgba8 GL_OES_sample_variables GL_OES_shader_multisample_interpolation GL_OES_standard_derivatives GL_OES_surfaceless_context GL_OES_texture_3D GL_OES_texture_float GL_OES_texture_float_linear GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_texture_npot GL_OES_texture_stencil8 GL_OES_vertex_array_object GL_QCOM_render_shared_exponent\nDisabled Extensions\n:\nGL_KHR_blend_equation_advanced GL_KHR_blend_equation_advanced_coherent\nDisabled WebGL Extensions\n:\nWindow system binding vendor\n:\nWindow system binding version\n:\nWindow system binding extensions\n:\nDirect rendering version\n:\nunknown\nReset notification strategy\n:\n0x8252\nGPU process crash count\n:\n0\nDriver Bug Workarounds\n======================\n*\nenable_webgl_timer_query_extensions\n*\ndisabled_extension_GL_KHR_blend_equation_advanced\n*\ndisabled_extension_GL_KHR_blend_equation_advanced_coherent\nProblems Detected\n=================\n*\nDisable KHR_blend_equation_advanced until cc shaders are updated\n:\n661715\n(http://crbug.com/661715)\nApplied Workarounds:\ndisable(GL_KHR_blend_equation_advanced)\n,\ndisable(GL_KHR_blend_equation_advanced_coherent)\n*\nExpose WebGL's disjoint_timer_query extensions on platforms with site isolation\n:\n808744\n(http://crbug.com/808744)\n,\n870491\n(http://crbug.com/870491)\nApplied Workarounds:\nenable_webgl_timer_query_extensions\nANGLE Features\n==============\n*\nallowCompressedFormats\n(Frontend workarounds)\n:\nEnabled\n*\nallowExtensionDisableAfterNonPpTokens\n(Frontend features)\n:\nDisabled\n*\nalwaysEnableEmulatedMultidrawExtensions\n(Frontend workarounds)\n:\nDisabled\n*\nalwaysRunLinkSubJobsThreaded\n(Frontend features)\n:\nDisabled\n*\ncacheCompiledShader\n(Frontend features)\n:\nDisabled\n*\nclipCullDistanceBrokenWithPassthroughShaders\n(Frontend features)\n:\nDisabled\n*\ncompileJobIsThreadSafe\n(Frontend features)\n:\nEnabled\n*\ncompressProgramBinaryBlob\n(Frontend features)\n:\nDisabled\n*\ndisableAnisotropicFiltering\n(Frontend workarounds)\n:\nDisabled\n*\ndisableProgramBinary\n(Frontend features)\n:\nDisabled\n*\ndisableProgramCaching\n(Frontend features)\n:\nDisabled\n*\ndisableProgramCachingForTransformFeedback\n(Frontend workarounds)\n:\nDisabled\n*\ndisallowNonZeroBaseLevelAndIncompatibleLevelsOnHardenedContexts\n(Frontend workarounds)\n:\nDisabled\n*\ndumpShaderSource\n(Frontend features)\n:\nDisabled\n*\ndumpTranslatedShaders\n(Frontend features)\n:\nDisabled\n*\nemulatePixelLocalStorage\n(Frontend features)\n:\nEnabled\n*\nenableCaptureLimits\n(Frontend features)\n:\nDisabled\n*\nenableCreateContextBackwardsCompatible\n(Frontend features)\n:\nEnabled\n*\nenableProgramBinaryForCapture\n(Frontend features)\n:\nDisabled\n*\nenableShaderSubstitution\n(Frontend workarounds)\n:\nDisabled\n*\nenableTranslatedShaderSubstitution\n(Frontend workarounds)\n:\nDisabled\n*\nensureLoopForwardProgress\n(Frontend features)\n:\nEnabled\n*\nforceDebugContexts\n(Frontend features)\n:\nDisabled\n*\nforceDepthAttachmentInitOnClear\n(Frontend workarounds)\n:\nDisabled\n*\nforceFlushAfterDrawcallUsingShadowmap\n(Frontend workarounds)\n:\nDisabled\n*\nforceGlErrorChecking\n(Frontend features)\n:\nDisabled\n*\nforceInitShaderVariables\n(Frontend features)\n:\nDisabled\n*\nforceMinimumMaxVertexAttributes\n(Frontend features)\n:\nDisabled\n*\nforcePassthroughShaders\n(Frontend features)\n:\nDisabled\n*\nforceRobustResourceInit\n(Frontend features)\n:\nDisabled\n*\nlimitMaxBufferBytesTo1MB\n(Frontend features)\n:\nDisabled\n*\nlimitMaxTextureBytesTo1MB\n(Frontend features)\n:\nDisabled\n*\nlinkJobIsThreadSafe\n(Frontend features)\n:\nEnabled\n*\nloseContextOnOutOfMemory\n(Frontend workarounds)\n:\nEnabled\n*\nloseHardenedContextOnBackendError\n(Frontend workarounds)\n:\nEnabled\n*\nnoperspectiveInterpolationBrokenWithPassthroughShaders\n(Frontend features)\n:\nDisabled\n*\nretainShaderDebugInfo\n(Frontend features)\n:\nDisabled\n*\nsetNeedInitOnInvalidation\n(Frontend features)\n:\nEnabled\n*\nsingleThreadedTextureDecompression\n(Frontend workarounds)\n:\nDisabled\n*\nuncurrentEglSurfaceUponSurfaceDestroy\n(Frontend workarounds)\n:\nDisabled\n*\nuseIr\n(Frontend features)\n:\nDisabled\n*\nallocateNonZeroTextures\n(Metal features)\n:\nDisabled\n*\nallowBufferReadWrite\n(Metal features)\n:\nDisabled\n*\nallowGenMultipleMipsPerPass\n(Metal features)\n:\nEnabled\n*\nallowInlineConstVertexData\n(Metal features)\n:\nDisabled\n*\nallowMultisampleStoreAndResolve\n(Metal features)\n:\nEnabled\n*\nallowRenderpassWithoutAttachment\n(Metal features)\n:\nEnabled\n*\nallowRuntimeSamplerCompareMode\n(Metal features)\n:\nEnabled\n*\nallowSamplerCompareGradient\n(Metal features)\n:\nEnabled\n*\nallowSeparateDepthStencilBuffers\n(Metal features)\n:\nEnabled\n*\nalwaysPreferStagedTextureUploads\n(Metal features)\n:\nEnabled\n*\nalwaysUseManagedStorageModeForBuffers\n(Metal features)\n:\nDisabled\n*\nalwaysUseSharedStorageModeForBuffers\n(Metal features)\n:\nDisabled\n*\nalwaysUseStagedBufferUpdates\n(Metal features)\n:\nDisabled\n*\navoidStencilTextureSwizzle\n(Metal features)\n:\nDisabled\n*\ncopyIOSurfaceToNonIOSurfaceForReadOptimization\n(Metal workarounds)\n:\nDisabled\n*\ncopyTextureToBufferForReadOptimization\n(Metal workarounds)\n:\nDisabled\n*\ndisableMetalOnNvidia\n(Metal features)\n:\nEnabled\n*\ndisableProgrammableBlending\n(Metal features)\n:\nDisabled\n*\ndisableRWTextureTier2Support\n(Metal features)\n:\nDisabled\n*\ndisableRasterOrderGroups\n(Metal features)\n:\nDisabled\n*\ndisableStagedInitializationOfPackedTextureFormats\n(Metal features)\n:\nDisabled\n*\nemulateAlphaToCoverage\n(Metal workarounds)\n:\nDisabled\n*\nemulateDontCareLoadWithRandomClear\n(Metal features)\n:\nDisabled\n*\nemulateTransformFeedback\n(Metal features)\n:\nEnabled\n*\nenableInMemoryMtlLibraryCache\n(Metal features)\n:\nEnabled\n*\nenableMultisampledRenderToTextureOnNonTilers\n(Metal features)\n:\nDisabled\n*\nenableParallelMtlLibraryCompilation\n(Metal features)\n:\nEnabled\n*\nflushAfterStreamVertexData\n(Metal features)\n:\nDisabled\n*\nforceBufferGPUStorage\n(Metal features)\n:\nDisabled\n*\nforceD24S8AsUnsupported\n(Metal features)\n:\nDisabled\n*\nforceNonCSBaseMipmapGeneration\n(Metal features)\n:\nDisabled\n*\nhasBaseVertexInstancedDraw\n(Metal features)\n:\nEnabled\n*\nhasCheapRenderPass\n(Metal features)\n:\nDisabled\n*\nhasDepthAutoResolve\n(Metal features)\n:\nEnabled\n*\nhasEvents\n(Metal features)\n:\nEnabled\n*\nhasExplicitMemBarrier\n(Metal features)\n:\nDisabled\n*\nhasNonUniformDispatch\n(Metal features)\n:\nEnabled\n*\nhasShaderStencilOutput\n(Metal features)\n:\nEnabled\n*\nhasStencilAutoResolve\n(Metal features)\n:\nEnabled\n*\nhasTextureSwizzle\n(Metal features)\n:\nEnabled\n*\nlimitMaxColorTargetBitsForTesting\n(Metal features)\n:\nDisabled\n*\nlimitMaxDrawBuffersForTesting\n(Metal features)\n:\nDisabled\n*\nlimitMaxVisibilityQueryOffset\n(Metal features)\n:\nEnabled\n*\nmultisampleColorFormatShaderReadWorkaround\n(Metal workarounds)\n:\nDisabled\n*\npreTransformTextureCubeGradDerivatives\n(Metal workarounds)\n:\nEnabled\n*\npreemptivelyStartProvokingVertexCommandBuffer\n(Metal features)\n:\nDisabled\n*\npreferCpuForBuffersubdata\n(Metal features)\n:\nDisabled\n*\npurgeableBufferPool\n(Metal features)\n:\nDisabled\n*\nrequireGpuFamily2\n(Metal features)\n:\nEnabled\n*\nrescopeGlobalVariables\n(Metal features)\n:\nEnabled\n*\nuploadDataToIosurfacesWithStagingBuffers\n(Metal workarounds)\n:\nDisabled\n*\nuseShadowBuffersWhenAppropriate\n(Metal features)\n:\nDisabled\n*\nwriteHelperSampleMask\n(Metal workarounds)\n:\nEnabled\nDawn Info\n=========\n<Integrated GPU>  Metal backend - Apple M1 Pro\n----------------------------------------------\n[WebGPU Status]\n---------------\n*\nAvailable\n[Adapter Supported Features]\n----------------------------\n*\ncore-features-and-limits\n*\ndepth-clip-control\n*\ndepth32float-stencil8\n*\ntexture-compression-bc\n*\ntexture-compression-bc-sliced-3d\n*\ntexture-compression-etc2\n*\ntexture-compression-astc\n*\ntexture-compression-astc-sliced-3d\n*\ntimestamp-query\n*\nindirect-first-instance\n*\nshader-f16\n*\nrg11b10ufloat-renderable\n*\nbgra8unorm-storage\n*\nfloat32filterable\n*\nfloat32blendable\n*\nclip-distances\n*\ndual-source-blending\n*\nsubgroups\n*\ntexture-formats-tier1\n*\ntexture-formats-tier2\n*\nprimitive-index\n*\ntexture-component-swizzle\n*\nsubgroup-size-control\n*\ntexture-compression-unaligned\n*\ndawn-internal-usages\n*\ndawn-multi-planar-formats\n*\ndawn-native\n*\nimplicit-device-synchronization\n*\ntransient-attachments\n*\nunorm16texture-formats\n*\nmulti-planar-format-p010\n*\nmulti-planar-render-targets\n*\nadapter-properties-memory-heaps\n*\ndawn-format-capabilities\n*\nshared-texture-memory-io-surface\n*\nshared-fence-mtl-shared-event\n*\nshader-module-compilation-options\n*\ndawn-load-resolve-texture\n*\nflexible-texture-views\n*\nunorm16formats-for-external-texture\n*\ndawn-allow-undefined-load-store-op\n[Enabled Toggle Names]\n----------------------\n*\nalways_resolve_into_zero_level_and_layer:\nhttps://crbug.com/dawn/56\n(https://crbug.com/dawn/56)\n:\n    When the resolve target is a texture view that is created on the non-zero\n    level or layer of a texture, we first resolve into a temporarily 2D\n    texture with only one mipmap level and one array layer, and copy the\n    result of MSAA resolve into the true resolve target. This workaround is\n    enabled by default on the Metal drivers that have bugs when setting\n    non-zero resolveLevel or resolveSlice. It is also enabled by default on\n    Qualcomm Vulkan drivers, which have similar bugs.\n*\nlazy_clear_resource_on_first_use:\nhttps://crbug.com/dawn/145\n(https://crbug.com/dawn/145)\n:\n    Clears resource to zero on first usage. This initializes the resource so\n    that no dirty bits from recycled memory is present in the new resource.\n*\nmetal_enable_vertex_pulling:\nhttps://crbug.com/dawn/480\n(https://crbug.com/dawn/480)\n:\n    Uses vertex pulling to protect out-of-bounds reads on Metal\n*\ndisallow_spirv:\nhttps://crbug.com/1214923\n(https://crbug.com/1214923)\n:\n    Disallow usage of SPIR-V completely so that only WGSL is used for shader\n    modules. This is useful to prevent a Chromium renderer process from\n    successfully sending SPIR-V code to be compiled in the GPU process.\n*\ntimestamp_quantization:\nhttps://crbug.com/dawn/1800\n(https://crbug.com/dawn/1800)\n:\n    Enable timestamp queries quantization to reduce the precision of timers\n    that can be created with timestamp queries.\n*\nmetal_use_mock_blit_encoder_for_write_timestamp:\nhttps://crbug.com/dawn/1473\n(https://crbug.com/dawn/1473)\n:\n    Add mock blit command to blit encoder when encoding writeTimestamp as\n    workaround on Metal.This toggle is enabled by default on Metal backend\n    where GPU counters cannot be stored tosampleBufferAttachments on empty\n    blit encoder.\n*\nmetal_fill_empty_occlusion_queries_with_zero:\nhttps://crbug.com/dawn/1707\n(https://crbug.com/dawn/1707)\n:\n    Apple GPUs leave stale results in the visibility result buffer instead of\n    writing zero if an occlusion query is empty. Workaround this by explicitly\n    filling it with zero if there are no draw calls.\n*\nenable_integer_range_analysis_in_robustness:\nhttps://crbug.com/348701956\n(https://crbug.com/348701956)\n:\n    Compute the range of the index with Integer Range Analysis in the\n    robustness transform and skip doing index clamping when the out of bound\n    access cannot happen.\n*\nblob_cache_hash_validation:\nhttps://crbug.com/429938352\n(https://crbug.com/429938352)\n:\n    Enable hash validation when loading/storing from/to the blob cache\n*\nwait_is_thread_safe:\nhttps://crbug.com/412761228\n(https://crbug.com/412761228)\n:\n    WaitFor* functions are thread-safe and can be called without the\n    device-lock if implicit synchronization is enabled.\n*\nspontaneous_queue_events:\nhttps://crbug.com/412761228\n(https://crbug.com/412761228)\n:\n    Queue events spontaneously complete, either via a dedicated Dawn owned\n    thread, or backend specific implementations.\n*\nmetal_polyfill_extract_bits:\nhttps://crbug.com/587021111\n(https://crbug.com/587021111)\n:\n    Use the full polyfill for extractBits() instead of clamping to work around\n    an Apple Metal compiler bug.\n[WebGPU Required Toggles - enabled]\n-----------------------------------\n*\ndisallow_spirv:\nhttps://crbug.com/1214923\n(https://crbug.com/1214923)\n:\n    Disallow usage of SPIR-V completely so that only WGSL is used for shader\n    modules. This is useful to prevent a Chromium renderer process from\n    successfully sending SPIR-V code to be compiled in the GPU process.\n*\ntimestamp_quantization:\nhttps://crbug.com/dawn/1800\n(https://crbug.com/dawn/1800)\n:\n    Enable timestamp queries quantization to reduce the precision of timers\n    that can be created with timestamp queries.\n[Skia Required Toggles - enabled]\n---------------------------------\n*\ndisable_robustness:\nhttps://crbug.com/dawn/480\n(https://crbug.com/dawn/480)\n:\n    Disable robust buffer access\n*\nskip_validation:\nhttps://crbug.com/dawn/271\n(https://crbug.com/dawn/271)\n:\n    Skip expensive validation of Dawn commands.\n*\ndisable_lazy_clear_for_mapped_at_creation_buffer:\nhttps://crbug.com/dawn/145\n(https://crbug.com/dawn/145)\n:\n    Disable clearing buffers to zero for buffers which are mapped at creation.\n*\ndump_shaders_on_failure:\nhttps://crbug.com/dawn/792\n(https://crbug.com/dawn/792)\n:\n    Dump shaders only on failure. Used for logging purposes. Dumped shaders\n    will be log via EmitLog, thus printed in Chrome console or consumed by\n    user-defined callback function.\n<CPU>  Vulkan backend - SwiftShader Device (LLVM 10.0.0)\n--------------------------------------------------------\n[WebGPU Status]\n---------------\n*\nBlocklisted - crbug.com/40057808: CPU adapters not fully tested or conformant. |\n[Adapter Supported Features]\n----------------------------\n*\ncore-features-and-limits\n*\ndepth-clip-control\n*\ndepth32float-stencil8\n*\ntexture-compression-bc\n*\ntexture-compression-bc-sliced-3d\n*\ntexture-compression-etc2\n*\ntexture-compression-astc\n*\ntexture-compression-astc-sliced-3d\n*\ntimestamp-query\n*\nindirect-first-instance\n*\nrg11b10ufloat-renderable\n*\nbgra8unorm-storage\n*\nfloat32filterable\n*\nfloat32blendable\n*\nclip-distances\n*\nsubgroups\n*\ntexture-component-swizzle\n*\nsubgroup-size-control\n*\ntexture-compression-unaligned\n*\ndawn-internal-usages\n*\ndawn-multi-planar-formats\n*\ndawn-native\n*\nimplicit-device-synchronization\n*\ntransient-attachments\n*\nunorm16texture-formats\n*\nadapter-properties-memory-heaps\n*\nadapter-properties-vk\n*\ndawn-format-capabilities\n*\nshared-texture-memory-opaque-fd\n*\ndawn-load-resolve-texture\n*\nflexible-texture-views\n*\nunorm16formats-for-external-texture\n*\ndawn-allow-undefined-load-store-op\n[Enabled Toggle Names]\n----------------------\n*\nlazy_clear_resource_on_first_use:\nhttps://crbug.com/dawn/145\n(https://crbug.com/dawn/145)\n:\n    Clears resource to zero on first usage. This initializes the resource so\n    that no dirty bits from recycled memory is present in the new resource.\n*\nuse_temporary_buffer_in_texture_to_texture_copy:\nhttps://crbug.com/dawn/42\n(https://crbug.com/dawn/42)\n:\n    Split texture-to-texture copy into two copies: copy from source texture\n    into a temporary buffer, and copy from the temporary buffer into the\n    destination texture when copying between compressed textures that don't\n    have block-aligned sizes. This workaround is enabled by default on all\n    Vulkan drivers to solve an issue in the Vulkan SPEC about the\n    texture-to-texture copies with compressed formats. See #1005\n    (https://github.com/KhronosGroup/Vulkan-Docs/issues/1005) for more\n    details.\n*\nvulkan_use_d32s8:\nhttps://crbug.com/dawn/286\n(https://crbug.com/dawn/286)\n:\n    Vulkan mandates support of either D32_FLOAT_S8 or D24_UNORM_S8. When\n    available the backend will use D32S8 (toggle to on) but setting the toggle\n    to off will make it use the D24S8 format when possible.\n*\nvulkan_use_s8:\nhttps://crbug.com/dawn/666\n(https://crbug.com/dawn/666)\n:\n    Vulkan has a pure stencil8 format but it is not universally available.\n    When this toggle is on, the backend will use S8 for the stencil8 format,\n    otherwise it will fallback to D32S8 or D24S8.\n*\ndisallow_spirv:\nhttps://crbug.com/1214923\n(https://crbug.com/1214923)\n:\n    Disallow usage of SPIR-V completely so that only WGSL is used for shader\n    modules. This is useful to prevent a Chromium renderer process from\n    successfully sending SPIR-V code to be compiled in the GPU process.\n*\nvulkan_use_demote_to_helper_invocation_extension:\nhttps://crbug.com/42250787\n(https://crbug.com/42250787)\n:\n    Sets the use of the vulkan demote to helper extension\n*\nuse_placeholder_fragment_in_vertex_only_pipeline:\nhttps://crbug.com/dawn/136\n(https://crbug.com/dawn/136)\n:\n    Use a placeholder empty fragment shader in vertex only render pipeline.\n    This toggle must be enabled for OpenGL ES backend, the Vulkan Backend, and\n    serves as a workaround by default enabled on some Metal devices with Intel\n    GPU to ensure the depth result is correct.\n*\ntimestamp_quantization:\nhttps://crbug.com/dawn/1800\n(https://crbug.com/dawn/1800)\n:\n    Enable timestamp queries quantization to reduce the precision of timers\n    that can be created with timestamp queries.\n*\nuse_vulkan_zero_initialize_workgroup_memory_extension:\nhttps://crbug.com/dawn/1302\n(https://crbug.com/dawn/1302)\n:\n    Initialize workgroup memory with OpConstantNull on Vulkan when the Vulkan\n    extension VK_KHR_zero_initialize_workgroup_memory is supported.\n*\nuse_vulkan_memory_model:\nhttps://crbug.com/392606604\n(https://crbug.com/392606604)\n:\n    Use the Vulkan Memory Model if available.\n*\nvulkan_direct_variable_access_transform_handle:\nhttps://crbug.com/387000529\n(https://crbug.com/387000529)\n:\n    Transform handles using direct variable access.\n*\nenable_integer_range_analysis_in_robustness:\nhttps://crbug.com/348701956\n(https://crbug.com/348701956)\n:\n    Compute the range of the index with Integer Range Analysis in the\n    robustness transform and skip doing index clamping when the out of bound\n    access cannot happen.\n*\nuse_spirv_1_4:\nhttps://crbug.com/422421915\n(https://crbug.com/422421915)\n:\n    Use SPIR-V 1.4 if available\n*\nblob_cache_hash_validation:\nhttps://crbug.com/429938352\n(https://crbug.com/429938352)\n:\n    Enable hash validation when loading/storing from/to the blob cache\n*\nvulkan_use_dynamic_rendering:\nhttps://crbug.com/dawn/463893794\n(https://crbug.com/dawn/463893794)\n:\n    Makes use of VK_KHR_dynamic_rendering to implement WebGPU RenderPass.\n*\nenable_spirv_validation:\nhttps://crbug.com/473526415\n(https://crbug.com/473526415)\n:\n    Enable validation of SPIR-V generated by Tint.\n*\nvulkan_use_create_render_pass_2:\nhttps://crbug.com/chromium/463893793\n(https://crbug.com/chromium/463893793)\n:\n    Makes use of VK_KHR_create_renderpass2 when creating VkRenderPass objects.\n    Ignored when vulkan_use_dynamic_rendering is enabled.\n*\nvulkan_use_rasterization_order_attachment_access:\nhttps://crbug.com/42241389\n(https://crbug.com/42241389)\n:\n    Use VK_EXT_rasterization_order_attachment_access when it is available.\n*\nwait_is_thread_safe:\nhttps://crbug.com/412761228\n(https://crbug.com/412761228)\n:\n    WaitFor* functions are thread-safe and can be called without the\n    device-lock if implicit synchronization is enabled.\n[WebGPU Required Toggles - enabled]\n-----------------------------------\n*\ndisallow_spirv:\nhttps://crbug.com/1214923\n(https://crbug.com/1214923)\n:\n    Disallow usage of SPIR-V completely so that only WGSL is used for shader\n    modules. This is useful to prevent a Chromium renderer process from\n    successfully sending SPIR-V code to be compiled in the GPU process.\n*\ntimestamp_quantization:\nhttps://crbug.com/dawn/1800\n(https://crbug.com/dawn/1800)\n:\n    Enable timestamp queries quantization to reduce the precision of timers\n    that can be created with timestamp queries.\n[Skia Required Toggles - enabled]\n---------------------------------\n*\ndisable_robustness:\nhttps://crbug.com/dawn/480\n(https://crbug.com/dawn/480)\n:\n    Disable robust buffer access\n*\nskip_validation:\nhttps://crbug.com/dawn/271\n(https://crbug.com/dawn/271)\n:\n    Skip expensive validation of Dawn commands.\n*\ndisable_lazy_clear_for_mapped_at_creation_buffer:\nhttps://crbug.com/dawn/145\n(https://crbug.com/dawn/145)\n:\n    Disable clearing buffers to zero for buffers which are mapped at creation.\n*\ndump_shaders_on_failure:\nhttps://crbug.com/dawn/792\n(https://crbug.com/dawn/792)\n:\n    Dump shaders only on failure. Used for logging purposes. Dumped shaders\n    will be log via EmitLog, thus printed in Chrome console or consumed by\n    user-defined callback function.\n*\nvulkan_monolithic_pipeline_cache:\ncrbug.com/370343334\n(crbug.com/370343334)\n:\n    Use a monolithic VkPipelineCache per device. The embedder is responsible\n    for calling PerformIdleTasks() on the device to serialize VkPipelineCache\n    to BlobCache if needed.\nCompositor Information\n======================\nTile Update Mode\n:\nZero-copy\nPartial Raster\n:\nEnabled\nDisplay(s) Information\n======================\nInfo\n:\nDisplay[2300000000] bounds=[0,0 800x600], workarea=[0,0 800x600], scale=1, rotation=0, panel_rotation=0 external detected\nColor space (all)\n:\n{primaries:BT709, transfer:SRGB, matrix:RGB, range:FULL}\nBuffer format (all)\n:\nBGRA_8888\nColor volume\n:\n{name:'srgb', r:[0.6400, 0.3300], g:[0.3000, 0.6000], b:[0.1500, 0.0600], w:[0.3127, 0.3290]}\nSDR white level in nits\n:\n203\nHDR relative maximum luminance\n:\n1\nBits per color component\n:\n8\nBits per pixel\n:\n24\nVideo Acceleration Information\n==============================\nDecoding\n:\nDecode h264 baseline\n:\n64x64 to 4096x4096 pixels\nDecode h264 main\n:\n64x64 to 4096x4096 pixels\nDecode h264 extended\n:\n64x64 to 4096x4096 pixels\nDecode h264 high\n:\n64x64 to 4096x4096 pixels\nDecode vp9 profile0\n:\n64x64 to 4096x4096 pixels\nDecode vp9 profile2\n:\n64x64 to 4096x4096 pixels\nDecode hevc main\n:\n16x16 to 8192x8192 pixels\nDecode hevc main 10\n:\n16x16 to 8192x8192 pixels\nDecode hevc main still-picture\n:\n16x16 to 8192x8192 pixels\nDecode hevc range extensions\n:\n16x16 to 8192x8192 pixels\nEncoding\n:\nEncode h264 baseline\n:\n16x16 to 4096x2304 pixels, and/or 120.000 fps.\nEncode h264 baseline\n:\n16x16 to 2304x4096 pixels, and/or 120.000 fps.\nEncode h264 baseline\n:\n16x16 to 4096x2304 pixels, and/or 120.000 fps (software codec).\nEncode h264 baseline\n:\n16x16 to 2304x4096 pixels, and/or 120.000 fps (software codec).\nEncode h264 main\n:\n16x16 to 4096x2304 pixels, and/or 120.000 fps.\nEncode h264 main\n:\n16x16 to 2304x4096 pixels, and/or 120.000 fps.\nEncode h264 main\n:\n16x16 to 4096x2304 pixels, and/or 120.000 fps (software codec).\nEncode h264 main\n:\n16x16 to 2304x4096 pixels, and/or 120.000 fps (software codec).\nEncode h264 high\n:\n16x16 to 4096x2304 pixels, and/or 120.000 fps.\nEncode h264 high\n:\n16x16 to 2304x4096 pixels, and/or 120.000 fps.\nEncode h264 high\n:\n16x16 to 4096x2304 pixels, and/or 120.000 fps (software codec).\nEncode h264 high\n:\n16x16 to 2304x4096 pixels, and/or 120.000 fps (software codec).\nEncode hevc main\n:\n16x16 to 8192x4352 pixels, and/or 120.000 fps.\nEncode hevc main\n:\n16x16 to 4352x8192 pixels, and/or 120.000 fps.\nEncode hevc main\n:\n16x16 to 8192x4352 pixels, and/or 120.000 fps (software codec).\nEncode hevc main\n:\n16x16 to 4352x8192 pixels, and/or 120.000 fps (software codec).\nVulkan Information\n==================\nDevice Performance Information\n==============================\nDiagnostics\n===========\nDriver Information for Hardware GPU\n================",
+ "windowMetrics": {
+  "inner": [
+   1920,
+   1080
+  ],
+  "dpr": 1,
+  "screen": [
+   800,
+   600,
+   800,
+   600
+  ],
+  "outer": [
+   1920,
+   1080
+  ],
+  "visibility": "visible",
+  "hasFocus": true
+ },
+ "timeline": {
+  "frameCount": 9487
+ },
+ "gotoFrameMs": 1281,
+ "before": {
+  "frame": 1200,
+  "timeMs": 60132,
+  "rows": 2354,
+  "dataFrame": 1200,
+  "playing": false,
+  "renders": 11,
+  "renderMsAvg": 20.8,
+  "lastRenderMs": 6.5,
+  "renderMsTotal": 228.5,
+  "renderTotalMs": 254.19999995827675,
+  "renderTotalMsAvg": 23.1,
+  "lastRenderTotalMs": 8.5,
+  "minimapMs": 25.69999995827675,
+  "lastMinimapMs": 2,
+  "minimapMsAvg": 2.3,
+  "heap": {
+   "usedJSHeapSize": 137901835,
+   "totalJSHeapSize": 138582359
+  },
+  "ap": {
+   "loadedImgs": 63,
+   "loadedCount": 37,
+   "pixelsMB": 46.5,
+   "peakPixelsMB": 46.5,
+   "evicted": 0,
+   "failedImgs": 0,
+   "failedMeta": 0,
+   "inflight": 0,
+   "queued": 0,
+   "baseUsable": 368,
+   "liteUsable": 297,
+   "litePixelsMB": 24.8,
+   "liteEnabled": true,
+   "liteLoaded": 17,
+   "liteLayers": {
+    "enabled": false,
+    "query": null,
+    "error": null,
+    "playerDraws": 0,
+    "shadowDraws": 0,
+    "tintCalls": 0,
+    "tintPixels": 0,
+    "tintMs": 0,
+    "tintScratchPeakMB": 0,
+    "manifestLoaded": false,
+    "masksLoaded": false
+   },
+   "decayLite": {
+    "pack": "decay-lite-tight",
+    "requested": false,
+    "enabled": false,
+    "query": null,
+    "summaryLoaded": true,
+    "sprites": 48,
+    "merged": 0,
+    "error": null,
+    "drawables": 0,
+    "shadowDraws": 0,
+    "playerDraws": 0,
+    "tintCalls": 0
+   },
+   "layerDraws": {
+    "shadow": 0,
+    "player": 0
+   },
+   "layerWanted": {
+    "shadow": 0,
+    "player": 0
+   },
+   "layerNotReady": {
+    "shadow": 0,
+    "player": 0
+   },
+   "scheduler": {
+    "active": true,
+    "frame": 1200,
+    "budgetMB": 48,
+    "auxReserveMB": 0,
+    "mainBudgetMB": 48,
+    "demandPages": 44,
+    "demandBasePages": 21,
+    "demandLitePages": 23,
+    "demandDecayPages": 0,
+    "selectedPages": 37,
+    "selectedBasePages": 20,
+    "selectedLitePages": 17,
+    "selectedDecayPages": 0,
+    "selectedMainBytesMB": 46.5,
+    "selectedAuxCount": 0,
+    "selectedAuxBytesMB": 0,
+    "selectedEffectiveBytesMB": 46.5,
+    "selectedImages": 37,
+    "maxPages": 60,
+    "selectedShadow": 0,
+    "selectedPlayer": 0,
+    "selectedEntities": 256,
+    "selectedDrawables": 256,
+    "selectedBaseDrawables": 206,
+    "selectedLiteDrawables": 50,
+    "skippedPages": 7,
+    "pendingMeta": 0,
+    "baseBoost": 1.2,
+    "liteBoost": 1,
+    "alpha": 0.08,
+    "maxImgs": 240,
+    "effectiveCost": true
+   }
+  },
+  "interp": {
+   "enabled": true,
+   "query": null,
+   "playing": false,
+   "frame": 1200,
+   "dataFrame": 1200,
+   "t": 0,
+   "active": false,
+   "lookFrame": null,
+   "lookRows": 0,
+   "fetching": 0,
+   "displayRows": 0
+  },
+  "errors": null
+ },
+ "r33": {
+  "present": true,
+  "wrapped": true,
+  "firstCallMs": null,
+  "texels": null
+ },
+ "preEvalResult": {
+  "applied": true,
+  "post": "2d",
+  "err": null,
+  "errPost": null
+ },
+ "shot2": {
+  "file": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r35/color-merge/shots/force2d-f1200.png",
+  "bytes": 3481860,
+  "sha256": "ee7ac9f2d2ed8540f89924ef01bbcd683dd5fa30fda9c61fe82db4c38ff03a74"
+ },
+ "windowMs": 325,
+ "hostCpuPercentWindow": 50.3,
+ "loadavgBeforePlay": [
+  7.91943359375,
+  8.6806640625,
+  8.0654296875
+ ],
+ "processCpuPlayWindow": {
+  "deltas": [
+   {
+    "id": 46749,
+    "type": "renderer",
+    "cpuSec": 0.393
+   },
+   {
+    "id": 46713,
+    "type": "GPU",
+    "cpuSec": 0.061
+   }
+  ],
+  "byType": {
+   "renderer": 0.393,
+   "GPU": 0.061
+  },
+  "windowSec": 0.33,
+  "coresByType": {
+   "renderer": 1.19,
+   "GPU": 0.18
+  }
+ },
+ "after": {
+  "frame": 1204,
+  "timeMs": 60330,
+  "rows": 2354,
+  "dataFrame": 1204,
+  "playing": false,
+  "renders": 19,
+  "renderMsAvg": 40.9,
+  "lastRenderMs": 62.7,
+  "renderMsTotal": 777.2000000476837,
+  "renderTotalMs": 822.5999999940395,
+  "renderTotalMsAvg": 43.3,
+  "lastRenderTotalMs": 64.6,
+  "minimapMs": 45.39999994635582,
+  "lastMinimapMs": 1.9,
+  "minimapMsAvg": 2.4,
+  "heap": {
+   "usedJSHeapSize": 203417329,
+   "totalJSHeapSize": 210860005
+  },
+  "ap": {
+   "loadedImgs": 66,
+   "loadedCount": 37,
+   "pixelsMB": 46.3,
+   "peakPixelsMB": 46.5,
+   "evicted": 0,
+   "failedImgs": 0,
+   "failedMeta": 0,
+   "inflight": 0,
+   "queued": 0,
+   "baseUsable": 368,
+   "liteUsable": 297,
+   "litePixelsMB": 24.7,
+   "liteEnabled": true,
+   "liteLoaded": 17,
+   "liteLayers": {
+    "enabled": false,
+    "query": null,
+    "error": null,
+    "playerDraws": 0,
+    "shadowDraws": 0,
+    "tintCalls": 0,
+    "tintPixels": 0,
+    "tintMs": 0,
+    "tintScratchPeakMB": 0,
+    "manifestLoaded": false,
+    "masksLoaded": false
+   },
+   "decayLite": {
+    "pack": "decay-lite-tight",
+    "requested": false,
+    "enabled": false,
+    "query": null,
+    "summaryLoaded": true,
+    "sprites": 48,
+    "merged": 0,
+    "error": null,
+    "drawables": 0,
+    "shadowDraws": 0,
+    "playerDraws": 0,
+    "tintCalls": 0
+   },
+   "layerDraws": {
+    "shadow": 0,
+    "player": 0
+   },
+   "layerWanted": {
+    "shadow": 0,
+    "player": 0
+   },
+   "layerNotReady": {
+    "shadow": 0,
+    "player": 0
+   },
+   "scheduler": {
+    "active": true,
+    "frame": 1204,
+    "budgetMB": 48,
+    "auxReserveMB": 0,
+    "mainBudgetMB": 48,
+    "demandPages": 43,
+    "demandBasePages": 21,
+    "demandLitePages": 22,
+    "demandDecayPages": 0,
+    "selectedPages": 37,
+    "selectedBasePages": 20,
+    "selectedLitePages": 17,
+    "selectedDecayPages": 0,
+    "selectedMainBytesMB": 46.3,
+    "selectedAuxCount": 0,
+    "selectedAuxBytesMB": 0,
+    "selectedEffectiveBytesMB": 46.3,
+    "selectedImages": 37,
+    "maxPages": 60,
+    "selectedShadow": 0,
+    "selectedPlayer": 0,
+    "selectedEntities": 257,
+    "selectedDrawables": 257,
+    "selectedBaseDrawables": 208,
+    "selectedLiteDrawables": 49,
+    "skippedPages": 6,
+    "pendingMeta": 0,
+    "baseBoost": 1.2,
+    "liteBoost": 1,
+    "alpha": 0.08,
+    "maxImgs": 240,
+    "effectiveCost": true
+   }
+  },
+  "interp": {
+   "enabled": true,
+   "query": null,
+   "playing": false,
+   "frame": 1204,
+   "dataFrame": 1204,
+   "t": 0,
+   "active": false,
+   "lookFrame": null,
+   "lookRows": 0,
+   "fetching": 0,
+   "displayRows": 0
+  },
+  "errors": null
+ },
+ "cmpFinal": null,
+ "r33Light": {
+  "present": true,
+  "wrapped": true,
+  "buildMs": 0.1,
+  "texels": null,
+  "apply": {
+   "calls": 8,
+   "totalMs": 170,
+   "perCallMeanMs": 21.25,
+   "p50": 27.3,
+   "p90": 28.4,
+   "p99": 28.4,
+   "max": 31.8,
+   "min": 0
+  },
+  "applyPost": {
+   "calls": 8,
+   "totalMs": 301.5,
+   "perCallMeanMs": 37.69,
+   "p50": 30.5,
+   "p90": 48,
+   "p99": 48,
+   "max": 77.4,
+   "min": 26.7
+  },
+  "rawSamples": {
+   "apply": [
+    0.1,
+    0,
+    31.8,
+    28.4,
+    27.8,
+    27.4,
+    27.2,
+    27.3
+   ],
+   "post": [
+    77.4,
+    48,
+    32.2,
+    30.5,
+    31.9,
+    28,
+    26.7,
+    26.8
+   ]
+  }
+ },
+ "perf": {
+  "pageWindowMs": 319,
+  "wallWindowMs": 325,
+  "steadySkipMs": 5000,
+  "raf": {
+   "callbacksInWindow": 6,
+   "playingCallbacks": 5,
+   "intervals": {
+    "n": 5,
+    "min": 16.7,
+    "p50": 66.6,
+    "p90": 83.3,
+    "p99": 83.3,
+    "max": 83.4,
+    "mean": 60,
+    "sd": 24.94,
+    "over50": 3,
+    "over100": 0,
+    "over250": 0
+   },
+   "steadyIntervals": null,
+   "observedFpsOverall": 18.81,
+   "observedFpsSteady": null,
+   "steadyFpsFromP50": null,
+   "activeRafCallbacks": 4,
+   "activeRafRate": 0.6667,
+   "buckets": [
+    {
+     "fromS": 0,
+     "toS": 0.3,
+     "frames": 6,
+     "active": 4,
+     "fps": 18.81,
+     "intervals": {
+      "n": 5,
+      "min": 16.7,
+      "p50": 66.6,
+      "p90": 83.3,
+      "p99": 83.3,
+      "max": 83.4,
+      "mean": 60,
+      "sd": 24.94,
+      "over50": 3,
+      "over100": 0,
+      "over250": 0
+     }
+    }
+   ]
+  },
+  "interp": {
+   "traceN": 7,
+   "playingDraws": 4,
+   "activeDraws": 4,
+   "activePaintRate": 1,
+   "activeFrames": [
+    1200,
+    1201,
+    1202
+   ],
+   "fallbackReasons": {
+    "noLook": 0,
+    "tZero": 0,
+    "active": 4,
+    "other": 0
+   }
+  },
+  "frames": {
+   "before": 1200,
+   "atPause": 1204,
+   "advance": 4,
+   "timeMsBefore": 60132,
+   "timeMsAtPause": 60330,
+   "contentAdvanceMs": 198
+  },
+  "trace": [
+   {
+    "frame": 1200,
+    "ms": 18390,
+    "active": true,
+    "t": 0.085294,
+    "look": 1201,
+    "x": 1
+   },
+   {
+    "frame": 1200,
+    "ms": 18484,
+    "active": true,
+    "t": 0.330882,
+    "look": 1201,
+    "x": 1
+   },
+   {
+    "frame": 1201,
+    "ms": 18562,
+    "active": true,
+    "t": 0.132353,
+    "look": 1202,
+    "x": 1
+   },
+   {
+    "frame": 1202,
+    "ms": 18637,
+    "active": true,
+    "t": 0.840625,
+    "look": 1203,
+    "x": 1
+   },
+   {
+    "frame": 1204,
+    "ms": 18716,
+    "active": false,
+    "t": 0,
+    "look": null,
+    "x": 1
+   },
+   {
+    "frame": 1204,
+    "ms": 18783,
+    "active": false,
+    "t": 0,
+    "look": null,
+    "x": 1
+   },
+   {
+    "frame": 1204,
+    "ms": 18850,
+    "active": false,
+    "t": 0,
+    "look": null,
+    "x": 1
+   }
+  ]
+ },
+ "render": {
+  "rendersBefore": 11,
+  "rendersAtPause": 16,
+  "drawsInWindow": 5,
+  "rendersAfterPauseRepaint": 3,
+  "drawsPerSec": 15.67,
+  "trueDrawMsInWindow": 377.4,
+  "trueDrawMsPerDraw": 75.48,
+  "legacyPreMinimapMsInWindow": 363.5,
+  "legacyPreMinimapMsPerDraw": 72.7,
+  "minimapMsInWindow": 13.9,
+  "minimapMsPerDraw": 2.78,
+  "renderMsAvgAtPause": 37,
+  "note": "trueDraw = renderTotalMs delta at pause (full draw incl. minimap); legacyPreMinimap = renderMsTotal delta; reads in one eval immediately after pause() so the pause repaint is excluded."
+ },
+ "afterPause": {
+  "renders": 19
+ },
+ "memory": {
+  "checkpoints": [
+   {
+    "name": "afterLoad",
+    "at": "2026-12-26T23:49:53.997Z",
+    "wall": 1798328993939,
+    "rss": {
+     "rootPid": 46707,
+     "count": 12,
+     "totalRssMB": 1536.9,
+     "byType": {
+      "browser": {
+       "count": 1,
+       "rssMB": 220.7
+      },
+      "gpu": {
+       "count": 1,
+       "rssMB": 210.5
+      },
+      "utility:NetworkService": {
+       "count": 1,
+       "rssMB": 62.8
+      },
+      "utility:StorageService": {
+       "count": 1,
+       "rssMB": 32.1
+      },
+      "renderer": {
+       "count": 7,
+       "rssMB": 970.6
+      },
+      "utility:AudioService": {
+       "count": 1,
+       "rssMB": 40
+      }
+     },
+     "procs": [
+      {
+       "pid": 46707,
+       "ppid": 46704,
+       "type": "browser",
+       "rssMB": 220.7,
+       "cpuPct": 0.4
+      },
+      {
+       "pid": 46713,
+       "ppid": 46707,
+       "type": "gpu",
+       "rssMB": 210.5,
+       "cpuPct": 0.4
+      },
+      {
+       "pid": 46714,
+       "ppid": 46707,
+       "type": "utility:NetworkService",
+       "rssMB": 62.8,
+       "cpuPct": 0.1
+      },
+      {
+       "pid": 46715,
+       "ppid": 46707,
+       "type": "utility:StorageService",
+       "rssMB": 32.1,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46731,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 104.2,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46749,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 528.1,
+       "cpuPct": 2.7
+      },
+      {
+       "pid": 46750,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 73.4,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46801,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 70.2,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46802,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 55.2,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46803,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 68,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46804,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 71.6,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46828,
+       "ppid": 46707,
+       "type": "utility:AudioService",
+       "rssMB": 40,
+       "cpuPct": 0
+      }
+     ]
+    },
+    "cdp": {
+     "heapUsage": {
+      "usedMB": 32.55,
+      "totalMB": 64.64,
+      "embedderUsedMB": 6.56,
+      "backingStorageMB": 99.85
+     },
+     "dom": {
+      "documents": 1,
+      "nodes": 694,
+      "jsEventListeners": 233
+     },
+     "perf": {
+      "Timestamp": 222527.103769,
+      "Documents": 1,
+      "Frames": 1,
+      "JSEventListeners": 233,
+      "Nodes": 694,
+      "LayoutCount": 9,
+      "RecalcStyleCount": 24,
+      "ScriptDuration": 0.263268,
+      "TaskDuration": 0.61978,
+      "ThreadTime": 0.51923,
+      "ProcessTime": 1.483609,
+      "JSHeapUsedSize": 34136100,
+      "JSHeapTotalSize": 67780608,
+      "JSHeapUsedMB": 32.55,
+      "JSHeapTotalMB": 64.64
+     },
+     "objects": {
+      "Node": 229,
+      "Element": 223,
+      "HTMLCanvasElement": 82,
+      "HTMLImageElement": 77,
+      "Path2D": 0,
+      "Float32Array": 0,
+      "Float64Array": 0,
+      "ArrayBuffer": 0,
+      "Map": 47,
+      "Set": 35,
+      "WeakMap": 0
+     }
+    },
+    "app": {
+     "ready": true,
+     "frame": 0,
+     "playing": false,
+     "rows": 3877,
+     "renders": 6,
+     "heap": {
+      "usedJSHeapSize": 139111912,
+      "totalJSHeapSize": 172482640
+     },
+     "ap": {
+      "loadedImgs": 26,
+      "loadedCount": 26,
+      "failedImgs": 0,
+      "failedMeta": 0,
+      "pixelsMB": 38,
+      "peakPixelsMB": 38,
+      "evicted": 0,
+      "inflight": 0,
+      "queued": 0,
+      "peakLiveCount": 26,
+      "mainPixelsMB": 38,
+      "auxPixelsMB": 0,
+      "scratchMB": 0,
+      "scratchPeakMB": 0,
+      "baseUsable": 368,
+      "liteUsable": 297,
+      "litePixelsMB": 18.1,
+      "liteLoaded": 11,
+      "liteLoading": 0,
+      "liteLayers": {
+       "enabled": false,
+       "query": null,
+       "error": null,
+       "playerDraws": 0,
+       "shadowDraws": 0,
+       "tintCalls": 0,
+       "tintPixels": 0,
+       "tintMs": 0,
+       "tintScratchPeakMB": 0,
+       "manifestLoaded": false,
+       "masksLoaded": false
+      }
+     },
+     "chat": 115,
+     "logEntries": 3968
+    },
+    "host": {
+     "loadavg": [
+      8.2529296875,
+      8.7841796875,
+      8.0908203125
+     ],
+     "swap": "total = 1024.00M  used = 0.25M  free = 1023.75M  (encrypted)"
+    },
+    "note": "ready + waitAssets, before seekFrame(1200)",
+    "audio": {
+     "music": {
+      "version": "r33-audio/1",
+      "engine": "audio-game-music.js (Web Audio AudioBufferSourceNode loop)",
+      "enabled": true,
+      "state": "map",
+      "stateVerified": true,
+      "playing": false,
+      "phase": "ready-waiting-gesture",
+      "unlocked": false,
+      "gesture": null,
+      "gestureRequired": true,
+      "ctxState": "running",
+      "loop": true,
+      "loopStartS": 0,
+      "loopEndS": 117.251916666667,
+      "bufferDurationS": 118.15385416666666,
+      "sampleRate": 48000,
+      "channels": 2,
+      "elapsedS": null,
+      "loops": 0,
+      "startedAtCtxTime": null,
+      "starts": 0,
+      "rtpc": {
+       "music": 100,
+       "global": 100
+      },
+      "mix": {
+       "totalDb": -2,
+       "amp": 0.794328235,
+       "stateDb": -2,
+       "musicDb": 0,
+       "masterDb": 0,
+       "buses": [
+        {
+         "id": "1053990387",
+         "name": "music-switch",
+         "staticDb": 0,
+         "curveDb": 0,
+         "db": 0
+        },
+        {
+         "id": "2222654536",
+         "name": "music-parent",
+         "staticDb": 0,
+         "curveDb": 0,
+         "db": 0
+        },
+        {
+         "id": "3991942870",
+         "name": "music",
+         "staticDb": 0,
+         "curveDb": 0,
+         "db": 0
+        },
+        {
+         "id": "3803692087",
+         "name": "master",
+         "staticDb": 0,
+         "curveDb": 0,
+         "db": 0
+        }
+       ]
+      },
+      "media": "audio/music/0x31d0f452.flac",
+      "mediaUrl": "http://127.0.0.1:54383/audio/music/0x31d0f452.flac",
+      "mediaStatus": 200,
+      "mediaFetches": 1,
+      "mediaBytes": 8980733,
+      "segment": {
+       "state": "map",
+       "stateKey": 1048449605,
+       "ranseqId": 440528055,
+       "segmentId": 312391628,
+       "trackId": 54760090,
+       "sourceId": 835777618,
+       "media": "audio/music/0x31d0f452.flac",
+       "mediaDurationS": 118.15385416666666,
+       "trimEndS": 0.9019375,
+       "segmentDurationS": 117.251916666667,
+       "playAtS": 0,
+       "trimStartS": 0,
+       "loopStartS": 0,
+       "rootLoop": 0,
+       "childLoop": 1,
+       "continuous": true,
+       "staticVolumeDb": -2
+      },
+      "error": null,
+      "log": [
+       {
+        "at": 1798328992099,
+        "ev": "fetch-start",
+        "url": "http://127.0.0.1:54383/audio/music/0x31d0f452.flac"
+       },
+       {
+        "at": 1798328992110,
+        "ev": "ctx-state",
+        "state": "running"
+       },
+       {
+        "at": 1798328992129,
+        "ev": "fetch-done",
+        "bytes": 8980733
+       },
+       {
+        "at": 1798328992285,
+        "ev": "decoded",
+        "durationS": 118.15385416666666,
+        "sampleRate": 48000,
+        "channels": 2,
+        "diffS": 0
+       }
+      ],
+      "disableReason": null
+     },
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLog": []
+    },
+    "page": {
+     "canvases": 8,
+     "canvasesWithCtx2d": 8,
+     "imgs": 82,
+     "scripts": 10,
+     "heap": {
+      "used": 136753886,
+      "total": 137238226,
+      "limit": 4395630592
+     }
+    },
+    "footprint": {
+     "pid": 46749,
+     "ms": 97,
+     "text": "Google Chrome Helper (Aperitif Renderer) [46749]: 64-bit    Footprint: 317 MB (16384 bytes per page)\n======================================================================\n\n  Dirty      Clean  Reclaimable    Regions    Category\n    ---        ---          ---        ---    ---\n 160 MB        0 B      2192 KB      11547    App-Specific Tag 16\n  98 MB        0 B       131 MB       3511    App-Specific Tag 14\n  53 MB        0 B          0 B         59    Untagged\n1671 KB     400 KB          0 B       1021    __DATA\n1554 KB        0 B          0 B          1    page table\n 768 KB        0 B          0 B         48    Stack\n 647 KB        0 B          0 B        999    __DATA_DIRTY\n 560 KB        0 B          0 B         10    Malloc Metadata\n 336 KB        0 B          0 B          3    Malloc Small\n 256 KB        0 B          0 B          9    Mach Message\n 224 KB        0 B          0 B          1    Dispatch Continuations\n 131 KB        0 B          0 B       2724    unused dyld shared cache area\n  96 KB        0 B          0 B          1    Malloc Tiny\n  89 KB        0 B          0 B        541    __AUTH\n  80 KB        0 B          0 B          4    __TPRO_CONST\n  37 KB        0 B          0 B          1    __OBJC_RW\n  16 KB        0 B          0 B          1    Activity Tracing\n  16 KB        0 B          0 B          1    Deferred Reclaim\n  16 KB        0 B          0 B          1    PROTECTED_MEMORY\n  16 KB        0 B          0 B          1    OS Alloc Once\n  16 KB        0 B          0 B          1    Foundation\n  16 KB        0 B          0 B          1    ColorSync\n    0 B        0 B        32 KB          1    App-Specific Tag 1\n    0 B      78 MB          0 B       1152    __TEXT"
+    }
+   },
+   {
+    "name": "afterSeek",
+    "at": "2026-12-26T23:50:01.605Z",
+    "wall": 1798329001550,
+    "rss": {
+     "rootPid": 46707,
+     "count": 12,
+     "totalRssMB": 1558.1,
+     "byType": {
+      "browser": {
+       "count": 1,
+       "rssMB": 220.7
+      },
+      "gpu": {
+       "count": 1,
+       "rssMB": 186.3
+      },
+      "utility:NetworkService": {
+       "count": 1,
+       "rssMB": 62.8
+      },
+      "utility:StorageService": {
+       "count": 1,
+       "rssMB": 32.1
+      },
+      "renderer": {
+       "count": 7,
+       "rssMB": 1015.9
+      },
+      "utility:AudioService": {
+       "count": 1,
+       "rssMB": 40.3
+      }
+     },
+     "procs": [
+      {
+       "pid": 46707,
+       "ppid": 46704,
+       "type": "browser",
+       "rssMB": 220.7,
+       "cpuPct": 0.1
+      },
+      {
+       "pid": 46713,
+       "ppid": 46707,
+       "type": "gpu",
+       "rssMB": 186.3,
+       "cpuPct": 0.9
+      },
+      {
+       "pid": 46714,
+       "ppid": 46707,
+       "type": "utility:NetworkService",
+       "rssMB": 62.8,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46715,
+       "ppid": 46707,
+       "type": "utility:StorageService",
+       "rssMB": 32.1,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46731,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 104.3,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46749,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 573.2,
+       "cpuPct": 2.2
+      },
+      {
+       "pid": 46750,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 73.4,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46801,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 70.2,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46802,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 55.2,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46803,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 68,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46804,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 71.6,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46828,
+       "ppid": 46707,
+       "type": "utility:AudioService",
+       "rssMB": 40.3,
+       "cpuPct": 0.1
+      }
+     ]
+    },
+    "cdp": {
+     "heapUsage": {
+      "usedMB": 33.71,
+      "totalMB": 37.39,
+      "embedderUsedMB": 7.33,
+      "backingStorageMB": 100.33
+     },
+     "dom": {
+      "documents": 1,
+      "nodes": 1073,
+      "jsEventListeners": 313
+     },
+     "perf": {
+      "Timestamp": 222532.662609,
+      "Documents": 1,
+      "Frames": 1,
+      "JSEventListeners": 313,
+      "Nodes": 1073,
+      "LayoutCount": 11,
+      "RecalcStyleCount": 26,
+      "ScriptDuration": 0.353573,
+      "TaskDuration": 4.841052,
+      "ThreadTime": 4.621785,
+      "ProcessTime": 6.686331,
+      "JSHeapUsedSize": 35342824,
+      "JSHeapTotalSize": 39206912,
+      "JSHeapUsedMB": 33.71,
+      "JSHeapTotalMB": 37.39
+     },
+     "objects": {
+      "Node": 369,
+      "Element": 363,
+      "HTMLCanvasElement": 208,
+      "HTMLImageElement": 91,
+      "Path2D": 0,
+      "Float32Array": 0,
+      "Float64Array": 0,
+      "ArrayBuffer": 0,
+      "Map": 58,
+      "Set": 46,
+      "WeakMap": 0
+     }
+    },
+    "app": {
+     "ready": true,
+     "frame": 1200,
+     "playing": false,
+     "rows": 2354,
+     "renders": 11,
+     "heap": {
+      "usedJSHeapSize": 140812154,
+      "totalJSHeapSize": 144415350
+     },
+     "ap": {
+      "loadedImgs": 63,
+      "loadedCount": 37,
+      "failedImgs": 0,
+      "failedMeta": 0,
+      "pixelsMB": 46.5,
+      "peakPixelsMB": 46.5,
+      "evicted": 0,
+      "inflight": 0,
+      "queued": 0,
+      "peakLiveCount": 37,
+      "mainPixelsMB": 46.5,
+      "auxPixelsMB": 0,
+      "scratchMB": 0,
+      "scratchPeakMB": 0,
+      "baseUsable": 368,
+      "liteUsable": 297,
+      "litePixelsMB": 24.8,
+      "liteLoaded": 17,
+      "liteLoading": 0,
+      "liteLayers": {
+       "enabled": false,
+       "query": null,
+       "error": null,
+       "playerDraws": 0,
+       "shadowDraws": 0,
+       "tintCalls": 0,
+       "tintPixels": 0,
+       "tintMs": 0,
+       "tintScratchPeakMB": 0,
+       "manifestLoaded": false,
+       "masksLoaded": false
+      }
+     },
+     "chat": 115,
+     "logEntries": 3968
+    },
+    "host": {
+     "loadavg": [
+      7.9921875,
+      8.72119140625,
+      8.072265625
+     ],
+     "swap": "total = 1024.00M  used = 0.25M  free = 1023.75M  (encrypted)"
+    },
+    "note": "gotoFrame(1200)+apReset+cameraReset+waitAssets",
+    "audio": {
+     "music": {
+      "version": "r33-audio/1",
+      "engine": "audio-game-music.js (Web Audio AudioBufferSourceNode loop)",
+      "enabled": true,
+      "state": "map",
+      "stateVerified": true,
+      "playing": false,
+      "phase": "ready-waiting-gesture",
+      "unlocked": false,
+      "gesture": null,
+      "gestureRequired": true,
+      "ctxState": "running",
+      "loop": true,
+      "loopStartS": 0,
+      "loopEndS": 117.251916666667,
+      "bufferDurationS": 118.15385416666666,
+      "sampleRate": 48000,
+      "channels": 2,
+      "elapsedS": null,
+      "loops": 0,
+      "startedAtCtxTime": null,
+      "starts": 0,
+      "rtpc": {
+       "music": 100,
+       "global": 100
+      },
+      "mix": {
+       "totalDb": -2,
+       "amp": 0.794328235,
+       "stateDb": -2,
+       "musicDb": 0,
+       "masterDb": 0,
+       "buses": [
+        {
+         "id": "1053990387",
+         "name": "music-switch",
+         "staticDb": 0,
+         "curveDb": 0,
+         "db": 0
+        },
+        {
+         "id": "2222654536",
+         "name": "music-parent",
+         "staticDb": 0,
+         "curveDb": 0,
+         "db": 0
+        },
+        {
+         "id": "3991942870",
+         "name": "music",
+         "staticDb": 0,
+         "curveDb": 0,
+         "db": 0
+        },
+        {
+         "id": "3803692087",
+         "name": "master",
+         "staticDb": 0,
+         "curveDb": 0,
+         "db": 0
+        }
+       ]
+      },
+      "media": "audio/music/0x31d0f452.flac",
+      "mediaUrl": "http://127.0.0.1:54383/audio/music/0x31d0f452.flac",
+      "mediaStatus": 200,
+      "mediaFetches": 1,
+      "mediaBytes": 8980733,
+      "segment": {
+       "state": "map",
+       "stateKey": 1048449605,
+       "ranseqId": 440528055,
+       "segmentId": 312391628,
+       "trackId": 54760090,
+       "sourceId": 835777618,
+       "media": "audio/music/0x31d0f452.flac",
+       "mediaDurationS": 118.15385416666666,
+       "trimEndS": 0.9019375,
+       "segmentDurationS": 117.251916666667,
+       "playAtS": 0,
+       "trimStartS": 0,
+       "loopStartS": 0,
+       "rootLoop": 0,
+       "childLoop": 1,
+       "continuous": true,
+       "staticVolumeDb": -2
+      },
+      "error": null,
+      "log": [
+       {
+        "at": 1798328992099,
+        "ev": "fetch-start",
+        "url": "http://127.0.0.1:54383/audio/music/0x31d0f452.flac"
+       },
+       {
+        "at": 1798328992110,
+        "ev": "ctx-state",
+        "state": "running"
+       },
+       {
+        "at": 1798328992129,
+        "ev": "fetch-done",
+        "bytes": 8980733
+       },
+       {
+        "at": 1798328992285,
+        "ev": "decoded",
+        "durationS": 118.15385416666666,
+        "sampleRate": 48000,
+        "channels": 2,
+        "diffS": 0
+       }
+      ],
+      "disableReason": null
+     },
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLog": []
+    },
+    "page": {
+     "canvases": 8,
+     "canvasesWithCtx2d": 8,
+     "imgs": 82,
+     "scripts": 10,
+     "heap": {
+      "used": 137616371,
+      "total": 138320215,
+      "limit": 4395630592
+     }
+    },
+    "footprint": {
+     "pid": 46749,
+     "ms": 204,
+     "text": "Google Chrome Helper (Aperitif Renderer) [46749]: 64-bit    Footprint: 332 MB (16384 bytes per page)\n======================================================================\n\n  Dirty      Clean  Reclaimable    Regions    Category\n    ---        ---          ---        ---    ---\n 161 MB        0 B      2656 KB      11554    App-Specific Tag 16\n 107 MB        0 B       130 MB       3625    App-Specific Tag 14\n  58 MB        0 B          0 B         61    Untagged\n1671 KB     400 KB          0 B       1021    __DATA\n1554 KB        0 B          0 B          1    page table\n 768 KB        0 B          0 B         48    Stack\n 647 KB        0 B          0 B        999    __DATA_DIRTY\n 560 KB        0 B          0 B         10    Malloc Metadata\n 336 KB        0 B          0 B          3    Malloc Small\n 256 KB        0 B          0 B          9    Mach Message\n 224 KB        0 B          0 B          1    Dispatch Continuations\n 131 KB        0 B          0 B       2724    unused dyld shared cache area\n  96 KB        0 B          0 B          1    Malloc Tiny\n  89 KB        0 B          0 B        541    __AUTH\n  80 KB        0 B          0 B          4    __TPRO_CONST\n  37 KB        0 B          0 B          1    __OBJC_RW\n  16 KB        0 B          0 B          1    Activity Tracing\n  16 KB        0 B          0 B          1    Deferred Reclaim\n  16 KB        0 B          0 B          1    PROTECTED_MEMORY\n  16 KB        0 B          0 B          1    OS Alloc Once\n  16 KB        0 B          0 B          1    Foundation\n  16 KB        0 B          0 B          1    ColorSync\n    0 B        0 B        32 KB          1    App-Specific Tag 1\n    0 B      78 MB          0 B       1152    __TEXT"
+    }
+   },
+   {
+    "name": "prePlay",
+    "at": "2026-12-26T23:50:07.529Z",
+    "wall": 1798329007464,
+    "rss": {
+     "rootPid": 46707,
+     "count": 12,
+     "totalRssMB": 1567.1,
+     "byType": {
+      "browser": {
+       "count": 1,
+       "rssMB": 224.9
+      },
+      "gpu": {
+       "count": 1,
+       "rssMB": 175.1
+      },
+      "utility:NetworkService": {
+       "count": 1,
+       "rssMB": 62.9
+      },
+      "utility:StorageService": {
+       "count": 1,
+       "rssMB": 32.1
+      },
+      "renderer": {
+       "count": 7,
+       "rssMB": 1031.9
+      },
+      "utility:AudioService": {
+       "count": 1,
+       "rssMB": 40.2
+      }
+     },
+     "procs": [
+      {
+       "pid": 46707,
+       "ppid": 46704,
+       "type": "browser",
+       "rssMB": 224.9,
+       "cpuPct": 92.1
+      },
+      {
+       "pid": 46713,
+       "ppid": 46707,
+       "type": "gpu",
+       "rssMB": 175.1,
+       "cpuPct": 0.1
+      },
+      {
+       "pid": 46714,
+       "ppid": 46707,
+       "type": "utility:NetworkService",
+       "rssMB": 62.9,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46715,
+       "ppid": 46707,
+       "type": "utility:StorageService",
+       "rssMB": 32.1,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46731,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 104.3,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46749,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 589.2,
+       "cpuPct": 0.5
+      },
+      {
+       "pid": 46750,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 73.4,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46801,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 70.2,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46802,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 55.2,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46803,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 68,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46804,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 71.6,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46828,
+       "ppid": 46707,
+       "type": "utility:AudioService",
+       "rssMB": 40.2,
+       "cpuPct": 0
+      }
+     ]
+    },
+    "cdp": {
+     "heapUsage": {
+      "usedMB": 32.67,
+      "totalMB": 36.39,
+      "embedderUsedMB": 3.68,
+      "backingStorageMB": 107.6
+     },
+     "dom": {
+      "documents": 1,
+      "nodes": 876,
+      "jsEventListeners": 261
+     },
+     "perf": {
+      "Timestamp": 222538.589339,
+      "Documents": 1,
+      "Frames": 1,
+      "JSEventListeners": 261,
+      "Nodes": 876,
+      "LayoutCount": 13,
+      "RecalcStyleCount": 28,
+      "ScriptDuration": 0.455303,
+      "TaskDuration": 9.203956,
+      "ThreadTime": 8.955882,
+      "ProcessTime": 12.167114,
+      "JSHeapUsedSize": 34258088,
+      "JSHeapTotalSize": 38158336,
+      "JSHeapUsedMB": 32.67,
+      "JSHeapTotalMB": 36.39
+     },
+     "objects": {
+      "Node": 369,
+      "Element": 363,
+      "HTMLCanvasElement": 208,
+      "HTMLImageElement": 91,
+      "Path2D": 0,
+      "Float32Array": 0,
+      "Float64Array": 0,
+      "ArrayBuffer": 0,
+      "Map": 58,
+      "Set": 46,
+      "WeakMap": 0
+     }
+    },
+    "app": {
+     "ready": true,
+     "frame": 1200,
+     "playing": false,
+     "rows": 2354,
+     "renders": 12,
+     "heap": {
+      "usedJSHeapSize": 147346092,
+      "totalJSHeapSize": 150802272
+     },
+     "ap": {
+      "loadedImgs": 63,
+      "loadedCount": 37,
+      "failedImgs": 0,
+      "failedMeta": 0,
+      "pixelsMB": 46.5,
+      "peakPixelsMB": 46.5,
+      "evicted": 0,
+      "inflight": 0,
+      "queued": 0,
+      "peakLiveCount": 37,
+      "mainPixelsMB": 46.5,
+      "auxPixelsMB": 0,
+      "scratchMB": 0,
+      "scratchPeakMB": 0,
+      "baseUsable": 368,
+      "liteUsable": 297,
+      "litePixelsMB": 24.8,
+      "liteLoaded": 17,
+      "liteLoading": 0,
+      "liteLayers": {
+       "enabled": false,
+       "query": null,
+       "error": null,
+       "playerDraws": 0,
+       "shadowDraws": 0,
+       "tintCalls": 0,
+       "tintPixels": 0,
+       "tintMs": 0,
+       "tintScratchPeakMB": 0,
+       "manifestLoaded": false,
+       "masksLoaded": false
+      }
+     },
+     "chat": 115,
+     "logEntries": 3968
+    },
+    "host": {
+     "loadavg": [
+      7.91259765625,
+      8.6923828125,
+      8.06591796875
+     ],
+     "swap": "total = 1024.00M  used = 0.25M  free = 1023.75M  (encrypted)"
+    },
+    "note": "probe installed, trace started, immediately before play",
+    "audio": {
+     "music": {
+      "version": "r33-audio/1",
+      "engine": "audio-game-music.js (Web Audio AudioBufferSourceNode loop)",
+      "enabled": true,
+      "state": "map",
+      "stateVerified": true,
+      "playing": false,
+      "phase": "ready-waiting-gesture",
+      "unlocked": false,
+      "gesture": null,
+      "gestureRequired": true,
+      "ctxState": "running",
+      "loop": true,
+      "loopStartS": 0,
+      "loopEndS": 117.251916666667,
+      "bufferDurationS": 118.15385416666666,
+      "sampleRate": 48000,
+      "channels": 2,
+      "elapsedS": null,
+      "loops": 0,
+      "startedAtCtxTime": null,
+      "starts": 0,
+      "rtpc": {
+       "music": 100,
+       "global": 100
+      },
+      "mix": {
+       "totalDb": -2,
+       "amp": 0.794328235,
+       "stateDb": -2,
+       "musicDb": 0,
+       "masterDb": 0,
+       "buses": [
+        {
+         "id": "1053990387",
+         "name": "music-switch",
+         "staticDb": 0,
+         "curveDb": 0,
+         "db": 0
+        },
+        {
+         "id": "2222654536",
+         "name": "music-parent",
+         "staticDb": 0,
+         "curveDb": 0,
+         "db": 0
+        },
+        {
+         "id": "3991942870",
+         "name": "music",
+         "staticDb": 0,
+         "curveDb": 0,
+         "db": 0
+        },
+        {
+         "id": "3803692087",
+         "name": "master",
+         "staticDb": 0,
+         "curveDb": 0,
+         "db": 0
+        }
+       ]
+      },
+      "media": "audio/music/0x31d0f452.flac",
+      "mediaUrl": "http://127.0.0.1:54383/audio/music/0x31d0f452.flac",
+      "mediaStatus": 200,
+      "mediaFetches": 1,
+      "mediaBytes": 8980733,
+      "segment": {
+       "state": "map",
+       "stateKey": 1048449605,
+       "ranseqId": 440528055,
+       "segmentId": 312391628,
+       "trackId": 54760090,
+       "sourceId": 835777618,
+       "media": "audio/music/0x31d0f452.flac",
+       "mediaDurationS": 118.15385416666666,
+       "trimEndS": 0.9019375,
+       "segmentDurationS": 117.251916666667,
+       "playAtS": 0,
+       "trimStartS": 0,
+       "loopStartS": 0,
+       "rootLoop": 0,
+       "childLoop": 1,
+       "continuous": true,
+       "staticVolumeDb": -2
+      },
+      "error": null,
+      "log": [
+       {
+        "at": 1798328992099,
+        "ev": "fetch-start",
+        "url": "http://127.0.0.1:54383/audio/music/0x31d0f452.flac"
+       },
+       {
+        "at": 1798328992110,
+        "ev": "ctx-state",
+        "state": "running"
+       },
+       {
+        "at": 1798328992129,
+        "ev": "fetch-done",
+        "bytes": 8980733
+       },
+       {
+        "at": 1798328992285,
+        "ev": "decoded",
+        "durationS": 118.15385416666666,
+        "sampleRate": 48000,
+        "channels": 2,
+        "diffS": 0
+       }
+      ],
+      "disableReason": null
+     },
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLog": []
+    },
+    "page": {
+     "canvases": 8,
+     "canvasesWithCtx2d": 8,
+     "imgs": 82,
+     "scripts": 10,
+     "heap": {
+      "used": 137668486,
+      "total": 138385790,
+      "limit": 4395630592
+     }
+    },
+    "footprint": {
+     "pid": 46749,
+     "ms": 102,
+     "text": "Google Chrome Helper (Aperitif Renderer) [46749]: 64-bit    Footprint: 343 MB (16384 bytes per page)\n======================================================================\n\n  Dirty      Clean  Reclaimable    Regions    Category\n    ---        ---          ---        ---    ---\n 161 MB        0 B      2688 KB      11555    App-Specific Tag 16\n 109 MB        0 B       128 MB       3633    App-Specific Tag 14\n  66 MB        0 B          0 B         62    Untagged\n1671 KB     400 KB          0 B       1021    __DATA\n1554 KB        0 B          0 B          1    page table\n 768 KB        0 B          0 B         48    Stack\n 647 KB        0 B          0 B        999    __DATA_DIRTY\n 560 KB        0 B          0 B         10    Malloc Metadata\n 336 KB        0 B          0 B          3    Malloc Small\n 256 KB        0 B          0 B          9    Mach Message\n 224 KB        0 B          0 B          1    Dispatch Continuations\n 131 KB        0 B          0 B       2724    unused dyld shared cache area\n  96 KB        0 B          0 B          1    Malloc Tiny\n  89 KB        0 B          0 B        541    __AUTH\n  80 KB        0 B          0 B          4    __TPRO_CONST\n  37 KB        0 B          0 B          1    __OBJC_RW\n  16 KB        0 B          0 B          1    Activity Tracing\n  16 KB        0 B          0 B          1    Deferred Reclaim\n  16 KB        0 B          0 B          1    PROTECTED_MEMORY\n  16 KB        0 B          0 B          1    OS Alloc Once\n  16 KB        0 B          0 B          1    Foundation\n  16 KB        0 B          0 B          1    ColorSync\n    0 B        0 B        32 KB          1    App-Specific Tag 1\n    0 B      79 MB          0 B       1152    __TEXT"
+    }
+   },
+   {
+    "name": "afterPause",
+    "at": "2026-12-26T23:50:20.948Z",
+    "wall": 1798329020903,
+    "rss": {
+     "rootPid": 46707,
+     "count": 14,
+     "totalRssMB": 1689.8,
+     "byType": {
+      "browser": {
+       "count": 3,
+       "rssMB": 245.5
+      },
+      "gpu": {
+       "count": 1,
+       "rssMB": 186.5
+      },
+      "utility:NetworkService": {
+       "count": 1,
+       "rssMB": 62.9
+      },
+      "utility:StorageService": {
+       "count": 1,
+       "rssMB": 32.1
+      },
+      "renderer": {
+       "count": 7,
+       "rssMB": 1122.3
+      },
+      "utility:AudioService": {
+       "count": 1,
+       "rssMB": 40.4
+      }
+     },
+     "procs": [
+      {
+       "pid": 46707,
+       "ppid": 46704,
+       "type": "browser",
+       "rssMB": 225.4,
+       "cpuPct": 0.6
+      },
+      {
+       "pid": 46713,
+       "ppid": 46707,
+       "type": "gpu",
+       "rssMB": 186.5,
+       "cpuPct": 5.6
+      },
+      {
+       "pid": 46714,
+       "ppid": 46707,
+       "type": "utility:NetworkService",
+       "rssMB": 62.9,
+       "cpuPct": 0.4
+      },
+      {
+       "pid": 46715,
+       "ppid": 46707,
+       "type": "utility:StorageService",
+       "rssMB": 32.1,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46731,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 104.3,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46749,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 679.6,
+       "cpuPct": 37.4
+      },
+      {
+       "pid": 46750,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 73.4,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46801,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 70.2,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46802,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 55.2,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46803,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 68,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46804,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 71.6,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46828,
+       "ppid": 46707,
+       "type": "utility:AudioService",
+       "rssMB": 40.4,
+       "cpuPct": 0
+      },
+      {
+       "pid": 47133,
+       "ppid": 46707,
+       "type": "browser",
+       "rssMB": 10,
+       "cpuPct": 0
+      },
+      {
+       "pid": 47136,
+       "ppid": 47133,
+       "type": "browser",
+       "rssMB": 10.2,
+       "cpuPct": 0
+      }
+     ]
+    },
+    "cdp": {
+     "heapUsage": {
+      "usedMB": 37.58,
+      "totalMB": 44.64,
+      "embedderUsedMB": 8.1,
+      "backingStorageMB": 156.45
+     },
+     "dom": {
+      "documents": 1,
+      "nodes": 1099,
+      "jsEventListeners": 271
+     },
+     "perf": {
+      "Timestamp": 222544.301604,
+      "Documents": 1,
+      "Frames": 1,
+      "JSEventListeners": 271,
+      "Nodes": 1099,
+      "LayoutCount": 21,
+      "RecalcStyleCount": 36,
+      "ScriptDuration": 0.928173,
+      "TaskDuration": 14.426677,
+      "ThreadTime": 13.921283,
+      "ProcessTime": 18.397328,
+      "JSHeapUsedSize": 39407852,
+      "JSHeapTotalSize": 46809088,
+      "JSHeapUsedMB": 37.58,
+      "JSHeapTotalMB": 44.64
+     },
+     "objects": {
+      "Node": 370,
+      "Element": 364,
+      "HTMLCanvasElement": 208,
+      "HTMLImageElement": 92,
+      "Path2D": 0,
+      "Float32Array": 0,
+      "Float64Array": 0,
+      "ArrayBuffer": 0,
+      "Map": 58,
+      "Set": 46,
+      "WeakMap": 0
+     }
+    },
+    "app": {
+     "ready": true,
+     "frame": 1204,
+     "playing": false,
+     "rows": 2354,
+     "renders": 19,
+     "heap": {
+      "usedJSHeapSize": 203728182,
+      "totalJSHeapSize": 210860026
+     },
+     "ap": {
+      "loadedImgs": 66,
+      "loadedCount": 37,
+      "failedImgs": 0,
+      "failedMeta": 0,
+      "pixelsMB": 46.3,
+      "peakPixelsMB": 46.5,
+      "evicted": 0,
+      "inflight": 0,
+      "queued": 0,
+      "peakLiveCount": 37,
+      "mainPixelsMB": 46.3,
+      "auxPixelsMB": 0,
+      "scratchMB": 0,
+      "scratchPeakMB": 0,
+      "baseUsable": 368,
+      "liteUsable": 297,
+      "litePixelsMB": 24.7,
+      "liteLoaded": 17,
+      "liteLoading": 0,
+      "liteLayers": {
+       "enabled": false,
+       "query": null,
+       "error": null,
+       "playerDraws": 0,
+       "shadowDraws": 0,
+       "tintCalls": 0,
+       "tintPixels": 0,
+       "tintMs": 0,
+       "tintScratchPeakMB": 0,
+       "manifestLoaded": false,
+       "masksLoaded": false
+      }
+     },
+     "chat": 115,
+     "logEntries": 3968
+    },
+    "host": {
+     "loadavg": [
+      7.91943359375,
+      8.6806640625,
+      8.0654296875
+     ],
+     "swap": "total = 1024.00M  used = 0.25M  free = 1023.75M  (encrypted)"
+    },
+    "note": "500ms after pause (incl. 1 pause repaint)",
+    "audio": {
+     "music": {
+      "version": "r33-audio/1",
+      "engine": "audio-game-music.js (Web Audio AudioBufferSourceNode loop)",
+      "enabled": true,
+      "state": "map",
+      "stateVerified": true,
+      "playing": false,
+      "phase": "ready-waiting-gesture",
+      "unlocked": false,
+      "gesture": null,
+      "gestureRequired": true,
+      "ctxState": "running",
+      "loop": true,
+      "loopStartS": 0,
+      "loopEndS": 117.251916666667,
+      "bufferDurationS": 118.15385416666666,
+      "sampleRate": 48000,
+      "channels": 2,
+      "elapsedS": null,
+      "loops": 0,
+      "startedAtCtxTime": null,
+      "starts": 0,
+      "rtpc": {
+       "music": 100,
+       "global": 100
+      },
+      "mix": {
+       "totalDb": -2,
+       "amp": 0.794328235,
+       "stateDb": -2,
+       "musicDb": 0,
+       "masterDb": 0,
+       "buses": [
+        {
+         "id": "1053990387",
+         "name": "music-switch",
+         "staticDb": 0,
+         "curveDb": 0,
+         "db": 0
+        },
+        {
+         "id": "2222654536",
+         "name": "music-parent",
+         "staticDb": 0,
+         "curveDb": 0,
+         "db": 0
+        },
+        {
+         "id": "3991942870",
+         "name": "music",
+         "staticDb": 0,
+         "curveDb": 0,
+         "db": 0
+        },
+        {
+         "id": "3803692087",
+         "name": "master",
+         "staticDb": 0,
+         "curveDb": 0,
+         "db": 0
+        }
+       ]
+      },
+      "media": "audio/music/0x31d0f452.flac",
+      "mediaUrl": "http://127.0.0.1:54383/audio/music/0x31d0f452.flac",
+      "mediaStatus": 200,
+      "mediaFetches": 1,
+      "mediaBytes": 8980733,
+      "segment": {
+       "state": "map",
+       "stateKey": 1048449605,
+       "ranseqId": 440528055,
+       "segmentId": 312391628,
+       "trackId": 54760090,
+       "sourceId": 835777618,
+       "media": "audio/music/0x31d0f452.flac",
+       "mediaDurationS": 118.15385416666666,
+       "trimEndS": 0.9019375,
+       "segmentDurationS": 117.251916666667,
+       "playAtS": 0,
+       "trimStartS": 0,
+       "loopStartS": 0,
+       "rootLoop": 0,
+       "childLoop": 1,
+       "continuous": true,
+       "staticVolumeDb": -2
+      },
+      "error": null,
+      "log": [
+       {
+        "at": 1798328992099,
+        "ev": "fetch-start",
+        "url": "http://127.0.0.1:54383/audio/music/0x31d0f452.flac"
+       },
+       {
+        "at": 1798328992110,
+        "ev": "ctx-state",
+        "state": "running"
+       },
+       {
+        "at": 1798328992129,
+        "ev": "fetch-done",
+        "bytes": 8980733
+       },
+       {
+        "at": 1798328992285,
+        "ev": "decoded",
+        "durationS": 118.15385416666666,
+        "sampleRate": 48000,
+        "channels": 2,
+        "diffS": 0
+       }
+      ],
+      "disableReason": null
+     },
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLog": []
+    },
+    "page": {
+     "canvases": 8,
+     "canvasesWithCtx2d": 8,
+     "imgs": 82,
+     "scripts": 10,
+     "heap": {
+      "used": 139533650,
+      "total": 140089806,
+      "limit": 4395630592
+     }
+    },
+    "footprint": {
+     "pid": 46749,
+     "ms": 111,
+     "text": "Google Chrome Helper (Aperitif Renderer) [46749]: 64-bit    Footprint: 355 MB (16384 bytes per page)\n======================================================================\n\n  Dirty      Clean  Reclaimable    Regions    Category\n    ---        ---          ---        ---    ---\n 162 MB        0 B      4016 KB      11564    App-Specific Tag 16\n 121 MB        0 B       133 MB       3771    App-Specific Tag 14\n  65 MB        0 B          0 B         62    Untagged\n1687 KB     400 KB          0 B       1021    __DATA\n1602 KB        0 B          0 B          1    page table\n 768 KB        0 B          0 B         48    Stack\n 704 KB        0 B          0 B         11    Malloc Metadata\n 662 KB        0 B          0 B        999    __DATA_DIRTY\n 384 KB        0 B          0 B          3    Malloc Small\n 256 KB        0 B          0 B          9    Mach Message\n 224 KB        0 B          0 B          1    Dispatch Continuations\n 132 KB        0 B          0 B       2724    unused dyld shared cache area\n 105 KB        0 B          0 B        541    __AUTH\n  96 KB        0 B          0 B          1    Malloc Tiny\n  80 KB        0 B          0 B          3    App-Specific Tag 2\n  80 KB        0 B          0 B          4    __TPRO_CONST\n  37 KB        0 B          0 B          1    __OBJC_RW\n  16 KB        0 B          0 B          1    Activity Tracing\n  16 KB        0 B          0 B          1    Deferred Reclaim\n  16 KB        0 B          0 B          1    PROTECTED_MEMORY\n  16 KB        0 B          0 B          1    OS Alloc Once\n  16 KB        0 B          0 B          1    Foundation\n  16 KB        0 B          0 B          1    ColorSync\n  16 KB        0 B          0 B          6    IOKit"
+    }
+   },
+   {
+    "name": "afterGc",
+    "at": "2026-12-26T23:50:25.978Z",
+    "wall": 1798329025907,
+    "rss": {
+     "rootPid": 46707,
+     "count": 14,
+     "totalRssMB": 1591,
+     "byType": {
+      "browser": {
+       "count": 3,
+       "rssMB": 245.5
+      },
+      "gpu": {
+       "count": 1,
+       "rssMB": 160.8
+      },
+      "utility:NetworkService": {
+       "count": 1,
+       "rssMB": 62.9
+      },
+      "utility:StorageService": {
+       "count": 1,
+       "rssMB": 32.1
+      },
+      "renderer": {
+       "count": 7,
+       "rssMB": 1049.4
+      },
+      "utility:AudioService": {
+       "count": 1,
+       "rssMB": 40.3
+      }
+     },
+     "procs": [
+      {
+       "pid": 46707,
+       "ppid": 46704,
+       "type": "browser",
+       "rssMB": 225.4,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46713,
+       "ppid": 46707,
+       "type": "gpu",
+       "rssMB": 160.8,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46714,
+       "ppid": 46707,
+       "type": "utility:NetworkService",
+       "rssMB": 62.9,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46715,
+       "ppid": 46707,
+       "type": "utility:StorageService",
+       "rssMB": 32.1,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46731,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 104.3,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46749,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 606.8,
+       "cpuPct": 13.3
+      },
+      {
+       "pid": 46750,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 73.4,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46801,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 70.2,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46802,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 55.2,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46803,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 68,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46804,
+       "ppid": 46707,
+       "type": "renderer",
+       "rssMB": 71.6,
+       "cpuPct": 0
+      },
+      {
+       "pid": 46828,
+       "ppid": 46707,
+       "type": "utility:AudioService",
+       "rssMB": 40.3,
+       "cpuPct": 0
+      },
+      {
+       "pid": 47133,
+       "ppid": 46707,
+       "type": "browser",
+       "rssMB": 10,
+       "cpuPct": 0
+      },
+      {
+       "pid": 47136,
+       "ppid": 47133,
+       "type": "browser",
+       "rssMB": 10.2,
+       "cpuPct": 0
+      }
+     ]
+    },
+    "cdp": {
+     "heapUsage": {
+      "usedMB": 33.43,
+      "totalMB": 33.89,
+      "embedderUsedMB": 2.21,
+      "backingStorageMB": 99.63
+     },
+     "dom": {
+      "documents": 1,
+      "nodes": 823,
+      "jsEventListeners": 263
+     },
+     "perf": {
+      "Timestamp": 222549.333753,
+      "Documents": 1,
+      "Frames": 1,
+      "JSEventListeners": 263,
+      "Nodes": 823,
+      "LayoutCount": 21,
+      "RecalcStyleCount": 36,
+      "ScriptDuration": 0.928173,
+      "TaskDuration": 18.650681,
+      "ThreadTime": 18.139592,
+      "ProcessTime": 23.835218,
+      "JSHeapUsedSize": 35056124,
+      "JSHeapTotalSize": 35536896,
+      "JSHeapUsedMB": 33.43,
+      "JSHeapTotalMB": 33.89
+     },
+     "objects": {
+      "Node": 374,
+      "Element": 368,
+      "HTMLCanvasElement": 212,
+      "HTMLImageElement": 92,
+      "Path2D": 0,
+      "Float32Array": 0,
+      "Float64Array": 0,
+      "ArrayBuffer": 0,
+      "Map": 58,
+      "Set": 46,
+      "WeakMap": 0
+     }
+    },
+    "app": {
+     "ready": true,
+     "frame": 1204,
+     "playing": false,
+     "rows": 2354,
+     "renders": 19,
+     "heap": {
+      "usedJSHeapSize": 139861250,
+      "totalJSHeapSize": 140794318
+     },
+     "ap": {
+      "loadedImgs": 66,
+      "loadedCount": 37,
+      "failedImgs": 0,
+      "failedMeta": 0,
+      "pixelsMB": 46.3,
+      "peakPixelsMB": 46.5,
+      "evicted": 0,
+      "inflight": 0,
+      "queued": 0,
+      "peakLiveCount": 37,
+      "mainPixelsMB": 46.3,
+      "auxPixelsMB": 0,
+      "scratchMB": 0,
+      "scratchPeakMB": 0,
+      "baseUsable": 368,
+      "liteUsable": 297,
+      "litePixelsMB": 24.7,
+      "liteLoaded": 17,
+      "liteLoading": 0,
+      "liteLayers": {
+       "enabled": false,
+       "query": null,
+       "error": null,
+       "playerDraws": 0,
+       "shadowDraws": 0,
+       "tintCalls": 0,
+       "tintPixels": 0,
+       "tintMs": 0,
+       "tintScratchPeakMB": 0,
+       "manifestLoaded": false,
+       "masksLoaded": false
+      }
+     },
+     "chat": 115,
+     "logEntries": 3968
+    },
+    "host": {
+     "loadavg": [
+      7.685546875,
+      8.619140625,
+      8.04736328125
+     ],
+     "swap": "total = 1024.00M  used = 0.25M  free = 1023.75M  (encrypted)"
+    },
+    "note": "after HeapProfiler.collectGarbage + 600ms",
+    "audio": {
+     "music": {
+      "version": "r33-audio/1",
+      "engine": "audio-game-music.js (Web Audio AudioBufferSourceNode loop)",
+      "enabled": true,
+      "state": "map",
+      "stateVerified": true,
+      "playing": false,
+      "phase": "ready-waiting-gesture",
+      "unlocked": false,
+      "gesture": null,
+      "gestureRequired": true,
+      "ctxState": "running",
+      "loop": true,
+      "loopStartS": 0,
+      "loopEndS": 117.251916666667,
+      "bufferDurationS": 118.15385416666666,
+      "sampleRate": 48000,
+      "channels": 2,
+      "elapsedS": null,
+      "loops": 0,
+      "startedAtCtxTime": null,
+      "starts": 0,
+      "rtpc": {
+       "music": 100,
+       "global": 100
+      },
+      "mix": {
+       "totalDb": -2,
+       "amp": 0.794328235,
+       "stateDb": -2,
+       "musicDb": 0,
+       "masterDb": 0,
+       "buses": [
+        {
+         "id": "1053990387",
+         "name": "music-switch",
+         "staticDb": 0,
+         "curveDb": 0,
+         "db": 0
+        },
+        {
+         "id": "2222654536",
+         "name": "music-parent",
+         "staticDb": 0,
+         "curveDb": 0,
+         "db": 0
+        },
+        {
+         "id": "3991942870",
+         "name": "music",
+         "staticDb": 0,
+         "curveDb": 0,
+         "db": 0
+        },
+        {
+         "id": "3803692087",
+         "name": "master",
+         "staticDb": 0,
+         "curveDb": 0,
+         "db": 0
+        }
+       ]
+      },
+      "media": "audio/music/0x31d0f452.flac",
+      "mediaUrl": "http://127.0.0.1:54383/audio/music/0x31d0f452.flac",
+      "mediaStatus": 200,
+      "mediaFetches": 1,
+      "mediaBytes": 8980733,
+      "segment": {
+       "state": "map",
+       "stateKey": 1048449605,
+       "ranseqId": 440528055,
+       "segmentId": 312391628,
+       "trackId": 54760090,
+       "sourceId": 835777618,
+       "media": "audio/music/0x31d0f452.flac",
+       "mediaDurationS": 118.15385416666666,
+       "trimEndS": 0.9019375,
+       "segmentDurationS": 117.251916666667,
+       "playAtS": 0,
+       "trimStartS": 0,
+       "loopStartS": 0,
+       "rootLoop": 0,
+       "childLoop": 1,
+       "continuous": true,
+       "staticVolumeDb": -2
+      },
+      "error": null,
+      "log": [
+       {
+        "at": 1798328992099,
+        "ev": "fetch-start",
+        "url": "http://127.0.0.1:54383/audio/music/0x31d0f452.flac"
+       },
+       {
+        "at": 1798328992110,
+        "ev": "ctx-state",
+        "state": "running"
+       },
+       {
+        "at": 1798328992129,
+        "ev": "fetch-done",
+        "bytes": 8980733
+       },
+       {
+        "at": 1798328992285,
+        "ev": "decoded",
+        "durationS": 118.15385416666666,
+        "sampleRate": 48000,
+        "channels": 2,
+        "diffS": 0
+       }
+      ],
+      "disableReason": null
+     },
+     "sfx": true,
+     "musicApi": true,
+     "voice": true,
+     "voiceLog": []
+    },
+    "page": {
+     "canvases": 8,
+     "canvasesWithCtx2d": 8,
+     "imgs": 82,
+     "scripts": 10,
+     "heap": {
+      "used": 139540266,
+      "total": 140106190,
+      "limit": 4395630592
+     }
+    },
+    "footprint": {
+     "pid": 46749,
+     "ms": 105,
+     "text": "Google Chrome Helper (Aperitif Renderer) [46749]: 64-bit    Footprint: 353 MB (16384 bytes per page)\n======================================================================\n\n  Dirty      Clean  Reclaimable    Regions    Category\n    ---        ---          ---        ---    ---\n 162 MB        0 B      3936 KB      11564    App-Specific Tag 16\n 120 MB        0 B       134 MB       3772    App-Specific Tag 14\n  65 MB        0 B          0 B         62    Untagged\n1687 KB     400 KB          0 B       1021    __DATA\n1602 KB        0 B          0 B          1    page table\n 768 KB        0 B          0 B         48    Stack\n 704 KB        0 B          0 B         11    Malloc Metadata\n 662 KB        0 B          0 B        999    __DATA_DIRTY\n 384 KB        0 B          0 B          3    Malloc Small\n 256 KB        0 B          0 B          9    Mach Message\n 224 KB        0 B          0 B          1    Dispatch Continuations\n 132 KB        0 B          0 B       2724    unused dyld shared cache area\n 105 KB        0 B          0 B        541    __AUTH\n  96 KB        0 B          0 B          1    Malloc Tiny\n  80 KB        0 B          0 B          3    App-Specific Tag 2\n  80 KB        0 B          0 B          4    __TPRO_CONST\n  37 KB        0 B          0 B          1    __OBJC_RW\n  16 KB        0 B          0 B          1    Activity Tracing\n  16 KB        0 B          0 B          1    Deferred Reclaim\n  16 KB        0 B          0 B          1    PROTECTED_MEMORY\n  16 KB        0 B          0 B          1    OS Alloc Once\n  16 KB        0 B          0 B          1    Foundation\n  16 KB        0 B          0 B          1    ColorSync\n  16 KB        0 B          0 B          6    IOKit"
+    }
+   }
+  ],
+  "snap": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r35/color-merge/snap"
+ },
+ "loadavgAtEnd": [
+  7.5732421875,
+  8.56494140625,
+  8.03466796875
+ ],
+ "finishedAt": "2026-12-26T23:50:40.412Z",
+ "hostCpuAtEnd": 36.9
+}

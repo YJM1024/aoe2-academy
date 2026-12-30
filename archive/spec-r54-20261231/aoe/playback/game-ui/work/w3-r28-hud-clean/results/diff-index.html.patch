@@ -1,0 +1,85 @@
+--- snapshot-prod/index.html	2026-12-25 16:09:28
++++ candidate/index.html	2026-12-25 18:35:41
+@@ -27,13 +27,11 @@
+   <div class="hud-num res-val" id="res-gold" style="left:254px">—</div>
+   <div class="hud-num res-val" id="res-stone" style="left:355px">—</div>
+   <div class="hud-num res-val" id="res-pop" style="left:455px">—</div>
+-  <!-- W3 AgeBar: red fill clipped from the left, drawn from the real AgeBar material only while a fitted age-up window is active -->
+-  <div id="age-bar" class="age-bar" hidden aria-hidden="true"><i id="age-bar-fill"></i></div>
++  <!-- R28-C6: AgeBar widget slot only (625,15.5,189x26). The fitted red progress fill (ageUps window) is REMOVED: no engine data. -->
+   <div class="hud-age" id="hud-age">—</div>
+-  <img class="ui idle-ico" src="/ui/IdleVillagerNormal.png" alt="" title="闲置村民（未绑定；占位）">
+-  <div class="hud-idle" title="闲置村民（本原型未从玩家状态绑定；占位）"><b>—</b></div>
+-  <!-- t80: CivAfri age shield (asset name CivAfriShield<Age>AgeNormal from widgetui/materials.json); shown for P1's current age -->
+-  <img class="ui age-shield" id="age-shield" src="/ui-afri/CivAfriShieldDarkAgeNormal.png" alt="" title="时代" draggable="false">
++  <!-- resourcepanel.json Idle Button (1080,57) 70x70 -> (522.5,11,35x35), Normal state; no forced Disabled face, no placeholder count. -->
++  <img class="ui idle-ico" src="/ui/IdleVillagerNormal.png" alt="" title="闲置村民（未绑定；Normal 态原素材）">
++  <!-- R28-C6: CivAfri age shield REMOVED (no widgetui widget references a Shield material; Ageup* material is not extracted). -->
+ 
+   <!-- ============ top clock / replay clock ============ -->
+   <div id="clock">
+@@ -52,34 +50,42 @@
+   <img class="ui menu-ico" id="menu-open" src="/ui/MenuMenuNormal.png" style="left:1862.5px;top:12px;width:32px;height:32px" alt="菜单" title="菜单（装饰）">
+ 
+   <!-- ============ left: event log + chat ============ -->
+-  <div class="side-panel" id="event-panel" style="left:20px;top:152.5px;width:300px;height:125px">
++  <div class="side-panel bp9-host" id="event-panel" data-bp9 style="left:20px;top:152.5px;width:300px;height:125px">
+     <div class="side-title"><span class="st">事件日志</span><span class="side-note" id="event-note">载入中…</span></div>
+     <div class="side-body" id="event-log"><div class="ph">正在读取 scene 事件与中文模板…</div></div>
+   </div>
+-  <div class="side-panel chat-panel" id="chat-panel" style="left:20px;top:302.5px;width:300px;height:250px">
++  <div class="side-panel chat-panel bp9-host" id="chat-panel" data-bp9 style="left:20px;top:302.5px;width:300px;height:250px">
+     <div class="side-title"><span class="st">聊天</span><span class="side-note" id="chat-note">scene playerchat</span></div>
+     <div class="side-body" id="chat-log"><div class="ph">本帧之前暂无玩家聊天。</div></div>
+   </div>
+ 
+-  <!-- ============ score panel (right, above minimap) ============ -->
+-  <div id="score-panel">
++  <!-- R28-C6: right-side score list is not backed by widgetui (scorepanel.json only has a 400x400 BlackPanel and Font3/48, no rows).
++       Removed from default; the old fitted visual stays comparable only with ?oldsb=1 (html.oldsb). -->
++  <div id="score-panel" hidden>
+     <div id="score-rows"></div>
+   </div>
+ 
+   <!-- ============ minimap (real CivAfriMapPanel 430x206.5) ============ -->
+   <img class="ui map-bg" data-afri="/ui-afri/CivAfriMapPanel.png" data-asia="/ui/CivAsiaMapPanel.png" src="/ui-afri/CivAfriMapPanel.png" alt="" draggable="false">
+   <canvas id="minimap" width="348" height="188"></canvas>
+-  <img class="ui mini-btn" src="/ui/MinimapFilterAllNormal.png" style="left:1555.5px;top:891px;width:22px;height:22px" alt="" title="小地图过滤（装饰）">
+-  <img class="ui mini-btn" src="/ui/MinimapPlayerStatsNormal.png" style="left:1882px;top:1036px;width:22px;height:22px" alt="" title="玩家统计（装饰）">
++  <!-- mappanel.json minimap buttons: CentreCentre (185,129)/(776,129)/(776,318)/(185,318) 69x69 -> 34.5x34.5 at 1080p.
++       ButtonFilter and ButtonColor BOTH use MinimapFilterEconomy* in mappanel.json. Decorative (no handler in this prototype). -->
++  <img class="ui mini-btn" id="mm-btn-flare" src="/ui/MinimapFlareNormal.png" style="left:1564.75px;top:920.25px;width:34.5px;height:34.5px" alt="" title="小地图信号（Mappanel ButtonFlare / MinimapFlareNormal）">
++  <img class="ui mini-btn" id="mm-btn-player" src="/ui/MinimapPlayerStatsNormal.png" style="left:1860.25px;top:920.25px;width:34.5px;height:34.5px" alt="" title="玩家统计（Mappanel ButtonPlayer / MinimapPlayerStatsNormal）">
++  <img class="ui mini-btn" id="mm-btn-filter" src="/ui/MinimapFilterEconomyNormal.png" style="left:1860.25px;top:1014.75px;width:34.5px;height:34.5px" alt="" title="小地图过滤（Mappanel ButtonFilter / MinimapFilterEconomyNormal）">
++  <img class="ui mini-btn" id="mm-btn-color" src="/ui/MinimapFilterEconomyNormal.png" style="left:1564.75px;top:1014.75px;width:34.5px;height:34.5px" alt="" title="小地图颜色（Mappanel ButtonColor / MinimapFilterEconomyNormal）">
+ 
+   <!-- ============ bottom-left: REAL replay chrome at [7..250]×[889..1072], controls per final layout ============ -->
+   <div id="replay-chrome">
+     <div id="rg-art"><img id="rg-art-img" data-afri="/ui-afri/CivAfriCommandPanelCollapsed.png" data-asia="/ui/CivAsiaCommandPanelCollapsed.png" src="/ui-afri/CivAfriCommandPanelCollapsed.png" alt=""></div>
+-    <div id="watch-player"><span>观看：<b id="watch-name">P1</b></span><img src="/ui/DropDownButtonClosedNormal.png" alt=""></div>
+-    <div class="rg-check" style="left:22.5px;top:942px"><img src="/ui/RecordedGameCheckboxUncheckedNormal.png" alt="">查看锁定</div>
+-    <div class="rg-check" style="left:22.5px;top:959.5px"><img src="/ui/RecordedGameCheckboxUncheckedNormal.png" alt="">战雾</div>
+-    <div class="rg-check" style="left:22.5px;top:977px"><img src="/ui/RecordedGameCheckboxUncheckedNormal.png" alt="">全部可见</div>
+-    <div class="rg-check" style="left:22.5px;top:994.5px"><img src="/ui/RecordedGameCheckboxUncheckedNormal.png" alt="">演示循环</div>
++    <!-- commandpanel.json WatchPlayer: DropDown TopLeft(0,6) 343x41, ValueBox DropDownLeft/Mid/RightValueNormal (22x45 atlas, at 1080p x0.5),
++         Button (298,12,31x23) DropDownButtonClosedNormal. Text is our own label (watch target), not a JSON string. -->
++    <div id="watch-player"><img class="wp-s wp-l" src="/ui/DropDownLeftValueNormal.png" alt=""><img class="wp-s wp-m" src="/ui/DropDownMidValueNormal.png" alt=""><img class="wp-s wp-r" src="/ui/DropDownRightValueNormal.png" alt=""><span class="wp-t">观看：<b id="watch-name">P1</b></span><img class="wp-b" src="/ui/DropDownButtonClosedNormal.png" alt=""></div>
++    <!-- commandpanel.json ReplayButtons Anchor(45,92) -> abs(22.5,919); checkboxes TopLeft(0, 50/85/120/155) 35x35 design -> y 944/961.5/979/996.5, 17.5x17.5 -->
++    <div class="rg-check" style="left:22.5px;top:944px"><img src="/ui/RecordedGameCheckboxUncheckedNormal.png" alt="">查看锁定</div>
++    <div class="rg-check" style="left:22.5px;top:961.5px"><img src="/ui/RecordedGameCheckboxUncheckedNormal.png" alt="">战雾</div>
++    <div class="rg-check" style="left:22.5px;top:979px"><img src="/ui/RecordedGameCheckboxUncheckedNormal.png" alt="">全部可见</div>
++    <div class="rg-check" style="left:22.5px;top:996.5px"><img src="/ui/RecordedGameCheckboxUncheckedNormal.png" alt="">演示循环</div>
+     <button class="rg-btn" id="btn-prev" type="button" style="left:174.5px;top:981px" title="上一帧（←）" aria-label="上一帧"><img src="/ui/RecordedGamePreviousChapterNormal.png" alt=""></button>
+     <button class="rg-btn" id="btn-next" type="button" style="left:212.5px;top:981px" title="下一帧（→）" aria-label="下一帧"><img src="/ui/RecordedGameNextChapterNormal.png" alt=""></button>
+     <button class="rg-btn" id="btn-restart" type="button" style="left:22.5px;top:1019px" title="重播：回到首帧（Home）" aria-label="重播"><img src="/ui/RecordedGamePlayChapterNormal.png" alt=""></button>
+@@ -114,8 +120,8 @@
+   <canvas id="hudtext" width="1920" height="1080" aria-hidden="true"></canvas>
+ 
+   <!-- ============ notification banner (real BlackPanel 9-slice pieces) ============ -->
+-  <div id="banner" hidden>
+-    <img src="/ui/BlackPanel_TL.png" class="bp tl" alt=""><img src="/ui/BlackPanel_TL.png" class="bp tr" alt=""><img src="/ui/BlackPanel_BL.png" class="bp bl" alt=""><img src="/ui/BlackPanel_BR.png" class="bp br" alt="">
++  <!-- GameNotificationPanel.json Collection TopLeft(1140,110) 520x100 -> (570,55,260x50); Background Surround 520x100 BlackPanel_* nine-slice; Font0/40 -> 20px -->
++  <div id="banner" class="bp9-host" data-bp9 hidden>
+     <div class="banner-text" id="banner-text"></div>
+   </div>
+ 

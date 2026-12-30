@@ -1,0 +1,615 @@
+{
+  "schema": "aoe-pixel-baseline-ssim/1",
+  "generated_at_utc": "2026-12-26T19:39:12.673872+00:00",
+  "method": {
+    "input": "两张必须是 1920x1080；读入时转 RGB 8-bit；不做缩放、裁剪对齐、颜色校正或锐化。",
+    "luminance": "Y = 0.2126*R + 0.7152*G + 0.0722*B，在 gamma-encoded 8-bit RGB 上计算，float64。",
+    "ssim_formula": "SSIM(x,y) = ((2*mu_x*mu_y + C1) * (2*sigma_xy + C2)) / ((mu_x^2 + mu_y^2 + C1) * (sigma_x^2 + sigma_y^2 + C2))",
+    "ssim_window": "逐像素 SSIM map：局部均值/方差/协方差由可分离 11x11 高斯窗加权（sigma=1.5，truncate=3.5，半径 5），边界 reflect padding；区域内对全部像素的 SSIM map 取算术平均。",
+    "ssim_constants": {
+      "data_range": 255.0,
+      "C1": 6.502500000000001,
+      "C2": 58.522499999999994,
+      "variance_normalization": "biased (normalized Gaussian weights)"
+    },
+    "region_score": "关键 HUD 区域各自裁出同尺寸矩形后单独算 SSIM map 并取均值；区域边界按 regions.json 的整数像素矩形。",
+    "mae_rgb": "mean(|R_ref-R_cand|, |G_ref-G_cand|, |B_ref-B_cand|) 全部像素与 3 通道平均，单位 0..255。",
+    "mae_luma": "mean(|Y_ref-Y_cand|)，单位 0..255。",
+    "heatmap": "逐像素 |Y_ref-Y_cand|；颜色缩放 0..128，超出按上限（白色）；0 为深蓝。*.sheet.png 为参考/候选/热图三联缩略图。",
+    "thresholds": "用户固定标准：整屏 SSIM >= 0.98；关键 HUD 每个区域 SSIM >= 0.95。仅度量，不签收。",
+    "anchor_rule": "只有 anchor.eligible=true 且状态检查成立的对拍才可作为验收锚点；本基线的两对都标为非有效验收锚点。",
+    "tool": {
+      "script": "measure_ssim.py",
+      "script_sha256": "653d2e1fd1f4f3fc8d68ca260232498fb8bef8b6c2e8ef463ca8d17e3a33d2ae",
+      "python": "3.12.16",
+      "numpy": "2.5.5",
+      "pillow": "13.0.0"
+    }
+  },
+  "thresholds": {
+    "full_screen_ssim": 0.98,
+    "key_hud_ssim": 0.95,
+    "rule": "整屏 SSIM>=0.98，且下列每个 key_hud_regions 的 SSIM>=0.95；只作数值门槛，是否有效锚点另判。"
+  },
+  "region_definition": {
+    "path": "/Users/yangjunmin/dsh-workspaces/aoe/verification/pixel-baseline/regions.json",
+    "sha256": "57d2991cf7bc27deb937bf16a59d39667fde69c682e6d94efe056adb432995cb"
+  },
+  "pairs": [
+    {
+      "id": "r33-titleon-tab5",
+      "label": "r33-titleon-tab5",
+      "references": [
+        {
+          "role": "reference",
+          "path": "playback/reference/supplement/game/09-final-stats-timeline.png",
+          "path_resolved": "/Users/yangjunmin/dsh-workspaces/aoe/playback/reference/supplement/game/09-final-stats-timeline.png",
+          "sha256": "3cbdbffa63451dd85f7592946cf6156f6af2448f0cd235fe92d7c49b4009d753",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "role": "candidate",
+          "path": "playback/game-ui/work/r33/stats/shots/r33-stats-stats1-tab5.png",
+          "path_resolved": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r33/stats/shots/r33-stats-stats1-tab5.png",
+          "sha256": "4adfeaa7dcdc84266d4a1ec1f4dbf2160aed6cdcaea267ce4bd3f5f62c1a41d4",
+          "width": 1920,
+          "height": 1080
+        }
+      ],
+      "anchor": {
+        "eligible": false,
+        "status": "unassessed_metric_only",
+        "label_zh": "未签收；锚点资格须另判",
+        "reason": "仅度量；调用方未提供锚点资格。"
+      },
+      "full": {
+        "ssim": 0.982554,
+        "mae_rgb": 1.548497,
+        "mae_luma": 1.576939,
+        "pixels": 2073600,
+        "fraction_abs_luma_gt_10": 0.023466,
+        "fraction_abs_luma_gt_25": 0.011041,
+        "fraction_abs_luma_gt_50": 0.004639,
+        "fraction_ssim_lt_0_90": 0.031803,
+        "fraction_ssim_lt_0_50": 0.005566
+      },
+      "key_hud": [
+        {
+          "rect": [
+            0,
+            0,
+            875,
+            138
+          ],
+          "pixels": 120750,
+          "ssim": 0.9792323397329107,
+          "mae_rgb": 1.7444941338854383,
+          "mae_luma": 1.7381262376811588,
+          "id": "resource_bar",
+          "source": "layout-1920x1080.json regions_1920.resource_bar.background_1920",
+          "note": "布局声明的背景含透明装饰下沿与右缘；reference-alignment 实拍只见深色条带到 y≈56、右端约 820–830（目测 ±10）。因此本矩形较可见条带宽，包含下方游戏画面。",
+          "threshold_ssim": 0.95,
+          "metric_pass": true
+        },
+        {
+          "rect": [
+            850,
+            0,
+            500,
+            56
+          ],
+          "pixels": 28000,
+          "ssim": 0.973272915204536,
+          "mae_rgb": 2.503595238095238,
+          "mae_luma": 2.536234564285714,
+          "id": "world_timer",
+          "source": "layout-1920x1080.json regions_1920.world_timer.widgets_1920（WorldTimerLabel/GameIDLabel 范围）",
+          "note": "从 (850,0) 到 y=56.5 取整。参考图只验证时钟文本起点 x≈850；下方是原型自加的帧/倍速副行，不属于参考 UI。",
+          "threshold_ssim": 0.95,
+          "metric_pass": true
+        },
+        {
+          "rect": [
+            1542,
+            0,
+            378,
+            138
+          ],
+          "pixels": 52164,
+          "ssim": 0.9872831001018502,
+          "mae_rgb": 1.2618472509776857,
+          "mae_luma": 1.2464556667433475,
+          "id": "menu_buttons",
+          "source": "layout-1920x1080.json regions_1920.menu_buttons.background_1920",
+          "note": "layout 声明范围；实拍按钮中心与 JSON 大致吻合，右缘/透明下沿未逐像素对齐（reference-alignment §4）。",
+          "threshold_ssim": 0.95,
+          "metric_pass": true
+        },
+        {
+          "rect": [
+            20,
+            152,
+            300,
+            126
+          ],
+          "pixels": 37800,
+          "ssim": 0.9914586094194529,
+          "mae_rgb": 0.9732716049382716,
+          "mae_luma": 0.9240763439153438,
+          "id": "event_log",
+          "source": "layout-1920x1080.json regions_1920.event_log.background_1920（20,152.5,300,125）取整",
+          "note": "实拍框高随内容伸缩：[20..318]×[152..267]（高 115）；layout 默认高 125，本矩形取 126 覆盖默认框。",
+          "threshold_ssim": 0.95,
+          "metric_pass": true
+        },
+        {
+          "rect": [
+            20,
+            303,
+            300,
+            250
+          ],
+          "pixels": 75000,
+          "ssim": 0.987408493611941,
+          "mae_rgb": 1.7293777777777777,
+          "mae_luma": 1.7334246346666664,
+          "id": "chat",
+          "source": "layout-1920x1080.json regions_1920.chat.background_1920（20,302.5,300,250）取整",
+          "note": "实拍框高随消息伸缩：[20..318]×[303..543]（高 240）；参考高度不是常量。",
+          "threshold_ssim": 0.95,
+          "metric_pass": true
+        },
+        {
+          "rect": [
+            1564,
+            685,
+            354,
+            188
+          ],
+          "pixels": 66552,
+          "ssim": 0.9940199324850877,
+          "mae_rgb": 0.7541821933726008,
+          "mae_luma": 0.749599441038586,
+          "id": "score_panel",
+          "source": "layout-1920x1080.json referenceObserved.corrected_from_json.score_list_box（game/17 实测）",
+          "note": "实拍框覆盖了 JSON 的 400×400 容器（[1720..1920]×[700..900] 不是实拍榜单外框）；框内行数与内容动态。",
+          "threshold_ssim": 0.95,
+          "metric_pass": true
+        },
+        {
+          "rect": [
+            1490,
+            873,
+            430,
+            207
+          ],
+          "pixels": 89010,
+          "ssim": 0.9759640179315348,
+          "mae_rgb": 1.9260757218290079,
+          "mae_luma": 1.9950695270194354,
+          "id": "minimap",
+          "source": "layout-1920x1080.json referenceObserved.confirmed.minimap_frame（[1490,872,430,207]）",
+          "note": "与 layout 推导 [1489.5..1919.5]×[873..1079.5] 差 1 px，按实拍观测取整。",
+          "threshold_ssim": 0.95,
+          "metric_pass": true
+        },
+        {
+          "rect": [
+            7,
+            889,
+            243,
+            183
+          ],
+          "pixels": 44469,
+          "ssim": 0.991542573474874,
+          "mae_rgb": 0.8753288807933617,
+          "mae_luma": 0.8531533922507815,
+          "id": "replay_controls",
+          "source": "layout-1920x1080.json referenceObserved.corrected_from_json.replay_controls_visible_art（game/17/game/18 实测）",
+          "note": "实拍可见回放控制底板约 [7..250]×[889..1072]；源图底板被裁切、无屋檐，裁切规则未获独立证实。控件实际排布仍以 (0,873) 为原点，部分控件在可见底板之外。",
+          "threshold_ssim": 0.95,
+          "metric_pass": true
+        },
+        {
+          "rect": [
+            258,
+            873,
+            684,
+            207
+          ],
+          "pixels": 141588,
+          "ssim": 0.9788377627253975,
+          "mae_rgb": 2.0221935003908054,
+          "mae_luma": 2.112860828601293,
+          "id": "selection_panel",
+          "source": "layout-1920x1080.json referenceObserved.confirmed.record_or_single_image + regions_1920.selection_panel.image_1920",
+          "note": "用 684 px 的图像区域，不是宽 944 的 BackgroundRight 容器。game/17 该处为统计/记录表，game/18 为选中兵营面板；当前候选两张参考对齐截图均为空选中占位。",
+          "threshold_ssim": 0.95,
+          "metric_pass": true
+        }
+      ],
+      "key_hud_summary": {
+        "threshold_ssim": 0.95,
+        "regions_total": 9,
+        "regions_meeting_threshold": 9,
+        "all_regions_meet_threshold": true,
+        "min_region": "world_timer",
+        "min_ssim": 0.973273,
+        "area_weighted_mean_ssim_diagnostic_only": 0.983067,
+        "note": "门槛按每个关键 HUD 区域分别判定；面积加权均值仅为概览，不能替代逐区门槛。"
+      },
+      "thresholds": {
+        "full_screen_ssim": 0.98,
+        "key_hud_ssim": 0.95
+      },
+      "metric_pass": {
+        "full_ssim_ge_threshold": true,
+        "all_key_hud_ssim_ge_threshold": true,
+        "both_thresholds_met": true,
+        "note": "仅数值门槛结果，不等于签收；anchor.eligible=false 时不得作为验收结论。"
+      },
+      "diagnostics": {
+        "world_center_and_bottom_gap_not_thresholds": [
+          {
+            "rect": [
+              320,
+              138,
+              1244,
+              547
+            ],
+            "pixels": 680468,
+            "ssim": 0.9777480500569249,
+            "mae_rgb": 1.7397163912679705,
+            "mae_luma": 1.7815983455504145,
+            "id": "world_center",
+            "note": "仅作差异归因：避开顶栏、日志/聊天、比分榜、小地图和底部面板的中央游戏画面矩形；不是签收门槛。"
+          },
+          {
+            "rect": [
+              942,
+              873,
+              547,
+              207
+            ],
+            "pixels": 113229,
+            "ssim": 0.9774494649230743,
+            "mae_rgb": 2.3495541483777713,
+            "mae_luma": 2.4473232299145975,
+            "id": "bottom_gap",
+            "note": "仅作差异归因：选中/统计表图像 [258..942] 与小地图 [1490..1920] 之间的空档；参考在该处显示世界画面，当前候选放了原型定位器。"
+          },
+          {
+            "rect": [
+              0,
+              0,
+              875,
+              56
+            ],
+            "pixels": 49000,
+            "ssim": 0.9645758746170462,
+            "mae_rgb": 2.4600476190476193,
+            "mae_luma": 2.491616130612245,
+            "id": "resource_bar_visible56",
+            "note": "仅作差异归因：按 reference-alignment 实拍深色条带底边 y≈56 截取可见 HUD 高度，避免把 resource_bar 下方的世界画面算进 HUD；右端仍沿用 layout 的 875（实拍右端约 820–830 为低置信目测）。"
+          },
+          {
+            "rect": [
+              0,
+              0,
+              540,
+              56
+            ],
+            "pixels": 30240,
+            "ssim": 0.9596477920955987,
+            "mae_rgb": 2.207286155202822,
+            "mae_luma": 2.233307288359788,
+            "id": "resource_icons_values_only",
+            "note": "仅作差异归因：四个资源+人口的图标与数值区域（不含人口右侧的闲置/时代/进度）。"
+          },
+          {
+            "rect": [
+              560,
+              0,
+              315,
+              56
+            ],
+            "pixels": 17640,
+            "ssim": 0.9716005747509638,
+            "mae_rgb": 2.9532690854119426,
+            "mae_luma": 2.997602482993197,
+            "id": "age_area_only",
+            "note": "仅作差异归因：时代盾/进度条/时代文字区域；参考 01 与候选的可见标签与进度条形式明显不同。"
+          },
+          {
+            "rect": [
+              20,
+              152,
+              300,
+              115
+            ],
+            "pixels": 34500,
+            "ssim": 0.9913436519599073,
+            "mae_rgb": 0.9876521739130435,
+            "mae_luma": 0.9385687188405795,
+            "id": "event_log_observed_height",
+            "note": "仅作差异归因：按 game/17 实拍事件日志框高 115 截取；主 key region 用 layout 默认 125/126。"
+          },
+          {
+            "rect": [
+              20,
+              303,
+              300,
+              240
+            ],
+            "pixels": 72000,
+            "ssim": 0.9874177034363395,
+            "mae_rgb": 1.7180787037037037,
+            "mae_luma": 1.7230711249999997,
+            "id": "chat_observed_height",
+            "note": "仅作差异归因：按 game/17/game/18 实拍聊天框高约 240 截取；主 key region 用 layout 默认 250。"
+          }
+        ],
+        "grid_4x4": [
+          {
+            "row": 0,
+            "col": 0,
+            "rect": [
+              0,
+              0,
+              480,
+              270
+            ],
+            "ssim": 0.982283,
+            "mae_rgb": 1.40196
+          },
+          {
+            "row": 0,
+            "col": 1,
+            "rect": [
+              480,
+              0,
+              480,
+              270
+            ],
+            "ssim": 0.984305,
+            "mae_rgb": 1.768056
+          },
+          {
+            "row": 0,
+            "col": 2,
+            "rect": [
+              960,
+              0,
+              480,
+              270
+            ],
+            "ssim": 0.982504,
+            "mae_rgb": 1.952274
+          },
+          {
+            "row": 0,
+            "col": 3,
+            "rect": [
+              1440,
+              0,
+              480,
+              270
+            ],
+            "ssim": 0.979315,
+            "mae_rgb": 1.612402
+          },
+          {
+            "row": 1,
+            "col": 0,
+            "rect": [
+              0,
+              270,
+              480,
+              270
+            ],
+            "ssim": 0.963937,
+            "mae_rgb": 3.114354
+          },
+          {
+            "row": 1,
+            "col": 1,
+            "rect": [
+              480,
+              270,
+              480,
+              270
+            ],
+            "ssim": 0.985411,
+            "mae_rgb": 0.889439
+          },
+          {
+            "row": 1,
+            "col": 2,
+            "rect": [
+              960,
+              270,
+              480,
+              270
+            ],
+            "ssim": 0.98093,
+            "mae_rgb": 1.164465
+          },
+          {
+            "row": 1,
+            "col": 3,
+            "rect": [
+              1440,
+              270,
+              480,
+              270
+            ],
+            "ssim": 0.986621,
+            "mae_rgb": 1.132256
+          },
+          {
+            "row": 2,
+            "col": 0,
+            "rect": [
+              0,
+              540,
+              480,
+              270
+            ],
+            "ssim": 0.971767,
+            "mae_rgb": 2.403544
+          },
+          {
+            "row": 2,
+            "col": 1,
+            "rect": [
+              480,
+              540,
+              480,
+              270
+            ],
+            "ssim": 0.982224,
+            "mae_rgb": 1.112428
+          },
+          {
+            "row": 2,
+            "col": 2,
+            "rect": [
+              960,
+              540,
+              480,
+              270
+            ],
+            "ssim": 0.997841,
+            "mae_rgb": 0.306224
+          },
+          {
+            "row": 2,
+            "col": 3,
+            "rect": [
+              1440,
+              540,
+              480,
+              270
+            ],
+            "ssim": 0.991934,
+            "mae_rgb": 0.931592
+          },
+          {
+            "row": 3,
+            "col": 0,
+            "rect": [
+              0,
+              810,
+              480,
+              270
+            ],
+            "ssim": 0.98459,
+            "mae_rgb": 1.463758
+          },
+          {
+            "row": 3,
+            "col": 1,
+            "rect": [
+              480,
+              810,
+              480,
+              270
+            ],
+            "ssim": 0.985799,
+            "mae_rgb": 1.662927
+          },
+          {
+            "row": 3,
+            "col": 2,
+            "rect": [
+              960,
+              810,
+              480,
+              270
+            ],
+            "ssim": 0.982731,
+            "mae_rgb": 2.014017
+          },
+          {
+            "row": 3,
+            "col": 3,
+            "rect": [
+              1440,
+              810,
+              480,
+              270
+            ],
+            "ssim": 0.978673,
+            "mae_rgb": 1.846253
+          }
+        ],
+        "prototype_addons": {
+          "rects": [
+            {
+              "id": "badge_watermark",
+              "rect": [
+                850,
+                60,
+                500,
+                17
+              ],
+              "pixels": 8500,
+              "source": "playback/game-ui/public/app.css #badge（left:850; top:60; width:500; padding/border 后实测 y≈60..76）；index.html #badge",
+              "note": "静态水印与快捷键提示，参考图无此元素。"
+            },
+            {
+              "id": "clock_subline",
+              "rect": [
+                850,
+                44,
+                500,
+                16
+              ],
+              "pixels": 8000,
+              "source": "playback/game-ui/public/app.css #clock/.clock-sub 与 index.html #clock-state；候选截图行剖面 y≈45..59",
+              "note": "原型附加的“已暂停 · 帧 N/9486 · 1×”副行；参考图无此元素。与 key_hud world_timer 的 y 44..55 重叠。"
+            },
+            {
+              "id": "seekbar_locator",
+              "rect": [
+                958,
+                999,
+                512,
+                75
+              ],
+              "pixels": 38400,
+              "source": "playback/game-ui/public/app.css #seekbar（left:958; top:999; width:512; height:75）；index.html #seekbar；README §5 [958..1470]×[999..1074]",
+              "note": "原型附加的回放定位器/真实帧进度条/倍速与帧读数；参考图此处是世界画面。"
+            }
+          ],
+          "overlay_only": {
+            "pixels": 54900,
+            "area_fraction": 0.026476,
+            "ssim_within_overlay_pixels": 0.984516,
+            "mae_rgb_within_overlay_pixels": 1.820334,
+            "mae_luma_within_overlay_pixels": 1.836305
+          },
+          "excluding_overlays": {
+            "pixels_kept": 2018700,
+            "pixels_excluded": 54900,
+            "ssim_excluding_overlay_pixels": 0.982501,
+            "mae_rgb_excluding_overlay_pixels": 1.541104,
+            "mae_luma_excluding_overlay_pixels": 1.569885,
+            "delta_ssim_excluding_minus_full": -5.3e-05
+          },
+          "oracle_upper_bound": {
+            "ssim_if_overlay_rects_replaced_by_ref": 0.98294,
+            "mae_rgb_if_overlay_rects_replaced_by_ref": 1.500302,
+            "delta_ssim_vs_full": 0.000386,
+            "note": "oracle 仅把 prototype_overlay_rects 内的候选像素替换为参考像素；不是可交付截图，是该处若不再有原型附加物时的乐观上界。参考图在该处是游戏画面，候选底层世界仍与参考不同。"
+          },
+          "note": "整体主分数仍是未 mask 的整屏 SSIM/MAE；本段只量化原型附加物（水印、时钟副行、定位器/进度条）对分数的直接影响。selection_panel 内的空选中说明/调试文字属于真实功能差距，未被 mask。"
+        }
+      },
+      "heatmap": "heatmaps/r33-titleon-tab5.heatmap.png",
+      "contact_sheet": "heatmaps/r33-titleon-tab5.sheet.png",
+      "elapsed_seconds": 0.92
+    }
+  ]
+}

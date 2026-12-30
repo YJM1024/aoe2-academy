@@ -1,0 +1,54 @@
+== probe2 start: 2026-12-29T04:19:11.6818130+08:00
+sessionId=1
+user=YJM1024\YJM1024
+isAdminRole=False
+tokenElevationType=None
+integrityLevel=Mandatory Label\Medium Mandatory Level                        Label            S-1-16-8192
+commandLine="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE" -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File E:\dsh_home\workspaces\aoe\.tmp\r52winrt_interactive2.ps1 -OutDir E:\dsh_home\workspaces\aoe\.tmp
+== child process session test
+child pid=19720 sessionId=1 path=C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+== GPU / display / audio
+Name                        : Virtual Desktop Monitor
+DriverVersion               : 15.39.56.845
+VideoProcessor              : 
+CurrentHorizontalResolution : 
+CurrentVerticalResolution   : 
+CurrentRefreshRate          : 
+Status                      : OK
+
+Name                        : Intel(R) UHD Graphics
+DriverVersion               : 32.0.101.7088
+VideoProcessor              : Intel(R) UHD Graphics Family
+CurrentHorizontalResolution : 1920
+CurrentVerticalResolution   : 1080
+CurrentRefreshRate          : 60
+Status                      : OK
+
+Name                        : NVIDIA GeForce RTX 3060 Laptop GPU
+DriverVersion               : 32.0.16.1714
+VideoProcessor              : NVIDIA GeForce RTX 3060 Laptop GPU
+CurrentHorizontalResolution : 1920
+CurrentVerticalResolution   : 1080
+CurrentRefreshRate          : 60
+Status                      : OK
+Name                                                Status
+----                                                ------
+适用于数字麦克风的英特尔® 智音技术                                  OK    
+Realtek Audio                                       OK    
+NVIDIA Virtual Audio Device (Wave Extensible) (WDM) OK    
+NVIDIA High Definition Audio                        OK    
+Virtual Desktop Audio                               OK    
+Oculus Virtual Audio Device                         OK
+screen \\.\DISPLAY1 primary=True bounds=1920x1080
+explorer=ProcessId SessionId
+--------- ---------
+    13512         1
+== GUI window creation test (WinForms, proves WinSta0\Default desktop accepts windows)
+form handle=0x3408C2 visible=True
+form closed by timer OK
+== steam / game file facts (no launch)
+E:\Steam\steam.exe size=5830808 mtime=2026-11-13T10:05:50.0000000+08:00
+E:\Steam\steamapps\common\AoE2DE\AoE2DE_s.exe size=72176952 mtime=2026-12-18T19:12:10.3417786+08:00
+E:\Steam\steamapps\common\AoE2DE\AoE2DE.exe MISSING
+game/steam processes now: none
+== DONE 2026-12-29T04:19:14.7672803+08:00

@@ -1,0 +1,60 @@
+{
+ "schema": "aoe-w1-r8-perf-gate-preregistration-errata/1",
+ "created_at": "2026-12-22T01:59:19.575Z",
+ "affects": "results/perf-gate-preregistration.json (sha256 9c66ef55b6af077d123b333977d3cf74de8803d8c0a3e645eeb8a289c32af401, registered 2026-12-22T01:52:26.609Z) — metadata of candidate.bytes / candidate.sha256 ONLY. File left byte-identical to registration; not rewritten after data.",
+ "finding": "In scripts/make_prereg.mjs the candidate object spread `...stat(CAND)`, then later `...stat(BASE)` and `...stat(diff)` inside the same object literal; the later spreads overwrote bytes/sha256. The registered candidate object therefore shows bytes 2818 and sha256 760c941e… (which are variants/r8-minimal.diff) instead of the candidate JS file.",
+ "corrected_values": {
+  "candidate_js": {
+   "file": "variants/r8-minimal.js",
+   "bytes": 245537,
+   "sha256": "f8918738ed5578273f5dae87ba66dfa69d23be6ccf109594c62f7be587d59618"
+  },
+  "baseline_js": {
+   "file": "snapshot/app.js",
+   "bytes": 244654,
+   "sha256": "419c943ac7c5426df4feb1fac8689144d4cafd46a3e1d3a78eb8e7b88424328f"
+  },
+  "diff_file": {
+   "file": "variants/r8-minimal.diff",
+   "bytes": 2818,
+   "sha256": "760c941ef8434725d2566a2e7849423d0b9ff4f2d8710f2c1a26c8a419fb59e2"
+  }
+ },
+ "evidence": [
+  "sha256sum at 09:52:04 and again now: snapshot/app.js == 419c943ac7c5426df4feb1fac8689144d4cafd46a3e1d3a78eb8e7b88424328f (244654 B), identical to task baseline playback/game-ui/public/app.js; variants/r8-minimal.js == f8918738ed5578273f5dae87ba66dfa69d23be6ccf109594c62f7be587d59618 (245537 B).",
+  "The pre-registration itself contains the correct candidate sha in candidate.patch_reproducibility: \"patch retry of diff onto snapshot/app.js reproduces candidate sha256 f8918738… exactly\".",
+  "All candidate runs report inputs.appSha256 == f8918738… (the candidate bytes actually served); all baseline runs report 419c943a…. See run_inputs below.",
+  "Candidate file bytes/sha did not change during the whole session (re-verified now)."
+ ],
+ "impact_on_gates": "None. G0 in the registered gates says \"baseline==419c943a… or candidate==f8918738… (matching arm)\"; the analyzer uses those two explicit constants plus on-disk assertions. Design, order, N, metrics, thresholds, inclusion rule unchanged. No data-dependent choice was made.",
+ "run_inputs": [
+  {
+   "appSha256": "419c943ac7c5426df4feb1fac8689144d4cafd46a3e1d3a78eb8e7b88424328f",
+   "app": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-r8-perf/snapshot/app.js",
+   "count": 7,
+   "labels": [
+    "r8-base-r1",
+    "r8-base-r2",
+    "r8-base-r3",
+    "r8-base-r4",
+    "r8-base-r5",
+    "r8-base-r6",
+    "r8-base-r7"
+   ]
+  },
+  {
+   "appSha256": "f8918738ed5578273f5dae87ba66dfa69d23be6ccf109594c62f7be587d59618",
+   "app": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w1-r8-perf/variants/r8-minimal.js",
+   "count": 7,
+   "labels": [
+    "r8-cand-r1",
+    "r8-cand-r2",
+    "r8-cand-r3",
+    "r8-cand-r4",
+    "r8-cand-r5",
+    "r8-cand-r6",
+    "r8-cand-r7"
+   ]
+  }
+ ]
+}

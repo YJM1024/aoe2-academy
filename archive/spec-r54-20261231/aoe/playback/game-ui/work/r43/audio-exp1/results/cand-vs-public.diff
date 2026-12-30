@@ -1,0 +1,222 @@
+--- public/audio-music.js	2026-12-26 22:58:12
++++ cand/audio-music.js	2026-12-28 11:12:45
+@@ -14,14 +14,16 @@
+ //   MUS-07/17 bus chain + static BusVolume/RTPC curves of the music path (raw points kept verbatim);
+ //   MUS-08 attenuation table of the one global attenuation object (raw points verbatim);
+ //   MUS-16/18/19/20 volume model: UI integer 0..100 -> internal 0..1 float -> Wwise RTPC 0..100,
+-//          RTPC id table, dB_96_3 scaling (-1 -> -96.3 dB, 0 -> 0 dB, linear in between).
++//          RTPC id table, dB scaling (eScaling=2): curve value v -> dB = 20*log10(1+v) for v<0 and
++//          -20*log10(1-v) for v>0 (0 -> 0 dB). The v=-1 endpoint keeps the existing protected value
++//          -96.3 dB (R30 special case; the r42 disassembly did not locate that guard).
+ //
+ // What this module DOES NOT do (no evidence; do NOT fill in by guesswork):
+ //   - choose WHEN a state switch happens (MUS-U-01) or react to game events by itself;
+ //   - provide audio for the 9 external-source events (MUS-U-03: no media in any bank/pck);
+-//   - evaluate non-Linear Wwise curve shapes (Exp1/Log3/Exp3/Constant formula is not verified
+-//     from the game executable or a first-party page; endpoints are returned, the interior is
+-//     reported as unsupported rather than approximated);
++//   - evaluate Wwise curve shapes other than Linear, Constant and Exp1 (Log1/Log3/Exp3 formula is not
++//     verified from the game executable; endpoints are returned, the interior is reported as
++//     unsupported rather than approximated);
+ //   - decide whether ambience plays alongside music (MUS-U-06), which same-id container loads
+ //     (MUS-U-07), whether 3D positioning applies to the two music sound objects (MUS-09/MUS-U).
+ 
+@@ -114,18 +116,39 @@
+   return SPEC.buses[String(id)] || null;
+ }
+ 
+-/* R30-MUS MUS-17 */
+-/** dB_96_3 scaling: curve output -1 -> -96.3 dB, 0 -> 0 dB, linear in between. */
++/* R42-AUDIO-EVIDENCE MUS-17; name kept for API compatibility */
++/**
++ * Wwise eScaling=2 (dB) conversion, from the original program (0x10112b580-0x10112b608):
++ *   s3 = v < 0 ? +1 : -1;  a = clamp(v,-1,1)*s3 + 1;  dB = s3 * 20 * log10(a)
++ * i.e. dB = 20*log10(1+v) for -1 < v < 0, dB = -20*log10(1-v) for 0 < v < 1, 0 -> 0 dB.
++ * The v == -1 endpoint keeps the existing protected value -96.3 dB (R30 MUS-17; the r42
++ * disassembly did not locate that guard, so the endpoint behaviour is deliberately unchanged).
++ * The original replaces log10 by a fast float32 polynomial (max difference ~0.02 dB from the
++ * exact value); here Math.log10 is used in double precision, a recorded presentation-level
++ * difference. The function name db96_3ToDb is retained so existing callers keep working.
++ */
+ export function db96_3ToDb(v) {
+-  if (v < -1 || v > 0) throw new RangeError('dB_96_3 curve value out of [-1,0]: ' + v);
+-  return v * 96.3;
++  if (typeof v !== 'number' || !Number.isFinite(v)) throw new TypeError('dB curve value must be a finite number: ' + v);
++  if (v < -1 || v > 1) throw new RangeError('dB curve value out of [-1,1]: ' + v);
++  if (v === -1) return -96.3;
++  if (v === 0) return 0;
++  return v < 0 ? 20 * Math.log10(1 + v) : -20 * Math.log10(1 - v);
+ }
+ 
+-/* R30-MUS MUS-17 */
++/** Alias with a descriptive name for the same Wwise eScaling=2 conversion. */
++export const curveValueToDb = db96_3ToDb;
++
++/* R42-AUDIO-EVIDENCE MUS-17 */
+ /**
+- * Evaluate a Wwise RTPC graph at x. Linear segments are evaluated exactly. Non-linear shapes
+- * (Log3/Exp1/Exp3) return null for interior points because the kernel formula is not verified;
+- * their endpoints are exact and returned. Constant returns the left y.
++ * Evaluate a Wwise RTPC graph at x. Linear is evaluated exactly; Constant returns the left y.
++ * Exp1 (Interp=6) is evaluated with the float32 semantics of the original builder/evaluator
++ * (0x101136414-0x101136574, 0x10112b44c-0x10112b7b8):
++ *   k = f32(1/(x1-x0));  t = f32(k*f32(x-x0));  d = f32(0.5*f32(y1-y0));
++ *   y = f32(f32(f32(t*t)+t)*d + y0)     -> y = y0 + 0.5*t*(t+1)*(y1-y0)
++ * (fused multiply-add in the original is reproduced as an unrounded double multiply-add followed
++ * by a single Math.fround; the instruction sequence stores k and d as float32). All other
++ * non-Linear shapes (Log1/Log3/Exp3) return null for interior points because their formula is not
++ * verified; their endpoints are exact and returned.
+  * Result: { value, shape, exact } or null if x is outside the parameter range.
+  */
+ export function evalRtpPoints(points, x) {
+@@ -138,28 +161,41 @@
+     if (x >= xa && x <= xb) {
+       if (x === xa) return { value: ya, shape, exact: true };
+       if (x === xb) return { value: yb, shape, exact: true };
+-      const t = (x - xa) / (xb - xa);
+-      if (shape === 'Linear') return { value: ya + (yb - ya) * t, shape, exact: true };
++      if (shape === 'Linear') {
++        const t = (x - xa) / (xb - xa);
++        return { value: ya + (yb - ya) * t, shape, exact: true };
++      }
+       if (shape === 'Constant') return { value: ya, shape, exact: true };
++      if (shape === 'Exp1') {
++        const f = Math.fround;
++        const k = f(1 / f(xb - xa));
++        const t = f(k * f(x - xa));
++        const d = f(0.5 * f(yb - ya));
++        const s = f(f(t * t) + t);
++        const y = f(f(s * d) + ya);
++        return { value: y, shape, exact: true };
++      }
+       return { value: null, shape, exact: false };
+     }
+   }
+   return null;
+ }
+ 
+-/* R30-MUS MUS-17 */
+-/** RTPC value (0..100) -> bus dB offset from the music_volume curve. Unsupported interior -> null. */
++/* R30-MUS MUS-17; R42-AUDIO-EVIDENCE */
++/** RTPC value (0..100) -> bus dB offset from the music_volume curve (scaling=dB). Unsupported interior -> null. */
+ export function musicVolumeCurveDb(rtpcValue) {
+   const curve = SPEC.buses['3991942870'].curves.find((c) => c.rtpc === 1006694123);
++  if (!curve || curve.scaling !== 'dB') return null;
+   const r = evalRtpPoints(curve.points, rtpcValue);
+   if (!r || r.value === null) return null;
+   return db96_3ToDb(r.value);
+ }
+ 
+-/* R30-MUS MUS-17 */
+-/** global_volume 0..100 -> master bus dB offset (0 -> -1 in curve units, 100 -> 0; Linear). */
++/* R30-MUS MUS-17; R42-AUDIO-EVIDENCE */
++/** global_volume 0..100 -> master bus dB offset (0 -> -1 in curve units, 100 -> 0; Linear, scaling=dB). */
+ export function globalVolumeDb(rtpcValue) {
+   const curve = SPEC.buses['3803692087'].curves.find((c) => c.rtpc === 2115185289);
++  if (!curve || curve.scaling !== 'dB') return null;
+   const r = evalRtpPoints(curve.points, rtpcValue);
+   return r && r.value !== null ? db96_3ToDb(r.value) : null;
+ }
+@@ -305,7 +341,7 @@
+   version: MUSIC_RULES_VERSION, SPEC,
+   fnv1Lower, STATE_NAME_KEYS, UNNAMED_STATE_KEY, stateKeyForName, stateForMusicSwitchKey,
+   stateInfo, switchTree, transitionRule, fadeWindow, busChain, busInfo,
+-  db96_3ToDb, evalRtpPoints, musicVolumeCurveDb, globalVolumeDb,
++  db96_3ToDb, curveValueToDb, evalRtpPoints, musicVolumeCurveDb, globalVolumeDb,
+   OPTION_IDS, SLIDERS, VOLUME_RTPC, readSlider, writeSlider, volumeToRtpc, volumeWrites,
+   attenuationInfo, eventIdOf, trackEventAt, isExternalSourceEvent,
+   playlistPlan, pickPlaylistItems, segmentSources,
+--- public/audio-game-music.js	2026-12-28 05:12:42
++++ cand/audio-game-music.js	2026-12-28 11:12:45
+@@ -15,8 +15,10 @@
+ //   - state container static Volume = -2.0 dB (bank 61a7d0be, object 440528055, NodeBaseParams pID 0 = Volume).
+ //   - bus chain node -> 1053990387 (music-switch) -> 2222654536 (music-parent) -> 3991942870 (music) -> 3803692087
+ //     (master) -> output (MUS-07). Static BusVolume of these four buses is 0 dB (MUS-17).
+-//   - music bus RTPC music_volume (1006694123): 0 -> -1, 100 -> 0 (Exp1 interior unverified in SPEC); dB_96_3 scaling
+-//     -1 -> -96.3 dB, 0 -> 0 dB. master bus RTPC global_volume (2115185289): 0 -> -1, 100 -> 0 Linear. (MUS-17/20)
++//   - music bus RTPC music_volume (1006694123): 0 -> -1, 100 -> 0, Exp1 first segment (R42-AUDIO-EVIDENCE: interior
++//     y = y0 + 0.5*t*(t+1)*(y1-y0) evaluated in float32, 0x101136414-0x101136574 / 0x10112b7b0); dB scaling is the
++//     original eScaling=2 logarithm dB = 20*log10(1+y) for y<0 (positive side -20*log10(1-y)). The -1 endpoint keeps
++//     the existing protected -96.3 dB. master bus RTPC global_volume (2115185289): 0 -> -1, 100 -> 0 Linear. (MUS-17/20)
+ //   - dB -> amplitude is the standard definition of dB (20*log10), used only to express the Wwise dB values in Web Audio
+ //     GainNode units; no gain constant is invented here.
+ //
+@@ -25,7 +27,9 @@
+ //     the 9 external-source music-track-table events have no media at all: MUS-U-03; ambience alongside music: MUS-U-06).
+ //   - the native DEFAULT slider values are not known statically. Decision: RTPC music_volume=100 and global_volume=100,
+ //     i.e. both proven curve ENDPOINTS that give 0 dB (same effective level as before, no attenuation invented).
+-//     Interior values on the Exp1 music curve are REFUSED (reported as unsupported) rather than approximated.
++//     At the default 100/100 the effective gain is unchanged from R42 (-2 dB state + 0 dB music + 0 dB master).
++//     Interior values on the Exp1 music curve ARE applied now (R42-AUDIO-EVIDENCE); only still-unverified shapes
++//     (Log1/Log3/Exp3 interiors) are refused as unsupported.
+ //   - transport pause/seek of the browser replay does NOT pause/restart the music: a replay pause is a viewer-side
+ //     control; whether the original pauses the map music is not established (MUS-U-01 covers state switch timing).
+ //   - state switch to win/lose at the end of a replay is not applied (switch timing MUS-U-01 unproven): the page stays
+@@ -95,8 +99,8 @@
+ 
+ /**
+  * Compute the linear gains of the full documented chain for a pair of RTPC values (0..100 each).
+- * Returns { ok:false, reason } when the music curve interior is hit (Exp1 interior is not verified in SPEC).
+- * No approximated interior is ever produced.
++ * Returns { ok:false, reason } only when a curve shape without a verified formula is hit (Log1/Log3/Exp3 interior).
++ * Exp1 interiors are evaluated with the original float32 formula and the original dB scaling (R42-AUDIO-EVIDENCE).
+  */
+ export function mixGains(rtpc = DEFAULT_RTPC) {
+   const value = {
+@@ -141,7 +145,7 @@
+   const api = {
+     input, buses, mix,
+     connectOut() { if (dead) throw new Error('chain disposed'); if (!outConnected) { last.connect(ctx.destination); outConnected = true; } },
+-    /** Replace the RTPC pair (0..100 each). Returns the new mix; throws for an unverified interior. */
++    /** Replace the RTPC pair (0..100 each). Returns the new mix; throws for an unverified curve shape. */
+     update(next) {
+       const m = mixGains(next);
+       if (!m.ok) throw new Error('music volume unsupported: ' + m.reason);
+@@ -183,7 +187,7 @@
+     // R40-AV: the audio object holds all five Wwise global parameters (MUS-20); the music gain chain uses global+music.
+     this.rtpc = { global: DEFAULT_RTPC.global, music: DEFAULT_RTPC.music, sound: 100, voice: 100, narrator: 100 };
+     if (options.rtpc) for (const ch of VOLUME_CHANNELS) if (options.rtpc[ch] != null) this.rtpc[ch] = Number(options.rtpc[ch]);
+-    // last RTPC pair actually applied to the gain chain (graph rtpc): a refused music interior leaves it untouched
++    // last RTPC pair actually applied to the gain chain (graph rtpc): a refused (unverified shape) candidate leaves it untouched
+     this.graphRtpc = { global: this.rtpc.global, music: this.rtpc.music };
+     this.ctx = null;
+     this.buffer = null;
+@@ -334,8 +338,9 @@
+    * Only global/music drive the Web Audio gain chain of the replay page (master bus + music bus).
+    *  - sound / voice / narrator: the parameter value is recorded; the page has no SFX/voice bus graph and no proven
+    *    bus curve for them, so no gain is attached (graph:false, nothing approximated).
+-   *  - music: the music_volume curve has an unverified interior (Exp1); an interior value is refused for the gain
+-   *    chain (applied:false) while the written parameter value is still recorded.
++   *  - music: the music_volume curve is Exp1 then Linear; its interior is evaluated with the original formula and dB
++   *    scaling, so an interior value is applied to the gain chain (applied:true). Only a still-unverified shape would be
++   *    refused (applied:false) while the written parameter value is still recorded.
+    */
+   setRtpc(channel, value) {
+     const ch = channel;
+@@ -353,7 +358,7 @@
+     const m = mixGains(candidate);
+     if (!m.ok) {
+       // R40-AV: the Wwise parameter itself is written by the native setter before any curve is evaluated (MUS-20);
+-      // the gain stays at its last supported value.
++      // a candidate with an unverified curve shape leaves the gain at its last supported value.
+       this.rtpc = next;
+       this._log('rtpc-refused', { channel: ch, value: Number(value), reason: m.reason });
+       return { applied: false, graph: true, reason: m.reason, rtpc: { ...this.rtpc } };
+--- public/audio-volume.js	2026-12-28 05:12:42
++++ cand/audio-volume.js	2026-12-28 11:12:45
+@@ -16,10 +16,11 @@
+ //   - the native DEFAULT option integers written into a fresh profile are not in the static evidence. Decision: every
+ //     channel starts at 100, which is the proven 0 dB endpoint of the curves (same decision as DEFAULT_RTPC in
+ //     audio-game-music.js), so no attenuation is invented.
+-//   - RTPC writes for global/music reach the Web Audio gain chain of audio-game-music.js; the music_volume curve interior
+-//     (Exp1) is refused by that module (unverified shape), so the written RTPC value is recorded and the gain stays at
+-//     its last supported value. sound/voice/narrator RTPC writes are recorded as Wwise-parameter state; the replay page
+-//     has no SFX/voice bus graph, so no gain is attached for them (no SFX bus curve is proven).
++//   - RTPC writes for global/music reach the Web Audio gain chain of audio-game-music.js. Since R43/R42-AUDIO-EVIDENCE the
++//     music_volume Exp1 interior and the original dB scaling are evaluated, so slider interior values are applied to the
++//     gain chain; only curve shapes still lacking a verified formula would be refused (unrecorded gain unchanged).
++//     sound/voice/narrator RTPC writes are recorded as Wwise-parameter state; the replay page has no SFX/voice bus graph,
++//     so no gain is attached for them (no SFX bus curve is proven).
+ //   - the native option file (config.in) is a desktop file; the browser stores the same integer options in localStorage
+ //     so a reload behaves like reopening the options screen in the native game.
+ 

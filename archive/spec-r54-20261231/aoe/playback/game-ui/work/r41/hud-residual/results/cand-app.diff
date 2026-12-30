@@ -1,0 +1,41 @@
+105c105
+<     if (ic) { ic.src = '/ui/IdleVillagerDisabled.png'; ic.title = '闲置村民 0（未绑定；占位）'; }
+---
+>     if (ic) { ic.src = '/ui/IdleVillagerDisabled.png'; }
+127a128,155
+>   }
+> }
+> /* ===== R41-HUD-RESIDUAL: HUD-face engine for menupanel / mappanel / resourcepanel Idle buttons =====
+>    widgetui JSON StateMaterials give Normal/Hover/Pressed(=*Active file)/Disabled per button; the Disabled trigger has no
+>    engine evidence (HUD-F-09-06) so it is never forced. The face table is declared in index.html data-r41faces
+>    (Normal,Hover,Active), read off widgetui-menupanel.json (Techtree IconsMenuTechtreeAztecs*; 5 Menu* buttons),
+>    widgetui-mappanel.json (ButtonFlare MinimapFlare*, ButtonPlayer MinimapPlayerStats*, ButtonFilter/ButtonColor
+>    MinimapFilterEconomy* - the JSON's own reuse) and widgetui-resourcepanel.json (Idle IdleVillager*).
+>    Only controls that are hit-testable receive pointer events; the static art stays Normal at rest. */
+> function r41ApplyFaces() {
+>   for (const el of document.querySelectorAll('[data-r41faces]')) {
+>     const st = el.dataset.r41state || 'normal';
+>     const list = el.dataset.r41faces.split(',');
+>     el.src = list[st === 'hover' ? 1 : st === 'pressed' ? 2 : 0];
+>   }
+> }
+> function r41BindHudFaces() {
+>   for (const el of document.querySelectorAll('[data-r41faces]')) {
+>     const set = (s) => { el.dataset.r41state = s; r41ApplyFaces(); };
+>     el.addEventListener('mouseenter', () => set('hover'));
+>     el.addEventListener('mouseleave', () => set('normal'));
+>     el.addEventListener('mousedown', () => set('pressed'));
+>     el.addEventListener('mouseup', () => set('hover'));
+>     el.addEventListener('blur', () => set('normal'));
+>     // these are real buttons in the widgetui JSON (Button/Idle); in this offline viewer only the face reacts.
+>     // #mainmenu=0 keeps the menu icons as pointer-events:none decoration (MM_ENABLED false).
+>     if (el.classList.contains('menu-ico')) { if (MM_ENABLED) { el.style.pointerEvents = 'auto'; } }
+>     else { el.style.pointerEvents = 'auto'; }
+128a157
+>   r41ApplyFaces();
+3483a3513
+>   r41BindHudFaces(); // R41-HUD-RESIDUAL: menu / minimap / idle four-state faces from widgetui StateMaterials
+4843c4873
+<   const icon = $('#menu-open'); if (icon) { icon.addEventListener('click', () => { if (ST.mmOpen) mmClose(true); else openMainMenu(); }); icon.style.pointerEvents = 'auto'; icon.style.cursor = 'pointer'; icon.title = '主菜单（Esc）'; }
+---
+>   const icon = $('#menu-open'); if (icon) { icon.addEventListener('click', () => { if (ST.mmOpen) mmClose(true); else openMainMenu(); }); icon.style.pointerEvents = 'auto'; icon.style.cursor = 'pointer'; } // R41: keep the menupanel.json IDS_SED2_TITLE_MENU title (菜单), do not overwrite with prototype text

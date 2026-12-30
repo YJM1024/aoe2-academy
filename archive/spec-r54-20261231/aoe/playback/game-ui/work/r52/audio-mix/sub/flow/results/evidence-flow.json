@@ -1,0 +1,170 @@
+{
+ "generator": "r52-audio-mix/r52a-flow (sub/flow)",
+ "binary": "AoE2 DE macOS arm64; VA-0x100000000=file offset",
+ "scope": [
+  "声音子系统入口与生命周期",
+  "WwiseManager 函数全量（253 函数）",
+  "Wwise 数据面（18 pck / 32 bank）",
+  "回放→声音事件流"
+ ],
+ "lifecycle": {
+  "singletonGlobal": "0x10569cd38 (WwiseManager*)",
+  "objectSize": "0x41e0",
+  "initChain": [
+   {
+    "va": "0x102f505dc",
+    "role": "App 启动 setting up 序列：palettes→shapes→sound system→screen resolution"
+   },
+   {
+    "va": "0x102f67840",
+    "role": "sound system 全套初始化",
+    "calls": [
+     "0x102b01f60",
+     "0x102b01f80 InitSoundSystem",
+     "0x102b032fc LoadSoundBanks",
+     "0x102b07038 LoadSoundMappings",
+     "0x102b03d3c RegisterGameObjects",
+     "0x102b056c4(0x1ff,0)",
+     "0x102b04154 创建事件/音乐管理器",
+     "0x102b08044 SFX",
+     "0x102b07dd4 Music",
+     "0x102b07ea4 Voice",
+     "0x102b07f74 Narrator",
+     "0x102ac3738"
+    ]
+   },
+   {
+    "va": "0x10286bc40",
+    "role": "WwiseManager init 调用者（0x102b01e5c）；来源 0x103cfa3e4"
+   },
+   {
+    "va": "0x10286c780",
+    "role": "WwiseManager term 调用者（0x102b01efc）；来源 0x103cfa3e4"
+   }
+  ],
+  "callers": {
+   "0x102b01e5c": "0x10286bc40",
+   "0x102b01efc": "0x10286c780",
+   "0x102b01f80": "0x102f67840",
+   "0x102b07038": [
+    "0x102cb3388(func 0x102cb328c 玩家建档/科技树加载)",
+    "0x102f67840"
+   ],
+   "0x102b04154": [
+    "0x102cb376c",
+    "0x102cb7b54",
+    "0x102f67884",
+    "0x1032f2af8"
+   ],
+   "0x102b056c4": [
+    "0x102cb34d0",
+    "0x102f6787c",
+    "0x102ff42bc",
+    "0x102ff4394",
+    "0x102ffdb00",
+    "0x102fffb58",
+    "0x102fffc48",
+    "0x10390e7b4",
+    "0x1039efff4",
+    "0x103abf510"
+   ]
+  },
+  "perFrameHook": {
+   "va": "0x102f5d79c (func 0x102f5d814, GamePC 更新)",
+   "calls": [
+    "0x102b01f60 getter",
+    "0x102b07cdc"
+   ],
+   "0x102b07cdc": "if [WwiseManager+0x88]==1 → 0x102b04034 UpdateListenerPosition → tail 0x10115b288 RenderAudio"
+  },
+  "shutdown": "0x102b02dcc TermSoundSystem；0x102b01efc Term WwiseManager"
+ },
+ "functions": {
+  "0x102b01f60": "GetWwiseManager getter",
+  "0x102b01e5c": "WwiseManager::Init（alloc 0x41e0, ctor 0x102b01830）",
+  "0x102b01f80": "InitSoundSystem 记忆→流→设备→basepath→sound engine→spatial audio→默认 listener→LoadFilePackages",
+  "0x102b02500": "LoadFilePackages（读 .pck: '%d.pck'、'%s.%s'、'%s%c%s'、日志 Loading %s file packages）",
+  "0x102b02dcc": "TermSoundSystem",
+  "0x102b032fc": "LoadSoundBanks（0x102b03404 逐个 LoadBank + 0x102b03640 SetLanguage）",
+  "0x102b03404": "LoadBankList（日志 Loaded sound bank %s / Failed to load sound bank %s! Code %d）",
+  "0x102b03640": "SetLanguage（Simplified Chinese / Steam language / English fallback；LanguageChangeHandler 0x102b09f00 符号已确认 CAkFilePackageLowLevelIO<CAkDefaultIOHookDeferred,CAkDiskPackage>::LanguageChangeHandler）",
+  "0x102b03d3c": "RegisterGameObjects：0x1011616cc(id) ×11 (1..9,0xb,0xa)；switch group 0xd6c13b27 取 0x10461cde8 表",
+  "0x102b03f14": "活动播放列表/event-set 目标切换（w1 模式）",
+  "0x102b04034": "UpdateListenerPosition：camera→matrix→0x10115b484(0xc, struct, 3) → 0x10115b488 CAkMessage 类型7（AkSoundEngine::SetMultiplePositions/SetListenerPosition 系列，SDK 表有 SetPosition/SetListeners）",
+  "0x102b04154": "重建事件管理器 [self+0xb0] 与音乐管理器 [self+0xb8]（两种文明 playlist 类 BRITON-CIV / EGYPTIAN-CIV 由 0x103203f18 / 0x103208bc8 构造）",
+  "0x102b04914": "PostEvent by hash（事件 id 0x... → 调 0x1011e82c8 / 0x10115eb98；含 mod .wem/.wav 查找，日志 Audio mod file not found: %s）",
+  "0x102b0580c": "Play_%s：声音名 → 事件名（拼 'Play_%s'），6 处调用 0x10115958c FNV-1 hash",
+  "0x102b07038": "LoadSoundMappings: 解析 sounds.json → sound_list[{key,name}] → 0x102b0a014 建 map（key→name）",
+  "0x102b0784c": "按名 PostEvent：日志 Audio event name '%s', game object id=%lx track=%c → 0x103d27788",
+  "0x102b07aec": "按名 PostEvent 简化封装",
+  "0x102b07af8": "external event by id",
+  "0x102b07b2c": "取当前相机/建矩阵参数（0x104d34e0 常数）",
+  "0x102b07cdc": "每帧 tick: 若 [obj+0x88]==1 → 0x102b04034 + 0x10115b288 RenderAudio",
+  "0x102b07d04": "Master/全局音量：RTPC 0x7e132a89=fnv1(\"global_volume\")；内部 fmul 100.0f 后存 [obj+0x8c]，再把乘后值发 SetRTPC；调用端先用 设置整数/100.0f，两端相消 → RTPC 收到原值 0..100",
+  "0x102b07dd4": "Music RTPC 0x3c00eeeb；*100 存 [obj+0x90]。",
+  "0x102b07ea4": "Voice RTPC 0x88d26d11=fnv1(\"vo_volume\")；*100 存 [obj+0x94]。",
+  "0x102b07f74": "Narrator RTPC 0x45c7f207；*100 存 [obj+0x98]。",
+  "0x102b08044": "SFX RTPC 0x5d3b9143；setter 内 s0*100.0f 存 [obj+0x9c] 后发 RTPC；调用端设置值/100。",
+  "0x102b056c4": "事件组触发：w1 位掩码→{0x26,0x11,0x12,0x20,0x22,0x13,0x10} 等事件号；bit8 →0x102c9edb4",
+  "0x102b0b180": "战役/DLC bank 名 + 文明语音 bank 名（'BRITON-CIV' 等 50+）注册表构造",
+  "0x102b0d8e4/0x102b0da8c": "WwiseMusicPlaylistBase / Playlist ctor（GAIA 字符串、+0x10=5）",
+  "0x102b0e048": "WwiseMusicPlaylist::Play(w1)：从 entry 数组选曲、建字符串事件、调 0x102b04e54（mod 解析 .wem/.wav）、0x102b04f90（查外部工程）、0x102b04e54、0x102b04f90 循环 → 0x102b0debc",
+  "0x102b0e358": "WwiseMusicPlaylist::UpdateSequence：取随机 0x102864728('UpdateSequence',0xd1) 轮换候选 → 0x103d2784c PostEvent(0xedf036d6, 0x16af6493) → …",
+  "0x102b0e734": "WwiseMusicPlaylist dtor",
+  "0x102b0debc": "Playlist::EnsureStarted: 0x103d27cc8(1,0,0,0,0) 注册 'WWiseWatchPlaylist' 回调 0x102866d1c（+0x18/+0x28 更新）",
+  "0x102b0e89c": "菜单播放列表 watch/Poll"
+ },
+ "dataPlane": {
+  "pckCount": 18,
+  "bankCount": 32,
+  "soundsJsonKeys": 53,
+  "soundsJsonPath": "AgeOfEmpires2Data/resources/_common/dat/sounds.json",
+  "banksDir": "AgeOfEmpires2Data/wwise/**",
+  "bankNamesTable": "0x1049d3e38 (12: Base,DLC1..DLC4,DLCVV,DLC6,DLC7,DLCProvidence,DLCParis,DLCPortland); ids 0x10461cb4c=[1,4,5,6,7,8,13,14,15,17,16,18]",
+  "wwiseVersion": "2025.1.6; bank version 172",
+  "counts": {
+   "events": 8241,
+   "sound": 18220,
+   "RanSeq": 3276,
+   "SwitchCntr": 385,
+   "ActorMixer": 532,
+   "MusicSegment": 143,
+   "MusicTrack": 140,
+   "Stinger": 107,
+   "MusicRanSeqCntr": 17,
+   "MusicSwitchCntr": 3,
+   "DialogueEvent": 7,
+   "LayerCntr": 11,
+   "ConversionTable": 41,
+   "Bus": 31,
+   "FxShareSet": 12,
+   "FxCustom": 1,
+   "AuxBus": 1,
+   "Attenuation": 13,
+   "AudioDevice": 3
+  }
+ },
+ "openBoundaries": [
+  "0x102b0e048 Play 的 event-string 构造：从 entry 数组 [x0+0xa8]（24 字节/项）、w1 入口索引、str 拼接细节待逐条读（已证：调用 0x1029a37a4,0x1028a3cd4 等 string 函数）",
+  "0x102b0e358 UpdateSequence：随机整数 mod 列表长度+1 → 事件 id 0xedf036d6/0x16af6493（需查 bank 对应事件名）",
+  "0x102b03f14 的 w1 模式含义、0x1028ebf54(0x94) 三态来源",
+  "0x102b04034→0x10115b484(0xc,..,3) 对应 SDK API 名需再核",
+  "0x102b056c4 的 w1 位掩码到 7 个 id 的事件名未映射"
+ ],
+ "evidenceFiles": [
+  "logs/fn_*.txt",
+  "logs/funcs_wwise_range.json",
+  "logs/strings_wwise_range.txt",
+  "logs/table_game_wwise_methods.txt",
+  "logs/table_sdk_methods.txt",
+  "logs/bnk_names_in_0b180.txt"
+ ],
+ "rtpcNames": {
+  "global_volume": 2115185289,
+  "music_volume": 1006694123,
+  "sfx_volume": 1564184899,
+  "vo_volume": 2295491857,
+  "narrator_volume": 1170731527
+ },
+ "volumeScaleRule": "caller: scvtf(setting int) /100.0f → setter: s0*100.0f → str [self+..] → SetRTPC value=设置原值(0..100)；bank 曲线 Exp1 0→-1,100→0"
+}

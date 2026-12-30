@@ -1,0 +1,28 @@
+{
+  "schema": "r46-bgm-mix-gaps/1",
+  "note": "Engine-evidenced mixing rules absent from public/audio-*.js in the checked default. Gaps are rules, not fitted numbers. B5b cannot be closed by any of them alone because the reference is the game's full mix.",
+  "gaps": [
+    {
+      "id": "duck-voice-to-bus",
+      "rule": "Wwise bus 930427193 ('voice' bus, game parameter 1170731527, parent main bus 3803692087) defines 4 ToDuckList entries targeting buses 3991942870 (music), 393239870 (sfx), 1551306167 (ui), 30729851 (master-sfx parent). Each: DuckVolume -15.0 dB, FadeOutTime 500 ms, FadeInTime 500 ms, eFadeCurve 3 (InvSCurve), TargetProp Volume.",
+      "evidence": "banks/x_50c63a23/banks.xml:1776+ (bus offset 2274ff); results/r46-engine-rules.json buses.930427193",
+      "presentInPublic": false,
+      "impactOnB5b": "Could lower the music contribution while a voice line plays, but the reference windows with low estimated music gain are those with LOW NCC (uncorrelated sound), not a decaying pure music bed. No duck-shaped state was observed. So duck alone has no measured support as the cause of B5b failure; it remains a genuine missing rule."
+    },
+    {
+      "id": "meter-driven-bus-curves",
+      "rule": "7 Wwise Meter share sets (fxID 8454147) write ballistic meter values ({-48..0 dB}, attack/hold/release) into game parameters: 3731624733, 4008182866, 256615732, 2575552183, 3453843113, 1075166330, 1702039148. Those parameters drive BusVolume curves on many buses, e.g. music bus 3991942870 has 6 curves (3453843113, 1006694123 MusicVolume, 1075166330, 3731624733, 4008182866, 1702039148) and music sub-bus 1053990387 has 2 (2575552183, 256615732).",
+      "evidence": "banks/x_50c63a23/banks.xml CAkFxShareSet 38-47; results/r46-engine-rules.json fxShareSets & buses.*.curves",
+      "presentInPublic": false,
+      "impactOnB5b": "The meter dynamics are self-referential gain control inside the mix. If applied without the full matching set of sound sources they change the music level deterministically but cannot create the missing 71% of reference energy, which is other game audio (sfx/ambience/voice). Implementing them in isolation would alter music level without evidence that it matches the reference windows."
+    },
+    {
+      "id": "bus-compressor-fx",
+      "rule": "Compressor FX share sets 2652646462 (on buses 3569007248 -5 dB and 3569408380 -3 dB) and per-bus ducking-capable buses; static bus gains exist on 7 buses (e.g. 3569007248 -5, 2246154654 +6, 2426741784 +6, 3569408380 -3, 756999812 +3, 2206709695 +3). Music buses have no static volume.",
+      "evidence": "banks/x_50c63a23/banks.xml; results/r46-engine-rules.json buses",
+      "presentInPublic": false,
+      "impactOnB5b": "Music chain (3991942870→2222654536→1053990387) has zero static bus gain and no FX, so no static-gain rule explains the B5b gap either."
+    }
+  ],
+  "conclusion": "No engine-evidenced mixing rule can turn the reference (full game mix) into a BGM-only measurement. B5b is a measurement-scope limitation, not a missing gain/duck/FX stage that can be added to close it without fitting. A valid B5b would need the reference's non-BGM energy accounted for (per-source reconstruction) or a BGM-isolated reference."
+}

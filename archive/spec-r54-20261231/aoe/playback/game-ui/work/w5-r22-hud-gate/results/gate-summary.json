@@ -1,0 +1,419 @@
+{
+ "schema": "aoe-w5-r22-hud-gate/1",
+ "generatedAt": "2026-12-23T18:02:52+08:00",
+ "status": "ARCHIVED_NOT_ACHIEVED",
+ "completed": false,
+ "gatePassed": false,
+ "recommendation": "DO_NOT_PROMOTE_DEFAULT",
+ "disposition": "r19c archived as unachieved candidate; keep isolated in work/w3-r19-hud; no integration into production",
+ "reason_codes": [
+  "external_behavior_tradeoff:0.5x_mouse_entry_lost",
+  "external_visible_state_defect:refs01-08_playing_vs_paused_capture",
+  "C3_fail:_55_non_canceled_ERR_NETWORK_CHANGED_in_cand",
+  "C5_runtime_fail:same_55_network_failures",
+  "C4_not_run",
+  "P1_P2_P3_not_evaluated",
+  "G1-G5_not_run"
+ ],
+ "objects": {
+  "base": {
+   "app_js_sha256": "c6b3250278ccae2afc9d4492c81f04f8142cb67ab3bf2a48915c4985aeac723b",
+   "app_js_bytes": 250927,
+   "app_css_sha256": "0bf0da725a79a3fe6283ad93ff19b1d8997b80a1cf7bb826cd9b99045a9ed835",
+   "index_html_sha256": "a89aaf07c6815d57bba07a6dd41b1a42b5445072c98507e8c18040f0569ec2dd",
+   "ui_fonts_sha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+   "snapshot": "playback/game-ui/work/w5-r22-hud-gate/snapshot-base/"
+  },
+  "cand": {
+   "app_js_sha256": "6ae1c525f8452d729e9854458146a692ffa8132db378f2441c2c7cdeea93fc0f",
+   "app_js_bytes": 254914,
+   "app_css_sha256": "abc0d7c3d9680fb8d7d9484caa908e23bf6a70bb665265fab29cd4d4146d42ce",
+   "index_html_sha256": "a89aaf07c6815d57bba07a6dd41b1a42b5445072c98507e8c18040f0569ec2dd",
+   "ui_fonts_sha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+   "snapshot": "playback/game-ui/work/w5-r22-hud-gate/snapshot/",
+   "matches_r19c_artifacts": true
+  },
+  "prereg": {
+   "path": "playback/game-ui/work/w5-r22-hud-gate/prereg/PREREG.md",
+   "sha256": "64666f5896e83512d735cc66e9b16576c45283c6d5f7eb789254a60764e9777a",
+   "written_at": "2026-12-23T09:08+08:00"
+  },
+  "deviations": [
+   {
+    "id": "D1",
+    "file": "prereg/DEVIATIONS.md",
+    "summary": "cand smoke 变体感知：speed 按钮 [2,8,1]（base [2,8,0.5,1]）+ 新增 2 条 r19c 契约检查；文档化 0.5× 可见性变化与 netFail 已知缺陷"
+   }
+  ]
+ },
+ "gates": [
+  {
+   "id": "C1",
+   "group": "correctness",
+   "title": "补丁可复现（c6 → r19c）",
+   "status": "PASS",
+   "evidence": [
+    "logs/patch-dryrun.log",
+    "logs/patch-apply.log",
+    "results/hashes-base.json",
+    "results/hashes-r19c.json"
+   ],
+   "reason": "patch clean（2 files，无 fuzz/offset）；cand app.js 6ae1c525… == R19 产物，app.css abc0d7c3…；index.html/ui-fonts.js 未变（已复核 sha256）"
+  },
+  {
+   "id": "C2",
+   "group": "correctness",
+   "title": "?r19 开关语义（默认四部件 / none / rt）",
+   "status": "PASS",
+   "evidence": [
+    "results/switchcheck.json",
+    "logs/switchcheck.log"
+   ],
+   "reason": "11/11 checks PASS；默认 __R19__ 五键 true；?r19=none 全 false 且 DOM 签名 == base（sha 85155e845d6e3a404ad031af3a10a146220e779a48c32416701bec9a9c975208）；?r19=rt 仅 rt；headless=true，httpBad=[]，exceptions=[]，consoleErrors=[]"
+  },
+  {
+   "id": "C3",
+   "group": "correctness",
+   "title": "行为 smoke（base 27 项 / cand 变体化 29 项）",
+   "status": "FAIL",
+   "evidence": [
+    "results/basic-smoke-base.json",
+    "results/basic-smoke-r19c.json",
+    "results/basic-smoke-r19c.attempt1.json",
+    "prereg/DEVIATIONS.md"
+   ],
+   "reason": "base 26/27，cand 28/29；唯一共享 FAIL 为 default load 检查（exceptions 0/consoleErrors 0）。但 cand 有 55 条非取消网络失败 net::ERR_NETWORK_CHANGED（default-load；35 Fetch /api + 20 Image），base 非取消=0 → 不满足 C3「非取消类网络失败=0」。根因未查明。cand 首跑因 0.5× 槽位移（D1）在 .speed-btn[data-speed=\"0.5\"] 处 TypeError 中止（非产品回归），D1 修正后重跑；2 条 r19c 契约检查 PASS（含程序化 0.5×）。"
+  },
+  {
+   "id": "C4",
+   "group": "correctness",
+   "title": "run29 行为清单（49 项）",
+   "status": "NOT_RUN",
+   "evidence": [],
+   "reason": "暂停/收窄后未启动"
+  },
+  {
+   "id": "C5",
+   "group": "correctness",
+   "title": "资源/404",
+   "status": "FAIL",
+   "evidence": [
+    "results/resource-deps.json",
+    "results/basic-smoke-base.json",
+    "results/basic-smoke-r19c.json",
+    "results/switchcheck.json"
+   ],
+   "reason": "静态 PASS：新增引用 17 个原版图（6 字面量 + 11 模板拼接）全部存在，allAddedPresent=True，totalAddedBytes=25227，removedFromBase=0；switchcheck 默认页 85 请求 bad=[]。运行期 FAIL：HTTP ≥400 仅既有 /ui-afri/civ/incas.png 404 ×2（base 同），但 cand 有 55 条非取消网络失败，不满足「除取消外网络失败=0」"
+  },
+  {
+   "id": "P1",
+   "group": "pixel",
+   "title": "?r19=none == base（18 锚点像素+状态）",
+   "status": "NOT_EVALUATED",
+   "evidence": [
+    "shots/anchors-base/hd-01..09.png",
+    "logs/anchors-base.log"
+   ],
+   "reason": "仅抓到 base 9/18 张（hd-01..09），无 results/anchors-base.json、无 none/cand 锚点；score_r22.py 未运行；无任何 P1 判定"
+  },
+  {
+   "id": "P2",
+   "group": "pixel",
+   "title": "只动 HUD（cand vs base，18 锚点 diff）",
+   "status": "NOT_EVALUATED",
+   "evidence": [],
+   "reason": "无 cand 锚点，无法 diff"
+  },
+  {
+   "id": "P3",
+   "group": "pixel",
+   "title": "视觉正向（同环境 SSIM vs 参考 18 帧）",
+   "status": "NOT_EVALUATED",
+   "evidence": [],
+   "reason": "未计算任何 SSIM Δ；不引用 R19 自报数字。另：本门禁默认锚点捕获为暂停态，而 ref 01–08 为播放态表象（W3），捕获协议本身需状态匹配"
+  },
+  {
+   "id": "G1",
+   "group": "performance",
+   "title": "rAF p50/p90 不退化",
+   "status": "NOT_RUN",
+   "evidence": [],
+   "reason": "零性能数据：5 对安静交错 30s 稳态未开始（暂停 + 收窄不续跑）；未继承 R21 基线"
+  },
+  {
+   "id": "G2",
+   "group": "performance",
+   "title": "draws/s 不退化",
+   "status": "NOT_RUN",
+   "evidence": [],
+   "reason": "零性能数据：5 对安静交错 30s 稳态未开始（暂停 + 收窄不续跑）；未继承 R21 基线"
+  },
+  {
+   "id": "G3",
+   "group": "performance",
+   "title": "trueDrawMsPerDraw 不退化",
+   "status": "NOT_RUN",
+   "evidence": [],
+   "reason": "零性能数据：5 对安静交错 30s 稳态未开始（暂停 + 收窄不续跑）；未继承 R21 基线"
+  },
+  {
+   "id": "G4",
+   "group": "performance",
+   "title": "RSS/JSHeap 不退化",
+   "status": "NOT_RUN",
+   "evidence": [],
+   "reason": "零性能数据：5 对安静交错 30s 稳态未开始（暂停 + 收窄不续跑）；未继承 R21 基线"
+  },
+  {
+   "id": "G5",
+   "group": "performance",
+   "title": "长帧/稳定性",
+   "status": "NOT_RUN",
+   "evidence": [],
+   "reason": "零性能数据：5 对安静交错 30s 稳态未开始（暂停 + 收窄不续跑）；未继承 R21 基线"
+  }
+ ],
+ "gate_tally": {
+  "PASS": 2,
+  "FAIL": 2,
+  "NOT_RUN": 6,
+  "NOT_EVALUATED": 3
+ },
+ "correctness": {
+  "switchcheck": {
+   "checks": 11,
+   "passed": 11,
+   "ok": true,
+   "httpBad": [],
+   "exceptions": [],
+   "consoleErrors": []
+  },
+  "resourceDeps": {
+   "allAddedPresent": true,
+   "added": 6,
+   "templateBuilt": 11,
+   "totalAddedBytes": 25227,
+   "removedFromBase": 0,
+   "generatedAt": "2026-12-23T00:56:24.332Z"
+  },
+  "smoke": {
+   "base": {
+    "file": "results/basic-smoke-base.json",
+    "checks": 27,
+    "passed": 26,
+    "failed": [
+     "default load: no runtime exceptions / console errors / network failures"
+    ],
+    "exceptions": 0,
+    "consoleErrors": 0,
+    "httpErrors": [
+     {
+      "url": "/ui-afri/civ/incas.png",
+      "status": 404,
+      "phase": "default-load"
+     },
+     {
+      "url": "/ui-afri/civ/incas.png",
+      "status": 404,
+      "phase": "debug1-drag"
+     }
+    ],
+    "networkFailures": 88,
+    "canceled": 88,
+    "nonCanceled": 0,
+    "nonCanceledBreakdown": {},
+    "nonCanceledUrlsTop": [],
+    "loadavgAtStart": [
+     3.86572265625,
+     4.22412109375,
+     4.3583984375
+    ],
+    "generatedAt": "2026-12-23T01:32:29.003Z",
+    "browser": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "transport": "loopback-gzip-static-proxy",
+    "variant": "base"
+   },
+   "cand": {
+    "file": "results/basic-smoke-r19c.json",
+    "checks": 29,
+    "passed": 28,
+    "failed": [
+     "default load: no runtime exceptions / console errors / network failures"
+    ],
+    "exceptions": 0,
+    "consoleErrors": 0,
+    "httpErrors": [
+     {
+      "url": "/ui-afri/civ/incas.png",
+      "status": 404,
+      "phase": "default-load"
+     },
+     {
+      "url": "/ui-afri/civ/incas.png",
+      "status": 404,
+      "phase": "debug1-drag"
+     }
+    ],
+    "networkFailures": 133,
+    "canceled": 78,
+    "nonCanceled": 55,
+    "nonCanceledBreakdown": {
+     "net::ERR_NETWORK_CHANGED|default-load|Fetch": 35,
+     "net::ERR_NETWORK_CHANGED|default-load|Image": 20
+    },
+    "nonCanceledUrlsTop": [
+     [
+      "/api/visibility",
+      18
+     ],
+     [
+      "/api/frame",
+      17
+     ],
+     [
+      "/ui/RecordedGamePauseActive.png",
+      1
+     ],
+     [
+      "/assetpack-lite/pages/1106/p000.png",
+      1
+     ],
+     [
+      "/assetpack/sprites/1699/atlas-main.png",
+      1
+     ],
+     [
+      "/assetpack/sprites/1249/atlas-main.png",
+      1
+     ],
+     [
+      "/assetpack/sprites/9049/atlas-main.png",
+      1
+     ],
+     [
+      "/assetpack-lite/pages/3124/p008.png",
+      1
+     ]
+    ],
+    "loadavgAtStart": [
+     6.8740234375,
+     5.38037109375,
+     4.884765625
+    ],
+    "generatedAt": "2026-12-23T01:52:49.767Z",
+    "browser": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "transport": "loopback-gzip-static-proxy",
+    "variant": "r19c"
+   },
+   "cand_attempt1": {
+    "file": "results/basic-smoke-r19c.attempt1.json",
+    "checks": 16,
+    "passed": 15,
+    "failed": [
+     "default load: no runtime exceptions / console errors / network failures"
+    ],
+    "exceptions": 0,
+    "consoleErrors": 0,
+    "httpErrors": [
+     {
+      "url": "/ui-afri/civ/incas.png",
+      "status": 404,
+      "phase": "default-load"
+     }
+    ],
+    "networkFailures": 50,
+    "canceled": 50,
+    "nonCanceled": 0,
+    "nonCanceledBreakdown": {},
+    "nonCanceledUrlsTop": [],
+    "loadavgAtStart": [
+     3.36962890625,
+     4.14453125,
+     4.3212890625
+    ],
+    "generatedAt": "2026-12-23T01:37:31.081Z",
+    "browser": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "transport": "loopback-gzip-static-proxy",
+    "variant": "r19c"
+   }
+  }
+ },
+ "pixel": {
+  "status": "NOT_EVALUATED",
+  "anchorsBaseCaptured": 9,
+  "anchorsBaseExpected": 18,
+  "anchorsBaseNames": [
+   "hd-01.png",
+   "hd-02.png",
+   "hd-03.png",
+   "hd-04.png",
+   "hd-05.png",
+   "hd-06.png",
+   "hd-07.png",
+   "hd-08.png",
+   "hd-09.png"
+  ],
+  "anchorsNoneCaptured": 0,
+  "anchorsCandCaptured": 0,
+  "anchorsBaseLogLines": [
+   "[bench 02:01:17.759] hd-01 f=1425 ok=true map=f08560167dd1 shot=54e78ce4668c (39909ms)",
+   "[bench 02:01:52.686] hd-02 f=1463 ok=true map=8fcec6c5f42d shot=40e237c962c9 (34927ms)",
+   "[bench 02:02:24.824] hd-03 f=1546 ok=true map=01b2478cdaf1 shot=a2da317862e0 (32138ms)",
+   "[bench 02:02:57.194] hd-04 f=1666 ok=true map=0ff0028acd09 shot=05fc5bdcdc4c (32370ms)",
+   "[bench 02:03:28.078] hd-05 f=1751 ok=true map=eef00cc456db shot=aa0b025150b6 (30884ms)",
+   "[bench 02:04:01.816] hd-06 f=1901 ok=true map=6c23eb21ab73 shot=685bb10261c2 (33738ms)",
+   "[bench 02:04:37.769] hd-07 f=2338 ok=true map=4d705cc280cd shot=2891a4f074eb (35953ms)",
+   "[bench 02:05:14.471] hd-08 f=2375 ok=true map=e4e749b52e82 shot=7763a10a5450 (36702ms)",
+   "[bench 02:05:52.394] hd-09 f=6306 ok=true map=ba012a552fa9 shot=3bd1a7b97a58 (37923ms)"
+  ],
+  "results_anchors_base_json": false,
+  "score_r22_run": false,
+  "any_ssim_computed": false,
+  "captured_state": "paused initial (anchors.mjs default main view) — refs 01–08 are playing-appearance per W3"
+ },
+ "performance": {
+  "status": "NOT_RUN",
+  "runsCompleted": 0,
+  "plan": "5 interleaved pairs (base/cand) × 30s steady-state",
+  "any_perf_data": false
+ },
+ "external_findings": {
+  "source": "playback/engine-spec/W3-R22-HUD-COMPOSE-2026-12-23.md (w3-r22-hud-compose 独立复核)",
+  "behavior_tradeoff": "r19c btnbot 把原生底栏 0.5× 槽替换为 #btn-play-go；native 下 #seekbar 隐藏（#speed-group 在内）→ 0.5× 鼠标入口消失，仅脚本可达（无键盘 0.5 键）",
+  "visible_state_defect": "参考 01–08 = {PauseNormal, DefaultSpeedActive}（播放态），09–18 = {PauseActive, DefaultSpeedNormal}（暂停态）；r19c 全部截图在暂停初始态取得 → 01–08 共 8/18 帧两槽与参考状态相反（槽 MAE bot1 25.10 vs 若对上 16.73；bot3 23.43 vs 11.61）",
+  "lead_decision": "18:00 CST: r19c 暂不具升默认资格；不恢复长跑，仅归档"
+ },
+ "production": {
+  "modified_by_this_task": false,
+  "app_js_sha256_at_pause": "c6b3250278ccae2afc9d4492c81f04f8142cb67ab3bf2a48915c4985aeac723b",
+  "app_js_sha256_at_archive": "d8baf5bb35d9b4efb2f4a5f1cb44c5baff51ffec6746e58593ab21916b427b12",
+  "app_js_bytes_at_archive": 251532,
+  "app_css_sha256_at_archive": "0bf0da725a79a3fe6283ad93ff19b1d8997b80a1cf7bb826cd9b99045a9ed835",
+  "index_html_sha256_at_archive": "a89aaf07c6815d57bba07a6dd41b1a42b5445072c98507e8c18040f0569ec2dd",
+  "note": "归档时 app.js 为 d8baf5bb…，系暂停期间他方 R23 fog-tone-smooth 晋升（见 R23-FOG-TONE-SMOOTH-PROMOTION-2026-12-23.md），非本任务；r19c 针对 c6 制作，若重启示须对当前默认 rebase。本任务未写 public、未触碰 :54420、未动用户 Chrome。"
+ },
+ "cleanup": {
+  "paused_at": "2026-12-23T10:06+08:00",
+  "anchorsJobKilled": true,
+  "leftoverProcesses": false,
+  "newBrowsersAfterPause": 0,
+  "longRunsResumed": false
+ },
+ "artifacts": {
+  "report": "playback/engine-spec/W5-R22-HUD-GATE-2026-12-23.md",
+  "report_sha256_note": "see sibling .sha256 file",
+  "gate_summary": "playback/game-ui/work/w5-r22-hud-gate/results/gate-summary.json",
+  "junit": "playback/game-ui/work/w5-r22-hud-gate/results/gate-junit.xml",
+  "pause_state": "playback/game-ui/work/w5-r22-hud-gate/prereg/PAUSE-STATE.md",
+  "prereg": "playback/game-ui/work/w5-r22-hud-gate/prereg/PREREG.md",
+  "deviations": "playback/game-ui/work/w5-r22-hud-gate/prereg/DEVIATIONS.md"
+ },
+ "limitations": [
+  "门禁未完成：C4、P 组、G 组均未运行/未评估",
+  "cand 的 55 条 ERR_NETWORK_CHANGED 根因未查明，不能归因或免责",
+  "无任何性能结论；不继承 R21 或任何前轮基线",
+  "锚点仅 base 前 9 帧且为暂停态；不构成 none==base 或视觉正向证据",
+  "生产默认在暂停期间已由他方改为 d8baf5bb，本报告只针对 c6 基线",
+  "参考/捕获状态不匹配（01–08 播放态）由 W3 发现，本门禁未重测验证"
+ ]
+}

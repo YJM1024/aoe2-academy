@@ -1,0 +1,485 @@
+{
+ "schema": "aoe-w5-r10-final-report/1",
+ "generated_at": "2026-12-22T12:36:51+08:00",
+ "subject": {
+  "app_sha256": "d5d68549ca59580c19d974b9986a59fb3c87234bb69a9edf014422e2ea9c4783",
+  "app_bytes": 246941,
+  "index_sha256": "569febf67a6c4c8b1a8143788e15dffbb537a2dc5ee73c06345585020a5f129e",
+  "app_css_sha256": "43e0fcdb7b8b5322a427bbb9d7098ba98f059378bc6e28b5462793bccef31521",
+  "ui_fonts_sha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+  "server_sha256": "8f03040b2b5fdde6fab3fc526b6232a06b1b4ba9aaa4659382e5a10e7d307c49",
+  "data_unchanged": true
+ },
+ "report": {
+  "path": "/Users/yangjunmin/dsh-workspaces/aoe/playback/engine-spec/W5-R10-FINAL-REGRESSION-2026-12-22.md",
+  "sha256": "5fcaee226d2fa47697185f2dd083f3d0e122f6be1e33016dc30866fd6d4fc597",
+  "bytes": 38486,
+  "version": "v2-final"
+ },
+ "overall": {
+  "status": "PASS_WITH_DISCLOSED_FAILS",
+  "signoff": "report finalized; acceptable for R10 default only within stated scope/limits; not full green",
+  "not_full_green": true,
+  "fails_kept": [
+   "run29 3 known old-assertion FAILs (46/49)",
+   "reference-world A1 0/18 >= .98",
+   "9487 zero-error/image-integrity FAIL: 9xECONNRESET->9x502 + 1 legacy 404; after.ap.failedImgs=8, spritesFailed=1"
+  ]
+ },
+ "constraints": {
+  "public_server_css_data_modified": false,
+  "prod_54420_pid": 36892,
+  "prod_54420_restarted": false,
+  "metrics_manifest_modified": false,
+  "writes_only_in": [
+   "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/w5-r10-finalregression",
+   "/Users/yangjunmin/dsh-workspaces/aoe/playback/engine-spec/W5-R10-FINAL-REGRESSION-2026-12-22.md"
+  ],
+  "own_processes_left": 0
+ },
+ "items": [
+  {
+   "id": "hashes_static_and_prod_probe",
+   "status": "PASS",
+   "new_this_round": true,
+   "evidence": [
+    "results/hashes.json",
+    "results/snapshot-manifest.json",
+    "results/prod-probe.json",
+    "logs/prod-probe.log",
+    "logs/static-check.log",
+    "results/final-prod-state.txt"
+   ],
+   "details": {
+    "app_sha_public_snapshot_served": "d5d68549ca59580c19d974b9986a59fb3c87234bb69a9edf014422e2ea9c4783",
+    "app_bytes": 246941,
+    "node_check": [
+     "app.js",
+     "server.mjs",
+     "ui-fonts.js"
+    ],
+    "bootMs": 2255,
+    "ready": true,
+    "frame": 0,
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": [
+     "/ui-afri/civ/incas.png"
+    ],
+    "prod_pid_same_at_end": true
+   }
+  },
+  {
+   "id": "default_smoke",
+   "status": "PASS",
+   "new_this_round": true,
+   "evidence": [
+    "results/basic-smoke.json",
+    "logs/basic-smoke-run.log"
+   ],
+   "details": {
+    "ok": true,
+    "checks_passed": 27,
+    "checks_total": 27,
+    "exceptions": [],
+    "consoleErrors": []
+   }
+  },
+  {
+   "id": "run29_legacy_checklist",
+   "status": "PASS_WITH_KNOWN_FAILS",
+   "new_this_round": true,
+   "evidence": [
+    "results/run29-hud-verify.json",
+    "logs/run29-run.log"
+   ],
+   "details": {
+    "ok": false,
+    "passed": 46,
+    "total": 49,
+    "fails": [
+     {
+      "name": "hud-extra.json loaded: raw team 1-4=1 / 5-8=2, gameSpeed 2, turbo true, 8 players",
+      "detail": "{\"schema\":\"hud-extra/2.1\",\"teams\":{\"1\":1,\"2\":1,\"3\":1,\"4\":1,\"5\":2,\"6\":2,\"7\":2,\"8\":2},\"gameSpeed\":2,\"turboEnabled\":true,\"players\":8,\"wondersP1\":0,\"researchPct\":59}"
+     },
+     {
+      "name": "stats tab4 technology: 3 age times from hud-players + explored/researchCount from VPM; research % is — for all (unresolved)",
+      "detail": "{\"k\":4,\"cells\":[\"00:01:16\",\"00:03:46\",\"00:05:45\",\"92\",\"65\",\"73\"],\"stars\":[false,false,true,false,false,true]}"
+     },
+     {
+      "name": "t90: playing across the A->B world boundary switches to track B by world time",
+      "detail": "{\"world\":62854,\"track\":\"A\",\"cur\":35.278,\"target\":35.278,\"ready\":4,\"err\":null}"
+     }
+    ],
+    "shots": 13,
+    "consoleErrors": [],
+    "cleanup": {
+     "count": 0,
+     "totalMB": 0,
+     "maxRendererMB": 0,
+     "procs": [],
+     "serverExited": true,
+     "remainingRun29Chrome": 0,
+     "freeMBAfterCleanup": 2730
+    },
+    "note": "same 3 known FAILs as 419 baseline: #1 old hud-extra schema assertion, #25 old tech expectation, #43 A->B rAF flaky"
+   }
+  },
+  {
+   "id": "stats_5pages_ssim",
+   "status": "PASS",
+   "new_this_round": true,
+   "evidence": [
+    "results/final-live-ssim.json",
+    "logs/final-live-ssim.log",
+    "shots/final-tab1..5.png"
+   ],
+   "details": {
+    "pages": [
+     {
+      "tab": 1,
+      "ssim": 0.983562,
+      "mae": 1.3735,
+      "png_sha256": "d4468d8b2b63de05902b89a4fcf82969c67c3f05e0db240c6aacc97fd7171c6e",
+      "png_bytes": 2363794
+     },
+     {
+      "tab": 2,
+      "ssim": 0.983291,
+      "mae": 1.3837,
+      "png_sha256": "ec266670b47c846173a858f4fdda6393140b4a4f7388d79de8a97f81f483dbcc",
+      "png_bytes": 2352251
+     },
+     {
+      "tab": 3,
+      "ssim": 0.981697,
+      "mae": 1.5012,
+      "png_sha256": "b964fa2795fbcdc52148b4965dfdfde8e228a3cf44ac9a13b584b3545f06279e",
+      "png_bytes": 2374364
+     },
+     {
+      "tab": 4,
+      "ssim": 0.981826,
+      "mae": 1.4731,
+      "png_sha256": "3e515d2aea90d2fabedd68cfc028767e46d9fa5b539ed6e9c21b1d129a08446d",
+      "png_bytes": 2371888
+     },
+     {
+      "tab": 5,
+      "ssim": 0.983708,
+      "mae": 1.3497,
+      "png_sha256": "99bbcc8a46e511bbfb25543362ce6c4147541a6716ce20a7558e3d4a83b65d25",
+      "png_bytes": 2336621
+     }
+    ],
+    "all_ge_0_98": true,
+    "all_equal_w3_r9_reference": true,
+    "expected_ssim": [
+     0.983562,
+     0.983291,
+     0.981697,
+     0.981826,
+     0.983708
+    ]
+   }
+  },
+  {
+   "id": "reference_world_18_frames",
+   "status": "EXEC_PASS_A1_FAIL",
+   "new_this_round": true,
+   "evidence": [
+    "results/live18-score.json",
+    "results/live-state.json",
+    "shots/live18/",
+    "logs/live18-score.log"
+   ],
+   "details": {
+    "n": 18,
+    "missing": [],
+    "world_mean": 0.5907641119677449,
+    "full_mean": 0.5742745905326926,
+    "world_min": 0.4436067587165988,
+    "world_max": 0.6332909054289995,
+    "full_min": 0.4636053263304491,
+    "full_max": 0.6175321424138889,
+    "mae_luma_mean": 20.968418718365125,
+    "r7_419_world_mean": 0.5848351886522747,
+    "r7_419_full_mean": 0.5703938858468345,
+    "equals_w1_fogfold_shot_count": 18,
+    "count_ge_098_world": 0,
+    "count_ge_098_full": 0,
+    "all_positive_vs_r7_419_world": true,
+    "interpretation": "18/18 new captures byte-identical to W1 R9 fogfold reference; 0/18 >= .98; A1 not met; improvement vs 419 on 18/18"
+   }
+  },
+  {
+   "id": "frame1200_golden",
+   "status": "PASS_NEW_GOLDEN",
+   "new_this_round": true,
+   "evidence": [
+    "shots/perf/r10-d5-clean-r1..r9-frame1200.png",
+    "results/perf/r10-d5-clean-r1..r9.json",
+    "results/frame1200-diff-vs-r7-419.json",
+    "results/frame1200-diff-vs-r5-538.json",
+    "results/frame1200-diff-vs-w1-gpu2-cand.json"
+   ],
+   "details": {
+    "sha256": "d4f3dcd4182972ee0ef272f5eb92a97bcc36e1acc7f6e1881c7ed441e0682a66",
+    "bytes": 3374140,
+    "size": [
+     1920,
+     1080
+    ],
+    "runs_9_9_same_sha": true,
+    "equals_w1_gpu_fogfold_reference": true,
+    "vs_r7_419": {
+     "identical": false,
+     "changed_pixels": 1740173,
+     "changed_pct": 83.9204,
+     "max_abs_diff_overall": 42,
+     "mean_abs_diff_per_channel_over_all_pixels_RGB": [
+      0.0,
+      7.193,
+      9.6157
+     ]
+    },
+    "vs_r5_538": {
+     "identical": false,
+     "changed_pixels": 1740873,
+     "changed_pct": 83.9541,
+     "max_abs_diff_overall": 220,
+     "mean_abs_diff_per_channel_over_all_pixels_RGB": [
+      1.3819,
+      7.7539,
+      9.7745
+     ]
+    }
+   }
+  },
+  {
+   "id": "headless_perf_quiet_prereg",
+   "status": "PASS_PREREG_9_OF_9",
+   "new_this_round": true,
+   "evidence": [
+    "results/perf-clean-preregistration.json",
+    "results/perf/r10-d5-clean-r1..r9.json",
+    "results/perf-clean-analysis.json",
+    "logs/perf-clean-run.log",
+    "shots/perf/r10-d5-clean-r1..r9-frame1200.png"
+   ],
+   "details": {
+    "prereg_sha256": "1cfd832a365ee58733363a533e7384ee373ca4cef1e5b440f18a053a382752c9",
+    "n": 9,
+    "outliers": [
+     "r10-d5-clean-r1",
+     "r10-d5-clean-r9"
+    ],
+    "itt_median": {
+     "draws_rAF_playing_interp": 69,
+     "drawCountInWindow": 73,
+     "p50": 83.3,
+     "p90": 100,
+     "activePaintRate": 1,
+     "rafActiveRate": 0.9857,
+     "trueDrawMsPerDraw": 10.81
+    },
+    "itt_range_trueDrawMs": [
+     10.48,
+     21.88
+    ],
+    "clean_n": 7,
+    "clean_median": {
+     "draws_rAF_playing_interp": 69,
+     "rafActiveRate": 0.9857,
+     "trueDrawMsPerDraw": 10.77
+    },
+    "w1_style_reference_only": {
+     "draws_rAF_playing_interp": 69.0,
+     "rafActiveRate": 0.9857,
+     "trueDrawMsPerDraw": 10.74
+    },
+    "criteria": [
+     {
+      "id": "no_fatal_no_consoleErrors_all",
+      "rule": "0 errors/fatal on 9/9",
+      "actual": "0 consoleErrors, 0 fatal over 9",
+      "pass": true
+     },
+     {
+      "id": "golden_shot_all",
+      "rule": "shot sha == d4f3dcd4182972ee0ef272f5eb92a97bcc36e1acc7f6e1881c7ed441e0682a66 on 9/9 (file hash verified)",
+      "actual": "9/9; unique shas=['d4f3dcd4182972ee0ef272f5eb92a97bcc36e1acc7f6e1881c7ed441e0682a66']",
+      "pass": true
+     },
+     {
+      "id": "inputs_ok_all",
+      "rule": "app sha d5d68549…, query empty, frame 1200, playMs 6000, disableGpu true on all",
+      "actual": "9/9",
+      "pass": true
+     },
+     {
+      "id": "median_playingDraws_W1_expected_65_69",
+      "rule": "median interp.playingDraws in [65,69] (W1 expected 67 ±2)",
+      "actual": 69,
+      "pass": true
+     },
+     {
+      "id": "median_p50_le_83_5",
+      "rule": "median raf p50 <= 83.5 ms",
+      "actual": 83.3,
+      "pass": true
+     },
+     {
+      "id": "median_p90_le_100_2",
+      "rule": "median raf p90 <= 100.2 ms",
+      "actual": 100,
+      "pass": true
+     },
+     {
+      "id": "median_activePaintRate_ge_0_999",
+      "rule": "median interp.activePaintRate >= 0.999 (W1 expected 1.0)",
+      "actual": 1,
+      "pass": true
+     },
+     {
+      "id": "median_rafActiveRate_ge_0_98",
+      "rule": "median raf.activeRafRate >= 0.98",
+      "actual": 0.9857,
+      "pass": true
+     },
+     {
+      "id": "median_trueDraw_in_10_31_11_31",
+      "rule": "median trueDrawMsPerDraw in [10.31,11.31] ms (W1 expected ~10.81 ±0.5; R9 fogfold 10.93 inside)",
+      "actual": 10.81,
+      "pass": true
+     }
+    ],
+    "criteria_passed": 9,
+    "criteria_total": 9,
+    "success_rule_met_all": true,
+    "w1_expected_reference": {
+     "playingDraws": 67,
+     "raf_p50_ms": 83.4,
+     "raf_p90_ms": 100.0,
+     "activePaintRate": 1.0,
+     "trueDrawMsPerDraw_approx": 10.81,
+     "consoleErrors": 0,
+     "shot_sha256_538": "bd82cca02b77017d1d5d45d8b7da387d1e9a570e989c9f4efbe8ed1d53090d74"
+    },
+    "caveats": [
+     "headless --disable-gpu, 6s window, shared host",
+     "pre-run gate load1<=8 only; r6 load1 rose to 16.69 at end but clean rule kept it",
+     "draws 69 is at prereg upper bound; not claim faster than W1/R9"
+    ]
+   }
+  },
+  {
+   "id": "full_tour_9487_liveness",
+   "status": "PASS",
+   "new_this_round": true,
+   "evidence": [
+    "results/full-tour.json",
+    "results/full-tour-perframe.json",
+    "results/journal/frames.jsonl",
+    "results/journal/proxy-errors.jsonl",
+    "logs/tour-node.log",
+    "logs/tour-wrapper.log"
+   ],
+   "details": {
+    "requested": 9487,
+    "attempted": 9487,
+    "firstIndex": 0,
+    "lastIndex": 9486,
+    "completedInOrder": true,
+    "dataOk": 9487,
+    "failed": 0,
+    "gaps": 0,
+    "drawObservedFrames": 9487,
+    "drawObservedPct": 100,
+    "checks_passed": 8,
+    "checks_total": 8,
+    "ok": true,
+    "liveness": {
+     "rafCallbacksDuringTour": 37146,
+     "renders0": 7,
+     "rendersEnd": 24520,
+     "rendersDuringTour": 24513
+    },
+    "timing": {
+     "wallMs": 3019979,
+     "avgMs": 238.69,
+     "p50Ms": 238.6,
+     "p90Ms": 392,
+     "p95Ms": 414.4,
+     "p99Ms": 476.4,
+     "maxMs": 1439.5
+    },
+    "outer_elapsed_approx": "~79m47s (11:04:40.755 -> 12:24:28.239 CST); JSON wallMs is internal 3,019,979ms, not outer elapsed",
+    "rc": 0,
+    "resume_segments": 1
+   }
+  },
+  {
+   "id": "full_tour_zero_error_image_integrity",
+   "status": "FAIL",
+   "new_this_round": true,
+   "evidence": [
+    "results/journal/proxy-errors.jsonl",
+    "results/full-tour.json",
+    "logs/tour-node.log",
+    "results/full-tour-perframe.json"
+   ],
+   "details": {
+    "proxy_errors_count": 9,
+    "proxy_errors_kind": "ECONNRESET -> upstream read ECONNRESET -> HTTP 502 to Chrome",
+    "unique_failed_urls": 8,
+    "url_repeated": "/renderpack/layers-lite-mask/703/p2-shadow.png x2",
+    "chrome_logEntries_error_count": 10,
+    "chrome_502_count": 9,
+    "legacy_404": "/ui-afri/civ/incas.png",
+    "after_ap_failedImgs": 8,
+    "after_spritesFailed": 1,
+    "after_font_missing": [
+     "缆"
+    ],
+    "consoleErrors": [],
+    "exceptions": 0,
+    "networkFailuresCount": 0,
+    "limit": "liveness/coverage PASS does not imply zero errors or pixel-complete frames; no per-frame screenshots of 9487; 9 failed URLs not cold-reverified this round; harness/proxy transfer issue, not proven product defect; report says 9x ECONNRESET/9x 502 NOT 8x ECONNRESET"
+   }
+  },
+  {
+   "id": "prod_unchanged_no_leaks",
+   "status": "PASS",
+   "new_this_round": true,
+   "evidence": [
+    "results/final-prod-state.txt",
+    "logs/snapshot-hashes.txt",
+    "logs/static-check.log"
+   ],
+   "details": {
+    "checked_at": "2026-12-22T04:32:51Z / 12:32:51 CST",
+    "public_app_sha256": "d5d68549ca59580c19d974b9986a59fb3c87234bb69a9edf014422e2ea9c4783",
+    "snapshot_app_sha256": "d5d68549ca59580c19d974b9986a59fb3c87234bb69a9edf014422e2ea9c4783",
+    "prod_pid_36892_alive": true,
+    "own_leftovers": 0
+   }
+  }
+ ],
+ "not_done": [
+  "A1 >= .98 not met (0/18)",
+  "9487 pixel-completeness / per-frame screenshots and cold re-check of the 9 failed URLs not done",
+  "run29 3 known FAILs not fixed",
+  "no source diff attribution by this black-box pass",
+  "metrics ledger/manifest not touched (lead responsibility)",
+  "real foreground/GPU performance not tested"
+ ],
+ "key_caveats_for_ledger": [
+  "Write N=9, 37.62 provisional, still UNSIGNED for perf; do not upgrade to signed based on this report alone",
+  "Use 9xECONNRESET/9xHTTP 502 and after.ap.failedImgs=8, Chrome logEntries=10 (9x502+1x404); not 8xECONNRESET",
+  "frame1200 golden is new d4f3...; old a710/f743/bd82 pins invalid for R10",
+  "9487: coverage/liveness PASS, zero-error/image-integrity FAIL",
+  "A1 remains FAIL 0/18 >= .98; 18/18 positive improvement vs 419",
+  "run29 46/49 with 3 known old-assertion fails"
+ ]
+}

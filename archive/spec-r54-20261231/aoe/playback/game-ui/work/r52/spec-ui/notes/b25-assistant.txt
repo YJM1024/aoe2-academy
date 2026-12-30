@@ -1,0 +1,107 @@
+[assistant • bash]
+{"description":"Scan widget draw function 0x102a7e6b8","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts; python3 xscan.py 102a7e6b8 102a7f400 | grep -E \"bl |fn=\" | head -60; python3 -c \"\nimport sys; sys.path.insert(0,'.')\nimport ui; print(ui.fsize(0x102a7e6b8))\""}
+
+[assistant • bash]
+{"description":"List BL calls inside 0x102a7e6b8 with sizes","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts; python3 - <<'EOF'\nimport sys; sys.path.insert(0,'.')\nimport ui, xscan\nf=0x102a7e6b8; e=f+ui.fsize(f)\nfor va,t,k in xscan.bl_all(f,e):\n    if k=='bl':\n        print('%x -> %x size=%d %s'%(va,t,ui.fsize(ui.fstart(t)), ui.fstart(t)==t and '' or '(mid fn %x)'%ui.fstart(t)))\nEOF"}
+
+[assistant • bash]
+{"description":"Find callers of 0x102a7e6b8","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts; python3 - <<'EOF'\nimport sys; sys.path.insert(0,'.')\nfrom q import callers\nimport ui\nfor a in [0x102a7e6b8,0x102a7a038]:\n    cs=callers(a)\n    print(hex(a), len(cs), [hex(ui.fstart(v)) for v,k in cs][:10])\nEOF"}
+
+[assistant • bash]
+{"description":"Map known functions to vtables","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts; python3 - <<'EOF'\nimport pickle\nruns=pickle.load(open('vtables.pkl','rb'))\ntargets=[0x102a781d8,0x102a6f6a4,0x102aa4394,0x102a7e6b8,0x102a6a760,0x102a83690,0x102a9ba70,0x102ab75f4]\nfor addr,cur in runs:\n    for t in targets:\n        if t in cur: print('vtable %x contains %x at slot %d'%(addr,t,cur.index(t)))\nEOF"}
+
+[assistant • bash]
+{"description":"Find generic property reader referenced by Base parser","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts; python3 - <<'EOF'\nimport sys; sys.path.insert(0,'.')\nfrom q import callers\nimport ui\nfrom dis2 import dis\ncs=callers(0x102a73cec); print('callers 102a73cec',len(cs),[hex(ui.fstart(v)) for v,k in cs][:10], hex(ui.fstart(0x102a73cec)), ui.fsize(0x102a73cec))\nD=None\nimport aoe\n# strings referenced in fn via fn_str map\nimport pickle\nm=pickle.load(open('fn_str_widgetui.pkl','rb'))\nprint(m.get(0x102a73cec))\n# also function containing 0x102a73cec\nprint(hex(ui.fstart(0x102a73cec)))\nfor f in [0x102a73cec]:\n    for va,t,k in __import__('xscan').bl_all(f,f+ui.fsize(f)):\n        if k=='bl': print('%x -> %x'%(va,t))\nEOF"}
+
+[assistant • bash]
+{"description":"Search extracted widgetui JSON locations","command":"cd /Users/yangjunmin/dsh-workspaces/aoe; ls work/r33 2>/dev/null | head; ls playback/ui/work/view 2>/dev/null | head; find / -maxdepth 6 -type d -name \"widgetui\" 2>/dev/null | head -5"}
+
+[assistant • bash]
+{"description":"Search where widgetui resource paths appear","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts; python3 - <<'EOF'\nimport sys; sys.path.insert(0,'.')\nimport aoe\nD=aoe.data()\nfor pat in [b'widgetui/mappanel.json', b'mappanel.json', b'widgetui/']:\n    i=0; c=[]\n    while True:\n        i=D.find(pat,i)\n        if i<0: break\n        c.append(hex(aoe.BASE+i)); i+=1\n        if len(c)>10: break\n    print(pat, c[:10])\nEOF"}
+
+[assistant • bash]
+{"description":"Locate extracted widgetui json tree","command":"cd /Users/yangjunmin/dsh-workspaces/aoe; ls; ls playback/ui 2>/dev/null | head; ls playback/ui/data 2>/dev/null | head"}
+
+[assistant • bash]
+{"description":"Check extracted widgetui JSON set","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/ui; ls evidence extracted | head -30; ls extracted/* 2>/dev/null | head -20"}
+
+[assistant • bash]
+{"description":"Find available widgetui JSON extracts","command":"cd /Users/yangjunmin/dsh-workspaces/aoe; grep -rl \"StateMaterials\" --include=*.json --include=*.jsonl playback/ui playback/game-ui/data playback/game-ui/public 2>/dev/null | head -5; ls playback/ui/work | head; find /Users/yangjunmin/dsh-workspaces/aoe -maxdepth 3 -type d -name \"*extract*\" | head"}
+
+[assistant • bash]
+{"description":"Find which workspace dirs hold widgetui JSON","command":"cd /Users/yangjunmin/dsh-workspaces/aoe; for d in work/* playback/ui/work playback/game-ui/data playback/game-ui/work; do [ -d \"$d\" ] || continue; done; ls -d work/*/*widget* 2>/dev/null | head; grep -rl \"UserStates\" playback/game-ui/data/*.json 2>/dev/null | head -3; ls analysis*/ 2>/dev/null | head -30"}
+
+[assistant • bash]
+{"description":"Inspect HUD layout data files","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/data; ls -la *.json | head -20; python3 - <<'EOF'\nimport json\nfor f in ['hud-layout.json','hud-extra.json','reference.json','meta.json']:\n    try:\n        d=json.load(open(f))\n    except Exception as e:\n        print(f,'ERR',e); continue\n    print('==',f, type(d), list(d)[:15] if isinstance(d,dict) else len(d))\n    if isinstance(d,dict):\n        for k in list(d)[:5]:\n            v=d[k]\n            print('  ',k, str(v)[:200])\nEOF"}
+
+[assistant • bash]
+{"description":"Resolve vtables to class names via typeinfo pointers","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts; python3 - <<'EOF'\nimport sys,struct,pickle; sys.path.insert(0,'.')\nimport aoe\nD=aoe.data(); BASE=aoe.BASE\ndef readq(va):\n    o=va-BASE\n    if o<0 or o+8>len(D): return None\n    v=struct.unpack_from('<Q',D,o)[0]\n    if (v>>48)==0x0010: return 0x100000000+(v&0xFFFFFFFFF)\n    if 0x1000000000000000 <= v < 0x1002000000000000: return (v&0xFFFFFFFFF)|0x100000000\n    return v\nruns=pickle.load(open('vtables.pkl','rb'))\nout=[]\ndef cstr(va,maxn=200):\n    o=va-BASE; b=D[o:o+maxn]; z=b.find(b'\\0'); return b[:z]\nok=0\nfor addr,cur in runs:\n    ti=readq(addr-8)\n    if ti is None: continue\n    # Itanium: typeinfo: vtableptr(8), nameptr(8) at +8... for class typeinfo: [vptr][name]\n    nm=readq(ti+8)\n    s=''\n    if nm:\n        b=cstr(nm,160)\n        try: s=b.decode()\n        except: s=repr(b)\n    else:\n        # may be Si/Ss basic or pointer\n        b=cstr(ti,80); s='RAW:'+repr(b[:60])\n    out.append((addr,len(cur),s))\n    if s.startswith('N'): ok+=1\nprint('resolved',ok,'of',len(runs))\nfor addr,n,s in out[:130]:\n    print('%x n=%2d %s'%(addr,n,s[:120]))\npickle.dump(out,open('vtable_names.pkl','wb'))\nEOF"}
+
+[assistant • bash]
+{"description":"Read typeinfo pointers around unresolved vtables","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts; python3 - <<'EOF'\nimport sys,struct; sys.path.insert(0,'.')\nimport aoe\nD=aoe.data(); BASE=aoe.BASE\nfor addr in [0x1049cfca0,0x1049cfe78,0x1049d00a8,0x1049d03d0,0x1049d2590,0x1049d3b70,0x104a2b4a8]:\n    o=addr-16-BASE\n    qs=struct.unpack_from('<QQ',D,o)\n    print(hex(addr), [hex(x) for x in qs])\n    # try to read pointer targets\n    for q in qs:\n        if 0x100000000<=q<0x120000000:\n            o2=q-BASE\n            print('   target at %x: %r'%(q, D[o2:o2+32]))\nEOF"}
+
+[assistant • search_context]
+{"query":"r52-spec-ui 界面 规范 交付 FULL-UI"}
+
+[assistant • bash]
+{"description":"List spec-ui working files and notes","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui; ls -la; ls -la scripts | head -50; wc -c *.md 2>/dev/null"}
+
+[assistant • bash]
+{"description":"Inspect evidence files and helper scripts","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui; ls -la evidence; for f in evidence/*; do echo \"== $f\"; head -c 800 \"$f\"; echo; done | head -100; echo ---; cat scripts/ui.py scripts/probe.py scripts/xscan.py scripts/q.py scripts/callers.py"}
+
+[assistant • bash]
+{"description":"Check existing r52 docs for coordination","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52; ls spec-flow spec-fx spec-state spec-inventory 2>/dev/null; ls *.md 2>/dev/null; head -50 ROUND-PLAN.md"}
+
+[assistant • bash]
+{"description":"Read spec-flow summary and pipeline headings","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52; cat spec-flow/SUMMARY-TO-LEAD.md; echo ====; grep -n \"^#\" spec-flow/PIPELINE.md | head -60"}
+
+[assistant • bash]
+{"description":"List old p1 spec files for UI lines","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/work/p1-spec/p1-arch/merged/canonical; ls; for d in p1-hud p1-controls p1-menus p1-overlays; do echo \"== $d\"; wc -l $d/*.md 2>/dev/null | tail -5; done"}
+
+[assistant • bash]
+{"description":"Skim old HUD spec headings and opening items","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/work/p1-spec/p1-arch/merged/canonical; sed -n 1,80p p1-hud/SPEC.md"}
+
+[assistant • bash]
+{"description":"Inspect helper scripts contents","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts; cat aoe.py dis2.py index.py mkindex.py parsers.pkl 2>/dev/null | head -150"}
+
+[assistant • bash]
+{"description":"Inspect parsers and widget class lists","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts; python3 -c \"\nimport pickle\np=pickle.load(open('parsers.pkl','rb')); print(len(p));\nfor k,v in (p.items() if isinstance(p,dict) else enumerate(p)): print(k,v)\n\"; head -40 ../evidence/widget_classes.txt; wc -l ../evidence/widget_classes.txt ../evidence/uistrings_104188000.txt"}
+
+[assistant • decompress]
+{"blockId":"b15"}
+
+[assistant • decompress]
+{"blockId":"b13"}
+
+[assistant • bash]
+{"description":"Survey b13 content for structured notes","command":"f=/var/folders/78/j_p6s8354dxb3362qpk1gntm0000gn/T/acp-decompress-b13-da792bd8-b1c1-4470-82c7-810532bcfd7e.txt; wc -l $f; grep -n \"^##\\|^# \\|^\\[\" $f | head -40"}
+
+[assistant • bash]
+{"description":"Read key part of b13 notes","command":"f=/var/folders/78/j_p6s8354dxb3362qpk1gntm0000gn/T/acp-decompress-b13-da792bd8-b1c1-4470-82c7-810532bcfd7e.txt; sed -n 173,300p $f"}
+
+[assistant • bash]
+{"description":"Check FontIndex field offset","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts && PYTHONPATH=/private/tmp/pycam python3 - <<'EOF'\nfrom aoe import *\nprint(dis(0x102a76f00, 60))\nEOF"}
+
+[assistant • bash]
+{"description":"Dump serializer key strings","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts && PYTHONPATH=/private/tmp/pycam python3 - <<'EOF'\nfrom aoe import *\nd=data()\ndef s(va):\n    e=d.index(b'\\0', va-BASE); return d[va-BASE:e].decode('utf-8','replace')\nfor va in [0x10418964a,0x10418964f,0x104189659,0x104189663,0x1041896bf]:\n    print(hex(va), repr(s(va)))\nEOF"}
+
+[assistant • bash]
+{"description":"Read font parser near UserStates","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts && PYTHONPATH=/private/tmp/pycam python3 - <<'EOF'\nfrom aoe import *\nprint(dis(0x102a764c0, 110))\nEOF"}
+
+[assistant • bash]
+{"description":"Survey b15 decompressed content structure","command":"f=/var/folders/78/j_p6s8354dxb3362qpk1gntm0000gn/T/acp-decompress-b15-d45aa03c-e5d3-4ba6-8189-c022649d4df4.txt; wc -l $f; grep -n \"^\\[assistant\\|^\\[tool\\|^\\[user\" $f | head -70"}
+
+[assistant • bash]
+{"description":"Read tail notes of b15","command":"f=/var/folders/78/j_p6s8354dxb3362qpk1gntm0000gn/T/acp-decompress-b15-d45aa03c-e5d3-4ba6-8189-c022649d4df4.txt; sed -n 4174,4377p $f | cut -c1-400"}
+
+[assistant • bash]
+{"description":"Find widget class name strings","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts && python3 - <<'EOF' > ../evidence/widget_classes.txt\nimport re\nBIN='/Users/yangjunmin/Library/Application Support/Steam/steamapps/common/AoE2DE/Age Of Empires II.app/Contents/MacOS/Age Of Empires II'\nd=open(BIN,'rb').read()\npat=re.compile(rb'widgetui[0-9
+
+[assistant • bash]
+{"description":"Show unique widget class names","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui && grep -oE \"widgetui[0-9]+(UIWidget|UIWidgetManager|UIWidgetCollection|UIWidgetFactory)[A-Za-z0-9_]*\" evidence/widget_classes.txt | sort -u | head -60; echo ---; grep -c . evidence/widget_classes.txt; grep -E \"UIWidget[A-Z]|UIWidgetManager\" evidence/widget_class
+
+[assistant • bash]
+{"description":"Review widget drawing tail function strings","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts; python3 - <<'EOF'\nimport sys; sys.path.insert(0,'.')\nimport ui\nfrom dis2 import dis, istr\n# Look at font stack / text renderer functions: find what 0x102a781d8 (draw?) calls\nimport xscan\nfor f in [0x102a781d8,0x1029fc08c]:\n    print('== %x size %d'%(f,ui.fsize(f)))\n    for va,t,k in xscan.bl_all(f,f+ui.fsize(f))[:40]:\n        print('%x %s %x'%(va,k,t))\nEOF"}
+
+[assistant • bash]
+{"description":"Disassemble anchor layout function","command":"cd /Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r52/spec-ui/scripts; python3 - <<'EOF'\nimport sys; sys.path.insert(0,'.')\nfrom dis2 import dis\nimport ui\nf=0x102a6a760\nprint('size',ui.fsize(f))\nprint(dis(f, min(ui.fsize(f)//4, 200)))\nEOF"}

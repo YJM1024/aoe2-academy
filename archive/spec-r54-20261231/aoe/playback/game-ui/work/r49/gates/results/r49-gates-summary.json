@@ -1,0 +1,1006 @@
+{
+  "schema": "r49-gates-summary/1",
+  "generatedAt": "2026-12-28T16:44:48.579Z",
+  "owner": "r49-gates-rerun",
+  "purpose": "R49 live-default gates: rerun C1/C3 against default public app.js 0710984e after the R48 speed-merge (speed map + FASTCATCH default ON)",
+  "app": {
+    "file": "playback/game-ui/public/app.js",
+    "sha256": "0710984e9dce0c5703478eaa67e9f3f78a562e2023ad2b6fee8c08f759fb0b0e",
+    "bytes": 424551,
+    "expectedSha": "0710984e9dce0c5703478eaa67e9f3f78a562e2023ad2b6fee8c08f759fb0b0e",
+    "unchanged": true
+  },
+  "publicUnchanged": [
+    {
+      "file": "public/app.js",
+      "bytes": 424551,
+      "sha256": "0710984e9dce0c5703478eaa67e9f3f78a562e2023ad2b6fee8c08f759fb0b0e",
+      "mtime": "2026-12-28T15:21:03.996Z"
+    },
+    {
+      "file": "public/app.css",
+      "bytes": 29308,
+      "sha256": "868f40f1c0d7f4b9e770a0aa8fe4a923e070c1b0158c9c5c3eeea0ac5b3074a3",
+      "mtime": "2026-12-27T21:12:42.726Z"
+    },
+    {
+      "file": "public/index.html",
+      "bytes": 21839,
+      "sha256": "68584084ddc37b849bf687b752cf121672d6ed5a2c32d94fc95c3258e9dd245a",
+      "mtime": "2026-12-28T01:48:23.849Z"
+    },
+    {
+      "file": "public/ui-fonts.js",
+      "bytes": 14378,
+      "sha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+      "mtime": "2026-12-21T17:56:37.245Z"
+    },
+    {
+      "file": "server.mjs",
+      "missing": true
+    }
+  ],
+  "c1": {
+    "script": "scripts/run29_mac.mjs",
+    "variant": "prod-r24-0710984e",
+    "result": "results/run29-hud-verify-prod-r24-0710984e.json",
+    "log": "logs/r49-gates-c1.log",
+    "ok": true,
+    "total": 73,
+    "pass": 65,
+    "fail": 0,
+    "na": 8,
+    "oldList": {
+      "total": 54,
+      "pass": 46,
+      "fail": 0,
+      "na": 8
+    },
+    "supplementary": {
+      "total": 19,
+      "pass": 19,
+      "fail": 0
+    },
+    "consoleErrors": 0,
+    "naReasons": [
+      {
+        "name": "6780: scoreboard DOM order = team1 P4,P3,P2,P1 then team2 P8,P7,P6,P5",
+        "status": "N/A"
+      },
+      {
+        "name": "6780: dual scores are floor(current)/floor(team mean): P4 18978/16401, P5 5379/8546",
+        "status": "N/A"
+      },
+      {
+        "name": "6780: no score title; each row has civ emblem + age badge; P5 row is struck (lost)",
+        "status": "N/A"
+      },
+      {
+        "name": "6780: player-colour blocks/name text (P4 yellow, P3 green, P2 red, P1 blue); P5 struck",
+        "status": "N/A"
+      },
+      {
+        "name": "R2-03: clock DOM = HH:MM:SS + (快 - 2.0) (极限); native hides clock sub/badge/seekbar",
+        "status": "N/A"
+      },
+      {
+        "name": "9486: order = P3,P4,P2,P1,P8,P7,P5,P6",
+        "status": "N/A"
+      },
+      {
+        "name": "9486: denominators 25686 (team1) / 7158 (team2); P3 29456/25686, P6 5383/7158",
+        "status": "N/A"
+      },
+      {
+        "name": "9486: four lost team-2 rows struck (P8,P7,P5,P6), team-1 rows not",
+        "status": "N/A"
+      }
+    ],
+    "shots": 16,
+    "shotsDir": "shots/run29-0710984e",
+    "note": "all 8 N/A are DOM assertions superseded by the canvas scoreboard default since R38 (same as r44 baseline)"
+  },
+  "c2": {
+    "scripts": [
+      {
+        "gate": "rules",
+        "script": "scripts/r30_rules.mjs",
+        "result": "results/r49-gates-rules.json",
+        "log": "logs/r49-gates-rules.log",
+        "total": 35,
+        "pass": 34,
+        "fail": 0,
+        "na": 1,
+        "ok": true,
+        "exceptions": 0,
+        "consoleErrors": 0,
+        "httpErrors": 0,
+        "naItems": [
+          {
+            "name": "CAM-15 numerical height probe",
+            "ok": null,
+            "status": "N/A",
+            "reason": "worldToScreen is module-scoped (not a global after bundling/module evaluation)"
+          }
+        ]
+      },
+      {
+        "gate": "smoke",
+        "script": "scripts/r39_smoke.mjs",
+        "result": "results/r49-gates-smoke.json",
+        "log": "logs/r49-gates-smoke.log",
+        "total": 38,
+        "pass": 38,
+        "fail": 0,
+        "na": 0,
+        "ok": true,
+        "exceptions": 0,
+        "consoleErrors": 0,
+        "httpErrors": 0
+      },
+      {
+        "gate": "ctl",
+        "script": "scripts/probe_r40_ctl.mjs",
+        "result": "results/r49-gates-ctl.json",
+        "log": "logs/r49-gates-ctl.log",
+        "total": 13,
+        "pass": 13,
+        "fail": 0,
+        "na": 0,
+        "ok": true,
+        "exceptions": 0,
+        "consoleErrors": 0,
+        "httpErrors": 0
+      },
+      {
+        "gate": "av",
+        "script": "scripts/r40_av_smoke.mjs",
+        "result": "results/r49-gates-av.json",
+        "log": "logs/r49-gates-av.log",
+        "total": 27,
+        "pass": 27,
+        "fail": 0,
+        "na": 0,
+        "ok": true,
+        "exceptions": 0,
+        "consoleErrors": 0,
+        "httpErrors": 0
+      },
+      {
+        "gate": "flags",
+        "script": "scripts/probe_merge_flags.mjs",
+        "result": "results/r49-gates-flags.json",
+        "log": "logs/r49-gates-flags.log",
+        "total": 21,
+        "pass": 21,
+        "fail": 0,
+        "na": 0,
+        "ok": true,
+        "exceptions": 0,
+        "consoleErrors": 0,
+        "httpErrors": 0
+      },
+      {
+        "gate": "hudfaces",
+        "script": "scripts/probe_hudfaces.mjs",
+        "result": "results/r49-gates-hudfaces.json",
+        "log": "logs/r49-gates-hudfaces.log",
+        "total": 9,
+        "pass": 9,
+        "fail": 0,
+        "na": 0,
+        "ok": true,
+        "exceptions": 0,
+        "consoleErrors": 0,
+        "httpErrors": 0
+      },
+      {
+        "gate": "terlayer",
+        "script": "scripts/probe_terlayer.mjs",
+        "result": "results/r49-gates-terlayer.json",
+        "log": "logs/r49-gates-terlayer.log",
+        "total": 4,
+        "pass": 4,
+        "fail": 0,
+        "na": 0,
+        "ok": true,
+        "exceptions": 0,
+        "consoleErrors": 0,
+        "httpErrors": 0
+      },
+      {
+        "gate": "checks31",
+        "script": "scripts/r31_checks.mjs",
+        "result": "results/r49-gates-checks31.json",
+        "log": "logs/r49-gates-checks31.log",
+        "total": 33,
+        "pass": 33,
+        "fail": 0,
+        "na": 0,
+        "ok": true,
+        "exceptions": 0,
+        "consoleErrors": 0,
+        "httpErrors": 0
+      },
+      {
+        "gate": "capture",
+        "script": "scripts/capture_merge.mjs",
+        "result": "results/r49-gates-capture.json",
+        "log": "logs/r49-gates-capture.log",
+        "ok": true,
+        "ids": 18,
+        "records": 36,
+        "variants": [
+          "cand",
+          "base"
+        ],
+        "sameSha": 18,
+        "differentSha": []
+      }
+    ],
+    "totals": {
+      "pass": 179,
+      "fail": 0,
+      "na": 1,
+      "captureScenarios": 18,
+      "captureVariants": 2,
+      "captureRecords": 36
+    },
+    "note": "rules 35 = 34 pass + 1 N/A (CAM-15 numerical height probe, worldToScreen module-scoped); sum of pass over 8 check scripts = 179, N/A = 1, fail = 0. capture is a screenshot-comparison gate (no pass/fail checks): 18 scenarios x 2 variants (cand/base), 18/18 same sha256."
+  },
+  "c3": {
+    "scripts": [
+      "scripts/run-r29.mjs",
+      "scripts/probe-r29.mjs",
+      "scripts/run29_mac.mjs",
+      "scripts/transport.mjs",
+      "scripts/page-helpers.mjs"
+    ],
+    "final": {
+      "result": "results/report-0710984e.json",
+      "log": "logs/r49-gates-c3r3-c3.log",
+      "shotsDir": "shots-0710984e",
+      "checksPass": 113,
+      "checksTotal": 113,
+      "pass": true,
+      "errors": 0,
+      "servedSha256": "0710984e9dce0c5703478eaa67e9f3f78a562e2023ad2b6fee8c08f759fb0b0e",
+      "expectedSha": "0710984e9dce0c5703478eaa67e9f3f78a562e2023ad2b6fee8c08f759fb0b0e",
+      "appMatches": true,
+      "sectionsSummary": {
+        "defaultInventory": {
+          "pass": true,
+          "ok": 13,
+          "total": 13
+        },
+        "ageBar": {
+          "pass": true,
+          "ok": 4,
+          "total": 4
+        },
+        "selectionDefault": {
+          "pass": true,
+          "ok": 11,
+          "total": 11
+        },
+        "minimap": {
+          "pass": true,
+          "ok": 12,
+          "total": 12
+        },
+        "minimapButtons": {
+          "pass": true,
+          "ok": 6,
+          "total": 6
+        },
+        "endPrompt": {
+          "pass": true,
+          "ok": 14,
+          "total": 14
+        },
+        "restoreSwitches": {
+          "pass": true,
+          "ok": 7,
+          "total": 7
+        },
+        "mainmenuOptIn": {
+          "pass": true,
+          "ok": 5,
+          "total": 5
+        },
+        "nativeOptIn": {
+          "pass": true,
+          "ok": 3,
+          "total": 3
+        },
+        "optionsOverlay": {
+          "pass": true,
+          "ok": 12,
+          "total": 12
+        },
+        "restartConfirm": {
+          "pass": true,
+          "ok": 11,
+          "total": 11
+        },
+        "statsFooter": {
+          "pass": true,
+          "ok": 10,
+          "total": 10
+        },
+        "hygiene": {
+          "pass": true,
+          "ok": 5,
+          "total": 5
+        }
+      },
+      "liveFollow": {
+        "pass": true,
+        "checks": "113/113",
+        "lastFrame": 5770,
+        "lastU": 118.71776621736026,
+        "lastBbox": {
+          "minX": 124,
+          "maxX": 247,
+          "minY": 51,
+          "maxY": 117,
+          "w": 124,
+          "h": 67
+        },
+        "distinctCams": 4,
+        "distinctPositions": 2,
+        "playbackEnd": {
+          "frame": 5771,
+          "cam": {
+            "u": 119.16503390514434,
+            "v": -4.983819610044399,
+            "s": 1
+          }
+        }
+      }
+    },
+    "failedAttempts": [
+      {
+        "result": "results/report-0710984e-run1-timing.json",
+        "log": "logs/r49-gates-c3-run1-timing.log",
+        "pass": false,
+        "checksPass": 112,
+        "checksTotal": 113,
+        "onlyFail": "minimap liveFollow.playbackBoxMoved",
+        "liveFollow": {
+          "pass": false,
+          "checks": "112/113",
+          "lastFrame": 5770,
+          "lastU": 118.41866022901601,
+          "lastBbox": {
+            "minX": 123,
+            "maxX": 246,
+            "minY": 51,
+            "maxY": 117,
+            "w": 124,
+            "h": 67
+          },
+          "distinctCams": 3,
+          "distinctPositions": 1,
+          "playbackEnd": {
+            "frame": 5771,
+            "cam": {
+              "u": 128.2341,
+              "v": -4.983817999999999,
+              "s": 1
+            }
+          }
+        }
+      },
+      {
+        "result": null,
+        "log": "logs/r49-gates-c3r2-c3.log",
+        "pass": false,
+        "checksPass": 112,
+        "checksTotal": 113,
+        "onlyFail": "minimap liveFollow.playbackBoxMoved",
+        "liveFollow": {
+          "lastFrame": 5770,
+          "lastU": 118.41,
+          "lastBbox": "minX 123 (from earlier log read)",
+          "distinctCams": 3
+        },
+        "note": "attempt-2 JSON was overwritten by attempt-3 in place (same TAG output name report-0710984e.json); its log is retained and the SUMMARY line reads 112/113 pass=false, single FAIL liveFollow.playbackBoxMoved"
+      }
+    ],
+    "timingNote": "liveFollow.playbackBoxMoved drives play() for 12 s and samples ~20 times; it passes once the minimap viewport box minX (warm stroke of the current camera) crosses 123 -> 124 px. Attempts 1-2 sampled last at frame 5770 with camera u=118.42/118.41 (expected left 124.53; measured bbox left 123, within the 2.5 px judgeLegacy tolerance, judgeLegacy ok for every sample); attempt 3 last sample frame 5770 u=118.72, box 124 -> pass. Test is sampling-time sensitive at the 12 s window boundary; the camera advances (distinctCams 3-4) and tap follows the camera in every run. Not a functional regression; r44 baseline pass also had u=118.72/box 124.",
+    "order": {
+      "script": "scripts/r44_order_control.mjs",
+      "result": "order/results/r44-order-control-0710984e.json",
+      "log": "order/logs/r28-order-control-server-0710984e.log",
+      "total": 11,
+      "pass": 11,
+      "fail": 0,
+      "ok": true,
+      "exceptions": 0,
+      "consoleErrors": 0
+    }
+  },
+  "lock": {
+    "dir": "playback/game-ui/work/r49/.chrome-lock",
+    "owner": "r49-gates",
+    "queue": [
+      "r49-tour 23:29-00:02",
+      "r49-visual vis2 00:08:15-00:08:43",
+      "r49-perf N=5 00:09:22-00:20:42",
+      "r49-gates 00:21:34-00:31:07 (remainder), 00:32:37-00:35:24 (c3 r2), 00:39:35-00:42:25 (c3 r3)"
+    ],
+    "earlyRelease": "00:08:13 per Lead LOCK-QUEUE after c1 landed 00:07:42",
+    "finalRelease": "00:42:25"
+  },
+  "manifest": {
+    "results": [
+      {
+        "file": "results/merge-flags.json",
+        "bytes": 801549,
+        "mtime": "2026-12-28T16:29:30.159Z",
+        "sha256": "c2fc16c782a670b9b1b239af69bb045b411b065f7beaf5622f574f69f3d2da5d"
+      },
+      {
+        "file": "results/preflight-0710984e.json",
+        "bytes": 130,
+        "mtime": "2026-12-28T16:39:35.273Z",
+        "sha256": "606ce334761044465d9d26fc8e2cbb3d49ae3e10b572835143b207f9278622fe"
+      },
+      {
+        "file": "results/r49-gates-av.json",
+        "bytes": 152276,
+        "mtime": "2026-12-28T16:25:13.551Z",
+        "sha256": "9e83aae8e9e3a6fbf19bfbfafa0843346881ccb7f1b09321ae830e965ebf4eb6"
+      },
+      {
+        "file": "results/r49-gates-capture.json",
+        "bytes": 898883,
+        "mtime": "2026-12-28T16:31:07.716Z",
+        "sha256": "eba9ee212b30113737ddbbf55195b5a40d847bc8ebfc41476391de5ca0e0cdbf"
+      },
+      {
+        "file": "results/r49-gates-checks31.json",
+        "bytes": 284692,
+        "mtime": "2026-12-28T16:26:27.171Z",
+        "sha256": "b1137e885e4926a09cd0d32bd9b728bf6e74f1403d9d0fb6b145d331ea1ebe88"
+      },
+      {
+        "file": "results/r49-gates-ctl.json",
+        "bytes": 113831,
+        "mtime": "2026-12-28T16:24:51.478Z",
+        "sha256": "5e680d9ff2682601b1bbb50c0f1f28c5d83803ffd5a4cebafca112565dbf9307"
+      },
+      {
+        "file": "results/r49-gates-flags.json",
+        "bytes": 801549,
+        "mtime": "2026-12-28T16:29:31.700Z",
+        "sha256": "c2fc16c782a670b9b1b239af69bb045b411b065f7beaf5622f574f69f3d2da5d"
+      },
+      {
+        "file": "results/r49-gates-hudfaces.json",
+        "bytes": 99311,
+        "mtime": "2026-12-28T16:25:28.119Z",
+        "sha256": "f57a3dbda9fca46299fa1e7992123f8b1286c08126e27130d3abc74f7090ff98"
+      },
+      {
+        "file": "results/r49-gates-rules.json",
+        "bytes": 142476,
+        "mtime": "2026-12-28T16:26:46.123Z",
+        "sha256": "6a8e4ae829e45767c5f526db6f8f05877dd2b8c5869bb24e228b240334188e02"
+      },
+      {
+        "file": "results/r49-gates-smoke.json",
+        "bytes": 465899,
+        "mtime": "2026-12-28T16:27:49.590Z",
+        "sha256": "a135e07211a4de524dae3e1aaf76c2b357d9c5939fc4b3365ba37becb5b0cd46"
+      },
+      {
+        "file": "results/r49-gates-terlayer.json",
+        "bytes": 95938,
+        "mtime": "2026-12-28T16:25:43.615Z",
+        "sha256": "6a3625e049695790e3402e035491dfe8a0b1d550e693471f1c22c6420dc288d9"
+      },
+      {
+        "file": "results/report-0710984e-run1-timing.json",
+        "bytes": 162505,
+        "mtime": "2026-12-28T16:32:24.371Z",
+        "sha256": "ac6eba3c235174946fc87dbd5924b3d5d5b75e588404d7b5197dd899cc4386b1"
+      },
+      {
+        "file": "results/report-0710984e.json",
+        "bytes": 162368,
+        "mtime": "2026-12-28T16:42:25.361Z",
+        "sha256": "2a19652988a94a6c405709bd5b10a2144d295cf177dd241b1cec18bbbac47f99"
+      },
+      {
+        "file": "results/run29-hud-verify-prod-r24-0710984e.json",
+        "bytes": 159381,
+        "mtime": "2026-12-28T16:07:42.497Z",
+        "sha256": "acbff4db42c61bf6d78c6c64d474d08449c37016c6f7df7ff17565cdeff41fd6"
+      },
+      {
+        "file": "results/snapshot-hashes-0710984e.json",
+        "bytes": 469,
+        "mtime": "2026-12-28T16:39:35.274Z",
+        "sha256": "097a287d47c480b19d7e7c749a53ef66e8fa769acad64d9d1498db8515c2f00a"
+      }
+    ],
+    "scripts": [
+      {
+        "file": "scripts/capture_merge.mjs",
+        "bytes": 23435,
+        "mtime": "2026-12-28T15:27:44.878Z",
+        "sha256": "2f99318f523e5ba4f8437ccececf4fbcd0ea4f48f7ccd0732c7bfcbe8fa7d185"
+      },
+      {
+        "file": "scripts/check_patch.mjs",
+        "bytes": 9358,
+        "mtime": "2026-12-28T15:27:44.879Z",
+        "sha256": "6751ab9b02640268ebd17b2236abc2615a7a822b0ea8242bf405ee05eda9354a"
+      },
+      {
+        "file": "scripts/compare_png.mjs",
+        "bytes": 4577,
+        "mtime": "2026-12-28T15:27:44.879Z",
+        "sha256": "3767f433732a900f09474f77ebd9308a90603c1a719712c8bce5776b03035c4c"
+      },
+      {
+        "file": "scripts/diffpix.mjs",
+        "bytes": 825,
+        "mtime": "2026-12-28T15:27:44.880Z",
+        "sha256": "b41c4a3cc718e46b10112becde88dc0aa2cf2990126965c3fe1a61bf1bf798f9"
+      },
+      {
+        "file": "scripts/live_check_r44.mjs",
+        "bytes": 2246,
+        "mtime": "2026-12-28T15:27:44.880Z",
+        "sha256": "06f7e7c98cea650df9e8f33c9463a70c496f69186136a13a4eb9a5d979aa7286"
+      },
+      {
+        "file": "scripts/make_gate_summary_r44.mjs",
+        "bytes": 13168,
+        "mtime": "2026-12-28T15:27:44.881Z",
+        "sha256": "37368d576667063be11db86251750ba5fdf707bd227e443d0c82e5e5052bdcdd"
+      },
+      {
+        "file": "scripts/make_gate_summary_r44.pre-r2.mjs",
+        "bytes": 12086,
+        "mtime": "2026-12-28T15:27:44.882Z",
+        "sha256": "0d6ac85b2bc37387788a6b86d440ae00f8009d278c862c2ebc6ddcc8f0c3655b"
+      },
+      {
+        "file": "scripts/make_r49_summary.mjs",
+        "bytes": 9930,
+        "mtime": "2026-12-28T16:44:48.509Z",
+        "sha256": "51f3a6288b7865fc614cb7a855770358cc51660a56ca6013a8df3ee8095753f0"
+      },
+      {
+        "file": "scripts/page-helpers.mjs",
+        "bytes": 8389,
+        "mtime": "2026-12-28T15:35:48.373Z",
+        "sha256": "6d7371a82031cf99f652865c710142b96c182957a4a07309f5cbad7d1222163c"
+      },
+      {
+        "file": "scripts/pixdiff18.mjs",
+        "bytes": 1410,
+        "mtime": "2026-12-28T15:27:44.882Z",
+        "sha256": "b333159e754e912a7e2ad224298577bf55120ceea7130ef131fe5c462d2011aa"
+      },
+      {
+        "file": "scripts/probe-r29.mjs",
+        "bytes": 140044,
+        "mtime": "2026-12-28T15:35:48.365Z",
+        "sha256": "b866a1a1b244d69079906be86f14ce6fc00b14226c10041c8065bd551e819343"
+      },
+      {
+        "file": "scripts/probe_fastcatch.mjs",
+        "bytes": 20796,
+        "mtime": "2026-12-28T15:27:44.883Z",
+        "sha256": "c8a6b511aca1b9861eb4c266a67f5408811c8a1a99072cd40da13b2cdf9a9d1d"
+      },
+      {
+        "file": "scripts/probe_hudfaces.mjs",
+        "bytes": 9852,
+        "mtime": "2026-12-28T15:27:44.883Z",
+        "sha256": "bfc9bec0c1ec08ffbb8174c1e4f0b51689095d0e7499891fc243b8a93277f499"
+      },
+      {
+        "file": "scripts/probe_lifecycle.mjs",
+        "bytes": 15079,
+        "mtime": "2026-12-28T15:27:44.884Z",
+        "sha256": "52dbaaaa3498613d523ec932589bbf25334a0b96707a77af809102cbff6783d9"
+      },
+      {
+        "file": "scripts/probe_lifecycle_r48.mjs",
+        "bytes": 15557,
+        "mtime": "2026-12-28T15:27:44.885Z",
+        "sha256": "4060b6c07056fa2196f3f4de1c03a59bcaa351eba806e2081190a877babee731"
+      },
+      {
+        "file": "scripts/probe_merge_flags.mjs",
+        "bytes": 17202,
+        "mtime": "2026-12-28T15:27:44.885Z",
+        "sha256": "6cb8ca6148420141de9f86525204e8905e6d709351310bb978c3a6233fc01877"
+      },
+      {
+        "file": "scripts/probe_r40_ctl.mjs",
+        "bytes": 8844,
+        "mtime": "2026-12-28T15:27:44.886Z",
+        "sha256": "78f185b54d3a853d5653d02bc30638a1972d046f0dbae773d873555966141e91"
+      },
+      {
+        "file": "scripts/probe_r48_core.mjs",
+        "bytes": 20421,
+        "mtime": "2026-12-28T15:27:44.886Z",
+        "sha256": "77be857fe1fb76dcfdb218b2267c28b124dc22ca4c44222fb8ea5fe5057cbff9"
+      },
+      {
+        "file": "scripts/probe_r48_perf.mjs",
+        "bytes": 20689,
+        "mtime": "2026-12-28T15:27:44.887Z",
+        "sha256": "aa04a10044c2f21449b757c7a6340cd409b53d697eb0855ce74a943d26e03aa2"
+      },
+      {
+        "file": "scripts/probe_r48_switches.mjs",
+        "bytes": 11630,
+        "mtime": "2026-12-28T15:27:44.888Z",
+        "sha256": "5cc00a1110afc41601f0001482b1b9ff659c4bd36e3e7fead132b661574a64de"
+      },
+      {
+        "file": "scripts/probe_r48_whichframe.mjs",
+        "bytes": 11246,
+        "mtime": "2026-12-28T15:27:44.888Z",
+        "sha256": "214a0cfc7ec682eed4fdf38d888e5c35f6cded6a478f3ef46a07f4849fc3cd46"
+      },
+      {
+        "file": "scripts/probe_terlayer.mjs",
+        "bytes": 5126,
+        "mtime": "2026-12-28T15:27:44.889Z",
+        "sha256": "694f4f587f8f1321f593f69e5e1597643991669cfd78efeb5a6a9c7cecee08fa"
+      },
+      {
+        "file": "scripts/probe_whichframe.mjs",
+        "bytes": 11153,
+        "mtime": "2026-12-28T15:27:44.889Z",
+        "sha256": "9aaa6ef293aaaf64c354f1693667ebfc2c8d2d149aebaccee4b67d33858b2ceb"
+      },
+      {
+        "file": "scripts/provenance_r44.mjs",
+        "bytes": 2692,
+        "mtime": "2026-12-28T15:27:44.890Z",
+        "sha256": "324752994e301c533cfde3b3b75b9cc121cb2745d9e33a84d43901985b5d8e56"
+      },
+      {
+        "file": "scripts/r30_lib.mjs",
+        "bytes": 17474,
+        "mtime": "2026-12-28T15:27:44.890Z",
+        "sha256": "2ae7b83fd6a6dde3277f29d8b3944a0e3ee79f91752f5ff11c86cf7b206555c4"
+      },
+      {
+        "file": "scripts/r30_rules.mjs",
+        "bytes": 22625,
+        "mtime": "2026-12-28T15:27:44.891Z",
+        "sha256": "fd51f8d7f85729d3504a045172465b0646a6ba80fbd781c318138d7ba6cc60a7"
+      },
+      {
+        "file": "scripts/r30_rules.pre-r2.mjs",
+        "bytes": 20499,
+        "mtime": "2026-12-28T15:27:44.892Z",
+        "sha256": "157e614c3f2ad9d998cfb4b30c3a675519b961e302f668d5938977df3de0eb99"
+      },
+      {
+        "file": "scripts/r31_checks.mjs",
+        "bytes": 27561,
+        "mtime": "2026-12-28T15:27:44.892Z",
+        "sha256": "edef9e8228a9b38c2d856d6bfcd660a11fa6beaffff8b6e5cab7367a7258e49f"
+      },
+      {
+        "file": "scripts/r31_checks.pre-r2.mjs",
+        "bytes": 26796,
+        "mtime": "2026-12-28T15:27:44.893Z",
+        "sha256": "61f5b9e636394b49b676892a8b850ff411694756d0e22dee3ce6d4c1b13bccf1"
+      },
+      {
+        "file": "scripts/r39_smoke.mjs",
+        "bytes": 22363,
+        "mtime": "2026-12-28T15:27:44.894Z",
+        "sha256": "e71af1f67048e3d254aab5048d09451754215b682353b1a5018956cd8a8b5c50"
+      },
+      {
+        "file": "scripts/r40_av_smoke.mjs",
+        "bytes": 20564,
+        "mtime": "2026-12-28T15:27:44.895Z",
+        "sha256": "ddaff2b8ade055d29e2e23936882132ce897fdc8fa956aacf48fe8a46216dc3c"
+      },
+      {
+        "file": "scripts/r40_av_smoke.pre-r43-copy.mjs",
+        "bytes": 19631,
+        "mtime": "2026-12-28T15:27:44.895Z",
+        "sha256": "2a8f67e68379fa30e321d71ef797d1ed9058393b4f69dba286ae92d5d7e3f400"
+      },
+      {
+        "file": "scripts/r44_order_control.mjs",
+        "bytes": 30982,
+        "mtime": "2026-12-28T15:42:12.756Z",
+        "sha256": "c15568c31dd1af49603f313ea89392b7d2ff13973d16a1dfb31cb41cbebe528a"
+      },
+      {
+        "file": "scripts/run-r29.mjs",
+        "bytes": 7214,
+        "mtime": "2026-12-28T15:42:12.756Z",
+        "sha256": "06e05524c1cea4254e030d6544dc9a62e739562905e4e69a5bd4d695325090ce"
+      },
+      {
+        "file": "scripts/run29_mac.mjs",
+        "bytes": 77561,
+        "mtime": "2026-12-28T15:35:48.383Z",
+        "sha256": "e26b1617e6b2a37deefc184d724a257cb9aaba603c4ee52539c411ed7dbeb70e"
+      },
+      {
+        "file": "scripts/run_gates.sh",
+        "bytes": 2942,
+        "mtime": "2026-12-28T15:27:44.896Z",
+        "sha256": "429b819e94d85d40beedb25333f1f7ab62109ed4a50944e20a6cb4a778c12ee9"
+      },
+      {
+        "file": "scripts/run_r48_probes.sh",
+        "bytes": 1294,
+        "mtime": "2026-12-28T15:27:44.896Z",
+        "sha256": "49f9e6fa950475f970aece4a2b7863a193cd1a39a702aca94d9995b195f21c94"
+      },
+      {
+        "file": "scripts/run_r49_gates.sh",
+        "bytes": 4637,
+        "mtime": "2026-12-28T15:42:03.098Z",
+        "sha256": "976fcaee9543f6bd8b88a1b9dbec9bde11c48dbf274ff887fcf36a25e8acb3b7"
+      },
+      {
+        "file": "scripts/run_r49_remainder.sh",
+        "bytes": 4517,
+        "mtime": "2026-12-28T16:09:36.470Z",
+        "sha256": "fc2b3ce61952d38d1148aa59a41936f2014a1af94a4232744194f4844ba48eaf"
+      },
+      {
+        "file": "scripts/ssim_one.mjs",
+        "bytes": 223,
+        "mtime": "2026-12-28T15:27:44.897Z",
+        "sha256": "df9f1a6548fcfe37687f48cf9ad7faa7a9d26f8b6f5557366c71e7be1c4111f4"
+      },
+      {
+        "file": "scripts/summarize.mjs",
+        "bytes": 2277,
+        "mtime": "2026-12-28T15:52:23.373Z",
+        "sha256": "dcf545d70992074f455eca3736bf061648d651441d2c8f42c6cafa45bbb2b805"
+      },
+      {
+        "file": "scripts/transport-order.mjs",
+        "bytes": 10334,
+        "mtime": "2026-12-28T15:35:48.379Z",
+        "sha256": "df6ce1faab9ae333611bcbe4211fe157c5c10b7051fd35b4a392993295447d01"
+      },
+      {
+        "file": "scripts/transport.mjs",
+        "bytes": 10334,
+        "mtime": "2026-12-28T15:27:44.898Z",
+        "sha256": "df6ce1faab9ae333611bcbe4211fe157c5c10b7051fd35b4a392993295447d01"
+      },
+      {
+        "file": "scripts/unit_audio_r43.mjs",
+        "bytes": 10988,
+        "mtime": "2026-12-28T15:27:44.898Z",
+        "sha256": "299d541831089b3355b2bc467ffeb3607b9038f59ee4058cf5a9a799ab393da9"
+      },
+      {
+        "file": "scripts/unit_counters.mjs",
+        "bytes": 3990,
+        "mtime": "2026-12-28T15:27:44.898Z",
+        "sha256": "11b647ccf5ffa4df30d4dacce3ca92ff8b5870aca8736af914595f0e29168ef6"
+      },
+      {
+        "file": "scripts/unit_exp1_r43.mjs",
+        "bytes": 16808,
+        "mtime": "2026-12-28T15:27:44.899Z",
+        "sha256": "f2138da030252518d22d4a59f6cfe159bc285ce912314369629b8dcec6f34c64"
+      },
+      {
+        "file": "scripts/unit_fastcatch_guard.mjs",
+        "bytes": 8237,
+        "mtime": "2026-12-28T15:27:44.899Z",
+        "sha256": "55252b4daf216f62add727ddc3233d54ca1363c05ef557a8e81d50fb205ec03a"
+      },
+      {
+        "file": "scripts/unit_shields.mjs",
+        "bytes": 3651,
+        "mtime": "2026-12-28T15:27:44.900Z",
+        "sha256": "299a5b53e3d35adecc859226a5af6950c0027ca146dabf2deb0a0774b187b14b"
+      },
+      {
+        "file": "scripts/waitrun.sh",
+        "bytes": 1928,
+        "mtime": "2026-12-28T15:27:44.900Z",
+        "sha256": "3b9e09d12ce39281959fb2ef7fbccb1a52ab576f48cf3eb2c5ed85bd588aee67"
+      }
+    ],
+    "logs": [
+      {
+        "file": "logs/chrome-r30-stderr.log",
+        "bytes": 48443,
+        "mtime": "2026-12-28T16:28:38.710Z",
+        "sha256": "43ad59f55fdcf56a091cc2667721fa1ac7fa7dff7785c4c2e6599905077dbf9b"
+      },
+      {
+        "file": "logs/partial-notes.md",
+        "bytes": 1150,
+        "mtime": "2026-12-28T15:43:08.119Z",
+        "sha256": "9a545c7b89c1435fe6f521fa9f57d4e2287af886981fe5463b6514aedcf4433a"
+      },
+      {
+        "file": "logs/r29-c3-server.log",
+        "bytes": 649,
+        "mtime": "2026-12-28T16:39:35.428Z",
+        "sha256": "bcf33f45b2684386dcef2aa0c907ef739cf84dba2880b13352c5cc8971b277cc"
+      },
+      {
+        "file": "logs/r32-capture-server.log",
+        "bytes": 649,
+        "mtime": "2026-12-28T16:31:07.717Z",
+        "sha256": "a002806732186d7a92c6562b5bf0f9b275ea09ba2e38b622aad9bcaefad9fcbe"
+      },
+      {
+        "file": "logs/r49-gates-av.log",
+        "bytes": 5542,
+        "mtime": "2026-12-28T16:25:13.551Z",
+        "sha256": "038d427e3b3d1db6b9b13f31cb6bce14d6e5b6847182aa7001ddc1f5e9be7903"
+      },
+      {
+        "file": "logs/r49-gates-c1.log",
+        "bytes": 20580,
+        "mtime": "2026-12-28T16:07:42.497Z",
+        "sha256": "26be8b91785e7b43f8e1244a67ce176da1b469aa2da8d740bae2496fe8e6f7d7"
+      },
+      {
+        "file": "logs/r49-gates-c3-run1-timing.log",
+        "bytes": 49815,
+        "mtime": "2026-12-28T16:32:24.376Z",
+        "sha256": "be5970b4322c061ced61219f074b6fa2f9bb965eb4ca9b5887166fcc3543d59e"
+      },
+      {
+        "file": "logs/r49-gates-c3.log",
+        "bytes": 49815,
+        "mtime": "2026-12-28T16:24:22.345Z",
+        "sha256": "be5970b4322c061ced61219f074b6fa2f9bb965eb4ca9b5887166fcc3543d59e"
+      },
+      {
+        "file": "logs/r49-gates-c3r2-c3.log",
+        "bytes": 49815,
+        "mtime": "2026-12-28T16:35:24.719Z",
+        "sha256": "9b0615e39727bdb6fa0fb3c3406f9405f20b4d3d2a0838316717932ea3c965a3"
+      },
+      {
+        "file": "logs/r49-gates-c3r2-chain.log",
+        "bytes": 247,
+        "mtime": "2026-12-28T16:35:24.772Z",
+        "sha256": "e5f20867310a1efc3ed4f3dce0496a4955e9137a913893b05213f4a99a4af827"
+      },
+      {
+        "file": "logs/r49-gates-c3r3-c3.log",
+        "bytes": 49814,
+        "mtime": "2026-12-28T16:42:25.361Z",
+        "sha256": "3362843dec3b250194dd616583d9c50d7a54b9a9a7194e80a5842a9fb38b51b3"
+      },
+      {
+        "file": "logs/r49-gates-c3r3-chain.log",
+        "bytes": 247,
+        "mtime": "2026-12-28T16:42:25.410Z",
+        "sha256": "1b62ca9eccfa3471120ebe4b6ed2941b5cd1270a568aff167110149775ccf884"
+      },
+      {
+        "file": "logs/r49-gates-capture.log",
+        "bytes": 2255,
+        "mtime": "2026-12-28T16:31:07.717Z",
+        "sha256": "51a947193d70999c9e6e8512b3dc4b09612de0da59aef16c2fa73e7bae94e245"
+      },
+      {
+        "file": "logs/r49-gates-chain.log",
+        "bytes": 5848,
+        "mtime": "2026-12-28T16:31:07.743Z",
+        "sha256": "7c6c5c7e59cac54ac6478b78ca7aea8dead985e47f277e734a6256e848f8faa4"
+      },
+      {
+        "file": "logs/r49-gates-checks31.log",
+        "bytes": 6710,
+        "mtime": "2026-12-28T16:26:27.172Z",
+        "sha256": "fd6f48f4da9eb17afe1e28f49410a3c17713d31e775b22f6a63bba47307c0206"
+      },
+      {
+        "file": "logs/r49-gates-ctl.log",
+        "bytes": 2565,
+        "mtime": "2026-12-28T16:24:51.478Z",
+        "sha256": "174c3660613143769a33ac972966341b2af1aff6772d077f92cff93edd1d76d1"
+      },
+      {
+        "file": "logs/r49-gates-flags.log",
+        "bytes": 10641,
+        "mtime": "2026-12-28T16:29:30.159Z",
+        "sha256": "ac033229c20e2a3dc3210da4dbb6824e7d977c3207d8e473e066eaa1b38d05f4"
+      },
+      {
+        "file": "logs/r49-gates-hudfaces.log",
+        "bytes": 1687,
+        "mtime": "2026-12-28T16:25:28.119Z",
+        "sha256": "da1f7711f0d66a0ecf8bc2a2e5e4f61d44050e2bbf03d80bfcb6ed9af49f4483"
+      },
+      {
+        "file": "logs/r49-gates-order.log",
+        "bytes": 2529,
+        "mtime": "2026-12-28T16:24:37.119Z",
+        "sha256": "ec61846591d2baaf477a5955a3eb4a2396d3e08c106f2a5eb23dd3dd8d66d7d3"
+      },
+      {
+        "file": "logs/r49-gates-rules.log",
+        "bytes": 4028,
+        "mtime": "2026-12-28T16:26:46.123Z",
+        "sha256": "6ee0721612a9479fe9779f71dd4ef82202632068f65b59e21d4de20c0b46d49a"
+      },
+      {
+        "file": "logs/r49-gates-smoke.log",
+        "bytes": 5942,
+        "mtime": "2026-12-28T16:27:49.590Z",
+        "sha256": "37361e13ab4b61b7f9127dbade7f4ec6283eb53f9da1cdf4067e5ea2205fc9b0"
+      },
+      {
+        "file": "logs/r49-gates-terlayer.log",
+        "bytes": 2085,
+        "mtime": "2026-12-28T16:25:43.616Z",
+        "sha256": "0da88d9717484204137fc9a25fc2e53c70aebf710cd937500b885bb3fb6a2cae"
+      },
+      {
+        "file": "logs/run29-server-prod-r24-0710984e.log",
+        "bytes": 649,
+        "mtime": "2026-12-28T16:07:42.497Z",
+        "sha256": "24eaad8791f23dacf8b47f465bc0b7f8f867ce848769445cef9cc20ebacf182e"
+      },
+      {
+        "file": "logs/wrapper-console-c3r2.log",
+        "bytes": 211,
+        "mtime": "2026-12-28T16:35:24.772Z",
+        "sha256": "00f6fe6d6bf3fbf28965e7e53268a4cf31322e977520948a6a6cab927f1e925f"
+      },
+      {
+        "file": "logs/wrapper-console-c3r3.log",
+        "bytes": 211,
+        "mtime": "2026-12-28T16:42:25.410Z",
+        "sha256": "ff9316172279ff4609c47da5dd9df82a210d9ace7d91da35ebc60cecc3b5de81"
+      },
+      {
+        "file": "logs/wrapper-console-remainder.log",
+        "bytes": 2802,
+        "mtime": "2026-12-28T16:31:07.743Z",
+        "sha256": "28168b8f95abc8e6b8c737aeb9e5fc0cfcc52acbaff2168c06c1cb7759399f95"
+      },
+      {
+        "file": "logs/wrapper-console.log",
+        "bytes": 2258,
+        "mtime": "2026-12-28T16:08:13.951Z",
+        "sha256": "5d29d558ac3282f8331f243993bb79264d70829e6ee8f9b351967ff218a11814"
+      }
+    ],
+    "orderResults": [
+      {
+        "file": "order/results/r44-order-control-0710984e.json",
+        "bytes": 98063,
+        "mtime": "2026-12-28T16:24:37.119Z",
+        "sha256": "19b2d97bd9db870655b52017594bd4e45c97ecc6d1213e2018f0c5077b5fd25e"
+      }
+    ],
+    "orderLogs": [
+      {
+        "file": "order/logs/r28-order-control-server-0710984e.log",
+        "bytes": 649,
+        "mtime": "2026-12-28T16:24:37.119Z",
+        "sha256": "cee238dfcd498fa7c9605036a9f98042227b861283a735d975ded98d0a4522d8"
+      }
+    ]
+  }
+}

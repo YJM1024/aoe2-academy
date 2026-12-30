@@ -1,0 +1,294 @@
+{
+ "schema": "aoe-r51-a3-verdict/1",
+ "generated_at": "2026-12-28T18:33:26.126Z",
+ "app_js": {
+  "sha256": "2ec6dd0a45c6f46efce2738a34ef2a70442e316843b036cfb33942cfd224449d",
+  "bytes": 426255
+ },
+ "public_untouched": true,
+ "inputs": {
+  "capture": {
+   "path": "playback/game-ui/work/r51/visual/results/capture-r51-a3.json",
+   "sha256": "418fc0b6e5eb98df3720a8e0ff4145f04158c607557f729d19eb0b5d1f3b33fb"
+  },
+  "verification": {
+   "path": "playback/game-ui/work/r51/visual/results/verification-r51-a3.json",
+   "sha256": "0ffdc46a9c14bab0f325172c8ed3b4234b218f65f744f2da4428b07e901ffb55"
+  },
+  "ssim": {
+   "path": "playback/game-ui/work/r51/visual/results/ssim/ssim-results-r51-a3.json",
+   "sha256": "3ed4fb0a281753bd9555dedb97659d3caa408a809cde2e1f74315a1e155e4364"
+  },
+  "pairs": {
+   "path": "playback/game-ui/work/r51/visual/results/pairs-r51-a3.json",
+   "sha256": "425f22fe095ba77634d082348ff61e885065a96920f3b763e5e3362f6be480ff"
+  },
+  "measure_ssim_sha256": "653d2e1fd1f4f3fc8d68ca260232498fb8bef8b6c2e8ef463ca8d17e3a33d2ae"
+ },
+ "A3": {
+  "threshold": 0.98,
+  "pages": {
+   "1": {
+    "tab": 1,
+    "ref_image": "playback/reference/supplement/game/04-final-stats-score.png",
+    "ref_sha256": "63b3901eeec63ea937412e77c02dc63165f6d8050ee22dfcc4b954ce3ea858c2",
+    "cand": "playback/game-ui/work/r51/visual/shots/r51-a3-tab1-f9486-t773272-score-1920x1080.png",
+    "cand_sha256": "5e2c3f1d1a0e022c73ed5606154bd23441a0da9205d56dd3f98510a40a1da27d",
+    "full_ssim": 0.983648,
+    "mae_rgb": 1.531277,
+    "numeric_gate_pass": true,
+    "key_hud_meet": "9/9",
+    "key_hud_min": {
+     "id": "world_timer",
+     "ssim": 0.973294
+    },
+    "cells_matched": "40/40",
+    "stars_match": true,
+    "markers_match": true,
+    "anchor": {
+     "eligible": true,
+     "valid": true,
+     "status": "valid_same_state_anchor_metrics_pass",
+     "label_zh": "有效同状态锚点，数值门槛通过（整屏 SSIM ≥ 0.98，9/9 关键 HUD 区 ≥ 0.95，逐格数值/星级与参考转录一致）",
+     "reason": "R49 fresh headless capture of live default app.js 2ec6dd0a at frame 9486/timeMs 773272 (no query): end prompt -> 返回地图 -> 统计 -> tab 1 clicked. Frame/time/stats open/8 rows/time 00:12:53 all consistent; 40/40 cells match the reference transcription; missing glyphs 0; consoleErrors/exceptions empty; public file hashes unchanged before/after. Full SSIM 0.983648 (MAE_RGB 1.531277), min key HUD world_timer 0.973294.",
+     "per_criterion": {
+      "viewport_1920x1080": true,
+      "simplified_chinese": true,
+      "no_prototype_addons": {
+       "badge_display": "none",
+       "seekbar_display": "none",
+       "clock_state_w": 0,
+       "frame_readout_w": 0,
+       "stats_screen_z": "40",
+       "note": "when the statistics screen is open, #badge and #seekbar are display:none and the clock sub-line / frame readout have zero width; full statistics canvas (#stats-screen, z=40) covers the viewport"
+      },
+      "same_replay": "reference supplement replay sha256 e49d8033…; capture-short summary replay sha256 e49d8033…; game-ui data derived from capture-short scene 99129c30…",
+      "same_real_frame": true,
+      "same_visible_state": true,
+      "cells": "40/40",
+      "evidence_self_consistent": true,
+      "numeric_gate": true
+     }
+    }
+   },
+   "2": {
+    "tab": 2,
+    "ref_image": "playback/reference/supplement/game/05-final-stats-military.png",
+    "ref_sha256": "6027e8fb03dd34869fe87890efbf86f6b2ce3c4789570a0ba3b6ecb42ec47bae",
+    "cand": "playback/game-ui/work/r51/visual/shots/r51-a3-tab2-f9486-t773272-military-1920x1080.png",
+    "cand_sha256": "4b5309352278208db6dabd4e6713c53a7615a33f4fd9a46539d7c79aa0a37231",
+    "full_ssim": 0.983301,
+    "mae_rgb": 1.548444,
+    "numeric_gate_pass": true,
+    "key_hud_meet": "9/9",
+    "key_hud_min": {
+     "id": "world_timer",
+     "ssim": 0.973294
+    },
+    "cells_matched": "48/48",
+    "stars_match": true,
+    "markers_match": null,
+    "anchor": {
+     "eligible": true,
+     "valid": true,
+     "status": "valid_same_state_anchor_metrics_pass",
+     "label_zh": "有效同状态锚点，数值门槛通过（整屏 SSIM ≥ 0.98，9/9 关键 HUD 区 ≥ 0.95，逐格数值/星级与参考转录一致）",
+     "reason": "R49 fresh headless capture of live default app.js 2ec6dd0a at frame 9486/timeMs 773272 (no query): end prompt -> 返回地图 -> 统计 -> tab 2 clicked. Frame/time/stats open/8 rows/time 00:12:53 all consistent; 48/48 cells match the reference transcription; missing glyphs 0; consoleErrors/exceptions empty; public file hashes unchanged before/after. Full SSIM 0.983301 (MAE_RGB 1.548444), min key HUD world_timer 0.973294.",
+     "per_criterion": {
+      "viewport_1920x1080": true,
+      "simplified_chinese": true,
+      "no_prototype_addons": {
+       "badge_display": "none",
+       "seekbar_display": "none",
+       "clock_state_w": 0,
+       "frame_readout_w": 0,
+       "stats_screen_z": "40",
+       "note": "when the statistics screen is open, #badge and #seekbar are display:none and the clock sub-line / frame readout have zero width; full statistics canvas (#stats-screen, z=40) covers the viewport"
+      },
+      "same_replay": "reference supplement replay sha256 e49d8033…; capture-short summary replay sha256 e49d8033…; game-ui data derived from capture-short scene 99129c30…",
+      "same_real_frame": true,
+      "same_visible_state": true,
+      "cells": "48/48",
+      "evidence_self_consistent": true,
+      "numeric_gate": true
+     }
+    }
+   },
+   "3": {
+    "tab": 3,
+    "ref_image": "playback/reference/supplement/game/06-final-stats-economy.png",
+    "ref_sha256": "8ee8ceb8e66b724039228da617d13881a7c111e4ba8820dcbfc43d18e37fb8bd",
+    "cand": "playback/game-ui/work/r51/visual/shots/r51-a3-tab3-f9486-t773272-economy-1920x1080.png",
+    "cand_sha256": "0f4bc16ca1785a20f22d7911c1d23a2d7309763d591fb03040491934bb802ebd",
+    "full_ssim": 0.981707,
+    "mae_rgb": 1.665973,
+    "numeric_gate_pass": true,
+    "key_hud_meet": "9/9",
+    "key_hud_min": {
+     "id": "world_timer",
+     "ssim": 0.973255
+    },
+    "cells_matched": "48/48",
+    "stars_match": true,
+    "markers_match": null,
+    "anchor": {
+     "eligible": true,
+     "valid": true,
+     "status": "valid_same_state_anchor_metrics_pass",
+     "label_zh": "有效同状态锚点，数值门槛通过（整屏 SSIM ≥ 0.98，9/9 关键 HUD 区 ≥ 0.95，逐格数值/星级与参考转录一致）",
+     "reason": "R49 fresh headless capture of live default app.js 2ec6dd0a at frame 9486/timeMs 773272 (no query): end prompt -> 返回地图 -> 统计 -> tab 3 clicked. Frame/time/stats open/8 rows/time 00:12:53 all consistent; 48/48 cells match the reference transcription; missing glyphs 0; consoleErrors/exceptions empty; public file hashes unchanged before/after. Full SSIM 0.981707 (MAE_RGB 1.665973), min key HUD world_timer 0.973255.",
+     "per_criterion": {
+      "viewport_1920x1080": true,
+      "simplified_chinese": true,
+      "no_prototype_addons": {
+       "badge_display": "none",
+       "seekbar_display": "none",
+       "clock_state_w": 0,
+       "frame_readout_w": 0,
+       "stats_screen_z": "40",
+       "note": "when the statistics screen is open, #badge and #seekbar are display:none and the clock sub-line / frame readout have zero width; full statistics canvas (#stats-screen, z=40) covers the viewport"
+      },
+      "same_replay": "reference supplement replay sha256 e49d8033…; capture-short summary replay sha256 e49d8033…; game-ui data derived from capture-short scene 99129c30…",
+      "same_real_frame": true,
+      "same_visible_state": true,
+      "cells": "48/48",
+      "evidence_self_consistent": true,
+      "numeric_gate": true
+     }
+    }
+   },
+   "4": {
+    "tab": 4,
+    "ref_image": "playback/reference/supplement/game/07-final-stats-technology.png",
+    "ref_sha256": "b0f93117efb70e3617f907829c9ee0af8b5766546bbbe88468b9e060e0329067",
+    "cand": "playback/game-ui/work/r51/visual/shots/r51-a3-tab4-f9486-t773272-technology-1920x1080.png",
+    "cand_sha256": "e97d3d0fda7826a2ac73f47c0705d54f0a4dd3e1059951cda414a0892356da59",
+    "full_ssim": 0.982355,
+    "mae_rgb": 1.621917,
+    "numeric_gate_pass": true,
+    "key_hud_meet": "9/9",
+    "key_hud_min": {
+     "id": "world_timer",
+     "ssim": 0.973109
+    },
+    "cells_matched": "48/48",
+    "stars_match": true,
+    "markers_match": null,
+    "research_percent": [
+     "59",
+     "72",
+     "70",
+     "73",
+     "25",
+     "38",
+     "56",
+     "55"
+    ],
+    "anchor": {
+     "eligible": true,
+     "valid": true,
+     "status": "valid_same_state_anchor_metrics_pass",
+     "label_zh": "有效同状态锚点，数值门槛通过（整屏 SSIM ≥ 0.98，9/9 关键 HUD 区 ≥ 0.95，逐格数值/星级与参考转录一致）",
+     "reason": "R49 fresh headless capture of live default app.js 2ec6dd0a at frame 9486/timeMs 773272 (no query): end prompt -> 返回地图 -> 统计 -> tab 4 clicked. Frame/time/stats open/8 rows/time 00:12:53 all consistent; 48/48 cells match the reference transcription; missing glyphs 0; consoleErrors/exceptions empty; public file hashes unchanged before/after. Full SSIM 0.982355 (MAE_RGB 1.621917), min key HUD world_timer 0.973109.",
+     "per_criterion": {
+      "viewport_1920x1080": true,
+      "simplified_chinese": true,
+      "no_prototype_addons": {
+       "badge_display": "none",
+       "seekbar_display": "none",
+       "clock_state_w": 0,
+       "frame_readout_w": 0,
+       "stats_screen_z": "40",
+       "note": "when the statistics screen is open, #badge and #seekbar are display:none and the clock sub-line / frame readout have zero width; full statistics canvas (#stats-screen, z=40) covers the viewport"
+      },
+      "same_replay": "reference supplement replay sha256 e49d8033…; capture-short summary replay sha256 e49d8033…; game-ui data derived from capture-short scene 99129c30…",
+      "same_real_frame": true,
+      "same_visible_state": true,
+      "cells": "48/48",
+      "evidence_self_consistent": true,
+      "numeric_gate": true
+     }
+    }
+   },
+   "5": {
+    "tab": 5,
+    "ref_image": "playback/reference/supplement/game/09-final-stats-timeline.png",
+    "ref_sha256": "3cbdbffa63451dd85f7592946cf6156f6af2448f0cd235fe92d7c49b4009d753",
+    "cand": "playback/game-ui/work/r51/visual/shots/r51-a3-tab5-f9486-t773272-society-1920x1080.png",
+    "cand_sha256": "203341e31abbb8f7512d79026be65cd8e7bff927da68f4099d27b500a13043a0",
+    "full_ssim": 0.983715,
+    "mae_rgb": 1.514472,
+    "numeric_gate_pass": true,
+    "key_hud_meet": "9/9",
+    "key_hud_min": {
+     "id": "world_timer",
+     "ssim": 0.973273
+    },
+    "cells_matched": "48/48",
+    "stars_match": true,
+    "markers_match": null,
+    "anchor": {
+     "eligible": true,
+     "valid": true,
+     "status": "valid_same_state_anchor_metrics_pass",
+     "label_zh": "有效同状态锚点，数值门槛通过（整屏 SSIM ≥ 0.98，9/9 关键 HUD 区 ≥ 0.95，逐格数值/星级与参考转录一致）",
+     "reason": "R49 fresh headless capture of live default app.js 2ec6dd0a at frame 9486/timeMs 773272 (no query): end prompt -> 返回地图 -> 统计 -> tab 5 clicked. Frame/time/stats open/8 rows/time 00:12:53 all consistent; 48/48 cells match the reference transcription; missing glyphs 0; consoleErrors/exceptions empty; public file hashes unchanged before/after. Full SSIM 0.983715 (MAE_RGB 1.514472), min key HUD world_timer 0.973273.",
+     "per_criterion": {
+      "viewport_1920x1080": true,
+      "simplified_chinese": true,
+      "no_prototype_addons": {
+       "badge_display": "none",
+       "seekbar_display": "none",
+       "clock_state_w": 0,
+       "frame_readout_w": 0,
+       "stats_screen_z": "40",
+       "note": "when the statistics screen is open, #badge and #seekbar are display:none and the clock sub-line / frame readout have zero width; full statistics canvas (#stats-screen, z=40) covers the viewport"
+      },
+      "same_replay": "reference supplement replay sha256 e49d8033…; capture-short summary replay sha256 e49d8033…; game-ui data derived from capture-short scene 99129c30…",
+      "same_real_frame": true,
+      "same_visible_state": true,
+      "cells": "48/48",
+      "evidence_self_consistent": true,
+      "numeric_gate": true
+     }
+    }
+   }
+  },
+  "n_meet_numeric": 5,
+  "all_anchor_eligible": true,
+  "all_pass": true,
+  "ratio": 1,
+  "summary_zh": "五页均为有效同状态锚点且数值门槛通过：整屏 SSIM 0.983648 / 0.983301 / 0.981707 / 0.982355 / 0.983715（均值 0.982945），每页 9/9 关键区 ≥ 0.95；逐格数值 40/40 与 48/48×4 全部一致，科技页研究百分比 8 行为 59/72/70/73/25/38/56/55；状态、证据与清理检查全通过。"
+ },
+ "checks": {
+  "state_ok": true,
+  "all_pages_cells_ok": true,
+  "console_errors_empty": true,
+  "exceptions_empty": true,
+  "missing_glyphs_zero": true,
+  "shots_hash_self_consistent": true,
+  "public_untouched": true
+ },
+ "cleanup": {
+  "server": {
+   "pid": 54857,
+   "exitCode": 0,
+   "signalCode": null
+  },
+  "profile": {
+   "dir": "/Users/yangjunmin/dsh-workspaces/aoe/playback/game-ui/work/r51/visual/tmp/chrome-prof-a3-1798482783497",
+   "bytes_before_delete": 152421749,
+   "deleted": true,
+   "error": null,
+   "tmp_empty": true
+  }
+ },
+ "limitations": [
+  "关键 HUD 九区划分面向对局 HUD，统计页上只作参考读数；签收依据仍为整屏 SSIM（≥0.98）与内容/状态检查。",
+  "时间表标签页（tab6）没有参考截图，本轮未纳入 A3 五页，也未测量。",
+  "像素对比第一名判据（逻辑一致性）与精确对比分开记账；本裁定只覆盖 A3 数值门槛与锚点资格。",
+  "参考图由原版游戏自动采集（gocade 控制台进度对齐，终局统计帧钳制 773,272 ms，精度约 ±1 s）；候选侧真实帧为游戏 UI 数据第 9486 帧、Frame.time 773,272 ms；两者终局统计画面状态由转录独立核实一致。",
+  "截图哈希与记录一致：五张截图均来自本轮新拍（两次独立运行字节相同，均 1920×1080）。",
+  "本轮未测 ?statfit=1、?s=… 等非默认开关。"
+ ]
+}

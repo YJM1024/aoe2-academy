@@ -1,0 +1,137 @@
+{
+ "schema": "aoe-w5-r14-quiet-perf-preregistration/1",
+ "registered_at": "2026-12-22T15:52:24+08:00",
+ "registration_note": "Timestamped pre-registration written BEFORE any round of this second series was launched. Fresh independent N=9 series after the FIRST series (labels r14-hudnext-clean-r1..r9) failed its pre-registered gates C4/C5/C9 due to visible host-load bimodality (load1 4→7–10 during rounds r5–r9). Lead authorized a new clean N=9 re-test after the full tour ends if host load falls. Same subject, same harness, same N=9/ITT/outlier/C1–C10 thresholds as the first series; new labels r14-quiet-r1..r9; ALL 9 rounds are kept regardless of anomalies (no replacement/rerun); the first series is NOT superseded and remains reported as FAILED.",
+ "purpose": "R14 HUD-NEXT promotion: second pre-registered low-load confirmation series on the NEW DEFAULT (no query), same design/口径 as R10/R12/first series.",
+ "subject": {
+  "app_sha256": "c6b3250278ccae2afc9d4492c81f04f8142cb67ab3bf2a48915c4985aeac723b",
+  "app_bytes": 250927,
+  "css_sha256": "0bf0da725a79a3fe6283ad93ff19b1d8997b80a1cf7bb826cd9b99045a9ed835",
+  "index_sha256": "a89aaf07c6815d57bba07a6dd41b1a42b5445072c98507e8c18040f0569ec2dd",
+  "ui_fonts_sha256": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+  "server_mjs_sha256": "8f03040b2b5fdde6fab3fc526b6232a06b1b4ba9aaa4659382e5a10e7d307c49",
+  "query": "",
+  "frame": 1200,
+  "playMs": 6000,
+  "disable_gpu": true,
+  "snapshot_note": "snapshot/ = byte copy of playback/game-ui/public at 14:49 CST; bench-final --app points at snapshot/app.js, index/css/ui-fonts read from snapshot/ (same isolation as R10/R12).",
+  "snapshot_matches_public": true
+ },
+ "harness": {
+  "bench_final_mjs_sha256": "c037c5fa6fc055095530fa01ec9ac625ae5be4f0213465e2bea48a15d6924cb9",
+  "bench_final_equals_r10": true,
+  "runner_sha256": "4d2c8c4f221336c8a4a4ccc0e59d4777504edfad04d984e5525baa356764873a",
+  "analyzer_sha256": "1c879e04848e09ab7da508e407ff34f39bc9726dd7140a9b59c7d4d96e004e4c"
+ },
+ "design": {
+  "N": 9,
+  "labels": [
+   "r14-quiet-r1",
+   "r14-quiet-r2",
+   "r14-quiet-r3",
+   "r14-quiet-r4",
+   "r14-quiet-r5",
+   "r14-quiet-r6",
+   "r14-quiet-r7",
+   "r14-quiet-r8",
+   "r14-quiet-r9"
+  ],
+  "order": "sequential r1..r9, all kept",
+  "ITT": true,
+  "keep_all_rounds": true,
+  "launch_gate": "before each round: loadavg1 <= 4.0 AND loadavg5 <= 4.5 AND no other bench-final/w5_smoke/w5_full_tour_current/run29_mac/final_live/w1_live_ab/w5_cold_verify/capture18_r14 process busy (sampled immediately before launch; waited in 10 s steps). If the gate is not met within 1500 s of series start, the series aborts as incomplete (kept/reported; no silent skip).",
+  "per_round_timeout_s": 150,
+  "timeout_rule": "if a round exceeds 150 s the bench process is TERM-killed; rc/log recorded and the round stays in ITT (missing output counts as anomaly/fatal in analysis).",
+  "outliers": "pre-defined (same as R10/R12): |draw deviation from median|>10% or |trueDraw deviation from median|>20% -> flagged outlier, excluded from CLEAN subset only; still in ITT.",
+  "clean_subset": "rounds not flagged outlier and meeting clean-subset criteria (p50<=83.5, p90<=100.2, rafActive>=0.98, draws>=65, paint>=0.999)",
+  "expected_golden": {
+   "note": "New-default frame-1200 golden sha unknown before the run; criterion = all 9 rounds byte-identical PNG and equal to round 1. First series observed 9/9 identical sha 047d63173954723f6a56094aed3a93fa06454cc2175fd37cfb5e76dfb59f047e (NOT used as a pass condition of this series)."
+  }
+ },
+ "r10_reference_itt": {
+  "N": 9,
+  "median_playingDraws": 69,
+  "p50": 83.3,
+  "p90": 100.0,
+  "activePaintRate": 1.0,
+  "rafActiveRate": 0.9857,
+  "trueDrawMsPerDraw": 10.81,
+  "clean_n": 7,
+  "errors": 0
+ },
+ "r12_reference_itt": {
+  "N": 9,
+  "median_playingDraws": 69,
+  "drawCountInWindow": 73,
+  "p50": 83.3,
+  "p90": 100.0,
+  "activePaintRate": 1.0,
+  "rafActiveRate": 0.9857,
+  "trueDrawMsPerDraw": 10.77,
+  "windowMs": 6489,
+  "rafPlayingFrames": 70,
+  "clean_n": 6,
+  "errors": 0,
+  "golden": "825393222706209e48aeeb612f1ff875675247fdf7d5dd28f910a6b0d32b4937"
+ },
+ "first_series_observed": {
+  "labels": "r14-hudnext-clean-r1..r9",
+  "verdict": "FAILED: C4, C5, C9",
+  "itt_medians": {
+   "playingDraws": 64,
+   "p50": 99.9,
+   "p90": 100,
+   "trueDrawMsPerDraw": 11.39
+  },
+  "clean_n": 4,
+  "clean_medians": {
+   "playingDraws": 68.5,
+   "p50": 83.4,
+   "p90": 100,
+   "trueDrawMsPerDraw": 10.79
+  }
+ },
+ "prereg_criteria": [
+  {
+   "id": "C1",
+   "text": "9/9 rounds: consoleErrors empty, fatal null"
+  },
+  {
+   "id": "C2",
+   "text": "9/9 rounds: shot PNG 1920x1080 non-empty; shot sha256 identical across all 9 and equal to round-1 sha (new-default frame1200 golden reproducible 9/9)"
+  },
+  {
+   "id": "C3",
+   "text": "9/9 rounds inputs: appSha256=c6b32502…(250927B), query=\"\", frame=1200, playMs=6000, disableGpu=true"
+  },
+  {
+   "id": "C4",
+   "text": "median playingDraws (interp.playingDraws) >= 65"
+  },
+  {
+   "id": "C5",
+   "text": "median rAF interval p50 <= 83.5 ms"
+  },
+  {
+   "id": "C6",
+   "text": "median rAF interval p90 <= 100.2 ms"
+  },
+  {
+   "id": "C7",
+   "text": "median activePaintRate >= 0.999"
+  },
+  {
+   "id": "C8",
+   "text": "median rafActiveRate >= 0.98"
+  },
+  {
+   "id": "C9",
+   "text": "median trueDrawMsPerDraw within [10.27, 11.35] ms (R10 10.81 ±5%); >11.35 = perf regression; below 10.27 faster-not-regression"
+  },
+  {
+   "id": "C10",
+   "text": "(informational) default frame1200 shot != R12 default golden 825393… i.e. HUDNEXT changed pixels on default route"
+  }
+ ],
+ "scope_notes": "Only this second series is fresh evidence for a low-load confirmation; it does not erase the first ITT failure. Performance numbers apply only to this host/time-window and are not a universal baseline."
+}

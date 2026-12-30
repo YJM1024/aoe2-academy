@@ -1,0 +1,35 @@
+{
+ "what": "R25 opt-in candidate = R24 default + 1-line change: push((p)=>p.tech.researchPct, null) instead of max so research %% column max 73 (P4) is unstarred like reference 07",
+ "NOT_default": true,
+ "candidate_app_js_sha256": "712e2ac1e55ae3cf5dada2f99cd8102c1e25686bfa06cc1f7859243d4d4f1495",
+ "candidate_app_js_bytes": 256729,
+ "default_app_js_sha256": "ccf4f90cfce0b5d1f0200262f719821d60e10cae269668219d314c3bdbcbd273",
+ "changed_line_old": "push((p) => p.tech.explored, 'max'); push((p) => p.tech.researchCount, 'max'); push((p) => p.tech.researchPct, 'max');",
+ "changed_line_new": "push((p) => p.tech.explored, 'max'); push((p) => p.tech.researchCount, 'max'); push((p) => p.tech.researchPct, null);",
+ "candidate_tab4_shot": "shots/candidate-stats1-tab4.png",
+ "candidate_tab4_sha256": "57137b0a7d5d94e37b331472fc2401fbed31dc0dc2b398b5d34eaee861936bc2",
+ "candidate_tab4_bytes": 2370791,
+ "ssim{default,candidate}": {
+  "default": 0.981826,
+  "candidate": 0.982346,
+  "delta": 0.00052
+ },
+ "mae_rgb": {
+  "default": 1.473084,
+  "candidate": 1.457168
+ },
+ "mae_luma": {
+  "default": 1.479654,
+  "candidate": 1.463974
+ },
+ "capture_runs": "results/capture-candidate.json",
+ "official_ssim_json": "results/ssim-candidate/r25-candidate-researchpct-nostar-tab4.json",
+ "anchor_status": "metric_only_fresh (anchor.eligible=false)",
+ "tabs_1_2_3_5_unchanged_bytes": {
+  "1": true,
+  "2": true,
+  "3": true,
+  "5": true
+ },
+ "note": "candidate run had 0 consoleErrors / 0 exceptions, 1 preexisting 404 incas.png; own private server + headless Chrome, all closed."
+}

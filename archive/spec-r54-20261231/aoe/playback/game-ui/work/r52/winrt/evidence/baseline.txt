@@ -1,0 +1,226 @@
+
+===== whoami / groups =====
+yjm1024\yjm1024
+NT AUTHORITY\Local account and member of Administrators group Well-known group S-1-5-114                                      Mandatory group, Enabled by default, Enabled group
+YJM1024\docker-users                                          Alias            S-1-5-21-1855860610-2328353656-1092448987-1007 Mandatory group, Enabled by default, Enabled group
+BUILTIN\Administrators                                        Alias            S-1-5-32-544                                   Mandatory group, Enabled by default, Enabled group, Group owner
+BUILTIN\Users                                                 Alias            S-1-5-32-545                                   Mandatory group, Enabled by default, Enabled group
+NT AUTHORITY\Authenticated Users                              Well-known group S-1-5-11                                       Mandatory group, Enabled by default, Enabled group
+Mandatory Label\High Mandatory Level                          Label            S-1-16-12288
+
+===== current process session =====
+0
+
+===== sessions (query session) =====
+cmd : 'query' is not recognized as an internal or external command,
+At E:\dsh_home\workspaces\aoe\.tmp\r52winrt_baseline.ps1:13 char:1
++ cmd /c "query session" 2>&1 | Out-String
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ('query' is not ...ternal command,:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+operable program or batch file.
+
+
+===== processes explorer/winlogon/logonui/dwm/steam/game =====
+
+ProcessName                Id SessionId MainWindowTitle
+-----------                -- --------- ---------------
+dwm                      3616         1                
+explorer                13512         1                
+ShellExperienceHost     18836         1                
+StartMenuExperienceHost  4948         1                
+TextInputHost            7844         1                
+winlogon                 3420         1                
+
+
+
+
+===== os / memory / uptime =====
+
+
+Caption                : Microsoft Windows 11 Home
+Version                : 10.0.26300
+BuildNumber            : 26300
+OSArchitecture         : 64-bit
+TotalVisibleMemorySize : 16501540
+FreePhysicalMemory     : 1840844
+LastBootUpTime         : 2026/12/28 2:28:56
+
+
+
+
+
+
+NumberOfLogicalProcessors : 16
+TotalPhysicalMemory       : 16897576960
+
+
+
+
+
+===== disks =====
+
+Name UsedGB FreeGB Root
+---- ------ ------ ----
+C     147.6   14.4 C:\ 
+D     109.4   37.1 D:\ 
+E     136.5     10 E:\ 
+
+
+
+
+===== session state via WTS (P/Invoke) =====
+Active console session id: 1
+session 0 state=4 (WTSDisconnected) station=Services user= domain=
+session 1 state=0 (WTSActive) station=Console user=YJM1024 domain=
+session 2 state=-1 (unknown(-1)) station=ERR:2 user=ERR:2 domain=ERR:2
+
+===== schtasks query (our tasks / sample of all) =====
+TaskName:      \Adobe Acrobat Update Task
+Next Run Time: 2026/12/29 22:00:00
+Status:        Ready
+Logon Mode:    Interactive/Background
+TaskName:      \Adobe Acrobat Update Task
+Next Run Time: 2026/12/29 22:00:00
+Status:        Ready
+Logon Mode:    Interactive/Background
+TaskName:      \CodexData-Backup-Catch-Up
+Next Run Time: N/A
+Status:        Ready
+Logon Mode:    Interactive only
+TaskName:      \CodexData-Backup-Catch-Up
+Next Run Time: N/A
+Status:        Ready
+Logon Mode:    Interactive only
+TaskName:      \CodexData-Hourly-Dropbox-Backup
+Next Run Time: 2026/12/29 4:23:35
+Status:        Ready
+Logon Mode:    Interactive only
+TaskName:      \CodexResetWatch-Hourly
+Next Run Time: 2026/12/29 5:00:00
+Status:        Ready
+Logon Mode:    Interactive only
+TaskName:      \CodexResetWatch-Hourly
+Next Run Time: 2026/12/29 5:00:00
+Status:        Ready
+Logon Mode:    Interactive only
+TaskName:      \CodexResetWatch-Hourly
+Next Run Time: 2026/12/29 5:00:00
+Status:        Ready
+Logon Mode:    Interactive only
+TaskName:      \CognitionReviewCheck
+Next Run Time: 2026/12/29 4:20:47
+Status:        Ready
+Logon Mode:    Interactive only
+TaskName:      \Dell SupportAssistAgent AutoUpdate
+Next Run Time: 2026/12/29 18:28:17
+Status:        Ready
+Logon Mode:    Interactive/Background
+--- our candidate tasks
+--- tasks owned by current user
+
+TaskName                                                                                 TaskPath                                                        State   LogonType RunLevel
+--------                                                                                 --------                                                        -----   --------- --------
+CodexData-Backup-Catch-Up                                                                \                                                               Ready Interactive  Limited
+CodexData-Hourly-Dropbox-Backup                                                          \                                                               Ready Interactive  Limited
+CodexResetWatch-Hourly                                                                   \                                                               Ready Interactive  Limited
+CognitionReviewCheck                                                                     \                                                               Ready Interactive  Limited
+DSH profile sync                                                                         \                                                            Disabled Interactive  Limited
+DSH sessions backup (15min)                                                              \                                                               Ready Interactive  Limited
+OneDrive Reporting Task-S-1-5-21-1855860610-2328353656-1092448987-1001                   \                                                               Ready Interactive  Limited
+OneDrive Standalone Update Task-S-1-5-21-1855860610-2328353656-1092448987-1001           \                                                               Ready Interactive  Limited
+OneDrive Startup Task-S-1-5-21-1855860610-2328353656-1092448987-1001                     \                                                               Ready Interactive  Limited
+Optimize Push Notification Data File-S-1-5-21-1855860610-2328353656-1092448987-1001      \                                                            Disabled Interactive  Limited
+PlatformExperiencesHelper_Daily                                                          \                                                               Ready Interactive  Limited
+PlatformExperiencesHelper_Metrics                                                        \                                                               Ready Interactive  Limited
+PlatformExperiencesHelper_OnUnlock                                                       \                                                               Ready Interactive  Limited
+ShufangLibraryWatch                                                                      \                                                               Ready Interactive  Limited
+ZoomUpdateTaskUser-S-1-5-21-1855860610-2328353656-1092448987-1001                        \                                                               Ready Interactive  Limited
+LaunchDouyinGuard                                                                        \DouyinUser\DouyinGuard\                                      Running Interactive  Limited
+RunPlatformExperienceHelperOnUnlock                                                      \GoogleUserPEH\                                                 Ready Interactive  Limited
+RunPlatformExperienceHelper_Daily                                                        \GoogleUserPEH\                                                 Ready Interactive  Limited
+RunPlatformExperienceHelper_Metrics                                                      \GoogleUserPEH\                                                 Ready Interactive  Limited
+Firefox Default Browser Agent 308046B0AF4A39CB                                           \Mozilla\                                                       Ready Interactive  Limited
+ActionCenterDeferralTask-{bf1d2114-5e6e-4274-9559-6c4794818a11}                          \SoftLanding\S-1-5-21-1855860610-2328353656-1092448987-1001\    Ready Interactive  Limited
+ActionCenterRefreshForExpirationTask-{814eead4-358a-4fbe-953a-49af86bef263}              \SoftLanding\S-1-5-21-1855860610-2328353656-1092448987-1001\    Ready Interactive  Limited
+ActionCenterTriggerTask-128000000001627409-render-{220186f4-8d77-468e-be66-aadf511f081e} \SoftLanding\S-1-5-21-1855860610-2328353656-1092448987-1001\ Disabled Interactive  Limited
+SoftLandingCreativeManagementTask                                                        \SoftLanding\S-1-5-21-1855860610-2328353656-1092448987-1001\    Ready Interactive  Limited
+SoftLandingDeferralTask-{2f5ba17c-2676-4cd1-a3cc-4d36a339a020}                           \SoftLanding\S-1-5-21-1855860610-2328353656-1092448987-1001\    Ready Interactive  Limited
+SoftLandingRefreshForExpirationTask-{01ba81b4-b4f1-4868-b1f8-c5a5eca551a7}               \SoftLanding\S-1-5-21-1855860610-2328353656-1092448987-1001\    Ready Interactive  Limited
+SoftLandingTriggerTask-128000000001615609-render-{ac0bb1a9-e4f0-41ce-91c3-42eb8cfd7967}  \SoftLanding\S-1-5-21-1855860610-2328353656-1092448987-1001\ Disabled Interactive  Limited
+
+
+
+
+===== tools =====
+E:\Steam\steam.exe => True
+E:\Steam\steamapps\common\AoE2DE\AoE2DE_s.exe => True
+E:\dsh_home\workspaces\aoe\tooling\x64dbg\release\x64\x64dbg.exe => True
+E:\dsh_home\workspaces\aoe\.tmp => True
+C:\Program Files\RenderDoc => False
+C:\Windows\System32\PsExec.exe => False
+C:\Windows\System32\schtasks.exe => True
+C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe => True
+C:\Windows\System32\tscon.exe => False
+C:\Windows\System32\query.exe => False
+Get-Command psexec: 
+Sysinternals paths in workspace:
+whoami /priv:
+
+PRIVILEGES INFORMATION
+----------------------
+
+Privilege Name                            Description                                                        State  
+========================================= ================================================================== =======
+SeIncreaseQuotaPrivilege                  Adjust memory quotas for a process                                 Enabled
+SeSecurityPrivilege                       Manage auditing and security log                                   Enabled
+SeTakeOwnershipPrivilege                  Take ownership of files or other objects                           Enabled
+SeLoadDriverPrivilege                     Load and unload device drivers                                     Enabled
+SeSystemProfilePrivilege                  Profile system performance                                         Enabled
+SeSystemtimePrivilege                     Change the system time                                             Enabled
+SeProfileSingleProcessPrivilege           Profile single process                                             Enabled
+SeIncreaseBasePriorityPrivilege           Increase scheduling priority                                       Enabled
+SeCreatePagefilePrivilege                 Create a pagefile                                                  Enabled
+SeBackupPrivilege                         Back up files and directories                                      Enabled
+SeRestorePrivilege                        Restore files and directories                                      Enabled
+SeShutdownPrivilege                       Shut down the system                                               Enabled
+SeDebugPrivilege                          Debug programs                                                     Enabled
+SeSystemEnvironmentPrivilege              Modify firmware environment values                                 Enabled
+SeChangeNotifyPrivilege                   Bypass traverse checking                                           Enabled
+SeRemoteShutdownPrivilege                 Force shutdown from a remote system                                Enabled
+SeUndockPrivilege                         Remove computer from docking station                               Enabled
+SeManageVolumePrivilege                   Perform volume maintenance tasks                                   Enabled
+SeImpersonatePrivilege                    Impersonate a client after authentication                          Enabled
+SeCreateGlobalPrivilege                   Create global objects                                              Enabled
+SeIncreaseWorkingSetPrivilege             Increase a process working set                                     Enabled
+SeTimeZonePrivilege                       Change the time zone                                               Enabled
+SeCreateSymbolicLinkPrivilege             Create symbolic links                                              Enabled
+SeDelegateSessionUserImpersonatePrivilege Obtain an impersonation token for another user in the same session Enabled
+
+
+===== local users =====
+
+User accounts for \\
+
+-------------------------------------------------------------------------------
+Administrator            CodexSandboxOffline      CodexSandboxOnline       
+DefaultAccount           Guest                    WDAGUtilityAccount       
+YJM1024                  
+The command completed with one or more errors.
+
+
+
+===== workspace .tmp listing (current) =====
+
+Name         
+----         
+.mac-status  
+.pylib       
+.status-watch
+.tmp         
+analysis     
+
+
+
+===== BASELINE DONE =====

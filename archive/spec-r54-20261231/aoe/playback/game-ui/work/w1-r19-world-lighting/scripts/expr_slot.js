@@ -1,0 +1,1 @@
+(() => { const ST = window.__GAME_UI__.state; const out = {}; for (const s of [351,10447,2623,2896,528,6008,693]) { const e = ST.worldSprites.entries[s]; const row = ST.rows.find(r => r.s === s || (r.sp && r.sp.some(a=>a[0]===s))); out[s] = { ws: e, row: row ? {i:row.i,x:row.x,y:row.y,f:row.f,s:row.s,sp:row.sp,t:row.t,o:row.o} : null }; } return out; })()

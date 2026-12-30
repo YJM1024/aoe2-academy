@@ -1,0 +1,107 @@
+0x102b01830: sub      sp, sp, #0x40
+0x102b01834: stp      x20, x19, [sp, #0x20]
+0x102b01838: stp      x29, x30, [sp, #0x30]
+0x102b0183c: add      x29, sp, #0x30
+0x102b01840: mov      x19, x0
+0x102b01844: adrp     x8, #0x1047da000
+0x102b01848: ldr      x8, [x8, #0xb78]
+0x102b0184c: ldr      x8, [x8]
+0x102b01850: str      x8, [sp, #0x18]
+0x102b01854: bl       #0x1028405d0
+0x102b01858: adrp     x8, #0x1049d4000
+0x102b0185c: add      x8, x8, #0x1c0
+0x102b01860: add      x9, x8, #0x10
+0x102b01864: add      x10, x8, #0xa8
+0x102b01868: stp      x9, x10, [x0]
+0x102b0186c: add      x8, x8, #0x108
+0x102b01870: str      x8, [x0, #0x10]
+0x102b01874: str      wzr, [x0, #0x28]
+0x102b01878: stp      xzr, xzr, [x0, #0x30]
+0x102b0187c: add      x0, sp, #8
+0x102b01880: bl       #0x103dc4750
+0x102b01884: add      x0, sp, #8
+0x102b01888: mov      w1, #2
+0x102b0188c: bl       #0x103dc475c
+0x102b01890: add      x0, x19, #0x40
+0x102b01894: add      x1, sp, #8
+0x102b01898: bl       #0x103dc4714
+0x102b0189c: add      x0, sp, #8
+0x102b018a0: bl       #0x103dc4744
+0x102b018a4: mov      w8, #0x100
+0x102b018a8: strh     w8, [x19, #0x80]
+0x102b018ac: movi     v0.2d, #0000000000000000
+0x102b018b0: stur     q0, [x19, #0xc8]
+0x102b018b4: stur     q0, [x19, #0xd8]
+0x102b018b8: mov      w8, #0x3f800000
+0x102b018bc: str      w8, [x19, #0xe8]
+0x102b018c0: stp      q0, q0, [x19, #0xf0]
+0x102b018c4: str      w8, [x19, #0x110]
+0x102b018c8: add      x9, x19, #0x118
+0x102b018cc: stp      q0, q0, [x9]
+0x102b018d0: str      w8, [x19, #0x138]
+0x102b018d4: stp      xzr, xzr, [x19, #0x140]
+0x102b018d8: mov      w8, #0xaba7
+0x102b018dc: movk     w8, #0x32aa, lsl #16
+0x102b018e0: stp      xzr, x8, [x19, #0x150]
+0x102b018e4: stp      q0, q0, [x19, #0x160]
+0x102b018e8: str      q0, [x19, #0x180]
+0x102b018ec: stp      xzr, x8, [x19, #0x190]
+0x102b018f0: stp      q0, q0, [x19, #0x1a0]
+0x102b018f4: str      q0, [x19, #0x1c0]
+0x102b018f8: str      xzr, [x19, #0x1d0]
+0x102b018fc: strb     wzr, [x19, #0x88]
+0x102b01900: stur     xzr, [x19, #0x99]
+0x102b01904: stur     xzr, [x19, #0x8c]
+0x102b01908: stur     xzr, [x19, #0x94]
+0x102b0190c: stp      xzr, xzr, [x19, #0xb8]
+0x102b01910: str      xzr, [x19, #0xb0]
+0x102b01914: movi     d0, #0x000000ffffffff
+0x102b01918: stur     d0, [x19, #0xa4]
+0x102b0191c: str      wzr, [x19, #0xac]
+0x102b01920: adrp     x8, #0x10461c000
+0x102b01924: ldr      q0, [x8, #0xac0]
+0x102b01928: mov      x8, #-0x3f80
+0x102b0192c: mov      w9, #2
+0x102b01930: dup      v1.2d, x9
+0x102b01934: mov      w9, #4
+0x102b01938: dup      v2.2d, x9
+0x102b0193c: mov      w9, #6
+0x102b01940: dup      v3.2d, x9
+0x102b01944: mov      w9, #8
+0x102b01948: dup      v4.2d, x9
+0x102b0194c: add      v5.2d, v0.2d, v1.2d
+0x102b01950: add      v6.2d, v0.2d, v2.2d
+0x102b01954: add      v7.2d, v0.2d, v3.2d
+0x102b01958: add      x9, x19, x8
+0x102b0195c: str      q0, [x9, #0x41c0]
+0x102b01960: str      q5, [x9, #0x41d0]
+0x102b01964: str      q6, [x9, #0x41e0]
+0x102b01968: str      q7, [x9, #0x41f0]
+0x102b0196c: add      v0.2d, v0.2d, v4.2d
+0x102b01970: adds     x8, x8, #0x40
+0x102b01974: b.ne     #0x102b0194c
+0x102b01978: mov      w8, #0x7fd
+0x102b0197c: str      x8, [x19, #0x41c0]
+0x102b01980: mov      w8, #0x7fe
+0x102b01984: str      x8, [x19, #0x41c8]
+0x102b01988: mov      w8, #0x7ff
+0x102b0198c: str      x8, [x19, #0x41d0]
+0x102b01990: mov      w8, #0xd
+0x102b01994: str      x8, [x19, #0x41d8]
+0x102b01998: ldr      x8, [sp, #0x18]
+0x102b0199c: adrp     x9, #0x1047da000
+0x102b019a0: ldr      x9, [x9, #0xb78]
+0x102b019a4: ldr      x9, [x9]
+0x102b019a8: cmp      x9, x8
+0x102b019ac: b.ne     #0x102b019c4
+0x102b019b0: mov      x0, x19
+0x102b019b4: ldp      x29, x30, [sp, #0x30]
+0x102b019b8: ldp      x20, x19, [sp, #0x20]
+0x102b019bc: add      sp, sp, #0x40
+0x102b019c0: ret      
+0x102b019c4: bl       #0x103dc2e24
+0x102b019c8: mov      x20, x0
+0x102b019cc: mov      x0, x19
+0x102b019d0: bl       #0x102840690
+0x102b019d4: mov      x0, x20
+0x102b019d8: bl       #0x103dc1954

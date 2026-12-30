@@ -1,0 +1,89 @@
+; ---- 0x1034d1610 (0x160 bytes) ----
+1034d1610: sub      sp, sp, #0x60
+1034d1614: stp      d9, d8, [sp, #0x20]
+1034d1618: stp      x22, x21, [sp, #0x30]
+1034d161c: stp      x20, x19, [sp, #0x40]
+1034d1620: stp      x29, x30, [sp, #0x50]
+1034d1624: add      x29, sp, #0x50
+1034d1628: mov      x19, x1
+1034d162c: mov      v8.16b, v1.16b
+1034d1630: mov      v9.16b, v0.16b
+1034d1634: mov      x20, x0
+1034d1638: adrp     x8, #0x1047da000
+1034d163c: ldr      x8, [x8, #0xb78]
+1034d1640: ldr      x8, [x8]
+1034d1644: str      x8, [sp, #0x18]
+1034d1648: adrp     x21, #0x105708000
+1034d164c: add      x21, x21, #0x280
+1034d1650: cmn      w0, #1
+1034d1654: b.eq     #0x1034d1674
+1034d1658: ldr      x0, [x21]
+1034d165c: bl       #0x102c9edb4
+1034d1660: mov      x8, sp
+1034d1664: bl       #0x103378904
+1034d1668: ldr      w8, [sp]
+1034d166c: cmp      w20, w8
+1034d1670: b.ne     #0x1034d16e8
+1034d1674: ldr      x0, [x21]
+1034d1678: bl       #0x102c9edb4
+1034d167c: bl       #0x10337f164
+1034d1680: cbz      x0, #0x1034d16a0
+1034d1684: cmp      w19, #1
+1034d1688: b.lt     #0x1034d171c
+1034d168c: mov      v0.16b, v9.16b
+1034d1690: mov      v1.16b, v8.16b
+1034d1694: mov      x1, x19
+1034d1698: bl       #0x103412814
+1034d169c: b        #0x1034d1740
+1034d16a0: adrp     x8, #0x105708000
+1034d16a4: add      x8, x8, #0x788
+1034d16a8: ldr      x0, [x8]
+1034d16ac: mov      w8, #2
+1034d16b0: str      w8, [sp, #8]
+1034d16b4: str      w20, [sp]
+1034d16b8: adrp     x8, #0x105708000
+1034d16bc: add      x8, x8, #0x7a8
+1034d16c0: ldrb     w8, [x8, #0x14]
+1034d16c4: cbz      w8, #0x1034d16e8
+1034d16c8: mov      x8, sp
+1034d16cc: str      x8, [sp, #0x10]
+1034d16d0: adrp     x2, #0x10423c000
+1034d16d4: add      x2, x2, #0x422
+1034d16d8: add      x4, sp, #0x10
+1034d16dc: mov      w1, #0x14
+1034d16e0: mov      w3, #1
+1034d16e4: bl       #0x102f8de48
+1034d16e8: mov      w0, #0
+1034d16ec: ldr      x8, [sp, #0x18]
+1034d16f0: adrp     x9, #0x1047da000
+1034d16f4: ldr      x9, [x9, #0xb78]
+1034d16f8: ldr      x9, [x9]
+1034d16fc: cmp      x9, x8
+1034d1700: b.ne     #0x1034d175c
+1034d1704: ldp      x29, x30, [sp, #0x50]
+1034d1708: ldp      x20, x19, [sp, #0x40]
+1034d170c: ldp      x22, x21, [sp, #0x30]
+1034d1710: ldp      d9, d8, [sp, #0x20]
+1034d1714: add      sp, sp, #0x60
+1034d1718: ret      
+1034d171c: fcvtzs   w1, s9
+1034d1720: fcvtzs   w2, s8
+1034d1724: mov      x19, x0
+1034d1728: bl       #0x103401a7c
+1034d172c: mov      x0, x19
+1034d1730: mov      v0.16b, v9.16b
+1034d1734: mov      v1.16b, v8.16b
+1034d1738: mov      w1, #0
+1034d173c: bl       #0x103401918
+1034d1740: mov      w0, #1
+1034d1744: ldr      x8, [sp, #0x18]
+1034d1748: adrp     x9, #0x1047da000
+1034d174c: ldr      x9, [x9, #0xb78]
+1034d1750: ldr      x9, [x9]
+1034d1754: cmp      x9, x8
+1034d1758: b.eq     #0x1034d1704
+1034d175c: bl       #0x103dc2e24
+1034d1760: sub      sp, sp, #0x40
+1034d1764: stp      x20, x19, [sp, #0x20]
+1034d1768: stp      x29, x30, [sp, #0x30]
+1034d176c: add      x29, sp, #0x30

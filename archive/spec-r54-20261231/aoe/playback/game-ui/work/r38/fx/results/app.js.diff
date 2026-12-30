@@ -1,0 +1,75 @@
+--- ../../../public/app.js	2026-12-27 14:18:57
++++ cand/app.js	2026-12-27 16:15:56
+@@ -579,21 +579,50 @@
+   const a = ptrA ? countA : 0, b = ptrB ? countB : 0;
+   return a !== 0 || b !== 0;
+ }
+-// FX-17：轨迹步（步长 0x14，首整型为型别）。已证实的数值部分：
+-// 活动型 3：elapsedMs = (tick - 起始tick) * 1000；Duration 型进度 = elapsedMs / 总时长（elapsedMs < 总时长 时）；否则该步结束。
+-function fxTrajElapsedMs(tick, startTick) { return (tick - startTick) * 1000; }
+-function fxTrajDurationProgress(elapsedMs, duration) { return (duration > 0 && elapsedMs < duration) ? elapsedMs / duration : null; }
+-// 等待型 1/2：倒计时按步进时间 dt 递减；归零后随机取帧 lo + rand % (hi - lo + 1) 启动并转活动型（型 1 另回退起始 tick）。
+-function fxTrajWaitCountdown(left, dt) { return left - dt; }
+-function fxTrajPickFrame(lo, hi, rand) { const n = hi - lo + 1; return n > 0 ? lo + (rand % n) : lo; }
+-function fxTrajType1StartTick(tick, f54, b8) { return tick - f54 * b8 * 1000; }
+-// 生命周期/相位（[+0xb4]）：==1 用 [+0xb8] 寿命算归一化量写入 [+0xb0]；==2 相位累加取模 [+0xb8]（相位从起始 tick 计）。
+-function fxTrajLife(mode, elapsed, phase, life) {
+-  if (!(life > 0)) return null;
+-  if (mode === 1) return elapsed / life;
+-  if (mode === 2) return (phase + elapsed) % life;
++// FX-17（r38-fx 复核）：以下数值全部来自 0x292f328 主更新循环的指令直读；与 R31 注释不一致处已按指令更正。
++// 活动实例用 [实例+0x78] 起的子结构（InitSpriteInstance 0x292deb0 以 x1=inst+0x78 初始化），其中 [+0x88] 是当前帧描述下标；
++// [定义+0xb0] 指向 0x88 字节一项的帧描述表（0x292ded8、0x292f664），"+0x10/+0x14/+0x18/+0x1c/+0x20/+0x70" 等字段都在这张表的一项里。
++// 经历时间：s12=(tick−起始tick)/1000.0（秒，写 [+0xa8]）。0x292f67c–0x292f68c 是先 ucvtf 再除以 0x447a0000（1000.0），
++// 所以 R31 的 fxTrajElapsedMs（乘 1000）方向相反，已废弃。
++function fxTrajElapsedSec(tick, startTick) { return (tick - startTick) / 1000; }
++// 进度 s0（写 [+0x84]）：默认 1；帧描述 [+0x14]==1 且 秒 < [+0x1c] 时取 秒/总时长；其余情形保持 1（0x292f690–0x292f6b0）。
++function fxTrajProgress(kind, duration, elapsedSec) { return (kind === 1 && duration > 0 && elapsedSec < duration) ? elapsedSec / duration : 1; }
++// 起始淡入（[实例+0x80] 为淡入起始 tick）：已过秒=(tick−起始)/1000；≥ 帧描述[+0x20] 则本步结束，否则系数 1−已过/时长 乘进进度（0x292f6bc–0x292f6ec）。
++function fxTrajStartFade(fadeStartTick, fadeDur, tick, progress) {
++  if (!fadeStartTick) return { ended: false, value: progress };
++  const passed = (tick - fadeStartTick) / 1000;
++  if (passed >= fadeDur) return { ended: true, value: null };
++  return { ended: false, value: progress * (1 - passed / fadeDur) };
++}
++// 起始淡入的触发点（0x292f6f0–0x292f734）：仅帧描述 [+0x10]==1 且 [+0x18]==3 时计算；剩余=寿命−时长−已过秒，>0 不触发（返回 0）。
++// 否则写 [+0x80]=tick+FCVTZU(剩余·1000)：按 ARM FCVTZU 语义负数饱和为 0，实际等于 tick；编译原意是否如此未运行期确认。
++function fxTrajStartFadeTick(tick, kind10, kind18, lifeSec, fadeDur, elapsedSec) {
++  if (kind10 !== 1 || kind18 !== 3) return 0;
++  const remain = lifeSec - fadeDur - elapsedSec;
++  if (remain > 0) return 0;
++  return tick + Math.max(0, Math.trunc(remain * 1000));
++}
++// 帧号（0x292f8b0–0x292f8d8）：a=帧描述[+0x8]（每轮帧数）、b=帧描述[+0xc]（轮数），w21=ImageFirst；
++// k=trunc(b·a·进度)；下标=(k mod a)+w21；当前帧号=[定义+0x28] 表[下标]（写入 [实例+0x8c]）。a<=0 时不做（返回 null）。
++function fxTrajFrameIndex(progress, framesPerRound, rounds, imageFirst, imageIndexTable) {
++  if (!(framesPerRound > 0)) return null;
++  const k = Math.trunc(rounds * framesPerRound * progress);
++  const idx = (k % framesPerRound) + imageFirst;
++  return imageIndexTable && idx < imageIndexTable.length ? imageIndexTable[idx] : null;
++}
++// 生命周期/相位（[实例+0xb4]）：==1 时 秒<寿命 取 秒/寿命，否则该实例停止绘制（清 [+0x78]，0x292f7e4–0x292f7f4、0x292faf0）；
++// ==2 时 s0=fract((已过秒+相位[+0xac])/寿命)，相位写回 [+0xb0]（0x292f894–0x292f8ac）。两种都归一到 0..1 再用于取帧。
++function fxTrajLife(mode, elapsedSec, phaseSec, lifeSec) {
++  if (!(lifeSec > 0)) return null;
++  if (mode === 1) return elapsedSec < lifeSec ? elapsedSec / lifeSec : null;
++  if (mode === 2) { const q = (elapsedSec + phaseSec) / lifeSec; return q - Math.floor(q); }
+   return null;
+ }
++// 等待型 1/2：倒计时按步进时间 dt 递减；归零后取帧 lo..lo+count 内（不超过帧数−1/−2）的随机帧启动并转活动型；
++// 型 1 另回退起始 tick：w8=trunc([+0x54]·寿命·1000)，起始 tick=[+0x7c]−w8（0x292f5e0–0x292f60c）。
++function fxTrajWaitCountdown(left, dt) { return left - dt; }
++function fxTrajPickFrame(lo, hi, rand) { const n = hi - lo + 1; return n > 0 ? lo + (rand % n) : lo; }
++function fxTrajType1StartTick(tick, f54, b8) { return tick - Math.trunc(f54 * b8 * 1000); }
+ // FX-19：定义实例表按名线性查找，命中引用计数 +1；释放 -1，归零摘除（加锁细节不在此建模）。
+ function fxDefTableFind(table, name) {
+   for (const e of table) if (e.name === name) { e.refs = (e.refs || 0) + 1; return e; }
+@@ -641,7 +670,7 @@
+     fx13: fxParticleDrawGate(0, 5, 0, 7) === false && fxParticleDrawGate(1, 3, 0, 7) === true && fxParticleDrawGate(1, 0, 0, 7) === false,
+     fx15: fxParticleSlotOffset(2) === 0x280 && fxParticleSlotOffset(16384) === null && fxParticleSlotOffset(-1) === null,
+     fx16: fxParticleAdvanceGate(1, 1) === true && fxParticleAdvanceGate(1, 0) === false,
+-    fx17: fxTrajElapsedMs(10, 3) === 7000 && fxTrajDurationProgress(7000, 14000) === 0.5 && fxTrajDurationProgress(14000, 14000) === null && fxTrajPickFrame(10, 12, 7) === 11 && fxTrajWaitCountdown(0.5, 0.2) === 0.3 && fxTrajType1StartTick(10, 0.5, 2) === -990 && fxTrajLife(1, 500, 0, 2000) === 0.25 && fxTrajLife(2, 500, 300, 2000) === 800 && fxTrajLife(0, 500, 0, 2000) === null,
++    fx17: fxTrajElapsedSec(10, 3) === 0.007 && fxTrajProgress(1, 0.014, 0.007) === 0.5 && fxTrajProgress(1, 0.014, 0.014) === 1 && fxTrajProgress(0, 0, 0.5) === 1 && fxTrajPickFrame(10, 12, 7) === 11 && fxTrajWaitCountdown(0.5, 0.2) === 0.3 && fxTrajType1StartTick(10, 0.5, 2) === -990 && fxTrajLife(1, 0.5, 0, 2) === 0.25 && fxTrajLife(2, 0.5, 0.3, 2) === 0.4 && fxTrajLife(1, 2, 0, 2) === null && fxTrajLife(0, 0.5, 0, 2) === null && fxTrajStartFade(1000, 0.5, 1250, 1).value === 0.5 && fxTrajStartFade(1000, 0.5, 1500, 1).ended === true && fxTrajStartFade(0, 0.5, 1500, 0.7).value === 0.7 && fxTrajStartFadeTick(1000, 1, 3, 2, 0.5, 2) === 1000 && fxTrajStartFadeTick(1000, 1, 3, 2, 0.5, 1) === 0 && fxTrajStartFadeTick(1000, 0, 3, 2, 0.5, 2) === 0 && fxTrajFrameIndex(0.5, 10, 2, 0, [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]) === 10 && fxTrajFrameIndex(0.6, 10, 2, 0, [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]) === 12 && fxTrajFrameIndex(0.4, 5, 1, 100, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]) === null && fxTrajFrameIndex(1, 10, 2, 100, []) === null,
+     fx19: !!hit && hitRefsAfterFind === 1 && !hit2 && afterRelease === 0 && table.length === 0 && fxDefTableRelease(table, null) === -1,
+     fx20: fxSpawnInBounds(0, 0, 10, 10) === true && fxSpawnInBounds(10, 0, 10, 10) === false && fxSpawnInBounds(-1, 0, 10, 10) === false && fxSpawnInBounds(0, 9.999, 10, 10) === true,
+     fx21: fxTimerSelector('Game') === 1 && fxTimerSelector('Pausable') === 2 && fxTimerSelector('Real') === 0 && fxTimerSelector(undefined) === 0 && t.tick === 7 && t.dt === 2,

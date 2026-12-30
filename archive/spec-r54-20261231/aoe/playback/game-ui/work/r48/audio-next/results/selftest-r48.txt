@@ -1,0 +1,20 @@
+PASS flag: default off with empty / unrelated query
+PASS flag: on values
+PASS R47 default remains off (no location in node)
+PASS narrator bus static Volume +5 (pID0) is present in data; BusVolume absent
+PASS all other buses have no static Volume
+PASS static BusVolume table matches R47 data
+PASS observation only: R47 chainDb(narrator) = 0 and does not include pID0
+PASS R47 does not carry aux bus 4238406678 (gap R48 documents)
+PASS narration trigger mapping
+PASS trigger ignores unknown events, and no-mix is a no-op
+PASS play event starts R47 duck envelope (music bus)
+PASS stop event ends signal: recovery 1000 ms then 500 ms fade-in
+PASS trigger targets the 4 duck targets of the narrator bus
+PASS aux send model: -9 dB send, -4 dB aux BusVolume, 266 senders, RoomVerb share
+PASS aux senders: 266 unique ids, histogram sums to 266, all top bus ids exist in R47
+PASS aux sends never belong to narrator/music/UI buses (top bus set)
+PASS aux bus RTPC curves are both BusVolume Exp1 / Linear with init 100
+PASS R47 meter data still present for 9 share sets (unchanged, not evaluated)
+
+PASS 18 passed, 0 failed

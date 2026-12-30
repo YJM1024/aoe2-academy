@@ -1,0 +1,164 @@
+--- tmp/app.js.orig-r33	2026-12-27 03:49:51
++++ snap/app.js	2026-12-27 04:08:01
+@@ -935,6 +935,111 @@
+   const hit = p.find((t) => t.colorId === cid);
+   return hit ? hit.rgb : null;
+ }
++
++/* ===== R33-SPR (opt-in ?r33=1, default unchanged) =====================================
++   Engine evidence: p1-sprites SPEC-FINAL SP-17/SP-35/SP-36 + evidence/round3/key-values.txt.
++   Loads the RAW full-resolution player mask atlas (playback/assetpack/sprites/<slot>/atlas-mask.png,
++   served read-only at /r33raw/) and re-colours the main cell on the CPU with the pass-1 formula:
++     D = main texel (0..1); hard alpha: D.a<0.5 discard else A=1
++     M = mask texel (0..1); T = built-in team colour slot (P1..P4,P8,P5,P6,P7 order); a = luma(T) (setter writes alpha slot)
++     gTeamLuminance = 1.0, gTeamColorMode = 1 (construction defaults, no run-time writer found)
++     t1 = a + M*(0.5-a); t2 = 0.5 + M*(a-0.5)
++     L = luma(D)
++     if (L < t1): shaded = (L/t1)*T ; fac = 2*t2
++     else       : shaded = ((1-L)/(1-t1))*(T-1)+1 ; fac = 2*((2L-1)*(0.5-t2)+t2)
++     rgb = M*shaded + (1-M)*(D*fac)     (gTeamLuminance multiplies scaledD; =1)
++   Not applied: terrain-attribute light, tint (no vertex evidence), colour correction, damage layer (SP-13, U-C),
++   outline (SP-18, screen-space metadata not in web atlas), shadow (kept to the existing optional layer).
++   IMPORTANT: colourId -> built-in slot order is inferred (colour id vs table slot order); see REPORT.md.
++*/
++const R33_TEAM_SLOT = [0, 1, 2, 3, 5, 6, 7, 4]; // colourId 0..7 (Blue,Red,Green,Yellow,Teal,Purple,Grey,Orange) -> built-in slot
++const R33_TEAM_TABLE = [[0, 0, 1], [1, 0.094, 0.094], [0.039, 0.659, 0.137], [0.855, 0.855, 0.114], [0.96, 0.58, 0.072], [0.452, 0.903, 0.903], [0.572, 0.106, 1], [0.5, 0.5, 0.5], [1, 1, 1]];
++const R33_LIMIT_BYTES = 64 * 1024 * 1024;
++const R33_LIMIT_ENTRIES = 400;
++function r33State() {
++  if (!ST.r33) ST.r33 = { enabled: false, masks: new Map(), cache: new Map(), cacheBytes: 0, maskLoaded: 0, maskFailed: 0, draws: 0, cacheHits: 0, pixels: 0, fallbacks: 0, errors: [] };
++  return ST.r33;
++}
++function r33TeamFor(cid) {
++  const T = R33_TEAM_TABLE[R33_TEAM_SLOT[cid]] || null;
++  if (!T) return null;
++  return { r: T[0], g: T[1], b: T[2], a: 0.299 * T[0] + 0.587 * T[1] + 0.114 * T[2] };
++}
++function r33MaskFor(slot) {
++  const st = r33State();
++  if (st.masks.has(slot)) return st.masks.get(slot);
++  st.masks.set(slot, null);
++  try {
++    const im = new Image();
++    im.onload = () => { st.masks.set(slot, im); st.maskLoaded++; requestRender(); };
++    im.onerror = () => { st.masks.set(slot, false); st.maskFailed++; if (st.errors.length < 20) st.errors.push('mask load failed slot ' + slot); };
++    im.src = '/r33raw/sprites/' + slot + '/atlas-mask.png';
++  } catch (e) { st.masks.set(slot, false); st.maskFailed++; if (st.errors.length < 20) st.errors.push('mask ' + slot + ': ' + e.message); }
++  return null;
++}
++function r33ColorCell(slot, fr, mainImg, cid, gx, gy, gw, gh) {
++  const st = r33State();
++  const T = r33TeamFor(cid); if (!T) return null;
++  const key = slot + '|' + fr.pageIndex + '|' + gx + ',' + gy + ',' + gw + ',' + gh + '|' + cid;
++  if (st.cache.has(key)) { st.cacheHits++; return st.cache.get(key); }
++  const mask = r33MaskFor(slot);
++  if (!mask || !mask.complete || !mask.naturalWidth) return null;
++  try {
++    const n = gw * gh;
++    if (!(n > 0) || n > 4096 * 4096) return null;
++    if (!st.scratch) { st.scratch = document.createElement('canvas'); }
++    const sc = st.scratch;
++    if (sc.width !== gw || sc.height !== gh) { sc.width = gw; sc.height = gh; }
++    const sx = sc.getContext('2d', { willReadFrequently: true });
++    sx.globalCompositeOperation = 'source-over'; sx.globalAlpha = 1;
++    sx.clearRect(0, 0, gw, gh);
++    sx.drawImage(mainImg, gx, gy, gw, gh, 0, 0, gw, gh);
++    const md = sx.getImageData(0, 0, gw, gh).data;
++    sx.clearRect(0, 0, gw, gh);
++    sx.drawImage(mask, gx, gy, gw, gh, 0, 0, gw, gh);
++    const kd = sx.getImageData(0, 0, gw, gh).data;
++    const out = document.createElement('canvas'); out.width = gw; out.height = gh;
++    const oc = out.getContext('2d');
++    const oi = oc.createImageData(gw, gh);
++    const od = oi.data;
++    const tr = T.r, tg = T.g, tb = T.b, ta = T.a;
++    let touched = 0;
++    for (let i = 0, j = 0; i < n; i++, j += 4) {
++      if (md[j + 3] < 128) { od[j + 3] = 0; continue; } // hard alpha cut >=0.5
++      const dr = md[j] / 255, dg = md[j + 1] / 255, db = md[j + 2] / 255;
++      const M = kd[j] / 255;
++      let r, g, b;
++      if (M <= 0) { r = dr; g = dg; b = db; }
++      else {
++        const L = 0.299 * dr + 0.587 * dg + 0.114 * db;
++        const t1 = ta + M * (0.5 - ta), t2 = 0.5 + M * (ta - 0.5);
++        let sr, sg, sb, fac;
++        if (L < t1) { const u = L / t1; sr = u * tr; sg = u * tg; sb = u * tb; fac = 2 * t2; }
++        else { const u = (1 - L) / (1 - t1); sr = u * (tr - 1) + 1; sg = u * (tg - 1) + 1; sb = u * (tb - 1) + 1; fac = 2 * ((2 * L - 1) * (0.5 - t2) + t2); }
++        const xr = dr * fac, xg = dg * fac, xb = db * fac;
++        r = M * sr + (1 - M) * xr; g = M * sg + (1 - M) * xg; b = M * sb + (1 - M) * xb;
++      }
++      od[j] = r <= 0 ? 0 : r >= 1 ? 255 : Math.round(r * 255);
++      od[j + 1] = g <= 0 ? 0 : g >= 1 ? 255 : Math.round(g * 255);
++      od[j + 2] = b <= 0 ? 0 : b >= 1 ? 255 : Math.round(b * 255);
++      od[j + 3] = 255; // A = 1 * v1.w; v1.w assumed 1.0 (vertex opacity coefficient: no contrary evidence found)
++      touched++;
++    }
++    oc.putImageData(oi, 0, 0);
++    st.cache.set(key, out);
++    st.pixels += touched;
++    st.cacheBytes += gw * gh * 4;
++    while ((st.cacheBytes > R33_LIMIT_BYTES || st.cache.size > R33_LIMIT_ENTRIES) && st.cache.size > 1) {
++      const first = st.cache.keys().next().value;
++      const v = st.cache.get(first); st.cache.delete(first);
++      st.cacheBytes -= (v.width * v.height * 4);
++    }
++    return out;
++  } catch (e) {
++    if (st.errors.length < 20) st.errors.push('cell ' + slot + ': ' + e.message);
++    return null;
++  }
++}
+ function apLiteLayerPage(slot, pageIndex) {
+   const pages = ST.liteLayerManifest && ST.liteLayerManifest.pages && ST.liteLayerManifest.pages[String(slot)];
+   const p = pages && pages[pageIndex];
+@@ -1639,6 +1744,10 @@
+                 // roles already traversed apGetImage, so they share the same in-flight/live count and byte budget.
+                 const cid = apLayerEnabled() ? colorIdOf(r.o) : -1;
+                 const want = apLayerEnabled() ? apLayerImagesFor(d.slot, fr, fr.pg, cid) : {};
++                // R33-SPR: opt-in full-resolution pass-1 recolour replaces the approximate half-res player layer for this drawable.
++                const r33cid = (ST.r33 && ST.r33.enabled) ? colorIdOf(r.o) : -1;
++                const r33on = !!(ST.r33 && ST.r33.enabled && !fr.lite && (fr.mask & 16) && r33cid >= 0 && r33cid < 8);
++                if (r33on) want.player = null;
+                 let playerImg = null, shadowImg = null;
+                 if (want.player) {
+                   rs.apPlayerWanted++; ST.apLayerWanted.player++; if (fr.lite) rs.apLitePlayerWanted++;
+@@ -1667,6 +1776,20 @@
+                   ctx.drawImage(shadowImg, gx / 4, gy / 4, shSW, shSH, dx, dy, dw, dh);
+                   if (isDecay) { rs.apDecayShadowUsed++; ST.apDecayShadowDraws++; }
+                 }
++                if (r33on) {
++                  const oc = r33ColorCell(d.slot, fr, img, r33cid, gx, gy, gw, gh);
++                  if (oc) {
++                    ctx.globalAlpha = 1;
++                    ctx.drawImage(oc, dx, dy, dw, dh);
++                    hitList.push({ id: r.i, r, x0: dx, y0: dy, x1: dx + dw, y1: dy + dh, graphic: true });
++                    apDrawn.add(r.i);
++                    if (!drawn.has(r.i)) { drawn.add(r.i); rs.entitiesWithAssetpack++; }
++                    rs.apDrawables++; rs.bySource['assetpack:' + d.source] = (rs.bySource['assetpack:' + d.source] || 0) + 1;
++                    ST.r33.draws++;
++                    continue;
++                  }
++                  ST.r33.fallbacks++;
++                }
+                 if (playerImg) {
+                   if (isDecay) { rs.apDecayPlayerUsed++; ST.apDecayPlayerDraws++; if (want.player && want.player.mask) { rs.apDecayTintCalls++; ST.apDecayTintCalls++; } }
+                   // Isolate the main cell so source-atop cannot tint terrain/shadow outside main alpha. The overlay is
+@@ -3838,6 +3961,9 @@
+     {
+       /* R30-SP SP-17/18/19/31: default is main-only. ?layers=player | shadow | player,shadow selects an approximate trial layer; ?layers=none/main/off equals the default. SP-13 damage layer is not drawn (U-C). */
+       const lq = new URLSearchParams(location.search).get('layers'); ST.layerQuery = lq;
++      // R33-SPR trial switch: ?r33=1 enables the CPU pass-1 team-colour recolour (raw player mask + built-in team table); default OFF.
++      const r33q = new URLSearchParams(location.search).get('r33');
++      ST.r33 = { enabled: r33q !== null && ['1', 'true', 'on', 'yes'].includes(String(r33q).toLowerCase()), masks: new Map(), cache: new Map(), cacheBytes: 0, maskLoaded: 0, maskFailed: 0, draws: 0, cacheHits: 0, pixels: 0, fallbacks: 0, errors: [] };
+       if (lq !== null) {
+         const toks = lq.toLowerCase().split(',').map((x) => x.trim()).filter(Boolean);
+         const none = toks.length === 0 || toks.includes('none') || toks.includes('main') || toks.includes('off');
+@@ -4242,6 +4368,7 @@
+   getMusicState() { return musicState(); },
+   setMusicEnabled(on) { return setMusicEnabled(on); },
+   getLayerPolicy() { return ST.layerPalette || null; },
++  getR33State() { const r = ST.r33 || {}; let pending = 0; if (r.masks) for (const v of r.masks.values()) if (v === null) pending++; return { enabled: !!r.enabled, draws: r.draws || 0, cacheHits: r.cacheHits || 0, pixels: r.pixels || 0, maskLoaded: r.maskLoaded || 0, maskFailed: r.maskFailed || 0, pendingMasks: pending, cacheEntries: r.cache ? r.cache.size : 0, cacheBytes: r.cacheBytes || 0, fallbacks: r.fallbacks || 0, errors: (r.errors || []).slice(0, 20) }; },
+   setMarkers(on) { ST.showMarkers = !!on; requestRender(); return ST.showMarkers; },
+   // R30-HP: option + state API (mode: 'classic'|'default'|'always'|'none'; viewer: player key; sel: entity id|0; flash: {entityId: 0..100})
+   getHpState() { return { enabled: ST.hpEnabled, mode: ST.hpMode || HP_R30.DEFAULT_MODE, viewer: ST.hpViewer ?? 1, selectedId: ST.selectedId !== null ? ST.selectedId : ST.hpSel, bars: ST.hpBars, diag: ST.hpDiag, flash: ST.hpFlash }; },

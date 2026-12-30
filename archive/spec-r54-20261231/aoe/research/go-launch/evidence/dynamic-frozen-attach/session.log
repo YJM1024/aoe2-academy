@@ -1,0 +1,24 @@
+[2026-12-17T13:28:58.911Z +     0.002s] gocade 1.0.0 (capture format gocade-capture-1); go=go1.27.5 windows/amd64
+[2026-12-17T13:28:58.912Z +     0.003s] command: C:\Users\YJM1024\AppData\Local\Temp\gocade-frozen\gocade.exe capture --out E:\dsh_home\workspaces\aoe\.tmp\go-launch\dynamic-frozen-attach --engine attach --skip-load --max-duration 5s --speed none --progress-interval 2s --run-label research: frozen gocade Medium copy attach skip-load smoke
+[2026-12-17T13:28:58.912Z +     0.003s] runtime-settings: path="C:\\Users\\YJM1024\\AppData\\Local\\Programs\\CaptureAge\\resources\\app\\runtime-settings.json" sha256=2c830a95374e2b66e1b8c2c2b322ea677d8a50cbc1e9bd2fcd3756f32b207377 top_level_keys=28 grpcssl_keys=4 target_name_override="ca-game-api" aes_key_bytes=32 rsa_bits=1024
+[2026-12-17T13:28:58.912Z +     0.003s] fingerprints: root_pem_sha256=00a2c777b4ec9a5fa7689570cf22e083975d31dd5c6a2cdc585e159052ba0fd8 root_der_sha256=7288334da2b1d9aa37200a5c24460fe4a439e1f875b3abddf5209701cdc1aaa8 client_cert_der_sha256=5fc9547d7f0bdec8562c87ca7e9b0393b7a1bd2c51695945d1aecf0c7df7fe4c client_subject="CN=cade-client,O=CaptureAge BV"
+[2026-12-17T13:28:58.912Z +     0.003s] replay: (skip-load diagnostic mode; no replay loaded)
+[2026-12-17T13:28:58.912Z +     0.003s] speed: --speed none; no SetGameSpeed call will be made
+[2026-12-17T13:29:00.954Z +     2.045s] preflight: captureage_processes(tasklist)=[] game_processes(tasklist+netstat)=[{"name":"AoE2DE_s.exe","pid":360740}] listeners_4341=[{"local_address":"127.0.0.1","local_port":4341,"state":"LISTENING","pid":360740}] client_connections_4341=[] other_clients=[] target=127.0.0.1:4341 reachable=true
+[2026-12-17T13:29:02.993Z +     4.084s] engine: attached to existing engine at 127.0.0.1:4341 (game pids=[360740])
+[2026-12-17T13:29:04.093Z +     5.184s] Info: OK in 96.1 ms; gameversion=188329 apiversion=22 enabledmods=8 disabledmods=8 languagecode="zh" selectedgame=EMPIRES2(2) basedirectory="E:\\Steam\\steamapps\\common\\AoE2DE"
+[2026-12-17T13:29:04.093Z +     5.184s] TLS: peer=127.0.0.1:4341 version=TLS 1.3 cipher=TLS_AES_128_GCM_SHA256 alpn="h2" server_name="ca-game-api" server_cert_der_sha256=896e6aae0457b971b2a84f4421a1b2f3ee3afe0cb08d519244db48b2655caf14 verified_chains=1
+[2026-12-17T13:29:04.094Z +     5.185s] Oracle: bidi stream opened (call_id=2, peer=); inforequest sent (seq=3, payload=2 bytes, empty InfoRequest)
+[2026-12-17T13:29:04.125Z +     5.216s] AccessFlag: read-only request payload=0 bytes (flag=DISABLE_CAPTUREAGE_WARNINGS=0, set unset, value unset); response success=true value=false
+[2026-12-17T13:29:04.125Z +     5.216s] skip-load diagnostic mode: no LoadGame and no Frames; listening to Oracle until the smoke/stop/max-duration condition
+[2026-12-17T13:29:04.125Z +     5.216s] Oracle: seq=6 {"content":"inforesponse","localplayerrelicid":"19380217","restorewindowondisconnect":false}
+[2026-12-17T13:29:04.125Z +     5.216s] Oracle: seq=7 gametype=REPLAYING(3)
+[2026-12-17T13:29:04.141Z +     5.232s] Oracle: seq=8 gamestate=PLAYING(2) after_loadgame=false
+[2026-12-17T13:29:04.141Z +     5.232s] Oracle: seq=9 {"content":"currentwindowstate","focus":true,"foreground":false,"height":807,"mode":1,"mode_name":"NORMAL","renderscale":100,"width":1382}
+[2026-12-17T13:29:04.142Z +     5.233s] Oracle: seq=10 currentscreenstate=GAME_SCREEN(2)
+[2026-12-17T13:29:04.142Z +     5.233s] Oracle: seq=11 currentreplay="E:\\dsh_home\\workspaces\\aoe\\replay\\527798394\\AgeIIDE_Replay_527798394.aoe2record"
+[2026-12-17T13:29:04.142Z +     5.233s] Oracle: seq=12 {"content":"selectedgame","enumvalue":2,"enumvalue_name":"EMPIRES2","modepath":""}
+[2026-12-17T13:29:04.325Z +     5.416s] END DECISION: rule=max_duration at 2026-12-17T13:29:04.3253213Z (configured max duration 5s reached (skip-load diagnostic)); signals: max_duration_ms=5000
+[2026-12-17T13:29:04.325Z +     5.416s] shutdown: cancelling Oracle stream (context cancel; cancelAt=2026-12-17T13:29:04.3255974Z)
+[2026-12-17T13:29:04.325Z +     5.416s] shutdown: Oracle recv returned at 2026-12-17T13:29:04.3255974Z: eof=false err=rpc error: code = Canceled desc = context canceled grpc_code=Canceled
+[2026-12-17T13:29:04.338Z +     5.429s] manifest: wrote manifest.json (25991 bytes) sha256=83450e9f0efa3cc3ddbd79c486f8dee23cad6877fa398a72f94fd2c506898fcc; messages=12 payload_bytes=1997 frame_bytes=2057 chunks=2; manifest.sha256 written; manifest_written_utc=2026-12-17T13:29:04.3361271Z (mtime-anchored)

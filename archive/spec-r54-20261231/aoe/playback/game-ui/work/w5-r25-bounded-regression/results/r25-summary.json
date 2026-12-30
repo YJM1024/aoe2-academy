@@ -1,0 +1,233 @@
+{
+  "schema": "w5-r25-bounded-regression/summary/1",
+  "generatedAt": "2026-12-23T16:51:10.626Z",
+  "bounded": true,
+  "notFormalGate": true,
+  "target": {
+    "app": {
+      "diskSha": "ccf4f90cfce0b5d1f0200262f719821d60e10cae269668219d314c3bdbcbd273",
+      "diskBytes": 256636,
+      "snapshotSha": "ccf4f90cfce0b5d1f0200262f719821d60e10cae269668219d314c3bdbcbd273",
+      "servedSha": "ccf4f90cfce0b5d1f0200262f719821d60e10cae269668219d314c3bdbcbd273",
+      "servedBytes": 256636,
+      "consistent": true
+    },
+    "css": {
+      "diskSha": "abc0d7c3d9680fb8d7d9484caa908e23bf6a70bb665265fab29cd4d4146d42ce",
+      "diskBytes": 24937,
+      "snapshotSha": "abc0d7c3d9680fb8d7d9484caa908e23bf6a70bb665265fab29cd4d4146d42ce",
+      "servedSha": "abc0d7c3d9680fb8d7d9484caa908e23bf6a70bb665265fab29cd4d4146d42ce",
+      "servedBytes": 24937,
+      "consistent": true
+    },
+    "index": {
+      "diskSha": "a89aaf07c6815d57bba07a6dd41b1a42b5445072c98507e8c18040f0569ec2dd",
+      "diskBytes": 13338,
+      "snapshotSha": "a89aaf07c6815d57bba07a6dd41b1a42b5445072c98507e8c18040f0569ec2dd",
+      "servedSha": "a89aaf07c6815d57bba07a6dd41b1a42b5445072c98507e8c18040f0569ec2dd",
+      "servedBytes": 13338,
+      "consistent": true
+    },
+    "uiFonts": {
+      "diskSha": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+      "diskBytes": 14378,
+      "snapshotSha": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+      "servedSha": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+      "servedBytes": 14378,
+      "consistent": true
+    },
+    "allConsistentWithDiskSnapshotAndServed": true
+  },
+  "smoke": {
+    "script": "scripts/r25_smoke.mjs",
+    "adaptedFrom": "w3-r24-hud-repair/scripts/r24_smoke.mjs (47 checks for R24 bottom-row redesign; old r20-smoke ~27 checks with stale native 0.5×/1× button assumptions not run as-is)",
+    "checks": 47,
+    "pass": 47,
+    "fail": 0,
+    "ok": true,
+    "exceptions": 0,
+    "consoleErrors": 0,
+    "httpErrors": [
+      {
+        "phase": "default-load",
+        "url": "/ui-afri/civ/incas.png",
+        "status": 404,
+        "mime": "text/plain",
+        "type": "Image"
+      },
+      {
+        "phase": "fallback-r19none",
+        "url": "/ui-afri/civ/incas.png",
+        "status": 404,
+        "mime": "text/plain",
+        "type": "Image"
+      },
+      {
+        "phase": "base-control",
+        "url": "http://127.0.0.1:50340/ui-afri/civ/incas.png",
+        "status": 404,
+        "mime": "text/plain",
+        "type": "Image"
+      }
+    ],
+    "logErrors": 3,
+    "network": {
+      "total": 15,
+      "canceled": 15,
+      "nonCanceled": 0,
+      "byPhase": {
+        "playback|net::ERR_ABORTED|canceled": 7,
+        "base-control|net::ERR_ABORTED|canceled": 8
+      },
+      "nonCanceledSamples": [],
+      "byUrl": {
+        "/audio-web/music-A-0x2cd9895e.wav|net::ERR_ABORTED|canceled": 2,
+        "/audio-web/music-B-0x0f1dfb66.wav|net::ERR_ABORTED|canceled": 5,
+        "http://127.0.0.1:50340/audio-web/music-A-0x2cd9895e.wav|net::ERR_ABORTED|canceled": 2,
+        "http://127.0.0.1:50340/audio-web/music-B-0x0f1dfb66.wav|net::ERR_ABORTED|canceled": 6
+      }
+    },
+    "responsesTotal": 3181
+  },
+  "run29": {
+    "script": "scripts/run29_mac.mjs",
+    "checks": 49,
+    "pass": 46,
+    "fail": [
+      {
+        "name": "hud-extra.json loaded: raw team 1-4=1 / 5-8=2, gameSpeed 2, turbo true, 8 players",
+        "detail": "{\"schema\":\"hud-extra/2.1\",\"teams\":{\"1\":1,\"2\":1,\"3\":1,\"4\":1,\"5\":2,\"6\":2,\"7\":2,\"8\":2},\"gameSpeed\":2,\"turboEnabled\":true,\"players\":8,\"wondersP1\":0,\"researchPct\":59}"
+      },
+      {
+        "name": "stats tab4 technology: 3 age times from hud-players + explored/researchCount from VPM; research % is — for all (unresolved)",
+        "detail": "{\"k\":4,\"cells\":[\"00:01:16\",\"00:03:46\",\"00:05:45\",\"92\",\"65\",\"73\"],\"stars\":[false,false,true,false,false,true]}"
+      },
+      {
+        "name": "t90: playing across the A->B world boundary switches to track B by world time",
+        "detail": "{\"world\":62854,\"track\":\"A\",\"cur\":35.278,\"target\":35.278,\"ready\":4,\"err\":null}"
+      }
+    ],
+    "knownFails": 3,
+    "consoleErrors": 0,
+    "shots": 13,
+    "cleanup": {
+      "count": 0,
+      "totalMB": 0,
+      "maxRendererMB": 0,
+      "procs": [],
+      "serverExited": true,
+      "remainingRun29Chrome": 0,
+      "freeMBAfterCleanup": 2187
+    }
+  },
+  "perf": {
+    "formalGate": false,
+    "note": "Observational only; N=9 gate NOT run; host load high (5-8) so numbers are not comparable to quiet-host R21 formal numbers.",
+    "nogpu": {
+      "label": "r25-prod-r24-nogpu-6s",
+      "file": "results/r25-prod-r24-nogpu-6s.json",
+      "playMsArg": 6000,
+      "wallWindowMs": 10461,
+      "pageWindowMs": 2558.5,
+      "raf": {
+        "n": 23,
+        "min": 66.6,
+        "p50": 116.6,
+        "p90": 116.7,
+        "p99": 133.3,
+        "max": 250,
+        "mean": 110.14,
+        "sd": 34.31,
+        "over50": 23,
+        "over100": 14,
+        "over250": 0
+      },
+      "rafSteady": null,
+      "observedFpsOverall": 9.38,
+      "observedFpsSteady": null,
+      "playingDraws": 23,
+      "activeDraws": 14,
+      "traceN": 27,
+      "trueDrawMsPerDraw": 11.078,
+      "drawsPerSec": 8.99,
+      "drawsInWindow": 23,
+      "loadavgAtStart": [
+        5.22705078125,
+        4.87841796875,
+        4.375
+      ],
+      "loadavgAtEnd": [
+        7.08642578125,
+        5.32080078125,
+        4.5419921875
+      ],
+      "consoleErrors": 0,
+      "note": "page-side window only 2558ms because headless --disable-gpu rAF ~9.4fps and play window ended early by Chrome scheduling; steadyIntervals null (window<steadySkipMs=3000); drawsInWindow=23"
+    },
+    "gpu": {
+      "label": "r25-prod-r24-gpu-headless-6s",
+      "file": "results/r25-prod-r24-gpu-headless-6s.json",
+      "playMsArg": 6000,
+      "wallWindowMs": 14069,
+      "pageWindowMs": 6156.9,
+      "raf": {
+        "n": 286,
+        "min": 16.5,
+        "p50": 16.7,
+        "p90": 33.3,
+        "p99": 33.4,
+        "max": 33.4,
+        "mean": 20.45,
+        "sd": 6.98,
+        "over50": 0,
+        "over100": 0,
+        "over250": 0
+      },
+      "rafSteady": {
+        "n": 232,
+        "min": 16.5,
+        "p50": 16.7,
+        "p90": 33.3,
+        "p99": 33.4,
+        "max": 33.4,
+        "mean": 20.9,
+        "sd": 7.25,
+        "over50": 0,
+        "over100": 0,
+        "over250": 0
+      },
+      "observedFpsOverall": 46.61,
+      "observedFpsSteady": 47.84,
+      "playingDraws": 286,
+      "activeDraws": 281,
+      "traceN": 287,
+      "trueDrawMsInWindow": 4012.5,
+      "trueDrawMsPerDraw": 14.03,
+      "drawsPerSec": 46.45,
+      "drawsInWindow": 286,
+      "loadavgAtStart": [
+        5.84619140625,
+        5.1796875,
+        4.515625
+      ],
+      "loadavgAtEnd": [
+        6.533203125,
+        5.3525390625,
+        4.58740234375
+      ],
+      "consoleErrors": 0,
+      "webgl": {
+        "ok": true,
+        "unmaskedVendor": "Google Inc. (Apple)",
+        "unmaskedRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)",
+        "vendor": "WebKit",
+        "renderer": "WebKit WebGL",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "note": "GPU/default headless; below 60fps on loaded host; observational reference only"
+    }
+  },
+  "frames18": "not re-run (R24 promotion already has same-environment score-r24; out of bounded scope)",
+  "statsPages": "run29 covers score tab1 + tabs2-5 + tab6 empty state; all pass except known tab4 unresolved research%",
+  "conclusion": "New production default R24 is healthy enough to continue: served hashes identical to disk/snapshot, smoke 47/47 (incl. R24 speed semantics + r19=none fallback + base control), run29 46/49 with only the same 3 known FAILs, zero non-canceled network failures, zero exceptions/console errors, only pre-existing incas.png 404. Formal gates still open: N=9 formal perf, 9487 full-frame sweep, official 18-frame regeneration under final promoted hash (R24 prior score-r24 exists but old-hash captures), and fixing the 3 known run29 FAILs (hud-extra schema assertion, tab4 research% upstream, t90 A->B boundary timing)."
+}

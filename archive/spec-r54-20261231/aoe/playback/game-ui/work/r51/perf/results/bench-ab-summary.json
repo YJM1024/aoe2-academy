@@ -1,0 +1,1384 @@
+{
+ "generatedAt": "2026-12-28T18:27:44.660Z",
+ "note": "r51-perf: single arm new = final default app.js 2ec6dd0a (426,255 B, R50 hpwin-merge promotion), index.html 68584084, app.css 868f40f1, plus ui-fonts.js/colorlight.js/colorcompose.js and hp-window-drops.json (1,739,994 B) snapshot copies (sha256 verified before every run). Protocol identical to r44 perf / r49 perf: bench.mjs sha 31a9279591e127d325d1c998ca58c51a6a8c1ad131761f6ed0fa9353b05ebea9 (unchanged copy), headless Chrome GPU ANGLE Metal, 1920x1080 DPR1, play 40 s, steady skip 10 s, sample 0, query \"\", frame 1200, traceId 2959, MIN_FREE=200, no caffeinate. D1-D5 thresholds and formulas from ledger v2.22 (unchanged in v2.24). MIN_FREE=1700 per R51 plan.",
+ "protocol": {
+  "playMs": 40000,
+  "steadySkipMs": 10000,
+  "sampleMs": 0,
+  "mode": "headless",
+  "disableGpu": false,
+  "query": "",
+  "viewport": {
+   "width": 1920,
+   "height": 1080,
+   "deviceScaleFactor": 1
+  },
+  "minFreeMB": 200,
+  "benchSha256": "31a9279591e127d325d1c998ca58c51a6a8c1ad131761f6ed0fa9353b05ebea9"
+ },
+ "appSha": "2ec6dd0a45c6f46efce2738a34ef2a70442e316843b036cfb33942cfd224449d",
+ "arms": {
+  "new": {
+   "n": 5,
+   "usableFiles": [
+    "r51-perf-new-r1.json",
+    "r51-perf-new-r2.json",
+    "r51-perf-new-r3.json",
+    "r51-perf-new-r4.json",
+    "r51-perf-new-r5.json"
+   ],
+   "drawMs": {
+    "median": 7.308,
+    "mean": 7.347,
+    "min": 7.235,
+    "max": 7.551,
+    "values": [
+     7.551,
+     7.379,
+     7.264,
+     7.308,
+     7.235
+    ]
+   },
+   "wallFpsSteady": {
+    "median": 60,
+    "mean": 60,
+    "min": 60,
+    "max": 60,
+    "values": [
+     60,
+     60,
+     60,
+     60,
+     60
+    ]
+   },
+   "fps": {
+    "median": 60,
+    "mean": 60,
+    "min": 60,
+    "max": 60,
+    "values": [
+     60,
+     60,
+     60,
+     60,
+     60
+    ]
+   },
+   "fpsOverall": {
+    "median": 60,
+    "mean": 59.998,
+    "min": 59.99,
+    "max": 60.01,
+    "values": [
+     59.99,
+     59.99,
+     60.01,
+     60,
+     60
+    ]
+   },
+   "p50": {
+    "median": 16.7,
+    "mean": 16.7,
+    "min": 16.7,
+    "max": 16.7,
+    "values": [
+     16.7,
+     16.7,
+     16.7,
+     16.7,
+     16.7
+    ]
+   },
+   "p90": {
+    "median": 16.7,
+    "mean": 16.7,
+    "min": 16.7,
+    "max": 16.7,
+    "values": [
+     16.7,
+     16.7,
+     16.7,
+     16.7,
+     16.7
+    ]
+   },
+   "p99": {
+    "median": 16.8,
+    "mean": 16.8,
+    "min": 16.8,
+    "max": 16.8,
+    "values": [
+     16.8,
+     16.8,
+     16.8,
+     16.8,
+     16.8
+    ]
+   },
+   "max": {
+    "median": 16.8,
+    "mean": 16.8,
+    "min": 16.8,
+    "max": 16.8,
+    "values": [
+     16.8,
+     16.8,
+     16.8,
+     16.8,
+     16.8
+    ]
+   },
+   "activePaintRate": {
+    "median": 0.9183,
+    "mean": 0.919,
+    "min": 0.9175,
+    "max": 0.9237,
+    "values": [
+     0.9237,
+     0.9175,
+     0.9192,
+     0.9175,
+     0.9183
+    ]
+   },
+   "activeRafRate": {
+    "median": 0.9925,
+    "mean": 0.994,
+    "min": 0.9913,
+    "max": 0.9996,
+    "values": [
+     0.9996,
+     0.9921,
+     0.9933,
+     0.9913,
+     0.9925
+    ]
+   },
+   "minimapMs": {
+    "median": 1.83,
+    "mean": 1.812,
+    "min": 1.776,
+    "max": 1.845,
+    "values": [
+     1.845,
+     1.83,
+     1.777,
+     1.832,
+     1.776
+    ]
+   },
+   "drawsPerSec": {
+    "median": 59.97,
+    "mean": 59.978,
+    "min": 59.97,
+    "max": 59.99,
+    "values": [
+     59.97,
+     59.99,
+     59.99,
+     59.97,
+     59.97
+    ]
+   },
+   "hostCpuPct": {
+    "median": 32.8,
+    "mean": 32.94,
+    "min": 27.3,
+    "max": 38.4,
+    "values": [
+     38.4,
+     32.8,
+     31.5,
+     34.7,
+     27.3
+    ]
+   },
+   "lostToWallMs": {
+    "median": 2.9,
+    "mean": 2.82,
+    "min": 2.4,
+    "max": 3.3,
+    "values": [
+     2.4,
+     2.5,
+     2.9,
+     3.3,
+     3
+    ]
+   },
+   "over50": {
+    "median": 0,
+    "mean": 0,
+    "min": 0,
+    "max": 0,
+    "values": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "rssAfterPauseMB": {
+    "median": 2239.1,
+    "values": [
+     1456.5,
+     2239.1,
+     2260,
+     2218.5,
+     2240.6
+    ]
+   },
+   "rssAfterSeekMB": {
+    "median": 1996.9,
+    "values": [
+     2001,
+     1996.9,
+     2010.7,
+     1993.7,
+     1990.8
+    ]
+   },
+   "rssAfterGcMB": {
+    "median": 2082.2,
+    "values": [
+     1437.4,
+     2074.7,
+     2118.2,
+     2107,
+     2082.2
+    ]
+   },
+   "heapAfterPauseMB": {
+    "median": 200.07,
+    "values": [
+     204.74,
+     148.28,
+     200.07,
+     207.84,
+     159.62
+    ]
+   },
+   "heapAfterGcMB": {
+    "median": 141.17,
+    "values": [
+     141.14,
+     141.08,
+     141.17,
+     141.19,
+     141.21
+    ]
+   },
+   "freeAtStartMB": {
+    "median": 2299,
+    "min": 1891,
+    "values": [
+     1891,
+     3840,
+     2299,
+     2301,
+     2027
+    ]
+   },
+   "sixSecMinDraws": {
+    "median": 360,
+    "min": 360,
+    "values": [
+     360,
+     360,
+     360,
+     360,
+     360
+    ],
+    "allWindows": [
+     [
+      361,
+      360,
+      360,
+      360,
+      360,
+      360
+     ],
+     [
+      361,
+      360,
+      360,
+      360,
+      360,
+      360
+     ],
+     [
+      361,
+      360,
+      360,
+      360,
+      360,
+      360
+     ],
+     [
+      361,
+      360,
+      360,
+      360,
+      360,
+      360
+     ],
+     [
+      361,
+      360,
+      360,
+      360,
+      360,
+      360
+     ]
+    ]
+   },
+   "sleepEvents": {
+    "totalStallCount": 55,
+    "maxLostToWallMs": 3.3
+   },
+   "consoleErrors": {
+    "total": 0
+   },
+   "naturalPlayback": {
+    "allAdvanced": true,
+    "advance": [
+     786,
+     786,
+     786,
+     786,
+     786
+    ],
+    "contentAdvanceMs": [
+     39942,
+     39942,
+     39942,
+     39942,
+     39942
+    ],
+    "playingCallbacks": [
+     2400,
+     2400,
+     2401,
+     2400,
+     2400
+    ]
+   }
+  }
+ },
+ "leaves": {
+  "d1": {
+   "leaf": "D1",
+   "weight": 4,
+   "threshold": "trueDraw median ≤ 33.3 ms",
+   "values": [
+    7.551,
+    7.379,
+    7.264,
+    7.308,
+    7.235
+   ],
+   "median": 7.308,
+   "pass": true,
+   "ratio": 0.820035,
+   "score": 3.28014
+  },
+  "d2": {
+   "leaf": "D2",
+   "weight": 1,
+   "threshold": "N≥5 usable runs AND each run every complete 6 s window ≥ 60 draws",
+   "perRunMinDraws": [
+    360,
+    360,
+    360,
+    360,
+    360
+   ],
+   "pass": true,
+   "ratio": 1,
+   "score": 1
+  },
+  "d3": {
+   "leaf": "D3",
+   "weight": 1,
+   "threshold": "activePaintRate ≥ 50% (p90 paint ≤0.5ms not measured; historical rule uses activePaintRate only)",
+   "values": [
+    0.9237,
+    0.9175,
+    0.9192,
+    0.9175,
+    0.9183
+   ],
+   "pass": true,
+   "ratio": 1,
+   "score": 1
+  },
+  "d4": {
+   "leaf": "D4",
+   "weight": 5,
+   "threshold": "rAF p50 ≤ 16.7 ms",
+   "values": [
+    16.7,
+    16.7,
+    16.7,
+    16.7,
+    16.7
+   ],
+   "pass": true,
+   "ratio": 1,
+   "score": 5
+  },
+  "d5": {
+   "leaf": "D5",
+   "weight": 1,
+   "threshold": "rAF p90 ≤ 33.3 ms",
+   "values": [
+    16.7,
+    16.7,
+    16.7,
+    16.7,
+    16.7
+   ],
+   "pass": true,
+   "ratio": 1,
+   "score": 1
+  },
+  "scoreD1D5": 11.28014,
+  "allPass": true
+ },
+ "rows": [
+  {
+   "file": "r51-perf-new-r1.json",
+   "label": "r51-perf-new-r1",
+   "arm": "new",
+   "round": 1,
+   "spare": false,
+   "usable": true,
+   "appSha": "2ec6dd0a45c6f46efce2738a34ef2a70442e316843b036cfb33942cfd224449d",
+   "indexSha": "68584084ddc37b849bf687b752cf121672d6ed5a2c32d94fc95c3258e9dd245a",
+   "cssSha": "868f40f1c0d7f4b9e770a0aa8fe4a923e070c1b0158c9c5c3eeea0ac5b3074a3",
+   "uiFontsSha": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+   "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1
+   },
+   "query": "",
+   "playMs": 40000,
+   "steadySkipMs": 10000,
+   "sampleMs": 0,
+   "windowMs": 40011,
+   "pageWindowMs": 40003.6,
+   "wallWindowMs": 40006,
+   "lostToWallMs": 2.4,
+   "wallFpsSteady": 60,
+   "fps": 60,
+   "fpsOverall": 59.99,
+   "p50": 16.7,
+   "p90": 16.7,
+   "p99": 16.8,
+   "max": 16.8,
+   "mean": 16.67,
+   "sd": 0.06,
+   "n": 1799,
+   "over50": 0,
+   "over100": 0,
+   "over250": 0,
+   "drawMs": 7.551,
+   "minimapMs": 1.845,
+   "legacyPreMinimapMs": 5.705,
+   "drawsPerSec": 59.97,
+   "drawsInWindow": 2399,
+   "activePaintRate": 0.9237,
+   "activeRafRate": 0.9996,
+   "sixSec": {
+    "windows": 6,
+    "counts": [
+     361,
+     360,
+     360,
+     360,
+     360,
+     360
+    ],
+    "min": 360,
+    "startMs": 20430,
+    "endMs": 60406,
+    "binMs": 6000
+   },
+   "playing": {
+    "beforePlaying": false,
+    "probePlayingCallbacks": 2400,
+    "probeCallbacksInWindow": 2400,
+    "playingRafRate": 1,
+    "frameBefore": 1200,
+    "frameAtPause": 1986,
+    "advance": 786,
+    "contentAdvanceMs": 39942,
+    "timeMsBefore": 60132,
+    "timeMsAtPause": 100074,
+    "playMsArg": 40000
+   },
+   "sleep": {
+    "stallCount": 11,
+    "stalls": [
+     {
+      "atWall": 1798481864236,
+      "dW": 462,
+      "dP": 17
+     },
+     {
+      "atWall": 1798481864721,
+      "dW": 485,
+      "dP": 17
+     },
+     {
+      "atWall": 1798481865235,
+      "dW": 513,
+      "dP": 17
+     },
+     {
+      "atWall": 1798481865720,
+      "dW": 485,
+      "dP": 17
+     },
+     {
+      "atWall": 1798481866185,
+      "dW": 463,
+      "dP": 17
+     },
+     {
+      "atWall": 1798481866639,
+      "dW": 453,
+      "dP": 17
+     },
+     {
+      "atWall": 1798481867130,
+      "dW": 491,
+      "dP": 17
+     },
+     {
+      "atWall": 1798481867596,
+      "dW": 466,
+      "dP": 17
+     },
+     {
+      "atWall": 1798481868052,
+      "dW": 455,
+      "dP": 17
+     },
+     {
+      "atWall": 1798481868518,
+      "dW": 465,
+      "dP": 17
+     },
+     {
+      "atWall": 1798481869008,
+      "dW": 490,
+      "dP": 17
+     }
+    ],
+    "lostToWallMs": 2.4,
+    "pageWall": [
+     40003.6,
+     40006
+    ]
+   },
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "hostCpuPct": 38.4,
+   "loadStart": 6.2,
+   "loadEnd": 5.14,
+   "freeAtStartMB": 1891,
+   "memory": {
+    "afterLoad": {
+     "rssMB": 2118.6,
+     "rendererMB": 1429.8,
+     "gpuMB": 331.9,
+     "heapUsedMB": 298.29,
+     "cdpHeapUsedMB": 44.34
+    },
+    "afterSeek": {
+     "rssMB": 2001,
+     "rendererMB": 1400.7,
+     "gpuMB": 243.2,
+     "heapUsedMB": 156.52,
+     "cdpHeapUsedMB": 40.62
+    },
+    "prePlay": {
+     "rssMB": 1965.1,
+     "rendererMB": 1394.4,
+     "gpuMB": 213.4,
+     "heapUsedMB": 139.09,
+     "cdpHeapUsedMB": 39.03
+    },
+    "afterPause": {
+     "rssMB": 1456.5,
+     "rendererMB": 982.7,
+     "gpuMB": 188,
+     "heapUsedMB": 204.74,
+     "cdpHeapUsedMB": 82.81
+    },
+    "afterGc": {
+     "rssMB": 1437.4,
+     "rendererMB": 997.2,
+     "gpuMB": 151.9,
+     "heapUsedMB": 141.14,
+     "cdpHeapUsedMB": 40.68
+    }
+   },
+   "gpuRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)",
+   "chromeVersion": "Google Chrome 159.0.8154.113",
+   "generatedAt": "2026-12-28T18:17:24.905Z",
+   "finishedAt": "2026-12-28T18:18:41.506Z"
+  },
+  {
+   "file": "r51-perf-new-r2.json",
+   "label": "r51-perf-new-r2",
+   "arm": "new",
+   "round": 2,
+   "spare": false,
+   "usable": true,
+   "appSha": "2ec6dd0a45c6f46efce2738a34ef2a70442e316843b036cfb33942cfd224449d",
+   "indexSha": "68584084ddc37b849bf687b752cf121672d6ed5a2c32d94fc95c3258e9dd245a",
+   "cssSha": "868f40f1c0d7f4b9e770a0aa8fe4a923e070c1b0158c9c5c3eeea0ac5b3074a3",
+   "uiFontsSha": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+   "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1
+   },
+   "query": "",
+   "playMs": 40000,
+   "steadySkipMs": 10000,
+   "sampleMs": 0,
+   "windowMs": 40014,
+   "pageWindowMs": 40006.5,
+   "wallWindowMs": 40009,
+   "lostToWallMs": 2.5,
+   "wallFpsSteady": 60,
+   "fps": 60,
+   "fpsOverall": 59.99,
+   "p50": 16.7,
+   "p90": 16.7,
+   "p99": 16.8,
+   "max": 16.8,
+   "mean": 16.67,
+   "sd": 0.06,
+   "n": 1799,
+   "over50": 0,
+   "over100": 0,
+   "over250": 0,
+   "drawMs": 7.379,
+   "minimapMs": 1.83,
+   "legacyPreMinimapMs": 5.548,
+   "drawsPerSec": 59.99,
+   "drawsInWindow": 2400,
+   "activePaintRate": 0.9175,
+   "activeRafRate": 0.9921,
+   "sixSec": {
+    "windows": 6,
+    "counts": [
+     361,
+     360,
+     360,
+     360,
+     360,
+     360
+    ],
+    "min": 360,
+    "startMs": 19866,
+    "endMs": 59861,
+    "binMs": 6000
+   },
+   "playing": {
+    "beforePlaying": false,
+    "probePlayingCallbacks": 2400,
+    "probeCallbacksInWindow": 2400,
+    "playingRafRate": 1,
+    "frameBefore": 1200,
+    "frameAtPause": 1986,
+    "advance": 786,
+    "contentAdvanceMs": 39942,
+    "timeMsBefore": 60132,
+    "timeMsAtPause": 100074,
+    "playMsArg": 40000
+   },
+   "sleep": {
+    "stallCount": 11,
+    "stalls": [
+     {
+      "atWall": 1798481996424,
+      "dW": 466,
+      "dP": 17
+     },
+     {
+      "atWall": 1798481996876,
+      "dW": 452,
+      "dP": 17
+     },
+     {
+      "atWall": 1798481997339,
+      "dW": 463,
+      "dP": 17
+     },
+     {
+      "atWall": 1798481997799,
+      "dW": 459,
+      "dP": 17
+     },
+     {
+      "atWall": 1798481998259,
+      "dW": 460,
+      "dP": 17
+     },
+     {
+      "atWall": 1798481998726,
+      "dW": 466,
+      "dP": 17
+     },
+     {
+      "atWall": 1798481999191,
+      "dW": 465,
+      "dP": 17
+     },
+     {
+      "atWall": 1798481999643,
+      "dW": 452,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482000099,
+      "dW": 456,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482000558,
+      "dW": 459,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482001014,
+      "dW": 456,
+      "dP": 17
+     }
+    ],
+    "lostToWallMs": 2.5,
+    "pageWall": [
+     40006.5,
+     40009
+    ]
+   },
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "hostCpuPct": 32.8,
+   "loadStart": 3.23,
+   "loadEnd": 3.1,
+   "freeAtStartMB": 3840,
+   "memory": {
+    "afterLoad": {
+     "rssMB": 2011.9,
+     "rendererMB": 1441.1,
+     "gpuMB": 214.5,
+     "heapUsedMB": 310.96,
+     "cdpHeapUsedMB": 45
+    },
+    "afterSeek": {
+     "rssMB": 1996.9,
+     "rendererMB": 1396.1,
+     "gpuMB": 244.3,
+     "heapUsedMB": 158.72,
+     "cdpHeapUsedMB": 42.71
+    },
+    "prePlay": {
+     "rssMB": 1963.3,
+     "rendererMB": 1389.7,
+     "gpuMB": 217,
+     "heapUsedMB": 139.09,
+     "cdpHeapUsedMB": 39.02
+    },
+    "afterPause": {
+     "rssMB": 2239.1,
+     "rendererMB": 1603.8,
+     "gpuMB": 273.4,
+     "heapUsedMB": 148.28,
+     "cdpHeapUsedMB": 47.93
+    },
+    "afterGc": {
+     "rssMB": 2074.7,
+     "rendererMB": 1483.3,
+     "gpuMB": 229.4,
+     "heapUsedMB": 141.08,
+     "cdpHeapUsedMB": 40.73
+    }
+   },
+   "gpuRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)",
+   "chromeVersion": "Google Chrome 159.0.8154.113",
+   "generatedAt": "2026-12-28T18:19:37.450Z",
+   "finishedAt": "2026-12-28T18:20:53.545Z"
+  },
+  {
+   "file": "r51-perf-new-r3.json",
+   "label": "r51-perf-new-r3",
+   "arm": "new",
+   "round": 3,
+   "spare": false,
+   "usable": true,
+   "appSha": "2ec6dd0a45c6f46efce2738a34ef2a70442e316843b036cfb33942cfd224449d",
+   "indexSha": "68584084ddc37b849bf687b752cf121672d6ed5a2c32d94fc95c3258e9dd245a",
+   "cssSha": "868f40f1c0d7f4b9e770a0aa8fe4a923e070c1b0158c9c5c3eeea0ac5b3074a3",
+   "uiFontsSha": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+   "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1
+   },
+   "query": "",
+   "playMs": 40000,
+   "steadySkipMs": 10000,
+   "sampleMs": 0,
+   "windowMs": 40016,
+   "pageWindowMs": 40009.1,
+   "wallWindowMs": 40012,
+   "lostToWallMs": 2.9,
+   "wallFpsSteady": 60,
+   "fps": 60,
+   "fpsOverall": 60.01,
+   "p50": 16.7,
+   "p90": 16.7,
+   "p99": 16.8,
+   "max": 16.8,
+   "mean": 16.67,
+   "sd": 0.06,
+   "n": 1799,
+   "over50": 0,
+   "over100": 0,
+   "over250": 0,
+   "drawMs": 7.264,
+   "minimapMs": 1.777,
+   "legacyPreMinimapMs": 5.487,
+   "drawsPerSec": 59.99,
+   "drawsInWindow": 2400,
+   "activePaintRate": 0.9192,
+   "activeRafRate": 0.9933,
+   "sixSec": {
+    "windows": 6,
+    "counts": [
+     361,
+     360,
+     360,
+     360,
+     360,
+     360
+    ],
+    "min": 360,
+    "startMs": 19485,
+    "endMs": 59478,
+    "binMs": 6000
+   },
+   "playing": {
+    "beforePlaying": false,
+    "probePlayingCallbacks": 2401,
+    "probeCallbacksInWindow": 2401,
+    "playingRafRate": 1,
+    "frameBefore": 1200,
+    "frameAtPause": 1986,
+    "advance": 786,
+    "contentAdvanceMs": 39942,
+    "timeMsBefore": 60132,
+    "timeMsAtPause": 100074,
+    "playMsArg": 40000
+   },
+   "sleep": {
+    "stallCount": 11,
+    "stalls": [
+     {
+      "atWall": 1798482128520,
+      "dW": 443,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482128961,
+      "dW": 441,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482129406,
+      "dW": 445,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482129858,
+      "dW": 452,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482130299,
+      "dW": 440,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482130737,
+      "dW": 437,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482131178,
+      "dW": 440,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482131617,
+      "dW": 438,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482132101,
+      "dW": 483,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482132584,
+      "dW": 483,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482133028,
+      "dW": 443,
+      "dP": 17
+     }
+    ],
+    "lostToWallMs": 2.9,
+    "pageWall": [
+     40009.1,
+     40012
+    ]
+   },
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "hostCpuPct": 31.5,
+   "loadStart": 4.34,
+   "loadEnd": 4.04,
+   "freeAtStartMB": 2299,
+   "memory": {
+    "afterLoad": {
+     "rssMB": 2177.3,
+     "rendererMB": 1482.9,
+     "gpuMB": 337.7,
+     "heapUsedMB": 341.16,
+     "cdpHeapUsedMB": 43.26
+    },
+    "afterSeek": {
+     "rssMB": 2010.7,
+     "rendererMB": 1406,
+     "gpuMB": 247.9,
+     "heapUsedMB": 158.39,
+     "cdpHeapUsedMB": 42.37
+    },
+    "prePlay": {
+     "rssMB": 1974.6,
+     "rendererMB": 1399.6,
+     "gpuMB": 218,
+     "heapUsedMB": 139.09,
+     "cdpHeapUsedMB": 39.02
+    },
+    "afterPause": {
+     "rssMB": 2260,
+     "rendererMB": 1633.5,
+     "gpuMB": 264.4,
+     "heapUsedMB": 200.07,
+     "cdpHeapUsedMB": 72.24
+    },
+    "afterGc": {
+     "rssMB": 2118.2,
+     "rendererMB": 1529.2,
+     "gpuMB": 226.8,
+     "heapUsedMB": 141.17,
+     "cdpHeapUsedMB": 40.71
+    }
+   },
+   "gpuRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)",
+   "chromeVersion": "Google Chrome 159.0.8154.113",
+   "generatedAt": "2026-12-28T18:21:49.847Z",
+   "finishedAt": "2026-12-28T18:23:05.534Z"
+  },
+  {
+   "file": "r51-perf-new-r4.json",
+   "label": "r51-perf-new-r4",
+   "arm": "new",
+   "round": 4,
+   "spare": false,
+   "usable": true,
+   "appSha": "2ec6dd0a45c6f46efce2738a34ef2a70442e316843b036cfb33942cfd224449d",
+   "indexSha": "68584084ddc37b849bf687b752cf121672d6ed5a2c32d94fc95c3258e9dd245a",
+   "cssSha": "868f40f1c0d7f4b9e770a0aa8fe4a923e070c1b0158c9c5c3eeea0ac5b3074a3",
+   "uiFontsSha": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+   "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1
+   },
+   "query": "",
+   "playMs": 40000,
+   "steadySkipMs": 10000,
+   "sampleMs": 0,
+   "windowMs": 40009,
+   "pageWindowMs": 40002.7,
+   "wallWindowMs": 40006,
+   "lostToWallMs": 3.3,
+   "wallFpsSteady": 60,
+   "fps": 60,
+   "fpsOverall": 60,
+   "p50": 16.7,
+   "p90": 16.7,
+   "p99": 16.8,
+   "max": 16.8,
+   "mean": 16.67,
+   "sd": 0.06,
+   "n": 1799,
+   "over50": 0,
+   "over100": 0,
+   "over250": 0,
+   "drawMs": 7.308,
+   "minimapMs": 1.832,
+   "legacyPreMinimapMs": 5.476,
+   "drawsPerSec": 59.97,
+   "drawsInWindow": 2399,
+   "activePaintRate": 0.9175,
+   "activeRafRate": 0.9913,
+   "sixSec": {
+    "windows": 6,
+    "counts": [
+     361,
+     360,
+     360,
+     360,
+     360,
+     360
+    ],
+    "min": 360,
+    "startMs": 20380,
+    "endMs": 60354,
+    "binMs": 6000
+   },
+   "playing": {
+    "beforePlaying": false,
+    "probePlayingCallbacks": 2400,
+    "probeCallbacksInWindow": 2400,
+    "playingRafRate": 1,
+    "frameBefore": 1200,
+    "frameAtPause": 1986,
+    "advance": 786,
+    "contentAdvanceMs": 39942,
+    "timeMsBefore": 60132,
+    "timeMsAtPause": 100074,
+    "playMsArg": 40000
+   },
+   "sleep": {
+    "stallCount": 11,
+    "stalls": [
+     {
+      "atWall": 1798482260990,
+      "dW": 478,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482261435,
+      "dW": 445,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482261883,
+      "dW": 448,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482262329,
+      "dW": 446,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482262774,
+      "dW": 445,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482263219,
+      "dW": 445,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482263663,
+      "dW": 443,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482264109,
+      "dW": 446,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482264586,
+      "dW": 477,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482265059,
+      "dW": 472,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482265505,
+      "dW": 446,
+      "dP": 17
+     }
+    ],
+    "lostToWallMs": 3.3,
+    "pageWall": [
+     40002.7,
+     40006
+    ]
+   },
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "hostCpuPct": 34.7,
+   "loadStart": 3.43,
+   "loadEnd": 3.8,
+   "freeAtStartMB": 2301,
+   "memory": {
+    "afterLoad": {
+     "rssMB": 2129.5,
+     "rendererMB": 1443,
+     "gpuMB": 330.4,
+     "heapUsedMB": 313.32,
+     "cdpHeapUsedMB": 47.57
+    },
+    "afterSeek": {
+     "rssMB": 1993.7,
+     "rendererMB": 1396.1,
+     "gpuMB": 241.4,
+     "heapUsedMB": 158.32,
+     "cdpHeapUsedMB": 42.37
+    },
+    "prePlay": {
+     "rssMB": 1958,
+     "rendererMB": 1389.8,
+     "gpuMB": 211.8,
+     "heapUsedMB": 139.09,
+     "cdpHeapUsedMB": 39.02
+    },
+    "afterPause": {
+     "rssMB": 2218.5,
+     "rendererMB": 1595.8,
+     "gpuMB": 261.6,
+     "heapUsedMB": 207.84,
+     "cdpHeapUsedMB": 83.06
+    },
+    "afterGc": {
+     "rssMB": 2107,
+     "rendererMB": 1522.3,
+     "gpuMB": 223.6,
+     "heapUsedMB": 141.19,
+     "cdpHeapUsedMB": 40.73
+    }
+   },
+   "gpuRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)",
+   "chromeVersion": "Google Chrome 159.0.8154.113",
+   "generatedAt": "2026-12-28T18:24:01.327Z",
+   "finishedAt": "2026-12-28T18:25:17.850Z"
+  },
+  {
+   "file": "r51-perf-new-r5.json",
+   "label": "r51-perf-new-r5",
+   "arm": "new",
+   "round": 5,
+   "spare": false,
+   "usable": true,
+   "appSha": "2ec6dd0a45c6f46efce2738a34ef2a70442e316843b036cfb33942cfd224449d",
+   "indexSha": "68584084ddc37b849bf687b752cf121672d6ed5a2c32d94fc95c3258e9dd245a",
+   "cssSha": "868f40f1c0d7f4b9e770a0aa8fe4a923e070c1b0158c9c5c3eeea0ac5b3074a3",
+   "uiFontsSha": "10f6f4ed3a24eed1c3977e101ae305bb2d841464002f1587bb6a781646f13d2b",
+   "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1
+   },
+   "query": "",
+   "playMs": 40000,
+   "steadySkipMs": 10000,
+   "sampleMs": 0,
+   "windowMs": 40009,
+   "pageWindowMs": 40003,
+   "wallWindowMs": 40006,
+   "lostToWallMs": 3,
+   "wallFpsSteady": 60,
+   "fps": 60,
+   "fpsOverall": 60,
+   "p50": 16.7,
+   "p90": 16.7,
+   "p99": 16.8,
+   "max": 16.8,
+   "mean": 16.67,
+   "sd": 0.06,
+   "n": 1799,
+   "over50": 0,
+   "over100": 0,
+   "over250": 0,
+   "drawMs": 7.235,
+   "minimapMs": 1.776,
+   "legacyPreMinimapMs": 5.459,
+   "drawsPerSec": 59.97,
+   "drawsInWindow": 2399,
+   "activePaintRate": 0.9183,
+   "activeRafRate": 0.9925,
+   "sixSec": {
+    "windows": 6,
+    "counts": [
+     361,
+     360,
+     360,
+     360,
+     360,
+     360
+    ],
+    "min": 360,
+    "startMs": 19736,
+    "endMs": 59710,
+    "binMs": 6000
+   },
+   "playing": {
+    "beforePlaying": false,
+    "probePlayingCallbacks": 2400,
+    "probeCallbacksInWindow": 2400,
+    "playingRafRate": 1,
+    "frameBefore": 1200,
+    "frameAtPause": 1986,
+    "advance": 786,
+    "contentAdvanceMs": 39942,
+    "timeMsBefore": 60132,
+    "timeMsAtPause": 100074,
+    "playMsArg": 40000
+   },
+   "sleep": {
+    "stallCount": 11,
+    "stalls": [
+     {
+      "atWall": 1798482393430,
+      "dW": 458,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482393880,
+      "dW": 450,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482394337,
+      "dW": 457,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482394789,
+      "dW": 452,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482395237,
+      "dW": 448,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482395683,
+      "dW": 446,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482396131,
+      "dW": 448,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482396580,
+      "dW": 449,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482397029,
+      "dW": 449,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482397475,
+      "dW": 446,
+      "dP": 17
+     },
+     {
+      "atWall": 1798482397929,
+      "dW": 453,
+      "dP": 17
+     }
+    ],
+    "lostToWallMs": 3,
+    "pageWall": [
+     40003,
+     40006
+    ]
+   },
+   "consoleErrors": 0,
+   "consoleErrorList": [],
+   "fatal": null,
+   "hostCpuPct": 27.3,
+   "loadStart": 3.03,
+   "loadEnd": 4.59,
+   "freeAtStartMB": 2027,
+   "memory": {
+    "afterLoad": {
+     "rssMB": 1992.7,
+     "rendererMB": 1427.3,
+     "gpuMB": 208.8,
+     "heapUsedMB": 301.16,
+     "cdpHeapUsedMB": 47.15
+    },
+    "afterSeek": {
+     "rssMB": 1990.8,
+     "rendererMB": 1396.3,
+     "gpuMB": 237.7,
+     "heapUsedMB": 158.5,
+     "cdpHeapUsedMB": 42.48
+    },
+    "prePlay": {
+     "rssMB": 1957.6,
+     "rendererMB": 1390.2,
+     "gpuMB": 210.6,
+     "heapUsedMB": 139.09,
+     "cdpHeapUsedMB": 39.02
+    },
+    "afterPause": {
+     "rssMB": 2240.6,
+     "rendererMB": 1619.1,
+     "gpuMB": 259.5,
+     "heapUsedMB": 159.62,
+     "cdpHeapUsedMB": 55.96
+    },
+    "afterGc": {
+     "rssMB": 2082.2,
+     "rendererMB": 1499.4,
+     "gpuMB": 220.7,
+     "heapUsedMB": 141.21,
+     "cdpHeapUsedMB": 40.75
+    }
+   },
+   "gpuRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)",
+   "chromeVersion": "Google Chrome 159.0.8154.113",
+   "generatedAt": "2026-12-28T18:26:14.495Z",
+   "finishedAt": "2026-12-28T18:27:30.357Z"
+  }
+ ]
+}

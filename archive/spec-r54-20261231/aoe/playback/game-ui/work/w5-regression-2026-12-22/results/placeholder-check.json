@@ -1,0 +1,52 @@
+{
+ "schema": "aoe-game-ui-placeholder-check/1",
+ "generatedAt": "2026-12-21T18:43:30.652Z",
+ "rule": "chat <player_id,N,-1> → player display name (P1–P8) at that frame, carried as kind=player segment with colorId; logs/banners must contain neither raw placeholder nor %s/%d tokens",
+ "counts": {
+  "chatEntries": 115,
+  "rawPlayerIdPlaceholdersInRawChat": 21,
+  "chatEntriesWithPlaceholderRaw": 21,
+  "replacedPlayerSegments": 21,
+  "chatResidual": 0,
+  "logEntries": 3968,
+  "logResidual": 0,
+  "logTemplateTokenResidual": 0,
+  "bannerEntries": 1,
+  "bannerResidual": 0,
+  "badSegments": 0
+ },
+ "badSegments": [],
+ "bad": [],
+ "examples": [
+  {
+   "frame": 1119,
+   "playerId": 3,
+   "name": "拉登甲亮",
+   "colorId": 2,
+   "text": "拉登甲亮升级至封建时代。"
+  },
+  {
+   "frame": 1534,
+   "playerId": 1,
+   "name": "狄纳欧",
+   "colorId": 0,
+   "text": "狄纳欧升级至封建时代。"
+  },
+  {
+   "frame": 1534,
+   "playerId": 2,
+   "name": "伊萨克·科穆宁",
+   "colorId": 1,
+   "text": "伊萨克·科穆宁升级至封建时代。"
+  }
+ ],
+ "chatAuditFromPrepare": {
+  "pattern": "<player_id,N,-1>",
+  "rawOccurrences": 21,
+  "entries": 21,
+  "playerSegments": 21,
+  "unresolved": 0
+ },
+ "logPlaceholderResidualFromPrepare": 0,
+ "ok": true
+}
