@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>战情室 · 帝国学院</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../kit/core.js"></script>
+  <script defer src="../kit/event.js"></script>
+  <script defer src="../kit/profile.js"></script>
+  <script defer src="../kit/planning.js"></script>
+  <script defer src="../kit/simulate.js"></script>
+  <script defer src="../kit/team.js"></script>
+  <script defer src="../kit/evaluation.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar" id="top"></header>
+  <nav class="tabs" id="tabs" aria-label="视角与赛事工具"></nav>
+  <main class="workspace" id="workspace">
+    <aside class="rail" id="rail" aria-label="工作步骤"></aside>
+    <section class="center" id="center" aria-labelledby="current"></section>
+    <aside class="inspector" id="inspector" aria-label="当前判断"></aside>
+  </main>
+  <footer class="status" id="footer"></footer>
+  <div id="notice" class="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+  <noscript>请启用本地 JavaScript 后重开战情室。</noscript>
+</body>
+</html>
