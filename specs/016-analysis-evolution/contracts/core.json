@@ -1,0 +1,1445 @@
+{
+  "schema": "016.core.r1",
+  "use": "共享逻辑签名与 D04 合成投影。逐项约束见 data-model.md。非线上包、非三塔适配。",
+  "notation": {
+    "T": "1",
+    "T?": "0..1",
+    "T*": "0..n array",
+    "T+": "1..n array",
+    "@T": "Ref of T",
+    "Ref": "固定修订引用",
+    "Payload": "由绑定的 DataType 递归解码"
+  },
+  "header": {
+    "kind": "Key",
+    "id": "Key",
+    "revision": "Pos",
+    "previous": "Ref?",
+    "change_reason": "Text?",
+    "recorded_at": "UTC",
+    "producer": "Producer",
+    "digest": "Digest",
+    "lifecycle": "Life",
+    "scope": "Scope",
+    "caption": "Caption*"
+  },
+  "enums": {
+    "Life": [
+      "DRAFT",
+      "ACTIVE",
+      "RESTRICTED",
+      "RETIRED",
+      "REVOKED"
+    ],
+    "Status": [
+      "KNOWN",
+      "PARTIAL",
+      "UNKNOWN",
+      "UNSUPPORTED",
+      "NOT_APPLICABLE",
+      "CONFLICT",
+      "RESTRICTED"
+    ],
+    "notValue": [
+      "ERROR",
+      "INCOMPLETE",
+      "NOT_RUN",
+      "UNSUPPORTED_IMPL"
+    ],
+    "readRole": [
+      "DATA",
+      "CONDITION",
+      "SELECTOR",
+      "DENOMINATOR",
+      "EVIDENCE",
+      "COUNTER",
+      "QUERY",
+      "PARAMETER",
+      "AUTH",
+      "REUSE"
+    ],
+    "evidenceKind": [
+      "OBSERVED",
+      "DERIVED",
+      "HYPOTHESIS",
+      "HUMAN",
+      "SIMULATED",
+      "DEFINITION"
+    ],
+    "coverage": [
+      "FULL",
+      "PARTIAL",
+      "UNVERIFIED"
+    ],
+    "uses": [
+      "DISPLAY",
+      "ANALYSIS",
+      "SEARCH",
+      "AUDIT"
+    ],
+    "decision": [
+      "SUPPORT",
+      "REJECT",
+      "PENDING",
+      "CONFLICT",
+      "EXPIRED"
+    ]
+  },
+  "types": {
+    "Ref": {
+      "kind": "Key",
+      "id": "Key",
+      "revision": "Pos"
+    },
+    "Producer": {
+      "mode": "Key",
+      "principal": "Key",
+      "implementation": "Key",
+      "run": "Ref?"
+    },
+    "Caption": {
+      "locale": "Key",
+      "purpose": "Key",
+      "text": "Text"
+    },
+    "Scope": {
+      "namespace": "Key",
+      "purpose": "Key",
+      "audience": "Key",
+      "evidenceKind": "Key",
+      "grant": "Ref",
+      "domain": "Key",
+      "root": "Key?",
+      "segment": "Key?",
+      "observer": "Key?",
+      "clock": "Key?",
+      "cutoff": "Ms?",
+      "window": "Span?",
+      "facts": "Ref?",
+      "rules": "Ref?",
+      "view": "@InputView?",
+      "manifest": "@Manifest?",
+      "members": "Ref*",
+      "protocol": "Ref?",
+      "branch": "Ref?",
+      "axes": "Named*"
+    },
+    "Limit": {
+      "unit": "Key",
+      "max": "Number?"
+    },
+    "Card": {
+      "min": "Count",
+      "max": "Count?"
+    },
+    "Range": {
+      "min": "Count",
+      "max": "Count"
+    },
+    "Bound": {
+      "lo": "Number",
+      "hi": "Number",
+      "unit": "Key"
+    },
+    "Ratio": {
+      "numerator": "Count",
+      "denominator": "Count"
+    },
+    "Column": {
+      "name": "Key",
+      "type": "@DataType",
+      "card": "Card"
+    },
+    "Category": {
+      "code": "Key",
+      "label": "Text",
+      "order": "Count",
+      "parent": "Key?",
+      "include": "Test",
+      "exclude": "Test",
+      "ref": "Ref"
+    },
+    "Tag": {
+      "taxonomy": "@Taxonomy",
+      "item": "Ref"
+    },
+    "Test": {
+      "op": "Key",
+      "args": "Arg*"
+    },
+    "Arg": {
+      "path": "Key?",
+      "constant": "Typed?",
+      "test": "Test?"
+    },
+    "Typed": {
+      "type": "@DataType",
+      "data": "Payload"
+    },
+    "Capability": {
+      "path": "Key",
+      "mode": "Key",
+      "type": "@DataType",
+      "unit": "Key",
+      "precision": "Number?",
+      "time": "Selector",
+      "viewer": "Test",
+      "available": "Test"
+    },
+    "Case": {
+      "input": "Key",
+      "code": "Typed?",
+      "status": "Status",
+      "reason": "Key",
+      "value": "Typed?"
+    },
+    "Selector": {
+      "role": "Key",
+      "clock": "Key",
+      "mode": "Key",
+      "args": "Arg*"
+    },
+    "Query": {
+      "predicate": "Test",
+      "domain": "Key",
+      "shards": "Key+",
+      "members": "Ref*",
+      "time": "Selector",
+      "complete": "Test",
+      "memberMode": "Key"
+    },
+    "Example": {
+      "source": "Ref",
+      "pre": "Test",
+      "inputs": "Typed*",
+      "output": "Key",
+      "status": "Status",
+      "expect": "Typed?",
+      "tolerance": "Number?"
+    },
+    "Step": {
+      "code": "Key",
+      "method": "@Method",
+      "params": "Named*",
+      "bindings": "Ref*",
+      "after": "Key*",
+      "condition": "Test",
+      "group": "Key",
+      "priority": "Count"
+    },
+    "Named": {
+      "name": "Key",
+      "value": "Typed"
+    },
+    "Port": {
+      "name": "Key",
+      "type": "@DataType",
+      "unit": "Key",
+      "card": "Card",
+      "role": "Key",
+      "states": "Status+",
+      "direction": "Key"
+    },
+    "PortRef": {
+      "method": "@Method",
+      "port": "Key"
+    },
+    "SourceRef": {
+      "ref": "Ref?",
+      "key": "Key?"
+    },
+    "OpStep": {
+      "code": "Key",
+      "op": "@Operator",
+      "inputs": "Wire+"
+    },
+    "Wire": {
+      "slot": "Key",
+      "source": "Key"
+    },
+    "Answer": {
+      "dimension": "@Dimension",
+      "required": "Test",
+      "priority": "Count",
+      "strategy": "@Strategy",
+      "goals": "PortRef+"
+    },
+    "Part": {
+      "path": "Key",
+      "state": "Status",
+      "value": "Typed?",
+      "reasons": "Key*",
+      "evidence": "@Evidence+",
+      "knowableAt": "Ms?",
+      "attribute": "@Attribute"
+    },
+    "Origin": {
+      "source": "Ref",
+      "track": "Ref",
+      "row": "Key",
+      "part": "Key"
+    },
+    "Gap": {
+      "code": "Key",
+      "path": "Key",
+      "recovery": "Text"
+    },
+    "Check": {
+      "key": "Key",
+      "state": "Status",
+      "actual": "Bool?",
+      "inputs": "Ref*",
+      "usedPaths": "Key*",
+      "gaps": "Gap*"
+    },
+    "Extent": {
+      "shard": "Key",
+      "water": "Key",
+      "coverage": "Key",
+      "proof": "@Evidence*"
+    },
+    "EffectMetric": {
+      "key": "Key",
+      "unit": "Key",
+      "amount": "Number?",
+      "before": "Typed?",
+      "after": "Typed?"
+    },
+    "Projection": {
+      "local": "Key",
+      "record": "Ref?",
+      "paths": "Key+",
+      "contribution": "Key*",
+      "publicKey": "Key?"
+    },
+    "Rejection": {
+      "code": "Key",
+      "path": "Key?",
+      "related": "Ref*",
+      "action": "Key",
+      "retryable": "Bool"
+    },
+    "Validity": {
+      "from": "UTC",
+      "until": "UTC?"
+    }
+  },
+  "definitions": {
+    "Pyramid": {
+      "mode": "registry",
+      "identity": [
+        "code"
+      ],
+      "fields": {
+        "code": "Key",
+        "purpose": "Text",
+        "policy": "Key"
+      }
+    },
+    "Level": {
+      "mode": "registry",
+      "identity": [
+        "tower",
+        "ordinal"
+      ],
+      "fields": {
+        "tower": "@Pyramid",
+        "code": "Key",
+        "ordinal": "Count",
+        "responsibility": "Text",
+        "input": "@InputView*",
+        "outputs": "@DeliveryContract*",
+        "scheme": "@Taxonomy",
+        "primary": "@EntityType",
+        "mandatory": "@Dimension*"
+      }
+    },
+    "DataType": {
+      "mode": "registry",
+      "identity": [
+        "code"
+      ],
+      "fields": {
+        "code": "Key",
+        "shape": "Key",
+        "element": "@DataType?",
+        "target": "@EntityType?",
+        "members": "Column*",
+        "domain": "Test",
+        "unit": "Key",
+        "precision": "Number?",
+        "scalar": "Key?"
+      }
+    },
+    "EntityType": {
+      "mode": "registry",
+      "identity": [
+        "level",
+        "code"
+      ],
+      "fields": {
+        "level": "@Level",
+        "code": "Key",
+        "keyFields": "Key+",
+        "scopeRule": "Test",
+        "authority": "Key",
+        "abstract": "Bool",
+        "instanceLifecycleRule": "Key"
+      }
+    },
+    "EntitySubtype": {
+      "mode": "registry",
+      "identity": [
+        "level",
+        "owner",
+        "code"
+      ],
+      "fields": {
+        "level": "@Level",
+        "owner": "@EntityType",
+        "code": "Key",
+        "parent": "@EntitySubtype?",
+        "criteria": "Test",
+        "veto": "Test",
+        "exclusive": "Key?",
+        "categories": "Tag*"
+      }
+    },
+    "Attribute": {
+      "mode": "registry",
+      "identity": [
+        "level",
+        "owner",
+        "code"
+      ],
+      "fields": {
+        "level": "@Level",
+        "owner": "@EntityType",
+        "code": "Key",
+        "role": "Key",
+        "meaning": "Text",
+        "type": "@DataType",
+        "min": "Count",
+        "max": "Limit",
+        "subtypes": "@EntitySubtype*",
+        "requiredIf": "Test",
+        "sources": "Key+",
+        "unit": "Key",
+        "visibility": "Test",
+        "uses": "Key+",
+        "validation": "Test",
+        "missing": "Key",
+        "update": "Key",
+        "feature": "@Feature?",
+        "dimension": "@Dimension?"
+      }
+    },
+    "Taxonomy": {
+      "mode": "registry",
+      "identity": [
+        "scheme"
+      ],
+      "fields": {
+        "scheme": "Key",
+        "axis": "Key",
+        "applies": "Key+",
+        "multi": "Bool",
+        "items": "Category+"
+      }
+    },
+    "Relation": {
+      "mode": "registry",
+      "identity": [
+        "predicate"
+      ],
+      "fields": {
+        "predicate": "Key",
+        "left": "@EntityType+",
+        "right": "@EntityType+",
+        "direction": "Key",
+        "leftRange": "Card",
+        "rightRange": "Card",
+        "viaRole": "Key?",
+        "window": "Selector",
+        "support": "Test",
+        "oppose": "Test",
+        "expire": "Test"
+      }
+    },
+    "Source": {
+      "mode": "profile",
+      "identity": [
+        "format",
+        "edition",
+        "track",
+        "buildRange"
+      ],
+      "fields": {
+        "format": "Key",
+        "edition": "Key",
+        "track": "Key",
+        "buildRange": "Range",
+        "clock": "Key",
+        "capabilities": "Capability+",
+        "purposes": "Key+"
+      }
+    },
+    "FieldMapping": {
+      "mode": "profile",
+      "identity": [
+        "source",
+        "code"
+      ],
+      "fields": {
+        "source": "@Source",
+        "code": "Key",
+        "when": "Test",
+        "paths": "Key+",
+        "targets": "@Attribute+",
+        "transform": "@Operator",
+        "nullMap": "Case+",
+        "unit": "Key",
+        "priority": "Count",
+        "tests": "Example+"
+      }
+    },
+    "InputView": {
+      "mode": "profile",
+      "identity": [
+        "consumer",
+        "purpose",
+        "code"
+      ],
+      "fields": {
+        "consumer": "@Level",
+        "purpose": "Key",
+        "code": "Key",
+        "origin": "Key",
+        "types": "@EntityType+",
+        "columns": "@Attribute*",
+        "roles": "Key*",
+        "time": "Selector",
+        "viewer": "Test",
+        "completeness": "Test",
+        "queries": "Query*",
+        "failure": "Key",
+        "contract": "@DeliveryContract?",
+        "sources": "@Source*",
+        "features": "@Feature*"
+      }
+    },
+    "Feature": {
+      "mode": "registry",
+      "identity": [
+        "code"
+      ],
+      "fields": {
+        "code": "Key",
+        "meaning": "Text",
+        "level": "@Level",
+        "abstraction": "Tag",
+        "subjects": "@EntityType+",
+        "grain": "Key",
+        "applies": "Test",
+        "type": "@DataType",
+        "unit": "Key",
+        "precision": "Number?",
+        "window": "Selector",
+        "denominator": "Key?",
+        "evidence": "Test",
+        "missing": "Key",
+        "tests": "Example+",
+        "categories": "Tag*",
+        "outputPort": "PortRef"
+      }
+    },
+    "Dimension": {
+      "mode": "registry",
+      "identity": [
+        "level",
+        "code"
+      ],
+      "fields": {
+        "level": "@Level",
+        "code": "Key",
+        "question": "Text",
+        "subjects": "@EntityType+",
+        "applies": "Test",
+        "minimum": "Test",
+        "optional": "Test*",
+        "counter": "Test",
+        "goals": "@Feature+",
+        "strategies": "@Strategy+"
+      }
+    },
+    "Strategy": {
+      "mode": "registry",
+      "identity": [
+        "code"
+      ],
+      "fields": {
+        "code": "Key",
+        "entry": "Test",
+        "steps": "Step+",
+        "budget": "Limit+",
+        "stop": "Test",
+        "fallback": "@Strategy?"
+      }
+    },
+    "Method": {
+      "mode": "registry",
+      "identity": [
+        "code"
+      ],
+      "fields": {
+        "code": "Key",
+        "inputs": "Port+",
+        "outputs": "Port+",
+        "algorithm": "Key",
+        "operators": "@Operator+",
+        "deterministic": "Bool",
+        "tolerance": "Number?",
+        "complexity": "Text",
+        "validator": "Test",
+        "executors": "@Executor+",
+        "recipe": "OpStep*",
+        "emit": "Wire*"
+      }
+    },
+    "Operator": {
+      "mode": "registry",
+      "identity": [
+        "code"
+      ],
+      "fields": {
+        "code": "Key",
+        "inputs": "Port+",
+        "outputs": "Port+",
+        "domain": "Test",
+        "missing": "Key",
+        "pure": "Bool",
+        "implementation": "@Executor"
+      }
+    },
+    "Executor": {
+      "mode": "registry",
+      "identity": [
+        "code"
+      ],
+      "fields": {
+        "code": "Key",
+        "backend": "Key",
+        "implementation": "Key",
+        "capabilities": "Key+",
+        "readScope": "Test",
+        "limits": "Limit+",
+        "replay": "Key",
+        "errors": "Key+"
+      }
+    },
+    "PortBinding": {
+      "mode": "owned",
+      "identity": [
+        "output",
+        "slot",
+        "ordinal"
+      ],
+      "fields": {
+        "output": "PortRef",
+        "slot": "Key",
+        "ordinal": "Count",
+        "sourceKind": "Key",
+        "source": "SourceRef",
+        "path": "Key",
+        "selector": "Selector",
+        "condition": "Test",
+        "reason": "Key",
+        "required": "Bool"
+      }
+    },
+    "DeliveryContract": {
+      "mode": "profile",
+      "identity": [
+        "sender",
+        "receiver",
+        "purpose"
+      ],
+      "fields": {
+        "sender": "@Level",
+        "receiver": "@Level",
+        "purpose": "Key",
+        "features": "@Feature*",
+        "fields": "@Attribute*",
+        "support": "Test",
+        "coverage": "Test",
+        "redact": "Test",
+        "consumers": "Key+",
+        "missing": "Key",
+        "compatibility": "Key"
+      }
+    },
+    "Manifest": {
+      "mode": "registry",
+      "identity": [
+        "code"
+      ],
+      "fields": {
+        "code": "Key",
+        "definitions": "Ref+",
+        "environment": "Key+",
+        "dependencies": "Key",
+        "approvals": "Ref*",
+        "compatibility": "Key",
+        "meta": "Key",
+        "params": "Named*",
+        "lexicon": "Ref"
+      }
+    }
+  },
+  "extensions": {
+    "Template": {
+      "mode": "registry",
+      "identity": [
+        "level",
+        "scene",
+        "code"
+      ],
+      "fields": {
+        "code": "Key",
+        "level": "@Level",
+        "subtypes": "@EntitySubtype*",
+        "origin": "Key",
+        "scene": "Key",
+        "trigger": "Test",
+        "binding": "Answer+",
+        "budget": "Limit+"
+      }
+    },
+    "PatternDefinition": {
+      "mode": "registry",
+      "identity": [
+        "code"
+      ],
+      "fields": {
+        "code": "Key",
+        "roles": "Port+",
+        "constraints": "Test",
+        "outputs": "@Feature*",
+        "exclusions": "Test*"
+      }
+    },
+    "Detector": {
+      "mode": "registry",
+      "identity": [
+        "pattern",
+        "code"
+      ],
+      "fields": {
+        "pattern": "@PatternDefinition",
+        "code": "Key",
+        "required": "@Feature*",
+        "methods": "@Method+",
+        "positive": "Test",
+        "veto": "Test",
+        "residual": "Key"
+      }
+    }
+  },
+  "records": {
+    "Instance": {
+      "identity": [
+        "entityType.kind",
+        "entityType.id",
+        "key",
+        "generation"
+      ],
+      "fields": {
+        "entityType": "@EntityType",
+        "key": "Named+",
+        "fields": "Part*",
+        "generation": "Key?",
+        "from": "Ms?",
+        "until": "Ms?",
+        "evidence": "@Evidence*"
+      }
+    },
+    "Evidence": {
+      "identity": [
+        "origin",
+        "observer"
+      ],
+      "fields": {
+        "origin": "Origin",
+        "observer": "Key",
+        "contribution": "Key",
+        "observedAt": "Ms?",
+        "knowableAt": "Ms?",
+        "deliveredAt": "Ms?",
+        "error": "Bound?",
+        "supports": "Span*",
+        "originDigest": "Digest",
+        "cutoffKind": "Key"
+      }
+    },
+    "Event": {
+      "identity": [
+        "contribution",
+        "part"
+      ],
+      "fields": {
+        "contribution": "Key",
+        "part": "Key",
+        "eventType": "@EntityType",
+        "at": "Ms",
+        "roles": "Ref*",
+        "fields": "Part*",
+        "evidence": "@Evidence+"
+      }
+    },
+    "Observation": {
+      "identity": [
+        "subject",
+        "sample",
+        "at"
+      ],
+      "fields": {
+        "subject": "Ref",
+        "sample": "Key",
+        "at": "Ms",
+        "fields": "Part+",
+        "evidence": "@Evidence+",
+        "entityType": "@EntityType"
+      }
+    },
+    "Change": {
+      "identity": [
+        "subject",
+        "field",
+        "left",
+        "right"
+      ],
+      "fields": {
+        "subject": "Ref",
+        "field": "@Attribute",
+        "left": "@Observation",
+        "right": "@Observation",
+        "status": "Status",
+        "delta": "Typed?",
+        "reasons": "Gap*",
+        "evidence": "@Evidence+"
+      }
+    },
+    "Impact": {
+      "identity": [
+        "contribution",
+        "part",
+        "recipient",
+        "pool",
+        "metric.key"
+      ],
+      "fields": {
+        "contribution": "Key",
+        "part": "Key",
+        "recipient": "Ref",
+        "pool": "Key",
+        "metric": "EffectMetric",
+        "at": "Ms?",
+        "span": "Span?",
+        "causes": "Ref*",
+        "evidence": "@Evidence+"
+      }
+    },
+    "Settlement": {
+      "identity": [
+        "entry",
+        "part"
+      ],
+      "fields": {
+        "entry": "Key",
+        "part": "Key",
+        "impact": "@Impact?",
+        "prior": "Ref*",
+        "postedAt": "Ms?",
+        "status": "Status",
+        "reasons": "Gap*",
+        "evidence": "@Evidence+"
+      }
+    },
+    "Attribution": {
+      "identity": [
+        "impact",
+        "execution"
+      ],
+      "fields": {
+        "impact": "@Impact",
+        "execution": "Ref",
+        "share": "Ratio?",
+        "role": "Key",
+        "status": "Status",
+        "reasons": "Gap*",
+        "evidence": "@Evidence+"
+      }
+    },
+    "Link": {
+      "identity": [
+        "predicate",
+        "left",
+        "right",
+        "role",
+        "via",
+        "span",
+        "valid"
+      ],
+      "fields": {
+        "predicate": "@Relation",
+        "left": "Ref",
+        "right": "Ref",
+        "role": "Key",
+        "via": "Ref?",
+        "span": "Span?",
+        "verdict": "Key",
+        "support": "@Evidence*",
+        "counter": "@Evidence*",
+        "gaps": "Gap*",
+        "run": "Ref?",
+        "valid": "Validity?",
+        "confidence": "Text?"
+      }
+    },
+    "Search": {
+      "identity": [
+        "run",
+        "query",
+        "bindings",
+        "indexRev"
+      ],
+      "fields": {
+        "run": "Ref",
+        "query": "Query",
+        "bindings": "Named*",
+        "indexRev": "Key",
+        "extents": "Extent+",
+        "matches": "Ref*",
+        "status": "Status",
+        "reasons": "Gap*"
+      }
+    },
+    "Value": {
+      "identity": [
+        "run",
+        "feature",
+        "subject",
+        "at",
+        "span",
+        "params",
+        "output"
+      ],
+      "fields": {
+        "feature": "@Feature",
+        "subject": "Ref",
+        "at": "Ms?",
+        "span": "Span?",
+        "params": "Named*",
+        "output": "PortRef",
+        "run": "Ref",
+        "status": "Status",
+        "value": "Payload?",
+        "subset": "Typed?",
+        "coverage": "Ratio?",
+        "error": "Bound?",
+        "reasons": "Gap*",
+        "evidence": "@Evidence*",
+        "inputDigest": "Digest"
+      }
+    },
+    "Read": {
+      "identity": [
+        "run",
+        "step",
+        "consumer",
+        "input",
+        "slot",
+        "ordinal",
+        "path",
+        "role"
+      ],
+      "fields": {
+        "run": "Ref",
+        "consumer": "Ref",
+        "input": "Ref",
+        "slot": "Key",
+        "ordinal": "Count",
+        "path": "Key",
+        "role": "Key",
+        "binding": "@PortBinding?",
+        "contribution": "Key*",
+        "span": "Span?",
+        "decision": "Check?",
+        "step": "Key"
+      }
+    },
+    "Delivery": {
+      "identity": [
+        "packageId"
+      ],
+      "fields": {
+        "packageId": "Key",
+        "contract": "@DeliveryContract",
+        "run": "Ref",
+        "items": "Projection*",
+        "checks": "Check+",
+        "replaces": "@Delivery?",
+        "parts": "Digest+"
+      }
+    },
+    "Membership": {
+      "identity": [
+        "subject",
+        "target",
+        "role",
+        "span",
+        "valid"
+      ],
+      "fields": {
+        "subject": "Ref",
+        "target": "Ref",
+        "role": "Key",
+        "span": "Span?",
+        "verdict": "Key",
+        "support": "@Evidence*",
+        "counter": "@Evidence*",
+        "gaps": "Gap*",
+        "run": "Ref?",
+        "valid": "Validity?",
+        "confidence": "Text?"
+      }
+    },
+    "Trace": {
+      "identity": [
+        "run",
+        "consumer",
+        "binding",
+        "stage",
+        "step",
+        "ordinal"
+      ],
+      "fields": {
+        "run": "Ref",
+        "consumer": "Ref",
+        "binding": "@PortBinding?",
+        "stage": "Key",
+        "step": "Key",
+        "check": "Check",
+        "outcome": "Key",
+        "reads": "@Read*",
+        "ordinal": "Count"
+      }
+    }
+  },
+  "fixture": {
+    "id": "D04",
+    "projectionOnly": true,
+    "scope": {
+      "root": "J1",
+      "observer": "P1",
+      "purpose": "REPLAY",
+      "clock": "game-ms",
+      "cutoff": 20000,
+      "window": [
+        0,
+        20000
+      ],
+      "evidenceKind": "SIMULATED"
+    },
+    "coverage": "FULL",
+    "segments": {
+      "R1": [
+        [
+          0,
+          6000
+        ],
+        [
+          8000,
+          14000
+        ]
+      ],
+      "R2": [
+        [
+          4000,
+          10000
+        ],
+        [
+          13000,
+          17000
+        ]
+      ]
+    },
+    "parallel": [
+      [
+        4000,
+        6000
+      ],
+      [
+        8000,
+        10000
+      ],
+      [
+        13000,
+        14000
+      ]
+    ],
+    "overlap_ms": 5000,
+    "busy_ms": 17000,
+    "facility_ms": 22000,
+    "runs": [
+      {
+        "manifest": "A17",
+        "targetWindow": [
+          5000,
+          11000
+        ],
+        "clipped": [
+          [
+            5000,
+            6000
+          ],
+          [
+            8000,
+            10000
+          ]
+        ],
+        "local_ms": 3000
+      },
+      {
+        "manifest": "A18",
+        "targetWindow": [
+          8000,
+          14000
+        ],
+        "clipped": [
+          [
+            8000,
+            10000
+          ],
+          [
+            13000,
+            14000
+          ]
+        ],
+        "local_ms": 3000
+      },
+      {
+        "manifest": "A19",
+        "targetWindow": [
+          10000,
+          14000
+        ],
+        "clipped": [
+          [
+            13000,
+            14000
+          ]
+        ],
+        "local_ms": 1000
+      }
+    ],
+    "readsProjection": [
+      {
+        "consumer": "parallel",
+        "input": "R1.active",
+        "slot": "left",
+        "ordinal": 0,
+        "path": "/value",
+        "role": "DATA"
+      },
+      {
+        "consumer": "parallel",
+        "input": "R2.active",
+        "slot": "right",
+        "ordinal": 0,
+        "path": "/value",
+        "role": "DATA"
+      },
+      {
+        "consumer": "clipped",
+        "input": "parallel",
+        "slot": "segments",
+        "ordinal": 0,
+        "path": "/value",
+        "role": "DATA"
+      },
+      {
+        "consumer": "clipped",
+        "input": "A17",
+        "slot": "window",
+        "ordinal": 0,
+        "path": "/params/0/value/data",
+        "role": "PARAMETER"
+      },
+      {
+        "consumer": "local_ms",
+        "input": "clipped",
+        "slot": "segments",
+        "ordinal": 0,
+        "path": "/value",
+        "role": "DATA"
+      }
+    ],
+    "counterexamples": [
+      {
+        "case": "one-point-only",
+        "status": "UNKNOWN",
+        "reason": "CONTINUITY_UNPROVEN"
+      },
+      {
+        "case": "same-actor-twice",
+        "status": "NOT_APPLICABLE",
+        "reason": "DISTINCT_REQUIRED"
+      },
+      {
+        "case": "disjoint-complete",
+        "R2": [
+          [
+            6000,
+            8000
+          ],
+          [
+            14000,
+            17000
+          ]
+        ],
+        "status": "KNOWN",
+        "overlap_ms": 0
+      },
+      {
+        "case": "only-caption-as-input",
+        "reject": "USE_DENIED"
+      },
+      {
+        "case": "withdraw-grant",
+        "status": "RESTRICTED"
+      }
+    ]
+  },
+  "setFields": [
+    "header.caption",
+    "Scope.members",
+    "Scope.axes",
+    "Level.input",
+    "Level.outputs",
+    "Level.mandatory",
+    "EntitySubtype.categories",
+    "Attribute.subtypes",
+    "Attribute.sources",
+    "Attribute.uses",
+    "Taxonomy.applies",
+    "Taxonomy.items",
+    "Relation.left",
+    "Relation.right",
+    "Source.purposes",
+    "InputView.types",
+    "InputView.columns",
+    "InputView.roles",
+    "InputView.features",
+    "InputView.sources",
+    "Feature.subjects",
+    "Feature.categories",
+    "Dimension.subjects",
+    "Strategy.budget",
+    "Executor.capabilities",
+    "Executor.limits",
+    "Executor.errors",
+    "DeliveryContract.features",
+    "DeliveryContract.fields",
+    "DeliveryContract.consumers",
+    "Manifest.definitions",
+    "Manifest.environment",
+    "Manifest.approvals",
+    "Manifest.params",
+    "Port.states",
+    "Template.subtypes",
+    "Template.budget",
+    "PatternDefinition.outputs",
+    "Detector.required",
+    "Query.shards",
+    "Query.members",
+    "Search.matches",
+    "Read.contribution",
+    "Value.params",
+    "Value.evidence",
+    "Projection.contribution"
+  ],
+  "keyRules": {
+    "scope": [
+      "namespace",
+      "authority",
+      "root",
+      "segment"
+    ],
+    "Instance": "实体类型按稳定 kind,id。key 中每个名字按 owner 固定修订和局部 code 解为唯一 IDENTITY 属性并验型，保序。generation 是否必填由存续规则决定。",
+    "setFields": "仅以上路径及 DataType.shape=SET 按集合。多值集合输入重复先拒绝。其他数组保序，按所属约束验重。"
+  },
+  "formulaExample": {
+    "projectionOnly": true,
+    "aliases": "本地词项引用均按同一版清单解析。方法 body 展示字段全集，省略公共头。",
+    "method": {
+      "code": "localDuration",
+      "inputs": [
+        {
+          "name": "segments",
+          "type": "Intervals",
+          "unit": "ms",
+          "card": {
+            "min": 1,
+            "max": 1
+          },
+          "role": "PARALLEL",
+          "states": [
+            "KNOWN"
+          ],
+          "direction": "IN"
+        },
+        {
+          "name": "window",
+          "type": "TimeWindow",
+          "unit": "ms",
+          "card": {
+            "min": 1,
+            "max": 1
+          },
+          "role": "TARGET",
+          "states": [
+            "KNOWN"
+          ],
+          "direction": "IN"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "duration",
+          "type": "Duration",
+          "unit": "ms",
+          "card": {
+            "min": 1,
+            "max": 1
+          },
+          "role": "LOCAL",
+          "states": [
+            "KNOWN",
+            "UNKNOWN"
+          ],
+          "direction": "OUT"
+        }
+      ],
+      "algorithm": "COMPOSE",
+      "operators": [
+        "clip",
+        "length"
+      ],
+      "deterministic": true,
+      "tolerance": 0,
+      "complexity": "O(n)，有序不重叠的 n 段",
+      "validator": {
+        "op": "LE",
+        "args": [
+          {
+            "path": "/out/duration"
+          },
+          {
+            "constant": {
+              "type": "Duration",
+              "data": 20000
+            }
+          }
+        ]
+      },
+      "executors": [
+        "localProgram"
+      ],
+      "recipe": [
+        {
+          "code": "c",
+          "op": "clip",
+          "inputs": [
+            {
+              "slot": "segments",
+              "source": "in.segments"
+            },
+            {
+              "slot": "window",
+              "source": "in.window"
+            }
+          ]
+        },
+        {
+          "code": "m",
+          "op": "length",
+          "inputs": [
+            {
+              "slot": "segments",
+              "source": "c.result"
+            }
+          ]
+        }
+      ],
+      "emit": [
+        {
+          "slot": "duration",
+          "source": "m.result"
+        }
+      ]
+    },
+    "bindings": [
+      {
+        "output": {
+          "method": "localDuration",
+          "port": "duration"
+        },
+        "slot": "segments",
+        "ordinal": 0,
+        "sourceKind": "feature",
+        "source": {
+          "ref": "parallel"
+        },
+        "path": "/value",
+        "selector": {
+          "role": "PARALLEL",
+          "clock": "game-ms",
+          "mode": "ALL",
+          "args": []
+        },
+        "condition": {
+          "op": "TRUE",
+          "args": []
+        },
+        "reason": "PARALLEL",
+        "required": true
+      },
+      {
+        "output": {
+          "method": "localDuration",
+          "port": "duration"
+        },
+        "slot": "window",
+        "ordinal": 0,
+        "sourceKind": "parameter",
+        "source": {
+          "key": "targetWindow"
+        },
+        "path": "/data",
+        "selector": {
+          "role": "TARGET",
+          "clock": "game-ms",
+          "mode": "ALL",
+          "args": []
+        },
+        "condition": {
+          "op": "TRUE",
+          "args": []
+        },
+        "reason": "TARGET",
+        "required": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#142339">
+  <title>分析工作台 · 帝国学院</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="sim.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a href="#content" class="skip">跳到当前视图</a>
+  <aside class="rail">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+        <path fill="#65decd" d="M3 7h5v5h4V7h5v22l-7-3-5-1zM23 7h5v5h4V7h5l-2 18-5 1-7 3z"/>
+        <path fill="#fff" d="M3 28c8 0 13 3 17 5 4-2 9-5 17-5v3c-7 0-11 2-17 6-6-4-10-6-17-6z"/>
+      </svg>
+      <div><strong>帝国学院</strong><span>分析工作台</span></div>
+    </div>
+    <nav id="views" aria-label="工作台视图"></nav>
+    <div class="rail-foot">本地演示 · r1<br>重置或刷新会清除本次操作</div>
+  </aside>
+  <div class="workspace">
+    <header class="toolbar">
+      <div class="crumb">分析工作台 <span aria-hidden="true">/</span> <b id="location"></b></div>
+      <div class="tools">
+        <span class="sandbox">离线模拟 · 合成数据</span>
+        <button type="button" data-action="reset">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.4 7"/></svg>重置
+        </button>
+      </div>
+    </header>
+    <main id="content" tabindex="-1"></main>
+  </div>
+  <div id="notice" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript>请启用 JavaScript 后打开本地工作台。</noscript>
+</body>
+</html>

@@ -1,0 +1,408 @@
+{
+  "schema": "016.features.r1",
+  "projectionOnly": true,
+  "core": "core.json#/fixture",
+  "notation": "同一清单下的短名按引用位置解析。scope、segment、inputs 和 queries 是合成试题。catalog 为各输出投影。reads 仅列数据、参数和共享，省略公共头、证据、资格、贡献和其余读边。不得按完整运行记录签发。",
+  "level": "Lpair",
+  "subjects": ["P12","R1","R2"],
+  "scope": {"root":"J1","observer":"P1","purpose":"REPLAY","clock":"game-ms","cutoff":20000,"window":[0,20000],"evidenceKind":"SIMULATED"},
+  "segment": "base",
+  "inputs": {
+    "roles": {"left":"R1","right":"R2"},
+    "sameSide": true,
+    "sameOwner": true,
+    "completed": ["R1","R2"],
+    "independent": true,
+    "continuous": true,
+    "coverage": "FULL",
+    "R1": {"fields":[{"attribute":"trainingSegments","state":"KNOWN","value":{"type":"SourceSegments","data":[[0,6000],[8000,14000]]}}]},
+    "R2": {"fields":[{"attribute":"trainingSegments","state":"KNOWN","value":{"type":"SourceSegments","data":[[4000,10000],[13000,17000]]}}]},
+    "A17": {"params":[{"name":"targetWindow","value":{"type":"TimeWindow","data":[5000,11000]}}]},
+    "A18": {"params":[{"name":"targetWindow","value":{"type":"TimeWindow","data":[8000,14000]}}]},
+    "A19": {"params":[{"name":"targetWindow","value":{"type":"TimeWindow","data":[10000,14000]}}]}
+  },
+  "ports": {
+    "inputCard": {"min":1,"max":1},
+    "inputTypeBySlot": {"raw":"SourceSegments","left":"Intervals","right":"Intervals","segments":"Intervals","window":"TimeWindow"},
+    "inputUnit": "ms",
+    "inputRole": "binding.selector.role",
+    "exactStates": ["KNOWN"],
+    "subsetStates": ["PARTIAL"],
+    "outputCard": {"min":1,"max":1},
+    "outputRoleByCode": {"active":"ACTIVE","parallel":"PARALLEL","overlap_ms":"OVERLAP","busy_ms":"BUSY","facility_ms":"EFFORT","clipped":"CLIPPED","local_ms":"LOCAL"},
+    "outputStates": ["KNOWN","PARTIAL","UNKNOWN","UNSUPPORTED","NOT_APPLICABLE","CONFLICT"],
+    "tolerance": 0,
+    "executor": "localProgram"
+  },
+  "featureExample": {
+    "code": "local_ms",
+    "meaning": "两座独立设施在目标窗内同时有效训练的总毫秒数",
+    "level": "Lpair",
+    "abstraction": {"taxonomy":"abstraction","item":"F3"},
+    "subjects": ["Pair"],
+    "grain": "PAIR_TARGET_WINDOW",
+    "applies": {"op":"PAIR_ELIGIBLE","args":[{"path":"/subject"}]},
+    "type": "Duration",
+    "unit": "ms",
+    "precision": 1,
+    "window": {"role":"TARGET","clock":"game-ms","mode":"WINDOW","args":[{"path":"/in/segments/span"}]},
+    "evidence": {"op":"COVERED_CONTINUOUS","args":[{"path":"/in/segments"}]},
+    "missing": "EXACT_OR_GAP",
+    "tests": [
+      {
+        "source": "A17",
+        "pre": {"op":"TRUE","args":[]},
+        "inputs": [{"type":"Intervals","data":[[5000,6000],[8000,10000]]}],
+        "output": "local_ms",
+        "status": "KNOWN",
+        "expect": {"type":"Duration","data":3000},
+        "tolerance": 0
+      },
+      {
+        "source": "disjoint-complete",
+        "pre": {"op":"TRUE","args":[]},
+        "inputs": [{"type":"Intervals","data":[]}],
+        "output": "local_ms",
+        "status": "KNOWN",
+        "expect": {"type":"Duration","data":0},
+        "tolerance": 0
+      },
+      {"source":"one-point-only","pre":{"op":"TRUE","args":[]},"inputs":[],"output":"local_ms","status":"UNKNOWN"}
+    ],
+    "categories": [],
+    "outputPort": {"method":"measure","port":"local_ms"}
+  },
+  "catalog": [
+    {
+      "step": "s1",
+      "depth": 1,
+      "abstractTag": "F1",
+      "window": "W",
+      "feature": {"code":"active","subjects":["Facility"],"type":"Intervals","unit":"ms","outputPort":{"method":"normalize","port":"active"}},
+      "bindings": ["normalize.active.raw.0"]
+    },
+    {
+      "step": "s2",
+      "depth": 2,
+      "abstractTag": "F2",
+      "window": "W",
+      "feature": {"code":"parallel","subjects":["Pair"],"type":"Intervals","unit":"ms","outputPort":{"method":"intersect","port":"parallel"}},
+      "bindings": ["intersect.parallel.left.0","intersect.parallel.right.0"]
+    },
+    {
+      "step": "s3",
+      "depth": 3,
+      "abstractTag": "F3",
+      "window": "W",
+      "feature": {"code":"overlap_ms","subjects":["Pair"],"type":"Duration","unit":"ms","outputPort":{"method":"duration","port":"overlap_ms"}},
+      "bindings": ["duration.overlap_ms.segments.0"]
+    },
+    {
+      "step": "s4",
+      "depth": 2,
+      "abstractTag": "F3",
+      "window": "W",
+      "feature": {"code":"busy_ms","subjects":["Pair"],"type":"Duration","unit":"ms","outputPort":{"method":"account","port":"busy_ms"}},
+      "bindings": ["account.busy_ms.left.0","account.busy_ms.right.0"]
+    },
+    {
+      "step": "s4",
+      "depth": 2,
+      "abstractTag": "F3",
+      "window": "W",
+      "feature": {"code":"facility_ms","subjects":["Pair"],"type":"FacilityTime","unit":"facility-ms","outputPort":{"method":"account","port":"facility_ms"}},
+      "bindings": ["account.facility_ms.left.0","account.facility_ms.right.0"]
+    },
+    {
+      "step": "s5",
+      "depth": 3,
+      "abstractTag": "F2",
+      "window": "T",
+      "feature": {"code":"clipped","subjects":["Pair"],"type":"Intervals","unit":"ms","outputPort":{"method":"crop","port":"clipped"}},
+      "bindings": ["crop.clipped.segments.0","crop.clipped.window.0"]
+    },
+    {
+      "step": "s6",
+      "depth": 4,
+      "abstractTag": "F3",
+      "window": "T",
+      "feature": {"code":"local_ms","subjects":["Pair"],"type":"Duration","unit":"ms","outputPort":{"method":"measure","port":"local_ms"}},
+      "bindings": ["measure.local_ms.segments.0"]
+    }
+  ],
+  "bindings": {
+    "normalize.active.raw.0": {
+      "output": {"method":"normalize","port":"active"},
+      "slot": "raw",
+      "ordinal": 0,
+      "sourceKind": "attribute",
+      "source": {"ref":"trainingSegments"},
+      "path": "/value/data",
+      "selector": {"role":"RAW","clock":"game-ms","mode":"ALL","args":[]},
+      "condition": {"op":"TRUE","args":[]},
+      "reason": "RAW",
+      "required": true
+    },
+    "intersect.parallel.left.0": {
+      "output": {"method":"intersect","port":"parallel"},
+      "slot": "left",
+      "ordinal": 0,
+      "sourceKind": "feature",
+      "source": {"ref":"active"},
+      "path": "/value",
+      "selector": {"role":"LEFT","clock":"game-ms","mode":"ALL","args":[]},
+      "condition": {"op":"TRUE","args":[]},
+      "reason": "LEFT",
+      "required": true
+    },
+    "intersect.parallel.right.0": {
+      "output": {"method":"intersect","port":"parallel"},
+      "slot": "right",
+      "ordinal": 0,
+      "sourceKind": "feature",
+      "source": {"ref":"active"},
+      "path": "/value",
+      "selector": {"role":"RIGHT","clock":"game-ms","mode":"ALL","args":[]},
+      "condition": {"op":"TRUE","args":[]},
+      "reason": "RIGHT",
+      "required": true
+    },
+    "duration.overlap_ms.segments.0": {
+      "output": {"method":"duration","port":"overlap_ms"},
+      "slot": "segments",
+      "ordinal": 0,
+      "sourceKind": "feature",
+      "source": {"ref":"parallel"},
+      "path": "/value",
+      "selector": {"role":"PARALLEL","clock":"game-ms","mode":"ALL","args":[]},
+      "condition": {"op":"TRUE","args":[]},
+      "reason": "PARALLEL",
+      "required": true
+    },
+    "account.busy_ms.left.0": {
+      "output": {"method":"account","port":"busy_ms"},
+      "slot": "left",
+      "ordinal": 0,
+      "sourceKind": "feature",
+      "source": {"ref":"active"},
+      "path": "/value",
+      "selector": {"role":"LEFT","clock":"game-ms","mode":"ALL","args":[]},
+      "condition": {"op":"TRUE","args":[]},
+      "reason": "LEFT",
+      "required": true
+    },
+    "account.busy_ms.right.0": {
+      "output": {"method":"account","port":"busy_ms"},
+      "slot": "right",
+      "ordinal": 0,
+      "sourceKind": "feature",
+      "source": {"ref":"active"},
+      "path": "/value",
+      "selector": {"role":"RIGHT","clock":"game-ms","mode":"ALL","args":[]},
+      "condition": {"op":"TRUE","args":[]},
+      "reason": "RIGHT",
+      "required": true
+    },
+    "account.facility_ms.left.0": {
+      "output": {"method":"account","port":"facility_ms"},
+      "slot": "left",
+      "ordinal": 0,
+      "sourceKind": "feature",
+      "source": {"ref":"active"},
+      "path": "/value",
+      "selector": {"role":"LEFT","clock":"game-ms","mode":"ALL","args":[]},
+      "condition": {"op":"TRUE","args":[]},
+      "reason": "LEFT",
+      "required": true
+    },
+    "account.facility_ms.right.0": {
+      "output": {"method":"account","port":"facility_ms"},
+      "slot": "right",
+      "ordinal": 0,
+      "sourceKind": "feature",
+      "source": {"ref":"active"},
+      "path": "/value",
+      "selector": {"role":"RIGHT","clock":"game-ms","mode":"ALL","args":[]},
+      "condition": {"op":"TRUE","args":[]},
+      "reason": "RIGHT",
+      "required": true
+    },
+    "crop.clipped.segments.0": {
+      "output": {"method":"crop","port":"clipped"},
+      "slot": "segments",
+      "ordinal": 0,
+      "sourceKind": "feature",
+      "source": {"ref":"parallel"},
+      "path": "/value",
+      "selector": {"role":"PARALLEL","clock":"game-ms","mode":"ALL","args":[]},
+      "condition": {"op":"TRUE","args":[]},
+      "reason": "PARALLEL",
+      "required": true
+    },
+    "crop.clipped.window.0": {
+      "output": {"method":"crop","port":"clipped"},
+      "slot": "window",
+      "ordinal": 0,
+      "sourceKind": "parameter",
+      "source": {"key":"targetWindow"},
+      "path": "/data",
+      "selector": {"role":"TARGET","clock":"game-ms","mode":"ALL","args":[]},
+      "condition": {"op":"TRUE","args":[]},
+      "reason": "TARGET",
+      "required": true
+    },
+    "measure.local_ms.segments.0": {
+      "output": {"method":"measure","port":"local_ms"},
+      "slot": "segments",
+      "ordinal": 0,
+      "sourceKind": "feature",
+      "source": {"ref":"clipped"},
+      "path": "/value",
+      "selector": {"role":"CLIPPED","clock":"game-ms","mode":"ALL","args":[]},
+      "condition": {"op":"TRUE","args":[]},
+      "reason": "CLIPPED",
+      "required": true
+    }
+  },
+  "values": {
+    "R1.active": {"feature":"active","subject":"R1","span":[0,20000],"params":[],"output":{"method":"normalize","port":"active"},"run":"run17","status":"KNOWN","value":[[0,6000],[8000,14000]]},
+    "R2.active": {"feature":"active","subject":"R2","span":[0,20000],"params":[],"output":{"method":"normalize","port":"active"},"run":"run17","status":"KNOWN","value":[[4000,10000],[13000,17000]]},
+    "parallel": {
+      "feature": "parallel",
+      "subject": "P12",
+      "span": [0,20000],
+      "params": [],
+      "output": {"method":"intersect","port":"parallel"},
+      "run": "run17",
+      "status": "KNOWN",
+      "value": [[4000,6000],[8000,10000],[13000,14000]]
+    },
+    "overlap_ms": {"feature":"overlap_ms","subject":"P12","span":[0,20000],"params":[],"output":{"method":"duration","port":"overlap_ms"},"run":"run17","status":"KNOWN","value":5000},
+    "busy_ms": {"feature":"busy_ms","subject":"P12","span":[0,20000],"params":[],"output":{"method":"account","port":"busy_ms"},"run":"run17","status":"KNOWN","value":17000},
+    "facility_ms": {"feature":"facility_ms","subject":"P12","span":[0,20000],"params":[],"output":{"method":"account","port":"facility_ms"},"run":"run17","status":"KNOWN","value":22000},
+    "clipped": {
+      "feature": "clipped",
+      "subject": "P12",
+      "span": [5000,11000],
+      "params": [{"name":"targetWindow","value":{"type":"TimeWindow","data":[5000,11000]}}],
+      "output": {"method":"crop","port":"clipped"},
+      "run": "run17",
+      "status": "KNOWN",
+      "value": [[5000,6000],[8000,10000]]
+    },
+    "local_ms": {"feature":"local_ms","subject":"P12","span":[5000,11000],"params":[],"output":{"method":"measure","port":"local_ms"},"run":"run17","status":"KNOWN","value":3000}
+  },
+  "reads": [
+    {"run":"run17","step":"[\"F\",\"SF\",\"s1\",1,1]","consumer":"R1.active","input":"R1","slot":"raw","ordinal":0,"path":"/fields/0/value/data","role":"DATA","binding":"normalize.active.raw.0"},
+    {"run":"run17","step":"[\"F\",\"SF\",\"s1\",1,2]","consumer":"R2.active","input":"R2","slot":"raw","ordinal":0,"path":"/fields/0/value/data","role":"DATA","binding":"normalize.active.raw.0"},
+    {"run":"run17","step":"[\"F\",\"SF\",\"s2\",1,0]","consumer":"parallel","input":"R1.active","slot":"left","ordinal":0,"path":"/value","role":"DATA","binding":"intersect.parallel.left.0"},
+    {"run":"run17","step":"[\"F\",\"SF\",\"s2\",1,0]","consumer":"parallel","input":"R2.active","slot":"right","ordinal":0,"path":"/value","role":"DATA","binding":"intersect.parallel.right.0"},
+    {
+      "run": "run17",
+      "step": "[\"F\",\"SF\",\"s3\",1,0]",
+      "consumer": "overlap_ms",
+      "input": "parallel",
+      "slot": "segments",
+      "ordinal": 0,
+      "path": "/value",
+      "role": "DATA",
+      "binding": "duration.overlap_ms.segments.0"
+    },
+    {"run":"run17","step":"[\"F\",\"SF\",\"s4\",1,0]","consumer":"busy_ms","input":"R1.active","slot":"left","ordinal":0,"path":"/value","role":"DATA","binding":"account.busy_ms.left.0"},
+    {"run":"run17","step":"[\"F\",\"SF\",\"s4\",1,0]","consumer":"busy_ms","input":"R2.active","slot":"right","ordinal":0,"path":"/value","role":"DATA","binding":"account.busy_ms.right.0"},
+    {"run":"run17","step":"[\"F\",\"SF\",\"s4\",1,0]","consumer":"facility_ms","input":"R1.active","slot":"left","ordinal":0,"path":"/value","role":"DATA","binding":"account.facility_ms.left.0"},
+    {
+      "run": "run17",
+      "step": "[\"F\",\"SF\",\"s4\",1,0]",
+      "consumer": "facility_ms",
+      "input": "R2.active",
+      "slot": "right",
+      "ordinal": 0,
+      "path": "/value",
+      "role": "DATA",
+      "binding": "account.facility_ms.right.0"
+    },
+    {"run":"run17","step":"[\"L\",\"SL\",\"s5\",1,0]","consumer":"clipped","input":"parallel","slot":"segments","ordinal":0,"path":"/value","role":"DATA","binding":"crop.clipped.segments.0"},
+    {
+      "run": "run17",
+      "step": "[\"L\",\"SL\",\"s5\",1,0]",
+      "consumer": "clipped",
+      "input": "A17",
+      "slot": "window",
+      "ordinal": 0,
+      "path": "/params/0/value/data",
+      "role": "PARAMETER",
+      "binding": "crop.clipped.window.0"
+    },
+    {"run":"run17","step":"[\"L\",\"SL\",\"s6\",1,0]","consumer":"local_ms","input":"clipped","slot":"segments","ordinal":0,"path":"/value","role":"DATA","binding":"measure.local_ms.segments.0"},
+    {"run":"run17","step":"[\"L\",\"SL\",\"s1\",1,1]","consumer":"localCallReceipt","input":"R1.active","slot":"result","ordinal":0,"path":"/value","role":"REUSE"},
+    {"run":"run17","step":"[\"L\",\"SL\",\"s1\",1,2]","consumer":"localCallReceipt","input":"R2.active","slot":"result","ordinal":0,"path":"/value","role":"REUSE"},
+    {"run":"run17","step":"[\"L\",\"SL\",\"s2\",1,0]","consumer":"localCallReceipt","input":"parallel","slot":"result","ordinal":0,"path":"/value","role":"REUSE"}
+  ],
+  "compareToA17": {
+    "A18": {"clipped":[[8000,10000],[13000,14000]],"local_ms":3000,"sameScalar":true,"sameSupport":false},
+    "A19": {"clipped":[[13000,14000]],"local_ms":1000,"sameScalar":false,"sameSupport":false}
+  },
+  "eligibleForReuse": ["R1.active","R2.active","parallel","overlap_ms","busy_ms","facility_ms"],
+  "revalidateAndReplace": ["clipped","local_ms"],
+  "guards": [
+    {"manifest":"A17","startBefore8000":true,"outcome":"USED","role":"CONDITION","path":"/params/0/value/data"},
+    {"manifest":"A18","startBefore8000":false,"outcome":"SKIP_FALSE","role":"CONDITION","path":"/params/0/value/data"}
+  ],
+  "variants": [
+    {"case":"disjoint-complete","R2":[[6000,8000],[14000,17000]],"expect":{"status":"KNOWN","parallel":[],"overlap_ms":0,"local_ms":0}},
+    {"case":"one-point-only","continuous":false,"coverage":"UNVERIFIED","insteadOfSegments":{"at":5000,"active":["R1","R2"]},"expect":{"coobserved":true,"status":"UNKNOWN","reason":"CONTINUITY_UNPROVEN"}},
+    {"case":"same-actor-twice","right":"R1","independent":false,"expect":{"status":"NOT_APPLICABLE","reason":"DISTINCT_REQUIRED"}},
+    {
+      "case": "incomplete",
+      "coverage": "PARTIAL",
+      "coveredR2": [[0,10000]],
+      "R2": [[4000,10000]],
+      "expect": {"status":"PARTIAL","subset":{"type":"Intervals","data":[[4000,6000],[8000,10000]]},"coverage":{"numerator":10000,"denominator":20000},"lower_ms":4000}
+    },
+    {"case":"no-capability","supportsDuration":false,"continuous":false,"coverage":"UNVERIFIED","expect":{"status":"UNSUPPORTED"}},
+    {"case":"contradiction","equalAuthorityStopR1":[[4000,6000]],"expect":{"status":"CONFLICT"}},
+    {"case":"overlap-and-repeat","R1":[[0,5000],[3000,6000],[8000,14000],[8000,14000]],"expect":{"status":"KNOWN","overlap_ms":5000,"facility_ms":22000}},
+    {"case":"only-caption-as-input","allowedUses":["DISPLAY"],"expect":{"reject":"USE_DENIED"}},
+    {"case":"withdraw-grant","grantActive":false,"expect":{"status":"RESTRICTED"}},
+    {"case":"invalid-window","targetWindow":[5000,5000],"expect":{"reject":"BAD_TYPE"}},
+    {"case":"outside-window","targetWindow":[10000,21000],"expect":{"reject":"SCOPE_MISMATCH"}}
+  ],
+  "isolation": [{"at":"active","R2":[[0,10000]],"sameDurations":[12000,10000],"expectedOverlapMs":8000},{"at":"parallel","parallel":[[0,5000]],"sameOverlapMs":5000,"expectedA17Ms":0}],
+  "stock": {"window":[0,4000],"observed":[[0,2000,100],[2000,3000,40]],"weighted":240000,"validMs":3000,"meanOnValid":80,"coverage":[3000,4000],"emptyDenominator":"UNKNOWN"},
+  "queries": {
+    "id": "response-search",
+    "independentOf": "D04",
+    "clock": "game-ms",
+    "observer": "P1",
+    "cutoff": 104000,
+    "authorized": true,
+    "received": true,
+    "legalOption": true,
+    "search": {
+      "run": "q17",
+      "query": {
+        "predicate": {"op":"QUALIFYING_RESPONSE","args":[{"path":"/event"}]},
+        "domain": "responses",
+        "shards": ["a","b"],
+        "members": ["P1"],
+        "time": {"role":"OCCURRENCE","clock":"game-ms","mode":"WINDOW","args":[{"constant":{"type":"TimeWindow","data":[100000,104000]}}]},
+        "complete": {"op":"ALL_PAGES","args":[{"path":"/extents"}]},
+        "memberMode": "EXPLICIT"
+      },
+      "bindings": [],
+      "indexRev": "i1",
+      "extents": [{"shard":"a","water":"w1","coverage":"FULL","proof":["proof-a"]},{"shard":"b","water":"w1","coverage":"FULL","proof":["proof-b"]}],
+      "matches": [],
+      "status": "KNOWN",
+      "reasons": []
+    },
+    "read": {"run":"q17","consumer":"no-response","input":"response-search","step":"[\"Q\",\"SQ\",\"check\",1,0]","slot":"matches","ordinal":0,"path":"/matches","role":"QUERY","contribution":[]},
+    "mutations": [
+      {"at":102000,"knowableAt":102000,"qualifies":true,"member":"P1","recheckHit":true},
+      {"at":104000,"knowableAt":104000,"qualifies":true,"member":"P1","recheckHit":false},
+      {"at":102000,"knowableAt":104001,"qualifies":true,"member":"P1","recheckHit":false}
+    ],
+    "incomplete": {"shard":"b","coverage":"UNVERIFIED","proof":[],"noResponseStatus":"UNKNOWN","withHitNoResponse":false}
+  }
+}
