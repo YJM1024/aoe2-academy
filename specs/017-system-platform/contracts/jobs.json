@@ -1,0 +1,110 @@
+{
+  "version": "017.r1.20E",
+  "scope": "彼此独立的合成向量。时长用毫秒，时刻按 UTC。M1 沿 016 的合成题义和用量，在隔离环境演算真实协议，不接生产库、提供方、core.g1 或 gr1。",
+  "ipc": {
+    "schema": "Worker/v1",
+    "rule": "仅限内部执行端口。沿 core 的封闭类型，? 可省，+ 非空列表。Frame 与 op 对应的 body 合成一次请求。Claim 及查询 Claim 处置的 Inspect 无 pin，其他操作必带 pin。服务从受控连接确定执行身份和会话。",
+    "types": {
+      "Frame": {"schema":"Worker/v1","space_id":"Key","session_id":"Key","op":"Op","op_id":"Key","pin?":"Pin","body":"Body"},
+      "Op": ["Claim","Fetch","Renew","Stage","Checkpoint","Complete","Fail","Inspect"],
+      "Pin": {"delegation_id":"Key","run_ref":"Ref","shard":"Key","step":"Key","attempt_ref":"Ref","lease_generation":"Pos","control_seq":"Pos"},
+      "Item": {"item":"Key","port":"Key"},
+      "Meter": {"unit":"Key","amount":"Count"},
+      "Limits": {"cpu_ms":"Pos","wall_ms":"Pos","peak_bytes":"Pos","temp_bytes":"Pos","read_bytes":"Pos","write_bytes":"Pos","processes":"Pos"},
+      "Assignment": {"pin":"Pin","task_ref":"Ref","plan_ref":"Ref","request_token":"Key","mode":"真实|模拟|复用","items":"Item+","read_manifest":"Ref","limits":"Limits","lease_until":"Utc","next_heartbeat_ms":"Pos"},
+      "Reply": {"schema":"Worker/v1","op_id":"Key","status":"Code","assignment?":"Assignment","chunk_ref?":"Ref","stage_id?":"Key","proof_ref?":"Ref","lease_until?":"Utc","control_seq?":"Pos","directive?":"continue|yield|pause","retry_after_ms?":"Count"},
+      "Code": ["assigned","empty","chunk","live","drain","staged","saved","selected","failed","recorded","stale","blocked","conflict","unknown","invalid"]
+    },
+    "body": {
+      "Claim": {"pool":"Key","capability_ref":"Ref"},
+      "Fetch": {"read_manifest":"Ref","chunk":"Key"},
+      "Renew": {"used":"Meter+"},
+      "Stage": {"upload_id":"Key","chunk":"Key","size_bytes":"Count","sha256":"Sha256"},
+      "Checkpoint": {"manifest_id":"Key","used":"Meter+","yield":"boolean"},
+      "Complete": {"manifest_id":"Key","used":"Meter+"},
+      "Fail": {"failure":"Key","used":"Meter+","manifest_id?":"Key"},
+      "Inspect": {"prior_op_id":"Key"}
+    },
+    "example": {
+      "given": "M1 的 a2 已获绑定 w2/session2/d2 的有效核验委托，服务时钟 +36s，控制序 1。manifest2 是已封存且逐项合格的核验清单，WORK 是此例执行者须上报的唯一单位，其余资源由服务计量。",
+      "request": {"schema":"Worker/v1","space_id":"s1","session_id":"session2","op":"Complete","op_id":"finish2","pin":{"delegation_id":"d2","run_ref":{"kind":"67","id":"runM","revision":1},"shard":"all","step":"[\"M1\",\"SM\",\"classify\",1,0]","attempt_ref":{"kind":"N24","id":"a2","revision":1},"lease_generation":2,"control_seq":1},"body":{"manifest_id":"manifest2","used":[{"unit":"WORK","amount":1}]}},
+      "response": {"schema":"Worker/v1","op_id":"finish2","status":"selected","proof_ref":{"kind":"work_event","id":"proof2","revision":1}},
+      "isolated_changes": [
+        {"set":{"pin.run_ref.revision":2},"status":"stale"},
+        {"set":{"pin.lease_generation":1},"status":"stale"},
+        {"set":{"pin.control_seq":2},"status":"stale"},
+        {"set":{"pin.step":"classify"},"status":"invalid"},
+        {"set":{"pin.attempt_ref.id":"a1"},"status":"stale"},
+        {"set":{"body.selected_at":"2027-01-01T00:00:20.000Z"},"status":"invalid"},
+        {"set":{"body.used.0.amount":-1},"status":"invalid"},
+        {"set":{"body.manifest_id":"other-tenant"},"status":"blocked"},
+        {"set":{},"now_ms":60000,"status":"stale"},
+        {"set":{},"after":"committed","status":"recorded"},
+        {"set":{"body.manifest_id":"changed-copy"},"after":"committed","status":"conflict"}
+      ]
+    }
+  },
+  "M1": {
+    "base_utc":"2027-01-01T00:00:00.000Z",
+    "space_id":"s1",
+    "task_ref":{"kind":"N23","id":"taskM","revision":1},
+    "plan_ref":{"kind":"N21","id":"planM","revision":1},
+    "work":{"run_ref":{"space_id":"s1","ref":{"kind":"67","id":"runM","revision":1}},"shard":"all","step":"[\"M1\",\"SM\",\"classify\",1,0]"},
+    "item":"i1","port":"candidate","branch":"M1","admission_no":1,"request_token":"tokM",
+    "provider":"mock","account_key":"acctM","billing_domain":"bdM","send_key":"sM","remote_id":"rM",
+    "unit":"MU","cap":600,"reserve":"hM","release":"uM","settle":"bM",
+    "attempts":[
+      {"id":"a1","revision":1,"attempt_no":1,"lease_generation":1,"executor":"w1","from_ms":0,"until_ms":30000,"mode":"真实","send_keys":["sM"]},
+      {"id":"a2","revision":1,"attempt_no":2,"lease_generation":2,"executor":"w2","from_ms":30000,"until_ms":60000,"mode":"复用","verify_of":"a1","send_keys":[]}
+    ],
+    "events":[
+      {"at_ms":0,"event":"admit_claim","generation":1,"sends":0,"selected":0,"held":400,"spent":0,"available":200},
+      {"at_ms":1000,"event":"dispatch","generation":1,"sends":1,"selected":0,"held":400,"spent":0,"available":200},
+      {"at_ms":10000,"event":"timeout_no_renewal","generation":1,"sends":1,"selected":0,"held":400,"spent":0,"available":200},
+      {"at_ms":30000,"event":"takeover_verify_only","generation":2,"sends":1,"selected":0,"held":400,"spent":0,"available":200},
+      {"at_ms":35000,"event":"receive_original_reject_a1_commit","generation":2,"sends":1,"selected":0,"held":400,"spent":0,"available":200},
+      {"at_ms":36000,"event":"select_by_a2","generation":2,"sends":1,"selected":1,"held":400,"spent":0,"available":200},
+      {"at_ms":40000,"event":"settle_once","generation":2,"sends":1,"selected":1,"held":0,"spent":300,"available":300}
+    ],
+    "selected_output":{"item":"i1","port":"candidate","producer":"a1","verifier":"a2","selected_at":"2027-01-01T00:00:36.000Z"},
+    "branches":[
+      {"from_ms":10000,"action":"cancel","at_ms":20000,"generation_after":2,"attempts":1,"held_before_bill":400,"sends":1,"selected":0,"published":0,"spent_at_40000":300},
+      {"from_ms":35000,"action":"revoke_delegation","at_ms":35500,"generation_after":3,"attempts":2,"held_before_bill":400,"sends":1,"selected":0,"published":0,"spent_at_40000":300},
+      {"from_ms":35000,"action":"cancel","at_ms":35999,"generation_after":3,"attempts":2,"held_before_bill":400,"sends":1,"selected":0,"published":0,"spent_at_40000":300}
+    ]
+  },
+  "queue": {
+    "spaces":{"sA":["A1","A2","B1","B2"],"sB":["D1","I1"]},
+    "class":{"import":["A1","A2","D1"],"interactive":["I1"],"batch":["B1","B2"]},
+    "initial":["A1","A2","B1","B2"],"waiting":["I1","D1"],"yield_at_checkpoint":["B2","A2"],
+    "after_yield":["A1","D1","B1","I1"],
+    "pause_batch":["B1","B2"],"after_drain":["A1","D1",null,"I1"],
+    "after_resume":["A1","D1","B1","I1"],"B1_attempt_nos":[1,2],"B1_generations":[1,2],
+    "after_resume_waiting":["A2","B2"],
+    "weights":["interactive","interactive","interactive","batch"],
+    "writer":{"total":256,"reserved":32,"ordinary":224,"reject_wait_gt_ms":200}
+  },
+  "cut": {
+    "duration_ms":[8000,10000],"main_ms":[[8000,9000],[9000,10000]],"read_ms":[[8000,9500],[8200,10000]],
+    "observed_piece_ms":[1000,1000],"sum_ms":2000,
+    "points_ms":[8000,9000,10000],"point_owner":[0,1,null],"settlement_owner":[null,0,1],
+    "missing_left_carry_in":{"unverified_ms":[8000,9000],"independent_verified_ms":1000,"full_publish":false}
+  },
+  "intake": {
+    "items":["x1","x2","x3","x4"],"initial_generation":[1,1,1,1],"before":["done","failed","failed","duplicate"],
+    "duplicate_of":{"x4":["x2",1]},
+    "W02":{"action":"retry_import","item":"x2","expected_generation":1,"next_generation":2,"after_success":["done","done","failed","duplicate"],"x4_gap":true,"old_write":false},
+    "W03":{"action":"retry_items","changed_input":true,"accepted":false,"next":"new_preview_and_approval_then_new_batch"}
+  },
+  "recovery":[
+    {"fault":"lost_claim_response","expect":"查原 op_id，未核清前不新派"},
+    {"fault":"late_renewal_at_expiry","expect":"等时拒绝，先查旧提交与在途，再按代接管"},
+    {"fault":"incomplete_checkpoint","expect":"只续最后同版完整点，前态缺失保留缺口"},
+    {"fault":"new_send_key_same_unsettled_semantics","expect":"锁重叠项，保留占用，不重发"},
+    {"fault":"selected_but_receipt_lost","expect":"原同文只取凭据，异文隔离，后继仅一次"},
+    {"fault":"revoked_before_return","expect":"禁止新领取、选择和投递，按独立账权核原账"},
+    {"fault":"restore_gap","expect":"关受影响域，缺段不重建成空队列"},
+    {"fault":"recompute_mismatch","expect":"原集合不发布，定位修复后按新批准计划重批双路"},
+    {"fault":"only_switch_index_missing","expect":"仅续原批准同版核验与切换，不重跑已成工作"}
+  ]
+}

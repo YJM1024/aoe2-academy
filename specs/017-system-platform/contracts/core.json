@@ -1,0 +1,144 @@
+{
+  "schema": "017.core.r1",
+  "purpose": "公共命名、最小必备关系和可复算投影。fixture 全为合成值，不能当作完整上游记录、实际授权或生产审批。",
+  "boundaries": {
+    "public_v1": "007 contracts/api.json 的公共头和四路请求。空间来自路径，身份来自认证会话。不得把下面的内部索引或授权字段拼入请求。",
+    "analysis_r1": "016 contracts/core.json 仍定义分析正文、类型和 c1。通过服务端空间上下文和已核类型映射解引用。",
+    "notation": "字段表默认恰一，键尾 ? 可省略，T[] 为有序数组，T+ 为非空数组。枚举外值、重复字段、未定义输入、隐式转换、未声明的 null 一律拒绝。",
+    "identity": "同一空间内用 Ref，引出边界必须携带空间。局部引用还须取回原 Scope。独立业务键决定同一对象，修订和代次各有含义。",
+    "time": "utc 为 UTC 毫秒 Z。公共连续段、分片主窗默认 [a,b)，领域窗保留显式端点，例如结算 (a,b]。游戏点按整数毫秒及已证同刻顺序比至截止点，含自身。时基未知或误差跨界不能判断先后。"
+  },
+  "types": {
+    "Key": "非空、大小写敏感、不透明字符串，保留前导零",
+    "Count": "v1 JSON 安全整数 0..9007199254740991",
+    "Pos": "Count 且大于 0",
+    "Utc": "YYYY-MM-DDTHH:mm:ss.sssZ",
+    "Sha256": "64 个小写十六进制字符",
+    "Ref": {"kind": "Key", "id": "Key", "revision": "Pos"},
+    "ScopedRef": {"space_id": "Key", "ref": "Ref"},
+    "Request": {"tab_id": "Key", "epoch": "Count", "request_id": "Key"},
+    "View": {"view_key": "Key", "scope_generation": "Key", "release_generation": "Key"},
+    "Intent": {"action": "Key", "operation_key": "Key", "payload_hash": "Sha256", "dispatch_generation": "Pos"},
+    "CommandBody": {"target": "Ref", "expected_revision": "Count", "purpose": "Key", "input": "object"},
+    "CommandReceipt": {"receipt_id": "Key", "state": "Key", "ref?": "Ref", "receipt_only?": "true"},
+    "ReleaseDomain": {"space_id": "Key", "channel": "Key", "build_ref": "Ref", "use": "Key", "partition": "Key"},
+    "GameScope": {
+      "match_id": "Key", "match_ref": "Ref", "source_ref": "Ref", "source_kind": "Key", "source_sha256": "Sha256",
+      "manifest_ref": "Ref", "fact_ref": "Ref", "tactic_ref?": "Ref", "track_ref": "Ref",
+      "build_ref": "Ref", "ruleset": "Ref", "perspective": "Key", "observer_ref?": "Ref",
+      "cutoff_ms": "Count", "cutoff_order?": "Count"
+    },
+    "ObjectKey": {"match_id": "Key", "object_no": "Key", "generation": "Pos"},
+    "Observation": {"object_ref": "Ref", "at_ms": "Count", "order?": "Count", "knowable_ms?": "Count", "knowable_order?": "Count", "delivered_ms?": "Count", "delivered_order?": "Count"},
+    "GrantPin": {"grant_ref": "Ref", "generation": "Pos"},
+    "Authority": {"space_id": "Key", "account_id": "Key", "person_id": "Key", "purpose": "Key", "chain": "GrantPin+", "expires_at": "Utc"}
+  },
+  "composition": {
+    "base": "/v1/workspaces/{space_id}",
+    "views": ["Request", "007.views.in"],
+    "queries": ["Request", "View", "007.queries.in", "input", "list_in_if_applicable"],
+    "commands": ["Request", "View", "Intent", "CommandBody"],
+    "receipts": ["Request", "View", "Intent"],
+    "success": ["Request", "View", "status", "actions", "data"],
+    "failure": ["Request_if_trusted", "status", "reason", "remedy", "retry_after_ms_if_permitted"],
+    "protected": "Authority 只投影服务端判定的身份和有效许可引用。岗位、组成员、上游授权、范围、揭晓、禁止线及有效期必须由服务另查。GameScope 是单源、已核规则的定位投影，不能独立授权。",
+    "compatibility": "沿 007 v1 封闭 134 项操作及原页面枚举，最多增可选输出。未识别状态禁后续动作。新输入走 /v2/workspaces/{space_id} 或内部端口。"
+  },
+  "keys": {
+    "revision": ["space_id", "kind", "id", "revision"],
+    "object": ["space_id", "match_id", "object_no", "generation"],
+    "point": ["space_id", "match_ref", "fact_ref", "tactic_ref_if_L", "layer", "local_id", "output_version"],
+    "intent": ["space_id", "account_id", "action", "operation_key"],
+    "accepted_task": ["request_domain", "request_key"],
+    "work": ["run_ref", "shard", "step"],
+    "selected_output": ["work", "item", "port"],
+    "paid_send": ["provider", "send_key"],
+    "billable_fact": ["billing_domain", "provider_account", "remote_id", "charge_item", "period"],
+    "answer": ["run_ref", "subject", "dimension", "branch"],
+    "result": ["authorized_domain", "run_key", "question_branch", "delivery_scope"],
+    "release": ["release_domain", "seq"],
+    "delivery": ["group", "release_domain", "seq", "action", "recipient"]
+  },
+  "key_rules": {
+    "object": "ObjectKey 仅供 18。必须绑定外层空间。异类型同号主体各用本类型业务键及 Ref。",
+    "work": "run_ref 是可还原 space_id 与 67 启动修订的 ScopedRef。work 取完整元组，不能用当前运行修订或运行号替换。",
+    "answer": "N22 的实体业务键，subject、dimension 各保留同空间固定引用，branch 为冻结分支。",
+    "result": "仅为合格结果的可见发布键，authorized_domain 含空间。run_key 是 016 的语义指纹。",
+    "billable_fact": "provider_account 必须同时包含 provider 和该方账户标识。收费事实另于 ER04 分录主键去重。",
+    "clock": "order 仅为发生序。可知、送达分别查各自依据、接收者和次序，同刻无充分证明不得进题。"
+  },
+  "fixture": {
+    "space_id": "s1",
+    "source_utf8_no_newline": "017.synthetic.g1.source.v1",
+    "scope": {
+      "match_id": "g1", "match_ref": {"kind": "14", "id": "g1", "revision": 1},
+      "source_ref": {"kind": "19", "id": "src1", "revision": 1}, "source_kind": "synthetic",
+      "source_sha256": "445a7743060fb6d474458a208d63f83631f25457a0d7c2a3a2448af27654d407",
+      "manifest_ref": {"kind": "20", "id": "m1", "revision": 1},
+      "fact_ref": {"kind": "21", "id": "f1", "revision": 1},
+      "tactic_ref": {"kind": "35", "id": "t1", "revision": 1},
+      "track_ref": {"kind": "N16", "id": "track1", "revision": 1},
+      "build_ref": {"kind": "N03", "id": "b1", "revision": 1},
+      "ruleset": {"kind": "08", "id": "rules1", "revision": 1},
+      "perspective": "player", "observer_ref": {"kind": "17", "id": "seat1", "revision": 1},
+      "cutoff_ms": 9000, "cutoff_order": 2
+    },
+    "instance": {
+      "key": {"match_id": "g1", "object_no": "42", "generation": 1},
+      "ref": {"kind": "18", "id": "obj1", "revision": 1},
+      "type_ref": {"kind": "12", "id": "building1", "revision": 1},
+      "readers": ["match", "tactics", "replay", "decision"]
+    },
+    "point": {"layer": "L3", "local_id": "p1", "output_version": "v1", "ref": {"kind": "36", "id": "pt1", "revision": 1}},
+    "observation": {"object_ref": {"kind": "18", "id": "obj1", "revision": 1}, "at_ms": 9000, "order": 2, "knowable_ms": 9000, "knowable_order": 2, "delivered_ms": 9000, "delivered_order": 2},
+    "clock_proof": "同一已校准时基，误差为零。该条发生、可知、向 seat1 送达全由同刻第 2 项记录证明。其余同刻证据各验次序。",
+    "later_review_span_ms": [8000, 10000],
+    "settlement_window": {"start_ms": 8000, "end_ms": 9000, "bounds": "(]", "excluded_ms": 8000, "included_ms": 9000},
+    "result_ref": {"kind": "N22", "id": "res1", "revision": 1},
+    "result_scope": "独立获准的生产任务只以截止内材料签发，产物不依赖 gr1 或 gr2。两条消费许可均限获准投影，另验实际读取和源权。",
+    "as_of": "2027-01-01T00:00:00.000Z",
+    "readers": [
+      {"space_id": "s1", "account_id": "u1", "person_id": "p01", "purpose": "review", "chain": [{"grant_ref": {"kind": "N37", "id": "gr1", "revision": 1}, "generation": 1}], "expires_at": "2027-01-02T00:00:00.000Z"},
+      {"space_id": "s1", "account_id": "u2", "person_id": "p02", "purpose": "review", "chain": [{"grant_ref": {"kind": "N37", "id": "gr2", "revision": 1}, "generation": 1}], "expires_at": "2027-01-02T00:00:00.000Z"}
+    ],
+    "grant_basis": {"gr1": "team1 成员 u1", "gr2": "u2 独立授权，无 gr1 上游"},
+    "revoke": {"at": "2027-01-01T00:01:00.000Z", "pin": {"grant_ref": {"kind": "N37", "id": "gr1", "revision": 1}, "generation": 1}},
+    "pre_revoke_claim": {
+      "assumption": "u1 另有 14.W01 认领资格，wi1 指向本次复核。receipt 只列首次受理的公共数据片段。命令重放用 receipt_only=true，单查 receipts 不加该标记。",
+      "request": {
+        "tab_id": "tab1", "epoch": 1, "request_id": "q1",
+        "view_key": "view1", "scope_generation": "scope1", "release_generation": "pub1",
+        "action": "claim", "target": {"kind": "work_item", "id": "wi1", "revision": 3},
+        "expected_revision": 3, "purpose": "review", "input": {},
+        "operation_key": "op1", "dispatch_generation": 1,
+        "payload_hash": "f88d28b852885896ada0c291855fe72ba38ebc832bdf812f73ff2f12eae92224"
+      },
+      "receipt": {"receipt_id": "rc1", "state": "在办", "ref": {"kind": "work_item", "id": "wi1", "revision": 4}}
+    },
+    "release_case": {
+      "assumption": "独立演练 007 的勘误，四槽同一空间、构建和互斥分区。域由 common 与一条 slot.domain 合并。目标另验来源、用途和全组审签。序号为各域碰巧同序，不能以单个序号代替向量。",
+      "common": {"space_id": "s1", "build_ref": {"kind": "N03", "id": "b1", "revision": 1}, "partition": "cohort1"},
+      "slots": [
+        {"domain": {"channel": "report.content", "use": "report"}, "target_ref": {"kind": "19", "id": "r-content", "revision": 2}},
+        {"domain": {"channel": "report.manifest", "use": "report"}, "target_ref": {"kind": "64", "id": "r-manifest", "revision": 2}},
+        {"domain": {"channel": "graph.content", "use": "graph"}, "target_ref": {"kind": "19", "id": "k-content", "revision": 2}},
+        {"domain": {"channel": "graph.manifest", "use": "graph"}, "target_ref": {"kind": "64", "id": "k-manifest", "revision": 2}}
+      ],
+      "heads_before": [2, 2, 2, 2],
+      "attempts": [
+        {"seq": 3, "missing_index": "graph.manifest", "expected_heads": [2, 2, 2, 2], "delivery_rows_per_recipient": 0},
+        {"seq": 4, "all_qualified": true, "expected_heads": [4, 4, 4, 4], "delivery_rows_per_recipient": 4}
+      ],
+      "teaching_head": 2
+    }
+  },
+  "checks": [
+    {"change": "s1、g1、42、1 四处读取", "expect": "唯一 18/obj1@1，保留各次实际读取"},
+    {"change": "空间 s2 或局 g2 或对象代次 2，仍交 obj1", "expect": "原实例不匹配，拒接，不回退最新"},
+    {"change": "35/t1@1 实指 21/f1@1，调用却改用 21/f1@2", "expect": "拒接该战术点，独立合法事实另验"},
+    {"change": "只改 delivered_ms 为 9001 或发生序仍 2 而同刻 delivered_order 为 3", "expect": "不得进入冻结视角"},
+    {"change": "失去受理响应仍有原权", "expect": "查得 rc1，wi1 仍为修订 4"},
+    {"change": "撤 gr1 后以旧视图重读或持有迟到投递", "expect": "u1 不可用，u2 新开合法视图可读，旧授权不复活"},
+    {"change": "改撤双方共同依赖的唯一来源", "expect": "双方相关结果均封，独立合法无关件不封"}
+  ]
+}

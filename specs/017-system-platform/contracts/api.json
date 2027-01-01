@@ -1,0 +1,327 @@
+{
+  "schema": "017.api.r1",
+  "purpose": "设计字典与合成报文。字段表沿 core.json，? 为可省，[] 为数组，|null 仅允许所标的显式空值，bool 仅 JSON 布尔。字符串数组定义的类型为闭枚举。cases 的 path、http、id、given 为验例元数据，request 和 response 是两个完整的 HTTP 消息体。",
+  "imports": {
+    "core": "core.json",
+    "legacy": "../../007-professional-workbench/contracts/api.json",
+    "navigation": "navigation.json",
+    "rule": "基础类型取 core.types，业务页锚与位置按 navigation 字典。legacy.common 的 request、context 分别等于 Request、View。共同错误和旧业务操作逐项引用，禁止按名称近似转换。"
+  },
+  "transport": {
+    "method": "POST",
+    "content_type": "application/json; charset=utf-8",
+    "request_bytes": 4194304,
+    "depth": 64,
+    "limit": [1, 100],
+    "view_seconds": 1800,
+    "snapshot_seconds": 1800,
+    "options_seconds": 300,
+    "handoff_seconds": 300,
+    "return_seconds": 1800,
+    "sync_token_seconds": 1800,
+    "ordinary_deadline_ms": 5000,
+    "foreground_sync_ms": 5000,
+    "limits_rule": "时限为上限，取该对象所有有效依据的更早截止。到点无效。视图、快照和令牌使用期间不自动展期。"
+  },
+  "errors": {
+    "invalid_request": [400, "format", "correct"],
+    "unavailable": [404, "unavailable", "exit"],
+    "refresh_scope": [409, "refresh", "reopen"],
+    "stale_cursor": [409, "cursor", "repaginate"],
+    "version_conflict": [409, "conflict", "compare"],
+    "key_conflict": [409, "conflict", "reconcile"],
+    "blocked": [[422, "condition", "complete"], [422, "expired", "reopen"], [422, "capacity", "reduce"]],
+    "retry_later": [[503, "pending", "wait"], [503, "pending", "reconcile"]]
+  },
+  "error_rule": "键是 status。值依次为 HTTP、reason、remedy。回显可信 Request，503 可加 retry_after_ms:Count。命令结果不明要 reconcile。禁止其他输出。优先次序见 services.md §1。",
+  "v1": {
+    "base": "/v1/workspaces/{space_id}",
+    "dictionary": "legacy.common.paths + legacy.types + legacy.operations 全量，合并方式见 007 services.md §2。本版零输入扩展。",
+    "commands": {
+      "in": ["Request", "View", "Intent", "CommandBody"],
+      "digest_fields": ["action", "target", "expected_revision", "purpose", "input"],
+      "intent_key": ["space_id", "account_id", "action", "operation_key"],
+      "full": "200 ok 或异步持久受理 202 accepted。data 取 receipt_id、state、已有可读主 ref 和该动作完整 out，禁 receipt_only。",
+      "only": "已受理同文重放，或首投提交致切代且仍有安全回执权。200 ok，actions=[]，data 只取 receipt_id、state、可披露 ref 和 receipt_only=true。"
+    },
+    "receipts": {
+      "in": ["Request", "View", "Intent"],
+      "data": "legacy.common.paths.receipts.out，永无 receipt_only。获准已受理必回号，命名产物按原动作及当前可见性。unconfirmed 禁重发。not_accepted 无号且必带 next_dispatch_generation。"
+    }
+  },
+  "v2": {
+    "base": "/v2/workspaces/{space_id}",
+    "success": "200，Request + View + {status:ok,actions:Query[],data:该路径 out}。仅 queries 再合并由 query 选择的 out 到 data。actions 按 Query 枚举序列出当前获准子集且不重复。",
+    "paths": {
+      "views": {
+        "in": {"page": "Page", "purpose": "Key", "handoff_key?": "Key", "return_key?": "Key"},
+        "out": {"page": "Page", "purpose": "Key", "mode": "Mode", "expires_at": "Utc", "anchor?": "navigation.Anchor"},
+        "rule": "请求只加 Request。直达 select，无 anchor。来程与回程至多一键，focus 或 resume 返回对应 anchor。anchor_lost 仅限仍合法的回程，是否有残余 anchor 按 navigation。"
+      },
+      "queries": {
+        "in": {"query": "Query", "input": "所选 operations.in"},
+        "out": {"snapshot_id": "Key"},
+        "list_in": {"limit": "Pos", "cursor": "Key|null", "snapshot_id?": "Key"},
+        "list_out": {"next": "Key|null"},
+        "rule": "请求加 Request 和 View。仅 list=true 再加列表字段，首屏 cursor=null 且不带 snapshot_id，续屏二者必填且非空。仅 next=null 表示列表末页。"
+      }
+    },
+    "types": {
+      "Page": ["wiki", "match", "replay", "decision", "graph", "war", "training", "report"],
+      "Mode": ["select", "focus", "resume", "anchor_lost"],
+      "Query": ["search", "navigation_options", "prepare_handoff", "notifications", "sync"],
+      "Collection": ["match", "definition", "claim", "report"],
+      "Hit": {"ref": "Ref", "title": "Key"},
+      "Option": {"origin_key": "Key", "target_key": "Key", "target_label": "Key", "to": "Page", "purpose": "Key", "focus_ref": "Ref", "control_keys": "Key[]"},
+      "Notice": {"notice_id": "Key", "kind": "NoticeKind", "created_at": "Utc"},
+      "NoticeKind": ["work_changed", "release_changed"]
+    },
+    "operations": {
+      "search": {
+        "list": true,
+        "in": {"collection": "Collection", "build_ref": "Ref", "q": "Key"},
+        "out": {"rows": "Hit[]"},
+        "rule": "构建 N03 与视图相容。q 为 1–128 个 Unicode 标量，按码点区分大小写作标题字面子串。每个 Ref 一行。排序 title、ref.kind、ref.id 按码点升序，revision 数值升序。"
+      },
+      "navigation_options": {
+        "list": false,
+        "in": {"source": "Ref", "position_key?": "Key"},
+        "out": {"options": "Option[]", "expires_at": "Utc"},
+        "rule": "source 为已呈现项目，定位取当前视图已签发的位置或唯一已证默认位置。options 最多 100 个，按 to、purpose、focus_ref.kind、id、revision、时点毫秒、同刻组、固定业务锚升序。target_label 只含有权展示且可区分的定位。只在同一已确认来源及完整目标锚均相同时去重，同刻不同序各留一项。每项 control_keys 依控件序给至多 256 个唯一句柄。"
+      },
+      "prepare_handoff": {
+        "list": false,
+        "in": {"to": "Page", "purpose": "Key", "origin_key": "Key", "target_key": "Key", "position": "navigation.Position"},
+        "out": {"handoff_key": "Key", "expires_at": "Utc"},
+        "rule": "必须取同一 Option，position 只许其控件句柄。目标视图原子兑换成功后方可取得回程键。"
+      },
+      "notifications": {
+        "list": true,
+        "in": {},
+        "out": {"rows": "Notice[]"},
+        "rule": "仅本人当前有权领取的站内提示。按 created_at 降序、notice_id 码点升序。无正文、原件键和全局序列。"
+      },
+      "sync": {
+        "list": false,
+        "in": {"token?": "Key"},
+        "out": {"token": "Key", "refresh": "bool"},
+        "rule": "首次空对象，refresh=true。后续只带上次成功令牌。true 时整视图旧响应、投影与快照失效，按新基线全读。false 不能授予权限。永不返回内部水位。"
+      }
+    }
+  },
+  "control": {
+    "schema": "Control/v1",
+    "binding": "已有认证会话内独立有序连接，按空间和页签登记。控制类型只限本通道，禁止拼接到公共 HTTP 头或正文，消息不含正文、许可链和可转授凭据。",
+    "envelope": {"seq": "Pos", "type": "ControlType", "body": "由 type 唯一确定的字段表"},
+    "types": {
+      "ControlType": ["Ping", "Pong", "Check", "Checked", "Clear"],
+      "Verdict": ["allow", "deny"],
+      "Ping": {"nonce": "Key"},
+      "Pong": {"nonce": "Key"},
+      "Check": {"check_id": "Key", "request": "Request", "view": "View", "segment_key?": "Key"},
+      "Checked": {"check_id": "Key", "status": "Verdict"},
+      "Clear": {"scope_generation": "Key"}
+    },
+    "directions": {"client": ["Ping", "Check"], "server": ["Pong", "Checked", "Clear"]},
+    "trial_ms": {"heartbeat_interval": 1000, "heartbeat_deadline": 1000, "check_deadline": 1000},
+    "rule": "各方向从 1 严格连续。Check 一帧一次，仅核本次响应或原协议已绑定的一段。Checked 不携新权。Clear 立即作废命中的活动和在途绑定。超时、断档、错配、重放或断联封闭并重新核权。",
+    "example": {
+      "given": "独立演练，只复用导航 n1 的头。连接在 2027-01-01T00:00:00.000Z 建立，已放行原包，00:00:00.300Z 撤 gr1，原包随后入隔离区，复核时首秒内 Clear 先到。双向均未到首次心跳，序号各自从 1 计。",
+      "client": [{"seq": 1, "type": "Check", "body": {"check_id": "ck1", "request": {"tab_id": "tab1", "epoch": 2, "request_id": "n1"}, "view": {"view_key": "vm", "scope_generation": "scope1", "release_generation": "pub1"}}}],
+      "server": [{"seq": 1, "type": "Clear", "body": {"scope_generation": "scope1"}}, {"seq": 2, "type": "Checked", "body": {"check_id": "ck1", "status": "deny"}}],
+      "expect": "整代丢弃，不安装 n1；若原连接已关闭也丢弃。其他受影响连接分别发送各自命中的 Clear。"
+    }
+  },
+  "internal": {
+    "rule": "以下为服务内部类型或管理口，不能拼入公用请求。消息先校版本再验类型。事件明细、凭据和游标映射受管。",
+    "types": {
+      "EventKind": ["work.changed", "release.changed", "authority.closed", "config.changed", "index.changed"],
+      "EventVersion": ["event.v1"],
+      "Event": {"schema": "EventVersion", "space_id": "Key", "event_id": "Key", "position": "Pos", "kind": "EventKind", "at": "Utc", "detail_ref": "Ref"},
+      "ReleaseMessage": {"event_id": "Key", "group": "Key", "release_domain": "ReleaseDomain", "seq": "Pos", "action": "Key", "recipient": "Key"},
+      "ConfigVersion": ["config.v1"],
+      "Settings": {"search_cache_ttl_ms": "Count", "notify_batch_size": "Pos"},
+      "ConfigPlan": {"schema": "ConfigVersion", "environment": "Key", "space_id": "Key", "expected_ref": "Ref", "settings": "Settings"},
+      "AdminError": ["invalid", "unavailable", "conflict", "expired", "blocked", "pending"],
+      "AdminState": ["previewed", "approved", "applied"]
+    },
+    "keys": {
+      "event": ["space_id", "event_id"],
+      "stream": ["space_id", "position"],
+      "consume": ["space_id", "consumer", "event_id", "action"],
+      "delivery": ["group", "release_domain", "seq", "action", "recipient"],
+      "config": ["environment", "space_id", "config_revision"],
+      "admin_intent": ["environment", "space_id", "account_id", "operation", "operation_key"]
+    },
+    "admin_v1": {
+      "prefix": "管理进程端口 Config/v1，主体来自已认证管理会话，环境和空间由受管入口指定并核对。",
+      "preview": {"in": {"operation_key": "Key", "plan": "ConfigPlan"}, "out": {"state": "AdminState", "preview_ref": "Ref", "expires_at": "Utc", "current": "Settings", "plan": "ConfigPlan"}},
+      "approve": {"in": {"operation_key": "Key", "preview_ref": "Ref"}, "out": {"state": "AdminState", "approval_ref": "Ref"}},
+      "commit": {"in": {"operation_key": "Key", "preview_ref": "Ref", "approval_ref": "Ref"}, "out": {"state": "AdminState", "config_ref": "Ref", "receipt_id": "Key"}},
+      "inspect": {"in": {"operation": "preview|approve|commit", "operation_key": "Key"}, "out": "仅原发起人有资格时取对应已提交的 out，否则安全错误"},
+      "failure": {"error": "AdminError"},
+      "bounds": {"search_cache_ttl_ms": [0,60000], "notify_batch_size": [1,100], "preview_seconds": 600}
+    }
+  },
+  "internal_cases": {
+    "I1": {
+      "given": "四槽同成的受管事件片段，位置 28 才是前一条，N28 成功前序为 2。以下只展示一个槽给一个接收者。",
+      "event": {"schema": "event.v1", "space_id": "s1", "event_id": "e29", "position": 29, "kind": "release.changed", "at": "2027-01-01T00:00:10.000Z", "detail_ref": {"kind": "N28", "id": "ev4", "revision": 1}},
+      "message": {"group": "g04", "event_id": "e29", "release_domain": {"space_id": "s1", "channel": "report.content", "build_ref": {"kind": "N03", "id": "b1", "revision": 1}, "use": "report", "partition": "cohort1"}, "seq": 4, "action": "activate", "recipient": "u2"},
+      "checks": ["复送相同消息仅一条站内投递", "已处理到 27 却收到 29，补 28 前不推进读水位", "同号不同明细隔离，不按到达顺序覆盖", "另换 u1 且已撤原许可，拒绝新投递和领取"]
+    },
+    "I2": {
+      "given": "V3 的服务端缓存键样例。各不透明标识均查完整受管绑定，不能仅比字符串前缀。标题属已准整局目录，未读时间线。",
+      "cache_key": {"version": "v2", "space_id": "s1", "account_id": "u2", "person_id": "p02", "session": "se2", "view_key": "viewM", "scope_generation": "scopeM", "release_generation": "pubM", "purpose": "review", "projection": "visible-titles-only", "query": "search", "input": {"collection": "match", "build_ref": {"kind": "N03", "id": "b1", "revision": 1}, "q": "对局"}, "limit": 20, "start": "first", "snapshot_id": "s03", "bindings": "frozen-versions-and-grants-1", "watermarks": "complete-segments-1", "config_ref": {"kind": "config", "id": "site", "revision": 1}},
+      "checks": ["同一快照同页重取并复验通过才可复用", "换账户、换观察界或改构建均不可借用", "缺一个分片水位停读并重建", "补录击中旧空查，失效后从合法新快照重查"]
+    },
+    "I3": {
+      "given": "内部 Config/v1，test 环境 s1，同一配置对象 site。提案人和批准人为已核的不同实际人。预览于 00:00 生效到 00:10 前，提交时当前仍为 1，受控单机演练。",
+      "preview": {
+        "request": {"operation_key": "cfg1", "plan": {"schema": "config.v1", "environment": "test", "space_id": "s1", "expected_ref": {"kind": "config", "id": "site", "revision": 1}, "settings": {"search_cache_ttl_ms": 0, "notify_batch_size": 10}}},
+        "response": {"state": "previewed", "preview_ref": {"kind": "config_preview", "id": "p1", "revision": 1}, "expires_at": "2027-01-01T00:10:00.000Z", "current": {"search_cache_ttl_ms": 10000, "notify_batch_size": 20}, "plan": {"schema": "config.v1", "environment": "test", "space_id": "s1", "expected_ref": {"kind": "config", "id": "site", "revision": 1}, "settings": {"search_cache_ttl_ms": 0, "notify_batch_size": 10}}}
+      },
+      "approve": {"request": {"operation_key": "cfg2", "preview_ref": {"kind": "config_preview", "id": "p1", "revision": 1}}, "response": {"state": "approved", "approval_ref": {"kind": "config_approval", "id": "a1", "revision": 1}}},
+      "commit": {"request": {"operation_key": "cfg3", "preview_ref": {"kind": "config_preview", "id": "p1", "revision": 1}, "approval_ref": {"kind": "config_approval", "id": "a1", "revision": 1}}, "response": {"state": "applied", "config_ref": {"kind": "config", "id": "site", "revision": 2}, "receipt_id": "rcfg3"}},
+      "inspect": {"request": {"operation": "commit", "operation_key": "cfg3"}, "response": {"state": "applied", "config_ref": {"kind": "config", "id": "site", "revision": 2}, "receipt_id": "rcfg3"}},
+      "conflict": {"request": {"operation_key": "cfg4", "preview_ref": {"kind": "config_preview", "id": "p1", "revision": 1}, "approval_ref": {"kind": "config_approval", "id": "a1", "revision": 1}}, "response": {"error": "conflict"}}
+    }
+  },
+  "cases": [
+    {
+      "id": "C1", "given": "core.fixture，u1 尚有原权，工作单从 3 到 4，claim.out 为空。", "path": "/v1/workspaces/s1/commands",
+      "request": {"tab_id": "tab1", "epoch": 1, "request_id": "q1", "view_key": "view1", "scope_generation": "scope1", "release_generation": "pub1", "action": "claim", "target": {"kind": "work_item", "id": "wi1", "revision": 3}, "expected_revision": 3, "purpose": "review", "input": {}, "operation_key": "op1", "dispatch_generation": 1, "payload_hash": "f88d28b852885896ada0c291855fe72ba38ebc832bdf812f73ff2f12eae92224"},
+      "http": 200, "response": {"tab_id": "tab1", "epoch": 1, "request_id": "q1", "view_key": "view1", "scope_generation": "scope1", "release_generation": "pub1", "status": "ok", "actions": [], "data": {"receipt_id": "rc1", "state": "在办", "ref": {"kind": "work_item", "id": "wi1", "revision": 4}}}
+    },
+    {
+      "id": "C2", "given": "重放 C1，现权仍在，工作单维持 4。", "path": "/v1/workspaces/s1/commands",
+      "request": {"tab_id": "tab1", "epoch": 1, "request_id": "q2", "view_key": "view1", "scope_generation": "scope1", "release_generation": "pub1", "action": "claim", "target": {"kind": "work_item", "id": "wi1", "revision": 3}, "expected_revision": 3, "purpose": "review", "input": {}, "operation_key": "op1", "dispatch_generation": 1, "payload_hash": "f88d28b852885896ada0c291855fe72ba38ebc832bdf812f73ff2f12eae92224"},
+      "http": 200, "response": {"tab_id": "tab1", "epoch": 1, "request_id": "q2", "view_key": "view1", "scope_generation": "scope1", "release_generation": "pub1", "status": "ok", "actions": [], "data": {"receipt_id": "rc1", "state": "在办", "ref": {"kind": "work_item", "id": "wi1", "revision": 4}, "receipt_only": true}}
+    },
+    {
+      "id": "C3", "given": "丢失 C1 响应后查原键，独立于 C2。", "path": "/v1/workspaces/s1/receipts",
+      "request": {"tab_id": "tab1", "epoch": 1, "request_id": "q3", "view_key": "view1", "scope_generation": "scope1", "release_generation": "pub1", "action": "claim", "operation_key": "op1", "payload_hash": "f88d28b852885896ada0c291855fe72ba38ebc832bdf812f73ff2f12eae92224", "dispatch_generation": 1},
+      "http": 200, "response": {"tab_id": "tab1", "epoch": 1, "request_id": "q3", "view_key": "view1", "scope_generation": "scope1", "release_generation": "pub1", "status": "ok", "actions": [], "data": {"receipt_id": "rc1", "state": "在办", "ref": {"kind": "work_item", "id": "wi1", "revision": 4}}}
+    },
+    {
+      "id": "C4", "given": "撤销 gr1 后再查。即便旧视图同时过期也不可读。", "path": "/v1/workspaces/s1/receipts",
+      "request": {"tab_id": "tab1", "epoch": 1, "request_id": "q4", "view_key": "view1", "scope_generation": "scope1", "release_generation": "pub1", "action": "claim", "operation_key": "op1", "payload_hash": "f88d28b852885896ada0c291855fe72ba38ebc832bdf812f73ff2f12eae92224", "dispatch_generation": 1},
+      "http": 404, "response": {"tab_id": "tab1", "epoch": 1, "request_id": "q4", "status": "unavailable", "reason": "unavailable", "remedy": "exit"}
+    },
+    {
+      "id": "C5", "given": "独立权利方 uA，manage 获准，已核预览 pA；首投撤 gr1 使本视图切代，本人仍有独立安全回执权。仅回执，不可续用视图。", "path": "/v1/workspaces/s1/commands",
+      "request": {"tab_id": "tabA", "epoch": 1, "request_id": "a1", "view_key": "viewA", "scope_generation": "scopeA", "release_generation": "pubA", "action": "revoke_access", "target": {"kind": "N37", "id": "gr1", "revision": 1}, "expected_revision": 1, "purpose": "manage", "input": {"preview_id": "pA"}, "operation_key": "opA", "dispatch_generation": 1, "payload_hash": "939347fccaf777cc221e73c4d9f6a2adcba5ca0790a812f6440467336f775f4e"},
+      "http": 200, "response": {"tab_id": "tabA", "epoch": 1, "request_id": "a1", "view_key": "viewA", "scope_generation": "scopeA2", "release_generation": "pubA", "status": "ok", "actions": [], "data": {"receipt_id": "rcA", "state": "已阻断", "ref": {"kind": "ER07", "id": "e1", "revision": 1}, "receipt_only": true}}
+    },
+    {
+      "id": "C6", "given": "独立分支，u1 仍有原权，另一意图仅知摘要，结果不明。", "path": "/v1/workspaces/s1/receipts",
+      "request": {"tab_id": "tab1", "epoch": 1, "request_id": "q5", "view_key": "view1", "scope_generation": "scope1", "release_generation": "pub1", "action": "claim", "operation_key": "op2", "payload_hash": "f88d28b852885896ada0c291855fe72ba38ebc832bdf812f73ff2f12eae92224", "dispatch_generation": 1},
+      "http": 200, "response": {"tab_id": "tab1", "epoch": 1, "request_id": "q5", "view_key": "view1", "scope_generation": "scope1", "release_generation": "pub1", "status": "ok", "actions": [], "data": {"state": "unconfirmed"}}
+    },
+    {
+      "id": "C7", "given": "延续 C6，权威对账证实无受理及副作用，仅封 1，无后继封代，重复查 1 仍回 2。", "path": "/v1/workspaces/s1/receipts",
+      "request": {"tab_id": "tab1", "epoch": 1, "request_id": "q6", "view_key": "view1", "scope_generation": "scope1", "release_generation": "pub1", "action": "claim", "operation_key": "op2", "payload_hash": "f88d28b852885896ada0c291855fe72ba38ebc832bdf812f73ff2f12eae92224", "dispatch_generation": 1},
+      "http": 200, "response": {"tab_id": "tab1", "epoch": 1, "request_id": "q6", "view_key": "view1", "scope_generation": "scope1", "release_generation": "pub1", "status": "ok", "actions": [], "data": {"state": "not_accepted", "next_dispatch_generation": 2}}
+    },
+    {
+      "id": "C8", "given": "延续 C7，已封递交代次 1 的命令迟到，无已受理记录。", "path": "/v1/workspaces/s1/commands",
+      "request": {"tab_id": "tab1", "epoch": 1, "request_id": "q7", "view_key": "view1", "scope_generation": "scope1", "release_generation": "pub1", "action": "claim", "target": {"kind": "work_item", "id": "wi1", "revision": 3}, "expected_revision": 3, "purpose": "review", "input": {}, "operation_key": "op2", "dispatch_generation": 1, "payload_hash": "f88d28b852885896ada0c291855fe72ba38ebc832bdf812f73ff2f12eae92224"},
+      "http": 422, "response": {"tab_id": "tab1", "epoch": 1, "request_id": "q7", "status": "blocked", "reason": "condition", "remedy": "complete"}
+    },
+    {
+      "id": "C9", "given": "C1 受理后，原调用者用同键修改前版并重算摘要。", "path": "/v1/workspaces/s1/commands",
+      "request": {"tab_id": "tab1", "epoch": 1, "request_id": "q8", "view_key": "view1", "scope_generation": "scope1", "release_generation": "pub1", "action": "claim", "target": {"kind": "work_item", "id": "wi1", "revision": 4}, "expected_revision": 4, "purpose": "review", "input": {}, "operation_key": "op1", "dispatch_generation": 1, "payload_hash": "5b97c71ff4b031ef3464701c25c96044604dba2d63db484464c8fa7b4442713b"},
+      "http": 409, "response": {"tab_id": "tab1", "epoch": 1, "request_id": "q8", "status": "key_conflict", "reason": "conflict", "remedy": "reconcile"}
+    },
+    {
+      "id": "C10", "given": "C1 受理后，另一仍有权竞争者以新键争同一前版。", "path": "/v1/workspaces/s1/commands",
+      "request": {"tab_id": "tabZ", "epoch": 1, "request_id": "z1", "view_key": "viewZ", "scope_generation": "scopeZ", "release_generation": "pubZ", "action": "claim", "target": {"kind": "work_item", "id": "wi1", "revision": 3}, "expected_revision": 3, "purpose": "review", "input": {}, "operation_key": "opZ", "dispatch_generation": 1, "payload_hash": "f88d28b852885896ada0c291855fe72ba38ebc832bdf812f73ff2f12eae92224"},
+      "http": 409, "response": {"tab_id": "tabZ", "epoch": 1, "request_id": "z1", "status": "version_conflict", "reason": "conflict", "remedy": "compare"}
+    },
+    {
+      "id": "C11", "given": "另证实 2 未受理并封 2。重查原代 1，沿已有封代读到 3，不能追加封 3。", "path": "/v1/workspaces/s1/receipts",
+      "request": {"tab_id": "tab1", "epoch": 1, "request_id": "q11", "view_key": "view1", "scope_generation": "scope1", "release_generation": "pub1", "action": "claim", "operation_key": "op2", "payload_hash": "f88d28b852885896ada0c291855fe72ba38ebc832bdf812f73ff2f12eae92224", "dispatch_generation": 1},
+      "http": 200, "response": {"tab_id": "tab1", "epoch": 1, "request_id": "q11", "view_key": "view1", "scope_generation": "scope1", "release_generation": "pub1", "status": "ok", "actions": [], "data": {"state": "not_accepted", "next_dispatch_generation": 3}}
+    },
+    {
+      "id": "C12", "given": "延续 C11，原文第 3 代已受理，重查 1 也只取原号。此分支独立于 C1。", "path": "/v1/workspaces/s1/receipts",
+      "request": {"tab_id": "tab1", "epoch": 1, "request_id": "q12", "view_key": "view1", "scope_generation": "scope1", "release_generation": "pub1", "action": "claim", "operation_key": "op2", "payload_hash": "f88d28b852885896ada0c291855fe72ba38ebc832bdf812f73ff2f12eae92224", "dispatch_generation": 1},
+      "http": 200, "response": {"tab_id": "tab1", "epoch": 1, "request_id": "q12", "view_key": "view1", "scope_generation": "scope1", "release_generation": "pub1", "status": "ok", "actions": [], "data": {"receipt_id": "rc2", "state": "在办", "ref": {"kind": "work_item", "id": "wi1", "revision": 4}}}
+    },
+    {
+      "id": "V1", "given": "独立支线，u2 以 gr2 直达比赛中心并获准查询。", "path": "/v2/workspaces/s1/views",
+      "request": {"tab_id": "tabM", "epoch": 1, "request_id": "m1", "page": "match", "purpose": "review"},
+      "http": 200, "response": {"tab_id": "tabM", "epoch": 1, "request_id": "m1", "view_key": "viewM", "scope_generation": "scopeM", "release_generation": "pubM", "status": "ok", "actions": ["search", "navigation_options", "prepare_handoff", "notifications", "sync"], "data": {"page": "match", "purpose": "review", "mode": "select", "expires_at": "2027-01-01T00:30:00.000Z"}}
+    },
+    {
+      "id": "V2", "given": "基线建立在首轮读取之前。", "path": "/v2/workspaces/s1/queries",
+      "request": {"tab_id": "tabM", "epoch": 1, "request_id": "m2", "view_key": "viewM", "scope_generation": "scopeM", "release_generation": "pubM", "query": "sync", "input": {}},
+      "http": 200, "response": {"tab_id": "tabM", "epoch": 1, "request_id": "m2", "view_key": "viewM", "scope_generation": "scopeM", "release_generation": "pubM", "status": "ok", "actions": ["search", "navigation_options", "prepare_handoff", "notifications", "sync"], "data": {"snapshot_id": "s02", "token": "t02", "refresh": true}}
+    },
+    {
+      "id": "V3", "given": "仅有 g1 的合成标题满足范围。", "path": "/v2/workspaces/s1/queries",
+      "request": {"tab_id": "tabM", "epoch": 1, "request_id": "m3", "view_key": "viewM", "scope_generation": "scopeM", "release_generation": "pubM", "query": "search", "input": {"collection": "match", "build_ref": {"kind": "N03", "id": "b1", "revision": 1}, "q": "对局"}, "limit": 20, "cursor": null},
+      "http": 200, "response": {"tab_id": "tabM", "epoch": 1, "request_id": "m3", "view_key": "viewM", "scope_generation": "scopeM", "release_generation": "pubM", "status": "ok", "actions": ["search", "navigation_options", "prepare_handoff", "notifications", "sync"], "data": {"snapshot_id": "s03", "rows": [{"ref": {"kind": "14", "id": "g1", "revision": 1}, "title": "对局一"}], "next": null}}
+    },
+    {
+      "id": "V4", "given": "V3 已定位 g1，已签默认镜头及观察方，唯一目标为已准对象的回放。", "path": "/v2/workspaces/s1/queries",
+      "request": {"tab_id": "tabM", "epoch": 1, "request_id": "m4", "view_key": "viewM", "scope_generation": "scopeM", "release_generation": "pubM", "query": "navigation_options", "input": {"source": {"kind": "14", "id": "g1", "revision": 1}}},
+      "http": 200, "response": {"tab_id": "tabM", "epoch": 1, "request_id": "m4", "view_key": "viewM", "scope_generation": "scopeM", "release_generation": "pubM", "status": "ok", "actions": ["search", "navigation_options", "prepare_handoff", "notifications", "sync"], "data": {"snapshot_id": "s04", "options": [{"origin_key": "ok1", "target_key": "tk1", "target_label": "对象 42 · 9000 毫秒第 2 组", "to": "replay", "purpose": "review", "focus_ref": {"kind": "18", "id": "obj1", "revision": 1}, "control_keys": ["k1"]}], "expires_at": "2027-01-01T00:05:00.000Z"}}
+    },
+    {
+      "id": "V5", "given": "取 V4 同一选项。", "path": "/v2/workspaces/s1/queries",
+      "request": {"tab_id": "tabM", "epoch": 1, "request_id": "m5", "view_key": "viewM", "scope_generation": "scopeM", "release_generation": "pubM", "query": "prepare_handoff", "input": {"to": "replay", "purpose": "review", "origin_key": "ok1", "target_key": "tk1", "position": {"focus_key": "k1", "expanded_keys": []}}},
+      "http": 200, "response": {"tab_id": "tabM", "epoch": 1, "request_id": "m5", "view_key": "viewM", "scope_generation": "scopeM", "release_generation": "pubM", "status": "ok", "actions": ["search", "navigation_options", "prepare_handoff", "notifications", "sync"], "data": {"snapshot_id": "s05", "handoff_key": "hk5", "expires_at": "2027-01-01T00:05:00.000Z"}}
+    },
+    {
+      "id": "V6", "given": "另测，同一受权视图下无可见更新。", "path": "/v2/workspaces/s1/queries",
+      "request": {"tab_id": "tabM", "epoch": 1, "request_id": "m6", "view_key": "viewM", "scope_generation": "scopeM", "release_generation": "pubM", "query": "sync", "input": {"token": "t02"}},
+      "http": 200, "response": {"tab_id": "tabM", "epoch": 1, "request_id": "m6", "view_key": "viewM", "scope_generation": "scopeM", "release_generation": "pubM", "status": "ok", "actions": ["search", "navigation_options", "prepare_handoff", "notifications", "sync"], "data": {"snapshot_id": "s06", "token": "t06", "refresh": false}}
+    },
+    {
+      "id": "V7", "given": "独立已准通知例，站内一条，不能据此推定已采用。", "path": "/v2/workspaces/s1/queries",
+      "request": {"tab_id": "tabM", "epoch": 1, "request_id": "m7", "view_key": "viewM", "scope_generation": "scopeM", "release_generation": "pubM", "query": "notifications", "input": {}, "limit": 20, "cursor": null},
+      "http": 200, "response": {"tab_id": "tabM", "epoch": 1, "request_id": "m7", "view_key": "viewM", "scope_generation": "scopeM", "release_generation": "pubM", "status": "ok", "actions": ["search", "navigation_options", "prepare_handoff", "notifications", "sync"], "data": {"snapshot_id": "s07", "rows": [{"notice_id": "n7", "kind": "release_changed", "created_at": "2027-01-01T00:00:10.000Z"}], "next": null}}
+    },
+    {
+      "id": "V8", "given": "仍有权，相关发布向量已切代。", "path": "/v2/workspaces/s1/queries",
+      "request": {"tab_id": "tabM", "epoch": 1, "request_id": "m8", "view_key": "viewM", "scope_generation": "scopeM", "release_generation": "pubM", "query": "sync", "input": {"token": "t06"}},
+      "http": 409, "response": {"tab_id": "tabM", "epoch": 1, "request_id": "m8", "status": "refresh_scope", "reason": "refresh", "remedy": "reopen"}
+    },
+    {
+      "id": "V9", "given": "视图及两代仍有效，伪造 V3 没有的续页。", "path": "/v2/workspaces/s1/queries",
+      "request": {"tab_id": "tabM", "epoch": 1, "request_id": "m9", "view_key": "viewM", "scope_generation": "scopeM", "release_generation": "pubM", "query": "search", "input": {"collection": "match", "build_ref": {"kind": "N03", "id": "b1", "revision": 1}, "q": "对局"}, "limit": 20, "cursor": "no-next", "snapshot_id": "s03"},
+      "http": 409, "response": {"tab_id": "tabM", "epoch": 1, "request_id": "m9", "status": "stale_cursor", "reason": "cursor", "remedy": "repaginate"}
+    },
+    {
+      "id": "V10", "given": "客户端擅加空间字段，公开格式即拒。", "path": "/v2/workspaces/s1/queries",
+      "request": {"tab_id": "tabM", "epoch": 1, "request_id": "m10", "view_key": "viewM", "scope_generation": "scopeM", "release_generation": "pubM", "query": "search", "input": {"collection": "match", "build_ref": {"kind": "N03", "id": "b1", "revision": 1}, "q": "对局"}, "limit": 20, "cursor": null, "space_id": "s2"},
+      "http": 400, "response": {"tab_id": "tabM", "epoch": 1, "request_id": "m10", "status": "invalid_request", "reason": "format", "remedy": "correct"}
+    },
+    {
+      "id": "V11", "given": "当前索引缺必要水位，不能以空集回答。", "path": "/v2/workspaces/s1/queries",
+      "request": {"tab_id": "tabM", "epoch": 1, "request_id": "m11", "view_key": "viewM", "scope_generation": "scopeM", "release_generation": "pubM", "query": "search", "input": {"collection": "match", "build_ref": {"kind": "N03", "id": "b1", "revision": 1}, "q": "对局"}, "limit": 20, "cursor": null},
+      "http": 503, "response": {"tab_id": "tabM", "epoch": 1, "request_id": "m11", "status": "retry_later", "reason": "pending", "remedy": "wait"}
+    },
+    {
+      "id": "V12", "given": "合规查询无可见命中，索引和扫描水位完整。", "path": "/v2/workspaces/s1/queries",
+      "request": {"tab_id": "tabM", "epoch": 1, "request_id": "m12", "view_key": "viewM", "scope_generation": "scopeM", "release_generation": "pubM", "query": "search", "input": {"collection": "match", "build_ref": {"kind": "N03", "id": "b1", "revision": 1}, "q": "空查样本"}, "limit": 20, "cursor": null},
+      "http": 200, "response": {"tab_id": "tabM", "epoch": 1, "request_id": "m12", "view_key": "viewM", "scope_generation": "scopeM", "release_generation": "pubM", "status": "ok", "actions": ["search", "navigation_options", "prepare_handoff", "notifications", "sync"], "data": {"snapshot_id": "s12", "rows": [], "next": null}}
+    },
+    {
+      "id": "V13", "given": "当前主体合法，来程键仍归本人且未用，恰到期限。", "path": "/v2/workspaces/s1/views",
+      "request": {"tab_id": "tabM", "epoch": 2, "request_id": "m13", "page": "replay", "purpose": "review", "handoff_key": "hk5"},
+      "http": 422, "response": {"tab_id": "tabM", "epoch": 2, "request_id": "m13", "status": "blocked", "reason": "expired", "remedy": "reopen"}
+    },
+    {
+      "id": "V14", "given": "与 V13 独立，来程键已被兑换。", "path": "/v2/workspaces/s1/views",
+      "request": {"tab_id": "tabM", "epoch": 2, "request_id": "m14", "page": "replay", "purpose": "review", "handoff_key": "hk5"},
+      "http": 404, "response": {"tab_id": "tabM", "epoch": 2, "request_id": "m14", "status": "unavailable", "reason": "unavailable", "remedy": "exit"}
+    },
+    {
+      "id": "V15", "given": "当前视图已无原链权限，点击缓存中的提示。", "path": "/v2/workspaces/s1/queries",
+      "request": {"tab_id": "tabM", "epoch": 1, "request_id": "m15", "view_key": "viewM", "scope_generation": "scopeM", "release_generation": "pubM", "query": "notifications", "input": {}, "limit": 20, "cursor": null},
+      "http": 404, "response": {"tab_id": "tabM", "epoch": 1, "request_id": "m15", "status": "unavailable", "reason": "unavailable", "remedy": "exit"}
+    }
+  ]
+}

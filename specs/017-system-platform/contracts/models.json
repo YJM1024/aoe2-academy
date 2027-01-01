@@ -1,0 +1,154 @@
+{
+  "schema": "017.models.r1",
+  "scope": "T010。内部端口及合成投影，禁止据例联网。ID 在本例按固定版本表展开。账例以整 MU 压缩展示，写入恢复非负八位小数文本。t 按起点后的整数秒。",
+  "ports": {
+    "ledger.Admit": ["route", "boundsByUnit", "budgetPins", "authority", "expires_at"],
+    "ledger.Allocate": ["route", "work", "attempt", "lease_generation", "shares"],
+    "ledger.Post": ["source", "entry_no", "route", "allocation", "evidence", "effect", "expectedVersions"],
+    "ledger.Inspect": ["domain", "levels", "units", "purpose"],
+    "models.Prepare": ["route", "work", "attempt", "lease_generation", "request_token", "items", "binding", "authority", "package", "allocation", "send"],
+    "models.Dispatch": ["send", "attempt", "lease_generation", "control", "packageDigest"],
+    "models.Reconcile": ["provider", "account_key", "source", "event_id", "evidence"],
+    "models.Inspect": ["work", "items", "purpose"]
+  },
+  "registry": {
+    "profile": "mock1", "provider": "mock", "account_key": "acctM", "billing_domain": "bdM",
+    "region": "sandbox", "peer": "mock-only", "retention": "no-store", "training": false, "deletion": "receipt",
+    "responseSchema": "reading1", "validator": "vmCheck1", "prompt": "pm1", "purpose": "REPLAY",
+    "read": ["loss", "fill", "note", "explicitVetoOfReplacement"],
+    "protocol": ["single_dispatch", "lookup_send", "verified_account", "terminal_manifest", "item_status", "subset_retry", "final_bill", "correction"],
+    "models": [
+      {"id":"light.v1","role":"E3","qualified":"replacementReading/candidate","rate":"mu1","context":150,"maxItems":4,"state":"enabled"},
+      {"id":"deep.v1","role":"E4","qualified":"competingReading/review","rate":"mu2","context":600,"maxItems":1,"state":"trial"},
+      {"id":"light.v2","role":"E3","qualified":"replacementReading/candidate","rate":"mu3","context":150,"maxItems":4,"state":"trial"}
+    ],
+    "rateWindow": {"seconds":60,"requestCap":2,"tokenCap":300,"remoteCap":2,"requests":[[0,150],[1,150]],"thirdRequest":[[59,"wait"],[60,"eligible_if_slot"]]}
+  },
+  "M1": {
+    "start": "2027-01-01T00:00:00.000Z",
+    "key": {
+      "space_id":"s1","grant":"N37/grantM@1","plan":"N21/planM@1","task":"N23/taskM@1","run":"67/runM@1",
+      "shard":"all","step":"[\"M1\",\"SM\",\"classify\",1,0]","branch":"M1","admission_no":1,"item":"i1","port":"candidate",
+      "producer":"N24/a1@1","verifier":"N24/a2@1","request_token":"tokM","provider":"mock","account_key":"acctM",
+      "billing_domain":"bdM","send_key":"sM","remote_id":"rM","profile":"mock1","route":"light.v1","rate":"mu1"
+    },
+    "package": {
+      "file":"../../016-analysis-evolution/contracts/executors.json",
+      "requestPath":"/M1/request","responsePath":"/M1/response",
+      "requestDigest":"sha256:c1:f2d1fadd2599525f3bab8db2733d2ddcd36fc48871f6690d29b69f27d02f7993",
+      "responseDigest":"sha256:c1:31e9e8fca166bb79f5fb5b32fb7c157689338a38d6e66d8600b95d66f7837b1c",
+      "result":"VALIDATED_CANDIDATE","intent":"UNKNOWN"
+    },
+    "fact":["bdM","mock","acctM","rM","inference","2027-01"],
+    "finalBill":{"provider":"mock","account_key":"acctM","source":"billing","event_id":"e40","evidence":{"send_key":"sM","remote_id":"rM","charge_item":"inference","period":"2027-01","original_line":"bM","currency":"MU","amount":"300.00000000","rate":"mu1","final":true}},
+    "meter": {
+      "cap":600,"unit":"MU","price":{"I":2,"C":1,"O":4},
+      "bounds":{"totalInput":120,"I":120,"C":40,"O":30,"extra":0},
+      "observed":{"totalInput":120,"cacheRead":20,"cacheWrite":0,"totalOutput":20,"reasoningIncluded":5,"extra":0},
+      "w11":[100,20,0,15,5]
+    },
+    "columns":["t","event","N25","held","posted","available","feeKnown","frozen","selected"],
+    "timeline":[
+      [0,"ADMIT_AND_PREPARE",0,400,0,200,false,false,0],
+      [1,"DISPATCH_PROVEN",1,400,0,200,false,false,0],
+      [10,"TIMEOUT",1,400,0,200,false,false,0],
+      [30,"TAKEOVER_CHECK_ONLY",1,400,0,200,false,false,0],
+      [35,"LATE_COMPLETED",1,400,0,200,false,false,0],
+      [36,"VERIFY_CANDIDATE",1,400,0,200,false,false,1],
+      [40,"FIRST_BILL",1,0,300,300,true,false,1],
+      [41,"REPLAY_BILL",1,0,300,300,true,false,1],
+      [42,"CONFLICT_350",1,100,300,200,false,true,1],
+      [43,"REPLAY_CONFLICT",1,100,300,200,false,true,1],
+      [44,"RULING_350",1,0,350,250,true,false,1],
+      [45,"REPLAY_RULING",1,0,350,250,true,false,1]
+    ],
+    "entryColumns":["t","entry_no","event","amount","linked_entry_no","correction_id"],
+    "entries":[
+      [0,"hM","reserve",400,null,null],
+      [40,"uM","release",400,"hM",null],
+      [40,"bM","settle",300,"hM",null],
+      [42,"hD","reserve",100,"bM",null],
+      [44,"uD","release",100,"hD",null],
+      [44,"bM2","settle",50,"hD",["cM","delta"]]
+    ],
+    "branchColumns":["id","from_t","at_t","N25","held","posted","available","feeKnown","frozen","selected","action"],
+    "branches":[
+      ["MARKED_NO_PROOF",0,1,0,400,0,200,false,false,0,"lookup_only"],
+      ["ABSENT_FROM_LOOKUP",0,10,0,400,0,200,false,false,0,"lookup_only"],
+      ["PROVEN_NOT_SENT",0,10,0,0,0,600,true,false,0,"seal_before_retry"],
+      ["PROVEN_SENT_BY_PROVIDER",0,35,1,400,0,200,false,false,0,"bind_original_only"],
+      ["REJECTED_AND_FREE",10,20,1,0,0,600,true,false,0,"retry_if_admitted"],
+      ["REVOKE_GRANT_M_AT_20",10,40,1,0,300,300,true,false,0,"restricted"],
+      ["CANCEL_AT_20",10,40,1,0,300,300,true,false,0,"audit_only"],
+      ["REVOKE_DELEGATION_AT_35_500",35,40,1,0,300,300,true,false,0,"restricted"],
+      ["CANCEL_AT_35_999",35,40,1,0,300,300,true,false,0,"audit_only"],
+      ["BILL_WITHOUT_OUTPUT",10,40,1,0,300,300,true,false,0,"lookup_only"],
+      ["WRONG_ACCOUNT",36,40,1,400,0,200,false,true,1,"quarantine"],
+      ["CONFLICT_BEFORE_POST",36,40,1,400,0,200,false,true,1,"resolve_only"],
+      ["RULING_BEFORE_POST",36,44,1,0,350,250,true,false,1,"release_once_settle_once"],
+      ["REPLAY_AS_NEW_LINE",40,41,1,0,300,300,true,false,1,"same_fact"],
+      ["LATE_ACCEPTED",40,41,1,0,300,300,true,false,1,"no_regression"],
+      ["CONFIRMED_OVERRUN_650",36,40,1,0,650,-50,true,true,1,"freeze_new_work"]
+    ]
+  },
+  "batch": {
+    "items":["i1","i2","i3","i4"],
+    "fragments":[["i2","bad_quote"],["i3","ok"],["i1","ok"],["i3","ok"]],
+    "partial":{"accepted":["i1","i3"],"rejected":["i2"],"unknown":["i4"],"terminal":false,"retry":[]},
+    "terminal":{"complete":true,"independent":true,"selected":["i1"],"invalid":["i2","i3","i4"],"reasons":["bad_quote","duplicate","missing"],"feesPending":true,"retry":[]},
+    "afterBill":{"retry":["i2","i3","i4"],"ifSubsetUnavailable":"queue_only","billCount":1},
+    "otherCases":[
+      ["partial_only","no_final_manifest","no_missing_failure"],
+      ["untrusted_header","wrong_model","quarantine_all"],
+      ["shared_context","contaminated","quarantine_dependents"],
+      ["authority_removed","held","ledger_only"],
+      ["answered","future_reference","reject_item"],
+      ["terminal","charged_failure","pay_once_before_retry"]
+    ]
+  },
+  "overlap": {
+    "pending":{"origin":"gameA","subject":"teamA@1","purpose":"REPLAY","question":"Q","port":"candidate","members":["x","y"],"window":[10,20]},
+    "columns":["change","origin","subject","members","window","expected"],
+    "cases":[
+      ["new_plan_and_aliases","gameA","teamA@1",["y"],[19,23],"block"],
+      ["other_provider_or_payer","gameA","teamA@1",["x"],[10,20],"block"],
+      ["new_sample","gameA","teamA@1",["x"],[10,20],"block"],
+      ["mapping_gap","?","teamA@1",["x"],[10,20],"block"],
+      ["independent_member","gameA","teamA@1",["z"],[10,20],"eligible"],
+      ["adjacent_complete_support","gameA","teamA@1",["x"],[20,23],"eligible"],
+      ["independent_root","gameB","teamA@1",["x"],[10,20],"eligible"]
+    ]
+  },
+  "ledgerCases": {
+    "root":{"cap":600,"children":["s1","s2"],"requested":[400,400],"committed":[400,0],"available":200},
+    "split":{"cap":600,"hold":500,"shares":[300,200],"excess":1,"closeFirstAt":210,"remainingHeld":200,"available":190,"redistributeReleased":false},
+    "lineage":{"cap":20,"holds":{"A":10,"B":10},"charge":"B","amount":7,"wrongLink":"A","afterReject":[20,0,0],"afterCorrect":[10,7,3]},
+    "multi":{"cap":600,"hold":400,"parts":[["compute",300,220],["surcharge",100,40]],"afterFirst":[100,220,280],"afterLast":[0,260,340]},
+    "reverse":{
+      "initial":["b7",7],"increase":["dc1","plus2",2],"ruling":["dc2",0],
+      "rows":[["v7",7,["dc2","b7"]],["v2",2,["dc2","plus2"]]],
+      "reject":[["single_reverse_against_b7",9],["repeat_leg",2],["cross_fact",2]],"expectedNet":0
+    }
+  },
+  "routeChecks":[
+    ["proven_operator","E1","no_model"],
+    ["reusable_and_current","E0","new_verification_only"],
+    ["note_after_cutoff","E3","missing_evidence"],
+    ["changed_empty_query","E0","miss"],
+    ["competing_readings_and_trial_only","E4","not_run"],
+    ["provider_outage_same_contract_approved_program","E1","local_if_admitted"],
+    ["deep_required_light_only","E3","unsupported_impl"],
+    ["awaiting_acceptance","E1","no_same_work_fallback"],
+    ["independent_program","E1","unaffected"],
+    ["revoke","E3","restricted"]
+  ],
+  "quality": {
+    "syntheticOnly":true,"unit":"independent_root","order":["A","B","C","D","E","F"],
+    "reference":["yes","no","no","yes","no","no"],"positive":"yes","slices":[["A","B","C"],["D","E","F"]],
+    "rule":{"validMin":6,"recallLossMaxPerSlice":0,"falsePositiveMax":0,"unpaidMax":0,"p95msMax":50,"maxMU":40,"minSavingsMU":5},
+    "baseline":{"labels":["yes","no","no","yes","no","no"],"ms":[20,20,25,25,30,30],"MU":40},
+    "candidate":{"labels":["yes","no","no","yes","no","no"],"ms":[20,20,25,25,30,40],"MU":35},
+    "cheap":{"labels":["yes","no","no","no","no","no"],"ms":[10,10,15,15,20,20],"MU":20},
+    "expect":{"candidate":"synthetic_only","cheap":"reject_recall","unresolved_candidate_cost":"pending","same_origin_as_training":"reject_contamination"}
+  }
+}

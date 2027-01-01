@@ -1,0 +1,117 @@
+{
+  "schema": "017.journeys.r1",
+  "scope": "隔离域内的六组联验。短引用仅在本组空间及明确的别名表中有效，只是测试驱动输入。J1 在同一条链上另开授权分支。J2、J6 从同一基础件独立重置。J3、J4、J5 不属于 g1。",
+  "J1": {
+    "source": "contracts/core.json#/fixture",
+    "material": {"space": "s1", "grant": "N37/prod@1", "generation": 1, "allowed": true,
+      "producer": "state-provider", "root": "alpha", "kind": "synthetic", "engine": "offline",
+      "scope": ["14/g1@1","19/src1@1","20/m1@1","21/f1@1","N16/track1@1","N03/b1@1","08/rules1@1","17/seat1@1"],
+      "capabilities": ["observations","review","locate"], "blocks": ["017.synthetic.g1.","source.v1"]},
+    "analysis": {"plan": "N21/plan1@1", "method": "count-delivered/v1", "output": "N22/res1@1",
+      "claim": "69/report1@1", "sentence": "S1", "evidence": "65/proof1@1", "read": "66/read1@1",
+      "query": "no-follow-up", "range": [[9000,2],[9000,2]], "coverage": "FULL", "water": "w1", "further": []},
+    "presentation": {"space": "s1", "match": "g1", "object": "42", "generation": 1, "at": [9000,2], "observer": "17/seat1@1",
+      "track": "N16/track1@1", "frame": "map1-grid", "focus": "18/obj1@1", "decision": "N17/d1@1"},
+    "access": {
+      "read": ["14/g1@1","18/obj1@1","N17/d1@1","47/k1@1","12/building1@1","73/plan1@1","71/ex2@1"],
+      "derive": ["73/plan1@1"], "answer": ["71/ex2@1"],
+      "lessonInput": ["problem","test","ref"], "reviewOnly": true,
+      "reader": "u1", "person":"p01", "additionalScopes": ["review","preparation","training"]
+    },
+    "readOnlyRoute": [
+      ["match","14/g1@1","review","openReplay"],
+      ["replay","18/obj1@1","review","openDecision"],
+      ["decision","N17/d1@1","review","condition"],
+      ["graph","47/k1@1","review","definition"],
+      ["wiki","12/building1@1","review","plan"],
+      ["war","73/plan1@1","preparation","exercise"],
+      ["training","71/ex2@1","training","prompt"]
+    ],
+    "knowledge": {"ref": "47/k1@1", "position": "P1", "citation": "X1", "decision": "N17/d1@1",
+      "rule": "若仅知设施在场，仍须核实可用条件。", "approved": true, "use": "review",
+      "supports": [["case-a","alpha"],["duplicate-a","alpha"]], "counters": [["case-b","beta"]],
+      "requiredRoots": ["alpha","beta"], "withdrawn": []},
+    "wiki": {"lookup": "wiki", "build": "N03/b1@1", "rules": "08/rules1@1", "ref": "12/building1@1", "row": "building-1", "field": "availability", "locale": "zh-CN"},
+    "war": {"plan": "73/plan1@1", "format": "drill-1", "state": "state1@1", "seat": "A1",
+      "parent": "N34/base@1", "resource": ["A1","wood",120], "input": ["N03/b1@1","08/rules1@1","12/building1@1"], "arms": [["74/a@1",90],["74/b@1",45]],
+      "write": "branch", "derive": true, "publishAsMatch": false},
+    "training": {"transfer": "Teach1", "sourcePlan":"73/plan1@1", "approved": true, "audience": "personal", "fields": ["problem","test","ref"],
+      "question": "71/ex2@1", "game": "14/g2@1", "root": "gamma", "observer": "17/seat2@1", "cutoff": [6000,1],
+      "learner": "p01", "round": "R1", "open": 20000, "due": 50000, "submit": 30000, "authorized": true,
+      "prefix": "N17/d2@1", "prompt": "verify-facility", "offer": "verify-facility", "rendered": true, "priorExposure": [],
+      "operation": "answer1", "choice": "check", "confidencePct": 80, "confirmed": true, "canReveal": true,
+      "options":["check","defer"], "signals":["sig2"], "response":{"goal":"判定设施是否可用","signals":["sig2"],"reason":"仅见建筑","action":"先核状态","check":"确认是否可用","exit":"缺信息则暂缓"}},
+    "expected": {"delivered": 1, "extraHits": 0, "distinctRoots": 2, "branchBalances": [30,75], "answers": 1, "newRealCases": 0},
+    "mutations": [
+      ["access.read",["14/g1@1","18/obj1@1","N17/d1@1","47/k1@1","12/building1@1","73/plan1@1"],"restricted"],
+      ["access.answer",[],"restricted"], ["access.derive",[],"restricted"],
+      ["material.allowed",false,"restricted"], ["material.space","s2","restricted"],
+      ["material.blocks",["017.synthetic.g1.","source.v2"],"integrity"],
+      ["material.capabilities",["review","locate"],"unsupported"],
+      ["analysis.coverage","UNKNOWN","incomplete"], ["presentation.match","g2","wrong_object"],
+      ["presentation.generation",2,"wrong_object"], ["presentation.object","042","wrong_object"],
+      ["presentation.observer","17/seat2@1","wrong_scope"], ["presentation.at",[9000,1],"wrong_scope"],
+      ["presentation.track","N16/track2@1","wrong_scope"], ["presentation.frame","map2-grid","wrong_scope"],
+      ["knowledge.approved",false,"recheck"], ["knowledge.withdrawn",["beta"],"recheck"],
+      ["wiki.build","N03/b2@1","missing_edition"], ["wiki.rules","08/rules1@2","missing_edition"],
+      ["war.input",["N03/b2@1","08/rules1@1","12/building1@1"],"wrong_edition"],
+      ["war.write","facts","not_history"], ["war.publishAsMatch",true,"not_history"],
+      ["war.derive",false,"restricted"], ["war.resource",["A2","wood",120],"resource"],
+      ["war.arms",[["74/a@1",90],["74/a@1",45]],"resource"],
+      ["war.arms",[["74/a@1",90],["74/a@2",45]],"resource"],
+      ["war.resource",["A1","wood",89],"resource"], ["training.root","alpha","not_independent"],
+      ["training.game","14/g1@1","not_independent"], ["training.priorExposure",["gamma"],"exposed"],
+      ["training.game","14/g1@2","not_independent"], ["training.prefix","N17/d1@1","wrong_scope"],
+      ["training.observer","17/seat1@1","wrong_scope"], ["training.root","delta","wrong_scope"],
+      ["training.fields",["problem","test","ref","score"],"transfer"],
+      ["training.sourcePlan","73/plan1@2","transfer"],
+      ["training.approved",false,"transfer"], ["training.authorized",false,"restricted"],
+      ["training.offer","revealed","wrong_prompt"], ["training.rendered",false,"not_presented"],
+      ["training.confidencePct",999,"confidence"], ["training.confidencePct",-1,"confidence"],
+      ["training.confidencePct","80","confidence"], ["training.confidencePct",false,"confidence"],
+      ["training.confidencePct",80.5,"confidence"], ["training.confidencePct",null,"confidence"],
+      ["training.choice","CHECK","invalid_choice"], ["training.submit",50000,"deadline"], ["training.confirmed",false,"locked_no_review"],
+      ["training.canReveal",false,"locked_no_review"]
+    ]
+  },
+  "J2": {
+    "source": ["contracts/api.json#/cases","contracts/access.json#/lineage"],
+    "offline": {"copies":["u1","u2"],"permit":"separate","producerOnline":false,"customaryReads":["u1","u2"],"afterBlock":["external_unknown","separately_licensed"]},
+    "control": [
+      [["allow","display","clear"],1,false],
+      [["clear","allow","display"],0,false],
+      [["allow","clear","display"],0,false],
+      [["allow","disconnect","display"],0,false],
+      [["deny","display"],0,false]
+    ]
+  },
+  "J3": {
+    "source": ["contracts/jobs.json#/M1","contracts/models.json#/M1","contracts/recovery.json#/money"],
+    "claim": ["s1","67/runM@1","all","[\"M1\",\"SM\",\"classify\",1,0]","i1","candidate"],
+    "billing": [[40,"bM",300],[41,"bM",300],[42,"bM",350],[43,"bM",350],[44,"cM",350],[45,"cM",350]],
+    "interruptions": [[20000,"cancel","CANCEL_AT_20"],[35500,"revoke_delegation","REVOKE_DELEGATION_AT_35_500"],[35999,"cancel","CANCEL_AT_35_999"]]
+  },
+  "J4": {
+    "source": "../016-analysis-evolution/contracts/features.json#/queries",
+    "newRun": "q18", "newIndex": "i2", "newWater": "w2",
+    "responseExpected": [["r1",false],["r2",true],["r3",true]],
+    "control": {"noHitMissingPage":"UNKNOWN","hitMissingPage":false}
+  },
+  "J5": {
+    "source": ["../007-professional-workbench/release.md","contracts/core.json#/fixture/release_case","contracts/recovery.json#/release"],
+    "cells": [[4999,"building"],[4999,"unit"],[5000,"building"],[5000,"unit"]],
+    "rule": {"before":8,"after":10,"armor":3,"buildingExtra":[6,2],"multiplier":[3,2],"changeAt":5000,"orderProven":true},
+    "scanAtLeast":15, "index": ["cell-0","cell-1","cell-2","cell-3","query-empty"],
+    "oldHp":[13,7,13,7],"newHp":[13,7,16,10],"matches":[[5000,"building"]],
+    "recompute": ["approval2","inc2","full2"],"independent":true,
+    "targets": ["19/r-content@2","64/r-manifest@2","19/k-content@2","64/k-manifest@2"],
+    "rollbackProof": {"4":["r2","rm2","k2","km2"],"5":["r3","rm3","k3","km3"],"withdrawn":["km2"]},
+    "receipts": [["rc3","g03",3,2,"failed"],["rc4","g04",4,2,"success"]],
+    "readAt": "2027-01-01T00:00:20.000Z"
+  },
+  "J6": {
+    "source": ["contracts/access.json#/recovery","contracts/recovery.json"],
+    "allowed": {"hot":["b"],"cold":[],"renew":["grant-cold"]},
+    "coldPin":"N37/gr-cold@1","newAuthority":44
+  }
+}

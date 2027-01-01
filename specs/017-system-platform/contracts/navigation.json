@@ -1,0 +1,163 @@
+{
+  "schema": "017.navigation.r1",
+  "scope": "017 v2 的导航字典、同页签往返和独立反例。合成键仅供逐项演算，不能取得访问权。只有单个 request 或 response 是线上正文。exchanges 均为 HTTP 200，independent_cases 分别从 after 成功后起算，有 query 走 /queries，其他走 /views。",
+  "wire": {
+    "base": "/v2/workspaces/{space_id}",
+    "method": "POST",
+    "inherits": "core.json 的 Key、Count、Utc、Ref、Request、View 与字段记法。传输、错误、actions 和查询约束见 api.json。字段平铺，内容之外不得加包裹层。",
+    "request": {"/views": ["Request", "Open"], "/queries": ["Request", "View", "query", "input"]},
+    "ok": ["Request", "View", "status=ok", "actions", "data"],
+    "versions": "旧 /v1 的 13.*、14.W01–11、reveal、open_handoff 沿 007。定位键、视图、页码不跨协议使用。"
+  },
+  "types": {
+    "Page": ["wiki", "match", "replay", "decision", "graph", "war", "training", "report"],
+    "Open": {"page": "Page", "purpose": "Key", "handoff_key?": "Key", "return_key?": "Key"},
+    "Opened": {"page": "Page", "purpose": "Key", "mode": "Mode", "expires_at": "Utc", "anchor?": "Anchor"},
+    "Mode": ["select", "focus", "resume", "anchor_lost"],
+    "Anchor": {
+      "focus_ref": "Ref", "position_key": "Key", "position": "Position", "control_keys": "Key[]",
+      "return_key?": "Key", "return_page?": "Page", "return_purpose?": "Key", "return_expires_at?": "Utc"
+    },
+    "Position": {"focus_key?": "Key", "row_offset_px?": "Count", "expanded_keys": "Key[]"},
+    "Option": {"origin_key": "Key", "target_key": "Key", "to": "Page", "purpose": "Key", "focus_ref": "Ref", "target_label": "Key", "control_keys": "Key[]"},
+    "navigation_options": {
+      "input": {"source": "Ref", "position_key?": "Key"},
+      "data": {"snapshot_id": "Key", "options": "Option[]", "expires_at": "Utc"}
+    },
+    "prepare_handoff": {
+      "input": {"to": "Page", "purpose": "Key", "origin_key": "Key", "target_key": "Key", "position": "Position"},
+      "data": {"snapshot_id": "Key", "handoff_key": "Key", "expires_at": "Utc"}
+    }
+  },
+  "rules": {
+    "open": "来、回键至多一个。省略两键为 select，无 anchor。来程 focus 必有 anchor 和回程四项。回程 resume 必有 anchor，若再有合法父层则重签回程四项。四项全有或全无。page、purpose 用所申请的目标页与该层用途。",
+    "loss": "anchor_lost 有 anchor 时只丢失局内选择，focus_ref 为仍合法的局，位置键重签，保留合法时点与镜头。只剩合法列表则省 anchor，终止该链。越权、不可见或不能证实仍有原权均不得用 anchor_lost 暴露对象。",
+    "position_key": "由宿主绑定于当前 View 的已确认专业定位。第一次直接选源时可省，由服务解析唯一已确认位置。持旧位置、多个候选或尚在预览时不能代选。开视图给的是新绑定，按原协议核准重取后才可用。",
+    "targets": "只从同一合法选项整取 origin_key、target_key、to、purpose。不得跨选项或改写。目标 focus_ref 只读。target_label 是本组可区分的授权展示文本，不作为定位或排序依据。来源须唯一确认。options 非分页，最多 100 个，按 api.json 排序，只有完整目标业务锚一致才去重。两个同页同用途同对象的不同合法落点分配独立的键对。不能提供可安全区分的标签时返回 422 blocked/condition/complete。无获准项给空数组。不得推算真实候选数。",
+    "position": "只报本层出发时的界面状态。focus_key 指当前已授控件。row_offset_px 为行顶相对滚区内容顶向下的整 CSS px，0..16384，行顶已滚出时取 0，非行省略。expanded_keys 为按文序排列的已展开控件。control_keys、expanded_keys 各不超过 256 个不重复键。输入焦点和展开键均来自此 Option.control_keys。回包时 Anchor.control_keys 给新授权可恢复控件序，Anchor.position 只指其中的键，不复用旧键。无须还原的控件序可为空数组。空展开仍传 []。",
+    "ttl_seconds_max": {"view": 1800, "snapshot": 1800, "navigation_options": 300, "handoff_key": 300, "return_key": 1800},
+    "clock": "以服务端 UTC [签发,到期) 判定，最早的会话、凭据、许可、材料期限另取交集。回程键在目标兑换时创建，父层换键不延长原期限。所有键均随撤权提前失效。",
+    "history": "同一页签一条有效链。每次跨页或返回先清后换 epoch，新开视图不传 View。目标兑换时原子压栈，返回核顶层、原子出栈并旋转父键。双击仅一次。刷新、丢失响应或无有效栈时重新发现，不重放已消费键或写入。"
+  },
+  "fixture": {
+    "source": "core.json#/fixture",
+    "workspace": "s1",
+    "reader": "u1",
+    "valid_case": "在 2027-01-01T00:00:00.000Z 开始，00:00:20.000Z 前依次完成。另授下列只读跳转。N17 是为导航例另设的已核前缀，未取得提交、揭晓、导出或派生权。只列导航消息。各次开视图后另按前端文档进行首次同步及专业确认。",
+    "server_only": {
+      "match_row": {"source": {"kind": "14", "id": "g1", "revision": 1}, "query": "matches-a", "snapshot": "base-1", "sort": ["played_desc","id_asc"], "page_start": "cursor-a", "row": "g1", "column": "replay", "focus": "openReplay"},
+      "replay": {
+        "scope": "core.json#/fixture/scope", "selection": "core.json#/fixture/instance",
+        "timebase": "game-ms-1", "at_ms": 9000, "prefix": 2, "event": "ev2", "prefix_proof": "本例的可见第 2 组恰与已证同刻序 2 对齐",
+        "cameras": [{"slot": "A", "frame": "map1-grid", "xy": [18,23], "zoom": 2},{"slot": "B", "frame": "map1-grid", "xy": [44,31], "zoom": 1}],
+        "active": "B", "panel": "events", "focus": "openDecision", "paused": true, "muted": true
+      },
+      "decision": {"focus": {"kind": "N17", "id": "d1", "revision": 1}, "cutoff_ms": 9000, "cutoff_order": 2, "revealed": false}
+    }
+  },
+  "exchanges": [
+    {
+      "id": "start", "path": "/views",
+      "request": {"tab_id":"tab1","epoch":2,"request_id":"n1","page":"match","purpose":"review"},
+      "response": {"tab_id":"tab1","epoch":2,"request_id":"n1","status":"ok","view_key":"vm","scope_generation":"scope1","release_generation":"pub1","actions":["navigation_options","prepare_handoff","sync"],"data":{"page":"match","purpose":"review","mode":"select","expires_at":"2027-01-01T00:30:00.000Z"}}
+    },
+    {
+      "id": "match_options", "path": "/queries",
+      "request": {"tab_id":"tab1","epoch":2,"request_id":"n2","view_key":"vm","scope_generation":"scope1","release_generation":"pub1","query":"navigation_options","input":{"source":{"kind":"14","id":"g1","revision":1}}},
+      "response": {"tab_id":"tab1","epoch":2,"request_id":"n2","status":"ok","view_key":"vm","scope_generation":"scope1","release_generation":"pub1","actions":["navigation_options","prepare_handoff","sync"],"data":{"snapshot_id":"os1","options":[{"origin_key":"om","target_key":"tr","to":"replay","purpose":"review","focus_ref":{"kind":"18","id":"obj1","revision":1},"target_label":"玩家视角 · 9000 毫秒 · 第 2 组 · 工地","control_keys":["group-a","row-replay"]}],"expires_at":"2027-01-01T00:05:01.000Z"}}
+    },
+    {
+      "id": "to_replay", "path": "/queries",
+      "request": {"tab_id":"tab1","epoch":2,"request_id":"n3","view_key":"vm","scope_generation":"scope1","release_generation":"pub1","query":"prepare_handoff","input":{"to":"replay","purpose":"review","origin_key":"om","target_key":"tr","position":{"focus_key":"row-replay","row_offset_px":48,"expanded_keys":["group-a"]}}},
+      "response": {"tab_id":"tab1","epoch":2,"request_id":"n3","status":"ok","view_key":"vm","scope_generation":"scope1","release_generation":"pub1","actions":["navigation_options","prepare_handoff","sync"],"data":{"snapshot_id":"hs1","handoff_key":"hr","expires_at":"2027-01-01T00:05:01.000Z"}}
+    },
+    {
+      "id": "open_replay", "path": "/views",
+      "request": {"tab_id":"tab1","epoch":3,"request_id":"n4","page":"replay","purpose":"review","handoff_key":"hr"},
+      "response": {"tab_id":"tab1","epoch":3,"request_id":"n4","status":"ok","view_key":"vr","scope_generation":"s-r","release_generation":"p-r","actions":["navigation_options","prepare_handoff","sync"],"data":{"page":"replay","purpose":"review","mode":"focus","expires_at":"2027-01-01T00:30:00.000Z","anchor":{"focus_ref":{"kind":"18","id":"obj1","revision":1},"position_key":"pos-r","control_keys":[],"position":{"expanded_keys":[]},"return_key":"bm","return_page":"match","return_purpose":"review","return_expires_at":"2027-01-01T00:30:00.000Z"}}}
+    },
+    {
+      "id": "replay_options", "path": "/queries",
+      "request": {"tab_id":"tab1","epoch":3,"request_id":"n5","view_key":"vr","scope_generation":"s-r","release_generation":"p-r","query":"navigation_options","input":{"source":{"kind":"18","id":"obj1","revision":1},"position_key":"pos-r"}},
+      "response": {"tab_id":"tab1","epoch":3,"request_id":"n5","status":"ok","view_key":"vr","scope_generation":"s-r","release_generation":"p-r","actions":["navigation_options","prepare_handoff","sync"],"data":{"snapshot_id":"os2","options":[{"origin_key":"or","target_key":"td","to":"decision","purpose":"review","focus_ref":{"kind":"N17","id":"d1","revision":1},"target_label":"玩家视角 · 第 2 组 · 决策依据","control_keys":["events","decision-trigger"]}],"expires_at":"2027-01-01T00:05:05.000Z"}}
+    },
+    {
+      "id": "to_decision", "path": "/queries",
+      "request": {"tab_id":"tab1","epoch":3,"request_id":"n6","view_key":"vr","scope_generation":"s-r","release_generation":"p-r","query":"prepare_handoff","input":{"to":"decision","purpose":"review","origin_key":"or","target_key":"td","position":{"focus_key":"decision-trigger","expanded_keys":["events"]}}},
+      "response": {"tab_id":"tab1","epoch":3,"request_id":"n6","status":"ok","view_key":"vr","scope_generation":"s-r","release_generation":"p-r","actions":["navigation_options","prepare_handoff","sync"],"data":{"snapshot_id":"hs2","handoff_key":"hd","expires_at":"2027-01-01T00:05:05.000Z"}}
+    },
+    {
+      "id": "open_decision", "path": "/views",
+      "request": {"tab_id":"tab1","epoch":4,"request_id":"n7","page":"decision","purpose":"review","handoff_key":"hd"},
+      "response": {"tab_id":"tab1","epoch":4,"request_id":"n7","status":"ok","view_key":"vd","scope_generation":"s-d","release_generation":"p-d","actions":["sync"],"data":{"page":"decision","purpose":"review","mode":"focus","expires_at":"2027-01-01T00:30:00.000Z","anchor":{"focus_ref":{"kind":"N17","id":"d1","revision":1},"position_key":"pos-d","control_keys":[],"position":{"expanded_keys":[]},"return_key":"br","return_page":"replay","return_purpose":"review","return_expires_at":"2027-01-01T00:30:00.000Z"}}}
+    },
+    {
+      "id": "back_to_replay", "path": "/views",
+      "request": {"tab_id":"tab1","epoch":5,"request_id":"n8","page":"replay","purpose":"review","return_key":"br"},
+      "response": {"tab_id":"tab1","epoch":5,"request_id":"n8","status":"ok","view_key":"vr2","scope_generation":"s-r2","release_generation":"p-r2","actions":["navigation_options","sync"],"data":{"page":"replay","purpose":"review","mode":"resume","expires_at":"2027-01-01T00:30:00.000Z","anchor":{"focus_ref":{"kind":"18","id":"obj1","revision":1},"position_key":"pos-r2","control_keys":["events-2","trigger-2"],"position":{"focus_key":"trigger-2","expanded_keys":["events-2"]},"return_key":"bm2","return_page":"match","return_purpose":"review","return_expires_at":"2027-01-01T00:30:00.000Z"}}}
+    },
+    {
+      "id": "back_to_match", "path": "/views",
+      "request": {"tab_id":"tab1","epoch":6,"request_id":"n9","page":"match","purpose":"review","return_key":"bm2"},
+      "response": {"tab_id":"tab1","epoch":6,"request_id":"n9","status":"ok","view_key":"vm2","scope_generation":"s-m2","release_generation":"p-m2","actions":["navigation_options","sync"],"data":{"page":"match","purpose":"review","mode":"resume","expires_at":"2027-01-01T00:30:00.000Z","anchor":{"focus_ref":{"kind":"14","id":"g1","revision":1},"position_key":"pos-m2","control_keys":["group-2","replay-2"],"position":{"focus_key":"replay-2","row_offset_px":48,"expanded_keys":["group-2"]}}}}
+    }
+  ],
+  "workshop": {
+    "given": "另据 008 playback.md 的工坊例，独立授权本域读取两个事件锚，不借 s02 或 g1 的许可。以合成代号 shop 代表同一工坊，原生来源位置 w0 已确认。先请求 options，再分别取一个分支。所有正文走 /queries。",
+    "source": {
+      "request":{"tab_id":"wt","epoch":1,"request_id":"w1","view_key":"wv","scope_generation":"ws","release_generation":"wp","query":"navigation_options","input":{"source":{"kind":"18","id":"shop","revision":1},"position_key":"w0"}},
+      "response":{"tab_id":"wt","epoch":1,"request_id":"w1","status":"ok","view_key":"wv","scope_generation":"ws","release_generation":"wp","actions":["navigation_options","prepare_handoff","sync"],"data":{"snapshot_id":"wx","options":[
+        {"origin_key":"o1","target_key":"t1","to":"replay","purpose":"review","focus_ref":{"kind":"18","id":"shop","revision":1},"target_label":"2100 毫秒 · 第 1 组 · 下令","control_keys":["event"]},
+        {"origin_key":"o2","target_key":"t2","to":"replay","purpose":"review","focus_ref":{"kind":"18","id":"shop","revision":1},"target_label":"2100 毫秒 · 第 2 组 · 受理","control_keys":["event"]}
+      ],"expires_at":"2027-01-01T00:05:00.000Z"}}
+    },
+    "bindings": [
+      {"origin_key":"o1","target_key":"t1","at_ms":2100,"prefix":1,"wood":120},
+      {"origin_key":"o2","target_key":"t2","at_ms":2100,"prefix":2,"wood":90}
+    ],
+    "branches": [
+      {
+        "http":200,
+        "request":{"tab_id":"wt","epoch":1,"request_id":"w2","view_key":"wv","scope_generation":"ws","release_generation":"wp","query":"prepare_handoff","input":{"to":"replay","purpose":"review","origin_key":"o2","target_key":"t2","position":{"focus_key":"event","expanded_keys":[]}}},
+        "response":{"tab_id":"wt","epoch":1,"request_id":"w2","status":"ok","view_key":"wv","scope_generation":"ws","release_generation":"wp","actions":["navigation_options","prepare_handoff","sync"],"data":{"snapshot_id":"wy","handoff_key":"h2","expires_at":"2027-01-01T00:05:00.000Z"}}
+      },
+      {
+        "http":404,
+        "request":{"tab_id":"wt","epoch":1,"request_id":"w3","view_key":"wv","scope_generation":"ws","release_generation":"wp","query":"prepare_handoff","input":{"to":"replay","purpose":"review","origin_key":"o1","target_key":"t2","position":{"focus_key":"event","expanded_keys":[]}}},
+        "response":{"tab_id":"wt","epoch":1,"request_id":"w3","status":"unavailable","reason":"unavailable","remedy":"exit"}
+      }
+    ]
+  },
+  "independent_cases": [
+    {
+      "after":"open_decision","change":"源和目标均有权，局与镜头仍可核，选中项已不能恢复。","http":200,
+      "request":{"tab_id":"tab1","epoch":5,"request_id":"e1","page":"replay","purpose":"review","return_key":"br"},
+      "response":{"tab_id":"tab1","epoch":5,"request_id":"e1","status":"ok","view_key":"vr3","scope_generation":"s-r3","release_generation":"p-r3","actions":["sync"],"data":{"page":"replay","purpose":"review","mode":"anchor_lost","expires_at":"2027-01-01T00:30:00.000Z","anchor":{"focus_ref":{"kind":"14","id":"g1","revision":1},"position_key":"pos-r3","control_keys":[],"position":{"expanded_keys":[]},"return_key":"bm3","return_page":"match","return_purpose":"review","return_expires_at":"2027-01-01T00:30:00.000Z"}}}
+    },
+    {
+      "after":"open_decision","change":"两个键同时出现，公开格式错误。","http":400,
+      "request":{"tab_id":"tab1","epoch":5,"request_id":"e2","page":"replay","purpose":"review","handoff_key":"hr","return_key":"br"},
+      "response":{"tab_id":"tab1","epoch":5,"request_id":"e2","status":"invalid_request","reason":"format","remedy":"correct"}
+    },
+    {
+      "after":"open_decision","change":"到 00:01:00.000Z 已撤 gr1，原范围也过期。","http":404,
+      "request":{"tab_id":"tab1","epoch":5,"request_id":"e3","page":"replay","purpose":"review","return_key":"br"},
+      "response":{"tab_id":"tab1","epoch":5,"request_id":"e3","status":"unavailable","reason":"unavailable","remedy":"exit"}
+    },
+    {
+      "after":"back_to_replay","change":"错误复用已经旋转的父键。","http":404,
+      "request":{"tab_id":"tab1","epoch":6,"request_id":"e4","page":"match","purpose":"review","return_key":"bm"},
+      "response":{"tab_id":"tab1","epoch":6,"request_id":"e4","status":"unavailable","reason":"unavailable","remedy":"exit"}
+    },
+    {
+      "after":"open_replay","change":"原权仍在，已知发布代次失效。","http":409,
+      "request":{"tab_id":"tab1","epoch":3,"request_id":"e5","view_key":"vr","scope_generation":"s-r","release_generation":"p-r","query":"navigation_options","input":{"source":{"kind":"18","id":"obj1","revision":1},"position_key":"pos-r"}},
+      "response":{"tab_id":"tab1","epoch":3,"request_id":"e5","status":"refresh_scope","reason":"refresh","remedy":"reopen"}
+    },
+    {
+      "after":"to_replay","change":"另作不撤 gr1 的合法对照，未用 hr 恰到 00:05:01.000Z。","http":422,
+      "request":{"tab_id":"tab1","epoch":3,"request_id":"e6","page":"replay","purpose":"review","handoff_key":"hr"},
+      "response":{"tab_id":"tab1","epoch":3,"request_id":"e6","status":"blocked","reason":"expired","remedy":"reopen"}
+    }
+  ]
+}

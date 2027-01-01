@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>帝国学院 · 系统工程台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect fill='%23101D2C' width='40' height='40' rx='8'/%3E%3Cpath fill='%2366E5C2' d='M6 10h5v6h5V6h8v10h5v-6h5v21l-14 4L6 31z'/%3E%3Cpath fill='%23101D2C' d='M16 34v-9q4-7 8 0v9z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="sim.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" id="skip">跳到正文</a>
+  <aside id="rail" aria-label="工程台">
+    <div class="brand">
+      <svg width="42" height="44" viewBox="0 0 42 44" fill="none" aria-hidden="true">
+        <path d="M2 13v21l19 7 19-7V13M2 24l10 3m18 0 10-3" stroke="#66e5c2" stroke-width="2.1"/>
+        <path d="M6 10h4v4h3v-4h3v10l-10-3zm30 0h-4v4h-3v-4h-3v10l10-3zM17 4h3v3h2V4h3v16l-4 2-4-2Z" fill="#66e5c2"/>
+        <path d="M6 20l15 5 15-5v11l-11 4v-5l-4-3-4 3v5L6 31z" fill="#f0f5f8"/>
+      </svg>
+      <div><strong>帝国学院</strong><small>系统工程台</small></div>
+      <button id="closeNav" type="button" aria-label="关闭导航">×</button>
+    </div>
+    <nav id="nav" aria-label="视图"></nav>
+    <div class="rail-foot"><span class="lamp"></span> 本地运行<span class="dim">离线</span></div>
+  </aside>
+  <div id="shade" hidden></div>
+  <div id="surface">
+    <header class="bar">
+      <button id="menu" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="rail">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M3 5h18M3 12h18M3 19h18"/></svg>
+      </button>
+      <span class="crumb">工程控制台</span><span class="slash" aria-hidden="true">/</span><strong id="where"></strong>
+      <span class="demo"><i class="lamp"></i>合成演练</span>
+      <button type="button" data-action="reset" id="reset">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
+        <span>重置<span class="long">演练</span></span>
+      </button>
+    </header>
+    <div id="feedback" role="status" aria-live="polite" aria-atomic="true" data-code=""></div>
+    <main id="main" tabindex="-1"><noscript>请在本地浏览器启用 JavaScript 后打开本页。</noscript></main>
+  </div>
+</body>
+</html>
