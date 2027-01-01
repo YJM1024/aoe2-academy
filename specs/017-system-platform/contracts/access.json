@@ -1,0 +1,147 @@
+{
+  "schema": "017.access.r1",
+  "purpose": "D 内部决策字典及合成反例。沿 core.json 字段记法。字段表为显式输入，服务另查 access.md §1–3 要求的权威记录。fixture 只列重算变量，非 HTTP 入参或生产凭据。",
+  "types": {
+    "Window": {"from_at":"Utc","until_at":"Utc"},
+    "Membership": {"tenant":"Key","org_id":"Key","team_id?":"Key","account_id":"Key","identity_generation":"Pos","generation":"Pos","basis_ref":"Ref","valid":"Window","revoked_at?":"Utc"},
+    "Session": {"account_id":"Key","person_id":"Key","identity_generation":"Pos","account_generation":"Pos","session_generation":"Pos","credential_hash":"Sha256","valid":"Window","idle_until":"Utc","policy_ref":"Ref","revoked_at?":"Utc"},
+    "Grant": {"pin":"GrantPin","issuer_id":"Key","issuer_identity_generation":"Pos","grantee_id":"Key","identity_generation":"Pos","resource":"Ref","role":"Key","operations":"Key+","purposes":"Key+","constraint":"007.W11Constraint","valid":"Window","basis_ref":"Ref","parents":"GrantPin[]","revoked_at?":"Utc"},
+    "Link": {"link_ref":"Ref","pin":"GrantPin","target":"Ref","locator_hash":"Sha256","subset":"007.W11Subset","valid":"Window","revoked_at?":"Utc"},
+    "Service": {"service_ref":"Ref","policy_ref":"Ref","environment":"Key","instance":"Key","audience":"Key","space_id":"Key","generation":"Pos","actions":"Key+","purpose":"Key","scope_ref":"Ref","valid":"Window","revoked_at?":"Utc"},
+    "Human": {"session_ref":"Ref","authority":"Authority","roles":"GrantPin+","memberships":"Ref[]","link_ref?":"Ref"},
+    "Delegated": {"service":"Service","authority":"Authority","identity_generation":"Pos","mandate_ref":"Ref","work_ref":"Ref","holder_generation":"Pos","expires_at":"Utc"},
+    "Check": {"space_id":"Key","actor":"Human|Delegated|Service","action":"Key","purpose":"Key","target":"Ref","projection_ref":"Ref","origin_ref?":"Ref","view?":"View","stage":"Stage"},
+    "Stage": ["lookup","accept","dispatch","select","commit","release","deliver","chunk","confirm","restore"],
+    "Decision": ["Permit","Restricted","Refresh","UnavailableService"],
+    "Permit": {"decision_ref":"Ref","binding_ref":"Ref","allowed_projection_ref":"Ref","expires_at":"Utc","audit_ref":"Key"},
+    "Block": {"target":"Ref","generation?":"Pos","event_id":"Key","disposition_ref":"Ref","blocked_at":"Utc"},
+    "Transfer": {"transfer_id":"Key","local_ref":"Ref","basis_ref":"Ref","manifest_hash":"Sha256","allowed_projection_ref":"Ref","expires_at":"Utc","state":"TransferState"},
+    "TransferState": ["quarantined","active","blocked"],
+    "Copy": {"location_code":"Key","operator_id":"Key","state":"CopyState","retry_count":"Count","proof_ref?":"Ref","reason_code?":"Key","review_at?":"Utc"},
+    "CopyState": ["pending","processing","failed","removed","retained_isolated"],
+    "Disposition": {"request_key":"Key","scope_ref":"Ref","target":"Ref","pin?":"GrantPin","action":"Key","blocked_at":"Utc","copies":"Copy[]","retained_refs":"Ref[]","external_refs":"Ref[]","state":"007.W11DispositionState","retry_count":"Count","completed_at?":"Utc"}
+  },
+  "rules": {
+    "notation": "除显式 space_id，均取所属登记的空间。007.* 取 ../../007-professional-workbench/contracts/api.json 的 types。Ref 为同域固定修订。identity_generation 锁账号对应的实际人代次，issuer_identity_generation 固定签发时身份。旧许可在账号重新绑定后不继承。GrantPin 只取 N37。枚举、类型和时间窗严格核，权限集合非空去重。全序依据服务提交序，同毫秒不按客户端先后判。",
+    "registry": ["N35","N36","N37","N38","ER07","organization","team","membership","session","service_principal","service_policy","transfer_receipt"],
+    "actor": "三支恰一，浏览器为 Human，受托服务为 Delegated，独立服务为 Service。各主体由可信入口构造，禁止客户端指定。未受托服务没有个人动作。scope_ref 冻结获准资源、接收方及可用范围。mandate_ref 指定委托者、原岗位及许可、计划、运行、尝试和期限。work_ref 为含片及步的固定工作单。",
+    "projection": "projection_ref 由领域方签发，固定目标、来源、实读、字段、视角、截止、揭晓、用途和发布向量。继承入口时须给 origin_ref，视图请求须给 view。许可上限、原入口和时限取交集。每个目标、每段出口重验。批量明确点名任一不满足则整单拒绝。",
+    "decision": "仅 Permit 携带 Permit 投影供同一次检查，binding_ref 记录完整核准依据。Restricted 在公共门面为 unavailable。Refresh 只用于原权及现权完整的过期上下文。UnavailableService 用于系统不可用。服务端审批结果不能续作下一次权限。",
+    "block": "N37 必带原代，其他禁止目标不得带 generation。N38 仅限 link_kinds。新代禁止复用旧链，代次与修订分别校验。ER07 的 blocked_at 为同写提交时刻。",
+    "transfer": "同一 transfer_id 两端各记本地 Transfer。源端 local_ref 指导出件，目标端指本地新登记，凭据目录锁双方及源授权。核清后成对提交 active 才能读，blocked 终态。断链关相关读。",
+    "copies": "removed 必有凭据，failed 必有原因与复查时间，retained_isolated 必有隔离凭据、复查时间和对应 retained_refs 中的依据。完成须核齐全部受管位置并反查禁读，且仅完成态有 completed_at。外部未知单列。",
+    "link_kinds": ["19","69","N29","70","71","N30","N31","72","73","74","N34","44","45","46","47","48","49","50","51","35","21"]
+  },
+  "fixture": {
+    "base": "core.json#/fixture",
+    "assumptions": "各例独立重置。仅指定变动，其他身份、岗位、上游、来源派生、观测、发布、服务时钟、审计和出口均已核。gr1、gr2 分别给 u1、u2 的 res1 消费许可。生产链不依赖这两项。u1 需有效 team1 名册，u2 仅需独立成员资格。授权原代与 core.readers 相同。另签代次在旧代已封或到期后，由有权方另核，使用新会话视图。枚举短名仅作演算索引。",
+    "space_id": "s1",
+    "resource": {"kind":"N22","id":"res1","revision":1},
+    "source": {"kind":"19","id":"src1","revision":1},
+    "action": "read",
+    "purpose": "review",
+    "fields": ["answer"],
+    "observer": {"kind":"17","id":"seat1","revision":1},
+    "cutoff": [9000,2],
+    "grants": {
+      "a": {"account":"u1","person":"p01","pin":{"grant_ref":{"kind":"N37","id":"gr1","revision":1},"generation":1},"from_at":"2027-01-01T00:00:00.000Z","until_at":"2027-01-02T00:00:00.000Z","member":"team1"},
+      "b": {"account":"u2","person":"p02","pin":{"grant_ref":{"kind":"N37","id":"gr2","revision":1},"generation":1},"from_at":"2027-01-01T00:00:00.000Z","until_at":"2027-01-02T00:00:00.000Z","member":"independent"},
+      "c": {"account":"u1","person":"p01","pin":{"grant_ref":{"kind":"N37","id":"gr1","revision":2},"generation":2},"from_at":"2027-01-01T00:03:00.000Z","until_at":"2027-01-02T00:00:00.000Z","member":"team1"},
+      "d": {"account":"u2","person":"p02","pin":{"grant_ref":{"kind":"N37","id":"gr2","revision":2},"generation":2},"from_at":"2027-01-02T00:00:00.000Z","until_at":"2027-01-03T00:00:00.000Z","member":"independent"}
+    },
+    "times": {"start":"2027-01-01T00:00:00.000Z","revoke":"2027-01-01T00:01:00.000Z","renew":"2027-01-01T00:03:00.000Z","restart":"2027-01-01T01:00:00.000Z","next":"2027-01-02T00:00:00.000Z"},
+    "block": {"target":{"kind":"N37","id":"gr1","revision":1},"generation":1,"event_id":"revoke-a","disposition_ref":{"kind":"ER07","id":"e1","revision":1},"blocked_at":"2027-01-01T00:01:00.000Z"},
+    "api": "api.json C1–C5。W01 工作单与安全回执权在 u1 侧随 a 失效。uA 另有 manage 和安全回执权，撤权回执 rcA 与 e1 绑定。"
+  },
+  "read_cases": [
+    {"id":"D01","at":"start","try":["a","b"],"allow":["a","b"]},
+    {"id":"D02","at":"revoke","block_a":true,"try":["a","b"],"allow":["b"]},
+    {"id":"D03","at":"revoke","block_source":true,"try":["a","b"],"allow":[]},
+    {"id":"D04","at":"renew","block_a":true,"try":["a","b","c"],"allow":["b","c"]},
+    {"id":"D05","at":"renew","block_a":true,"block_source":true,"try":["a","b","c"],"allow":[]},
+    {"id":"D06","at":"start","left":"team1","try":["a","b"],"allow":["b"]},
+    {"id":"D07","at":"start","space_id":"s2","try":["a","b"],"allow":[]},
+    {"id":"D08","at":"start","action":"export","try":["a","b"],"allow":[]},
+    {"id":"D09","at":"start","purpose":"training","try":["a","b"],"allow":[]},
+    {"id":"D10","at":"start","fields":["answer","private_comment"],"try":["a","b"],"allow":[]},
+    {"id":"D11","at":"start","account":"u2","person":"p02","try":["a","b"],"allow":["b"]},
+    {"id":"D12","at":"start","account":"u1-alias","person":"p01","try":["a"],"allow":[]},
+    {"id":"D13","at":"restart","block_a":true,"try":["a","b"],"allow":["b"]},
+    {"id":"D14","at":"next","block_a":true,"try":["a","b","d"],"allow":["d"]},
+    {"id":"D15","at":"revoke","block_a":true,"try":["c"],"allow":[]},
+    {"id":"D16","at":"start","observer":{"kind":"17","id":"seat2","revision":1},"try":["a","b"],"allow":[]},
+    {"id":"D17","at":"start","resource":{"kind":"N22","id":"res1","revision":2},"try":["a","b"],"allow":[]}
+  ],
+  "controlled_link": {
+    "given":"独立教学例，已核 71/Q1@1 专用权，非 res1 的 N38。授权子集含单刻及同刻组，组次是题本身的冻结属性。",
+    "account":"u1","space_id":"s1","purpose":"training","target":{"kind":"71","id":"Q1","revision":1},
+    "grant":{"grant_ref":{"kind":"N37","id":"lesson","revision":7},"generation":7},
+    "link_ref":{"kind":"N38","id":"lesson-link","revision":1},
+    "from_at":"2027-01-01T00:00:00.000Z","until_at":"2027-01-01T00:10:00.000Z","point":[1512000,1],
+    "checks":[
+      {"at":"2027-01-01T00:00:00.000Z","allowed":true},
+      {"at":"2027-01-01T00:00:00.000Z","account":"u2","allowed":false},
+      {"at":"2027-01-01T00:00:00.000Z","point":[1512000,2],"allowed":false},
+      {"at":"2027-01-01T00:10:00.000Z","allowed":false},
+      {"at":"2027-01-01T00:00:05.000Z","link_revoked":true,"allowed":false},
+      {"at":"2027-01-01T00:00:05.000Z","current_generation":8,"allowed":false}
+    ]
+  },
+  "correction": {
+    "given":"同一 s1、u1、claim 的独立分支。op1 已受理。其他操作键均指新事项，独立通过来源认重、岗位、材料、前版及当前会话检查。仅比较身份和操作键，已有意图同文。",
+    "intent":{"operation_key":"op1","person":"p01","identity_generation":1,"receipt":"rc1"},
+    "checks":[
+      {"operation_key":"op1","person":"p01","identity_generation":1,"result":"rc1"},
+      {"operation_key":"op1","person":"p03","identity_generation":2,"result":"unavailable"},
+      {"operation_key":"op1","person":"p01","identity_generation":3,"result":"unavailable"},
+      {"operation_key":"op-new","person":"p03","identity_generation":2,"result":"new"}
+    ]
+  },
+  "controlled_transfer": {
+    "given":"独立分支，s1 把已获准再登记的局部投影批 x1 交 s2，双方共用同一权威写序。新件不能凭名称与本地旧件合并。",
+    "id":"x1","source":{"space_id":"s1","ref":{"kind":"21","id":"f1","revision":1}},
+    "target":{"space_id":"s2","ref":{"kind":"19","id":"local-export","revision":1}},
+    "required":["source_export","target_intake","both_receipts","same_order","lineage_intact","source_live","target_permit"],
+    "checks":[{"missing":[],"can_read":true},{"missing":["both_receipts"],"can_read":false},{"missing":["source_live"],"can_read":false},{"missing":["target_permit"],"can_read":false}]
+  },
+  "lineage": {
+    "given":"合成依赖投影，每键指向必需的全部直接上游。source、gr1、gr2 分别为 core 的 src1、a、b。x1 是以独立转交资格从同源事实导入 s2 的受控批，图在受限目录解析，业务侧无跨空间 Ref。n38 另签在 21 上，独立于 gr1。paid 为已产生且另有保留及核账权的最小收费依据。offline 是已合法取走的独立外部副本，单列，不参与受控闭包。",
+    "needs": {
+      "source":[],"team1":[],"producer":["source"],"fact":["source"],"result":["producer","fact"],
+      "gr1":["team1"],"gr2":[],"view1":["gr1","result"],"view2":["gr2","result"],
+      "chunk1":["view1"],"notice1":["gr1","result"],"rc1":["gr1","result"],"cache2":["view2"],
+      "lessonGrant":["fact"],"n38":["lessonGrant"],"viaLink":["n38"],"direct":["lessonGrant"],
+      "exportGrant":["fact"],"x1":["exportGrant"],"s2read":["x1"],"paid":[],"other":[]
+    },
+    "checks":[
+      {"blocked":["gr1"],"affected":["gr1","view1","chunk1","notice1","rc1"]},
+      {"blocked":["n38"],"affected":["n38","viaLink"]},
+      {"blocked":["lessonGrant"],"affected":["lessonGrant","n38","viaLink","direct"]},
+      {"blocked":["exportGrant"],"affected":["exportGrant","x1","s2read"]},
+      {"blocked":["source"],"affected":["source","producer","fact","result","view1","view2","chunk1","notice1","rc1","cache2","lessonGrant","n38","viaLink","direct","exportGrant","x1","s2read"]}
+    ]
+  },
+  "personal_export": {
+    "given":"独立合成清单，S02 自选原件登记与学习。附件仅含已核局部摘要投影。以完整记录比对，不将真实协议缩为本例。",
+    "expected":[{"item":"i1","revision":1,"category":"原件登记","body":{"label":"训练甲"}},{"item":"i2","revision":2,"category":"学习","body":{"attempt":1,"attachments":[{"item":"a1","label":"摘要一"}]}}],
+    "actual":[{"item":"i2","revision":2,"category":"学习","body":{"attempt":1,"attachments":[{"item":"a1","label":"摘要一"}]}},{"item":"i1","revision":1,"category":"原件登记","body":{"label":"训练甲"}}],
+    "mutations":["漏一条","重复一条","附件新增第三方标识","同键改首答次数"],
+    "allowed":[true,false,false,false,false]
+  },
+  "recovery": {
+    "given":"独立恢复分支。基线 40，独立最新已提交序为 43。41 撤 gr1，42 清理旧导出，43 确认清理。恢复至同日 01:00，已隔离旧主，其余条件同 D13。",
+    "base":40,"latest":43,"log":[41,42,43],"required_blocks":["root-1","part-1","part-2"],
+    "checks":[
+      {"ready":true},
+      {"log":[41,43],"ready":false},
+      {"log":[41,42],"ready":false},
+      {"latest_proof":false,"ready":false},
+      {"applied_block":false,"ready":false},
+      {"present":["root-1","part-1"],"ready":false},
+      {"old_primary_fenced":false,"ready":false},
+      {"pending_managed":1,"ready":false},
+      {"index_complete":false,"ready":false},
+      {"legal_control_ok":false,"ready":false}
+    ]
+  }
+}

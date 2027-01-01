@@ -1,0 +1,32 @@
+{
+  "version": "G1",
+  "profiles": [
+    {"id":"local","games":1,"full_games":1,"copies":1,"sessions":1,"tabs":1,"rps":1,"imports_min":0,"slots":1,"service_s":30,"minutes_month":1,"nodes":1,"host_cores":4,"host_gib":12,"worker_cores":4,"worker_gib":12,"pool_gib":64,"scratch_gib":32,"disk_mib_s":128,"network_mib_s":64,"model_slots":1,"review_h":0},
+    {"id":"100k","games":100000,"full_games":100000,"copies":3,"sessions":20,"tabs":1,"rps":10,"imports_min":3,"slots":2,"service_s":30,"minutes_month":1800,"nodes":1,"host_cores":16,"host_gib":64,"worker_cores":8,"worker_gib":32,"pool_gib":24576,"scratch_gib":128,"disk_mib_s":128,"network_mib_s":128,"model_slots":1,"review_h":4},
+    {"id":"1m","games":1000000,"full_games":1000000,"copies":3,"sessions":80,"tabs":1,"rps":40,"imports_min":12,"slots":8,"service_s":30,"minutes_month":1800,"nodes":4,"host_cores":16,"host_gib":64,"worker_cores":8,"worker_gib":32,"pool_gib":245760,"scratch_gib":512,"disk_mib_s":256,"network_mib_s":256,"model_slots":2,"review_h":10},
+    {"id":"10m","games":10000000,"full_games":10000000,"copies":3,"sessions":200,"tabs":1,"rps":100,"imports_min":48,"slots":32,"service_s":30,"minutes_month":1800,"nodes":16,"host_cores":16,"host_gib":64,"worker_cores":8,"worker_gib":32,"pool_gib":2359296,"scratch_gib":2048,"disk_mib_s":512,"network_mib_s":1024,"model_slots":4,"review_h":40},
+    {"id":"multi","games":1000000,"full_games":1000000,"copies":3,"sessions":500,"tabs":2,"rps":250,"imports_min":12,"slots":8,"service_s":30,"minutes_month":1800,"nodes":4,"host_cores":16,"host_gib":64,"worker_cores":8,"worker_gib":32,"pool_gib":245760,"scratch_gib":512,"disk_mib_s":256,"network_mib_s":256,"model_slots":2,"review_h":20}
+  ],
+  "storage": {
+    "raw_mib":32,"state_mib":128,"projection_mib":2,"index_kib":64,
+    "history_pct":2,"rewrite_mib":2,"audit_kib":2,"wal_gib":1,"archive_pct":1,
+    "objects":100,"calls_per_object":5,"value_b":256,"reads_per_value":3,"read_b":64,"evidence_per_value":2,"evidence_b":96,"reverse_b":64,
+    "candidates":20,"candidate_b":256,"attempt_kib":4
+  },
+  "load": {
+    "burst":2,"burst_s":300,"recover_s":600,"slot_cores":2,"slot_gib":2,
+    "frames":1,"request_kib":32,"control_kib":1,"tab_kib":128,"clear_scopes":3,
+    "request_cpu_ms":12,"control_cpu_us":500,"host_fixed_gib":4,"inflight_mib":32,
+    "writer_us":2000,"import_tx":8,"model_tx":6,"rtt_ms":20,"model_wire_kib":16
+  },
+  "model": {
+    "items_per_import":2,"reuse_pct":25,"pack":4,"retry_pct":10,"unknown_pct":5,
+    "remote_s":10,"rpm":60,"tpm":9000,
+    "input_total":120,"cached":20,"output":20,"reasoning":5,
+    "input_bound":120,"cached_bound":40,"output_bound":30
+  },
+  "rates": {
+    "storage_mu_gib_month":20,"cpu_mu_core_h":50,"transfer_mu_gib":5,"review_mu_h":2000,
+    "fresh_mu_token":2,"cached_mu_token":1,"output_mu_token":4
+  }
+}
