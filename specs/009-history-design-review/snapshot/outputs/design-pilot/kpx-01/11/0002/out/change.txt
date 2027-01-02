@@ -1,0 +1,126 @@
+离线内部验算。列号从1起，V值变 D凭据或依赖变 R复算不变 .留用
+1=exception 2=g1.time 3=short 4=FG-01/A 5=FG-02/A 6=FG-02/B 7=FG-03/A 8=FG-04/A 9=FG-05/A 10=FG-06/A 11=sample 12=rates 13=limits 14=scan0 15=scan1 16=find.A 17=find.B 18=find.C 19=find.D 20=group 21=lineage 22=test 23=X22.c 24=X22.d 25=g2.time 26=G1.case 27=X21.a 28=version 29=frame 30=slope 31=X21.b 32=X21.c 33=index 34=cache 35=export 36=card
+基线 36 f90fab3a9f5b
+基线核对 {'adopt': [4, 6], 'presence': [3, 5], 'choices': ['FG-01/A', 'FG-02/A', 'FG-02/B', 'FG-03/A', 'FG-04/A', 'FG-05/A'], 'games': ['FG-01', 'FG-02', 'FG-03', 'FG-04', 'FG-05'], 'violations': ['FG-02/B'], 'gaps': ['FG-04/A'], 'pending': []} 跨版(行程差,模拟余量) (8000, -2000)
+初始空查 ('cut', 'U/risk/[100000,104000)', 'empty', 0) ('patch', 'G1/outer/FG-01/A/terrain;有效于1512000', 'empty', 0)
+步骤 变化输入 逐键结果 重算数 全量差异 同版摘要
+01 next ..............V..................... 1 差异 0 同版 13bd25c39464
+故障注入 cut→scan0 拦截 X22.c,X22.d,find.A,group,lineage,scan0,test 禁止切换
+02 cut .............V.V...VVVVV............ 7 差异 0 同版 003a82a8d807
+  实读 test end.A,end.B,group 未读 N27,end.C,end.D
+  N18 [('N18', 'A', 102000, 105000, ['转向', '走外路']), ('N18', 'B', 102000, 105000, ['转向', '走外路']), '近似异类', '收报未判'] 命中 ('cut', 'U/risk/[100000,104000)', 'scan', 1)
+  提案 ({'A': ('A',), 'B': ('B',)}, 'ER02', {}) ('触发变体候选', {'witnesses': {'A': (('A', 147000),), 'B': (('B', 151000),)}, 'decisions': {}, 'support': ['A'], 'violations': ['B'], 'unknown': [], 'conflicts': [], 'prefix_pending': []}, '只供研究', {'A': ('A',), 'B': ('B',)})
+03 end.B .....................VVV............ 3 差异 0 同版 19dde0673e56
+04 end.B,family ....................VVVV............ 4 差异 0 同版 25cec21848f4
+故障注入 pov→find.A 拦截 X22.c,X22.d,find.A,group,lineage,test 禁止切换
+05 pov ...............V...VVVVV............ 6 差异 0 同版 70cb5e695bf5
+  实读 find.A V.receipt,pov,pre.A 未读 scan0
+  实读 test end.B,group 未读 N27,end.A,end.C,end.D
+故障注入 cut→scan0 拦截 scan0 仅凭据
+06 cut .............D...................... 1 差异 0 同版 06c239016a22
+07 pov,review ...............V...VVVVV............ 6 差异 0 同版 c3d34b10cd43
+  实读 find.A pov,pre.A,scan0 未读 V.receipt
+  实读 test group 未读 N27,end.A,end.B,end.C,end.D
+08 pre.B,review ................V..VVVVV............ 6 差异 0 同版 f0fd9628185c
+  实读 test N27,end.A,end.B,group 未读 end.C,end.D
+  并根 ({'A': ('A', 'B')}, '不足两根', {}) {'witnesses': {'A': (('A', 147000), ('B', 151000))}, 'decisions': {}, 'support': [], 'violations': [], 'unknown': [], 'conflicts': ['A'], 'prefix_pending': []}
+故障注入 end.B→test 拦截 X22.c,X22.d,test 禁止切换
+08a end.B .....................VVV............ 3 差异 0 同版 b98a3a825948
+  换证 {'witnesses': {'A': (('A', 147000), ('B', 170000))}, 'decisions': {}, 'support': [], 'violations': [], 'unknown': [], 'conflicts': ['A'], 'prefix_pending': []}
+故障注入 N27→test 拦截 X22.c,X22.d,test 禁止切换
+08b N27 .....................VVV............ 3 差异 0 同版 c810165a491e
+  独立裁决 {'witnesses': {'A': (('A', 147000), ('B', 170000))}, 'decisions': {'A': 'N27/标注@1'}, 'support': [], 'violations': ['A'], 'unknown': [], 'conflicts': [], 'prefix_pending': []}
+08c end.A .....................VVV............ 3 差异 0 同版 3486cca882b2
+  换任一原票原裁决失效 {'witnesses': {'A': (('A', 147001), ('B', 170000))}, 'decisions': {}, 'support': [], 'violations': [], 'unknown': [], 'conflicts': ['A'], 'prefix_pending': []}
+08d N27,end.A .....................VVV............ 3 差异 0 同版 b98a3a825948
+08e end.A .....................VVV............ 3 差异 0 同版 75f8865b79e1
+  实读 test end.A,end.B,group 未读 N27,end.C,end.D
+08f end.A .....................VVV............ 3 差异 0 同版 ca16c374295f
+08g end.B .....................VVV............ 3 差异 0 同版 bf2e3b591105
+08h B.receipt,end.A,end.B ................V..VVVVV............ 6 差异 0 同版 685b0191d7c3
+  实读 test group 未读 N27,end.A,end.B,end.C,end.D
+08i B.receipt ................V..VVVVV............ 6 差异 0 同版 f0fd9628185c
+  实读 test N27,end.A,end.B,group 未读 end.C,end.D
+09 family,pre.B ................V..VVVVV............ 6 差异 0 同版 a416a52a2d42
+  实读 test end.A,end.B,group 未读 N27,end.C,end.D
+  拆回独立根 ({'A': ('A',), 'B': ('B',)}, 'ER02', {}) {'witnesses': {'A': (('A', 147000),), 'B': (('B', 151000),)}, 'decisions': {}, 'support': ['A'], 'violations': ['B'], 'unknown': [], 'conflicts': [], 'prefix_pending': []}
+09a B.receipt ................V..VVVVV............ 6 差异 0 同版 a23b99c5ca86
+  实读 test end.A,group 未读 N27,end.B,end.C,end.D
+09b B.receipt,pre.B ................D..DDDDD............ 6 差异 0 同版 854c66df16d0
+09c pre.B ................V..VVVVV............ 6 差异 0 同版 a416a52a2d42
+  实读 test end.A,end.B,group 未读 N27,end.C,end.D
+故障注入 P14.4→X22.d 拦截 X22.d 禁止切换
+09d P14.4 .......................V............ 1 差异 0 同版 00569a1d2f1f
+故障注入 patch→exception 拦截 FG-01/A,G1.case,X21.a,X21.b,X21.c,cache,card,exception,export,index,limits,rates,sample,version 禁止切换
+10 patch V..V......DDD............VVV..VVVVVV 14 差异 0 同版 dbad29f0f310
+  边界 ('bookB@1', 1, 6000) (0, 'no', 22000) {'adopt': [4, 6], 'presence': [3, 5], 'choices': ['FG-01/A', 'FG-02/A', 'FG-02/B', 'FG-03/A', 'FG-04/A', 'FG-05/A'], 'games': ['FG-01', 'FG-02', 'FG-03', 'FG-04', 'FG-05'], 'violations': ['FG-02/B'], 'gaps': ['FG-04/A'], 'pending': []}
+10a patch V..V......DDD............VVV..VVVVVV 14 差异 0 同版 967fc25e10e9
+11 patch V..V......VVD............VVV..VVVVVV 14 差异 0 同版 5a7d453a8919
+  失效 (-1, '不合格', 22000) {'adopt': [4, 5], 'presence': [3, 4], 'choices': ['FG-02/A', 'FG-02/B', 'FG-03/A', 'FG-04/A', 'FG-05/A'], 'games': ['FG-02', 'FG-03', 'FG-04', 'FG-05'], 'violations': ['FG-02/B'], 'gaps': ['FG-04/A'], 'pending': []}
+12 allow05,patch V..V....V.VVD............VVV..VVVVVV 15 差异 0 同版 8199cfce1999
+  同率异集 {'adopt': [4, 5], 'presence': [3, 4], 'choices': ['FG-01/A', 'FG-02/A', 'FG-02/B', 'FG-03/A', 'FG-04/A'], 'games': ['FG-01', 'FG-02', 'FG-03', 'FG-04'], 'violations': ['FG-02/B'], 'gaps': ['FG-04/A'], 'pending': []}
+13 allow05 ........V.VVD.............D....DDDDD 10 差异 0 同版 94c78ae9fb85
+故障注入 sig.FG-02/B→FG-02/B 拦截 FG-02/B,X21.a,X21.c,cache,card,export,index,limits,rates,sample 仅凭据
+13a sig.FG-02/B .....D....DDD.............D....DDDDD 10 差异 0 同版 c88ad9dd41d5
+  有实启正证 (4000, 'yes', 3000) {'adopt': [4, 6], 'presence': [3, 5], 'choices': ['FG-01/A', 'FG-02/A', 'FG-02/B', 'FG-03/A', 'FG-04/A', 'FG-05/A'], 'games': ['FG-01', 'FG-02', 'FG-03', 'FG-04', 'FG-05'], 'violations': ['FG-02/B'], 'gaps': ['FG-04/A'], 'pending': []}
+13b sig.FG-02/B .....D....DDD.............D....DDDDD 10 差异 0 同版 1624f3eb1698
+13c sig.FG-02/B .....V....VVV.............V....VVVVV 10 差异 0 同版 21defbd6edf5
+13d sig.FG-02/B .....D....DDD.............D....DDDDD 10 差异 0 同版 b16bacfb047d
+13e sig.FG-02/B .....V....VVD.............V....VVVVV 10 差异 0 同版 8263c0a610d1
+13f sig.FG-02/B .....V....VVV.............V....VVVVV 10 差异 0 同版 94c78ae9fb85
+故障注入 X21.a→X21.c 拦截 X21.c,cache,card,export,index 禁止切换
+13g sig.FG-02/B .....V....VVV.............V....VVVVV 10 差异 0 同版 fd8fd008ec50
+  只改终点 ('未证', []) {'original': {'protocol': 'R-FERRY/G1', 'necessary': 'R+T≤D（外路畅通、同速、启动已计）', 'case': (1512000, 1560000, 42000, 6000), 'parameter': '外路耗时毫秒', 'claim': '及时启动外路必达', 'finding': '未证', 'violations': [], 'evidence': {}, 'positive': ['FG-02/A', 'FG-02/B', 'FG-03/A'], 'gaps': ['FG-04/A', 'FG-06/A']}, 'margin': -2000, 'action': '时间重估', 'holdout': ('G2/留出@1', '缺独立留出', None), 'review': ('G1→G2@1', '复审未结', ('index', 'cache', 'export', 'card')), 'boundary': '不扩域', 'claim': '必达未证'}
+13h sig.FG-02/B .....V....VVD.............V....VVVVV 10 差异 0 同版 c6b0460bf7f0
+索引单查 limits→X21.a 另路重算使逐键差异0，核对实读发现缺1边，拒绝该索引
+故障注入 rates→limits 拦截 X21.a,X21.c,cache,card,export,index,limits 禁止切换
+13i sig.FG-02/B .....V....VVV.............V....VVVVV 10 差异 0 同版 94c78ae9fb85
+故障注入 P13.4→X21.c 拦截 X21.c,cache,card,export,index 禁止切换
+13j P13.4 ...............................VVVVV 5 差异 0 同版 48af4a8df95e
+故障注入 P14.3→X21.c 拦截 X21.c,cache,card,export,index 禁止切换
+13k P14.3 ...............................VVVVV 5 差异 0 同版 ca2cd423e673
+13l P13.4,P14.3 ...............................VVVVV 5 差异 0 同版 a886767705f0
+  修订实读 ['P13.4', 'P14.3', 'X21.a', 'X21.b'] 原版见证 {'FG-02/B': ('yes', 3000)}
+14 control .................................... 0 差异 0 同版 a886767705f0
+故障注入 mode→X21.b 拦截 X21.b,X21.c,cache,card,export,index 禁止切换
+15 mode ............................VVVVVVVV 8 差异 0 同版 365a3b5ba65b
+  实读 X21.b frame,mode,slope,version 未读 -
+故障注入 X21.b→X21.c 拦截 X21.c,cache,card,export,index 禁止切换
+16 control .............................VVVVVVV 7 差异 0 同版 c24de68072c9
+  镜像对照 [(8000, -2000), (1, '连通相同', 0), (3, '可隔离')] {'original': {'protocol': 'R-FERRY/G1', 'necessary': 'R+T≤D（外路畅通、同速、启动已计）', 'case': (1512000, 1560000, 42000, 6000), 'parameter': '外路耗时毫秒', 'claim': '及时启动外路必达', 'finding': '否定必达', 'violations': ['FG-02/B'], 'evidence': {'FG-02/B': ('yes', 3000)}, 'positive': ['FG-02/A', 'FG-03/A'], 'gaps': ['FG-04/A', 'FG-06/A']}, 'margin': -2000, 'action': '时间重估', 'holdout': ('G2/留出@3', '缺独立留出', None), 'review': ('G1→G2@3', '复审未结', ('index', 'cache', 'export', 'card')), 'boundary': '不扩域', 'claim': '禁用必达'}
+17 map2 ............................VVVVVVVV 8 差异 0 同版 17f2e65df5ae
+18 map2 ............................VDVDVVVV 8 差异 0 同版 c050bd4728c3
+19 map2 ............................VVVDVVVV 8 差异 0 同版 1f940186b7c7
+20 map2 ............................VDVVVVVV 8 差异 0 同版 c24de68072c9
+20a map1 ............................VVVVVVVV 8 差异 0 同版 53468509fbb4
+20b map1,map2 ............................VDVVVVVV 8 差异 0 同版 7d9789f0a630
+20c map1,map2 ............................DVVVVVVV 8 差异 0 同版 c24de68072c9
+21 scope ........................V..VVVVVVVVV 10 差异 0 同版 ba593835d4c2
+  实读 X21.b version 未读 frame,mode,slope
+  实读 X21.c X21.b 未读 P13.4,P14.3,X21.a
+  实读 g2.time permit,scope 未读 north,south
+22 scope ........................V..VVVVVVVVV 10 差异 0 同版 c24de68072c9
+  实读 X21.b frame,mode,slope,version 未读 -
+  实读 X21.c P13.4,P14.3,X21.a,X21.b 未读 -
+  实读 g2.time north,permit,scope 未读 south
+故障注入 permit→g2.time 拦截 X21.b,X21.c,cache,card,export,frame,g2.time,index,slope,version 禁止切换
+23 permit ........................V..VVVVVVVVV 10 差异 0 同版 ddc8ec4851c6
+  实读 X21.b version 未读 frame,mode,slope
+  实读 X21.c X21.b 未读 P13.4,P14.3,X21.a
+  实读 g2.time permit 未读 north,scope,south
+24  .................................... 0 差异 0 同版 ddc8ec4851c6
+  旧代次1与当前代次2不符，拒绝旧结果和回退
+25 permit ........................V..VDDVVDDDD 10 差异 0 同版 907d18e3717b
+  实读 g2.time permit,scope,south 未读 north
+26 permit,south ........................V..VVVVVVVVV 10 差异 0 同版 816b9fe904ec
+  实读 X21.b frame,mode,slope,version 未读 -
+  实读 X21.c P13.4,P14.3,X21.a,X21.b 未读 -
+27 north .................................... 0 差异 0 同版 816b9fe904ec
+28 mode RRRRRRRRRRRRRRRRRRRRRRRRRRRRVVVDVVVV 36 差异 0 同版 09a4c278e631
+  实读 X21.b mode,version 未读 frame,slope
+  恢复 (50000, 'new-survey@2', 4) {'original': {'protocol': 'R-FERRY/G1', 'necessary': 'R+T≤D（外路畅通、同速、启动已计）', 'case': (1512000, 1560000, 42000, 6000), 'parameter': '外路耗时毫秒', 'claim': '及时启动外路必达', 'finding': '否定必达', 'violations': ['FG-02/B'], 'evidence': {'FG-02/B': ('yes', 3000)}, 'positive': ['FG-02/A', 'FG-03/A'], 'gaps': ['FG-04/A', 'FG-06/A']}, 'margin': -2000, 'action': '时间重估', 'holdout': ('G2/留出@3', '缺独立留出', None), 'review': ('G1→G2@3', '复审未结', ('index', 'cache', 'export', 'card')), 'boundary': '不扩域', 'claim': '禁用必达'}
+独立路线变体12组。等时实启路径未知仍为3/5、2/4，X21.a 至四投影留缺口。
+另验缺前提：两窗各去收报、释放、行程、通行依据，保留到场。1753 早于 1754 的实启待核。
+合成重放 57 次，逐键 2052 项一致，重算 421 留用 1631 逐键拦截 15 次漏边，另有1次仅查索引检出。无真实发布或迁移结论。
+发现支路 34 组。缺前缀、身份、回执、整件与错形，未知视角和明确不符分开，恢复后两根同版。
+空间支路 53 组。锚点、高程、通行、模式、对照及两图通行与对照交叉，核原域、四投影、索引与恢复。

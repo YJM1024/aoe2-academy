@@ -1,0 +1,287 @@
+{
+  "given": "C1-resume",
+  "request": {
+    "schema": 1,
+    "request": "resume-01",
+    "op": "wiki",
+    "ref": {
+      "kind": "Technology",
+      "id": "goal",
+      "revision": 1
+    },
+    "scopes": [
+      {
+        "build": {
+          "kind": "GameBuild",
+          "id": "G1",
+          "revision": 1
+        },
+        "ruleset": {
+          "kind": "Ruleset",
+          "id": "standard1",
+          "revision": 1
+        },
+        "data": {
+          "kind": "Recording",
+          "id": "book1",
+          "revision": 1
+        },
+        "event": {
+          "kind": "Release",
+          "id": "pub1",
+          "revision": 1
+        },
+        "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "source": {
+          "kind": "Recording",
+          "id": "layout1",
+          "revision": 1
+        },
+        "source_kind": "导出",
+        "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "perspective": "catalog",
+        "track": "rules",
+        "reveal": "public",
+        "material_class": "synthetic",
+        "read_mode": "current"
+      }
+    ],
+    "purpose": "wiki",
+    "language": "zh-CN",
+    "reader": "session-A",
+    "epoch": 7,
+    "query": {
+      "mode": "evaluate",
+      "field": "research.resume",
+      "context": {
+        "scenario_mode": "hypothetical",
+        "actor": {
+          "kind": "Civilization",
+          "id": "a",
+          "revision": 1
+        },
+        "at_ms": 5000,
+        "state": {
+          "facilities": [
+            {
+              "slot": 1,
+              "type": {
+                "kind": "BuildingType",
+                "id": "lab",
+                "revision": 1
+              },
+              "free_ms": null
+            },
+            {
+              "slot": 2,
+              "type": {
+                "kind": "BuildingType",
+                "id": "lab",
+                "revision": 1
+              },
+              "free_ms": 0
+            }
+          ],
+          "food": 50,
+          "gold": 60,
+          "completed": [],
+          "deadline_ms": 45000,
+          "running": {
+            "task": "drill-a",
+            "generation": 1,
+            "technology": {
+              "kind": "Technology",
+              "id": "A",
+              "revision": 1
+            },
+            "slot": 1,
+            "paid": {
+              "food": 40,
+              "gold": 0
+            },
+            "progress_ms": 5000,
+            "checked_ms": 5000
+          }
+        }
+      }
+    },
+    "sort": "code,ref",
+    "page_size": 10,
+    "cursor": null,
+    "return_to": null
+  },
+  "expect": {
+    "schema": 1,
+    "request": "resume-01",
+    "status": "ok",
+    "ref": {
+      "kind": "Technology",
+      "id": "goal",
+      "revision": 1
+    },
+    "scopes": [
+      {
+        "build": {
+          "kind": "GameBuild",
+          "id": "G1",
+          "revision": 1
+        },
+        "ruleset": {
+          "kind": "Ruleset",
+          "id": "standard1",
+          "revision": 1
+        },
+        "data": {
+          "kind": "Recording",
+          "id": "book1",
+          "revision": 1
+        },
+        "event": {
+          "kind": "Release",
+          "id": "pub1",
+          "revision": 1
+        },
+        "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "source": {
+          "kind": "Recording",
+          "id": "layout1",
+          "revision": 1
+        },
+        "source_kind": "导出",
+        "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "perspective": "catalog",
+        "track": "rules",
+        "reveal": "public",
+        "material_class": "synthetic",
+        "read_mode": "current"
+      }
+    ],
+    "epoch": 7,
+    "historical": false,
+    "data": {
+      "hypothesis": {
+        "route": "B+C",
+        "remaining_ms": [
+          37000,
+          37000
+        ],
+        "finish_ms": [
+          42000,
+          42000
+        ],
+        "margin_ms": [
+          3000,
+          3000
+        ],
+        "feasible": true,
+        "due": {
+          "food": {
+            "value": 50,
+            "unit": "food",
+            "step": 1
+          },
+          "gold": {
+            "value": 60,
+            "unit": "gold",
+            "step": 1
+          }
+        }
+      }
+    },
+    "proof": [
+      {
+        "ref": {
+          "kind": "Evidence",
+          "id": "tech-a",
+          "revision": 1
+        },
+        "side": 0,
+        "locator": "/teaching/tech-a",
+        "precision": "exact",
+        "nature": "synthetic",
+        "track": "rules",
+        "supports": [
+          "/data/hypothesis/route",
+          "/data/hypothesis/remaining_ms",
+          "/data/hypothesis/finish_ms",
+          "/data/hypothesis/margin_ms",
+          "/data/hypothesis/feasible",
+          "/data/hypothesis/due/food",
+          "/data/hypothesis/due/gold"
+        ]
+      },
+      {
+        "ref": {
+          "kind": "Evidence",
+          "id": "route-a",
+          "revision": 1
+        },
+        "side": 0,
+        "locator": "/teaching/route-a",
+        "precision": "exact",
+        "nature": "synthetic",
+        "track": "rules",
+        "supports": [
+          "/data/hypothesis/route",
+          "/data/hypothesis/remaining_ms",
+          "/data/hypothesis/finish_ms",
+          "/data/hypothesis/margin_ms",
+          "/data/hypothesis/feasible",
+          "/data/hypothesis/due/food",
+          "/data/hypothesis/due/gold"
+        ]
+      },
+      {
+        "ref": {
+          "kind": "Evidence",
+          "id": "slots",
+          "revision": 1
+        },
+        "side": 0,
+        "locator": "/teaching/slots",
+        "precision": "exact",
+        "nature": "synthetic",
+        "track": "rules",
+        "supports": [
+          "/data/hypothesis/route",
+          "/data/hypothesis/remaining_ms",
+          "/data/hypothesis/finish_ms",
+          "/data/hypothesis/margin_ms",
+          "/data/hypothesis/feasible"
+        ]
+      }
+    ],
+    "return_key": null,
+    "next": null,
+    "parameters": {
+      "/data/hypothesis/route": [
+        "/query/context",
+        "/ref"
+      ],
+      "/data/hypothesis/remaining_ms": [
+        "/query/context",
+        "/ref"
+      ],
+      "/data/hypothesis/finish_ms": [
+        "/query/context",
+        "/ref"
+      ],
+      "/data/hypothesis/margin_ms": [
+        "/query/context",
+        "/ref"
+      ],
+      "/data/hypothesis/feasible": [
+        "/query/context",
+        "/ref"
+      ],
+      "/data/hypothesis/due/food": [
+        "/query/context",
+        "/ref"
+      ],
+      "/data/hypothesis/due/gold": [
+        "/query/context",
+        "/ref"
+      ]
+    }
+  }
+}

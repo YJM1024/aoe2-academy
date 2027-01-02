@@ -1,0 +1,79 @@
+room HTML d8528cb39327936edae22eb5b14b4304ea84db68c3fd7536c8381fe0039c056e Chrome 159.0.8154.108 file:// offline 2026-12-22T14:54:39.570Z
+1 1440 查阅版独立 #M04 → #m-event=1582 → 点 查路线 → 点 @#w-build-G2 核 50 秒 / G2 无对应案例 / 26:22  g2
+2 1440 判断转版 点 查判断与反例 核 G2 / 25:10  rule
+3 1440 试算带入 点 试算出发 核 预计晚 2 秒 / 原局 G1 / 25:10  
+4 1440 恢复基线 点 @[data-a=bSet][data-key="build"][data-id="G1"] 核 预计提前 6 秒 / 112 骑兵秒  
+5 1440 压线 点 @[data-a="bTick"][data-id="1518000"] 核 压线到达 / 26:00  
+6 1440 精确晚一毫秒 #b-time=25:18.001 → 点 @form[data-a=bExact] button[type=submit] 核 预计晚 0.001 秒 / 26:00.001 排除 压线到达 ms
+7 1440 非法时间 #b-time=25:11 → 点 @form[data-a=bExact] button[type=submit] 核 时间格式或范围有误 排除 预计晚 0.001 秒 
+8 1440 早于新收报 #b-time=25:18 → 点 @form[data-a=bExact] button[type=submit] → #b-bRec=late 核 早于可动 4 秒 / 初始余量 −4 秒 / 不能采用 排除 压线到达 early
+9 1440 显式移位 点 移到最早可动 核 预计晚 4 秒 / 26:04  
+10 1440 初始未变 #b-bRec=now 核 初始余量 +6 秒 / 预计晚 4 秒  
+11 1440 上一步恢复知识 点 @[data-a="actual"] → 点 @.back[data-a=back] → 点 @[data-a="origin"] → 点 @.back[data-a=back] → 点 @.back[data-a=back] 核 G2 / 25:10  
+12 1440 来处仍是 G2 查阅 点 @.back[data-a=back] 核 G2 无对应案例 / 26:22  
+13 1440 缺收报 点 @.back[data-a=back] → #m-pov=other → 点 试算出发 核 缺少本视角 / 42 秒 排除 25:40 / 初始余量 / 西坡少守 
+14 1440 不呈现隐藏实启 #M04 → #m-pov=u → 点 试算出发 核 预计提前 6 秒 排除 定位实启 / 实启 25:40 / 西坡少守 / 26:22 prefix
+15 1440 错版不覆盖 #B02 → 点 @[data-a="bLoad"][data-id="old"] 核 赛制修订不一致  
+16 1440 预置镜头 点 查原版预置现场 核 西坡 2 倍 / 预计晚 4 秒  
+17 1440 窗口草案重开 点 @[data-a="bSave"] → 点 @[data-a="bReset"] → 点 @[data-a="bLoad"][data-id="saved"] 核 预计晚 5 秒  saved
+18 1440 冷开不留草案  核 重开预置现场 排除 重开我的草案 
+19 1440 个人同支 点 多线预算 核 缺 10 木 / 槽位重叠 1 秒 / 人口缺 1  
+20 1440 端点相接 点 @[data-a=bSet][data-key="shift"][data-id="late"] → 点 @[data-a=bSet][data-key="wood"][data-id="110"] 核 人口缺 1 排除 槽位重叠 1 秒 / 缺 10 木 
+21 1440 互斥 点 @[data-a=bSet][data-key="lines"][data-id="split"] 核 两支单选都可负担  solo
+22 1440 团队双派 #B03 核 缺 4  double
+23 1440 在途不能支付 点 @[data-a=bSet][data-key="dispatch"][data-id="west"] → 点 @[data-a=bSet][data-key="cash"][data-id="before"] 核 缺 9 木  
+24 1440 个人超限 点 @[data-a=bSet][data-key="cash"][data-id="after"] → 点 @[data-a=bSet][data-key="floor"][data-id="8"] 核 甲超个人底线  
+25 1440 退路端点 点 @[data-a=bSet][data-key="floor"][data-id="10"] → #b-escape=26 核 余 0 秒，可撤  
+26 1440 晚一毫秒 #b-escape=late 核 无已证退路  
+27 1440 确认接手 #b-escape=26 → 点 @[data-a="bSign"] 核 撤回接力承诺  commit
+28 1440 撤案 点 @[data-a="bSign"] 核 接受已撤回 排除 撤回接力承诺 
+29 1440 首负 #B01 → 点 局间与赛后 核 竞技场 / 余 6 个文明  
+30 1440 首胜 点 @[data-a=bSet][data-key="first"][data-id="win"] 核 四湖 / 余 6 个文明  
+31 1440 连胜 点 @[data-a=bSet][data-key="second"][data-id="win"] 核 已分胜负 / 不再出卡  
+32 1440 无效不扣 点 @[data-a=bSet][data-key="first"][data-id="void"] 核 无效重开 / 余 9 个文明  
+33 1440 复述闭合 点 @[data-a=bSet][data-key="first"][data-id="loss"] → 点 @[data-a=bSet][data-key="revise"][data-id="read"] → 点 @[data-a="bAck"][data-id="甲"] → 点 @[data-a="bAck"][data-id="乙"] → 点 @[data-a="bAck"][data-id="丙"] 核 3 / 3  revise
+34 1440 对手与计划同源 点 回查系列 核 SER-3 / 竞技场  
+35 1440 提前开赛 点 @.back[data-a=back] → 点 @[data-a="startGame"] 核 本局已经开始 排除 竞技场 / 复述 / 25:40 ban
+36 1440 退回仍受限  核 本局已经开始 排除 竞技场 / 复述 
+37 1440 赛后独立核权 点 @[data-a="postSeries"] 核 第二笔晚 2 秒 / 晚 1 秒  
+38 1440 撤首笔 点 @[data-a=bSet][data-key="proofTrack"][data-id="missing"] 核 首差待核 排除 首差 · 第二笔 gap
+1 390 查阅版独立 #M04 → #m-event=1582 → 点 查路线 → 点 @#w-build-G2 核 50 秒 / G2 无对应案例 / 26:22  g2
+2 390 判断转版 点 查判断与反例 核 G2 / 25:10  rule
+3 390 试算带入 点 试算出发 核 预计晚 2 秒 / 原局 G1 / 25:10  
+4 390 恢复基线 点 @[data-a=bSet][data-key="build"][data-id="G1"] 核 预计提前 6 秒 / 112 骑兵秒  
+5 390 压线 点 @[data-a="bTick"][data-id="1518000"] 核 压线到达 / 26:00  
+6 390 精确晚一毫秒 #b-time=25:18.001 → 点 @form[data-a=bExact] button[type=submit] 核 预计晚 0.001 秒 / 26:00.001 排除 压线到达 ms
+7 390 非法时间 #b-time=25:11 → 点 @form[data-a=bExact] button[type=submit] 核 时间格式或范围有误 排除 预计晚 0.001 秒 
+8 390 早于新收报 #b-time=25:18 → 点 @form[data-a=bExact] button[type=submit] → #b-bRec=late 核 早于可动 4 秒 / 初始余量 −4 秒 / 不能采用 排除 压线到达 early
+9 390 显式移位 点 移到最早可动 核 预计晚 4 秒 / 26:04  
+10 390 初始未变 #b-bRec=now 核 初始余量 +6 秒 / 预计晚 4 秒  
+11 390 上一步恢复知识 点 @[data-a="actual"] → 点 @.back[data-a=back] → 点 @[data-a="origin"] → 点 @.back[data-a=back] → 点 @.back[data-a=back] 核 G2 / 25:10  
+12 390 来处仍是 G2 查阅 点 @.back[data-a=back] 核 G2 无对应案例 / 26:22  
+13 390 缺收报 点 @.back[data-a=back] → #m-pov=other → 点 试算出发 核 缺少本视角 / 42 秒 排除 25:40 / 初始余量 / 西坡少守 
+14 390 不呈现隐藏实启 #M04 → #m-pov=u → 点 试算出发 核 预计提前 6 秒 排除 定位实启 / 实启 25:40 / 西坡少守 / 26:22 prefix
+15 390 错版不覆盖 #B02 → 点 @[data-a="bLoad"][data-id="old"] 核 赛制修订不一致  
+16 390 预置镜头 点 查原版预置现场 核 西坡 2 倍 / 预计晚 4 秒  
+17 390 窗口草案重开 点 @[data-a="bSave"] → 点 @[data-a="bReset"] → 点 @[data-a="bLoad"][data-id="saved"] 核 预计晚 5 秒  saved
+18 390 冷开不留草案  核 重开预置现场 排除 重开我的草案 
+19 390 个人同支 点 多线预算 核 缺 10 木 / 槽位重叠 1 秒 / 人口缺 1  
+20 390 端点相接 点 @[data-a=bSet][data-key="shift"][data-id="late"] → 点 @[data-a=bSet][data-key="wood"][data-id="110"] 核 人口缺 1 排除 槽位重叠 1 秒 / 缺 10 木 
+21 390 互斥 点 @[data-a=bSet][data-key="lines"][data-id="split"] 核 两支单选都可负担  solo
+22 390 团队双派 #B03 核 缺 4  double
+23 390 在途不能支付 点 @[data-a=bSet][data-key="dispatch"][data-id="west"] → 点 @[data-a=bSet][data-key="cash"][data-id="before"] 核 缺 9 木  
+24 390 个人超限 点 @[data-a=bSet][data-key="cash"][data-id="after"] → 点 @[data-a=bSet][data-key="floor"][data-id="8"] 核 甲超个人底线  
+25 390 退路端点 点 @[data-a=bSet][data-key="floor"][data-id="10"] → #b-escape=26 核 余 0 秒，可撤  
+26 390 晚一毫秒 #b-escape=late 核 无已证退路  
+27 390 确认接手 #b-escape=26 → 点 @[data-a="bSign"] 核 撤回接力承诺  commit
+28 390 撤案 点 @[data-a="bSign"] 核 接受已撤回 排除 撤回接力承诺 
+29 390 首负 #B01 → 点 局间与赛后 核 竞技场 / 余 6 个文明  
+30 390 首胜 点 @[data-a=bSet][data-key="first"][data-id="win"] 核 四湖 / 余 6 个文明  
+31 390 连胜 点 @[data-a=bSet][data-key="second"][data-id="win"] 核 已分胜负 / 不再出卡  
+32 390 无效不扣 点 @[data-a=bSet][data-key="first"][data-id="void"] 核 无效重开 / 余 9 个文明  
+33 390 复述闭合 点 @[data-a=bSet][data-key="first"][data-id="loss"] → 点 @[data-a=bSet][data-key="revise"][data-id="read"] → 点 @[data-a="bAck"][data-id="甲"] → 点 @[data-a="bAck"][data-id="乙"] → 点 @[data-a="bAck"][data-id="丙"] 核 3 / 3  revise
+34 390 对手与计划同源 点 回查系列 核 SER-3 / 竞技场  
+35 390 提前开赛 点 @.back[data-a=back] → 点 @[data-a="startGame"] 核 本局已经开始 排除 竞技场 / 复述 / 25:40 ban
+36 390 退回仍受限  核 本局已经开始 排除 竞技场 / 复述 
+37 390 赛后独立核权 点 @[data-a="postSeries"] 核 第二笔晚 2 秒 / 晚 1 秒  
+38 390 撤首笔 点 @[data-a=bSet][data-key="proofTrack"][data-id="missing"] 核 首差待核 排除 首差 · 第二笔 gap
+PASS room 未发现外部请求、控制台报错或脚本异常
+[]

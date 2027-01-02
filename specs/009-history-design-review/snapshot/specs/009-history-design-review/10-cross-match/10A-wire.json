@@ -1,0 +1,272 @@
+{
+  "scope": "Fixed synthetic study/1. Request and response pairs. Context keys are supplied by the exercise host.",
+  "base": [
+    [
+      {
+        "wire": "study/1",
+        "key": "base1",
+        "op": "search",
+        "study": "R-FERRY",
+        "rev": "V1",
+        "snapshot": null,
+        "body": {
+          "source": "ladder",
+          "map": "渡口",
+          "view": "p1",
+          "unit": "match",
+          "take": 4,
+          "cursor": null
+        }
+      },
+      {
+        "wire": "study/1",
+        "key": "base1",
+        "status": 200,
+        "code": "OK",
+        "snapshot": "Ferry-1",
+        "data": {
+          "total": 9,
+          "matches": [
+            {
+              "match": "FG-01",
+              "copies": 2,
+              "build": "G1"
+            },
+            {
+              "match": "FG-02",
+              "copies": 1,
+              "build": "G1"
+            },
+            {
+              "match": "FG-03",
+              "copies": 1,
+              "build": "G1"
+            },
+            {
+              "match": "FG-04",
+              "copies": 1,
+              "build": "G1"
+            }
+          ],
+          "next": "ac389ce834d563259f5f5688d26228aac762fa486c1ce7ecd6c2c57039ad68f6",
+          "selection": "eb3b1095cc8240a279694093d3a6e8245d5fb0112f8c4cd4b2ff02255a252dd8"
+        }
+      }
+    ],
+    [
+      {
+        "wire": "study/1",
+        "key": "base2",
+        "op": "search",
+        "study": "R-FERRY",
+        "rev": "V1",
+        "snapshot": "Ferry-1",
+        "body": {
+          "source": "ladder",
+          "map": "渡口",
+          "view": "p1",
+          "unit": "match",
+          "take": 4,
+          "cursor": "ac389ce834d563259f5f5688d26228aac762fa486c1ce7ecd6c2c57039ad68f6"
+        }
+      },
+      {
+        "wire": "study/1",
+        "key": "base2",
+        "status": 200,
+        "code": "OK",
+        "snapshot": "Ferry-1",
+        "data": {
+          "total": 9,
+          "matches": [
+            {
+              "match": "FG-05",
+              "copies": 1,
+              "build": "G1"
+            },
+            {
+              "match": "FG-06",
+              "copies": 1,
+              "build": "G1"
+            },
+            {
+              "match": "FG-07",
+              "copies": 1,
+              "build": "G2"
+            },
+            {
+              "match": "FG-08",
+              "copies": 1,
+              "build": "G1"
+            }
+          ],
+          "next": "8d77e4e1dad4e28de6813160fc9ffb7ceae1a796bae3825a4a5aa57943cd2128",
+          "selection": "eb3b1095cc8240a279694093d3a6e8245d5fb0112f8c4cd4b2ff02255a252dd8"
+        }
+      }
+    ],
+    [
+      {
+        "wire": "study/1",
+        "key": "base3",
+        "op": "search",
+        "study": "R-FERRY",
+        "rev": "V1",
+        "snapshot": "Ferry-1",
+        "body": {
+          "source": "ladder",
+          "map": "渡口",
+          "view": "p1",
+          "unit": "match",
+          "take": 4,
+          "cursor": "8d77e4e1dad4e28de6813160fc9ffb7ceae1a796bae3825a4a5aa57943cd2128"
+        }
+      },
+      {
+        "wire": "study/1",
+        "key": "base3",
+        "status": 200,
+        "code": "OK",
+        "snapshot": "Ferry-1",
+        "data": {
+          "total": 9,
+          "matches": [
+            {
+              "match": "FG-09",
+              "copies": 1,
+              "build": "G1"
+            }
+          ],
+          "next": null,
+          "selection": "eb3b1095cc8240a279694093d3a6e8245d5fb0112f8c4cd4b2ff02255a252dd8"
+        }
+      }
+    ],
+    [
+      {
+        "wire": "study/1",
+        "key": "af",
+        "op": "freeze",
+        "study": "R-FERRY",
+        "rev": "V1",
+        "snapshot": "Ferry-1",
+        "body": {
+          "selection": "eb3b1095cc8240a279694093d3a6e8245d5fb0112f8c4cd4b2ff02255a252dd8",
+          "purpose": "discovery"
+        }
+      },
+      {
+        "wire": "study/1",
+        "key": "af",
+        "status": 200,
+        "code": "PARTIAL",
+        "snapshot": "Ferry-1",
+        "data": {
+          "n20": "Ferry-1",
+          "purpose": "discovery",
+          "freeze": "a7bcb16d3a187c07544e6f421bfd2c884f0127c78779c11ce03dcf2fcca546e3",
+          "fingerprint": "3a28e760c6693a8c2718f0fb1680916be45c83cfdafe254a8ebe374e73dd6487",
+          "matches": [
+            "FG-01",
+            "FG-02",
+            "FG-03",
+            "FG-04",
+            "FG-05",
+            "FG-06"
+          ],
+          "opportunities": [
+            [
+              "FG-01",
+              "U",
+              1,
+              "a",
+              1
+            ],
+            [
+              "FG-02",
+              "U",
+              1,
+              "b",
+              1
+            ],
+            [
+              "FG-02",
+              "U",
+              1,
+              "c",
+              2
+            ],
+            [
+              "FG-03",
+              "U",
+              1,
+              "d",
+              1
+            ],
+            [
+              "FG-04",
+              "U",
+              1,
+              "e",
+              1
+            ],
+            [
+              "FG-05",
+              "U",
+              1,
+              "f",
+              1
+            ],
+            [
+              "FG-06",
+              "U",
+              1,
+              "g",
+              1
+            ]
+          ],
+          "review": [
+            [
+              "FG-07",
+              "BUILD"
+            ],
+            [
+              "FG-08",
+              "GOAL_UNKNOWN"
+            ],
+            [
+              "FG-09",
+              "NO_TIME_SUMMARY"
+            ]
+          ]
+        }
+      }
+    ]
+  ],
+  "omit5": [
+    {
+      "wire": "study/1",
+      "key": "base2",
+      "op": "search",
+      "study": "R-FERRY",
+      "rev": "V1",
+      "snapshot": "Ferry-1",
+      "body": {
+        "source": "ladder",
+        "map": "渡口",
+        "view": "p1",
+        "unit": "match",
+        "take": 4,
+        "cursor": "ac389ce834d563259f5f5688d26228aac762fa486c1ce7ecd6c2c57039ad68f6"
+      }
+    },
+    {
+      "wire": "study/1",
+      "key": "base2",
+      "status": 403,
+      "code": "DENIED",
+      "snapshot": null,
+      "data": null
+    }
+  ]
+}

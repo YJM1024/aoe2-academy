@@ -1,0 +1,65 @@
+/* 帝国学院 · 009 · 13C1 */
+.w-layout{display:grid;grid-template-columns:232px minmax(0,1fr) var(--rail);gap:var(--gap);align-items:start;padding-block:20px 48px}
+.w-layout.w-frozen{grid-template-columns:minmax(0,1fr) var(--rail)}
+.w-article,.w-section,.w-index,.w-aside{display:grid;gap:16px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.w-article{padding:24px;background:var(--surface);overflow-wrap:anywhere}
+.w-article p{font-size:1.0625rem;line-height:1.76}
+.w-article button,.w-aside button{justify-self:start}
+.w-index{gap:4px}
+.w-index summary{cursor:pointer;line-height:1.5;font-weight:600;padding:10px 12px;min-height:44px}
+.w-index details>div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.w-index details:not([open])>div{display:none}
+.w-index button{background:transparent;border:0;justify-content:flex-start;min-height:44px}
+.w-index button:hover,.w-row:hover{background:var(--hover)}
+.w-aside{border-top:3px solid var(--active);padding:16px 8px;font-size:0.875rem;color:var(--muted)}
+.w-aside h3{display:flex;align-items:center;gap:8px;color:var(--ink)}
+.w-search{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.w-search label,.w-control{display:grid;gap:4px;font-size:0.875rem;min-width:0;max-width:100%;color:var(--muted)}
+.w-search input[type=number]{width:126px}
+.w-control input,.w-search input,.w-control select,.w-search select{min-width:0;max-width:100%;color:var(--ink)}
+.w-grow{flex:1 1 180px}
+.w-check,.w-search .w-check{display:flex;align-items:center;gap:8px;min-height:44px;font-size:1rem;color:var(--ink)}
+.w-check input[type=checkbox]{width:44px;height:44px;min-height:44px;flex:0 0 44px;accent-color:var(--active)}
+.w-feature{display:grid;grid-template-columns:40% 60%;align-items:center;background:#e7ecda;overflow:hidden;border-radius:8px}
+.w-feature>div{padding:18px;display:grid;gap:8px}
+.w-feature p{font-size:0.9375rem}
+.w-art{width:100%;display:block;border-radius:8px}
+.w-row[type=button]{display:grid;width:100%;grid-template-columns:52px 1fr 1fr 20px;gap:8px;text-align:left;white-space:normal;border:0;border-top:1px solid var(--rule);border-radius:0;padding:12px 4px;font-size:0.9375rem}
+.w-row span,.w-row small{color:var(--muted);font-weight:400}
+.w-row span:first-child,.w-big{color:var(--active)}
+.w-big{font-size:1.5rem;font-variant-numeric:tabular-nums}
+.w-section{border-top:1px solid var(--rule);padding-top:20px;margin-top:8px}
+.w-note{border-left:3px solid var(--active);padding:12px 16px;background:var(--selected);line-height:1.7}
+.w-note strong{display:block;color:var(--active);font-size:1.125rem}
+.w-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.w-pair>div{display:grid;gap:8px;align-content:start}
+.w-tree{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.w-tree b{display:block;border:1px solid var(--control);padding:8px;border-radius:6px;margin-block:4px}
+.mod-w button[aria-pressed=true]{background:var(--selected);color:var(--active);box-shadow:inset 0 -3px var(--active)}
+@media(max-width:1199px){.w-index{grid-column:1/-1;background:var(--surface)}.w-layout{grid-template-columns:minmax(0,1fr) var(--rail)}}
+@media(max-width:959px){.w-layout,.w-layout.w-frozen{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:759px){
+.w-article{padding:16px}.w-feature,.w-pair{grid-template-columns:minmax(0,1fr)}
+.w-row[type=button]{grid-template-columns:44px minmax(0,1fr) 20px}
+.w-row span:nth-child(3){grid-column:2}.w-row svg{grid-column:3;grid-row:1}
+.w-tree{flex-direction:column}.w-tree span{transform:rotate(90deg)}
+.w-control,.w-search label{font-size:1rem}
+}
+.w-article :where(#w-computed,#w-route-right,#w-route-links,.w-ledger){display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;min-width:0}
+.w-article :is(.w-pair>div,.w-check,.w-note,.w-ledger,.w-row>*){min-width:0;overflow-wrap:anywhere}
+.w-ledger{margin:0;padding-inline-start:1.5rem;font-variant-numeric:tabular-nums}
+.w-ledger>li{border-block-end:1px solid var(--rule);padding-block-end:8px}
+.w-article .w-search :is(label,select,input){max-width:100%}
+.w-search label.w-grow{min-width:0;max-width:100%}
+.w-article .w-check{margin:0;line-height:1.55}
+.w-article .w-check:has(:disabled){color:var(--muted)}
+.w-row small{display:block;overflow-wrap:anywhere}
+.w-note button{white-space:normal}
+.w-article :where(summary){display:flex;align-items:center;min-height:44px;cursor:pointer}
+.w-article summary:before{content:'＋';margin-right:.35em}
+.w-article details[open]>summary:before{content:'−'}
+.w-article table{width:100%;table-layout:fixed}
+.w-article caption{text-align:start}
+.w-article th,.w-article td{padding:4px}
+@media(max-width:499px){.w-article .w-search .w-grow{flex-basis:100%}.w-article .w-search label{max-width:100%}}
+@media(min-width:1200px) and (max-width:1280px){.w-pair{gap:8px}}

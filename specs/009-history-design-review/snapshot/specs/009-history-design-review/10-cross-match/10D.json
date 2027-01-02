@@ -1,0 +1,84 @@
+{
+  "request": {
+    "wire":"study/1","key":"d1","op":"effect","study":"R-FERRY","rev":"V1","snapshot":"Ferry-1",
+    "body":{"view":"summary","method":"ferry-effect/1","fingerprint":"3a28e760c6693a8c2718f0fb1680916be45c83cfdafe254a8ebe374e73dd6487"}
+  },
+  "response": {
+    "wire":"study/1","key":"d1","status":200,"code":"PARTIAL","snapshot":"Ferry-1",
+    "data":{
+      "study":"R-FERRY","rev":"V1","branch":"observed","epoch":1,"watermark":1,
+      "fingerprint":"3a28e760c6693a8c2718f0fb1680916be45c83cfdafe254a8ebe374e73dd6487",
+      "method":"ferry-effect/1","scope":"synthetic-only","inference":"descriptive_only",
+      "interval":null,"recommendation":null,
+      "games":6,"eligible":7,"both":5,"joint_games":4,
+      "adoption":[4,6],"appearance":[3,5],"equal_match":[3,5],
+      "execution":[5,5],"eligible_execution":[5,5],
+      "arrival":[3,6],"use_arrival":[2,3],"other_arrival":[1,2],
+      "delta":[1,6],"bounds":[[-1,10],[5,12]],"undefined":0,"unavailable":{},
+      "missing":{"choice":1,"arrival":1,"both":0,"eligibility":0,"appearance":1,"execution":0},
+      "unscanned":0,"excluded":0
+    }
+  },
+  "denied":{"wire":"study/1","key":"d1","status":403,"code":"DENIED","snapshot":null,"data":null},
+  "arrival_test": {
+    "columns":["source","start_ms","raw_ms","adopt","reason","on_time"],
+    "rows":[
+      ["b",1505000,1505000,true,null,true],
+      ["b",1513000,1504999,true,"BEFORE_WINDOW",null],
+      ["b",1513000,1505000,true,"BEFORE_START",null],
+      ["b",1513000,1748999,true,null,false],
+      ["b",1513000,1749000,true,"AFTER_WINDOW",null],
+      ["b",1513000,1749001,true,"AFTER_WINDOW",null],
+      ["b",1749000,1748999,false,"START_OUTSIDE",null],
+      ["c",1758000,1555000,true,"BEFORE_WINDOW",null],
+      ["c",1758000,1753999,true,"BEFORE_WINDOW",null],
+      ["c",1758000,1754000,true,"BEFORE_START",null],
+      ["c",1758000,1757999,true,"BEFORE_START",null],
+      ["c",1758000,1758000,true,null,true],
+      ["c",1758000,1758001,true,null,true],
+      ["c",1758000,1799000,true,null,true],
+      ["c",1753999,1803000,false,"START_OUTSIDE",null],
+      ["c",1754000,1803000,true,null,false],
+      ["d",1518000,1559999,true,null,true],
+      ["d",1518000,1560000,true,null,true],
+      ["d",1518000,1560001,true,null,false],
+      ["e",1510000,null,true,null,null],
+      ["g",null,1512999,null,"BEFORE_WINDOW",null],
+      ["g",null,1513000,null,null,true],
+      ["g",null,1561000,null,null,false]
+    ],
+    "conflict":{
+      "source":"c","refs":{"result":["signals.csv","FG-02","c","arrival"],
+        "result_conflict":{"reason":"BEFORE_WINDOW","raw_ms":1555000}},
+      "arrival_ms":null,"on_time":null,"arrival_lag_ms":null,
+      "adoption":[4,6],"appearance":[3,5],"execution":[5,5],
+      "arrival":[3,5],"use_arrival":[2,2],"other_arrival":[1,2],
+      "delta":[1,2],"bounds":[[-1,10],[2,3]],"both":4,"joint_games":4
+    }
+  },
+  "attempt_test": [
+    {"match":"test-X","actor":"U","slot":1,"source":"x","window":1,
+     "key":["test-X","U",1,"x",1],"route":"outer","orders":["tx"],"root":"tx",
+     "eligible":true,"start_ms":null,"accepted_ms":100,"cancelled_before_start":true,
+     "termination":{"key":["test-X","U",1,"x",1],"root":"tx","coverage":[100,120],
+                    "cancel_ms":120,"end_ms":120,"restarted":false,"no_start":true},
+     "proof":"X complete tracking [100,120], cancellation at 120, no restart for this root"},
+    {"match":"test-Y","actor":"U","slot":1,"source":"y","window":1,
+     "key":["test-Y","U",1,"y",1],"route":"outer","orders":["ty"],"root":"ty",
+     "eligible":true,"start_ms":null,"accepted_ms":100,"cancelled_before_start":false,
+     "proof":"Y coverage missing after acceptance at 100"}
+  ],
+  "pressure_test": {
+    "parent":"P1","units":["wood","wood","wood","wood"],"disjoint":true,
+    "wave":["w1","w2"],"development_delay_ms":[0,5000],
+    "opportunity_cost_witness":["alternate output with same workers and pause","alternate output with same workers and pause"]
+  },
+  "postgame_test": {
+    "match":"test-duel","parties":["P","Q"],"channels":["game","ruling"],
+    "claims":[
+      ["G1","game","P","win"],["G2","game","Q","loss"],
+      ["R1","ruling","P","loss"],["R2","ruling","Q","win"]
+    ],
+    "competing":[["G3","game","P","loss"],["G4","game","Q","win"]]
+  }
+}

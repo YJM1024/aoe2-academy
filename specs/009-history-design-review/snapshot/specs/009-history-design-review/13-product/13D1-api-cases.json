@@ -1,0 +1,70 @@
+{
+  "S01": {
+    "send": {"from":"M06","to":"S01","action":"search","viewKey":"v-f303","request":"u1","epoch":8,"body":{"term":"续投","scope":"M","language":"zh-CN","type":"引文","build":"G1","package":"R1","filters":{"chapter":3,"sentence":"F303"},"sort":"match,ref","page_size":4,"cursor":null}},
+    "receive": {"request":"u1","epoch":8,"state":"OK","snapshot":"st3","scope":"本局赛后引文","items":[{"sentence":"F303","report":"Report/R1@1","atoms":["E04.order","E05.destroy"],"focus":"句旁查证","proofKey":"p303"}],"next":null},
+    "lost": {"request":"u1","epoch":8,"state":"UNAVAILABLE"}
+  },
+  "S02": {
+    "send": {"from":"M06","to":"S02","action":"保存报告位置","viewKey":"v-q","request":"u2","epoch":8,"key":"q","body":{"purpose":"本人续读","target":{"kind":"Report","id":"R1","revision":1},"folder":"slot-1","expect":1,"chapter":2}},
+    "receive": {"request":"u2","epoch":8,"state":"OK","receipt":"save-q","folder":"slot-1","revision":2,"savedAt":"2026-12-29T18:59:00+08:00"},
+    "ask": {"from":"S02","to":"S02","action":"receipt","viewKey":"v-q","request":"u3","epoch":9,"originalAction":"保存报告位置","key":"q"},
+    "found": {"request":"u3","epoch":9,"state":"OK","receipt":"save-q","folder":"slot-1","revision":2,"savedAt":"2026-12-29T18:59:00+08:00"},
+    "pending": {"request":"u3","epoch":9,"state":"PENDING"},
+    "absent": {"request":"u3","epoch":9,"state":"NOT_COMMITTED"},
+    "lost": {"request":"u3","epoch":9,"state":"UNAVAILABLE"},
+    "undo": {"from":"S02","to":"S02","action":"取消收藏","viewKey":"v-q","request":"u4","epoch":9,"key":"drop-q","body":{"purpose":"本人续读","target":{"kind":"Report","id":"R1","revision":1},"folder":"slot-1","expect":2}},
+    "removed": {"request":"u4","epoch":9,"state":"OK","receipt":"unlink-q","folder":"slot-1","revision":3,"linked":false}
+  },
+  "export": {
+    "send": {"from":"S02","to":"S02","action":"export","viewKey":"v-out","request":"u5","epoch":10,"key":"export-1","body":{"purpose":"本人归档","parent":"Workspace/W@1","expect":null,"previewKey":"ep","from":"2026-12-29T18:00:00+08:00","until":"2026-12-29T19:00:00+08:00","kind":"Report","refs":["Report/R1@1"],"fields":["chapter","sentence"],"format":"json"}},
+    "receive": {"request":"u5","epoch":10,"state":"PENDING","receipt":"job-1"},
+    "pickup": {"from":"S02","to":"S02","action":"collect","viewKey":"v-out","request":"u6","epoch":10,"receipt":"job-1"},
+    "lost": {"request":"u6","epoch":10,"state":"UNAVAILABLE"}
+  },
+  "S03": {
+    "send": {"from":"K05","to":"S03","action":"share","viewKey":"v-teach","request":"u7","epoch":12,"key":"give-2","body":{"purpose":"练习","target":"Exercise/class@1","expect":null,"previewKey":"sp2","recipient":"乙","role":"学习","operations":["读"],"fields":["题三.已开放题面"],"seat":"A","at_ms":149000,"order":"所列事件后","from":"2026-12-29T19:00:00+08:00","until":"2026-12-29T19:03:00+08:00"}},
+    "receive": {"request":"u7","epoch":12,"state":"OK","receipt":"issued-2","link":"L2a","generation":2},
+    "read": {"from":"K05","to":"K05","action":"open","viewKey":"v-learner","request":"u8","epoch":3,"link":"L2a"},
+    "found": {"request":"u8","epoch":3,"state":"OK","snapshot":"t3","scope":"题三.已开放题面","prompt":"还要核实什么？"},
+    "lost": {"request":"u8","epoch":3,"state":"UNAVAILABLE"},
+    "revoke": {"from":"S03","to":"S03","action":"stopGrant","viewKey":"v-teach","request":"u9","epoch":12,"key":"stop-2","body":{"purpose":"停止授权","target":"AccessGrant/course@4","expect":4,"generation":2,"previewKey":"stop-preview"}},
+    "blocked": {"request":"u9","epoch":12,"state":"BLOCKED_FOR_READ","receipt":"er07-2","pending":3},
+    "poll": {"from":"S03","to":"S03","action":"cleanupStatus","viewKey":"v-disposal","request":"u10","epoch":13,"receipt":"er07-2"},
+    "partial": {"request":"u10","epoch":13,"state":"PARTIAL","blocked":true,"completed":["缓存","临时包"],"failed":["索引"],"reason":"未确认","checkedAt":"2026-12-29T19:02:00+08:00","retries":0}
+  },
+  "S04": {
+    "send": {"from":"W04","to":"S04","action":"report","viewKey":"v-404","request":"u11","epoch":14,"returnKey":"f404","key":"err-1","body":{"purpose":"资料勘误","parent":"Recording/G1@1","expect":null,"previewKey":"pv-84","side":0,"field":"/layouts/G1/outer_u","expected":{"value":100,"unit":"illustrative_distance"},"actual":{"value":84,"unit":"illustrative_distance"},"symptom":"同速耗时相差八秒","reproduce":"核G1外路距离与G2预期，按四骑同速每秒2、准备0毫秒复算"}},
+    "native": {"request":"report-1","object":{"kind":"Recording","id":"G1","revision":1},"field":"/layouts/G1/outer_u","step":"读取外路距离","condition":{"build":"G1","side":0,"ruleset":"standard1@1","data":"book1@1","event":"pub1@1","source":"layout1@1","material":"synthetic","input":"outer1@1","origin":"open-first","trigger":"读值","budget":null,"asOf":"2026-12-29T11:00:00Z"},"expected":{"value":100,"unit":"illustrative_distance"},"actual":{"value":84,"unit":"illustrative_distance"},"symptom":"同速耗时相差八秒","reproduce":"核G1外路距离与G2预期，按四骑同速每秒2、准备0毫秒复算","evidence":[{"kind":"Evidence","id":"layout1","revision":1}],"visibility":"提交者与获权复核人"},
+    "nativeReply": {"request":"report-1","issue":"N26/distance@1","state":"待审"},
+    "receive": {"request":"u11","epoch":14,"state":"PENDING","receipt":"err-receipt","scope":"本人异议","status":"待核"},
+    "lost": {"request":"u11","epoch":14,"state":"UNAVAILABLE"}
+  },
+  "history": {
+    "send": {"from":"K01","to":"S02","action":"back","viewKey":"read-k3","returnKey":"frame-2","request":"u12","epoch":15},
+    "receive": {"request":"u12","epoch":15,"state":"OK","snapshot":"my-list-4","scope":"本人续读","panel":"我的学院","row":"knowledge","entry":"ConditionalRule/R@1","build":"G1","focus":"svContinue/knowledge","label":"继续读外路启动窗口","slotKey":"my-k3","slotRevision":1,"path":"K3","detail":"外路启动窗口","expand":true},
+    "missing": {"request":"u12","epoch":15,"state":"TITLE","snapshot":"my-list-5","scope":"本人续读","focus":"list"},
+    "lost": {"request":"u12","epoch":15,"state":"UNAVAILABLE"},
+    "close": {"from":"S02","to":"W01","action":"close","viewKey":"my-list-4-view","returnKey":"frame-1","request":"u13","epoch":16},
+    "base": {"request":"u13","epoch":16,"state":"OK","snapshot":"query-8","scope":"已获准资料检索","page":"W01","build":"G2","term":"斥候","focus":"access"}
+  },
+  "resume": {
+    "reportBack": {"from":"M06","to":"S02","action":"back","viewKey":"read-f303","returnKey":"frame-3","request":"u14","epoch":17},
+    "report": {"request":"u14","epoch":17,"state":"OK","snapshot":"my-list-6","scope":"本人续读","panel":"我的学院","row":"report","entry":"Report/R1@1","build":"G1","slotKey":"my-r1","slotRevision":1,"chapter":3,"sentence":"F303","label":"续读报告","focus":"svContinue/report","expand":true},
+    "expired": {"request":"u14","epoch":17,"state":"UNAVAILABLE"},
+    "exerciseBack": {"from":"K04","to":"S02","action":"back","viewKey":"review-x06","returnKey":"frame-4","request":"u15","epoch":18},
+    "ended": {"request":"u15","epoch":18,"state":"TITLE","snapshot":"my-list-7","scope":"本人学习记录","focus":"learning","status":"本轮已结束"},
+    "lost": {"request":"u15","epoch":18,"state":"UNAVAILABLE"}
+  },
+  "conflicts": [
+    ["after",{},true,"TIMEOUT"],
+    ["retry",{},true,"OK"],
+    ["retry",{"chapter":4},true,"KEY_CONFLICT"],
+    ["other",{"chapter":4},true,"STALE"],
+    ["other",{"chapter":4},false,"UNAVAILABLE"],
+    ["retry",{"expect":true},true,"INVALID"],
+    ["retry",{"draft":"笔记"},true,"INVALID"],
+    ["retry",{"target":{"kind":"Report","id":"R1","revision":true}},true,"INVALID"],
+    ["other",{"target":{"kind":"Report","id":"R1","revision":true}},true,"INVALID"],
+    ["other",{"target":{"kind":"Report","id":"R1","revision":true}},false,"UNAVAILABLE"]
+  ]
+}

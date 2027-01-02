@@ -1,0 +1,17 @@
+{
+  "class":"synthetic",
+  "recording":"book1",
+  "build":"G1",
+  "ruleset":"standard1",
+  "revision":1,
+  "teaching":{
+    "route-catalog":{"members":["a","b"],"complete":true,"goal":"goal","age":"early"},
+    "route-open":{"members":["a","b"],"complete":false,"goal":"goal","age":"early"},
+    "tech-common":{"prerequisites":{"A":[],"B":["A"],"C":["A"],"D":[]},"age":"early","exceptions":[],"completed":"all_effective"},
+    "tech-a":{"actor":"a","forbidden":["D"],"exclusive":[],"requires":"tech-common"},
+    "tech-b":{"actor":"b","forbidden":[],"exclusive":[["B","C"]],"requires":"tech-common"},
+    "route-a":{"actor":"a","goal":["B","C"],"only":true,"work":"work-cost","common":"tech-common"},
+    "route-b":{"actor":"b","goal":["D"],"only":true,"work":"work-cost","common":"tech-common"},
+    "slots":{"type":"lab","count":[1,2],"capacity":1,"rate":1,"pay":"start","delay_ms":0,"income":false}
+  }
+}

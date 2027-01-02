@@ -1,0 +1,2260 @@
+{
+  "wire": "09E-v1",
+  "fixture": {
+    "scope": "synthetic-only",
+    "base": {
+      "game": "FG-01",
+      "build": "G1",
+      "fact": "F1",
+      "tactic": "T1",
+      "definition": "V1",
+      "report": "R1",
+      "task_root": "FG-01/A/1",
+      "question": "FG-01/A/1/S",
+      "side": "A",
+      "units": ["a9","a10","a11","a12"],
+      "route": "S",
+      "goal_ms": 1488000,
+      "deadline_ms": 1560000,
+      "inclusive": true,
+      "cut_ms": 1512000,
+      "receipt_in_prefix": true,
+      "seen_ms": 1510000,
+      "delivered_ms": 1512000,
+      "valid": true,
+      "route_ready_ms": 1512000,
+      "release_ms": 1512000,
+      "travel_ms": 42000,
+      "near_ms": 18000,
+      "legal": true,
+      "team": true,
+      "unlocked": true,
+      "funded": true,
+      "prerequisites": true,
+      "guaranteed": true,
+      "blocked_ms": 1534000,
+      "confirmed_ms": 1536000,
+      "coverage_closed_ms": [1512000,1540000],
+      "ordered_ms": 1540000,
+      "accepted_ms": 1540000,
+      "started_ms": 1540000,
+      "start_route": "S",
+      "whole_start": true,
+      "arrived_ms": 1582000,
+      "breach_ms": 1570000,
+      "scan_state": "KNOWN",
+      "scan_reason": "EMPTY_COMPLETE",
+      "scan_closed_ms": [1512000,1518000],
+      "route_known_ms": 1512000,
+      "guarantee_until_ms": 1560000
+    },
+    "registry": {
+      "identity": "demo-group",
+      "track": "E01",
+      "unit": "game_ms",
+      "error_ms": 0,
+      "goal_ms": 1488000,
+      "route_known_ms": 1512000,
+      "guaranteed_through_ms": 1560000,
+      "known_at_cut": ["plan","route","release","risk"],
+      "order_at_start": ["ordered","accepted","started"],
+      "same_task": true,
+      "earlier_order_hits": 0,
+      "coverage_closed_ms": [1512000,1540000],
+      "blocked_ms": 1534000,
+      "confirmed_ms": 1536000,
+      "west_replacement": "unknown",
+      "pricing": "illustration-only",
+      "west_duty": "guard",
+      "risk_party": "B",
+      "near_via": "F",
+      "outer_via": "S",
+      "source_refs": ["E01.game","E06.a","E06.b","E06.c","E06.d"]
+    },
+    "grants": {
+      "g1": {"reader":["review","exercise","export_link"],"editor":["revision","review"]},
+      "g2": {"reader":[]},
+      "g3": {"reader":["review"]},
+      "g4": {"reader":["review","export_link"]}
+    },
+    "tickets": {
+      "w": {"fact":"F1","locator":"E06.d","mode":"remove","diff":{"delivered_ms":null},"earliest_verified":false},
+      "r": {"fact":"F1-withdraw","locator":"E06.d@r","mode":"replace","diff":{"delivered_ms":1512000},"earliest_verified":true},
+      "l": {"fact":"F1-withdraw","locator":"E06.d@l","mode":"replace","diff":{"delivered_ms":1522000},"earliest_verified":true},
+      "n": {"fact":"F1","locator":"E06.a","mode":"remove","diff":{"goal_ms":null,"deadline_ms":null,"inclusive":null}},
+      "x": {"fact":"F1","locator":"E06.d+E06.seen","mode":"remove","diff":{"seen_ms":null,"delivered_ms":null},"earliest_verified":false},
+      "lock": {
+        "issue": "i1",
+        "fact": "F1",
+        "locator": "E06.c@lock",
+        "mode": "replace",
+        "diff": {"unlocked":false},
+        "side": "A",
+        "units": ["a9","a10","a11","a12"],
+        "span_closed_ms": [1512000,1518000],
+        "known_ms": 1512000,
+        "tie": "before_decision",
+        "verified": true
+      },
+      "keep": {
+        "issue": "i1",
+        "fact": "F1",
+        "locator": "E06.c@keep",
+        "mode": "confirm",
+        "diff": {"unlocked":true},
+        "side": "A",
+        "units": ["a9","a10","a11","a12"],
+        "span_closed_ms": [1512000,1518000],
+        "known_ms": 1512000,
+        "tie": "before_decision",
+        "verified": true
+      }
+    },
+    "blind": {"target":"t1","observer":"A","cut_ms":1512000,"tie":"after_visible_inputs","lang":"zh-CN"},
+    "seeds": {
+      "goal": {"ref":{"game":"FG-01","build":"G1","fact":"F1-goal","tactic":null,"definition":"V1","report":"R1-goal"},"diff":{"goal_ms":1522000,"cut_ms":1523000}},
+      "endpoint": {
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-endpoint","tactic":null,"definition":"V1","report":"R1-endpoint"},
+        "diff": {"release_ms":1522000,"inclusive":null}
+      },
+      "gap": {
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-gap","tactic":null,"definition":"V1","report":"R1-gap"},
+        "diff": {"scan_state":"UNKNOWN","scan_reason":"GAP","coverage_closed_ms":[1512000,1517999]}
+      },
+      "unscanned": {
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-unscanned","tactic":null,"definition":"V1","report":"R1-unscanned"},
+        "diff": {"scan_state":"UNKNOWN","scan_reason":"UNSCANNED"}
+      },
+      "interrupted": {
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-interrupted","tactic":null,"definition":"V1","report":"R1-interrupted"},
+        "diff": {"scan_state":"INCOMPLETE","scan_reason":"INTERRUPTED"}
+      },
+      "ambiguous": {
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-ambiguous","tactic":null,"definition":"V1","report":"R1-ambiguous"},
+        "diff": {"scan_state":"UNKNOWN","scan_reason":"AMBIGUOUS"}
+      }
+    },
+    "measure_source": {
+      "E03.a3": {"coverage":[720000,900000],"busy":[720000,864000],"blocked":[864000,874000],"idle":[874000,900000]},
+      "E03.a4": {"coverage":[780000,900000],"busy":[780000,876000],"idle":[876000,900000]}
+    },
+    "opponent": {
+      "side": "B",
+      "question": "FG-01/B/1/F",
+      "task_root": "FG-01/B/1",
+      "cut_ms": 1496000,
+      "units": ["b4","b5","b6"],
+      "separate_escort": ["h"],
+      "saw_reserve_ms": 1490000,
+      "free_ms": 1496000,
+      "block_span_ms": [1534000,1590000],
+      "pressure_span_ms": [1550000,1570000]
+    },
+    "metric_tie": "before_tick"
+  },
+  "vectors": {
+    "BLIND": {
+      "given": {"after":null,"as":"reader","grant":"g1"},
+      "request": {"wire":"09E-v1","request_key":"k01","op":"exercise","target":"t1","lang":"zh-CN"},
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k01",
+        "status": 200,
+        "code": "OK",
+        "ref": null,
+        "data": {
+          "challenge": "c1",
+          "card": {"seat":"玩家一","cut_ms":1512000,"cues":[{"id":"a","text":"玩家一的西坡四骑需整队到东门交接。","deadline_ms":1560000,"inclusive":true},{"id":"b","text":"南外路绕开渡口，至交接期限通畅。可直接启动，无新支付或前置。近路经渡口，须全程通畅。","travel_ms":42000,"near_ms":18000},{"id":"c","text":"玩家一的西坡四骑正在警戒，整队可调，替班未知。","release_ms":1512000},{"id":"d","text":"玩家二的三骑向渡口移动，消息仍有效。","delivered_ms":1512000}],"question":"若交接优先，走哪条路，何时应出发，何时应改判？"}
+        }
+      }
+    },
+    "SUBMIT": {
+      "given": {"after":"BLIND","as":"reader","grant":"g1"},
+      "request": {"wire":"09E-v1","request_key":"k02","op":"submit","challenge":"c1","choice":"S","start_ms":1518000,"reason":"交接优先，若西坡不可撤则重排。","confidence":75},
+      "response": {"wire":"09E-v1","request_key":"k02","status":200,"code":"OK","ref":null,"data":{"record":"a1","state":"locked"}}
+    },
+    "ABSTAIN": {
+      "given": {"after":"BLIND","as":"reader","grant":"g1"},
+      "request": {"wire":"09E-v1","request_key":"k33","op":"submit","challenge":"c1","choice":"abstain","start_ms":null,"reason":"无法判断西坡任务的优先级。","confidence":null},
+      "response": {"wire":"09E-v1","request_key":"k33","status":200,"code":"OK","ref":null,"data":{"record":"a2","state":"locked"}}
+    },
+    "REVEAL": {
+      "given": {"after":"SUBMIT","as":"reader","grant":"g1"},
+      "request": {"wire":"09E-v1","request_key":"k03","op":"reveal","challenge":"c1","record":"a1","phase":"process"},
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k03",
+        "status": 200,
+        "code": "OK",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "data": {
+          "branch": "observed",
+          "parent": null,
+          "diff": {},
+          "opportunity": "yes",
+          "response": "outside",
+          "latest_ms": 1518000,
+          "slack_ms": 6000,
+          "arrival_delta_ms": 22000,
+          "breach_delta_ms": 12000,
+          "projected_delta_ms": null,
+          "refs": ["E06.a","E06.b","E06.c","E06.d","E08.query","E08.scan","E08.order","E08.accept","E08.start","E08.arrive","E09.breach"],
+          "gaps": ["west_replacement","alternative_effect"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "answer_in_window": true,
+          "ready_ms": 1512000,
+          "projected_ms": null,
+          "arrived_ms": 1582000,
+          "breach_ms": 1570000,
+          "cut_ms": 1512000,
+          "window_counts": [0,1],
+          "scan_state": "KNOWN",
+          "scan_reason": "EMPTY_COMPLETE",
+          "scan_closed_ms": [1512000,1518000]
+        }
+      }
+    },
+    "BASE": {
+      "given": {"after":null,"as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k04",
+        "op": "ask",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "side": "A",
+        "question": "FG-01/A/1/S",
+        "anchor": "F404",
+        "cut_ms": 1512000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "basis",
+        "lang": "zh-CN"
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k04",
+        "status": 200,
+        "code": "OK",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "data": {
+          "branch": "observed",
+          "parent": null,
+          "diff": {},
+          "opportunity": "yes",
+          "response": "outside",
+          "latest_ms": 1518000,
+          "slack_ms": 6000,
+          "arrival_delta_ms": 22000,
+          "breach_delta_ms": 12000,
+          "projected_delta_ms": null,
+          "refs": ["E06.a","E06.b","E06.c","E06.d","E08.query","E08.scan","E08.order","E08.accept","E08.start","E08.arrive","E09.breach"],
+          "gaps": ["west_replacement","alternative_effect"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "ready_ms": 1512000,
+          "projected_ms": null,
+          "arrived_ms": 1582000,
+          "breach_ms": 1570000,
+          "cut_ms": 1512000,
+          "window_counts": [0,1],
+          "scan_state": "KNOWN",
+          "scan_reason": "EMPTY_COMPLETE",
+          "scan_closed_ms": [1512000,1518000]
+        }
+      }
+    },
+    "ECHO": {
+      "given": {"after":"BASE","as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k04",
+        "op": "ask",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "side": "A",
+        "question": "FG-01/A/1/S",
+        "anchor": "F404",
+        "cut_ms": 1512000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "basis",
+        "lang": "zh-CN"
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k04",
+        "status": 200,
+        "code": "OK",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "data": {
+          "branch": "observed",
+          "parent": null,
+          "diff": {},
+          "opportunity": "yes",
+          "response": "outside",
+          "latest_ms": 1518000,
+          "slack_ms": 6000,
+          "arrival_delta_ms": 22000,
+          "breach_delta_ms": 12000,
+          "projected_delta_ms": null,
+          "refs": ["E06.a","E06.b","E06.c","E06.d","E08.query","E08.scan","E08.order","E08.accept","E08.start","E08.arrive","E09.breach"],
+          "gaps": ["west_replacement","alternative_effect"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "ready_ms": 1512000,
+          "projected_ms": null,
+          "arrived_ms": 1582000,
+          "breach_ms": 1570000,
+          "cut_ms": 1512000,
+          "window_counts": [0,1],
+          "scan_state": "KNOWN",
+          "scan_reason": "EMPTY_COMPLETE",
+          "scan_closed_ms": [1512000,1518000]
+        }
+      }
+    },
+    "COLLISION": {
+      "given": {"after":"BASE","as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k04",
+        "op": "ask",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "side": "A",
+        "question": "FG-01/A/1/S",
+        "anchor": "F411",
+        "cut_ms": 1512000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "basis",
+        "lang": "zh-CN"
+      },
+      "response": {"wire":"09E-v1","request_key":"k04","status":409,"code":"KEY_CONFLICT","ref":null,"data":null}
+    },
+    "SIM_START": {
+      "given": {"after":null,"as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k05",
+        "op": "simulate",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "side": "A",
+        "question": "FG-01/A/1/S",
+        "anchor": "F404",
+        "cut_ms": 1512000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "timing",
+        "lang": "zh-CN",
+        "parent": "FG-01/F1",
+        "diff": {"proposed_ms":1522000}
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k05",
+        "status": 200,
+        "code": "OK",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "data": {
+          "branch": "simulation",
+          "parent": "FG-01/F1",
+          "diff": {"proposed_ms":1522000},
+          "opportunity": "yes",
+          "response": "outside",
+          "latest_ms": 1518000,
+          "slack_ms": 6000,
+          "arrival_delta_ms": null,
+          "breach_delta_ms": null,
+          "projected_delta_ms": 4000,
+          "refs": ["E06.a","E06.b","E06.c","E06.d"],
+          "gaps": ["west_replacement","post_deadline_passage","alternative_effect"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "ready_ms": 1512000,
+          "projected_ms": 1564000,
+          "arrived_ms": null,
+          "breach_ms": null,
+          "cut_ms": 1512000,
+          "window_counts": null
+        }
+      }
+    },
+    "SIM_RELEASE": {
+      "given": {"after":null,"as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k06",
+        "op": "simulate",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "side": "A",
+        "question": "FG-01/A/1/S",
+        "anchor": "F404",
+        "cut_ms": 1512000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "timing",
+        "lang": "zh-CN",
+        "parent": "FG-01/F1",
+        "diff": {"release_ms":1522000}
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k06",
+        "status": 200,
+        "code": "OK",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "data": {
+          "branch": "simulation",
+          "parent": "FG-01/F1",
+          "diff": {"release_ms":1522000},
+          "opportunity": "no",
+          "response": "na",
+          "latest_ms": 1518000,
+          "slack_ms": -4000,
+          "arrival_delta_ms": null,
+          "breach_delta_ms": null,
+          "projected_delta_ms": 4000,
+          "refs": ["E06.a","E06.b","E06.c","E06.d"],
+          "gaps": ["west_replacement","post_deadline_passage","alternative_effect"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "ready_ms": 1522000,
+          "projected_ms": 1564000,
+          "arrived_ms": null,
+          "breach_ms": null,
+          "cut_ms": 1512000,
+          "window_counts": null
+        }
+      }
+    },
+    "SIM_SIGNAL": {
+      "given": {"after":null,"as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k07",
+        "op": "simulate",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "side": "A",
+        "question": "FG-01/A/1/S",
+        "anchor": "F404",
+        "cut_ms": 1522000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "timing",
+        "lang": "zh-CN",
+        "parent": "FG-01/F1",
+        "diff": {"delivered_ms":1522000}
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k07",
+        "status": 200,
+        "code": "OK",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "data": {
+          "branch": "simulation",
+          "parent": "FG-01/F1",
+          "diff": {"delivered_ms":1522000},
+          "opportunity": "no",
+          "response": "na",
+          "latest_ms": 1518000,
+          "slack_ms": -4000,
+          "arrival_delta_ms": null,
+          "breach_delta_ms": null,
+          "projected_delta_ms": 4000,
+          "refs": ["E06.a","E06.b","E06.c","E06.d"],
+          "gaps": ["west_replacement","post_deadline_passage","alternative_effect"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "ready_ms": 1522000,
+          "projected_ms": 1564000,
+          "arrived_ms": null,
+          "breach_ms": null,
+          "cut_ms": 1522000,
+          "window_counts": null
+        }
+      }
+    },
+    "SIM_EQUAL": {
+      "given": {"after":null,"as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k08",
+        "op": "simulate",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "side": "A",
+        "question": "FG-01/A/1/S",
+        "anchor": "F404",
+        "cut_ms": 1512000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "timing",
+        "lang": "zh-CN",
+        "parent": "FG-01/F1",
+        "diff": {"proposed_ms":1518000}
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k08",
+        "status": 200,
+        "code": "OK",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "data": {
+          "branch": "simulation",
+          "parent": "FG-01/F1",
+          "diff": {"proposed_ms":1518000},
+          "opportunity": "yes",
+          "response": "in_window",
+          "latest_ms": 1518000,
+          "slack_ms": 6000,
+          "arrival_delta_ms": null,
+          "breach_delta_ms": null,
+          "projected_delta_ms": 0,
+          "refs": ["E06.a","E06.b","E06.c","E06.d"],
+          "gaps": ["west_replacement","alternative_effect"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "ready_ms": 1512000,
+          "projected_ms": 1560000,
+          "arrived_ms": null,
+          "breach_ms": null,
+          "cut_ms": 1512000,
+          "window_counts": null
+        }
+      }
+    },
+    "WITHDRAW": {
+      "given": {"after":"BASE","as":"editor","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k09",
+        "op": "apply",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "question": "FG-01/A/1/S",
+        "ticket": "w",
+        "expected_watermark": 1
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k09",
+        "status": 200,
+        "code": "PARTIAL",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-withdraw","tactic":null,"definition":"V1","report":"R1-withdraw"},
+        "data": {
+          "branch": "observed",
+          "parent": null,
+          "diff": {},
+          "opportunity": "unknown",
+          "response": "na",
+          "latest_ms": 1518000,
+          "slack_ms": null,
+          "arrival_delta_ms": 22000,
+          "breach_delta_ms": 12000,
+          "projected_delta_ms": null,
+          "refs": ["E06.a","E06.b","E06.c","E08.query","E08.order","E08.accept","E08.start","E08.arrive","E09.breach"],
+          "gaps": ["earliest_delivery","west_replacement","alternative_effect"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "watermark": 2,
+          "changed": ["opportunity","ready_ms","slack_ms","risk_trigger","response"],
+          "retained": ["arrival_delta_ms","breach_delta_ms","latest_ms","arrived_ms","breach_ms"],
+          "ready_ms": null,
+          "projected_ms": null,
+          "arrived_ms": 1582000,
+          "breach_ms": 1570000,
+          "cut_ms": 1512000,
+          "window_counts": [0,0]
+        }
+      }
+    },
+    "OLD_READ": {
+      "given": {"after":"WITHDRAW","as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k04",
+        "op": "ask",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "side": "A",
+        "question": "FG-01/A/1/S",
+        "anchor": "F404",
+        "cut_ms": 1512000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "basis",
+        "lang": "zh-CN"
+      },
+      "response": {"wire":"09E-v1","request_key":"k04","status":410,"code":"SOURCE_RETIRED","ref":null,"data":null}
+    },
+    "RESTORE": {
+      "given": {"after":"WITHDRAW","as":"editor","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k10",
+        "op": "apply",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-withdraw","tactic":null,"definition":"V1","report":"R1-withdraw"},
+        "question": "FG-01/A/1/S",
+        "ticket": "r",
+        "expected_watermark": 2
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k10",
+        "status": 200,
+        "code": "PARTIAL",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-restore","tactic":null,"definition":"V1","report":"R1-restore"},
+        "data": {
+          "branch": "observed",
+          "parent": null,
+          "diff": {},
+          "opportunity": "yes",
+          "response": "outside",
+          "latest_ms": 1518000,
+          "slack_ms": 6000,
+          "arrival_delta_ms": 22000,
+          "breach_delta_ms": 12000,
+          "projected_delta_ms": null,
+          "refs": ["E06.a","E06.b","E06.c","E06.d@r","E08.query","E08.scan","E08.order","E08.accept","E08.start","E08.arrive","E09.breach"],
+          "gaps": ["west_replacement","alternative_effect"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "watermark": 3,
+          "changed": ["opportunity","ready_ms","slack_ms","risk_trigger","response"],
+          "retained": ["arrival_delta_ms","breach_delta_ms","latest_ms","arrived_ms","breach_ms"],
+          "ready_ms": 1512000,
+          "projected_ms": null,
+          "arrived_ms": 1582000,
+          "breach_ms": 1570000,
+          "cut_ms": 1512000,
+          "window_counts": [0,1],
+          "scan_state": "KNOWN",
+          "scan_reason": "EMPTY_COMPLETE",
+          "scan_closed_ms": [1512000,1518000]
+        }
+      }
+    },
+    "LATE_PROOF": {
+      "given": {"after":"WITHDRAW","as":"editor","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k11",
+        "op": "apply",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-withdraw","tactic":null,"definition":"V1","report":"R1-withdraw"},
+        "question": "FG-01/A/1/S",
+        "ticket": "l",
+        "expected_watermark": 2
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k11",
+        "status": 200,
+        "code": "PARTIAL",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-late","tactic":null,"definition":"V1","report":"R1-late"},
+        "data": {
+          "branch": "observed",
+          "parent": null,
+          "diff": {},
+          "opportunity": "no",
+          "response": "na",
+          "latest_ms": 1518000,
+          "slack_ms": -4000,
+          "arrival_delta_ms": 22000,
+          "breach_delta_ms": 12000,
+          "projected_delta_ms": null,
+          "refs": ["E06.a","E06.b","E06.c","E06.d@l","E08.query","E08.order","E08.accept","E08.start","E08.arrive","E09.breach"],
+          "gaps": ["west_replacement","alternative_effect"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "watermark": 3,
+          "changed": ["opportunity","ready_ms","slack_ms","risk_trigger","cut_ms"],
+          "retained": ["arrival_delta_ms","breach_delta_ms","response","latest_ms","arrived_ms","breach_ms"],
+          "ready_ms": 1522000,
+          "projected_ms": null,
+          "arrived_ms": 1582000,
+          "breach_ms": 1570000,
+          "cut_ms": 1522000,
+          "window_counts": [0,0]
+        }
+      }
+    },
+    "LOST_RACE": {
+      "given": {"after":"RESTORE","as":"editor","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k11",
+        "op": "apply",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-withdraw","tactic":null,"definition":"V1","report":"R1-withdraw"},
+        "question": "FG-01/A/1/S",
+        "ticket": "l",
+        "expected_watermark": 2
+      },
+      "response": {"wire":"09E-v1","request_key":"k11","status":409,"code":"WATERMARK_CHANGED","ref":null,"data":null}
+    },
+    "DENY": {
+      "given": {"after":"BASE","as":"reader","grant":"g2"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k04",
+        "op": "ask",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "side": "A",
+        "question": "FG-01/A/1/S",
+        "anchor": "F404",
+        "cut_ms": 1512000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "basis",
+        "lang": "zh-CN"
+      },
+      "response": {"wire":"09E-v1","request_key":"k04","status":403,"code":"DENIED","ref":null,"data":null}
+    },
+    "REGRANT": {
+      "given": {"after":"DENY","as":"reader","grant":"g3"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k12",
+        "op": "ask",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "side": "A",
+        "question": "FG-01/A/1/S",
+        "anchor": "F404",
+        "cut_ms": 1512000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "basis",
+        "lang": "zh-CN"
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k12",
+        "status": 200,
+        "code": "OK",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "data": {
+          "branch": "observed",
+          "parent": null,
+          "diff": {},
+          "opportunity": "yes",
+          "response": "outside",
+          "latest_ms": 1518000,
+          "slack_ms": 6000,
+          "arrival_delta_ms": 22000,
+          "breach_delta_ms": 12000,
+          "projected_delta_ms": null,
+          "refs": ["E06.a","E06.b","E06.c","E06.d","E08.query","E08.scan","E08.order","E08.accept","E08.start","E08.arrive","E09.breach"],
+          "gaps": ["west_replacement","alternative_effect"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "ready_ms": 1512000,
+          "projected_ms": null,
+          "arrived_ms": 1582000,
+          "breach_ms": 1570000,
+          "cut_ms": 1512000,
+          "window_counts": [0,1],
+          "scan_state": "KNOWN",
+          "scan_reason": "EMPTY_COMPLETE",
+          "scan_closed_ms": [1512000,1518000]
+        }
+      }
+    },
+    "OPEN_EXPORT": {
+      "given": {"after":"BASE","as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k13",
+        "op": "export_link",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "scope": "process",
+        "lang": "zh-CN",
+        "anchor": "F411"
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k13",
+        "status": 200,
+        "code": "OK",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "data": {"handle":"x1","mode":"online_only"}
+      }
+    },
+    "DENY_EXPORT": {
+      "given": {"after":"OPEN_EXPORT","as":"reader","grant":"g2"},
+      "request": {"wire":"09E-v1","request_key":"k14","op":"open","handle":"x1"},
+      "response": {"wire":"09E-v1","request_key":"k14","status":403,"code":"DENIED","ref":null,"data":null}
+    },
+    "OLD_HANDLE": {
+      "given": {"after":"DENY_EXPORT","as":"reader","grant":"g3"},
+      "request": {"wire":"09E-v1","request_key":"k15","op":"open","handle":"x1"},
+      "response": {"wire":"09E-v1","request_key":"k15","status":403,"code":"DENIED","ref":null,"data":null}
+    },
+    "BAD_PAIR": {
+      "given": {"after":null,"as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k16",
+        "op": "ask",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"incompatible","definition":"V1","report":"R1"},
+        "side": "A",
+        "question": "FG-01/A/1/S",
+        "anchor": "F404",
+        "cut_ms": 1512000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "basis",
+        "lang": "zh-CN"
+      },
+      "response": {"wire":"09E-v1","request_key":"k16","status":409,"code":"VERSION_CONFLICT","ref":null,"data":null}
+    },
+    "BAD_DIFF": {
+      "given": {"after":null,"as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k17",
+        "op": "simulate",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "side": "A",
+        "question": "FG-01/A/1/S",
+        "anchor": "F404",
+        "cut_ms": 1512000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "timing",
+        "lang": "zh-CN",
+        "parent": "FG-01/F1",
+        "diff": {"started_ms":1522000}
+      },
+      "response": {"wire":"09E-v1","request_key":"k17","status":422,"code":"BAD_REQUEST","ref":null,"data":null}
+    },
+    "EARLY_REVEAL": {
+      "given": {"after":"BLIND","as":"reader","grant":"g1"},
+      "request": {"wire":"09E-v1","request_key":"k18","op":"reveal","challenge":"c1","record":"a1","phase":"process"},
+      "response": {"wire":"09E-v1","request_key":"k18","status":409,"code":"ANSWER_REQUIRED","ref":null,"data":null}
+    },
+    "NO_PLAN": {
+      "given": {"after":null,"as":"reader","grant":"g1","seed":"n"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k19",
+        "op": "ask",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-no-plan","tactic":null,"definition":"V1","report":"R1-no-plan"},
+        "side": "A",
+        "question": "FG-01/A/1/S",
+        "anchor": "F411",
+        "cut_ms": 1512000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "basis",
+        "lang": "zh-CN"
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k19",
+        "status": 200,
+        "code": "PARTIAL",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-no-plan","tactic":null,"definition":"V1","report":"R1-no-plan"},
+        "data": {
+          "branch": "observed",
+          "parent": null,
+          "diff": {},
+          "opportunity": "unknown",
+          "response": "na",
+          "latest_ms": null,
+          "slack_ms": null,
+          "arrival_delta_ms": null,
+          "breach_delta_ms": 12000,
+          "projected_delta_ms": null,
+          "refs": ["E06.b","E06.c","E06.d","E08.query","E08.order","E08.accept","E08.start","E08.arrive","E09.breach"],
+          "gaps": ["plan","west_replacement","alternative_effect"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "ready_ms": 1512000,
+          "projected_ms": null,
+          "arrived_ms": 1582000,
+          "breach_ms": 1570000,
+          "cut_ms": 1512000,
+          "window_counts": [0,0]
+        }
+      }
+    },
+    "TRACE": {
+      "given": {"after":"BASE","as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k20",
+        "op": "trace",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "anchor": "F413",
+        "phase": "process",
+        "direction": "up",
+        "lang": "zh-CN"
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k20",
+        "status": 200,
+        "code": "OK",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "data": {
+          "subject": "A",
+          "root": "FG-01/A/1",
+          "rows": [{"key":"arrived_ms","value":1582000,"source":"E08.arrive","locator":"整队到达","error_ms":0},{"key":"deadline_ms","value":1560000,"source":"E06.a","locator":"独立训练计划","error_ms":0}],
+          "compute": "arrived_ms - deadline_ms",
+          "value_ms": 22000,
+          "limit": "不据此判断是否曾有机会。"
+        }
+      }
+    },
+    "DISPUTE": {
+      "given": {"after":"BASE","as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k21",
+        "op": "dispute",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "anchor": "F404",
+        "kind": "counterexample",
+        "text": "西坡是否有不得撤出的命令？",
+        "lang": "zh-CN"
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k21",
+        "status": 202,
+        "code": "PENDING",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "data": {
+          "issue": "i1",
+          "state": "pending_evidence",
+          "candidate": "exclusive_task",
+          "needed": ["same_units","effective_span","order","visibility"],
+          "changed": [],
+          "issue_rev": 1
+        }
+      }
+    },
+    "BAD_TICKET": {
+      "given": {"after":"BASE","as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k22",
+        "op": "apply",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "question": "FG-01/A/1/S",
+        "ticket": "w",
+        "expected_watermark": 1
+      },
+      "response": {"wire":"09E-v1","request_key":"k22","status":403,"code":"DENIED","ref":null,"data":null}
+    },
+    "DENY_TRACE": {
+      "given": {"after":"TRACE","as":"reader","grant":"g2"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k20",
+        "op": "trace",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "anchor": "F413",
+        "phase": "process",
+        "direction": "up",
+        "lang": "zh-CN"
+      },
+      "response": {"wire":"09E-v1","request_key":"k20","status":403,"code":"DENIED","ref":null,"data":null}
+    },
+    "WITHDRAW_FULL": {
+      "given": {"after":null,"as":"editor","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k23",
+        "op": "apply",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "question": "FG-01/A/1/S",
+        "ticket": "x",
+        "expected_watermark": 1
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k23",
+        "status": 200,
+        "code": "PARTIAL",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-full","tactic":null,"definition":"V1","report":"R1-full"},
+        "data": {
+          "branch": "observed",
+          "parent": null,
+          "diff": {},
+          "opportunity": "unknown",
+          "response": "na",
+          "latest_ms": 1518000,
+          "slack_ms": null,
+          "arrival_delta_ms": 22000,
+          "breach_delta_ms": 12000,
+          "projected_delta_ms": null,
+          "refs": ["E06.a","E06.b","E06.c","E08.query","E08.order","E08.accept","E08.start","E08.arrive","E09.breach"],
+          "gaps": ["earliest_delivery","west_replacement","alternative_effect"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "watermark": 2,
+          "changed": ["opportunity","ready_ms","slack_ms","risk_trigger","response","scout_observation"],
+          "retained": ["arrival_delta_ms","breach_delta_ms","latest_ms","arrived_ms","breach_ms"],
+          "ready_ms": null,
+          "projected_ms": null,
+          "arrived_ms": 1582000,
+          "breach_ms": 1570000,
+          "cut_ms": 1512000,
+          "window_counts": [0,0]
+        }
+      }
+    },
+    "READ_EXPORT": {
+      "given": {"after":"OPEN_EXPORT","as":"reader","grant":"g1"},
+      "request": {"wire":"09E-v1","request_key":"k24","op":"open","handle":"x1"},
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k24",
+        "status": 200,
+        "code": "OK",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "data": {"anchor":"F411","source":"E08.arrive","arrived_ms":1582000,"block":1,"last":true,"mode":"online_only"}
+      }
+    },
+    "DENY_EXERCISE": {
+      "given": {"after":null,"as":"reader","grant":"g2"},
+      "request": {"wire":"09E-v1","request_key":"k25","op":"exercise","target":"t1","lang":"zh-CN"},
+      "response": {"wire":"09E-v1","request_key":"k25","status":403,"code":"DENIED","ref":null,"data":null}
+    },
+    "BAD_SUBMIT": {
+      "given": {"after":"BLIND","as":"reader","grant":"g1"},
+      "request": {"wire":"09E-v1","request_key":"k26","op":"submit","challenge":"c1","choice":"S","start_ms":1518000,"reason":"交接优先，若西坡不可撤则重排。","confidence":101},
+      "response": {"wire":"09E-v1","request_key":"k26","status":422,"code":"BAD_REQUEST","ref":null,"data":null}
+    },
+    "LOCKED_SUBMIT": {
+      "given": {"after":"SUBMIT","as":"reader","grant":"g1"},
+      "request": {"wire":"09E-v1","request_key":"k27","op":"submit","challenge":"c1","choice":"S","start_ms":1517000,"reason":"交接优先，若西坡不可撤则重排。","confidence":75},
+      "response": {"wire":"09E-v1","request_key":"k27","status":409,"code":"ANSWER_LOCKED","ref":null,"data":null}
+    },
+    "DENY_DISPUTE": {
+      "given": {"after":"DENY","as":"reader","grant":"g2"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k28",
+        "op": "dispute",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "anchor": "F404",
+        "kind": "counterexample",
+        "text": "西坡是否有不得撤出的命令？",
+        "lang": "zh-CN"
+      },
+      "response": {"wire":"09E-v1","request_key":"k28","status":403,"code":"DENIED","ref":null,"data":null}
+    },
+    "DENY_LINK": {
+      "given": {"after":"REGRANT","as":"reader","grant":"g3"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k29",
+        "op": "export_link",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "scope": "process",
+        "lang": "zh-CN",
+        "anchor": "F411"
+      },
+      "response": {"wire":"09E-v1","request_key":"k29","status":403,"code":"DENIED","ref":null,"data":null}
+    },
+    "NEW_LINK": {
+      "given": {"after":"OLD_HANDLE","as":"reader","grant":"g4"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k30",
+        "op": "export_link",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "scope": "process",
+        "lang": "zh-CN",
+        "anchor": "F411"
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k30",
+        "status": 200,
+        "code": "OK",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "data": {"handle":"x2","mode":"online_only"}
+      }
+    },
+    "READ_NEW": {
+      "given": {"after":"NEW_LINK","as":"reader","grant":"g4"},
+      "request": {"wire":"09E-v1","request_key":"k31","op":"open","handle":"x2"},
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k31",
+        "status": 200,
+        "code": "OK",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "data": {"anchor":"F411","source":"E08.arrive","arrived_ms":1582000,"block":1,"last":true,"mode":"online_only"}
+      }
+    },
+    "OLD_AFTER_GRANT": {
+      "given": {"after":"NEW_LINK","as":"reader","grant":"g4"},
+      "request": {"wire":"09E-v1","request_key":"k32","op":"open","handle":"x1"},
+      "response": {"wire":"09E-v1","request_key":"k32","status":403,"code":"DENIED","ref":null,"data":null}
+    },
+    "REPLAY_SUBMIT": {
+      "given": {"after":"SUBMIT","as":"reader","grant":"g1"},
+      "request": {"wire":"09E-v1","request_key":"k02","op":"submit","challenge":"c1","choice":"S","start_ms":1518000,"reason":"交接优先，若西坡不可撤则重排。","confidence":75},
+      "response": {"wire":"09E-v1","request_key":"k02","status":200,"code":"OK","ref":null,"data":{"record":"a1","state":"locked"}}
+    },
+    "REPLAY_WITHDRAW": {
+      "given": {"after":"WITHDRAW","as":"editor","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k09",
+        "op": "apply",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "question": "FG-01/A/1/S",
+        "ticket": "w",
+        "expected_watermark": 1
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k09",
+        "status": 200,
+        "code": "PARTIAL",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-withdraw","tactic":null,"definition":"V1","report":"R1-withdraw"},
+        "data": {
+          "branch": "observed",
+          "parent": null,
+          "diff": {},
+          "opportunity": "unknown",
+          "response": "na",
+          "latest_ms": 1518000,
+          "slack_ms": null,
+          "arrival_delta_ms": 22000,
+          "breach_delta_ms": 12000,
+          "projected_delta_ms": null,
+          "refs": ["E06.a","E06.b","E06.c","E08.query","E08.order","E08.accept","E08.start","E08.arrive","E09.breach"],
+          "gaps": ["earliest_delivery","west_replacement","alternative_effect"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "watermark": 2,
+          "changed": ["opportunity","ready_ms","slack_ms","risk_trigger","response"],
+          "retained": ["arrival_delta_ms","breach_delta_ms","latest_ms","arrived_ms","breach_ms"],
+          "ready_ms": null,
+          "projected_ms": null,
+          "arrived_ms": 1582000,
+          "breach_ms": 1570000,
+          "cut_ms": 1512000,
+          "window_counts": [0,0]
+        }
+      }
+    },
+    "REPLAY_RESTORE": {
+      "given": {"after":"RESTORE","as":"editor","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k10",
+        "op": "apply",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-withdraw","tactic":null,"definition":"V1","report":"R1-withdraw"},
+        "question": "FG-01/A/1/S",
+        "ticket": "r",
+        "expected_watermark": 2
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k10",
+        "status": 200,
+        "code": "PARTIAL",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-restore","tactic":null,"definition":"V1","report":"R1-restore"},
+        "data": {
+          "branch": "observed",
+          "parent": null,
+          "diff": {},
+          "opportunity": "yes",
+          "response": "outside",
+          "latest_ms": 1518000,
+          "slack_ms": 6000,
+          "arrival_delta_ms": 22000,
+          "breach_delta_ms": 12000,
+          "projected_delta_ms": null,
+          "refs": ["E06.a","E06.b","E06.c","E06.d@r","E08.query","E08.scan","E08.order","E08.accept","E08.start","E08.arrive","E09.breach"],
+          "gaps": ["west_replacement","alternative_effect"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "watermark": 3,
+          "changed": ["opportunity","ready_ms","slack_ms","risk_trigger","response"],
+          "retained": ["arrival_delta_ms","breach_delta_ms","latest_ms","arrived_ms","breach_ms"],
+          "ready_ms": 1512000,
+          "projected_ms": null,
+          "arrived_ms": 1582000,
+          "breach_ms": 1570000,
+          "cut_ms": 1512000,
+          "window_counts": [0,1],
+          "scan_state": "KNOWN",
+          "scan_reason": "EMPTY_COMPLETE",
+          "scan_closed_ms": [1512000,1518000]
+        }
+      }
+    },
+    "BAD_CHALLENGE": {
+      "given": {"after":"BLIND","as":"reader","grant":"g1"},
+      "request": {"wire":"09E-v1","request_key":"k34","op":"submit","challenge":"not-issued","choice":"abstain","start_ms":null,"reason":"无法判断西坡任务的优先级。","confidence":null},
+      "response": {"wire":"09E-v1","request_key":"k34","status":403,"code":"DENIED","ref":null,"data":null}
+    },
+    "STALE_WRITE_ECHO": {
+      "given": {"after":"RESTORE","as":"editor","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k09",
+        "op": "apply",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "question": "FG-01/A/1/S",
+        "ticket": "w",
+        "expected_watermark": 1
+      },
+      "response": {"wire":"09E-v1","request_key":"k09","status":410,"code":"SOURCE_RETIRED","ref":null,"data":null}
+    },
+    "SIM_DEADLINE": {
+      "given": {"after":"NO_PLAN","as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k35",
+        "op": "simulate",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-no-plan","tactic":null,"definition":"V1","report":"R1-no-plan"},
+        "side": "A",
+        "question": "FG-01/A/1/S",
+        "anchor": "F411",
+        "cut_ms": 1512000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "timing",
+        "lang": "zh-CN",
+        "parent": "FG-01/F1-no-plan",
+        "diff": {"deadline_ms":1560000,"inclusive":true}
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k35",
+        "status": 200,
+        "code": "OK",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-no-plan","tactic":null,"definition":"V1","report":"R1-no-plan"},
+        "data": {
+          "branch": "simulation",
+          "parent": "FG-01/F1-no-plan",
+          "diff": {"deadline_ms":1560000,"inclusive":true},
+          "opportunity": "yes",
+          "response": "in_window",
+          "latest_ms": 1518000,
+          "slack_ms": 6000,
+          "arrival_delta_ms": null,
+          "breach_delta_ms": null,
+          "projected_delta_ms": -6000,
+          "refs": ["E06.b","E06.c","E06.d"],
+          "gaps": ["west_replacement","alternative_effect"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "ready_ms": 1512000,
+          "projected_ms": 1554000,
+          "arrived_ms": null,
+          "breach_ms": null,
+          "cut_ms": 1512000,
+          "window_counts": null,
+          "goal_source": "user_assumption",
+          "window_closed_ms": [1512000,1518000],
+          "possible_window_closed_ms": [1512000,1518000]
+        }
+      }
+    },
+    "BAD_DEADLINE": {
+      "given": {"after":"NO_PLAN","as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k36",
+        "op": "simulate",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-no-plan","tactic":null,"definition":"V1","report":"R1-no-plan"},
+        "side": "A",
+        "question": "FG-01/A/1/S",
+        "anchor": "F411",
+        "cut_ms": 1512000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "timing",
+        "lang": "zh-CN",
+        "parent": "FG-01/F1-no-plan",
+        "diff": {"deadline_ms":1560000}
+      },
+      "response": {"wire":"09E-v1","request_key":"k36","status":422,"code":"BAD_REQUEST","ref":null,"data":null}
+    },
+    "OVERWRITE_PLAN": {
+      "given": {"after":"BASE","as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k37",
+        "op": "simulate",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "side": "A",
+        "question": "FG-01/A/1/S",
+        "anchor": "F404",
+        "cut_ms": 1512000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "timing",
+        "lang": "zh-CN",
+        "parent": "FG-01/F1",
+        "diff": {"deadline_ms":1560000,"inclusive":true}
+      },
+      "response": {"wire":"09E-v1","request_key":"k37","status":422,"code":"BAD_REQUEST","ref":null,"data":null}
+    },
+    "EARLY_SIGNAL": {
+      "given": {"after":"BASE","as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k38",
+        "op": "simulate",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "side": "A",
+        "question": "FG-01/A/1/S",
+        "anchor": "F404",
+        "cut_ms": 1511000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "timing",
+        "lang": "zh-CN",
+        "parent": "FG-01/F1",
+        "diff": {"delivered_ms":1511000}
+      },
+      "response": {"wire":"09E-v1","request_key":"k38","status":422,"code":"PREFIX_UNAVAILABLE","ref":null,"data":null}
+    },
+    "LATE_GOAL": {
+      "given": {"after":null,"as":"reader","grant":"g1","seed":"goal"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k39",
+        "op": "ask",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-goal","tactic":null,"definition":"V1","report":"R1-goal"},
+        "side": "A",
+        "question": "FG-01/A/1/S",
+        "anchor": "F411",
+        "cut_ms": 1523000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "basis",
+        "lang": "zh-CN"
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k39",
+        "status": 200,
+        "code": "PARTIAL",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-goal","tactic":null,"definition":"V1","report":"R1-goal"},
+        "data": {
+          "branch": "observed",
+          "parent": null,
+          "diff": {},
+          "opportunity": "no",
+          "response": "na",
+          "latest_ms": 1518000,
+          "slack_ms": -4000,
+          "arrival_delta_ms": 22000,
+          "breach_delta_ms": 12000,
+          "projected_delta_ms": null,
+          "refs": ["E06.a@goal","E06.b","E06.c","E06.d","E08.query","E08.order","E08.accept","E08.start","E08.arrive","E09.breach"],
+          "gaps": ["west_replacement","alternative_effect"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "ready_ms": 1522000,
+          "projected_ms": null,
+          "arrived_ms": 1582000,
+          "breach_ms": 1570000,
+          "cut_ms": 1523000,
+          "window_counts": [0,0]
+        }
+      }
+    },
+    "MISSING_ENDPOINT": {
+      "given": {"after":null,"as":"reader","grant":"g1","seed":"endpoint"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k40",
+        "op": "ask",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-endpoint","tactic":null,"definition":"V1","report":"R1-endpoint"},
+        "side": "A",
+        "question": "FG-01/A/1/S",
+        "anchor": "F411",
+        "cut_ms": 1512000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "basis",
+        "lang": "zh-CN"
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k40",
+        "status": 200,
+        "code": "PARTIAL",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-endpoint","tactic":null,"definition":"V1","report":"R1-endpoint"},
+        "data": {
+          "branch": "observed",
+          "parent": null,
+          "diff": {},
+          "opportunity": "no",
+          "response": "na",
+          "latest_ms": null,
+          "slack_ms": -4000,
+          "arrival_delta_ms": 22000,
+          "breach_delta_ms": 12000,
+          "projected_delta_ms": null,
+          "refs": ["E06.a@endpoint","E06.b","E06.c@endpoint","E06.d","E08.query","E08.order","E08.accept","E08.start","E08.arrive","E09.breach"],
+          "gaps": ["west_replacement","alternative_effect","deadline_boundary"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "ready_ms": 1522000,
+          "projected_ms": null,
+          "arrived_ms": 1582000,
+          "breach_ms": 1570000,
+          "cut_ms": 1512000,
+          "window_counts": [0,0]
+        }
+      }
+    },
+    "SCAN_GAP": {
+      "given": {"after":null,"as":"reader","grant":"g1","seed":"gap"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k41",
+        "op": "ask",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-gap","tactic":null,"definition":"V1","report":"R1-gap"},
+        "side": "A",
+        "question": "FG-01/A/1/S",
+        "anchor": "F411",
+        "cut_ms": 1512000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "basis",
+        "lang": "zh-CN"
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k41",
+        "status": 200,
+        "code": "PARTIAL",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-gap","tactic":null,"definition":"V1","report":"R1-gap"},
+        "data": {
+          "branch": "observed",
+          "parent": null,
+          "diff": {},
+          "opportunity": "yes",
+          "response": "unknown",
+          "latest_ms": 1518000,
+          "slack_ms": 6000,
+          "arrival_delta_ms": 22000,
+          "breach_delta_ms": 12000,
+          "projected_delta_ms": null,
+          "refs": ["E06.a","E06.b","E06.c","E06.d","E08.order","E08.accept","E08.start","E08.arrive","E09.breach","E08.scan@gap"],
+          "gaps": ["west_replacement","alternative_effect","window_scan"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "ready_ms": 1512000,
+          "projected_ms": null,
+          "arrived_ms": 1582000,
+          "breach_ms": 1570000,
+          "cut_ms": 1512000,
+          "window_counts": [0,0],
+          "scan_state": "UNKNOWN",
+          "scan_reason": "GAP",
+          "scan_closed_ms": [1512000,1518000],
+          "started_ms": 1540000,
+          "outside_start_ms": 1540000
+        }
+      }
+    },
+    "SCAN_UNSCANNED": {
+      "given": {"after":null,"as":"reader","grant":"g1","seed":"unscanned"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k42",
+        "op": "ask",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-unscanned","tactic":null,"definition":"V1","report":"R1-unscanned"},
+        "side": "A",
+        "question": "FG-01/A/1/S",
+        "anchor": "F411",
+        "cut_ms": 1512000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "basis",
+        "lang": "zh-CN"
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k42",
+        "status": 200,
+        "code": "PARTIAL",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-unscanned","tactic":null,"definition":"V1","report":"R1-unscanned"},
+        "data": {
+          "branch": "observed",
+          "parent": null,
+          "diff": {},
+          "opportunity": "yes",
+          "response": "unknown",
+          "latest_ms": 1518000,
+          "slack_ms": 6000,
+          "arrival_delta_ms": 22000,
+          "breach_delta_ms": 12000,
+          "projected_delta_ms": null,
+          "refs": ["E06.a","E06.b","E06.c","E06.d","E08.order","E08.accept","E08.start","E08.arrive","E09.breach","E08.scan@unscanned"],
+          "gaps": ["west_replacement","alternative_effect","window_scan"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "ready_ms": 1512000,
+          "projected_ms": null,
+          "arrived_ms": 1582000,
+          "breach_ms": 1570000,
+          "cut_ms": 1512000,
+          "window_counts": [0,0],
+          "scan_state": "UNKNOWN",
+          "scan_reason": "UNSCANNED",
+          "scan_closed_ms": [1512000,1518000],
+          "started_ms": 1540000,
+          "outside_start_ms": 1540000
+        }
+      }
+    },
+    "SCAN_INTERRUPTED": {
+      "given": {"after":null,"as":"reader","grant":"g1","seed":"interrupted"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k43",
+        "op": "ask",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-interrupted","tactic":null,"definition":"V1","report":"R1-interrupted"},
+        "side": "A",
+        "question": "FG-01/A/1/S",
+        "anchor": "F411",
+        "cut_ms": 1512000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "basis",
+        "lang": "zh-CN"
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k43",
+        "status": 200,
+        "code": "PARTIAL",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-interrupted","tactic":null,"definition":"V1","report":"R1-interrupted"},
+        "data": {
+          "branch": "observed",
+          "parent": null,
+          "diff": {},
+          "opportunity": "yes",
+          "response": "unknown",
+          "latest_ms": 1518000,
+          "slack_ms": 6000,
+          "arrival_delta_ms": 22000,
+          "breach_delta_ms": 12000,
+          "projected_delta_ms": null,
+          "refs": ["E06.a","E06.b","E06.c","E06.d","E08.order","E08.accept","E08.start","E08.arrive","E09.breach","E08.scan@interrupted"],
+          "gaps": ["west_replacement","alternative_effect","window_scan"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "ready_ms": 1512000,
+          "projected_ms": null,
+          "arrived_ms": 1582000,
+          "breach_ms": 1570000,
+          "cut_ms": 1512000,
+          "window_counts": [0,0],
+          "scan_state": "INCOMPLETE",
+          "scan_reason": "INTERRUPTED",
+          "scan_closed_ms": [1512000,1518000],
+          "started_ms": 1540000,
+          "outside_start_ms": 1540000
+        }
+      }
+    },
+    "SCAN_AMBIGUOUS": {
+      "given": {"after":null,"as":"reader","grant":"g1","seed":"ambiguous"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k44",
+        "op": "ask",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-ambiguous","tactic":null,"definition":"V1","report":"R1-ambiguous"},
+        "side": "A",
+        "question": "FG-01/A/1/S",
+        "anchor": "F411",
+        "cut_ms": 1512000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "basis",
+        "lang": "zh-CN"
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k44",
+        "status": 200,
+        "code": "PARTIAL",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-ambiguous","tactic":null,"definition":"V1","report":"R1-ambiguous"},
+        "data": {
+          "branch": "observed",
+          "parent": null,
+          "diff": {},
+          "opportunity": "yes",
+          "response": "unknown",
+          "latest_ms": 1518000,
+          "slack_ms": 6000,
+          "arrival_delta_ms": 22000,
+          "breach_delta_ms": 12000,
+          "projected_delta_ms": null,
+          "refs": ["E06.a","E06.b","E06.c","E06.d","E08.order","E08.accept","E08.start","E08.arrive","E09.breach","E08.scan@ambiguous"],
+          "gaps": ["west_replacement","alternative_effect","window_scan"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "ready_ms": 1512000,
+          "projected_ms": null,
+          "arrived_ms": 1582000,
+          "breach_ms": 1570000,
+          "cut_ms": 1512000,
+          "window_counts": [0,0],
+          "scan_state": "UNKNOWN",
+          "scan_reason": "AMBIGUOUS",
+          "scan_closed_ms": [1512000,1518000],
+          "started_ms": 1540000,
+          "outside_start_ms": 1540000
+        }
+      }
+    },
+    "ASK_B": {
+      "given": {"after":null,"as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k45",
+        "op": "ask",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "side": "B",
+        "question": "FG-01/B/1/F",
+        "anchor": "F419",
+        "cut_ms": 1496000,
+        "tie": "after_visible_inputs",
+        "phase": "prefix",
+        "intent": "compare",
+        "lang": "zh-CN"
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k45",
+        "status": 200,
+        "code": "OK",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "data": {
+          "kind": "options",
+          "side": "B",
+          "cut_ms": 1496000,
+          "task_root": "FG-01/B/1",
+          "branch": "observed",
+          "units": ["b4","b5","b6"],
+          "separate_escort": ["h"],
+          "saw_reserve_ms": 1490000,
+          "free_ms": 1496000,
+          "options": [{"action":"crossing","benefit":"若对方走近路且仍可抢先控制渡口，可能限制援军通行。","cost":"正面少三骑护卫。"},{"action":"escort","benefit":"正面可增三骑护卫。","cost":"不能同时将这三骑派去控渡口。"}],
+          "refs": ["E07.scout","E07.free"],
+          "gaps": ["passage_time","escort_need","opponent_deadline"],
+          "decision": "conditional",
+          "semantic": "not_run",
+          "review": "not_run"
+        }
+      }
+    },
+    "ASK_B_DENIED": {
+      "given": {"after":"ASK_B","as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k46",
+        "op": "ask",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "side": "B",
+        "question": "FG-01/B/1/F",
+        "anchor": "F404",
+        "cut_ms": 1496000,
+        "tie": "after_visible_inputs",
+        "phase": "prefix",
+        "intent": "compare",
+        "lang": "zh-CN"
+      },
+      "response": {"wire":"09E-v1","request_key":"k46","status":403,"code":"DENIED","ref":null,"data":null}
+    },
+    "ASK_B_EFFECT": {
+      "given": {"after":"ASK_B","as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k47",
+        "op": "ask",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "side": "B",
+        "question": "FG-01/B/1/F",
+        "anchor": "F422",
+        "cut_ms": 1496000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "effect",
+        "lang": "zh-CN"
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k47",
+        "status": 200,
+        "code": "OK",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "data": {
+          "kind": "effect",
+          "side": "B",
+          "branch": "observed",
+          "task_root": "FG-01/B/1",
+          "block_span_ms": [1534000,1590000],
+          "pressure_span_ms": [1550000,1570000],
+          "lead_ms": 16000,
+          "overlap_ms": 20000,
+          "target": "a9–a12",
+          "observed_route": "S",
+          "interception": "unproven",
+          "refs": ["E07.commit","E07.block","E08.start","E09.attack","E12.b","E08.query","E06.c"],
+          "gaps": ["would_pass_ms","escort_need","direct_interception"],
+          "semantic": "not_run",
+          "review": "not_run"
+        }
+      }
+    },
+    "B_PREFIX_EFFECT": {
+      "given": {"after":"ASK_B","as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k48",
+        "op": "ask",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "side": "B",
+        "question": "FG-01/B/1/F",
+        "anchor": "F422",
+        "cut_ms": 1496000,
+        "tie": "after_visible_inputs",
+        "phase": "prefix",
+        "intent": "effect",
+        "lang": "zh-CN"
+      },
+      "response": {"wire":"09E-v1","request_key":"k48","status":403,"code":"DENIED","ref":null,"data":null}
+    },
+    "ASK_METRIC": {
+      "given": {"after":null,"as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k49",
+        "op": "ask",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "side": "A",
+        "question": "FG-01/A/05b/utilization",
+        "anchor": "F503",
+        "cut_ms": 900000,
+        "tie": "before_tick",
+        "phase": "process",
+        "intent": "metric",
+        "lang": "zh-CN"
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k49",
+        "status": 200,
+        "code": "OK",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "data": {
+          "kind": "measure",
+          "side": "A",
+          "branch": "observed",
+          "measure": "stable_utilization",
+          "span_ms": [720000,900000],
+          "interval": "[)",
+          "unit": "facility_ms",
+          "parts": [{"subject":"a3","busy":144000,"eligible":180000},{"subject":"a4","busy":96000,"eligible":120000}],
+          "numerator": 240000,
+          "denominator": 300000,
+          "percent": 80,
+          "refs": ["E03.a3","E03.a4"],
+          "gaps": [],
+          "limit": "不判断闲置原因。"
+        }
+      }
+    },
+    "METRIC_MISMATCH": {
+      "given": {"after":null,"as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k50",
+        "op": "ask",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "side": "A",
+        "question": "FG-01/A/05b/utilization",
+        "anchor": "F412",
+        "cut_ms": 900000,
+        "tie": "before_tick",
+        "phase": "process",
+        "intent": "metric",
+        "lang": "zh-CN"
+      },
+      "response": {"wire":"09E-v1","request_key":"k50","status":422,"code":"BAD_REQUEST","ref":null,"data":null}
+    },
+    "ASK_PENDING": {
+      "given": {"after":null,"as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k51",
+        "op": "ask",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "side": "A",
+        "question": "FG-01/A/1/S",
+        "anchor": "F404",
+        "cut_ms": 1512000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "explain",
+        "lang": "zh-CN"
+      },
+      "response": {"wire":"09E-v1","request_key":"k51","status":202,"code":"RUNNING","ref":null,"data":{"state":"in_flight"}}
+    },
+    "CANCEL": {
+      "given": {"after":"ASK_PENDING","as":"reader","grant":"g1"},
+      "request": {"op":"cancel","target_key":"k51","wire":"09E-v1","request_key":"k52"},
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k52",
+        "status": 200,
+        "code": "OK",
+        "ref": null,
+        "data": {"state":"cancelled","target_key":"k51","publication":"blocked","accounting":"reconcile"}
+      }
+    },
+    "CANCEL_ECHO": {
+      "given": {"after":"CANCEL","as":"reader","grant":"g1"},
+      "request": {"op":"cancel","target_key":"k51","wire":"09E-v1","request_key":"k52"},
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k52",
+        "status": 200,
+        "code": "OK",
+        "ref": null,
+        "data": {"state":"cancelled","target_key":"k51","publication":"blocked","accounting":"reconcile"}
+      }
+    },
+    "CANCELLED_READ": {
+      "given": {"after":"CANCEL","as":"reader","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k51",
+        "op": "ask",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "side": "A",
+        "question": "FG-01/A/1/S",
+        "anchor": "F404",
+        "cut_ms": 1512000,
+        "tie": "after_visible_inputs",
+        "phase": "process",
+        "intent": "explain",
+        "lang": "zh-CN"
+      },
+      "response": {"wire":"09E-v1","request_key":"k51","status":410,"code":"CANCELLED","ref":null,"data":null}
+    },
+    "CANCEL_RACE": {
+      "given": {"after":"BASE","as":"reader","grant":"g1"},
+      "request": {"op":"cancel","target_key":"k04","wire":"09E-v1","request_key":"k53"},
+      "response": {"wire":"09E-v1","request_key":"k53","status":409,"code":"ALREADY_COMMITTED","ref":null,"data":null}
+    },
+    "CANCEL_DENIED": {
+      "given": {"after":"ASK_PENDING","as":"reader","grant":"g2"},
+      "request": {"op":"cancel","target_key":"k51","wire":"09E-v1","request_key":"k54"},
+      "response": {"wire":"09E-v1","request_key":"k54","status":403,"code":"DENIED","ref":null,"data":null}
+    },
+    "ISSUE_PENDING": {
+      "given": {"after":"DISPUTE","as":"reader","grant":"g1"},
+      "request": {"op":"issue_status","issue":"i1","wire":"09E-v1","request_key":"k55"},
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k55",
+        "status": 202,
+        "code": "PENDING",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "data": {
+          "issue": "i1",
+          "state": "pending_evidence",
+          "candidate": "exclusive_task",
+          "needed": ["same_units","effective_span","order","visibility"],
+          "changed": [],
+          "issue_rev": 1
+        }
+      }
+    },
+    "ISSUE_LOCK": {
+      "given": {"after":"DISPUTE","as":"editor","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k56",
+        "op": "apply",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "question": "FG-01/A/1/S",
+        "ticket": "lock",
+        "expected_watermark": 1,
+        "issue": "i1"
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k56",
+        "status": 200,
+        "code": "PARTIAL",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-lock","tactic":null,"definition":"V1","report":"R1-lock"},
+        "data": {
+          "branch": "observed",
+          "parent": null,
+          "diff": {},
+          "opportunity": "no",
+          "response": "na",
+          "latest_ms": 1518000,
+          "slack_ms": null,
+          "arrival_delta_ms": 22000,
+          "breach_delta_ms": 12000,
+          "projected_delta_ms": null,
+          "refs": ["E06.a","E06.b","E06.c@lock","E06.d","E08.query","E08.order","E08.accept","E08.start","E08.arrive","E09.breach"],
+          "gaps": ["west_replacement","alternative_effect","next_release"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "ready_ms": null,
+          "projected_ms": null,
+          "arrived_ms": 1582000,
+          "breach_ms": 1570000,
+          "cut_ms": 1512000,
+          "window_counts": [0,0],
+          "issue": "i1",
+          "issue_rev": 2,
+          "state": "revised",
+          "watermark": 2,
+          "changed": ["opportunity","response","ready_ms","slack_ms","recommendation"],
+          "retained": ["latest_ms","arrival_delta_ms","breach_delta_ms"],
+          "adjudication": "verified_ticket",
+          "basis": "E06.c@lock"
+        }
+      }
+    },
+    "ISSUE_VIEW": {
+      "given": {"after":"ISSUE_LOCK","as":"reader","grant":"g1"},
+      "request": {"op":"issue_status","issue":"i1","wire":"09E-v1","request_key":"k58"},
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k58",
+        "status": 200,
+        "code": "PARTIAL",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-lock","tactic":null,"definition":"V1","report":"R1-lock"},
+        "data": {
+          "branch": "observed",
+          "parent": null,
+          "diff": {},
+          "opportunity": "no",
+          "response": "na",
+          "latest_ms": 1518000,
+          "slack_ms": null,
+          "arrival_delta_ms": 22000,
+          "breach_delta_ms": 12000,
+          "projected_delta_ms": null,
+          "refs": ["E06.a","E06.b","E06.c@lock","E06.d","E08.query","E08.order","E08.accept","E08.start","E08.arrive","E09.breach"],
+          "gaps": ["west_replacement","alternative_effect","next_release"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "ready_ms": null,
+          "projected_ms": null,
+          "arrived_ms": 1582000,
+          "breach_ms": 1570000,
+          "cut_ms": 1512000,
+          "window_counts": [0,0],
+          "issue": "i1",
+          "issue_rev": 2,
+          "state": "revised",
+          "watermark": 2,
+          "changed": ["opportunity","response","ready_ms","slack_ms","recommendation"],
+          "retained": ["latest_ms","arrival_delta_ms","breach_delta_ms"],
+          "adjudication": "verified_ticket",
+          "basis": "E06.c@lock"
+        }
+      }
+    },
+    "ISSUE_KEEP": {
+      "given": {"after":"DISPUTE","as":"editor","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k57",
+        "op": "apply",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "question": "FG-01/A/1/S",
+        "ticket": "keep",
+        "expected_watermark": 1,
+        "issue": "i1"
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k57",
+        "status": 200,
+        "code": "OK",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "data": {
+          "branch": "observed",
+          "parent": null,
+          "diff": {},
+          "opportunity": "yes",
+          "response": "outside",
+          "latest_ms": 1518000,
+          "slack_ms": 6000,
+          "arrival_delta_ms": 22000,
+          "breach_delta_ms": 12000,
+          "projected_delta_ms": null,
+          "refs": ["E06.a","E06.b","E06.c","E06.d","E08.query","E08.scan","E08.order","E08.accept","E08.start","E08.arrive","E09.breach"],
+          "gaps": ["west_replacement","alternative_effect"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "ready_ms": 1512000,
+          "projected_ms": null,
+          "arrived_ms": 1582000,
+          "breach_ms": 1570000,
+          "cut_ms": 1512000,
+          "window_counts": [0,1],
+          "scan_state": "KNOWN",
+          "scan_reason": "EMPTY_COMPLETE",
+          "scan_closed_ms": [1512000,1518000],
+          "issue": "i1",
+          "issue_rev": 2,
+          "state": "upheld",
+          "watermark": 1,
+          "changed": [],
+          "retained": ["latest_ms","arrival_delta_ms","breach_delta_ms","opportunity","response","ready_ms","slack_ms"],
+          "adjudication": "verified_ticket",
+          "basis": "E06.c@keep"
+        }
+      }
+    },
+    "ISSUE_KEPT_VIEW": {
+      "given": {"after":"ISSUE_KEEP","as":"reader","grant":"g1"},
+      "request": {"op":"issue_status","issue":"i1","wire":"09E-v1","request_key":"k59"},
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k59",
+        "status": 200,
+        "code": "OK",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "data": {
+          "branch": "observed",
+          "parent": null,
+          "diff": {},
+          "opportunity": "yes",
+          "response": "outside",
+          "latest_ms": 1518000,
+          "slack_ms": 6000,
+          "arrival_delta_ms": 22000,
+          "breach_delta_ms": 12000,
+          "projected_delta_ms": null,
+          "refs": ["E06.a","E06.b","E06.c","E06.d","E08.query","E08.scan","E08.order","E08.accept","E08.start","E08.arrive","E09.breach"],
+          "gaps": ["west_replacement","alternative_effect"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "ready_ms": 1512000,
+          "projected_ms": null,
+          "arrived_ms": 1582000,
+          "breach_ms": 1570000,
+          "cut_ms": 1512000,
+          "window_counts": [0,1],
+          "scan_state": "KNOWN",
+          "scan_reason": "EMPTY_COMPLETE",
+          "scan_closed_ms": [1512000,1518000],
+          "issue": "i1",
+          "issue_rev": 2,
+          "state": "upheld",
+          "watermark": 1,
+          "changed": [],
+          "retained": ["latest_ms","arrival_delta_ms","breach_delta_ms","opportunity","response","ready_ms","slack_ms"],
+          "adjudication": "verified_ticket",
+          "basis": "E06.c@keep"
+        }
+      }
+    },
+    "ISSUE_CONFLICT": {
+      "given": {"after":"ISSUE_KEEP","as":"editor","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k60",
+        "op": "apply",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "question": "FG-01/A/1/S",
+        "ticket": "lock",
+        "expected_watermark": 1,
+        "issue": "i1"
+      },
+      "response": {"wire":"09E-v1","request_key":"k60","status":409,"code":"ISSUE_CLOSED","ref":null,"data":null}
+    },
+    "DENY_ISSUE": {
+      "given": {"after":"ISSUE_LOCK","as":"reader","grant":"g2"},
+      "request": {"op":"issue_status","issue":"i1","wire":"09E-v1","request_key":"k61"},
+      "response": {"wire":"09E-v1","request_key":"k61","status":403,"code":"DENIED","ref":null,"data":null}
+    },
+    "WRONG_ISSUE": {
+      "given": {"after":"DISPUTE","as":"editor","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k62",
+        "op": "apply",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "question": "FG-01/A/1/S",
+        "ticket": "lock",
+        "expected_watermark": 1,
+        "issue": "invalid"
+      },
+      "response": {"wire":"09E-v1","request_key":"k62","status":403,"code":"DENIED","ref":null,"data":null}
+    },
+    "WRONG_TICKET": {
+      "given": {"after":"DISPUTE","as":"editor","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k63",
+        "op": "apply",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "question": "FG-01/A/1/S",
+        "ticket": "w",
+        "expected_watermark": 1,
+        "issue": "i1"
+      },
+      "response": {"wire":"09E-v1","request_key":"k63","status":409,"code":"TICKET_MISMATCH","ref":null,"data":null}
+    },
+    "REPLAY_ISSUE": {
+      "given": {"after":"ISSUE_LOCK","as":"editor","grant":"g1"},
+      "request": {
+        "wire": "09E-v1",
+        "request_key": "k56",
+        "op": "apply",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1","tactic":"T1","definition":"V1","report":"R1"},
+        "question": "FG-01/A/1/S",
+        "ticket": "lock",
+        "expected_watermark": 1,
+        "issue": "i1"
+      },
+      "response": {
+        "wire": "09E-v1",
+        "request_key": "k56",
+        "status": 200,
+        "code": "PARTIAL",
+        "ref": {"game":"FG-01","build":"G1","fact":"F1-lock","tactic":null,"definition":"V1","report":"R1-lock"},
+        "data": {
+          "branch": "observed",
+          "parent": null,
+          "diff": {},
+          "opportunity": "no",
+          "response": "na",
+          "latest_ms": 1518000,
+          "slack_ms": null,
+          "arrival_delta_ms": 22000,
+          "breach_delta_ms": 12000,
+          "projected_delta_ms": null,
+          "refs": ["E06.a","E06.b","E06.c@lock","E06.d","E08.query","E08.order","E08.accept","E08.start","E08.arrive","E09.breach"],
+          "gaps": ["west_replacement","alternative_effect","next_release"],
+          "semantic": "not_run",
+          "review": "not_run",
+          "ready_ms": null,
+          "projected_ms": null,
+          "arrived_ms": 1582000,
+          "breach_ms": 1570000,
+          "cut_ms": 1512000,
+          "window_counts": [0,0],
+          "issue": "i1",
+          "issue_rev": 2,
+          "state": "revised",
+          "watermark": 2,
+          "changed": ["opportunity","response","ready_ms","slack_ms","recommendation"],
+          "retained": ["latest_ms","arrival_delta_ms","breach_delta_ms"],
+          "adjudication": "verified_ticket",
+          "basis": "E06.c@lock"
+        }
+      }
+    }
+  },
+  "model_example": {
+    "synthetic_only": true,
+    "packet": {
+      "head": {
+        "packet": "p1",
+        "request_token": "rt1",
+        "mode": "prefix",
+        "step": "04d",
+        "question_rev": "q1",
+        "prompt_rev": "m1",
+        "tier": "E3",
+        "observer": "A",
+        "cut_ms": 1512000,
+        "tie": "after_visible_inputs",
+        "evidence_sha256": "1a7f9eb1b2d35690e8b2e57b4a768abbd7311eceb7e0328d912a9b03eb2b547b",
+        "round": 0,
+        "max_output_tokens": 400
+      },
+      "instruction": "仅按本项可见材料作答，比较两个目标。用局部编号引用。未知项留缺口，禁止推断赛果或新增观测。",
+      "evidence": [
+        {"id":"a","text":"玩家一的西坡四骑需整队到东门交接。","deadline_ms":1560000,"inclusive":true},
+        {"id":"b","text":"南外路绕开渡口，至交接期限通畅。可直接启动，无新支付或前置。近路经渡口，须全程通畅。","travel_ms":42000,"near_ms":18000},
+        {"id":"c","text":"玩家一的西坡四骑正在警戒，整队可调，替班未知。","release_ms":1512000},
+        {"id":"d","text":"玩家二的三骑向渡口移动，消息仍有效。","delivered_ms":1512000}
+      ],
+      "items": [
+        {
+          "item_id": "i1",
+          "target": "u",
+          "question": "整队交接优先时，提前走外路有什么代价，什么会推翻建议？",
+          "allow": ["conditional","insufficient"],
+          "refs": ["a","b","c","d"],
+          "checked": "若整队可调，立即走外路可在期限内交接。",
+          "counter_slot": "西坡可能有独占任务",
+          "gap": "替班未知",
+          "query_allow": [{"subject":"u","field":"exclusive_task","span_closed_ms":[1480000,1512000]}]
+        }
+      ]
+    },
+    "reply": {
+      "packet": "p1",
+      "request_token": "rt1",
+      "answers": [{"item_id":"i1","target":"u","question_rev":"q1","type":"conditional","claim":"若交接优先，提前走外路可避开近路风险。西坡将失去这支警戒力量。","support":["a","b","c","d"],"contrary":["c"],"assume":["交接优先"],"falsifier":"西坡不可撤或外路不再有保证时须重排。","gaps":["替班未知"],"ask":[]}]
+    },
+    "adapter": {
+      "simulation": true,
+      "send_key": null,
+      "remote_id": null,
+      "model": null,
+      "params": null,
+      "accepted_at": null,
+      "received_at": null,
+      "cost": null,
+      "raw_sha256": "d987c3b07d87cb3986ee91ae20ab0dc2b447e59f279d110c62791b357c5a1516",
+      "status": "not_sent"
+    },
+    "expected": {"references":"valid","actual_calls":0,"semantic_complete":false,"conditional_support":"sufficient","publication":"blocked_no_receipt"}
+  },
+  "account_example": {
+    "units": "illustrative",
+    "cap": 100,
+    "settled_net": 20,
+    "held": 30,
+    "deny": 51,
+    "reserve": 40,
+    "usage_k": [2,1,1],
+    "rate_per_k": [3,1,5],
+    "extras": 2,
+    "actual": 15,
+    "reversal": 2,
+    "expected": {"initial":50,"after_reserve":10,"estimate":14,"after_settle":35,"after_reversal":37,"after_duplicate":37},
+    "latency_fixture_ms": [50,30,90,10,70],
+    "expected_p50_ms": 50,
+    "expected_p95_ms": 90
+  },
+  "attempt_example": {
+    "synthetic_only": true,
+    "operation": "04d",
+    "attempt_limit": 2,
+    "deadline_elapsed_ms": 8000,
+    "events": [
+      {"elapsed_ms":0,"attempt":1,"token":"demo1","event":"reserve"},
+      {"elapsed_ms":50,"attempt":1,"token":"demo1","event":"mock_dispatch"},
+      {"elapsed_ms":2050,"attempt":1,"token":"demo1","event":"timeout_unknown"},
+      {"elapsed_ms":2600,"attempt":1,"token":"demo1","event":"confirmed_not_accepted"},
+      {"elapsed_ms":2800,"attempt":2,"token":"demo1","event":"reserve"},
+      {"elapsed_ms":2850,"attempt":2,"token":"demo1","event":"mock_dispatch"},
+      {"elapsed_ms":3600,"attempt":2,"token":"demo1","event":"mock_valid"},
+      {"elapsed_ms":3610,"attempt":2,"token":"demo1","event":"duplicate"}
+    ],
+    "expected": {"mock_dispatches":2,"unique_mock_answers":1,"accepted_real_answers":0,"real_cost":null}
+  }
+}

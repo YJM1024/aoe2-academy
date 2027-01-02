@@ -1,0 +1,606 @@
+{
+  "fixture": {
+    "match": "FG-01",
+    "build": "G1",
+    "fact": "F1",
+    "tactic": "T1",
+    "definition": "V1",
+    "report": "R1"
+  },
+  "branch": "observed",
+  "clock": "game-ms",
+  "use": "synthetic-only",
+  "source": "docs/architecture/ai-review/evidence.md",
+  "sha256": "15c4daa24c6cf376c3b44657a10f6bc75fa0e2c1b8961622f5e4b90c3c1e9f81",
+  "case": {
+    "task_root": "FG-01/A/1",
+    "question": "FG-01/A/1/S",
+    "seat": "A",
+    "goal_ms": 1488000,
+    "route_known_ms": 1512000,
+    "route_ready_ms": 1512000,
+    "actors": [
+      "a9",
+      "a10",
+      "a11",
+      "a12"
+    ],
+    "route": "S",
+    "deadline_ms": 1560000,
+    "inclusive": true,
+    "travel_ms": 42000,
+    "seen_ms": 1510000,
+    "delivered_ms": 1512000,
+    "release_ms": 1512000,
+    "ordered_ms": 1540000,
+    "accepted_ms": 1540000,
+    "started_ms": 1540000,
+    "arrived_ms": 1582000,
+    "breach_ms": 1570000
+  },
+  "case_sources": {
+    "goal_ms": "E06.a",
+    "route_known_ms": "E06.b",
+    "route_ready_ms": "E06.b",
+    "deadline_ms": "E06.a",
+    "inclusive": "E06.a",
+    "travel_ms": "E06.b",
+    "seen_ms": "E06.seen",
+    "delivered_ms": "E06.d",
+    "release_ms": "E06.c",
+    "ordered_ms": "E08.order",
+    "accepted_ms": "E08.accept",
+    "started_ms": "E08.start",
+    "arrived_ms": "E08.arrive",
+    "breach_ms": "E09.breach"
+  },
+  "atoms": {
+    "E01.game": {
+      "line": 12,
+      "scope": "public",
+      "part": "对局、席位、文明、地图与两条道路"
+    },
+    "E01.clock": {
+      "line": 13,
+      "scope": "public",
+      "part": "仅时制、精度与区间约定"
+    },
+    "E01.window": {
+      "line": 13,
+      "scope": "process",
+      "part": "过程覆盖与观察起止"
+    },
+    "E01.anchors": {
+      "line": 14,
+      "scope": "process",
+      "part": "双方阶段及共同比较窗"
+    },
+    "E02.era": {
+      "line": 23,
+      "scope": "process",
+      "part": "首次升代称谓仅据原样例",
+      "label_source": "docs/architecture/ai-review/sample.md",
+      "label_lines": [
+        27,
+        28
+      ]
+    },
+    "E02.age": {
+      "line": 23,
+      "scope": "process",
+      "part": "首次开研、生效、开局采集及木线"
+    },
+    "E02.bow": {
+      "line": 24,
+      "scope": "process",
+      "part": "靶场、弓手创建、抵达、伤害与接触范围"
+    },
+    "E02.reply": {
+      "line": 25,
+      "scope": "process",
+      "part": "见敌、调离、停采复工、追击和缺口"
+    },
+    "E03.wood": {
+      "line": 34,
+      "scope": "process",
+      "part": "木材期初、实收实付、期末"
+    },
+    "E03.a3": {
+      "line": 38,
+      "scope": "process",
+      "part": "马厩a3可判、忙、阻、闲"
+    },
+    "E03.a4": {
+      "line": 39,
+      "scope": "process",
+      "part": "马厩a4可判、忙、闲"
+    },
+    "E03.pop": {
+      "line": 41,
+      "scope": "process",
+      "part": "仅满人口时段"
+    },
+    "E03.reserve": {
+      "line": 34,
+      "scope": "process",
+      "part": "仅未扣的支出计划"
+    },
+    "E04.build": {
+      "line": 48,
+      "scope": "process",
+      "part": "城堡时代、后续投入与集结"
+    },
+    "E04.first": {
+      "line": 49,
+      "scope": "process",
+      "part": "r1及r2接触"
+    },
+    "E04.order": {
+      "line": 49,
+      "scope": "process",
+      "part": "p2下令与待命r3"
+    },
+    "E04.second": {
+      "line": 49,
+      "scope": "process",
+      "part": "r4交付、第二批出发、抵门与独立任务根"
+    },
+    "E05.goal": {
+      "line": 57,
+      "scope": "process",
+      "part": "玩家一见到护卫空隙和所定目标"
+    },
+    "E05.team": {
+      "line": 57,
+      "scope": "process",
+      "part": "两队身份、出击、回撤、未追击"
+    },
+    "E05.destroy": {
+      "line": 57,
+      "scope": "process",
+      "part": "r1与r2被毁时刻和归属"
+    },
+    "E05.gate": {
+      "line": 57,
+      "scope": "process",
+      "part": "东门读数、代次与控制"
+    },
+    "E06.a": {
+      "line": 68,
+      "scope": "A",
+      "part": "既定整队交接计划与闭截止"
+    },
+    "E06.b": {
+      "line": 69,
+      "scope": "A",
+      "part": "路表、保证、启动与支付条件"
+    },
+    "E06.c": {
+      "line": 70,
+      "scope": "A",
+      "part": "四骑原岗、可调与缺替补"
+    },
+    "E06.seen": {
+      "line": 71,
+      "scope": "scout",
+      "part": "仅侦察单位观察"
+    },
+    "E06.d": {
+      "line": 71,
+      "scope": "A",
+      "part": "决策端收到三骑动向且有效"
+    },
+    "E06.open": {
+      "line": 71,
+      "scope": "A",
+      "part": "近路当时可用及未知"
+    },
+    "E07.scout": {
+      "line": 80,
+      "scope": "B",
+      "part": "两次观察"
+    },
+    "E07.free": {
+      "line": 80,
+      "scope": "B",
+      "part": "本人兵力可调、选择与所不知"
+    },
+    "E07.commit": {
+      "line": 80,
+      "scope": "process",
+      "part": "玩家二派令与限制通行的本人任务"
+    },
+    "E07.escort": {
+      "line": 82,
+      "scope": "process",
+      "part": "分兵与护卫人员不重合"
+    },
+    "E07.block": {
+      "line": 82,
+      "scope": "process",
+      "part": "渡口受控区间"
+    },
+    "E07.obstruction": {
+      "line": 82,
+      "scope": "process",
+      "part": "近路实际阻断"
+    },
+    "E07.south": {
+      "line": 82,
+      "scope": "process",
+      "part": "南外路仍通"
+    },
+    "E07.receipt": {
+      "line": 82,
+      "scope": "process",
+      "part": "玩家一收到封锁确认"
+    },
+    "E08.query": {
+      "line": 89,
+      "scope": "process",
+      "part": "含末点行动覆盖、同根、此前无令和原岗"
+    },
+    "E08.scan": {
+      "line": 89,
+      "scope": "process",
+      "part": "原题完整行动记录上限定整队S路时窗的扫描凭据",
+      "source": "09C-vectors.json",
+      "path": "search",
+      "kind": "synthetic_scan"
+    },
+    "E08.sequence": {
+      "line": 89,
+      "scope": "process",
+      "part": "同刻三事件相对先后"
+    },
+    "E08.closed": {
+      "line": 89,
+      "scope": "process",
+      "part": "出发时近路封锁核查"
+    },
+    "E08.order": {
+      "line": 89,
+      "scope": "process",
+      "part": "回防令"
+    },
+    "E08.accept": {
+      "line": 89,
+      "scope": "process",
+      "part": "受理"
+    },
+    "E08.start": {
+      "line": 89,
+      "scope": "process",
+      "part": "四骑实启及当时选S"
+    },
+    "E08.arrive": {
+      "line": 89,
+      "scope": "process",
+      "part": "同队抵达"
+    },
+    "E08.journey": {
+      "line": 89,
+      "scope": "process",
+      "part": "仅本次调动途中无中断、未提供全程路径"
+    },
+    "E09.attack": {
+      "line": 103,
+      "scope": "process",
+      "part": "第二批与护卫压门段"
+    },
+    "E09.breach": {
+      "line": 103,
+      "scope": "process",
+      "part": "门体破坏与易手事件"
+    },
+    "E10.reply": {
+      "line": 110,
+      "scope": "process",
+      "part": "内侧反击及撤回"
+    },
+    "E10.control": {
+      "line": 110,
+      "scope": "process",
+      "part": "入口持续控制段、无缺口和未夺回"
+    },
+    "E10.limit": {
+      "line": 115,
+      "scope": "process",
+      "part": "城门旧损和第二轮强度的替代解释"
+    },
+    "E10.lock": {
+      "line": 117,
+      "scope": "process",
+      "part": "揭晓前解释与独立复核限制"
+    },
+    "E11.last": {
+      "line": 124,
+      "scope": "outcome",
+      "part": "末读"
+    },
+    "E11.resign": {
+      "line": 124,
+      "scope": "outcome",
+      "part": "认输信号"
+    },
+    "E11.end": {
+      "line": 124,
+      "scope": "outcome",
+      "part": "独立结束和胜方"
+    },
+    "E11.sequence": {
+      "line": 124,
+      "scope": "outcome",
+      "part": "三事件同刻先后"
+    },
+    "E11.event": {
+      "line": 124,
+      "scope": "outcome",
+      "part": "无赛事通道"
+    },
+    "E12.search": {
+      "line": 131,
+      "scope": "process",
+      "part": "同条件机会搜索"
+    },
+    "E12.rule": {
+      "line": 131,
+      "scope": "process",
+      "part": "仅去重与未判规则"
+    },
+    "E12.a": {
+      "line": 135,
+      "scope": "process",
+      "part": "原岗位补证及回看价值"
+    },
+    "E12.b": {
+      "line": 136,
+      "scope": "process",
+      "part": "护卫要求补证及适用条件"
+    },
+    "E12.local": {
+      "line": 137,
+      "scope": "process",
+      "part": "首轮撤回的复盘去向"
+    },
+    "E12.wood": {
+      "line": 138,
+      "scope": "process",
+      "part": "木线局部对照与净收益缺口"
+    },
+    "E12.idle": {
+      "line": 139,
+      "scope": "process",
+      "part": "马厩空档的证据限制"
+    },
+    "E12.limit": {
+      "line": 141,
+      "scope": "process",
+      "part": "反事实所缺材料与失效范围"
+    },
+    "E13.delay": {
+      "line": 148,
+      "scope": "simulation",
+      "part": "只改首次有效送达"
+    }
+  },
+  "basis": {
+    "E01.anchors": {
+      "A": [
+        0,
+        580000,
+        720000,
+        1200000,
+        1480000,
+        1570000,
+        1680000
+      ],
+      "B": [
+        0,
+        540000,
+        720000,
+        1200000,
+        1458000,
+        1570000,
+        1680000
+      ],
+      "common": [
+        0,
+        540000,
+        720000,
+        1200000,
+        1480000,
+        1570000,
+        1680000
+      ]
+    },
+    "E02.age": {
+      "A": [
+        450000,
+        580000
+      ],
+      "B": [
+        410000,
+        540000
+      ]
+    },
+    "E02.bow": {
+      "b1_done": 590000,
+      "b1_train": 595000,
+      "b2_created": 630000,
+      "b2_arrive": 660000,
+      "b2_hit": 663000
+    },
+    "E02.reply": {
+      "seen": 660000,
+      "order": 664000,
+      "a1": [
+        668000,
+        698000
+      ],
+      "a2": [
+        668000,
+        698000
+      ]
+    },
+    "E03.wood": {
+      "open": 120,
+      "credits": [
+        140,
+        160
+      ],
+      "debits": [
+        100,
+        140
+      ],
+      "close": 180
+    },
+    "E03.reserve": {
+      "plan": 895000,
+      "due": 910000,
+      "unpaid": 160
+    },
+    "E03.a3": {
+      "coverage": [
+        720000,
+        900000
+      ],
+      "busy": [
+        720000,
+        864000
+      ],
+      "blocked": [
+        864000,
+        874000
+      ],
+      "idle": [
+        874000,
+        900000
+      ]
+    },
+    "E03.a4": {
+      "coverage": [
+        780000,
+        900000
+      ],
+      "busy": [
+        780000,
+        876000
+      ],
+      "idle": [
+        876000,
+        900000
+      ]
+    },
+    "E03.pop": [
+      844000,
+      874000
+    ],
+    "E04.first": 1420000,
+    "E04.order": 1458000,
+    "E04.second": {
+      "ready": 1494000,
+      "depart": 1500000,
+      "contact": 1550000
+    },
+    "E05.destroy": [
+      1448000,
+      1464000
+    ],
+    "E05.gate": [
+      1600,
+      620
+    ],
+    "E06.b": {
+      "if_open_ms": 18000,
+      "extra_preparation_ms": 0,
+      "route": "S",
+      "guaranteed_to_deadline": true
+    },
+    "E07.block": [
+      1534000,
+      1590000
+    ],
+    "E07.receipt": 1536000,
+    "E08.query": {
+      "closed": [
+        1512000,
+        1540000
+      ],
+      "earlier_recall_orders": 0,
+      "same_task_root": true
+    },
+    "E09.attack": [
+      1550000,
+      1570000
+    ],
+    "E10.control": [
+      1570000,
+      1680000
+    ],
+    "E11.end": 1680000,
+    "E13.delay": 1522000,
+    "E08.start": {
+      "selected_route_at_start": "S"
+    },
+    "E08.journey": {
+      "uninterrupted": true
+    },
+    "E08.scan": {
+      "reference": "09C-vectors.json#search",
+      "closed_ms": [
+        1512000,
+        1518000
+      ],
+      "kind": "effective whole-team return via S"
+    }
+  },
+  "variant_inputs": {
+    "F608": {
+      "source": "09E-v1.json",
+      "path": "vectors.SIM_SIGNAL.request.diff",
+      "diff": {
+        "delivered_ms": 1522000
+      }
+    },
+    "F609": {
+      "source": "09E-v1.json",
+      "path": "vectors.SIM_START.request.diff",
+      "diff": {
+        "proposed_ms": 1522000
+      }
+    },
+    "F610": {
+      "source": "09E-v1.json",
+      "path": "vectors.SIM_RELEASE.request.diff",
+      "diff": {
+        "release_ms": 1522000
+      }
+    }
+  },
+  "post_comparison": {
+    "F616": {
+      "parent": "FG-01/F1",
+      "branch": "simulation",
+      "diff": {
+        "proposed_ms": 1512000,
+        "route": "F",
+        "passable_to_arrival": true
+      },
+      "comparison": "observed_control_only",
+      "scope": "post_exercise"
+    }
+  },
+  "teaching_assumption": {
+    "F607": {
+      "parent": "FG-01/F1",
+      "branch": "simulation",
+      "decision_side": "B",
+      "cut_ms": 1496000,
+      "diff": {
+        "known_opponent_route": "S"
+      },
+      "scope": "prefix_only"
+    }
+  }
+}

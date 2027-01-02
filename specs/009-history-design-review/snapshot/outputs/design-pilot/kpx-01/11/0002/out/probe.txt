@@ -1,0 +1,47 @@
+原始逐项期望与实得相同 35 项
+全量 {'read': 35, 'ms': 1005, 'cpu': 62, 'light': 6, 'high': 3, 'ms_p95': 171, 'pending': 1, 'tokens_reserved': 1380, 'tokens_ack_assumed': 1280}
+复用 {'read': 35, 'ms': 761, 'lookup': 71, 'cpu': 33, 'hit': 31, 'light': 5, 'high': 2, 'ms_p95': 173, 'pending': 1, 'tokens_reserved': 1020, 'tokens_ack_assumed': 920}
+地图 {'items': 19, 'required': 85, 'correct': 85, 'missing': 0, 'extra': 0, 'wrong': 0, 'false_positive': 0}
+侦察 {'items': 3, 'required': 6, 'correct': 6, 'missing': 0, 'extra': 0, 'wrong': 0, 'false_positive': 0}
+经济 {'items': 6, 'required': 12, 'correct': 12, 'missing': 0, 'extra': 0, 'wrong': 0, 'false_positive': 0}
+未命名 {'items': 7, 'required': 14, 'correct': 14, 'missing': 0, 'extra': 0, 'wrong': 0, 'false_positive': 0}
+full 费用上界 1980 依模拟回执确认 1840 未决上界 140
+reuse 费用上界 1460 依模拟回执确认 1320 未决上界 140
+故意破坏后拦截 ['p4', 'u3']
+s1 可赶 可动 按时 留守待核 待核
+s2 可赶 可动 按时 禁离 否决
+s3 可赶 可动 晚发 可离 否决
+s4 过期 可动 晚发 可离 否决
+s5 跨零 资格待核 按时 可离 待核
+s6 隔离 错版
+s7 不可用
+s8 未知 补视角
+s9 可赶 尚未可动 按时 可离 否决
+s10 可赶 资格待核 按时 可离 待核
+s11 可赶 可动 按时 可离 合格
+s12 可赶 已释放 按时 可离 否决
+s13 可赶 可动 晚发 可离 否决
+s14 跨零 资格待核 按时 禁离 否决
+s15 跨零 可动 晚发 可离 否决
+s16 可赶 可动 晚发 留守待核 否决
+s17 跨零 资格待核 晚发 留守待核 否决
+s18 可赶 尚未可动 按时 禁离 否决
+s19 可赶 可动 按时 可离 合格
+q1 及时 不查
+q2 及时 候选
+q3 超期 排除
+p1 重叠 可付
+p2 重叠 缺款
+p3 交接 可付
+p4 未知 可付
+p5 交接 可付
+p6 无效 可付
+u1 两义 待审
+u2 两义 待审
+u3 异类 反例
+u4 待核 无证
+u5 失败 待对账
+u6 隔离 引用错误
+u7 两义 待审
+另验 X03、X04 108 组交叉，另 13 组缺件、补证和冲突，两路一致 242 字段。未知误签三类各拦截一次。
+另验整数、布尔、浮点、空值及错形 77 项。正反序各跑全量及复用。

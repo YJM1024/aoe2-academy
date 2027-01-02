@@ -1,0 +1,46 @@
+{
+  "kind": "synthetic-design-only",
+  "class_roots": {"ref":"class-roots@1","bytes_sha256":"83bddc186c4dfa37fede1086ed975084075b2dd03e2786180109cd1dc62a1493"},
+  "clock": 30,
+  "source_times": {"acquired":18,"available":20},
+  "purpose": "wiki",
+  "version": {"parser": "p1", "dictionary": "d1", "directory": "list1"},
+  "grant_defaults": {
+    "workspace": "class","grantee": "editor","issuer": "teacher",
+    "acquire":true, "generation": 7, "valid": [10,1000], "retain_until": 1000,
+    "operations": ["read","derive","teach"], "purposes": ["wiki","analysis"], "revoked_at": null
+  },
+  "resources": [
+    "actor","alpha","beta","gamma","delta","eps","zeta",
+    "M","M.R","M.G1.outer","M.G1.short","M.G2.outer","M.G2.short",
+    "I","I.R","I.G1.outer","bulletin","translation","match","correction"
+  ],
+  "holds": {"G1.V.power":"N26-5-6"},
+  "stops": {"6":"v2_unmapped_then_withdrawn"},
+  "origins": {
+    "1":["alpha","G1"],"2":["alpha","G1"],"3":["alpha","G1"],"4":["beta","G1"],
+    "5":["gamma","G1"],"6":["delta","G2"],"7":["eps","G2"],"8":["zeta","G2"]
+  },
+  "catalog": {
+    "G1":{"U":["duration"], "V":["power"], "W":["power"]},
+    "G2":{"U":["duration"], "V":["power","duration"]}
+  },
+  "M": {
+    "rules": {"speed_u_per_s":2, "preparation_ms":0, "rounding":"ceil_ms", "endpoint":"inclusive",
+              "party":4, "motion":"same_speed_clear_outer", "short_only_if_clear":true},
+    "layouts": {"G1":{"outer_u":84,"short_u":36},"G2":{"outer_u":100,"short_u":36}}
+  },
+  "I": {
+    "rules": {"speed_u_per_s":2, "preparation_ms":0, "rounding":"ceil_ms", "endpoint":"inclusive",
+              "party":4, "motion":"same_speed_clear_outer", "short_only_if_clear":true},
+    "layouts": {"G1":{"outer_u":84}}
+  },
+  "documents": {
+    "bulletin":{"language":"en","build":"G1","where":"B9/v3/para2","text":"U duration is 2 s in standard only."},
+    "translation":{"original_digest":"4279d150240f783e4a62b00983ce22b3b7713f8c1b2277d3feb002dc1b1e9217","language":"zh","build":"G1","where":"T8/v1/line7","text":"标准包中 U 耗时 2 秒。"},
+    "match":{"language":"und","build":"G1","where":"O9/sideA/row4","track":"tasks","match_id":"O9",
+             "view":"A","generation":2,"queued_ms":4000,"started_ms":5000,
+             "observed_ms":7000,"known_ms":7100,"precision_ms":1},
+    "correction":{"language":"zh","build":"G1","where":"C5/v1/line1","text":"我测得 3 秒，建议核实是否含排队。"}
+  }
+}

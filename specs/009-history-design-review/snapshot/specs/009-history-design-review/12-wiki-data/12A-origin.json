@@ -1,0 +1,104 @@
+{
+  "class": "synthetic",
+  "vocabulary": [
+    ["G1","Technology","goal","goal","zh-CN","转运"],
+    ["G1","UnitType","goal","goal","zh-CN","转运"],
+    ["G1","UnitType","u1","u1","zh-CN","斥候"],
+    ["G1","GameRule","outer1","outer","zh-CN","外路"],
+    ["G1","GameRule","short1","short","zh-CN","近路"],
+    ["G1","Map","coast1","coast","zh-CN","海岸"],
+    ["G1","Map","coast2","coast","zh-CN","海岸"],
+    ["G1","UnitType","archer","archer","zh-CN","弓手"],
+    ["G1","BuildingType","target","target","zh-CN","箭楼"],
+    ["G2","GameRule","outer2","outer","zh-CN","外路"],
+    ["G2","GameRule","short2","short","zh-CN","近路"],
+    ["G2","Technology","t1","t1","zh-CN","斥候"],
+    ["G2","UnitType","u2","u2","zh-CN","先遣"]
+  ],
+  "packs": {"coast1":"A-grid","coast2":"B-grid"},
+  "maps":{
+    "coast1":{
+      "pack":"A-grid","build":"G1","generator":"随机",
+      "catalog":["s","w","c","x"],
+      "profiles":[
+        ["s","standard",2,2,"small",80,80],
+        ["w","standard",2,4,"wide",96,80],
+        ["c","custom",2,2,"c1",72,72],
+        ["x","custom",4,4,"c4",120,96]
+      ],
+      "foodTotal":{"s":100,"w":160,"c":0,"x":240}
+    },
+    "coast2":{
+      "pack":"B-grid","build":"G1","generator":"固定",
+      "catalog":["s","c"],
+      "profiles":[["s","standard",2,2,"small",88,88],["c","custom",2,2,"c2",80,72]],
+      "foodTotal":{"s":120,"c":140}
+    }
+  },
+  "words":{
+    "G1":[
+      {"kind":"Technology","id":"goal","revision":1,"code":"goal","name":"转运","modes":["standard"],"meaning":"研究目标","aliases":[]},
+      {"kind":"UnitType","id":"goal","revision":1,"code":"goal","name":"转运","modes":["standard"],"meaning":"搬运单位","aliases":[]},
+      {"kind":"UnitType","id":"u1","revision":1,"code":"u1","name":"斥候","modes":["standard"],"meaning":"侦察单位","aliases":[]},
+      {"kind":"GameRule","id":"outer1","revision":1,"code":"outer","name":"外路","modes":["standard"],"meaning":"外路距离与通行规则","aliases":["/commonAliases/0"]},
+      {"kind":"GameRule","id":"short1","revision":1,"code":"short","name":"近路","modes":["standard"],"meaning":"近路距离与通行规则","aliases":[]},
+      {"kind":"Map","id":"coast1","revision":1,"code":"coast","name":"海岸","modes":["standard","custom"],"meaning":"海岸随机模板","aliases":[]},
+      {"kind":"Map","id":"coast2","revision":1,"code":"coast","name":"海岸","modes":["standard","custom"],"meaning":"海岸固定模板","aliases":[]},
+      {"kind":"UnitType","id":"archer","revision":1,"code":"archer","name":"弓手","modes":["standard"],"meaning":"远射单位","aliases":[]},
+      {"kind":"BuildingType","id":"target","revision":1,"code":"target","name":"箭楼","modes":["standard"],"meaning":"防御设施","aliases":[]}
+    ],
+    "G2":[
+      {"kind":"GameRule","id":"outer2","revision":1,"code":"outer","name":"外路","modes":["standard"],"meaning":"外路距离与通行规则","aliases":[]},
+      {"kind":"GameRule","id":"short2","revision":1,"code":"short","name":"近路","modes":["standard"],"meaning":"近路距离与通行规则","aliases":[]},
+      {"kind":"Technology","id":"t1","revision":1,"code":"t1","name":"斥候","modes":["standard"],"meaning":"侦察科技","aliases":[]},
+      {"kind":"UnitType","id":"u2","revision":1,"code":"u2","name":"先遣","modes":["standard"],"meaning":"侦察单位","aliases":["/aliases/0","/units/titleProof/0","/units/domains","/units/edges/0"]}
+    ]
+  },
+  "commonAliases":[["GameRule","outer1","zh-CN","外圈","outerAlias"]],
+  "aliases": [
+    ["u1","u2","zh-CN","斥候","rename"],
+    ["goal","goal","zh-CN","转接","unconfirmed"]
+  ],
+  "routeMembers": [
+    {"build":"G1","ref":{"kind":"GameRule","id":"outer1","revision":1},"role":"outer","program":"fixed_route_drill","mode":"standard","locator":"/layouts/G1/outer_u","unit":"illustrative_distance"},
+    {"build":"G2","ref":{"kind":"GameRule","id":"outer2","revision":1},"role":"outer","program":"fixed_route_drill","mode":"standard","locator":"/layouts/G2/outer_u","unit":"illustrative_distance"},
+    {"build":"G1","ref":{"kind":"GameRule","id":"short1","revision":1},"role":"short","program":"fixed_route_drill","mode":"standard","locator":"/layouts/G1/short_u","unit":"illustrative_distance"},
+    {"build":"G2","ref":{"kind":"GameRule","id":"short2","revision":1},"role":"short","program":"fixed_route_drill","mode":"standard","locator":"/layouts/G2/short_u","unit":"illustrative_distance"}
+  ],
+  "routePairs": [
+    ["outer1","outer2","illustrative_distance","fixed_route_drill","outer"],
+    ["short1","short2","illustrative_distance","fixed_route_drill","short"]
+  ],
+  "units": {
+    "released":[["old","u1"],["new","u2"]],
+    "expected":[["u1","old"],["u2","new"]],
+    "titles":{"old":"旧卫","u1":"斥候","new":"新卫","u2":"先遣"},
+    "edges":[["u1","u2","all"]],
+    "domains":{"u1":["all"],"u2":["all"]},
+    "titleProof":[["u1","u2","斥候","先遣"]],
+    "stats":{
+      "u1":{"build":"G1","mode":"standard","age":"early","upgrade":false,"name":"斥候","hp":30},
+      "u2":{"build":"G2","mode":"standard","age":"early","upgrade":false,"name":"先遣","hp":35}
+    },
+    "auditedNoPeer":[["old"],["new"]]
+  },
+  "split":{
+    "released":[["S"],["T","U"]],
+    "expected":[["S"],["U","T"]],
+    "titles":{"S":"双用","T":"陆用","U":"海用"},
+    "edges":[["S","T","land"],["S","U","sea"]],
+    "domains":{"S":["land","sea"],"T":["land"],"U":["sea"]},
+    "auditedNoPeer":[[],[]]
+  },
+  "merge":{
+    "released":[["T","U"],["V"]],
+    "expected":[["T","U"],["V"]],
+    "titles":{"T":"陆用","U":"海用","V":"通用"},
+    "edges":[["T","V","land"],["U","V","sea"]],
+    "domains":{"T":["land"],"U":["sea"],"V":["land","sea"]},
+    "auditedNoPeer":[[],[]]
+  },
+  "channels":{"S":{"land":7,"sea":4},"T":{"land":9},"U":{"sea":4},"V":{"land":10,"sea":6}},
+  "cfg": {"speed":"1.50","schema":1},
+  "defaultWood":100
+}

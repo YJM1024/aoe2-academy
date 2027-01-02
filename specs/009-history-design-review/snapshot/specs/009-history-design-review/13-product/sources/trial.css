@@ -1,0 +1,19 @@
+/* 书签与分步复核。长修订及同刻子项可在窄屏折行。 */
+.pr-page{width:min(100%,52rem);margin-inline:auto;padding:clamp(14px,4vw,42px) clamp(12px,3vw,28px)}
+.pr-sheet{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;overflow-wrap:anywhere}
+.pr-sheet :is(h1,h2,h3,p,hr,dl){margin:0}
+.pr-sheet hr{width:100%}
+.pr-sheet .bar{flex-wrap:wrap;gap:8px}
+.pr-sheet label{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;font-weight:600}
+.pr-sheet :is(button,select,summary){max-width:100%;min-width:44px;min-height:44px;font-size:1rem;white-space:normal}
+.pr-sheet select{width:100%;font-weight:400}
+.pr-rows{border-block:1px solid var(--rule)}
+.pr-rows>div{display:grid;grid-template-columns:minmax(4em,1fr) minmax(0,2fr);gap:12px;padding:10px 0}
+.pr-rows>div+div{border-top:1px solid var(--rule)}
+.pr-rows dt,.pr-muted{color:var(--muted)}
+.pr-rows dd{font-size:1rem;font-weight:600}
+.pr-warn{color:var(--caution)}
+.pr-pair,.pr-claims{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:12px}
+.pr-result{background:var(--surface);border-inline-start:4px solid var(--active);padding:14px;display:grid;align-content:start;gap:8px;min-width:0}
+.pr-claims button{font-weight:400;text-align:left;justify-content:flex-start}
+.pr-page .bar strong{color:var(--active);padding-inline:12px}

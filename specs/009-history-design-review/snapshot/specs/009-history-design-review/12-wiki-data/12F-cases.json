@@ -1,0 +1,1953 @@
+[
+  {
+    "request": {
+      "schema": 1,
+      "request": "find-first",
+      "op": "wiki",
+      "ref": null,
+      "scopes": [
+        {
+          "build": {
+            "kind": "GameBuild",
+            "id": "G1",
+            "revision": 1
+          },
+          "ruleset": {
+            "kind": "Ruleset",
+            "id": "standard1",
+            "revision": 1
+          },
+          "data": {
+            "kind": "Recording",
+            "id": "book1",
+            "revision": 1
+          },
+          "event": {
+            "kind": "Release",
+            "id": "pub1",
+            "revision": 1
+          },
+          "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "source": {
+            "kind": "Recording",
+            "id": "layout1",
+            "revision": 1
+          },
+          "source_kind": "导出",
+          "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "perspective": "catalog",
+          "track": "rules",
+          "reveal": "public",
+          "material_class": "synthetic",
+          "read_mode": "current"
+        }
+      ],
+      "purpose": "wiki",
+      "language": "zh-CN",
+      "reader": "session-A",
+      "epoch": 7,
+      "query": {
+        "mode": "search",
+        "term": "外圈",
+        "type": null,
+        "examples": false
+      },
+      "sort": "code,ref",
+      "page_size": 10,
+      "cursor": null,
+      "return_to": null
+    },
+    "given": "example_enabled",
+    "expect": {
+      "schema": 1,
+      "request": "find-first",
+      "status": "ok",
+      "ref": null,
+      "scopes": [
+        {
+          "build": {
+            "kind": "GameBuild",
+            "id": "G1",
+            "revision": 1
+          },
+          "ruleset": {
+            "kind": "Ruleset",
+            "id": "standard1",
+            "revision": 1
+          },
+          "data": {
+            "kind": "Recording",
+            "id": "book1",
+            "revision": 1
+          },
+          "event": {
+            "kind": "Release",
+            "id": "pub1",
+            "revision": 1
+          },
+          "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "source": {
+            "kind": "Recording",
+            "id": "layout1",
+            "revision": 1
+          },
+          "source_kind": "导出",
+          "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "perspective": "catalog",
+          "track": "rules",
+          "reveal": "public",
+          "material_class": "synthetic",
+          "read_mode": "current"
+        }
+      ],
+      "epoch": 7,
+      "historical": false,
+      "data": {
+        "facts": {
+          "candidates": [
+            {
+              "kind": "GameRule",
+              "id": "outer1",
+              "revision": 1
+            }
+          ]
+        }
+      },
+      "proof": [
+        {
+          "ref": {
+            "kind": "Evidence",
+            "id": "aliases1",
+            "revision": 1
+          },
+          "side": 0,
+          "locator": "/teaching/aliases1",
+          "track": "rules",
+          "precision": "exact",
+          "nature": "synthetic",
+          "supports": [
+            "/data/facts/candidates/0"
+          ]
+        }
+      ],
+      "return_key": null,
+      "next": null
+    }
+  },
+  {
+    "request": {
+      "schema": 1,
+      "request": "open-first",
+      "op": "wiki",
+      "ref": {
+        "kind": "GameRule",
+        "id": "outer1",
+        "revision": 1
+      },
+      "scopes": [
+        {
+          "build": {
+            "kind": "GameBuild",
+            "id": "G1",
+            "revision": 1
+          },
+          "ruleset": {
+            "kind": "Ruleset",
+            "id": "standard1",
+            "revision": 1
+          },
+          "data": {
+            "kind": "Recording",
+            "id": "book1",
+            "revision": 1
+          },
+          "event": {
+            "kind": "Release",
+            "id": "pub1",
+            "revision": 1
+          },
+          "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "source": {
+            "kind": "Recording",
+            "id": "layout1",
+            "revision": 1
+          },
+          "source_kind": "导出",
+          "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "perspective": "catalog",
+          "track": "rules",
+          "reveal": "public",
+          "material_class": "synthetic",
+          "read_mode": "current"
+        }
+      ],
+      "purpose": "wiki",
+      "language": "zh-CN",
+      "reader": "session-A",
+      "epoch": 7,
+      "query": {
+        "mode": "entry",
+        "term": "外圈",
+        "type": "GameRule",
+        "field": "duration",
+        "examples": true
+      },
+      "sort": "code,ref",
+      "page_size": 10,
+      "cursor": null,
+      "return_to": {
+        "module": "wiki",
+        "ref": {
+          "kind": "GameRule",
+          "id": "outer1",
+          "revision": 1
+        },
+        "query": "外圈",
+        "filters": {
+          "type": null
+        },
+        "sort": "code,ref",
+        "last": null,
+        "field": "duration",
+        "scroll": 13
+      }
+    },
+    "given": "example_enabled",
+    "expect": {
+      "schema": 1,
+      "request": "open-first",
+      "status": "ok",
+      "ref": {
+        "kind": "GameRule",
+        "id": "outer1",
+        "revision": 1
+      },
+      "scopes": [
+        {
+          "build": {
+            "kind": "GameBuild",
+            "id": "G1",
+            "revision": 1
+          },
+          "ruleset": {
+            "kind": "Ruleset",
+            "id": "standard1",
+            "revision": 1
+          },
+          "data": {
+            "kind": "Recording",
+            "id": "book1",
+            "revision": 1
+          },
+          "event": {
+            "kind": "Release",
+            "id": "pub1",
+            "revision": 1
+          },
+          "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "source": {
+            "kind": "Recording",
+            "id": "layout1",
+            "revision": 1
+          },
+          "source_kind": "导出",
+          "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "perspective": "catalog",
+          "track": "rules",
+          "reveal": "public",
+          "material_class": "synthetic",
+          "read_mode": "current"
+        }
+      ],
+      "epoch": 7,
+      "historical": false,
+      "data": {
+        "facts": {
+          "rule": {
+            "kind": "GameRule",
+            "id": "outer1",
+            "revision": 1
+          },
+          "distance": {
+            "value": 84,
+            "unit": "illustrative_distance",
+            "step": 1
+          },
+          "speed": {
+            "value": 2,
+            "unit": "illustrative_distance/s",
+            "step": 1
+          },
+          "preparation": {
+            "value": 0,
+            "unit": "ms",
+            "step": 1
+          },
+          "round": "ceil_ms",
+          "condition": "same_speed_clear_outer"
+        },
+        "derived": {
+          "duration": {
+            "value": 42000,
+            "unit": "ms",
+            "step": 1
+          }
+        },
+        "cases": [
+          {
+            "kind": "Case",
+            "id": "case1",
+            "revision": 1
+          }
+        ]
+      },
+      "proof": [
+        {
+          "ref": {
+            "kind": "Evidence",
+            "id": "layout1",
+            "revision": 1
+          },
+          "side": 0,
+          "locator": "/layouts/G1/outer_u",
+          "track": "rules",
+          "precision": "exact",
+          "nature": "synthetic",
+          "supports": [
+            "/data/facts/distance",
+            "/data/derived/duration"
+          ]
+        },
+        {
+          "ref": {
+            "kind": "Evidence",
+            "id": "speed",
+            "revision": 1
+          },
+          "side": 0,
+          "locator": "/rules",
+          "track": "rules",
+          "precision": "exact",
+          "nature": "synthetic",
+          "supports": [
+            "/data/facts/rule",
+            "/data/facts/speed",
+            "/data/facts/preparation",
+            "/data/facts/round",
+            "/data/facts/condition",
+            "/data/derived/duration"
+          ]
+        },
+        {
+          "ref": {
+            "kind": "Evidence",
+            "id": "words1",
+            "revision": 1
+          },
+          "side": 0,
+          "locator": "/words/G1",
+          "track": "rules",
+          "precision": "exact",
+          "nature": "synthetic",
+          "supports": [
+            "/data/facts/rule"
+          ]
+        },
+        {
+          "ref": {
+            "kind": "Evidence",
+            "id": "case-rule",
+            "revision": 1
+          },
+          "side": 0,
+          "locator": "/teaching/case-rule",
+          "track": "rules",
+          "precision": "exact",
+          "nature": "synthetic",
+          "supports": [
+            "/data/cases/0"
+          ]
+        }
+      ],
+      "return_key": "example-0",
+      "next": null,
+      "parameters": {
+        "/data/facts/rule": [
+          "/ref",
+          "/query/term"
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "schema": 1,
+      "request": "case-first",
+      "op": "match",
+      "ref": {
+        "kind": "Case",
+        "id": "case1",
+        "revision": 1
+      },
+      "scopes": [
+        {
+          "build": {
+            "kind": "GameBuild",
+            "id": "G1",
+            "revision": 1
+          },
+          "ruleset": {
+            "kind": "Ruleset",
+            "id": "standard1",
+            "revision": 1
+          },
+          "data": {
+            "kind": "Recording",
+            "id": "book1",
+            "revision": 1
+          },
+          "event": {
+            "kind": "Release",
+            "id": "pub1",
+            "revision": 1
+          },
+          "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "source": {
+            "kind": "Recording",
+            "id": "fg1",
+            "revision": 1
+          },
+          "source_kind": "导出",
+          "source_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "perspective": "seat1",
+          "track": "observed",
+          "reveal": "blind",
+          "material_class": "synthetic",
+          "read_mode": "current",
+          "match_id": "FG-01",
+          "cutoff_ms": 1512000,
+          "at_ms": 1512000,
+          "subject": {
+            "kind": "GameObject",
+            "id": "lead",
+            "revision": 1
+          },
+          "generation": 2,
+          "map": {
+            "kind": "MatchMap",
+            "id": "map1",
+            "revision": 1
+          }
+        }
+      ],
+      "purpose": "match",
+      "language": "zh-CN",
+      "reader": "session-A",
+      "epoch": 7,
+      "query": {
+        "mode": "case",
+        "origin": "example-0",
+        "association": "FG-01/A",
+        "rule": {
+          "kind": "GameRule",
+          "id": "outer1",
+          "revision": 1
+        }
+      },
+      "sort": "code,ref",
+      "page_size": 10,
+      "cursor": null,
+      "return_to": null
+    },
+    "given": "example_enabled",
+    "expect": {
+      "schema": 1,
+      "request": "case-first",
+      "status": "ok",
+      "ref": {
+        "kind": "Case",
+        "id": "case1",
+        "revision": 1
+      },
+      "scopes": [
+        {
+          "build": {
+            "kind": "GameBuild",
+            "id": "G1",
+            "revision": 1
+          },
+          "ruleset": {
+            "kind": "Ruleset",
+            "id": "standard1",
+            "revision": 1
+          },
+          "data": {
+            "kind": "Recording",
+            "id": "book1",
+            "revision": 1
+          },
+          "event": {
+            "kind": "Release",
+            "id": "pub1",
+            "revision": 1
+          },
+          "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "source": {
+            "kind": "Recording",
+            "id": "fg1",
+            "revision": 1
+          },
+          "source_kind": "导出",
+          "source_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "perspective": "seat1",
+          "track": "observed",
+          "reveal": "blind",
+          "material_class": "synthetic",
+          "read_mode": "current",
+          "match_id": "FG-01",
+          "cutoff_ms": 1512000,
+          "at_ms": 1512000,
+          "subject": {
+            "kind": "GameObject",
+            "id": "lead",
+            "revision": 1
+          },
+          "generation": 2,
+          "map": {
+            "kind": "MatchMap",
+            "id": "map1",
+            "revision": 1
+          }
+        }
+      ],
+      "epoch": 7,
+      "historical": false,
+      "data": {
+        "facts": {
+          "window": "FG-01/A",
+          "rule": {
+            "kind": "GameRule",
+            "id": "outer1",
+            "revision": 1
+          },
+          "subject": {
+            "kind": "GameObject",
+            "id": "lead",
+            "revision": 1
+          },
+          "generation": 2,
+          "at_ms": 1512000,
+          "map": {
+            "kind": "MatchMap",
+            "id": "map1",
+            "revision": 1
+          },
+          "ready_ms": 1512000
+        },
+        "limitations": [
+          "blind",
+          "no_action_inferred"
+        ]
+      },
+      "proof": [
+        {
+          "ref": {
+            "kind": "Evidence",
+            "id": "case-rule",
+            "revision": 1
+          },
+          "side": 0,
+          "locator": "/teaching/case-rule",
+          "track": "rules",
+          "precision": "exact",
+          "nature": "synthetic",
+          "supports": [
+            "/data/facts/window",
+            "/data/facts/rule",
+            "/data/facts/subject",
+            "/data/facts/generation",
+            "/data/facts/at_ms",
+            "/data/facts/map"
+          ]
+        },
+        {
+          "ref": {
+            "kind": "Evidence",
+            "id": "ready",
+            "revision": 1
+          },
+          "side": 0,
+          "locator": "/match/ready_ms",
+          "track": "observed",
+          "precision": "exact",
+          "nature": "synthetic",
+          "supports": [
+            "/data/facts/ready_ms"
+          ],
+          "at_ms": 1512000,
+          "known_ms": 1512000
+        },
+        {
+          "ref": {
+            "kind": "Evidence",
+            "id": "formation",
+            "revision": 1
+          },
+          "side": 0,
+          "locator": "/teaching/formation",
+          "track": "observed",
+          "precision": "exact",
+          "nature": "synthetic",
+          "supports": [
+            "/data/facts/ready_ms",
+            "/data/facts/subject",
+            "/data/facts/generation"
+          ],
+          "at_ms": 1512000,
+          "known_ms": 1512000
+        }
+      ],
+      "return_key": "example-0",
+      "next": null,
+      "parameters": {
+        "/data/facts/window": [
+          "/query/association",
+          "/query/rule"
+        ],
+        "/data/facts/rule": [
+          "/query/association",
+          "/query/rule"
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "schema": 1,
+      "request": "back-first",
+      "op": "wiki",
+      "ref": {
+        "kind": "GameRule",
+        "id": "outer1",
+        "revision": 1
+      },
+      "scopes": [
+        {
+          "build": {
+            "kind": "GameBuild",
+            "id": "G1",
+            "revision": 1
+          },
+          "ruleset": {
+            "kind": "Ruleset",
+            "id": "standard1",
+            "revision": 1
+          },
+          "data": {
+            "kind": "Recording",
+            "id": "book1",
+            "revision": 1
+          },
+          "event": {
+            "kind": "Release",
+            "id": "pub1",
+            "revision": 1
+          },
+          "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "source": {
+            "kind": "Recording",
+            "id": "layout1",
+            "revision": 1
+          },
+          "source_kind": "导出",
+          "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "perspective": "catalog",
+          "track": "rules",
+          "reveal": "public",
+          "material_class": "synthetic",
+          "read_mode": "current"
+        }
+      ],
+      "purpose": "wiki",
+      "language": "zh-CN",
+      "reader": "session-A",
+      "epoch": 7,
+      "query": {
+        "mode": "return",
+        "key": "example-0"
+      },
+      "sort": "code,ref",
+      "page_size": 10,
+      "cursor": null,
+      "return_to": null
+    },
+    "given": "example_enabled",
+    "expect": {
+      "schema": 1,
+      "request": "back-first",
+      "status": "ok",
+      "ref": {
+        "kind": "GameRule",
+        "id": "outer1",
+        "revision": 1
+      },
+      "scopes": [
+        {
+          "build": {
+            "kind": "GameBuild",
+            "id": "G1",
+            "revision": 1
+          },
+          "ruleset": {
+            "kind": "Ruleset",
+            "id": "standard1",
+            "revision": 1
+          },
+          "data": {
+            "kind": "Recording",
+            "id": "book1",
+            "revision": 1
+          },
+          "event": {
+            "kind": "Release",
+            "id": "pub1",
+            "revision": 1
+          },
+          "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "source": {
+            "kind": "Recording",
+            "id": "layout1",
+            "revision": 1
+          },
+          "source_kind": "导出",
+          "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "perspective": "catalog",
+          "track": "rules",
+          "reveal": "public",
+          "material_class": "synthetic",
+          "read_mode": "current"
+        }
+      ],
+      "epoch": 7,
+      "historical": false,
+      "data": {
+        "facts": {
+          "rule": {
+            "kind": "GameRule",
+            "id": "outer1",
+            "revision": 1
+          },
+          "distance": {
+            "value": 84,
+            "unit": "illustrative_distance",
+            "step": 1
+          },
+          "speed": {
+            "value": 2,
+            "unit": "illustrative_distance/s",
+            "step": 1
+          },
+          "preparation": {
+            "value": 0,
+            "unit": "ms",
+            "step": 1
+          },
+          "round": "ceil_ms",
+          "condition": "same_speed_clear_outer"
+        },
+        "derived": {
+          "duration": {
+            "value": 42000,
+            "unit": "ms",
+            "step": 1
+          }
+        },
+        "cases": [
+          {
+            "kind": "Case",
+            "id": "case1",
+            "revision": 1
+          }
+        ]
+      },
+      "proof": [
+        {
+          "ref": {
+            "kind": "Evidence",
+            "id": "layout1",
+            "revision": 1
+          },
+          "side": 0,
+          "locator": "/layouts/G1/outer_u",
+          "track": "rules",
+          "precision": "exact",
+          "nature": "synthetic",
+          "supports": [
+            "/data/facts/distance",
+            "/data/derived/duration"
+          ]
+        },
+        {
+          "ref": {
+            "kind": "Evidence",
+            "id": "speed",
+            "revision": 1
+          },
+          "side": 0,
+          "locator": "/rules",
+          "track": "rules",
+          "precision": "exact",
+          "nature": "synthetic",
+          "supports": [
+            "/data/facts/rule",
+            "/data/facts/speed",
+            "/data/facts/preparation",
+            "/data/facts/round",
+            "/data/facts/condition",
+            "/data/derived/duration"
+          ]
+        },
+        {
+          "ref": {
+            "kind": "Evidence",
+            "id": "words1",
+            "revision": 1
+          },
+          "side": 0,
+          "locator": "/words/G1",
+          "track": "rules",
+          "precision": "exact",
+          "nature": "synthetic",
+          "supports": [
+            "/data/facts/rule"
+          ]
+        },
+        {
+          "ref": {
+            "kind": "Evidence",
+            "id": "case-rule",
+            "revision": 1
+          },
+          "side": 0,
+          "locator": "/teaching/case-rule",
+          "track": "rules",
+          "precision": "exact",
+          "nature": "synthetic",
+          "supports": [
+            "/data/cases/0"
+          ]
+        }
+      ],
+      "return_key": "example-0",
+      "next": null,
+      "parameters": {
+        "/data/facts/rule": [
+          "/ref",
+          "/query/key"
+        ]
+      },
+      "position": {
+        "module": "wiki",
+        "ref": {
+          "kind": "GameRule",
+          "id": "outer1",
+          "revision": 1
+        },
+        "query": "外圈",
+        "filters": {
+          "type": null
+        },
+        "sort": "code,ref",
+        "last": null,
+        "field": "duration",
+        "scroll": 13
+      }
+    }
+  },
+  {
+    "request": {
+      "schema": 1,
+      "request": "denied-case",
+      "op": "match",
+      "ref": {
+        "kind": "Case",
+        "id": "case1",
+        "revision": 1
+      },
+      "scopes": [
+        {
+          "build": {
+            "kind": "GameBuild",
+            "id": "G1",
+            "revision": 1
+          },
+          "ruleset": {
+            "kind": "Ruleset",
+            "id": "standard1",
+            "revision": 1
+          },
+          "data": {
+            "kind": "Recording",
+            "id": "book1",
+            "revision": 1
+          },
+          "event": {
+            "kind": "Release",
+            "id": "pub1",
+            "revision": 1
+          },
+          "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "source": {
+            "kind": "Recording",
+            "id": "fg1",
+            "revision": 1
+          },
+          "source_kind": "导出",
+          "source_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "perspective": "seat1",
+          "track": "observed",
+          "reveal": "blind",
+          "material_class": "synthetic",
+          "read_mode": "current",
+          "match_id": "FG-01",
+          "cutoff_ms": 1512000,
+          "at_ms": 1512000,
+          "subject": {
+            "kind": "GameObject",
+            "id": "lead",
+            "revision": 1
+          },
+          "generation": 2,
+          "map": {
+            "kind": "MatchMap",
+            "id": "map1",
+            "revision": 1
+          }
+        }
+      ],
+      "purpose": "match",
+      "language": "zh-CN",
+      "reader": "session-A",
+      "epoch": 7,
+      "query": {
+        "mode": "case",
+        "origin": "example-0",
+        "association": "FG-01/A",
+        "rule": {
+          "kind": "GameRule",
+          "id": "outer1",
+          "revision": 1
+        }
+      },
+      "sort": "code,ref",
+      "page_size": 10,
+      "cursor": null,
+      "return_to": null
+    },
+    "given": "example_revoked",
+    "expect": {
+      "schema": 1,
+      "request": "denied-case",
+      "status": "unavailable"
+    }
+  },
+  {
+    "request": {
+      "schema": 1,
+      "request": "denied-back",
+      "op": "wiki",
+      "ref": {
+        "kind": "GameRule",
+        "id": "outer1",
+        "revision": 1
+      },
+      "scopes": [
+        {
+          "build": {
+            "kind": "GameBuild",
+            "id": "G1",
+            "revision": 1
+          },
+          "ruleset": {
+            "kind": "Ruleset",
+            "id": "standard1",
+            "revision": 1
+          },
+          "data": {
+            "kind": "Recording",
+            "id": "book1",
+            "revision": 1
+          },
+          "event": {
+            "kind": "Release",
+            "id": "pub1",
+            "revision": 1
+          },
+          "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "source": {
+            "kind": "Recording",
+            "id": "layout1",
+            "revision": 1
+          },
+          "source_kind": "导出",
+          "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "perspective": "catalog",
+          "track": "rules",
+          "reveal": "public",
+          "material_class": "synthetic",
+          "read_mode": "current"
+        }
+      ],
+      "purpose": "wiki",
+      "language": "zh-CN",
+      "reader": "session-A",
+      "epoch": 7,
+      "query": {
+        "mode": "return",
+        "key": "example-0"
+      },
+      "sort": "code,ref",
+      "page_size": 10,
+      "cursor": null,
+      "return_to": null
+    },
+    "given": "example_revoked",
+    "expect": {
+      "schema": 1,
+      "request": "denied-back",
+      "status": "unavailable"
+    }
+  },
+  {
+    "request": {
+      "schema": 1,
+      "request": "find-new",
+      "op": "wiki",
+      "ref": null,
+      "scopes": [
+        {
+          "build": {
+            "kind": "GameBuild",
+            "id": "G1",
+            "revision": 1
+          },
+          "ruleset": {
+            "kind": "Ruleset",
+            "id": "standard1",
+            "revision": 1
+          },
+          "data": {
+            "kind": "Recording",
+            "id": "book1",
+            "revision": 1
+          },
+          "event": {
+            "kind": "Release",
+            "id": "pub1",
+            "revision": 1
+          },
+          "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "source": {
+            "kind": "Recording",
+            "id": "layout1",
+            "revision": 1
+          },
+          "source_kind": "导出",
+          "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "perspective": "catalog",
+          "track": "rules",
+          "reveal": "public",
+          "material_class": "synthetic",
+          "read_mode": "current"
+        }
+      ],
+      "purpose": "wiki",
+      "language": "zh-CN",
+      "reader": "session-B",
+      "epoch": 9,
+      "query": {
+        "mode": "search",
+        "term": "外圈",
+        "type": null,
+        "examples": false
+      },
+      "sort": "code,ref",
+      "page_size": 10,
+      "cursor": null,
+      "return_to": null
+    },
+    "given": "example_restored",
+    "expect": {
+      "schema": 1,
+      "request": "find-new",
+      "status": "ok",
+      "ref": null,
+      "scopes": [
+        {
+          "build": {
+            "kind": "GameBuild",
+            "id": "G1",
+            "revision": 1
+          },
+          "ruleset": {
+            "kind": "Ruleset",
+            "id": "standard1",
+            "revision": 1
+          },
+          "data": {
+            "kind": "Recording",
+            "id": "book1",
+            "revision": 1
+          },
+          "event": {
+            "kind": "Release",
+            "id": "pub1",
+            "revision": 1
+          },
+          "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "source": {
+            "kind": "Recording",
+            "id": "layout1",
+            "revision": 1
+          },
+          "source_kind": "导出",
+          "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "perspective": "catalog",
+          "track": "rules",
+          "reveal": "public",
+          "material_class": "synthetic",
+          "read_mode": "current"
+        }
+      ],
+      "epoch": 9,
+      "historical": false,
+      "data": {
+        "facts": {
+          "candidates": [
+            {
+              "kind": "GameRule",
+              "id": "outer1",
+              "revision": 1
+            }
+          ]
+        }
+      },
+      "proof": [
+        {
+          "ref": {
+            "kind": "Evidence",
+            "id": "aliases1",
+            "revision": 1
+          },
+          "side": 0,
+          "locator": "/teaching/aliases1",
+          "track": "rules",
+          "precision": "exact",
+          "nature": "synthetic",
+          "supports": [
+            "/data/facts/candidates/0"
+          ]
+        }
+      ],
+      "return_key": null,
+      "next": null
+    }
+  },
+  {
+    "request": {
+      "schema": 1,
+      "request": "open-new",
+      "op": "wiki",
+      "ref": {
+        "kind": "GameRule",
+        "id": "outer1",
+        "revision": 1
+      },
+      "scopes": [
+        {
+          "build": {
+            "kind": "GameBuild",
+            "id": "G1",
+            "revision": 1
+          },
+          "ruleset": {
+            "kind": "Ruleset",
+            "id": "standard1",
+            "revision": 1
+          },
+          "data": {
+            "kind": "Recording",
+            "id": "book1",
+            "revision": 1
+          },
+          "event": {
+            "kind": "Release",
+            "id": "pub1",
+            "revision": 1
+          },
+          "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "source": {
+            "kind": "Recording",
+            "id": "layout1",
+            "revision": 1
+          },
+          "source_kind": "导出",
+          "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "perspective": "catalog",
+          "track": "rules",
+          "reveal": "public",
+          "material_class": "synthetic",
+          "read_mode": "current"
+        }
+      ],
+      "purpose": "wiki",
+      "language": "zh-CN",
+      "reader": "session-B",
+      "epoch": 9,
+      "query": {
+        "mode": "entry",
+        "term": "外圈",
+        "type": "GameRule",
+        "field": "duration",
+        "examples": true
+      },
+      "sort": "code,ref",
+      "page_size": 10,
+      "cursor": null,
+      "return_to": {
+        "module": "wiki",
+        "ref": {
+          "kind": "GameRule",
+          "id": "outer1",
+          "revision": 1
+        },
+        "query": "外圈",
+        "filters": {
+          "type": null
+        },
+        "sort": "code,ref",
+        "last": null,
+        "field": "duration",
+        "scroll": 13
+      }
+    },
+    "given": "example_restored",
+    "expect": {
+      "schema": 1,
+      "request": "open-new",
+      "status": "ok",
+      "ref": {
+        "kind": "GameRule",
+        "id": "outer1",
+        "revision": 1
+      },
+      "scopes": [
+        {
+          "build": {
+            "kind": "GameBuild",
+            "id": "G1",
+            "revision": 1
+          },
+          "ruleset": {
+            "kind": "Ruleset",
+            "id": "standard1",
+            "revision": 1
+          },
+          "data": {
+            "kind": "Recording",
+            "id": "book1",
+            "revision": 1
+          },
+          "event": {
+            "kind": "Release",
+            "id": "pub1",
+            "revision": 1
+          },
+          "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "source": {
+            "kind": "Recording",
+            "id": "layout1",
+            "revision": 1
+          },
+          "source_kind": "导出",
+          "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "perspective": "catalog",
+          "track": "rules",
+          "reveal": "public",
+          "material_class": "synthetic",
+          "read_mode": "current"
+        }
+      ],
+      "epoch": 9,
+      "historical": false,
+      "data": {
+        "facts": {
+          "rule": {
+            "kind": "GameRule",
+            "id": "outer1",
+            "revision": 1
+          },
+          "distance": {
+            "value": 84,
+            "unit": "illustrative_distance",
+            "step": 1
+          },
+          "speed": {
+            "value": 2,
+            "unit": "illustrative_distance/s",
+            "step": 1
+          },
+          "preparation": {
+            "value": 0,
+            "unit": "ms",
+            "step": 1
+          },
+          "round": "ceil_ms",
+          "condition": "same_speed_clear_outer"
+        },
+        "derived": {
+          "duration": {
+            "value": 42000,
+            "unit": "ms",
+            "step": 1
+          }
+        },
+        "cases": [
+          {
+            "kind": "Case",
+            "id": "case1",
+            "revision": 1
+          }
+        ]
+      },
+      "proof": [
+        {
+          "ref": {
+            "kind": "Evidence",
+            "id": "layout1",
+            "revision": 1
+          },
+          "side": 0,
+          "locator": "/layouts/G1/outer_u",
+          "track": "rules",
+          "precision": "exact",
+          "nature": "synthetic",
+          "supports": [
+            "/data/facts/distance",
+            "/data/derived/duration"
+          ]
+        },
+        {
+          "ref": {
+            "kind": "Evidence",
+            "id": "speed",
+            "revision": 1
+          },
+          "side": 0,
+          "locator": "/rules",
+          "track": "rules",
+          "precision": "exact",
+          "nature": "synthetic",
+          "supports": [
+            "/data/facts/rule",
+            "/data/facts/speed",
+            "/data/facts/preparation",
+            "/data/facts/round",
+            "/data/facts/condition",
+            "/data/derived/duration"
+          ]
+        },
+        {
+          "ref": {
+            "kind": "Evidence",
+            "id": "words1",
+            "revision": 1
+          },
+          "side": 0,
+          "locator": "/words/G1",
+          "track": "rules",
+          "precision": "exact",
+          "nature": "synthetic",
+          "supports": [
+            "/data/facts/rule"
+          ]
+        },
+        {
+          "ref": {
+            "kind": "Evidence",
+            "id": "case-rule",
+            "revision": 1
+          },
+          "side": 0,
+          "locator": "/teaching/case-rule",
+          "track": "rules",
+          "precision": "exact",
+          "nature": "synthetic",
+          "supports": [
+            "/data/cases/0"
+          ]
+        }
+      ],
+      "return_key": "example-4",
+      "next": null,
+      "parameters": {
+        "/data/facts/rule": [
+          "/ref",
+          "/query/term"
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "schema": 1,
+      "request": "case-new",
+      "op": "match",
+      "ref": {
+        "kind": "Case",
+        "id": "case1",
+        "revision": 1
+      },
+      "scopes": [
+        {
+          "build": {
+            "kind": "GameBuild",
+            "id": "G1",
+            "revision": 1
+          },
+          "ruleset": {
+            "kind": "Ruleset",
+            "id": "standard1",
+            "revision": 1
+          },
+          "data": {
+            "kind": "Recording",
+            "id": "book1",
+            "revision": 1
+          },
+          "event": {
+            "kind": "Release",
+            "id": "pub1",
+            "revision": 1
+          },
+          "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "source": {
+            "kind": "Recording",
+            "id": "fg1",
+            "revision": 1
+          },
+          "source_kind": "导出",
+          "source_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "perspective": "seat1",
+          "track": "observed",
+          "reveal": "blind",
+          "material_class": "synthetic",
+          "read_mode": "current",
+          "match_id": "FG-01",
+          "cutoff_ms": 1512000,
+          "at_ms": 1512000,
+          "subject": {
+            "kind": "GameObject",
+            "id": "lead",
+            "revision": 1
+          },
+          "generation": 2,
+          "map": {
+            "kind": "MatchMap",
+            "id": "map1",
+            "revision": 1
+          }
+        }
+      ],
+      "purpose": "match",
+      "language": "zh-CN",
+      "reader": "session-B",
+      "epoch": 9,
+      "query": {
+        "mode": "case",
+        "origin": "example-4",
+        "association": "FG-01/A",
+        "rule": {
+          "kind": "GameRule",
+          "id": "outer1",
+          "revision": 1
+        }
+      },
+      "sort": "code,ref",
+      "page_size": 10,
+      "cursor": null,
+      "return_to": null
+    },
+    "given": "example_restored",
+    "expect": {
+      "schema": 1,
+      "request": "case-new",
+      "status": "ok",
+      "ref": {
+        "kind": "Case",
+        "id": "case1",
+        "revision": 1
+      },
+      "scopes": [
+        {
+          "build": {
+            "kind": "GameBuild",
+            "id": "G1",
+            "revision": 1
+          },
+          "ruleset": {
+            "kind": "Ruleset",
+            "id": "standard1",
+            "revision": 1
+          },
+          "data": {
+            "kind": "Recording",
+            "id": "book1",
+            "revision": 1
+          },
+          "event": {
+            "kind": "Release",
+            "id": "pub1",
+            "revision": 1
+          },
+          "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "source": {
+            "kind": "Recording",
+            "id": "fg1",
+            "revision": 1
+          },
+          "source_kind": "导出",
+          "source_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "perspective": "seat1",
+          "track": "observed",
+          "reveal": "blind",
+          "material_class": "synthetic",
+          "read_mode": "current",
+          "match_id": "FG-01",
+          "cutoff_ms": 1512000,
+          "at_ms": 1512000,
+          "subject": {
+            "kind": "GameObject",
+            "id": "lead",
+            "revision": 1
+          },
+          "generation": 2,
+          "map": {
+            "kind": "MatchMap",
+            "id": "map1",
+            "revision": 1
+          }
+        }
+      ],
+      "epoch": 9,
+      "historical": false,
+      "data": {
+        "facts": {
+          "window": "FG-01/A",
+          "rule": {
+            "kind": "GameRule",
+            "id": "outer1",
+            "revision": 1
+          },
+          "subject": {
+            "kind": "GameObject",
+            "id": "lead",
+            "revision": 1
+          },
+          "generation": 2,
+          "at_ms": 1512000,
+          "map": {
+            "kind": "MatchMap",
+            "id": "map1",
+            "revision": 1
+          },
+          "ready_ms": 1512000
+        },
+        "limitations": [
+          "blind",
+          "no_action_inferred"
+        ]
+      },
+      "proof": [
+        {
+          "ref": {
+            "kind": "Evidence",
+            "id": "case-rule",
+            "revision": 1
+          },
+          "side": 0,
+          "locator": "/teaching/case-rule",
+          "track": "rules",
+          "precision": "exact",
+          "nature": "synthetic",
+          "supports": [
+            "/data/facts/window",
+            "/data/facts/rule",
+            "/data/facts/subject",
+            "/data/facts/generation",
+            "/data/facts/at_ms",
+            "/data/facts/map"
+          ]
+        },
+        {
+          "ref": {
+            "kind": "Evidence",
+            "id": "ready",
+            "revision": 1
+          },
+          "side": 0,
+          "locator": "/match/ready_ms",
+          "track": "observed",
+          "precision": "exact",
+          "nature": "synthetic",
+          "supports": [
+            "/data/facts/ready_ms"
+          ],
+          "at_ms": 1512000,
+          "known_ms": 1512000
+        },
+        {
+          "ref": {
+            "kind": "Evidence",
+            "id": "formation",
+            "revision": 1
+          },
+          "side": 0,
+          "locator": "/teaching/formation",
+          "track": "observed",
+          "precision": "exact",
+          "nature": "synthetic",
+          "supports": [
+            "/data/facts/ready_ms",
+            "/data/facts/subject",
+            "/data/facts/generation"
+          ],
+          "at_ms": 1512000,
+          "known_ms": 1512000
+        }
+      ],
+      "return_key": "example-4",
+      "next": null,
+      "parameters": {
+        "/data/facts/window": [
+          "/query/association",
+          "/query/rule"
+        ],
+        "/data/facts/rule": [
+          "/query/association",
+          "/query/rule"
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "schema": 1,
+      "request": "back-new",
+      "op": "wiki",
+      "ref": {
+        "kind": "GameRule",
+        "id": "outer1",
+        "revision": 1
+      },
+      "scopes": [
+        {
+          "build": {
+            "kind": "GameBuild",
+            "id": "G1",
+            "revision": 1
+          },
+          "ruleset": {
+            "kind": "Ruleset",
+            "id": "standard1",
+            "revision": 1
+          },
+          "data": {
+            "kind": "Recording",
+            "id": "book1",
+            "revision": 1
+          },
+          "event": {
+            "kind": "Release",
+            "id": "pub1",
+            "revision": 1
+          },
+          "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "source": {
+            "kind": "Recording",
+            "id": "layout1",
+            "revision": 1
+          },
+          "source_kind": "导出",
+          "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "perspective": "catalog",
+          "track": "rules",
+          "reveal": "public",
+          "material_class": "synthetic",
+          "read_mode": "current"
+        }
+      ],
+      "purpose": "wiki",
+      "language": "zh-CN",
+      "reader": "session-B",
+      "epoch": 9,
+      "query": {
+        "mode": "return",
+        "key": "example-4"
+      },
+      "sort": "code,ref",
+      "page_size": 10,
+      "cursor": null,
+      "return_to": null
+    },
+    "given": "example_restored",
+    "expect": {
+      "schema": 1,
+      "request": "back-new",
+      "status": "ok",
+      "ref": {
+        "kind": "GameRule",
+        "id": "outer1",
+        "revision": 1
+      },
+      "scopes": [
+        {
+          "build": {
+            "kind": "GameBuild",
+            "id": "G1",
+            "revision": 1
+          },
+          "ruleset": {
+            "kind": "Ruleset",
+            "id": "standard1",
+            "revision": 1
+          },
+          "data": {
+            "kind": "Recording",
+            "id": "book1",
+            "revision": 1
+          },
+          "event": {
+            "kind": "Release",
+            "id": "pub1",
+            "revision": 1
+          },
+          "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "source": {
+            "kind": "Recording",
+            "id": "layout1",
+            "revision": 1
+          },
+          "source_kind": "导出",
+          "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "perspective": "catalog",
+          "track": "rules",
+          "reveal": "public",
+          "material_class": "synthetic",
+          "read_mode": "current"
+        }
+      ],
+      "epoch": 9,
+      "historical": false,
+      "data": {
+        "facts": {
+          "rule": {
+            "kind": "GameRule",
+            "id": "outer1",
+            "revision": 1
+          },
+          "distance": {
+            "value": 84,
+            "unit": "illustrative_distance",
+            "step": 1
+          },
+          "speed": {
+            "value": 2,
+            "unit": "illustrative_distance/s",
+            "step": 1
+          },
+          "preparation": {
+            "value": 0,
+            "unit": "ms",
+            "step": 1
+          },
+          "round": "ceil_ms",
+          "condition": "same_speed_clear_outer"
+        },
+        "derived": {
+          "duration": {
+            "value": 42000,
+            "unit": "ms",
+            "step": 1
+          }
+        },
+        "cases": [
+          {
+            "kind": "Case",
+            "id": "case1",
+            "revision": 1
+          }
+        ]
+      },
+      "proof": [
+        {
+          "ref": {
+            "kind": "Evidence",
+            "id": "layout1",
+            "revision": 1
+          },
+          "side": 0,
+          "locator": "/layouts/G1/outer_u",
+          "track": "rules",
+          "precision": "exact",
+          "nature": "synthetic",
+          "supports": [
+            "/data/facts/distance",
+            "/data/derived/duration"
+          ]
+        },
+        {
+          "ref": {
+            "kind": "Evidence",
+            "id": "speed",
+            "revision": 1
+          },
+          "side": 0,
+          "locator": "/rules",
+          "track": "rules",
+          "precision": "exact",
+          "nature": "synthetic",
+          "supports": [
+            "/data/facts/rule",
+            "/data/facts/speed",
+            "/data/facts/preparation",
+            "/data/facts/round",
+            "/data/facts/condition",
+            "/data/derived/duration"
+          ]
+        },
+        {
+          "ref": {
+            "kind": "Evidence",
+            "id": "words1",
+            "revision": 1
+          },
+          "side": 0,
+          "locator": "/words/G1",
+          "track": "rules",
+          "precision": "exact",
+          "nature": "synthetic",
+          "supports": [
+            "/data/facts/rule"
+          ]
+        },
+        {
+          "ref": {
+            "kind": "Evidence",
+            "id": "case-rule",
+            "revision": 1
+          },
+          "side": 0,
+          "locator": "/teaching/case-rule",
+          "track": "rules",
+          "precision": "exact",
+          "nature": "synthetic",
+          "supports": [
+            "/data/cases/0"
+          ]
+        }
+      ],
+      "return_key": "example-4",
+      "next": null,
+      "parameters": {
+        "/data/facts/rule": [
+          "/ref",
+          "/query/key"
+        ]
+      },
+      "position": {
+        "module": "wiki",
+        "ref": {
+          "kind": "GameRule",
+          "id": "outer1",
+          "revision": 1
+        },
+        "query": "外圈",
+        "filters": {
+          "type": null
+        },
+        "sort": "code,ref",
+        "last": null,
+        "field": "duration",
+        "scroll": 13
+      }
+    }
+  },
+  {
+    "request": {
+      "schema": 1,
+      "request": "stale",
+      "op": "wiki",
+      "ref": {
+        "kind": "GameRule",
+        "id": "outer1",
+        "revision": 1
+      },
+      "scopes": [
+        {
+          "build": {
+            "kind": "GameBuild",
+            "id": "G1",
+            "revision": 1
+          },
+          "ruleset": {
+            "kind": "Ruleset",
+            "id": "standard1",
+            "revision": 1
+          },
+          "data": {
+            "kind": "Recording",
+            "id": "book1",
+            "revision": 1
+          },
+          "event": {
+            "kind": "Release",
+            "id": "pub1",
+            "revision": 1
+          },
+          "config_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "source": {
+            "kind": "Recording",
+            "id": "layout1",
+            "revision": 1
+          },
+          "source_kind": "导出",
+          "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "perspective": "catalog",
+          "track": "rules",
+          "reveal": "public",
+          "material_class": "synthetic",
+          "read_mode": "current"
+        }
+      ],
+      "purpose": "wiki",
+      "language": "zh-CN",
+      "reader": "session-B",
+      "epoch": 9,
+      "query": {
+        "mode": "return",
+        "key": "example-0"
+      },
+      "sort": "code,ref",
+      "page_size": 10,
+      "cursor": null,
+      "return_to": null
+    },
+    "given": "example_restored",
+    "expect": {
+      "schema": 1,
+      "request": "stale",
+      "status": "refresh_scope"
+    }
+  }
+]

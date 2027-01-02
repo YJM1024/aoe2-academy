@@ -1,0 +1,23 @@
+{
+  "namespace": "synthetic/assembly",
+  "material": {"edition":"class","platform":"table","build_code":"7","archive":"fictional-build-payload","map":"fictional-layout"},
+  "cfg": {"schema":1,"speed":"1.50"},
+  "defaultWood":100,
+  "teamSource":{"archive":"fictional-team-payload","channel":"team","basis":"mechanism"},
+  "mode": ["standard","event"],
+  "expected": ["N03","08","N04","10","N05","11","12","09","N06","N07"],
+  "local": {
+    "N03": {"available":["2020-01-01T00:00:00Z",null],"predecessor":null},
+    "N06": {"build":"G1","code":"food","unit":"food","precision":{"value":1,"unit":"food"},"pooling":{"owner":"seat"},"transfers":[]},
+    "N07": {"build":"G1","code":"grass","passability":{"foot":true},"modifiers":[],"buildable":["eq","building.class","lab"]},
+    "N04": {"build":"G1","code":"r","applies":["eq","subject.tech","A"],"effect":{"op":"unlock","selector":"self","trigger":"effective","field":"mark","channel":"personal","arg":true,"group":"mark","repeat":"oncePerSource","duration":"point","order":["r"],"round":"none","basis":"mechanism"},"exceptions":[],"basis":["mechanism"]},
+    "N05": {"build":"G1","code":"A","requires":[],"unlock":["eq","actor.age","early"],"cost":[{"code":"food","amount":40,"unit":"food","at":"start","refund":false}],"duration":12000,"effects":["r"]},
+    "11": {"build":"G1","code":"worker","family":"labor","base_stats":[{"field":"hp","unit":"hp","channel":"base","value":10,"when":true}],"abilities":[],"rules_cost":[{"training_ms":3000},{"code":"food","amount":10,"unit":"food","at":"start","refund":false}]},
+    "12": {"build":"G1","code":"lab","footprint":{"w":2,"h":1,"cells":[[0,0],[1,0]],"directions":["E","S"]},"placement":["eq","cell.terrain","grass"],"build_ms":10000,"trains":["worker"],"researches":["A"],"effects":[],"cost":[{"code":"food","amount":30,"unit":"food","at":"start","refund":false}]},
+    "10": {"build":"G1","code":"a","name":"甲","bonuses":[],"technologies":["A"],"units":["worker"],"buildings":["lab"]},
+    "09": {"build":"G1","code":"valley","generator":"固定","sizes":[{"players":[2,2],"w":8,"h":8,"mode":"standard"},{"players":[2,2],"w":8,"h":8,"mode":"event"}],"terrains":["grass"],"resources":["food"],"spawn":{"seats":[[1,1],[6,6]],"resources":[["food",50,3,3]],"when":true,"redraw":"never"}},
+    "08": {"build":"G1","rules":["r"],"victory":{"subject":"seat","event":"reach","limit":{"value":10,"unit":"point"},"tie":"draw"},"precedence":{"edges":[],"groups":{"mark":"oncePerSource"},"missing":"unverified"}}
+  },
+  "bindingKeys": [["N04","/applies/2","N05"],["12","/placement/2","N07"],["N05","/cost/0/code","N06"],["11","/rules_cost/1/code","N06"],["12","/cost/0/code","N06"],["09","/spawn/resources/0/0","N06"]],
+  "errata":{"mode":"standard","previous":1,"new_basis":"clarification","reason":"补充同义解释"}
+}

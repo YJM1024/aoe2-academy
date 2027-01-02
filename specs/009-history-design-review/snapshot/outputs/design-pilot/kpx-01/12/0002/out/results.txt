@@ -1,0 +1,37 @@
+config "{\"schema\":1,\"speed\":\"1.5\",\"wood\":100}"
+config-sha256 b642be45f2a971beaff1439a14681ef80062e5e4ef1a100f514b4b048c90f788
+tech [[42,62,90,60],[30,50,50,60]]
+partial [37,57,50,60]
+operator [18,17,14,15]
+combat [13,7,16,10]
+bonus [10,12,10]
+observed [3159,1001,819,13]
+wood [175,135,36,4,171,[60,135]]
+map determinism [3,3]
+map [3,6,5,2,0.75,0.8,36.0,1]
+mode ["A","tie","unknown"]
+logic [true,false,["G2"]]
+cost [false,7,1750.0,3.5]
+intake {"children":[2,2,2,2],"facts":{"G1.U.duration":[[2000],["alpha","beta"]],"G1.V.power":[[5,6],["beta","gamma"]],"G2.V.duration":[[1000],["eps"]]},"lines":[5,1,1],"transmissions":[5,1,1,1],"withdrawn":["6"]}
+I retry keyed [{"1":"split","2":"copy","3":"split","4":"split","5":"split","6":"isolated","7":"split","8":"control"},{"1":"split","3":"split","4":"split","5":"split","6":"isolated","7":"split","8":"control"},{"1.1":"ready","1.2":"isolated","3.1":"merged","4.1":"merged","4.2":"conflict","5.1":"conflict","7.1":"ready","7.2":"isolated"},{"1.1":["G1.U.duration",2000,"alpha"],"3.1":["G1.U.duration",2000,"alpha"],"4.1":["G1.U.duration",2000,"beta"],"4.2":["G1.V.power",5,"beta"],"5.1":["G1.V.power",6,"gamma"],"7.1":["G2.V.duration",1000,"eps"]}]
+G0 [42000,1518000,6000]
+G1 [42000,1518000,0]
+G2 [42000,1518000,-4000]
+G3 [50000,1510000,-2000]
+branch0 [1564000,-4000,6000,true,4,6,3,5]
+branch1 [1564000,-4000,-4000,false,4,5,3,4]
+recalc 0 ['Recording', 'bookA', 1] changed [] counter FG-02/B
+recalc 6000 ['Recording', 'bookB', 1] changed [('FG-01', 'A')] counter FG-02/B
+recalc 6001 ['Recording', 'bookC', 1] changed [('FG-01', 'A')] counter FG-02/B
+extra [[6000,4,6,3,5],[0,4,6,3,5],[-1,4,5,3,4]]
+rights [[42000,18000,50000,18000],[42000,18000,null,18000],[null,null,null,null],[null,null,null,null],[42000,null,null,null]]
+visible [["a","c"],["e"]]
+fork [-2000,23000]
+r3 wire kinds ["AssessmentRevision","Case","ConditionalRule","DecisionContext","Evidence","FactRevision","GameBuild","GameObject","GameRule","MatchMap","Preparation","Recording","Release","Report","Ruleset","Scenario"]
+messages ["wiki","diff","match","graph","review","war"]
+inventory [66,108]
+supports 186 valid links, baseline side 0, fork sides 0+1
+extended operations 30
+same M proof and return path checks ['formation', 'layout1', 'ready', 'speed']
+extended references 602 links 144 parameter links 31
+fixed design vectors only

@@ -1,0 +1,3620 @@
+{
+  "scope": "synthetic teaching only",
+  "grants": {
+    "research": {
+      "tenant": "demo",
+      "target": "editor",
+      "use": "authoring",
+      "study": "R-FERRY",
+      "case": "base",
+      "epoch": 1,
+      "active": "Ferry-1",
+      "rights": [
+        "prefix",
+        "action",
+        "result",
+        "lookup",
+        "summary"
+      ],
+      "matches": [
+        "FG-01",
+        "FG-02",
+        "FG-03",
+        "FG-04",
+        "FG-05",
+        "FG-06"
+      ]
+    },
+    "closed": {
+      "tenant": "demo",
+      "target": "editor",
+      "use": "authoring",
+      "study": "R-FERRY",
+      "case": "base",
+      "epoch": 2,
+      "active": "Ferry-1",
+      "rights": [],
+      "matches": []
+    },
+    "some": {
+      "tenant": "demo",
+      "target": "editor",
+      "use": "authoring",
+      "study": "R-FERRY",
+      "case": "base",
+      "epoch": 3,
+      "active": "Ferry-1",
+      "rights": [
+        "prefix",
+        "action"
+      ],
+      "matches": [
+        "FG-01",
+        "FG-02",
+        "FG-03",
+        "FG-04",
+        "FG-05",
+        "FG-06"
+      ]
+    },
+    "late": {
+      "tenant": "demo",
+      "target": "editor",
+      "use": "authoring",
+      "study": "R-FERRY",
+      "case": "late",
+      "epoch": 1,
+      "active": "Ferry-1-late",
+      "rights": [
+        "prefix",
+        "action",
+        "result",
+        "lookup",
+        "summary"
+      ],
+      "retired": [
+        "Ferry-1"
+      ],
+      "matches": [
+        "FG-01",
+        "FG-02",
+        "FG-03",
+        "FG-04",
+        "FG-05",
+        "FG-06"
+      ]
+    },
+    "gap": {
+      "tenant": "demo",
+      "target": "editor",
+      "use": "authoring",
+      "study": "R-FERRY",
+      "case": "gap",
+      "epoch": 1,
+      "active": "Ferry-1-gap",
+      "rights": [
+        "prefix",
+        "action",
+        "result",
+        "lookup",
+        "summary"
+      ],
+      "retired": [
+        "Ferry-1"
+      ],
+      "matches": [
+        "FG-01",
+        "FG-02",
+        "FG-03",
+        "FG-04",
+        "FG-05",
+        "FG-06"
+      ]
+    },
+    "withdraw": {
+      "tenant": "demo",
+      "target": "editor",
+      "use": "authoring",
+      "study": "R-FERRY",
+      "case": "withdraw",
+      "epoch": 5,
+      "active": "Ferry-1-withdraw",
+      "rights": [
+        "prefix",
+        "action",
+        "result",
+        "lookup",
+        "summary"
+      ],
+      "retired": [
+        "Ferry-1"
+      ],
+      "matches": [
+        "FG-01",
+        "FG-02",
+        "FG-03",
+        "FG-04",
+        "FG-05",
+        "FG-06"
+      ]
+    },
+    "omit5": {
+      "tenant": "demo",
+      "target": "editor",
+      "use": "authoring",
+      "study": "R-FERRY",
+      "case": "omit5",
+      "epoch": 8,
+      "active": "Ferry-1-omit5",
+      "rights": [
+        "prefix",
+        "action",
+        "result",
+        "lookup",
+        "summary"
+      ],
+      "retired": [
+        "Ferry-1"
+      ],
+      "matches": [
+        "FG-01",
+        "FG-02",
+        "FG-03",
+        "FG-04",
+        "FG-06"
+      ]
+    },
+    "recover": {
+      "tenant": "demo",
+      "target": "editor",
+      "use": "authoring",
+      "study": "R-FERRY",
+      "case": "recover",
+      "epoch": 7,
+      "active": "Ferry-1-recover",
+      "rights": [
+        "prefix",
+        "action",
+        "result",
+        "lookup",
+        "summary"
+      ],
+      "retired": [
+        "Ferry-1"
+      ],
+      "matches": [
+        "FG-01",
+        "FG-02",
+        "FG-03",
+        "FG-04",
+        "FG-05",
+        "FG-06"
+      ]
+    },
+    "ec": {
+      "tenant": "demo",
+      "target": "editor",
+      "use": "authoring",
+      "study": "R-EC",
+      "case": "base",
+      "epoch": 1,
+      "active": "Econ-1",
+      "rights": [
+        "prefix",
+        "action",
+        "result",
+        "lookup",
+        "summary"
+      ],
+      "matches": [
+        "EC-01",
+        "EC-02",
+        "EC-03",
+        "EC-04",
+        "EC-05",
+        "EC-06"
+      ]
+    },
+    "lesson": {
+      "tenant": "demo",
+      "target": "pupil",
+      "use": "lesson",
+      "study": "R-EC",
+      "case": "base",
+      "epoch": 4,
+      "active": "Econ-1",
+      "rights": [
+        "prefix"
+      ],
+      "matches": [
+        "EC-01",
+        "EC-02",
+        "EC-04"
+      ]
+    },
+    "narrow": {
+      "tenant": "demo",
+      "target": "editor",
+      "use": "authoring",
+      "study": "R-EC",
+      "case": "base",
+      "epoch": 9,
+      "active": "Econ-1",
+      "rights": [
+        "prefix",
+        "action",
+        "result",
+        "lookup",
+        "summary"
+      ],
+      "matches": [
+        "EC-01"
+      ]
+    }
+  },
+  "cases": {
+    "baseline": {
+      "given": "research",
+      "request": {
+        "wire": "study/1",
+        "op": "research_view",
+        "key": "req.baseline",
+        "study": "R-FERRY",
+        "rev": "V1",
+        "snapshot": "Ferry-1",
+        "body": {
+          "view": "observations"
+        }
+      },
+      "response": {
+        "wire": "study/1",
+        "key": "req.baseline",
+        "status": 200,
+        "code": "PARTIAL",
+        "snapshot": "Ferry-1",
+        "data": {
+          "n20": "Ferry-1",
+          "method": "ferry-effect/1",
+          "branch": "observed",
+          "rows": [
+            {
+              "match": "FG-01",
+              "actor": "U",
+              "slot": 1,
+              "source": "a",
+              "window": 1,
+              "build": "G1",
+              "fact": "F1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": false,
+              "goal_ms": 1488000,
+              "receipt_ms": 1512000,
+              "free_ms": 1512000,
+              "ready_ms": 1512000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 6000,
+              "route": "outer",
+              "root": "m1",
+              "start_ms": 1540000,
+              "arrival_ms": 1582000,
+              "scan": "full",
+              "adopt": "no",
+              "refs": {
+                "item": "V01",
+                "prefix": [
+                  "q1",
+                  "E06.a",
+                  "E06.b",
+                  "E06.c",
+                  "E06.d"
+                ],
+                "action": [
+                  "q2",
+                  "E08.query",
+                  "E08.order",
+                  "E08.accept",
+                  "E08.start",
+                  "E08/start"
+                ],
+                "result": [
+                  "q8",
+                  "E08.arrive"
+                ],
+                "goal": [
+                  "q1",
+                  "E06.a"
+                ],
+                "scan": "C5@Ferry-1"
+              }
+            },
+            {
+              "match": "FG-02",
+              "actor": "U",
+              "slot": 1,
+              "source": "b",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": true,
+              "goal_ms": 1499000,
+              "receipt_ms": 1500000,
+              "free_ms": 1505000,
+              "ready_ms": 1505000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 13000,
+              "route": "outer",
+              "root": "m2",
+              "start_ms": 1513000,
+              "arrival_ms": 1555000,
+              "scan": "full",
+              "adopt": "yes",
+              "refs": {
+                "item": "V02",
+                "prefix": [
+                  "signals.csv",
+                  "FG-02",
+                  "b",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-02",
+                  "b",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-02",
+                  "b",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V02",
+                  "goal"
+                ],
+                "scan": "signals.csv/b/order_covered"
+              }
+            },
+            {
+              "match": "FG-02",
+              "actor": "U",
+              "slot": 1,
+              "source": "c",
+              "window": 2,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": false,
+              "goal_ms": 1749000,
+              "receipt_ms": 1754000,
+              "free_ms": 1750000,
+              "ready_ms": 1754000,
+              "deadline_ms": 1800000,
+              "travel_ms": 42000,
+              "latest_ms": 1758000,
+              "slack_ms": 4000,
+              "route": "outer",
+              "root": "m3",
+              "start_ms": 1758000,
+              "arrival_ms": 1803000,
+              "scan": "full",
+              "adopt": "yes",
+              "refs": {
+                "item": "V02",
+                "prefix": [
+                  "signals.csv",
+                  "FG-02",
+                  "c",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-02",
+                  "c",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-02",
+                  "c",
+                  "arrival"
+                ],
+                "goal": [
+                  "10A-data.json",
+                  "window_goals",
+                  "c",
+                  "goal"
+                ],
+                "scan": "signals.csv/c/order_covered"
+              }
+            },
+            {
+              "match": "FG-03",
+              "actor": "U",
+              "slot": 1,
+              "source": "d",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": true,
+              "goal_ms": 1499000,
+              "receipt_ms": 1510000,
+              "free_ms": 1500000,
+              "ready_ms": 1510000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 8000,
+              "route": "outer",
+              "root": "m4",
+              "start_ms": 1518000,
+              "arrival_ms": 1560000,
+              "scan": "full",
+              "adopt": "yes",
+              "refs": {
+                "item": "V03",
+                "prefix": [
+                  "signals.csv",
+                  "FG-03",
+                  "d",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-03",
+                  "d",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-03",
+                  "d",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V03",
+                  "goal"
+                ],
+                "scan": "signals.csv/d/order_covered"
+              }
+            },
+            {
+              "match": "FG-04",
+              "actor": "U",
+              "slot": 1,
+              "source": "e",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": null,
+              "goal_ms": 1489000,
+              "receipt_ms": 1500000,
+              "free_ms": 1490000,
+              "ready_ms": 1500000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 18000,
+              "route": "outer",
+              "root": "m5",
+              "start_ms": 1510000,
+              "arrival_ms": null,
+              "scan": "full",
+              "adopt": "yes",
+              "refs": {
+                "item": "V04",
+                "prefix": [
+                  "signals.csv",
+                  "FG-04",
+                  "e",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-04",
+                  "e",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-04",
+                  "e",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V04",
+                  "goal"
+                ],
+                "scan": "signals.csv/e/order_covered"
+              }
+            },
+            {
+              "match": "FG-05",
+              "actor": "U",
+              "slot": 1,
+              "source": "f",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": true,
+              "goal_ms": 1508000,
+              "receipt_ms": 1509000,
+              "free_ms": 1511000,
+              "ready_ms": 1511000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 7000,
+              "route": "short",
+              "root": "m6",
+              "start_ms": 1540000,
+              "arrival_ms": 1558000,
+              "scan": "full",
+              "adopt": "no",
+              "refs": {
+                "item": "V05",
+                "prefix": [
+                  "signals.csv",
+                  "FG-05",
+                  "f",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-05",
+                  "f",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-05",
+                  "f",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V05",
+                  "goal"
+                ],
+                "scan": "signals.csv/f/order_covered"
+              }
+            },
+            {
+              "match": "FG-06",
+              "actor": "U",
+              "slot": 1,
+              "source": "g",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": false,
+              "goal_ms": 1509000,
+              "receipt_ms": 1513000,
+              "free_ms": 1510000,
+              "ready_ms": 1513000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 5000,
+              "route": "unknown",
+              "root": null,
+              "start_ms": null,
+              "arrival_ms": 1561000,
+              "scan": "gap",
+              "adopt": "unknown",
+              "refs": {
+                "item": "V06",
+                "prefix": [
+                  "signals.csv",
+                  "FG-06",
+                  "g",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-06",
+                  "g",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-06",
+                  "g",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V06",
+                  "goal"
+                ],
+                "scan": "signals.csv/g/order_covered"
+              }
+            }
+          ],
+          "score": {
+            "adoption": [
+              4,
+              6
+            ],
+            "appearance": [
+              3,
+              5
+            ],
+            "arrival": [
+              3,
+              6
+            ],
+            "use_arrival": [
+              2,
+              3
+            ],
+            "other_arrival": [
+              1,
+              2
+            ],
+            "delta": [
+              1,
+              6
+            ],
+            "bounds": [
+              [
+                -1,
+                10
+              ],
+              [
+                5,
+                12
+              ]
+            ]
+          },
+          "limits": [
+            "teaching",
+            "descriptive",
+            "selection_or_outcome_missing",
+            "no_causal_claim"
+          ],
+          "study": "R-FERRY",
+          "rev": "V1",
+          "snapshot": "Ferry-1",
+          "target": "editor",
+          "epoch": 1,
+          "use": "authoring",
+          "tenant": "demo",
+          "content": "66998df6e164c162ca415633e9ee9d1639aab34caa4c8ffbe16a05629251fc4a"
+        }
+      }
+    },
+    "denied": {
+      "given": "closed",
+      "request": {
+        "wire": "study/1",
+        "op": "research_view",
+        "key": "req.baseline",
+        "study": "R-FERRY",
+        "rev": "V1",
+        "snapshot": "Ferry-1",
+        "body": {
+          "view": "observations"
+        }
+      },
+      "response": {
+        "wire": "study/1",
+        "key": "req.baseline",
+        "status": 403,
+        "code": "DENIED",
+        "snapshot": null,
+        "data": null
+      }
+    },
+    "partial_rights": {
+      "given": "some",
+      "request": {
+        "wire": "study/1",
+        "op": "research_view",
+        "key": "req.partial_rights",
+        "study": "R-FERRY",
+        "rev": "V1",
+        "snapshot": "Ferry-1",
+        "body": {
+          "view": "observations"
+        }
+      },
+      "response": {
+        "wire": "study/1",
+        "key": "req.partial_rights",
+        "status": 403,
+        "code": "DENIED",
+        "snapshot": null,
+        "data": null
+      }
+    },
+    "late": {
+      "given": "late",
+      "request": {
+        "wire": "study/1",
+        "op": "research_view",
+        "key": "req.late",
+        "study": "R-FERRY",
+        "rev": "V1",
+        "snapshot": "Ferry-1-late",
+        "body": {
+          "view": "observations"
+        }
+      },
+      "response": {
+        "wire": "study/1",
+        "key": "req.late",
+        "status": 200,
+        "code": "PARTIAL",
+        "snapshot": "Ferry-1-late",
+        "data": {
+          "n20": "Ferry-1-late",
+          "method": "ferry-effect/1",
+          "branch": "test",
+          "rows": [
+            {
+              "match": "FG-01",
+              "actor": "U",
+              "slot": 1,
+              "source": "a",
+              "window": 1,
+              "build": "G1",
+              "fact": "F1",
+              "eligible": false,
+              "reason": "TOO_LATE",
+              "on_time": false,
+              "goal_ms": 1488000,
+              "receipt_ms": 1512000,
+              "free_ms": 1522000,
+              "ready_ms": 1522000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": -4000,
+              "route": "outer",
+              "root": "m1",
+              "start_ms": 1540000,
+              "arrival_ms": 1582000,
+              "scan": "na",
+              "adopt": "na",
+              "refs": {
+                "item": "V01",
+                "prefix": [
+                  "q1",
+                  "E06.a",
+                  "E06.b",
+                  "E06.d",
+                  "10A-data.json#variants.late.a"
+                ],
+                "action": [
+                  "q2",
+                  "E08.query",
+                  "E08.order",
+                  "E08.accept",
+                  "E08.start",
+                  "E08/start"
+                ],
+                "result": [
+                  "q8",
+                  "E08.arrive"
+                ],
+                "goal": [
+                  "q1",
+                  "E06.a"
+                ]
+              }
+            },
+            {
+              "match": "FG-02",
+              "actor": "U",
+              "slot": 1,
+              "source": "b",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": true,
+              "goal_ms": 1499000,
+              "receipt_ms": 1500000,
+              "free_ms": 1505000,
+              "ready_ms": 1505000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 13000,
+              "route": "outer",
+              "root": "m2",
+              "start_ms": 1513000,
+              "arrival_ms": 1555000,
+              "scan": "full",
+              "adopt": "yes",
+              "refs": {
+                "item": "V02",
+                "prefix": [
+                  "signals.csv",
+                  "FG-02",
+                  "b",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-02",
+                  "b",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-02",
+                  "b",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V02",
+                  "goal"
+                ],
+                "scan": "signals.csv/b/order_covered"
+              }
+            },
+            {
+              "match": "FG-02",
+              "actor": "U",
+              "slot": 1,
+              "source": "c",
+              "window": 2,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": false,
+              "goal_ms": 1749000,
+              "receipt_ms": 1754000,
+              "free_ms": 1750000,
+              "ready_ms": 1754000,
+              "deadline_ms": 1800000,
+              "travel_ms": 42000,
+              "latest_ms": 1758000,
+              "slack_ms": 4000,
+              "route": "outer",
+              "root": "m3",
+              "start_ms": 1758000,
+              "arrival_ms": 1803000,
+              "scan": "full",
+              "adopt": "yes",
+              "refs": {
+                "item": "V02",
+                "prefix": [
+                  "signals.csv",
+                  "FG-02",
+                  "c",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-02",
+                  "c",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-02",
+                  "c",
+                  "arrival"
+                ],
+                "goal": [
+                  "10A-data.json",
+                  "window_goals",
+                  "c",
+                  "goal"
+                ],
+                "scan": "signals.csv/c/order_covered"
+              }
+            },
+            {
+              "match": "FG-03",
+              "actor": "U",
+              "slot": 1,
+              "source": "d",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": true,
+              "goal_ms": 1499000,
+              "receipt_ms": 1510000,
+              "free_ms": 1500000,
+              "ready_ms": 1510000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 8000,
+              "route": "outer",
+              "root": "m4",
+              "start_ms": 1518000,
+              "arrival_ms": 1560000,
+              "scan": "full",
+              "adopt": "yes",
+              "refs": {
+                "item": "V03",
+                "prefix": [
+                  "signals.csv",
+                  "FG-03",
+                  "d",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-03",
+                  "d",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-03",
+                  "d",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V03",
+                  "goal"
+                ],
+                "scan": "signals.csv/d/order_covered"
+              }
+            },
+            {
+              "match": "FG-04",
+              "actor": "U",
+              "slot": 1,
+              "source": "e",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": null,
+              "goal_ms": 1489000,
+              "receipt_ms": 1500000,
+              "free_ms": 1490000,
+              "ready_ms": 1500000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 18000,
+              "route": "outer",
+              "root": "m5",
+              "start_ms": 1510000,
+              "arrival_ms": null,
+              "scan": "full",
+              "adopt": "yes",
+              "refs": {
+                "item": "V04",
+                "prefix": [
+                  "signals.csv",
+                  "FG-04",
+                  "e",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-04",
+                  "e",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-04",
+                  "e",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V04",
+                  "goal"
+                ],
+                "scan": "signals.csv/e/order_covered"
+              }
+            },
+            {
+              "match": "FG-05",
+              "actor": "U",
+              "slot": 1,
+              "source": "f",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": true,
+              "goal_ms": 1508000,
+              "receipt_ms": 1509000,
+              "free_ms": 1511000,
+              "ready_ms": 1511000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 7000,
+              "route": "short",
+              "root": "m6",
+              "start_ms": 1540000,
+              "arrival_ms": 1558000,
+              "scan": "full",
+              "adopt": "no",
+              "refs": {
+                "item": "V05",
+                "prefix": [
+                  "signals.csv",
+                  "FG-05",
+                  "f",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-05",
+                  "f",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-05",
+                  "f",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V05",
+                  "goal"
+                ],
+                "scan": "signals.csv/f/order_covered"
+              }
+            },
+            {
+              "match": "FG-06",
+              "actor": "U",
+              "slot": 1,
+              "source": "g",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": false,
+              "goal_ms": 1509000,
+              "receipt_ms": 1513000,
+              "free_ms": 1510000,
+              "ready_ms": 1513000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 5000,
+              "route": "unknown",
+              "root": null,
+              "start_ms": null,
+              "arrival_ms": 1561000,
+              "scan": "gap",
+              "adopt": "unknown",
+              "refs": {
+                "item": "V06",
+                "prefix": [
+                  "signals.csv",
+                  "FG-06",
+                  "g",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-06",
+                  "g",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-06",
+                  "g",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V06",
+                  "goal"
+                ],
+                "scan": "signals.csv/g/order_covered"
+              }
+            }
+          ],
+          "score": {
+            "adoption": [
+              4,
+              5
+            ],
+            "appearance": [
+              3,
+              4
+            ],
+            "arrival": [
+              3,
+              5
+            ],
+            "use_arrival": [
+              2,
+              3
+            ],
+            "other_arrival": [
+              1,
+              1
+            ],
+            "delta": [
+              -1,
+              3
+            ],
+            "bounds": [
+              [
+                -3,
+                5
+              ],
+              [
+                1,
+                4
+              ]
+            ]
+          },
+          "limits": [
+            "teaching",
+            "descriptive",
+            "selection_or_outcome_missing",
+            "no_causal_claim"
+          ],
+          "study": "R-FERRY",
+          "rev": "V1",
+          "snapshot": "Ferry-1-late",
+          "target": "editor",
+          "epoch": 1,
+          "use": "authoring",
+          "tenant": "demo",
+          "content": "27ec0acbc2b1d8457503a542c6dee33d63f8ed3c5180398cee0f4a273edd87dc"
+        }
+      }
+    },
+    "gap": {
+      "given": "gap",
+      "request": {
+        "wire": "study/1",
+        "op": "research_view",
+        "key": "req.gap",
+        "study": "R-FERRY",
+        "rev": "V1",
+        "snapshot": "Ferry-1-gap",
+        "body": {
+          "view": "observations"
+        }
+      },
+      "response": {
+        "wire": "study/1",
+        "key": "req.gap",
+        "status": 200,
+        "code": "PARTIAL",
+        "snapshot": "Ferry-1-gap",
+        "data": {
+          "n20": "Ferry-1-gap",
+          "method": "ferry-effect/1",
+          "branch": "observed",
+          "rows": [
+            {
+              "match": "FG-01",
+              "actor": "U",
+              "slot": 1,
+              "source": "a",
+              "window": 1,
+              "build": "G1",
+              "fact": "F1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": false,
+              "goal_ms": 1488000,
+              "receipt_ms": 1512000,
+              "free_ms": 1512000,
+              "ready_ms": 1512000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 6000,
+              "route": "outer",
+              "root": "m1",
+              "start_ms": 1540000,
+              "arrival_ms": 1582000,
+              "scan": "gap",
+              "adopt": "unknown",
+              "refs": {
+                "item": "V01",
+                "prefix": [
+                  "q1",
+                  "E06.a",
+                  "E06.b",
+                  "E06.c",
+                  "E06.d"
+                ],
+                "action": [
+                  "q2",
+                  "E08.query",
+                  "E08.order",
+                  "E08.accept",
+                  "E08.start",
+                  "E08/start"
+                ],
+                "result": [
+                  "q8",
+                  "E08.arrive"
+                ],
+                "goal": [
+                  "q1",
+                  "E06.a"
+                ],
+                "scan": "C5@Ferry-1-gap"
+              }
+            },
+            {
+              "match": "FG-02",
+              "actor": "U",
+              "slot": 1,
+              "source": "b",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": true,
+              "goal_ms": 1499000,
+              "receipt_ms": 1500000,
+              "free_ms": 1505000,
+              "ready_ms": 1505000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 13000,
+              "route": "outer",
+              "root": "m2",
+              "start_ms": 1513000,
+              "arrival_ms": 1555000,
+              "scan": "full",
+              "adopt": "yes",
+              "refs": {
+                "item": "V02",
+                "prefix": [
+                  "signals.csv",
+                  "FG-02",
+                  "b",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-02",
+                  "b",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-02",
+                  "b",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V02",
+                  "goal"
+                ],
+                "scan": "signals.csv/b/order_covered"
+              }
+            },
+            {
+              "match": "FG-02",
+              "actor": "U",
+              "slot": 1,
+              "source": "c",
+              "window": 2,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": false,
+              "goal_ms": 1749000,
+              "receipt_ms": 1754000,
+              "free_ms": 1750000,
+              "ready_ms": 1754000,
+              "deadline_ms": 1800000,
+              "travel_ms": 42000,
+              "latest_ms": 1758000,
+              "slack_ms": 4000,
+              "route": "outer",
+              "root": "m3",
+              "start_ms": 1758000,
+              "arrival_ms": 1803000,
+              "scan": "full",
+              "adopt": "yes",
+              "refs": {
+                "item": "V02",
+                "prefix": [
+                  "signals.csv",
+                  "FG-02",
+                  "c",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-02",
+                  "c",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-02",
+                  "c",
+                  "arrival"
+                ],
+                "goal": [
+                  "10A-data.json",
+                  "window_goals",
+                  "c",
+                  "goal"
+                ],
+                "scan": "signals.csv/c/order_covered"
+              }
+            },
+            {
+              "match": "FG-03",
+              "actor": "U",
+              "slot": 1,
+              "source": "d",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": true,
+              "goal_ms": 1499000,
+              "receipt_ms": 1510000,
+              "free_ms": 1500000,
+              "ready_ms": 1510000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 8000,
+              "route": "outer",
+              "root": "m4",
+              "start_ms": 1518000,
+              "arrival_ms": 1560000,
+              "scan": "full",
+              "adopt": "yes",
+              "refs": {
+                "item": "V03",
+                "prefix": [
+                  "signals.csv",
+                  "FG-03",
+                  "d",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-03",
+                  "d",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-03",
+                  "d",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V03",
+                  "goal"
+                ],
+                "scan": "signals.csv/d/order_covered"
+              }
+            },
+            {
+              "match": "FG-04",
+              "actor": "U",
+              "slot": 1,
+              "source": "e",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": null,
+              "goal_ms": 1489000,
+              "receipt_ms": 1500000,
+              "free_ms": 1490000,
+              "ready_ms": 1500000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 18000,
+              "route": "outer",
+              "root": "m5",
+              "start_ms": 1510000,
+              "arrival_ms": null,
+              "scan": "full",
+              "adopt": "yes",
+              "refs": {
+                "item": "V04",
+                "prefix": [
+                  "signals.csv",
+                  "FG-04",
+                  "e",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-04",
+                  "e",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-04",
+                  "e",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V04",
+                  "goal"
+                ],
+                "scan": "signals.csv/e/order_covered"
+              }
+            },
+            {
+              "match": "FG-05",
+              "actor": "U",
+              "slot": 1,
+              "source": "f",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": true,
+              "goal_ms": 1508000,
+              "receipt_ms": 1509000,
+              "free_ms": 1511000,
+              "ready_ms": 1511000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 7000,
+              "route": "short",
+              "root": "m6",
+              "start_ms": 1540000,
+              "arrival_ms": 1558000,
+              "scan": "full",
+              "adopt": "no",
+              "refs": {
+                "item": "V05",
+                "prefix": [
+                  "signals.csv",
+                  "FG-05",
+                  "f",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-05",
+                  "f",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-05",
+                  "f",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V05",
+                  "goal"
+                ],
+                "scan": "signals.csv/f/order_covered"
+              }
+            },
+            {
+              "match": "FG-06",
+              "actor": "U",
+              "slot": 1,
+              "source": "g",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": false,
+              "goal_ms": 1509000,
+              "receipt_ms": 1513000,
+              "free_ms": 1510000,
+              "ready_ms": 1513000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 5000,
+              "route": "unknown",
+              "root": null,
+              "start_ms": null,
+              "arrival_ms": 1561000,
+              "scan": "gap",
+              "adopt": "unknown",
+              "refs": {
+                "item": "V06",
+                "prefix": [
+                  "signals.csv",
+                  "FG-06",
+                  "g",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-06",
+                  "g",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-06",
+                  "g",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V06",
+                  "goal"
+                ],
+                "scan": "signals.csv/g/order_covered"
+              }
+            }
+          ],
+          "score": {
+            "adoption": [
+              4,
+              5
+            ],
+            "appearance": [
+              3,
+              4
+            ],
+            "arrival": [
+              3,
+              6
+            ],
+            "use_arrival": [
+              2,
+              3
+            ],
+            "other_arrival": [
+              1,
+              1
+            ],
+            "delta": [
+              -1,
+              3
+            ],
+            "bounds": [
+              [
+                -2,
+                3
+              ],
+              [
+                5,
+                12
+              ]
+            ]
+          },
+          "limits": [
+            "teaching",
+            "descriptive",
+            "selection_or_outcome_missing",
+            "no_causal_claim"
+          ],
+          "study": "R-FERRY",
+          "rev": "V1",
+          "snapshot": "Ferry-1-gap",
+          "target": "editor",
+          "epoch": 1,
+          "use": "authoring",
+          "tenant": "demo",
+          "content": "00400630b49fbd1a2703d1910315c458456ed4a0712a899e1cd87a8d97dfd424"
+        }
+      }
+    },
+    "withdraw": {
+      "given": "withdraw",
+      "request": {
+        "wire": "study/1",
+        "op": "research_view",
+        "key": "req.withdraw",
+        "study": "R-FERRY",
+        "rev": "V1",
+        "snapshot": "Ferry-1-withdraw",
+        "body": {
+          "view": "observations"
+        }
+      },
+      "response": {
+        "wire": "study/1",
+        "key": "req.withdraw",
+        "status": 200,
+        "code": "PARTIAL",
+        "snapshot": "Ferry-1-withdraw",
+        "data": {
+          "n20": "Ferry-1-withdraw",
+          "method": "ferry-effect/1",
+          "branch": "observed",
+          "rows": [
+            {
+              "match": "FG-01",
+              "actor": "U",
+              "slot": 1,
+              "source": "a",
+              "window": 1,
+              "build": "G1",
+              "fact": "F1-withdraw",
+              "eligible": null,
+              "reason": "PREFIX_GAP",
+              "on_time": false,
+              "goal_ms": 1488000,
+              "receipt_ms": null,
+              "free_ms": 1512000,
+              "ready_ms": null,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": null,
+              "route": "outer",
+              "root": "m1",
+              "start_ms": 1540000,
+              "arrival_ms": 1582000,
+              "scan": "na",
+              "adopt": "na",
+              "refs": {
+                "item": "V01",
+                "prefix": [
+                  "q1",
+                  "E06.a",
+                  "E06.b",
+                  "E06.c"
+                ],
+                "action": [
+                  "q2",
+                  "E08.query",
+                  "E08.order",
+                  "E08.accept",
+                  "E08.start",
+                  "E08/start"
+                ],
+                "result": [
+                  "q8",
+                  "E08.arrive"
+                ],
+                "goal": [
+                  "q1",
+                  "E06.a"
+                ]
+              }
+            },
+            {
+              "match": "FG-02",
+              "actor": "U",
+              "slot": 1,
+              "source": "b",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": true,
+              "goal_ms": 1499000,
+              "receipt_ms": 1500000,
+              "free_ms": 1505000,
+              "ready_ms": 1505000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 13000,
+              "route": "outer",
+              "root": "m2",
+              "start_ms": 1513000,
+              "arrival_ms": 1555000,
+              "scan": "full",
+              "adopt": "yes",
+              "refs": {
+                "item": "V02",
+                "prefix": [
+                  "signals.csv",
+                  "FG-02",
+                  "b",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-02",
+                  "b",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-02",
+                  "b",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V02",
+                  "goal"
+                ],
+                "scan": "signals.csv/b/order_covered"
+              }
+            },
+            {
+              "match": "FG-02",
+              "actor": "U",
+              "slot": 1,
+              "source": "c",
+              "window": 2,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": false,
+              "goal_ms": 1749000,
+              "receipt_ms": 1754000,
+              "free_ms": 1750000,
+              "ready_ms": 1754000,
+              "deadline_ms": 1800000,
+              "travel_ms": 42000,
+              "latest_ms": 1758000,
+              "slack_ms": 4000,
+              "route": "outer",
+              "root": "m3",
+              "start_ms": 1758000,
+              "arrival_ms": 1803000,
+              "scan": "full",
+              "adopt": "yes",
+              "refs": {
+                "item": "V02",
+                "prefix": [
+                  "signals.csv",
+                  "FG-02",
+                  "c",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-02",
+                  "c",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-02",
+                  "c",
+                  "arrival"
+                ],
+                "goal": [
+                  "10A-data.json",
+                  "window_goals",
+                  "c",
+                  "goal"
+                ],
+                "scan": "signals.csv/c/order_covered"
+              }
+            },
+            {
+              "match": "FG-03",
+              "actor": "U",
+              "slot": 1,
+              "source": "d",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": true,
+              "goal_ms": 1499000,
+              "receipt_ms": 1510000,
+              "free_ms": 1500000,
+              "ready_ms": 1510000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 8000,
+              "route": "outer",
+              "root": "m4",
+              "start_ms": 1518000,
+              "arrival_ms": 1560000,
+              "scan": "full",
+              "adopt": "yes",
+              "refs": {
+                "item": "V03",
+                "prefix": [
+                  "signals.csv",
+                  "FG-03",
+                  "d",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-03",
+                  "d",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-03",
+                  "d",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V03",
+                  "goal"
+                ],
+                "scan": "signals.csv/d/order_covered"
+              }
+            },
+            {
+              "match": "FG-04",
+              "actor": "U",
+              "slot": 1,
+              "source": "e",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": null,
+              "goal_ms": 1489000,
+              "receipt_ms": 1500000,
+              "free_ms": 1490000,
+              "ready_ms": 1500000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 18000,
+              "route": "outer",
+              "root": "m5",
+              "start_ms": 1510000,
+              "arrival_ms": null,
+              "scan": "full",
+              "adopt": "yes",
+              "refs": {
+                "item": "V04",
+                "prefix": [
+                  "signals.csv",
+                  "FG-04",
+                  "e",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-04",
+                  "e",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-04",
+                  "e",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V04",
+                  "goal"
+                ],
+                "scan": "signals.csv/e/order_covered"
+              }
+            },
+            {
+              "match": "FG-05",
+              "actor": "U",
+              "slot": 1,
+              "source": "f",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": true,
+              "goal_ms": 1508000,
+              "receipt_ms": 1509000,
+              "free_ms": 1511000,
+              "ready_ms": 1511000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 7000,
+              "route": "short",
+              "root": "m6",
+              "start_ms": 1540000,
+              "arrival_ms": 1558000,
+              "scan": "full",
+              "adopt": "no",
+              "refs": {
+                "item": "V05",
+                "prefix": [
+                  "signals.csv",
+                  "FG-05",
+                  "f",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-05",
+                  "f",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-05",
+                  "f",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V05",
+                  "goal"
+                ],
+                "scan": "signals.csv/f/order_covered"
+              }
+            },
+            {
+              "match": "FG-06",
+              "actor": "U",
+              "slot": 1,
+              "source": "g",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": false,
+              "goal_ms": 1509000,
+              "receipt_ms": 1513000,
+              "free_ms": 1510000,
+              "ready_ms": 1513000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 5000,
+              "route": "unknown",
+              "root": null,
+              "start_ms": null,
+              "arrival_ms": 1561000,
+              "scan": "gap",
+              "adopt": "unknown",
+              "refs": {
+                "item": "V06",
+                "prefix": [
+                  "signals.csv",
+                  "FG-06",
+                  "g",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-06",
+                  "g",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-06",
+                  "g",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V06",
+                  "goal"
+                ],
+                "scan": "signals.csv/g/order_covered"
+              }
+            }
+          ],
+          "score": {
+            "adoption": [
+              4,
+              5
+            ],
+            "appearance": [
+              3,
+              4
+            ],
+            "arrival": [
+              3,
+              5
+            ],
+            "use_arrival": [
+              2,
+              3
+            ],
+            "other_arrival": [
+              1,
+              1
+            ],
+            "delta": [
+              -1,
+              3
+            ],
+            "bounds": [
+              [
+                -3,
+                5
+              ],
+              [
+                1,
+                4
+              ]
+            ]
+          },
+          "limits": [
+            "teaching",
+            "descriptive",
+            "selection_or_outcome_missing",
+            "no_causal_claim"
+          ],
+          "study": "R-FERRY",
+          "rev": "V1",
+          "snapshot": "Ferry-1-withdraw",
+          "target": "editor",
+          "epoch": 5,
+          "use": "authoring",
+          "tenant": "demo",
+          "content": "04d4e518cc5005b21c4cdf7a8891b840784eaa1f63a25b316f8ee7c7ed7a39ff"
+        }
+      }
+    },
+    "omit5": {
+      "given": "omit5",
+      "request": {
+        "wire": "study/1",
+        "op": "research_view",
+        "key": "req.omit5",
+        "study": "R-FERRY",
+        "rev": "V1",
+        "snapshot": "Ferry-1-omit5",
+        "body": {
+          "view": "observations"
+        }
+      },
+      "response": {
+        "wire": "study/1",
+        "key": "req.omit5",
+        "status": 200,
+        "code": "PARTIAL",
+        "snapshot": "Ferry-1-omit5",
+        "data": {
+          "n20": "Ferry-1-omit5",
+          "method": "ferry-effect/1",
+          "branch": "observed",
+          "rows": [
+            {
+              "match": "FG-01",
+              "actor": "U",
+              "slot": 1,
+              "source": "a",
+              "window": 1,
+              "build": "G1",
+              "fact": "F1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": false,
+              "goal_ms": 1488000,
+              "receipt_ms": 1512000,
+              "free_ms": 1512000,
+              "ready_ms": 1512000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 6000,
+              "route": "outer",
+              "root": "m1",
+              "start_ms": 1540000,
+              "arrival_ms": 1582000,
+              "scan": "full",
+              "adopt": "no",
+              "refs": {
+                "item": "V01",
+                "prefix": [
+                  "q1",
+                  "E06.a",
+                  "E06.b",
+                  "E06.c",
+                  "E06.d"
+                ],
+                "action": [
+                  "q2",
+                  "E08.query",
+                  "E08.order",
+                  "E08.accept",
+                  "E08.start",
+                  "E08/start"
+                ],
+                "result": [
+                  "q8",
+                  "E08.arrive"
+                ],
+                "goal": [
+                  "q1",
+                  "E06.a"
+                ],
+                "scan": "C5@Ferry-1-omit5"
+              }
+            },
+            {
+              "match": "FG-02",
+              "actor": "U",
+              "slot": 1,
+              "source": "b",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": true,
+              "goal_ms": 1499000,
+              "receipt_ms": 1500000,
+              "free_ms": 1505000,
+              "ready_ms": 1505000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 13000,
+              "route": "outer",
+              "root": "m2",
+              "start_ms": 1513000,
+              "arrival_ms": 1555000,
+              "scan": "full",
+              "adopt": "yes",
+              "refs": {
+                "item": "V02",
+                "prefix": [
+                  "signals.csv",
+                  "FG-02",
+                  "b",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-02",
+                  "b",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-02",
+                  "b",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V02",
+                  "goal"
+                ],
+                "scan": "signals.csv/b/order_covered"
+              }
+            },
+            {
+              "match": "FG-02",
+              "actor": "U",
+              "slot": 1,
+              "source": "c",
+              "window": 2,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": false,
+              "goal_ms": 1749000,
+              "receipt_ms": 1754000,
+              "free_ms": 1750000,
+              "ready_ms": 1754000,
+              "deadline_ms": 1800000,
+              "travel_ms": 42000,
+              "latest_ms": 1758000,
+              "slack_ms": 4000,
+              "route": "outer",
+              "root": "m3",
+              "start_ms": 1758000,
+              "arrival_ms": 1803000,
+              "scan": "full",
+              "adopt": "yes",
+              "refs": {
+                "item": "V02",
+                "prefix": [
+                  "signals.csv",
+                  "FG-02",
+                  "c",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-02",
+                  "c",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-02",
+                  "c",
+                  "arrival"
+                ],
+                "goal": [
+                  "10A-data.json",
+                  "window_goals",
+                  "c",
+                  "goal"
+                ],
+                "scan": "signals.csv/c/order_covered"
+              }
+            },
+            {
+              "match": "FG-03",
+              "actor": "U",
+              "slot": 1,
+              "source": "d",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": true,
+              "goal_ms": 1499000,
+              "receipt_ms": 1510000,
+              "free_ms": 1500000,
+              "ready_ms": 1510000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 8000,
+              "route": "outer",
+              "root": "m4",
+              "start_ms": 1518000,
+              "arrival_ms": 1560000,
+              "scan": "full",
+              "adopt": "yes",
+              "refs": {
+                "item": "V03",
+                "prefix": [
+                  "signals.csv",
+                  "FG-03",
+                  "d",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-03",
+                  "d",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-03",
+                  "d",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V03",
+                  "goal"
+                ],
+                "scan": "signals.csv/d/order_covered"
+              }
+            },
+            {
+              "match": "FG-04",
+              "actor": "U",
+              "slot": 1,
+              "source": "e",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": null,
+              "goal_ms": 1489000,
+              "receipt_ms": 1500000,
+              "free_ms": 1490000,
+              "ready_ms": 1500000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 18000,
+              "route": "outer",
+              "root": "m5",
+              "start_ms": 1510000,
+              "arrival_ms": null,
+              "scan": "full",
+              "adopt": "yes",
+              "refs": {
+                "item": "V04",
+                "prefix": [
+                  "signals.csv",
+                  "FG-04",
+                  "e",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-04",
+                  "e",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-04",
+                  "e",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V04",
+                  "goal"
+                ],
+                "scan": "signals.csv/e/order_covered"
+              }
+            },
+            {
+              "match": "FG-06",
+              "actor": "U",
+              "slot": 1,
+              "source": "g",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": false,
+              "goal_ms": 1509000,
+              "receipt_ms": 1513000,
+              "free_ms": 1510000,
+              "ready_ms": 1513000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 5000,
+              "route": "unknown",
+              "root": null,
+              "start_ms": null,
+              "arrival_ms": 1561000,
+              "scan": "gap",
+              "adopt": "unknown",
+              "refs": {
+                "item": "V06",
+                "prefix": [
+                  "signals.csv",
+                  "FG-06",
+                  "g",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-06",
+                  "g",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-06",
+                  "g",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V06",
+                  "goal"
+                ],
+                "scan": "signals.csv/g/order_covered"
+              }
+            }
+          ],
+          "score": {
+            "adoption": [
+              4,
+              5
+            ],
+            "appearance": [
+              3,
+              4
+            ],
+            "arrival": [
+              2,
+              5
+            ],
+            "use_arrival": [
+              2,
+              3
+            ],
+            "other_arrival": [
+              0,
+              1
+            ],
+            "delta": [
+              2,
+              3
+            ],
+            "bounds": [
+              [
+                2,
+                5
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          },
+          "limits": [
+            "teaching",
+            "descriptive",
+            "selection_or_outcome_missing",
+            "no_causal_claim"
+          ],
+          "study": "R-FERRY",
+          "rev": "V1",
+          "snapshot": "Ferry-1-omit5",
+          "target": "editor",
+          "epoch": 8,
+          "use": "authoring",
+          "tenant": "demo",
+          "content": "987f3b802707c224f4e2f2b09b20ecfbdad44eb149a4ef1334d8ecdbdf76ccaa"
+        }
+      }
+    },
+    "regrant": {
+      "given": "recover",
+      "request": {
+        "wire": "study/1",
+        "op": "research_view",
+        "key": "req.regrant",
+        "study": "R-FERRY",
+        "rev": "V1",
+        "snapshot": "Ferry-1-recover",
+        "body": {
+          "view": "observations"
+        }
+      },
+      "response": {
+        "wire": "study/1",
+        "key": "req.regrant",
+        "status": 200,
+        "code": "PARTIAL",
+        "snapshot": "Ferry-1-recover",
+        "data": {
+          "n20": "Ferry-1-recover",
+          "method": "ferry-effect/1",
+          "branch": "observed",
+          "rows": [
+            {
+              "match": "FG-01",
+              "actor": "U",
+              "slot": 1,
+              "source": "a",
+              "window": 1,
+              "build": "G1",
+              "fact": "F1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": false,
+              "goal_ms": 1488000,
+              "receipt_ms": 1512000,
+              "free_ms": 1512000,
+              "ready_ms": 1512000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 6000,
+              "route": "outer",
+              "root": "m1",
+              "start_ms": 1540000,
+              "arrival_ms": 1582000,
+              "scan": "full",
+              "adopt": "no",
+              "refs": {
+                "item": "V01",
+                "prefix": [
+                  "q1",
+                  "E06.a",
+                  "E06.b",
+                  "E06.c",
+                  "E06.d"
+                ],
+                "action": [
+                  "q2",
+                  "E08.query",
+                  "E08.order",
+                  "E08.accept",
+                  "E08.start",
+                  "E08/start"
+                ],
+                "result": [
+                  "q8",
+                  "E08.arrive"
+                ],
+                "goal": [
+                  "q1",
+                  "E06.a"
+                ],
+                "scan": "C5@Ferry-1-recover"
+              }
+            },
+            {
+              "match": "FG-02",
+              "actor": "U",
+              "slot": 1,
+              "source": "b",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": true,
+              "goal_ms": 1499000,
+              "receipt_ms": 1500000,
+              "free_ms": 1505000,
+              "ready_ms": 1505000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 13000,
+              "route": "outer",
+              "root": "m2",
+              "start_ms": 1513000,
+              "arrival_ms": 1555000,
+              "scan": "full",
+              "adopt": "yes",
+              "refs": {
+                "item": "V02",
+                "prefix": [
+                  "signals.csv",
+                  "FG-02",
+                  "b",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-02",
+                  "b",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-02",
+                  "b",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V02",
+                  "goal"
+                ],
+                "scan": "signals.csv/b/order_covered"
+              }
+            },
+            {
+              "match": "FG-02",
+              "actor": "U",
+              "slot": 1,
+              "source": "c",
+              "window": 2,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": false,
+              "goal_ms": 1749000,
+              "receipt_ms": 1754000,
+              "free_ms": 1750000,
+              "ready_ms": 1754000,
+              "deadline_ms": 1800000,
+              "travel_ms": 42000,
+              "latest_ms": 1758000,
+              "slack_ms": 4000,
+              "route": "outer",
+              "root": "m3",
+              "start_ms": 1758000,
+              "arrival_ms": 1803000,
+              "scan": "full",
+              "adopt": "yes",
+              "refs": {
+                "item": "V02",
+                "prefix": [
+                  "signals.csv",
+                  "FG-02",
+                  "c",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-02",
+                  "c",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-02",
+                  "c",
+                  "arrival"
+                ],
+                "goal": [
+                  "10A-data.json",
+                  "window_goals",
+                  "c",
+                  "goal"
+                ],
+                "scan": "signals.csv/c/order_covered"
+              }
+            },
+            {
+              "match": "FG-03",
+              "actor": "U",
+              "slot": 1,
+              "source": "d",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": true,
+              "goal_ms": 1499000,
+              "receipt_ms": 1510000,
+              "free_ms": 1500000,
+              "ready_ms": 1510000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 8000,
+              "route": "outer",
+              "root": "m4",
+              "start_ms": 1518000,
+              "arrival_ms": 1560000,
+              "scan": "full",
+              "adopt": "yes",
+              "refs": {
+                "item": "V03",
+                "prefix": [
+                  "signals.csv",
+                  "FG-03",
+                  "d",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-03",
+                  "d",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-03",
+                  "d",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V03",
+                  "goal"
+                ],
+                "scan": "signals.csv/d/order_covered"
+              }
+            },
+            {
+              "match": "FG-04",
+              "actor": "U",
+              "slot": 1,
+              "source": "e",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": null,
+              "goal_ms": 1489000,
+              "receipt_ms": 1500000,
+              "free_ms": 1490000,
+              "ready_ms": 1500000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 18000,
+              "route": "outer",
+              "root": "m5",
+              "start_ms": 1510000,
+              "arrival_ms": null,
+              "scan": "full",
+              "adopt": "yes",
+              "refs": {
+                "item": "V04",
+                "prefix": [
+                  "signals.csv",
+                  "FG-04",
+                  "e",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-04",
+                  "e",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-04",
+                  "e",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V04",
+                  "goal"
+                ],
+                "scan": "signals.csv/e/order_covered"
+              }
+            },
+            {
+              "match": "FG-05",
+              "actor": "U",
+              "slot": 1,
+              "source": "f",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": true,
+              "goal_ms": 1508000,
+              "receipt_ms": 1509000,
+              "free_ms": 1511000,
+              "ready_ms": 1511000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 7000,
+              "route": "short",
+              "root": "m6",
+              "start_ms": 1540000,
+              "arrival_ms": 1558000,
+              "scan": "full",
+              "adopt": "no",
+              "refs": {
+                "item": "V05",
+                "prefix": [
+                  "signals.csv",
+                  "FG-05",
+                  "f",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-05",
+                  "f",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-05",
+                  "f",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V05",
+                  "goal"
+                ],
+                "scan": "signals.csv/f/order_covered"
+              }
+            },
+            {
+              "match": "FG-06",
+              "actor": "U",
+              "slot": 1,
+              "source": "g",
+              "window": 1,
+              "build": "G1",
+              "fact": "fv1",
+              "eligible": true,
+              "reason": "ELIGIBLE",
+              "on_time": false,
+              "goal_ms": 1509000,
+              "receipt_ms": 1513000,
+              "free_ms": 1510000,
+              "ready_ms": 1513000,
+              "deadline_ms": 1560000,
+              "travel_ms": 42000,
+              "latest_ms": 1518000,
+              "slack_ms": 5000,
+              "route": "unknown",
+              "root": null,
+              "start_ms": null,
+              "arrival_ms": 1561000,
+              "scan": "gap",
+              "adopt": "unknown",
+              "refs": {
+                "item": "V06",
+                "prefix": [
+                  "signals.csv",
+                  "FG-06",
+                  "g",
+                  "receipt/free/deadline/travel/path"
+                ],
+                "action": [
+                  "signals.csv",
+                  "FG-06",
+                  "g",
+                  "orders/route/start"
+                ],
+                "result": [
+                  "signals.csv",
+                  "FG-06",
+                  "g",
+                  "arrival"
+                ],
+                "goal": [
+                  "intake.csv",
+                  "V06",
+                  "goal"
+                ],
+                "scan": "signals.csv/g/order_covered"
+              }
+            }
+          ],
+          "score": {
+            "adoption": [
+              4,
+              6
+            ],
+            "appearance": [
+              3,
+              5
+            ],
+            "arrival": [
+              3,
+              6
+            ],
+            "use_arrival": [
+              2,
+              3
+            ],
+            "other_arrival": [
+              1,
+              2
+            ],
+            "delta": [
+              1,
+              6
+            ],
+            "bounds": [
+              [
+                -1,
+                10
+              ],
+              [
+                5,
+                12
+              ]
+            ]
+          },
+          "limits": [
+            "teaching",
+            "descriptive",
+            "selection_or_outcome_missing",
+            "no_causal_claim"
+          ],
+          "study": "R-FERRY",
+          "rev": "V1",
+          "snapshot": "Ferry-1-recover",
+          "target": "editor",
+          "epoch": 7,
+          "use": "authoring",
+          "tenant": "demo",
+          "content": "64a0c2ac69bee2a0b5316ee7ad232f43e18be0b0b606eceba165b51d5088cfe3"
+        }
+      }
+    },
+    "stale": {
+      "given": "research",
+      "request": {
+        "wire": "study/1",
+        "op": "research_view",
+        "key": "req.stale",
+        "study": "R-FERRY",
+        "rev": "V2",
+        "snapshot": "Ferry-1",
+        "body": {
+          "view": "observations"
+        }
+      },
+      "response": {
+        "wire": "study/1",
+        "key": "req.stale",
+        "status": 409,
+        "code": "CONFLICT",
+        "snapshot": null,
+        "data": null
+      }
+    },
+    "old": {
+      "given": "withdraw",
+      "request": {
+        "wire": "study/1",
+        "op": "research_view",
+        "key": "req.old",
+        "study": "R-FERRY",
+        "rev": "V1",
+        "snapshot": "Ferry-1",
+        "body": {
+          "view": "observations"
+        }
+      },
+      "response": {
+        "wire": "study/1",
+        "key": "req.old",
+        "status": 410,
+        "code": "RETIRED",
+        "snapshot": null,
+        "data": null
+      }
+    },
+    "spoof": {
+      "given": "research",
+      "request": {
+        "wire": "study/1",
+        "op": "research_view",
+        "key": "req.spoof",
+        "study": "R-FERRY",
+        "rev": "V1",
+        "snapshot": "Ferry-1",
+        "body": {
+          "view": "observations",
+          "actor": "A"
+        }
+      },
+      "response": {
+        "wire": "study/1",
+        "key": "req.spoof",
+        "status": 422,
+        "code": "INVALID",
+        "snapshot": null,
+        "data": null
+      }
+    },
+    "wrong_view": {
+      "given": "research",
+      "request": {
+        "wire": "study/1",
+        "op": "research_view",
+        "key": "req.wrong_view",
+        "study": "R-FERRY",
+        "rev": "V1",
+        "snapshot": "Ferry-1",
+        "body": {
+          "view": "prefix",
+          "match": "FG-01"
+        }
+      },
+      "response": {
+        "wire": "study/1",
+        "key": "req.wrong_view",
+        "status": 403,
+        "code": "DENIED",
+        "snapshot": null,
+        "data": null
+      }
+    },
+    "expansion": {
+      "given": "ec",
+      "request": {
+        "wire": "study/1",
+        "op": "research_view",
+        "key": "req.expansion",
+        "study": "R-EC",
+        "rev": "V1",
+        "snapshot": "Econ-1",
+        "body": {
+          "view": "observations"
+        }
+      },
+      "response": {
+        "wire": "study/1",
+        "key": "req.expansion",
+        "status": 200,
+        "code": "PARTIAL",
+        "snapshot": "Econ-1",
+        "data": {
+          "n20": "Econ-1",
+          "method": "ec-compare/1",
+          "rule": "ER1",
+          "branch": "observed",
+          "rows": [
+            {
+              "match": "EC-01",
+              "actor": "X",
+              "slot": 1,
+              "source": "e",
+              "window": 1,
+              "build": "EC1",
+              "fact": "EF1",
+              "eligible": true,
+              "adopt": "yes",
+              "on_time": true,
+              "reasons": [],
+              "free_wood_less_price": 10,
+              "earliest_ms": 140000,
+              "build_limit_ms": 110000,
+              "decision_ms": 100000,
+              "deadline_ms": 145000,
+              "order_ms": 100000,
+              "start_ms": 101000,
+              "arrival_ms": 140000,
+              "slots": 2,
+              "refs": [
+                "economy.json#plan",
+                "economy.json#rows[game=EC-01]"
+              ]
+            },
+            {
+              "match": "EC-02",
+              "actor": "X",
+              "slot": 1,
+              "source": "e",
+              "window": 1,
+              "build": "EC1",
+              "fact": "EF1",
+              "eligible": false,
+              "adopt": "na",
+              "on_time": null,
+              "reasons": [
+                "shortfall"
+              ],
+              "free_wood_less_price": -20,
+              "earliest_ms": 140000,
+              "build_limit_ms": 110000,
+              "decision_ms": 100000,
+              "deadline_ms": 145000,
+              "order_ms": null,
+              "start_ms": null,
+              "arrival_ms": null,
+              "slots": 2,
+              "refs": [
+                "economy.json#plan",
+                "economy.json#rows[game=EC-02]"
+              ]
+            },
+            {
+              "match": "EC-03",
+              "actor": "X",
+              "slot": 1,
+              "source": "e",
+              "window": 1,
+              "build": "EC1",
+              "fact": "EF1",
+              "eligible": false,
+              "adopt": "na",
+              "on_time": null,
+              "reasons": [
+                "too_late"
+              ],
+              "free_wood_less_price": 10,
+              "earliest_ms": 160000,
+              "build_limit_ms": 110000,
+              "decision_ms": 100000,
+              "deadline_ms": 145000,
+              "order_ms": null,
+              "start_ms": null,
+              "arrival_ms": null,
+              "slots": 1,
+              "refs": [
+                "economy.json#plan",
+                "economy.json#rows[game=EC-03]"
+              ]
+            },
+            {
+              "match": "EC-04",
+              "actor": "X",
+              "slot": 1,
+              "source": "e",
+              "window": 1,
+              "build": "EC1",
+              "fact": "EF1",
+              "eligible": null,
+              "adopt": "na",
+              "on_time": null,
+              "reasons": [
+                "deposit_unordered"
+              ],
+              "free_wood_less_price": null,
+              "earliest_ms": 140000,
+              "build_limit_ms": 110000,
+              "decision_ms": 100000,
+              "deadline_ms": 145000,
+              "order_ms": null,
+              "start_ms": null,
+              "arrival_ms": null,
+              "slots": 2,
+              "refs": [
+                "economy.json#plan",
+                "economy.json#rows[game=EC-04]"
+              ]
+            },
+            {
+              "match": "EC-05",
+              "actor": "X",
+              "slot": 1,
+              "source": "e",
+              "window": 1,
+              "build": "EC1",
+              "fact": "EF1",
+              "eligible": true,
+              "adopt": "unknown",
+              "on_time": true,
+              "reasons": [
+                "start_gap"
+              ],
+              "free_wood_less_price": 10,
+              "earliest_ms": 140000,
+              "build_limit_ms": 110000,
+              "decision_ms": 100000,
+              "deadline_ms": 145000,
+              "order_ms": 101000,
+              "start_ms": null,
+              "arrival_ms": 143000,
+              "slots": 2,
+              "refs": [
+                "economy.json#plan",
+                "economy.json#rows[game=EC-05]"
+              ]
+            },
+            {
+              "match": "EC-06",
+              "actor": "X",
+              "slot": 1,
+              "source": "e",
+              "window": 1,
+              "build": "EC1",
+              "fact": "EF1",
+              "eligible": true,
+              "adopt": "no",
+              "on_time": false,
+              "reasons": [],
+              "free_wood_less_price": 10,
+              "earliest_ms": 140000,
+              "build_limit_ms": 110000,
+              "decision_ms": 100000,
+              "deadline_ms": 145000,
+              "order_ms": 100000,
+              "start_ms": 111000,
+              "arrival_ms": 146000,
+              "slots": 2,
+              "refs": [
+                "economy.json#plan",
+                "economy.json#rows[game=EC-06]"
+              ]
+            }
+          ],
+          "score": {
+            "eligible": 3,
+            "ineligible": 2,
+            "pending": 1,
+            "adoption": [
+              1,
+              2
+            ],
+            "appearance": [
+              1,
+              2
+            ],
+            "arrival": [
+              2,
+              3
+            ],
+            "use_arrival": [
+              1,
+              1
+            ],
+            "other_arrival": [
+              0,
+              1
+            ],
+            "unknown_use": [
+              "EC-05"
+            ]
+          },
+          "limits": [
+            "teaching",
+            "descriptive",
+            "start_gap",
+            "no_spend_receipt"
+          ],
+          "study": "R-EC",
+          "rev": "V1",
+          "snapshot": "Econ-1",
+          "target": "editor",
+          "epoch": 1,
+          "use": "authoring",
+          "tenant": "demo",
+          "content": "a4326ae0b65d9bc7c78ef9867cb11999aa6f4935a1bdbf2ea559a28522bcf0c3"
+        }
+      }
+    },
+    "pay_early": {
+      "given": "lesson",
+      "request": {
+        "wire": "study/1",
+        "op": "research_view",
+        "key": "req.pay_early",
+        "study": "R-EC",
+        "rev": "V1",
+        "snapshot": "Econ-1",
+        "body": {
+          "view": "prefix",
+          "match": "EC-01"
+        }
+      },
+      "response": {
+        "wire": "study/1",
+        "key": "req.pay_early",
+        "status": 200,
+        "code": "OK",
+        "snapshot": "Econ-1",
+        "data": {
+          "match": "EC-01",
+          "actor": "X",
+          "slot": 1,
+          "source": "e",
+          "window": 1,
+          "build": "EC1",
+          "fact": "EF1",
+          "rule": "ER1",
+          "slots": 2,
+          "credit": "credited",
+          "plan": {
+            "decision": 100000,
+            "deadline": 145000,
+            "wood": 80,
+            "held": 20,
+            "price": 80,
+            "research_ms": [
+              20000,
+              30000
+            ],
+            "build_ms": 25000,
+            "train_ms": 10000,
+            "credited_at": 99000,
+            "deposit": 30
+          },
+          "clock": "game-ms",
+          "view": "prefix",
+          "study": "R-EC",
+          "rev": "V1",
+          "snapshot": "Econ-1",
+          "target": "pupil",
+          "epoch": 4,
+          "use": "lesson",
+          "tenant": "demo",
+          "content": "abf48c0d79fb255d06f6d2e92dc5fc9290047f0d3a821d915b9176a05437f4a9"
+        }
+      }
+    },
+    "pay_late": {
+      "given": "lesson",
+      "request": {
+        "wire": "study/1",
+        "op": "research_view",
+        "key": "req.pay_late",
+        "study": "R-EC",
+        "rev": "V1",
+        "snapshot": "Econ-1",
+        "body": {
+          "view": "prefix",
+          "match": "EC-02"
+        }
+      },
+      "response": {
+        "wire": "study/1",
+        "key": "req.pay_late",
+        "status": 200,
+        "code": "OK",
+        "snapshot": "Econ-1",
+        "data": {
+          "match": "EC-02",
+          "actor": "X",
+          "slot": 1,
+          "source": "e",
+          "window": 1,
+          "build": "EC1",
+          "fact": "EF1",
+          "rule": "ER1",
+          "slots": 2,
+          "credit": "not_credited",
+          "plan": {
+            "decision": 100000,
+            "deadline": 145000,
+            "wood": 80,
+            "held": 20,
+            "price": 80,
+            "research_ms": [
+              20000,
+              30000
+            ],
+            "build_ms": 25000,
+            "train_ms": 10000
+          },
+          "clock": "game-ms",
+          "view": "prefix",
+          "study": "R-EC",
+          "rev": "V1",
+          "snapshot": "Econ-1",
+          "target": "pupil",
+          "epoch": 4,
+          "use": "lesson",
+          "tenant": "demo",
+          "content": "ceef5bc763ed8beb14ca4359c3f75dc553ba222ef8b7cdfef467982a137e8e74"
+        }
+      }
+    },
+    "pay_tie": {
+      "given": "lesson",
+      "request": {
+        "wire": "study/1",
+        "op": "research_view",
+        "key": "req.pay_tie",
+        "study": "R-EC",
+        "rev": "V1",
+        "snapshot": "Econ-1",
+        "body": {
+          "view": "prefix",
+          "match": "EC-04"
+        }
+      },
+      "response": {
+        "wire": "study/1",
+        "key": "req.pay_tie",
+        "status": 200,
+        "code": "PARTIAL",
+        "snapshot": "Econ-1",
+        "data": {
+          "match": "EC-04",
+          "actor": "X",
+          "slot": 1,
+          "source": "e",
+          "window": 1,
+          "build": "EC1",
+          "fact": "EF1",
+          "rule": "ER1",
+          "slots": 2,
+          "credit": "pending",
+          "plan": {
+            "decision": 100000,
+            "deadline": 145000,
+            "wood": 80,
+            "held": 20,
+            "price": 80,
+            "research_ms": [
+              20000,
+              30000
+            ],
+            "build_ms": 25000,
+            "train_ms": 10000
+          },
+          "clock": "game-ms",
+          "view": "prefix",
+          "study": "R-EC",
+          "rev": "V1",
+          "snapshot": "Econ-1",
+          "target": "pupil",
+          "epoch": 4,
+          "use": "lesson",
+          "tenant": "demo",
+          "content": "b1612a41ca66defd229ac31eeaf7c4f1c9b422859ab7bb63725c9f5555b8b399"
+        }
+      }
+    },
+    "paid_outside": {
+      "given": "lesson",
+      "request": {
+        "wire": "study/1",
+        "op": "research_view",
+        "key": "req.paid_outside",
+        "study": "R-EC",
+        "rev": "V1",
+        "snapshot": "Econ-1",
+        "body": {
+          "view": "prefix",
+          "match": "EC-06"
+        }
+      },
+      "response": {
+        "wire": "study/1",
+        "key": "req.paid_outside",
+        "status": 403,
+        "code": "DENIED",
+        "snapshot": null,
+        "data": null
+      }
+    },
+    "lesson_result": {
+      "given": "lesson",
+      "request": {
+        "wire": "study/1",
+        "op": "research_view",
+        "key": "req.lesson_result",
+        "study": "R-EC",
+        "rev": "V1",
+        "snapshot": "Econ-1",
+        "body": {
+          "view": "observations"
+        }
+      },
+      "response": {
+        "wire": "study/1",
+        "key": "req.lesson_result",
+        "status": 403,
+        "code": "DENIED",
+        "snapshot": null,
+        "data": null
+      }
+    },
+    "one_only": {
+      "given": "narrow",
+      "request": {
+        "wire": "study/1",
+        "op": "research_view",
+        "key": "req.one_only",
+        "study": "R-EC",
+        "rev": "V1",
+        "snapshot": "Econ-1",
+        "body": {
+          "view": "observations"
+        }
+      },
+      "response": {
+        "wire": "study/1",
+        "key": "req.one_only",
+        "status": 403,
+        "code": "DENIED",
+        "snapshot": null,
+        "data": null
+      }
+    },
+    "wrong_rev_narrow": {
+      "given": "narrow",
+      "request": {
+        "wire": "study/1",
+        "op": "research_view",
+        "key": "req.wrong_rev_narrow",
+        "study": "R-EC",
+        "rev": "V2",
+        "snapshot": "Econ-1",
+        "body": {
+          "view": "observations"
+        }
+      },
+      "response": {
+        "wire": "study/1",
+        "key": "req.wrong_rev_narrow",
+        "status": 403,
+        "code": "DENIED",
+        "snapshot": null,
+        "data": null
+      }
+    },
+    "absent_narrow": {
+      "given": "narrow",
+      "request": {
+        "wire": "study/1",
+        "op": "research_view",
+        "key": "req.absent_narrow",
+        "study": "R-EC",
+        "rev": "V1",
+        "snapshot": "Econ-2",
+        "body": {
+          "view": "observations"
+        }
+      },
+      "response": {
+        "wire": "study/1",
+        "key": "req.absent_narrow",
+        "status": 403,
+        "code": "DENIED",
+        "snapshot": null,
+        "data": null
+      }
+    },
+    "retired_narrow": {
+      "given": "omit5",
+      "request": {
+        "wire": "study/1",
+        "op": "research_view",
+        "key": "req.retired_narrow",
+        "study": "R-FERRY",
+        "rev": "V1",
+        "snapshot": "Ferry-1",
+        "body": {
+          "view": "observations"
+        }
+      },
+      "response": {
+        "wire": "study/1",
+        "key": "req.retired_narrow",
+        "status": 403,
+        "code": "DENIED",
+        "snapshot": null,
+        "data": null
+      }
+    },
+    "absent_omit": {
+      "given": "omit5",
+      "request": {
+        "wire": "study/1",
+        "op": "research_view",
+        "key": "req.absent_omit",
+        "study": "R-FERRY",
+        "rev": "V1",
+        "snapshot": "Ferry-2",
+        "body": {
+          "view": "observations"
+        }
+      },
+      "response": {
+        "wire": "study/1",
+        "key": "req.absent_omit",
+        "status": 403,
+        "code": "DENIED",
+        "snapshot": null,
+        "data": null
+      }
+    },
+    "lost_replay": {
+      "given": "omit5",
+      "request": {
+        "wire": "study/1",
+        "op": "research_view",
+        "key": "req.baseline",
+        "study": "R-FERRY",
+        "rev": "V1",
+        "snapshot": "Ferry-1",
+        "body": {
+          "view": "observations"
+        }
+      },
+      "response": {
+        "wire": "study/1",
+        "key": "req.baseline",
+        "status": 403,
+        "code": "DENIED",
+        "snapshot": null,
+        "data": null
+      }
+    }
+  }
+}

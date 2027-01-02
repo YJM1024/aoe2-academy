@@ -1,0 +1,74 @@
+{
+  "kind": "synthetic-design-only",
+  "controls": {"G1.U.duration": 2000, "G2.V.duration": 1000, "G1.V.power": null},
+  "editor": {
+    "baseline": "d0", "author": "Ada", "ticket": "c5",
+    "question": "G1.U.duration", "symptom": "queue_or_work", "cutoff_ms": 7100
+  },
+  "registration": {
+    "rights": ["actor","alpha","beta","bulletin","translation","match","correction"],
+    "generation": 7,
+    "case": {"match_id":"O9","track":"tasks","view":"A","generation":2,"build":"G1",
+             "locator":"O9/sideA/row4","nature":"observation","precision_ms":1},
+    "selection": {"bulletin":"B9/v3/para2","translation":"T8/v1/line7","correction":"C5/v1/line1"},
+    "package":"standard", "field":"G1.U.duration", "window":"O9/tasks/4"
+  },
+  "choices":[
+    {"id":"s","builds":["G1","G2"],"predicate":"allowed","polarity":true,"quantifier":"all","evidence":["s.1","s.2"]},
+    {"id":"t","builds":["G2","G3"],"predicate":"allowed","polarity":false,"quantifier":"all","evidence":["t.2","t.3"]}
+  ],
+  "coverage": {
+    "edition": "Q1",
+    "purpose": "wiki",
+    "register": {"basic": {"q1":["G1.U.duration"]},
+                 "joint": {"q2":["G1.U.duration","G1.V.power"]},
+                 "empty": {}, "pending": null},
+    "addresses": [["q1","index"],["q1","lesson"],["q1","glossary"],["q2","lesson"]]
+  },
+  "lesson": {
+    "key":"G1.U.duration","confidence":{"student":"P","percent":99},
+    "reviews":[
+      {"id":"m","author":"A","private":true,"opinion":"应提早启动"},
+      {"id":"n","author":"B","private":false,"opinion":"可再核实等待成本"}
+    ],
+    "examples":[
+      {"window":"O9/tasks/4","key":"G1.U.duration","permitted":true},
+      {"window":"O9/tasks/5","key":"G1.U.duration","permitted":false},
+      {"window":"O7/tasks/3","key":"G2.V.duration","permitted":true}
+    ]
+  },
+  "ambiguous": {
+    "authorization":{"tiers":["E3","E4"],"generation":2,"operations":["read","derive","delegate"],"expires":5000},
+    "row":{"original":"升级后仅建筑受影响，宜提前研究。","unit":"U","build":"G1","language":"zh","span":[0,16],"private":"不得出站","unseen":"仅揭晓后得知"},
+    "task":{"mode":"suggest","verbs":["modify","recommend"],"ask":"圈出限定，列歧义、依据和所缺证据。不得补数或裁决。只回JSON。回传mode和anchor，subject为主体，clauses逐条含span原文码点半开区间、verb、target、condition和布尔polarity，alternatives列条件备选，need列补证。用词限building、research、started、completed、effective、unknown、activation、cost、counterexample及给定动作。"}
+  },
+  "reply": {
+    "mode":"suggest", "anchor":"p", "subject":"U",
+    "clauses":[
+      {"span":[0,9],"verb":"modify","target":"building","condition":"effective","polarity":true},
+      {"span":[10,15],"verb":"recommend","target":"research","condition":"unknown","polarity":true}
+    ],
+    "alternatives":["started","completed","effective"],"need":["activation","cost","counterexample"]
+  },
+  "panel": {
+    "tasks":["rule","advice","unknown","limit","deny","unknown"],
+    "cells":["effect","advice","gap","exception","negative","rights"],
+    "cases":["a","b","c","d","e","f"],
+    "roles":["J","L"],
+    "responses":{
+      "small":{"tags":["rule","advice","unknown","limit","deny","unknown"],"errors":[],"elapsed":[180,120,140,170,175,95],"cost":7},
+      "large":{"tags":["rule","advice","unknown","limit","deny","unknown"],"errors":[],"elapsed":[350,300,320,290,290,370],"cost":11},
+      "fast":{"tags":["rule","advice","rule","limit","deny","unknown"],"errors":[],"elapsed":[90,90,90,90,90,90],"cost":3}
+    }
+  },
+  "budget":{
+    "caps":[12,14],
+    "roots":["u","u","v","w","z"],"program_only":["w"],
+    "approvals":["rule.u","rule.u","rule.v"],
+    "postings":[
+      ["r1","reserve","a",8],["f1","failed","r1",3],
+      ["r2","reserve","b",6],["f2","settle","r2",5],
+      ["f2","settle","r2",5],["j1","refund","f2",1]
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "scope": "synthetic-only",
+  "issued_grants": {
+    "base":{"tenant":"demo","subject":"research-service","purpose":"study","epoch":1,
+            "scope":["observed-prefix","observed-action","observed-result","observed-global"]},
+    "withdraw":{"tenant":"demo","subject":"research-service","purpose":"study","epoch":5,
+                "scope":["observed-prefix","observed-action","observed-result"]},
+    "recover":{"tenant":"demo","subject":"research-service","purpose":"study","epoch":7,
+               "scope":["observed-prefix","observed-action","observed-result","observed-global"]},
+    "omit5":{"tenant":"demo","subject":"research-service","purpose":"study","epoch":8,
+             "scope":["observed-prefix","observed-action","observed-result","observed-global"]},
+    "extra":{"tenant":"demo","subject":"research-service","purpose":"study","epoch":9,
+             "scope":["observed-prefix","observed-action","observed-result","observed-global"]}
+  },
+  "protocol": {
+    "study":"R-FERRY", "rev":"V1", "id":"N19/R-FERRY/V1",
+    "question":"Holding a gate, did the defender have a timely outer option, start via it in time, and arrive by handover?",
+    "ruleset":"Ferry-G1", "platform":"PC", "format":"S", "mode":"duel", "map":"渡口",
+    "source":"ladder", "build":"G1", "role":"defender", "view":"p1", "observer":"U",
+    "unit":"independent decision", "clock":"game-ms", "tick_ms":1, "error_ms":0, "inclusive":true,
+    "survey":"enumerated teaching windows only", "withdrawal":"recheck scope and rebuild",
+    "eligibility":"prior goal, delivered risk, team free, timely legal funded open outer",
+    "option":"outer", "adopt":"effective team start in [ready,latest]", "outcome":"first team arrival <= D",
+    "method":"one count per independent opportunity, separately any adoption per eligible game",
+    "stratum":["G1","duel","defender","渡口"], "purpose":"discovery",
+    "holdout":"all exposed, no validation", "falsifier":"late arrival despite adoption, early arrival despite no adoption",
+    "registered_at":"fixture:0", "frozen_at":"fixture:1"
+  },
+  "schedule": {
+    "ladder/01":["FG-01","g01"], "ladder/02":["FG-02","g02"], "ladder/03":["FG-03","g03"],
+    "ladder/04":["FG-04","g04"], "ladder/05":["FG-05","g05"], "ladder/06":["FG-06","g06"],
+    "ladder/07":["FG-07","g07"], "ladder/08":["FG-08","g08"], "ladder/09":["FG-09","g09"]
+  },
+  "intake_basis":{
+    "FG-01":{"item":"V01","digest":"1ca08effaafb7d1225d82905afbb24cfc8fef1fe951d2747d8720e5fecf39277"},
+    "FG-02":{"item":"V02","digest":"1e54c8d4a50378420223acf88831d7972a4a949992736b67eedd800915a69f94"},
+    "FG-03":{"item":"V03","digest":"df5ff126ca764bd1d657e70dc0afe29e25183e9c3c3577b06bc31b009e115e98"},
+    "FG-04":{"item":"V04","digest":"381d0682c9945f2c786966805e0182415c7c9b304499d2cd4381413423c2fe59"},
+    "FG-05":{"item":"V05","digest":"7e6cb7bdf1fbe00c2b4a592af936f8575e71b35074747e250b2a34b4ec38284a"},
+    "FG-06":{"item":"V06","digest":"5bc27f61097c88dee3df341c4f910056f9c5c4f21be180380fb792a1491042c2"},
+    "FG-07":{"item":"V07","digest":"791c59565e538b0fe1614ba47addcb2d4734c611be99f64df136468f72c38149"},
+    "FG-08":{"item":"V08","digest":"83c5bb931cbe2e923a4345147fd50af253e23154ea742f82c261ffb7050d765d"},
+    "FG-09":{"item":"V09","digest":"ad857bea32a818389a6239633c3b196d86c9aa1152921b91e720dc605a5dc12e"}
+  },
+  "decisions": [
+    ["FG-01","U",1,"a",1], ["FG-02","U",1,"b",1], ["FG-02","U",1,"c",2],
+    ["FG-03","U",1,"d",1], ["FG-04","U",1,"e",1], ["FG-05","U",1,"f",1], ["FG-06","U",1,"g",1]
+  ],
+  "order_parent":{"m2r":"m2"},
+  "task_windows":{
+    "a":{"key":["FG-01","U",1,"a",1],"open_ms":1488000,"next_ms":null},
+    "b":{"key":["FG-02","U",1,"b",1],"open_ms":1499000,"next_ms":1749000},
+    "c":{"key":["FG-02","U",1,"c",2],"open_ms":1749000,"next_ms":null},
+    "d":{"key":["FG-03","U",1,"d",1],"open_ms":1499000,"next_ms":null},
+    "e":{"key":["FG-04","U",1,"e",1],"open_ms":1489000,"next_ms":null},
+    "f":{"key":["FG-05","U",1,"f",1],"open_ms":1508000,"next_ms":null},
+    "g":{"key":["FG-06","U",1,"g",1],"open_ms":1509000,"next_ms":null}
+  },
+  "window_goals":{
+    "b":{"key":["FG-02","U",1,"b",1],"item":"V02","formed_ms":1499000,"deadline_ms":1560000},
+    "c":{"key":["FG-02","U",1,"c",2],"item":"V02-c","goal":"yes","formed_ms":1749000,"deadline_ms":1800000},
+    "d":{"key":["FG-03","U",1,"d",1],"item":"V03","formed_ms":1499000,"deadline_ms":1560000},
+    "e":{"key":["FG-04","U",1,"e",1],"item":"V04","formed_ms":1489000,"deadline_ms":1560000},
+    "f":{"key":["FG-05","U",1,"f",1],"item":"V05","formed_ms":1508000,"deadline_ms":1560000},
+    "g":{"key":["FG-06","U",1,"g",1],"item":"V06","formed_ms":1509000,"deadline_ms":1560000}
+  },
+  "prior_binding":{"match":"FG-01","side":"A","question":"FG-01/A/1/S","build":"G1",
+                   "route":"S","known_from_ms":1512000,"guarantee_through_ms":1560000,
+                   "includes_start":true,"unlocked":true,"funded":true,"legal":true,"prior_task":true},
+  "route_binding":{"match":"FG-01","source":"a","task_root":"FG-01/A/1","members":["a9","a10","a11","a12"],
+                   "route":"S","order":"m1","start":"E08/start","target":"G/inside"},
+  "withdrawn_point":{
+    "issuer":"fixture-provider","tenant":"demo","subject":"research-service","purpose":"study","epoch":5,
+    "request":"q2","part":"action","edition":"FG-01/F1-withdraw","study":"R-FERRY","rev":"V1",
+    "proof":{"fact":"F1-withdraw","locator":"E08/start","kind":"effective_start","at_ms":1540000,
+             "side":"A","units":["a9","a10","a11","a12"],"route":"S","target":"G/inside",
+             "task_root":"FG-01/A/1","whole_start":true}
+  },
+  "c5_grant":{"tenant":"demo","subject":"research-service","purpose":"study","study":"R-FERRY","rev":"V1",
+              "fact":"F1","build":"G1","question":"FG-01/A/1/S","view":"A","index":"w1","watermark":1,"epoch":1},
+  "variants": {
+    "late":{"a":{"free_ms":1522000}},
+    "lateReceipt":{"a":{"receipt_ms":1522000}},
+    "whatif":{"a":{"proposed_ms":1522000}},
+    "once":{"c":{"route":"short"}},
+    "mixed":{"b":{"route":"short"},"c":{"orders":"","route":"unknown","start":"","order_covered":"gap"}},
+    "partial":{"c":{"orders":"","route":"unknown","start":"","order_covered":"gap"}},
+    "surveyGap":{"f":{"survey":false}},
+    "silent":{"g":{"order_covered":"full"}},
+    "outcomeGap":{"c":{"arrival":""}},
+    "bothGap":{"g":{"arrival":""}},
+    "positive":{"d":{"order_covered":"gap"}}
+  },
+  "alias_scope":["E","2025","G1","player"],
+  "aliases":[["羽","zh","U","team01"],["Feather","en","U","team01"],["阿羽","zh","U","team01"]],
+  "group_test":{
+    "pool":["1","2","3","4","5","6","7","8","9","10","11","12"],
+    "series":[["1","2"],["7","8"]], "reused":[["2","3"]],
+    "target":"1", "exposure":["8"], "salt":"study-31"
+  }
+}

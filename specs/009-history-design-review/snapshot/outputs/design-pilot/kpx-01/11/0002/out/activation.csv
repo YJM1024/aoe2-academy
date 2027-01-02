@@ -1,0 +1,183 @@
+地址,目标,可选供给
+P01.0,一个词究竟指什么，给出最小定义,k0.sense
+P01.1,给一次观察分配可复查的标签,k0.segments
+P01.2,决定哪些类互斥、哪些可以并存,k0.facets
+P01.3,让不同数据源和版本使用同一检索口径,k0.sense k0.crosswalk
+P02.0,给出可单独确认的状态约束或特例,k0.domain k0.base k0.trigger k0.compute k0.debit
+P02.1,列出触发所需与足够的条件,k0.trigger k0.cash k0.requires k2.funding
+P02.2,明确一般规则在哪些地方让位,k0.rule
+P02.3,判定一组操作能否在同一局面成立,k0.requires k2.orders k2.variant k3.admissible k6.joint
+P02.4,给出可复用的规则包和失效范围,k0.trigger k0.rule k0.version k0.pool k6.routes
+P03.0,定义可以复算的量,k0.scale k0.base
+P03.1,说明一个输入如何改变一个输出,k0.compute k0.response
+P03.2,合成多个步骤的完成时间与瓶颈,k2.orders k3.margin k5.timing k6.relay
+P03.3,找到能使结论改变的参数,k0.response k3.margin k3.window k3.risk k4.sensitivity k5.sensitivity k6.endurance
+P03.4,解释局部变化能否逐轮放大或衰减,k5.pathway k5.transition k5.feedback k6.sequence
+P03.5,确定公式或机制在哪些任务中仍有预测力,k0.version k4.mechanism k4.transfer k0.mapframe
+P04.0,给一个位置标注确定性属性,k0.footprint k2.terrain
+P04.1,说明谁从哪里能在何时到达,k0.footprint k2.terrain k6.corridor k6.relay
+P04.2,将位置转为对任务的有效覆盖,k2.terrain
+P04.3,识别哪些资源或通路真正独立,k2.terrain k6.corridor k2.substitute
+P04.4,分辨探索、可见、可干预与可持续使用,k2.terrain k2.substitute
+P04.5,概括可以迁移的空间格局,k6.corridor k0.mapframe
+P05.0,确认一次输入达成了预期效果,k1.subject k1.latency k1.terminal k1.accuracy k1.efficiency
+P05.1,形成可重复且有检查点的程序,k1.steps k1.terminal k1.efficiency k1.repair k4.execution
+P05.2,确定持续处理同一类任务的水平,k1.opportunities k1.completion k1.stability k4.execution k4.quantile
+P05.3,衡量多线操作下增加一条线的代价,k1.opportunities k1.completion k1.parallel k1.switch k1.loss k1.load k2.capacity
+P05.4,区分抗干扰、恢复原任务和补救损失,k1.latency k1.terminal k1.switch k1.repair k1.recovery k2.capacity
+P05.5,给出不同环境的可承担负荷范围,k1.load k1.novel k1.transfer k7.free
+P06.0,分开世界发生和当事方可获得的时刻,k0.domain k0.signal k3.visible k5.state k6.promise
+P06.1,区分镜头到访、信号可见和实际辨识,k1.visit k1.recognition k1.notice
+P06.2,判断旧信息还能用多久,k3.visible k3.window k5.state k5.transition k5.latent
+P06.3,列出哪些未知量能改变选择,k3.diagnosis k3.branch k5.latent k5.timing k5.discriminator
+P06.4,把新发现变成重评或维持的理由,k3.revise k5.forecast k5.error k5.calibration k5.update
+P06.5,制定镜头管理和高价值区域复查计划,k1.visit
+P07.0,把易混的两种现象分开,k0.segments k3.diagnosis k5.state
+P07.1,列出能同时解释现象的几种原因,k3.diagnosis k3.branch k5.pathway k5.models k5.latent k5.sensitivity k5.discriminator k5.forecast k5.error k5.update
+P07.2,估计影响的方向、大小和持续性,k3.benefit k4.association k5.projection k3.netflow
+P07.3,产出可以在下次盲答的判断卡,k3.margin k3.admissible k3.branch k3.selection k3.revise
+P07.4,知道该在哪些局面降低自信,k5.validation k5.calibration k6.situation k4.confidence
+P08.0,一条能独立尝试与确认的操作,k1.subject k1.terminal k1.accuracy k2.mechanism
+P08.1,把动作组合成能验收的小任务,k1.steps k2.mechanism k2.orders k2.capacity k3.deviation
+P08.2,说明完成一个目标的最低条件,k2.production k2.mechanism k2.terrain k2.orders k3.admissible
+P08.3,构成随局面更新的条件分支,k2.cost k2.counter k2.exits k3.replies k3.revise k6.fallback
+P08.4,区分参数调整、变体、串接和协同,k2.orders k2.variant
+P08.5,提炼能跨局检索和教学的方法体系,k2.mechanism k2.variant k4.mechanism
+P09.0,核对一个人一段时间做了什么,k0.segments k2.substitute k3.netflow
+P09.1,复原每类资源在窗口内的余额,k0.debit k0.cash k2.funding k2.cost k6.production
+P09.2,识别生产没有达到目标的直接约束,k2.production k2.funding k5.drivers k6.production k2.substitute
+P09.3,比较现在投入和可行基线,k2.cost k3.benefit k3.alternative k6.transition k3.netflow
+P09.4,判断新路线何时能接上,k2.funding k3.benefit k6.production k6.transition
+P09.5,比较多种资源结构的持续性,k5.transition k5.feedback k6.endurance
+P10.0,记录一次反应及未反应机会,k2.counter k3.replies k4.population k5.opponent
+P10.1,从同一行为构造不同解释,k2.counter k3.replies k3.window k5.models k5.opponent k5.timing k5.projection k5.discriminator k5.forecast
+P10.2,估计相同机会中某选择多常见,k4.support k4.adoption k4.interval
+P10.3,判断双方如何在观察后调整,k5.opponent k5.update k7.adaptation k6.series
+P10.4,找出对多种合理反应仍可接受的方案,k3.replies k3.risk k3.selection k6.response
+P11.0,定义现在想要改善的局面,k3.diagnosis k3.selection k5.projection k6.routes k6.situation
+P11.1,确认最限制下一步的因素,k5.drivers k6.constraint k6.situation
+P11.2,分配经济、人员与注意力,k2.cost k3.alternative k6.deployment k6.joint
+P11.3,比较当前收益怎样接入下一阶段,k6.deployment k6.transition k6.convert k6.sequence
+P11.4,保留主计划、备选和逆风修复路径,k2.exits k3.risk k6.routes k6.response k7.practice
+P11.5,在陌生局面重排整局优先级,k6.rank k6.fallback
+P12.0,描述一条可执行的通报,k0.signal k3.visible k3.support k6.promise
+P12.1,界定任务由谁承担,k3.support k6.promise
+P12.2,判断两人的任务窗口是否有交集,k3.support k6.relay
+P12.3,决定支援、交换与补偿,k3.alternative k6.cooperation
+P12.4,建立可在成员失约时调整的方案,k3.support k6.cooperation
+P13.0,写出一个有边界的可检验判断,k4.protocol k4.execution k4.outcome k4.limits
+P13.1,决定哪些案例可以合并,k4.protocol k4.partition k4.population k4.support k4.adoption k4.presence k4.gameweight k4.outcome k4.audit k4.quantile k4.contrast k4.association k4.bounds k4.interval k4.weakest k4.sensitivity k7.free k7.preference
+P13.2,找出换了表象依然起作用的约束,k4.mechanism k5.pathway k5.models k5.sensitivity k5.validation
+P13.3,给出可与其他原则竞争的准则,k4.protocol k4.contrast k4.association k4.stability k4.limits
+P13.4,确定新环境应保留、改写或放弃哪部分,k4.partition k4.weakest k4.transfer
+P14.0,锁定预期和实际首次分离的位置,k5.error k3.deviation
+P14.1,将数据、知识、选择和执行问题分开,k5.drivers k5.pathway k3.deviation
+P14.2,找出使旧判断失效的最少改动,k4.outcome k4.contrast k4.bounds k4.sensitivity k4.limits k3.lesson
+P14.3,选择补例外、缩范围、拆分或撤回,k4.limits k5.update k4.recurrence
+P14.4,建立可监控的错误家族与复验任务,k4.audit k5.validation k4.recurrence
+P15.0,记录本人何时意识到遗漏或不确定,k1.notice
+P15.1,识别经常过度自信或低估的题型,k4.confidence
+P15.2,练习注意力分配，估计什么时候应减少并发,k1.parallel k1.loss k1.load k2.capacity k3.branch k4.quantile
+P15.3,制定触发简化、暂停或重新规划的规则,k1.recovery k1.load k6.recover k3.lesson
+P15.4,识别跨局波动与稳定个人策略,k3.lesson k1.trend
+P16.0,指定一个学习结果,k1.opportunities k1.novel k3.lesson
+P16.1,确定本次训练真正要修什么,k1.completion k1.stability k1.recognition k3.lesson k1.notice k4.confidence
+P16.2,设计只改变关键难点的练法,k1.efficiency k1.recovery k3.lesson
+P16.3,检查换图、延时和压力下是否仍会,k1.novel k1.transfer
+P16.4,按能力依赖调度下一项训练,k3.lesson k1.trend
+P17.0,记录自述或有替代项的选择,k7.free k7.position k7.tradeoff
+P17.1,识别真正改变选择的差异,k7.tradeoff
+P17.2,判断偏好何时让位,k7.tradeoff k7.concordance k7.revision
+P17.3,构成可以修改的选择准则,k7.priorities
+P18.0,描述同条件下相对常见的做法,k4.population k4.adoption k4.presence k4.gameweight k7.free k7.preference
+P18.1,识别一段时间内成组出现的做法,k7.sequence k6.sequence
+P18.2,提炼开局、中段与后期的接续模式,k7.sequence k7.stability
+P18.3,估计跨对手和环境仍保留的特征,k4.partition k4.support k4.gameweight k4.interval k4.weakest k4.stability k7.stability
+P18.4,说明会哪些打法，如何选择和切换,k5.opponent k7.adaptation k6.series
+P19.0,记录是谁在什么语境下重视什么,k7.position
+P19.1,揭示两种值得追求的目标如何取舍,k7.priorities
+P19.2,把抽象立场转成可讨论的行为倾向,k7.practice k7.concordance
+P19.3,说明怎样看待主动权、效率、乐趣和成长的关系,k7.concordance k7.revision
+X01.a,对齐同一状态在不同导出里的含义,k0.sense k0.crosswalk k0.segments
+X01.b,区分全图事实与可用于答题的事实,k0.domain k0.signal k0.base k0.trigger k3.visible k5.state
+X01.c,给每个证据片段标定可回放、可计量与可判断的范围,k0.scale k0.domain k0.base k0.rule k0.debit
+X02.a,按人和时间切段并去重,k0.segments
+X02.b,区分可替代与已经替代,k2.substitute
+X02.c,分别估算原作业、总经济与我方代价,k0.debit k0.cash k3.benefit k3.netflow
+X02.d,给出可确认影响和仍需观察的部分,k3.benefit k4.association k5.pathway k3.netflow
+X03.a,检查能否在承诺前得到信号,k0.footprint k3.margin k3.branch
+X03.b,把每种观察结果映射到下一步,k3.diagnosis k3.branch k5.state k5.models k5.latent k5.sensitivity k5.discriminator
+X03.c,比较获取信息和直接行动的净代价,k2.cost k3.alternative k3.branch
+X03.d,比较立刻执行、核查、低承诺等待,k3.admissible k3.branch k3.selection k3.revise
+X04.a,枚举可尝试、需核查、已排除三组,k0.footprint k2.terrain k3.visible
+X04.b,提炼换一个位置真正改变的条件,k2.terrain
+X04.c,每类取代表并加入维持原计划,k2.terrain k3.admissible
+X04.d,区分最佳位置和是否值得做这件事,k3.alternative k3.branch k3.selection
+X05.a,求新动作最早与最迟生效时刻,k1.steps k2.orders k3.margin
+X05.b,给多种可知条件下的恢复区间,k3.window k5.latent k5.timing
+X05.c,区分稳有窗口、可能有、已经错过,k3.window
+X06.a,找最小资源冲突组,k1.opportunities k2.orders k2.cost k6.joint
+X06.b,按截止时间对照多线操作与恢复反馈，有本人轨迹时另查 P06.1 辨识证据与 P06.5 镜头复访,k1.latency k1.terminal k1.completion k1.parallel k1.switch k1.visit k1.recognition k1.repair k1.loss k1.load k2.capacity k4.quantile
+X06.c,提出错峰、简化、委托或主动放弃,k2.capacity k3.admissible k3.alternative k6.rank
+X07.a,对同条件下常见选择给出分布,k4.partition k4.population k4.support k4.adoption k4.presence k4.gameweight k4.quantile k4.bounds k4.interval k4.weakest k7.preference
+X07.b,给当前可做方案和执行前提,k1.loss k1.transfer
+X07.c,保留不相互支配的可行选择,k6.rank
+X07.d,并列常见项、推荐项、进阶项,k3.lesson
+X08.a,找资源或队列关键瓶颈,k2.production k2.funding k2.orders k5.drivers k6.production
+X08.b,与保留当前路线比较,k0.debit k0.cash k2.cost k3.benefit k6.transition
+X08.c,决定立即投入、分段投入或维持发展,k3.admissible k3.replies k3.benefit k3.risk k3.selection k3.revise k6.transition
+X09.a,列多个反应及维持现状,k0.signal k2.counter k3.replies k5.models k5.opponent k5.latent k5.timing k5.projection k5.discriminator k6.response
+X09.b,为每种分歧准备可撤回选择,k2.counter k2.exits k3.replies k6.response k6.fallback
+X09.c,找稳定项和依赖特定假设的项,k3.risk k3.selection k6.response
+X10.a,区分持续活动和持续有效窗口,k3.window k6.sequence
+X10.b,核对小优势是否变为下一轮可利用的优势,k3.benefit k5.feedback k3.netflow k6.sequence
+X10.c,检测哪条线先失去承受能力,k5.transition k5.feedback k6.sequence
+X10.d,继续、转线、停止或取证,k3.selection k3.revise k6.convert k6.sequence
+X11.a,识别账面优势与可使用优势,k6.deployment k6.constraint k6.convert
+X11.b,列继续、稳进、简化三种路径，持续施压时引用 X10.d,k3.risk k6.response k6.convert k6.sequence
+X11.c,选择符合目标的兑现方式,k6.convert
+X12.a,分出必须修、可舍弃和无法追回的项目,k6.production k6.deployment k6.constraint k6.recover
+X12.b,比较低波动修复与争取窗口,k2.exits k3.risk k6.corridor k6.response k6.recover
+X12.c,先停损或先争取机会并规定复查时刻,k6.recover
+X13.a,求多种需求下的可持续区间,k5.transition k6.endurance
+X13.b,评估新线真正可用的时间,k6.corridor k6.endurance k2.substitute k0.mapframe
+X13.c,确定准备、切换或降低消耗的时点,k6.joint k6.endurance
+X14.a,分清预期支援与已确认支援,k0.signal k3.visible k3.support k6.promise
+X14.b,检查同步或接力条件,k3.margin k3.support k6.deployment k6.relay
+X14.c,比较独立发展和协作,k3.benefit k3.alternative k6.cooperation
+X14.d,列共同计划和失约备选,k3.support k3.admissible k3.selection k3.revise k6.joint k6.promise k6.relay k6.cooperation k6.fallback
+X15.a,找出前后局真正重复的问题,k0.pool k4.population k4.support k7.sequence k7.adaptation
+X15.b,列双方能够利用的先前经验,k5.opponent k7.adaptation k6.series
+X15.c,同时给环境解释和主动适应假说,k5.opponent k5.projection k5.forecast k5.error k5.validation k5.update k7.adaptation k6.series
+X16.a,选规则相符的开局族与备选,k0.trigger k0.version k0.cash k0.requires k0.mapframe
+X16.b,给出可检查的步骤及前置,k1.steps k3.diagnosis k6.production
+X16.c,追到第一个实际限制因素,k3.deviation
+X16.d,根据新信号给最小可行调整,k6.fallback k3.deviation
+X17.a,先给决定本身评分依据,k0.signal k0.requires k3.diagnosis k3.margin k5.state k5.forecast
+X17.b,分清选对没做到与选错,k1.subject k1.latency k1.steps k1.terminal k1.accuracy k1.repair k4.execution k3.deviation
+X17.c,列最小改变及可证后果,k4.outcome k5.drivers k5.pathway k5.models k5.error k5.update k3.deviation
+X17.d,建立会让原建议失效的对照题,k1.novel k3.lesson
+X18.a,区分看不见、不会判、做不到和过度自信,k1.opportunities k1.completion k1.stability k1.visit k1.recognition k4.execution k1.notice k4.confidence
+X18.b,给单项、组合和压力练习,k1.efficiency k1.repair k1.recovery k1.load k1.novel k3.lesson
+X18.c,检验提升是否超出原题记忆,k1.novel k1.transfer
+X18.d,决定毕业、复习、降负荷或换错因,k1.novel k3.lesson k1.trend
+X19.a,排掉被迫与根本做不到的选项,k1.load k1.transfer k4.population k4.support k4.adoption k7.free k7.preference
+X19.b,识别可重复而非偶发的行为模式,k4.partition k4.gameweight k4.interval k4.weakest k4.stability k7.sequence k7.stability
+X19.c,把实际常做与主观喜欢并列,k7.preference k7.stability k7.position k7.tradeoff k7.concordance
+X20.a,明确理念的归属和边界,k7.position k7.priorities
+X20.b,为同一理念找两种合理路线,k7.practice
+X20.c,形成可质疑、可并列的个人解释,k7.practice k7.concordance k7.revision
+X21.a,写清原结论最少依赖,k4.protocol k4.contrast k4.bounds k4.stability k4.limits k4.mechanism
+X21.b,区分改数值、改条件、改机制,k0.rule k0.compute k0.version k4.sensitivity k4.transfer k5.sensitivity k0.mapframe
+X21.c,保留、参数化、拆为变体或停用,k4.partition k4.interval k4.weakest k4.transfer k5.validation k4.recurrence
+X22.a,分离有意义的残余和导出缺口,k0.facets k4.audit
+X22.b,比较最近方法族与可能新原理,k2.production k2.mechanism k2.variant k4.protocol k4.mechanism k5.pathway k5.models k5.discriminator k5.forecast
+X22.c,新假说、谱系变体、已有知识或未决,k2.variant k4.population k4.presence k4.outcome k4.contrast k4.association k4.bounds k4.limits k5.validation k5.update
+X22.d,更新词典与受影响候选,k0.crosswalk k4.audit k4.recurrence
+X23.a,识别领先、落后、相持或未知,k0.trigger k5.drivers k5.projection k5.calibration k6.routes k6.constraint k6.situation k4.confidence
+X23.b,把近期计划和长程约束对齐,k5.transition k6.routes k6.corridor k6.endurance k6.transition
+X23.c,按局势选领先或逆风分支，相持保留两边,k6.situation k6.convert k6.recover k6.rank
+X23.d,给优先次序和一条明确不做的事,k6.joint k6.cooperation k6.rank k6.fallback
+X24.a,保留能达成目标的可选集合,k6.rank
+X24.b,作风格解释与条件偏好,k7.position k7.tradeoff k7.priorities k7.concordance k7.revision
+X24.c,分开展示本局求稳方案与训练挑战,k3.lesson

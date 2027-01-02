@@ -1,0 +1,23 @@
+.bt > .b-pick {margin-bottom:var(--gap)}
+.bt > #bt-pane {margin-bottom:var(--gap)}
+.bt .b-sel, .bt .b-fields, .bt .bt-time {min-width:0}
+.bt .b-sel select,.bt .b-sel input {width:100%;min-width:0}
+.bt .b-sel select {text-overflow:ellipsis}
+.bt .b-fields {grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.bt .bt-state {font-weight:600;color:var(--blue);border-block:1px solid var(--rule);padding-block:12px}
+.bt .bt-time {display:grid;gap:10px}
+.bt .bt-time input[aria-invalid=true] {border:2px solid var(--caution)}
+.bt #bt-error {color:var(--caution)}
+.bt .b-lines dt,.bt .b-lines dd {font-variant-numeric:tabular-nums}
+.bt details .stack {padding-block:6px}
+.bt details {border-top:1px solid var(--rule)}
+.bt .b-result,.bt .bt-state {scroll-margin-block:16px}
+.bt .b-gantt {font-variant-numeric:tabular-nums}
+.bt .b-gantt .b-scale {font-size:.9rem}
+.bt .b-paper > button {justify-self:start}
+@media(max-width:759px){
+ .bt .b-fields {grid-template-columns:minmax(0,1fr)}
+ .bt .b-lines>div {grid-template-columns:30% minmax(0,1fr);gap:8px}
+ .bt .b-pick .bar {row-gap:8px}
+ .bt .b-result {padding:12px}
+}

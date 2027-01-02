@@ -1,0 +1,65 @@
+{
+  "as_of": "2026-12-27",
+  "absent": [
+    "specs/003-design-pyramids/match-review/tactical-inputs.md"
+  ],
+  "snapshots": {
+    "specs/003-design-pyramids/tasks.md": {
+      "file_sha256": "231a5951462d32f65e684da3da461662d48204592602fed0264bd343890f47b2",
+      "lines": {
+        "227": "- [x] T095 [US25] FR-089 FR-094 SC-036 在 tactical-redesign/B.md 交 L0、L1、L2 的逐层任务、反例、样包和覆盖，核送达、重传、整组与漏扫并独验。",
+        "228": "- [ ] T096 [US25] FR-090 FR-094 SC-036 在 tactical-redesign/C.md 交 L3 决策、尝试及动态分支，按 data-model.md 的 Template.binding 核异型、无名、错失和泄露并独验。",
+        "229": "- [ ] T097 [US25] FR-091 FR-094 SC-036 在 tactical-redesign/D.md 交 L4、L5，核邻接、重叠、重传、恢复、退出和贡献去重并独验。",
+        "230": "- [ ] T098 [US25] FR-092 FR-094 SC-036 在 tactical-redesign/E.md 交 L6、L7、样稿与隔离材料，核冻结、改判和断链并独验。",
+        "234": "- [ ] T099 [US25] FR-093 FR-094 SC-037 在 tactical-redesign/F.md 交统一目录、依赖、迁移、实验及开发交接，按 data-model.md 的 Proposal.state、Manifest.revision、Run.key、Proposition.scope 核撤权、迟到、影响传播与归纳边界并独验。",
+        "235": "- [ ] T100 [US25] FR-094 SC-037 在 tactical-redesign/reviews.md 记录同版跨阶段全局独立复验和两项裁定，阻断或未验须明示。",
+        "239": "- [x] T101 [US25] FR-095 SC-038 FR-094 补充 T095 的 L0。交 tactical-redesign/L0.md、L0-features.md、L0-01395.json，核七方面、任务分流、同源去重、层内计算与 L1 隔离复算。复审及变更记录见 tactical-redesign/reviews.md。本轮不推进 T096。",
+        "255": "- [x] T109 [US26] FR-102 FR-103 SC-043 SC-044 独立只读复核本次归并、原签件和同版数据，主笔按需返工，记录在 tactical-redesign/reviews.md。依赖 T107、T108。",
+        "266": "- [x] T115 [US27] FR-109 SC-050 G A～F 全局独立复审。独立非作者核 ../framework-A/ 和 B/ 至 F/，主笔在 README.md 汇总入口，统一提交负责人评审。",
+        "275": "- [x] T119 [US28] FR-110～114 SC-051～055 独立只读非作者全量复核上述同版材料，主笔保留 reviews.md 中的原判、整改及复验依据，仅交负责人评审。",
+        "285": "## US29 · 003 r26 · 通用元模型连续评审",
+        "287": "以下路径相对 tactical-redesign/metamodel-AF/。主笔逐项自验，独立复核者只读核本项输入与正反例，退回修后全验。负责人已通过的 US28 保留。A～F 签收依次生效，G 只作全局复核。",
+        "289": "- [ ] T120 [US29] FR-115 SC-056 A 归档 A 四轮评审。主会话维护 A/decisions.md、A/verify.py。核决策和原签件，四部分无漏项，实证、建议、模拟分开。",
+        "290": "- [ ] T121 [US29] FR-116 SC-057 B 游戏事实与适配。专题主笔维护 B/README.md、B/facts.json、B/verify.py。对照原导出和异构反例，来源、映射、授权、缺证及两塔输入可核。",
+        "291": "- [ ] T122 [US29] FR-117 SC-058 C 配置字典与关联。专题主笔维护 C/README.md、C/catalog.json、C/verify.py。逐字段核对签名和实例，20 类 182 项、公共头及 22 类关联闭合。",
+        "292": "- [ ] T123 [US29] FR-118 SC-059 D 计算与依赖。专题主笔维护 D/README.md、D/graph.json、D/verify.py。对照目录和逐人演算，全图可逆、绑定可验，分流和弱关联可追溯。",
+        "293": "- [ ] T124 [US29] FR-119 SC-060 E 实例与版本演进。专题主笔维护 E/README.md、E/replay.json、E/verify.py。复演变更、拒绝和恢复，能确定重算范围，增量与全算对照，兼容可退。",
+        "294": "- [ ] T125 [US29] FR-120 SC-061 F 只读平台与贯通。专题主笔维护 F/README.md、F/index.html、F/build.py、F/verify.py。离线走查正反路径，从两人查定义、实读、影响与交付，无写入口。",
+        "295": "- [ ] T126 [US29] FR-121 SC-062 G 跨阶段复审。主会话维护 README.md、verify.py、reviews.md。冻结同版独立验收，A～F 同版证据一致，业务裁决完整可交技术设计。",
+        "310": "US29 登记更正　r25 开工显示格式未通过，零步结束。上方 r25 管理段仅留痕，实际任务 T120～T126、范围及全部判据不变，按 r26 登记。"
+      }
+    },
+    "specs/003-design-pyramids/tactical-redesign/reviews.md": {
+      "file_sha256": "0aa3e664d2ceeed43bb5bc4fdc097794453e1a1f4b0d9c5efcdfd46cdb204ec5",
+      "lines": {
+        "30": "C1　4bf5d7c91e2c24b4e26560e5aa28cfd19175daf3492056f6812d8f58f2b8469b　清单 C.md C-cards.md。T096 首轮独立复审退回，未签收。独立核 48 题 91 输出，发现 T1.07 实际承诺可能经 T1.02 传入事前 T1.08，需用只换实选的两例检验冻结。开放或期限未知须按对象约束停在 N18。另在上游 L2 发现独立覆盖时长、施工片段和取消令交付不足。将 C 留在未通过稿，继续时须按新版 B 全量复验 C。",
+        "36": "B5　fbf23239d3c6fab81e3f3dce83419b9e0baf868aec8c74f5809438ca832c75bd　T095 独立全验通过。A2 同版未变。复核三工逐段 27、撤一轨只保 18 的下界、撤同代关系不报唯一人数、覆盖终点 119→118 保留共同 7 但完工后 2→1。另核命令分组、取消令、两工目标、14 个实测读数、三组身份与差集、双靶场、整组、O0、22 题 42 原输出。评审导读另作阅读辅助，按复核意见收紧为“发出取消令”和“仍有覆盖”。旧稿、导读与管理记录均不代替阶段正文。",
+        "78": "**负责人决定**　负责人在第四部分讨论结束后明确通过 r21 的 L0 深化 A。确认范围包括通用实体与配置、特征依赖与计算、分析维度与策略方法、适配与相邻交付及只读产品设计。完整 L0 清单和 L1 不在本次签收内。r22 按要求汇入四轮内容及两个追问。内联条件、读取实例的接口细则和跨塔复用明确标明建议性质，未单独取得执行或推广批准。"
+      }
+    },
+    "specs/003-design-pyramids/tactical-redesign/L0-complete/reviews.md": {
+      "file_sha256": "52846cd4b835f57ab69b38954c0bfe42583003378f8108ad609494b77b85b593",
+      "lines": {
+        "88": "## T115　最终 A～F 全局独立复验",
+        "94": "**端到端复验**　全局复核者重跑 A～D 核验与 crosscheck，核 150 列类型、256 个特征、648 条边、13 层、47 题及历史去向。仅凭 E 八区包重建 12 项，另 7 项无能力，25 个拒收及 3 组合成反例符合预期。F 的 34 项映射、147 个嵌入值及 D、E、F 重建结果相符。全局复核者未另跑原件或浏览器，相关实测见 E、F。结论限本版业务设计、静态核验与案例。比赛侧正式回表、生产权限隔离、性能和泛化未验。",
+        "98": "同版复验通过指纹　b5fe9c16c84d9bc511d23ec196c6f6c3b84f75fdff6a9b57e3d22be79843bdd7。"
+      }
+    },
+    "specs/003-design-pyramids/tactical-redesign/metamodel-A/reviews.md": {
+      "file_sha256": "d8d5ecc26c56f59dc6055ab00d24bc9557f9195beef3f96f1d781f52d651e558",
+      "lines": {
+        "76": "## 第 6 轮全局独立复审 · 通过",
+        "78": "SpecFlow 003-META-A · r24 的 model、case 两项全局验收已通过。第 6 轮通过记录摘要 69d6c17007595f8417d226faa320701fa676eb4191bbcc35e28beaa51bf72cc1。见 [Spec Kit 任务](../../tasks.md) 中 SF-S1、SF-S2、SF-FINAL。交付前再次重算七件摘要为 f1cac45034bdc1eda8c4c61075b4fa5e91f3ba06ba0481eb2003383b115d79fc，与 T119 修订五一致。按 README 复算 trace，逐字节一致。",
+        "80": "结论限通用元模型 A 的设计及本机固定案例，可交负责人评审并作为下一步技术设计的依据。尚无负责人最终验收、生产上线或两塔实际接入的结论。"
+      }
+    },
+    "specs/003-design-pyramids/spec.md": {
+      "file_sha256": "c47ffe4e424617642b8815f356e69c53985d313412943cf83691eb6ddf8ae4f3",
+      "lines": {
+        "443": "## US29 · 003 r26 · 通用元模型 A 评审定稿及 B～F（P1）",
+        "445": "负责人通过 US28 的四轮讨论，授权按本会话的统一定义方案连续完成 B～F。负责人可从 01395 两位村民查到每项定义与证据，技术人员能据此编制技术设计和开发方案，无需重新裁定业务语义。沿用 US27 的 L0 业务和 US28 的模型，阶段字母按本故事解释。复审旧版不代表本轮通过。",
+        "472": "US29 登记更正　r25 开工显示格式未通过，零步结束。上方 r25 管理段仅留痕，实际任务 T120～T126、范围及全部判据不变，按 r26 登记。"
+      }
+    }
+  }
+}

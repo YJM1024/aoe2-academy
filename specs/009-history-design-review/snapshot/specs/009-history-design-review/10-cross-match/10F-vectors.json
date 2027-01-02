@@ -1,0 +1,94 @@
+{
+  "domain": "synthetic-only",
+  "changeSets": {
+    "base":        [null, "abcdefg", ""],
+    "late":        ["base", "a", ""],
+    "omit5":       ["base", "a", "f"],
+    "withdraw":    ["base", "a", ""],
+    "gap":         ["base", "a", ""],
+    "unscanned":   ["base", "a", ""],
+    "whatif":      ["base", "", ""],
+    "recover":     ["omit5", "af", ""],
+    "extra":       ["base", "a", ""],
+    "mixed":       ["base", "bc", ""],
+    "partial":     ["base", "c", ""],
+    "once":        ["base", "c", ""],
+    "surveyGap":   ["base", "f", ""],
+    "silent":      ["base", "g", ""],
+    "positive":    ["base", "d", ""],
+    "outcomeGap":  ["base", "c", ""],
+    "bothGap":     ["base", "g", ""],
+    "lateReceipt": ["base", "a", ""]
+  },
+  "targetProbes": {
+    "goalYY":"", "goalYN":"c", "goalYU":"c", "goalNY":"b", "goalUY":"b",
+    "goalNN":"bc", "goalNU":"bc", "goalUN":"bc", "goalUU":"bc", "fGap":"f"
+  },
+  "providerEvents":{"withdraw":{"fact":"F1-withdraw"},"gap":{"C5":"incomplete"},"unscanned":{"C5":"none"}},
+  "preview": {
+    "prior":"M1","candidate":"M2","scope":"S-G1","watermark":1,"grant":1,
+    "changes":["60:early-cover","52:early-option"],"unit":"demo","cap":46,
+    "perMatch":2,"perReview":10,"reviewBound":3,"affected":"FG-01..06,08,09"
+  },
+  "edges": [
+    ["negative-A","candidate-A"],["candidate-A","case-A"],["case-A","claim-A"],
+    ["claim-A","report-A"],["report-A","training-A"],["report-A","plan-A"],
+    ["positive-B","claim-B"],["claim-B","report-B"]
+  ],
+  "calls": [
+    ["P","impact.preview",{"prior":"M1","candidate":"M2","scope":"S-G1","unit":"demo","cap":46}],
+    ["R","impact.run",{"plan":"p46","expected":"M1","watermark":1}],
+    ["Q","impact.read",{"job":"j46"}],
+    ["S","impact.resume",{"job":"j46","cursor":"c1","expected":"M1","watermark":1}],
+    ["T","impact.read",{"job":"j46"}]
+  ],
+  "receipt": {
+    "job":"j46","study":"R-FERRY","rev":"V1","snapshot":"Ferry-1",
+    "prior":"M1","candidate":"M2","scope":"S-G1","watermark":1,"grant":1,"receiptSet":"r46","validUntil":1800000000000,
+    "equal":true,"complete":false,"gaps":["O0:26-C","evaluation:holdout"],"blocked":[],
+    "cost":{"unit":"demo","net":16,"held":0,"cap":46},
+    "latency":{"p50_ms":40,"p95_ms":80,"timeout":0,"total":8}
+  },
+  "checks_ms":[10,20,30,40,50,60,70,80],
+  "o0": {
+    "roster":["26-A","26-A","26-B","26-C"],
+    "first":[
+      {"id":"26-A","kind":"explain","note":"two actions overlap","pro":["p1"],"con":["p2"],"question":"shared target?","need":"destination","deepen":true},
+      {"id":"26-B","kind":"insufficient","note":"target unknown","pro":["p3"],"con":["p4"],"question":"substitution?","need":"termination","deepen":false}
+    ],
+    "supplement":{"id":"26-C","kind":"explain","note":"change after warning","pro":["p5"],"con":["p6"],"question":"same commitment?","need":"task order","deepen":true},
+    "refs":{"26-A":["p1","p2"],"26-B":["p3","p4"],"26-C":["p5","p6"]}
+  },
+  "semantic": {
+    "packet":{
+      "task":"goal-17","manifest":"M2","question":"shared goal or coincident moves?",
+      "view":"own","cut_ms":1518000,"unit":"game-ms","purpose":"study","permissions":"demo-study-3",
+      "items":[
+        ["r1","representative",1512000,"both groups informed"],
+        ["r2","boundary",1518000,"second group starts exactly at deadline for departure"],
+        ["r3","negative",1515000,"other commitment in an independent comparison"],
+        ["r4","unclassified",1514000,"target unobserved"]
+      ]
+    },
+    "reply":{
+      "task":"goal-17","manifest":"M2","status":"hypothesis",
+      "idea":"joint response is possible","steps":["shared warning","check target assignment"],
+      "support":["r1","r2"],"challenge":["r3","r4"],"alternative":"separate assignments",
+      "need":"same objective order before departure"
+    }
+  },
+  "quality":{
+    "positive":["P1","P2","P3","P4","P5","P6","P7","P8","P9","P10"],
+    "negative":["N1","N2","N3","N4","N5","N6","N7","N8","N9","N10"],
+    "rare":["P1","P2"],"critical":["N2"],
+    "due":["P1","P2","P3","P4","P5","P6","P7","P8"],
+    "old":{"confirmed":["P1","P2","P3","P4","P5","P6","N1"],"abstain":["P7"],"retained":["P1","P2","P3","P4","P5","P6"]},
+    "new":{"confirmed":["P2","P3","P4","P5","P6","P7","P8","P9","P10","N1","N2"],"abstain":["P1"],"retained":["P2","P3","P4","P5","P6","P7"]}
+  },
+  "accounts": {
+    "usage":{"total":100,"cacheRead":10,"cacheWrite":15,"output":20,"includedReasoning":5,"add":7},
+    "tariff":{"input":2,"read":1,"write":3,"output":6},
+    "latency_ms":[70,10,80,null,40,100,50],"eligible":["u","v","w","x","y","z","t"],
+    "qualified":["q1","q2","q3","q3","q4","q5"]
+  }
+}

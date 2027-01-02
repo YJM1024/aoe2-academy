@@ -1,0 +1,32 @@
+
+/* 13C1 · 双线任务与课堂 */
+.lesson-form fieldset{padding:0;border:0;min-width:0;margin:0}
+.lesson-form legend{font-weight:600;margin-bottom:6px}
+.lesson-form fieldset label{display:flex;align-items:center;gap:6px;min-height:48px;padding-inline:4px;border-bottom:1px solid var(--rule)}
+.lesson-form input[type=checkbox]{flex:0 0 44px;width:44px;height:44px;margin:0;appearance:none;display:grid;place-items:center;background:transparent;cursor:pointer}
+.lesson-form input[type=checkbox]::before{display:none}
+.lesson-form input[type=checkbox]::after{content:"";width:20px;height:20px;border:2px solid var(--active);border-radius:5px}
+.lesson-form input[type=checkbox]:checked::after{content:"✓";line-height:20px;text-align:center;color:var(--on-active);background:var(--active);font-size:1rem;font-weight:bold}
+.lesson-form label:has(input:checked){background:var(--selected)}
+.lesson-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,172px),1fr));gap:12px}
+.lesson-pair>div{padding:14px 12px;border-top:3px solid var(--active);background:var(--selected)}
+.lesson-pair p{margin:6px 0}
+.lesson-pair strong{color:var(--active);font-size:1.1rem;font-variant-numeric:tabular-nums}
+.lesson-form select{white-space:normal;height:auto}
+.lesson-reason{overflow-wrap:anywhere;white-space:pre-wrap}
+.lesson-reason p,.lesson-results p,.lesson-comparison p{margin:10px 0}
+.lesson-comparison{border-top:1px solid var(--rule);padding-top:14px}
+.lesson-clip{max-width:54rem;padding-bottom:20px}
+.lesson-clip form{align-items:end}
+.lesson-clip .k-field{flex:1 1 190px}
+.lesson-clip .k-paper{background:var(--surface);color:var(--ink)}
+.lesson-clip p,.lesson-form p,.lesson-reason p{line-height:1.6}
+.lesson-clip ol li{flex-wrap:wrap}
+.k-training :where(summary,input,textarea,select,button),.lesson-clip :where(summary,input,select,button){min-width:44px;min-height:44px}
+.k-training summary,.lesson-clip summary{padding-block:10px}
+@media(forced-colors:active){.lesson-form input[type=checkbox]{appearance:auto}.lesson-form input[type=checkbox]::after{display:none}}
+
+.lesson-progress{margin:0 0 16px;font-size:1rem;font-weight:600;color:var(--active)}
+
+.lesson-error:not(:empty){color:var(--caution);font-weight:600;line-height:1.55;border-inline-start:3px solid currentColor;padding-inline-start:10px;margin-block-start:6px;overflow-wrap:anywhere}
+.lesson-form fieldset .lesson-error:not(:empty){margin-block:0 6px}
