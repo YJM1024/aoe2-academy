@@ -1,0 +1,1943 @@
+{
+  "source_sha256": {
+    "specs/009-history-design-review/09-ai-review/bridge.json": "3baa8069441e1f3564b52f61fa5b47f70f32f54ea584972dfb1e97e5cea1c16d",
+    "specs/009-history-design-review/09-ai-review/09C-vectors.json": "58cb198f24911b21d2b177f93da4564d44a53e3d3e817a59885ddcd2349aae45",
+    "outputs/design-pilot/kpx-01/11/0002/out/handoff.md": "5644f5a17ad275a163f4d5dc2225bcc16ea96d9568b3317c2aaa21bb046c7172",
+    "outputs/design-pilot/kpx-01/12/0002/out/fixture.json": "25efa425ae165b5924f3b6a0885d1a8a3cd6e89f33dc892d6ad39dde6bb9a935",
+    "outputs/design-pilot/kpx-01/10/0001/out/signals.csv": "c282bd10760fcc8cc65e60c1b8d917f885b5f3a712b0b13b9a807776e1beb8df",
+    "outputs/design-pilot/kpx-01/12/0002/out/opportunities.csv": "50a8863cbe1de1bcb904e770f4a0e2b92bafecffcd6fc736162a6dff40774866",
+    "outputs/design-pilot/kpx-01/11/0002/out/dependencies.csv": "e19cbd1c0c5e35eb600609eff78aba7c2a1d438e2120a6405b2d473760ea5953",
+    "outputs/design-pilot/kpx-01/11/0002/out/questions.csv": "73253ad80af4169bf3fc9c15b750f11e8d8046264f85523bda6ac6a7cb9283c4"
+  },
+  "teaching_only": true,
+  "request": {
+    "request_key": "W/F1/time/1",
+    "targets": [
+      "Opportunity/FG01A@1",
+      "Option/outer@1"
+    ],
+    "purpose": "讲解时限",
+    "mode": "模拟",
+    "requested": "Manifest/F1@1",
+    "budget": [
+      {
+        "value": 60,
+        "unit": "ms"
+      },
+      {
+        "value": 0,
+        "unit": "token"
+      }
+    ],
+    "context": {
+      "workspace": "W",
+      "view": "U",
+      "grantEpoch": 3,
+      "question": "Category/X03@1",
+      "node": "Category/X03.a@1",
+      "fields": [
+        "initial"
+      ],
+      "claim": "ConditionalRule/R@1",
+      "build": "G1",
+      "fact": "FactRevision/FG01@1",
+      "assessment": "AssessmentRevision/FG01@1",
+      "asOfGameMs": 1512000,
+      "reveal": false,
+      "goalGameMs": 1560000,
+      "allowEqual": true
+    }
+  },
+  "view": {
+    "base": {
+      "state": "OK",
+      "claim": "ConditionalRule/R@1",
+      "primary": "P07",
+      "visible": [
+        "P07.3",
+        "P03.2"
+      ],
+      "ports": [
+        "P03.2",
+        "P04.1",
+        "P02.3"
+      ],
+      "supports": [
+        "Evidence/received@1",
+        "Evidence/released@1",
+        "Evidence/route@1",
+        "Evidence/goal@1"
+      ],
+      "count": {
+        "claims": 1,
+        "opportunities": 1,
+        "placements": 2,
+        "supports": 4
+      },
+      "unit": "ms",
+      "clock": "game",
+      "allowEqual": true,
+      "latest": 1518000,
+      "initial": 6000,
+      "eligible": true
+    },
+    "hide P07.3": {
+      "state": "OK",
+      "claim": "ConditionalRule/R@1",
+      "primary": "P07",
+      "visible": [
+        "P03.2"
+      ],
+      "ports": [
+        "P03.2",
+        "P04.1",
+        "P02.3"
+      ],
+      "supports": [
+        "Evidence/received@1",
+        "Evidence/released@1",
+        "Evidence/route@1",
+        "Evidence/goal@1"
+      ],
+      "count": {
+        "claims": 1,
+        "opportunities": 1,
+        "placements": 1,
+        "supports": 4
+      },
+      "unit": "ms",
+      "clock": "game",
+      "allowEqual": true,
+      "latest": 1518000,
+      "initial": 6000,
+      "eligible": true
+    },
+    "hide P03.2": {
+      "state": "OK",
+      "claim": "ConditionalRule/R@1",
+      "primary": "P07",
+      "visible": [
+        "P07.3"
+      ],
+      "ports": [
+        "P03.2",
+        "P04.1",
+        "P02.3"
+      ],
+      "supports": [
+        "Evidence/received@1",
+        "Evidence/released@1",
+        "Evidence/route@1",
+        "Evidence/goal@1"
+      ],
+      "count": {
+        "claims": 1,
+        "opportunities": 1,
+        "placements": 1,
+        "supports": 4
+      },
+      "unit": "ms",
+      "clock": "game",
+      "allowEqual": true,
+      "latest": 1518000,
+      "initial": 6000,
+      "eligible": true
+    },
+    "received": {
+      "lost": {
+        "state": "PARTIAL",
+        "claim": "ConditionalRule/R@1",
+        "primary": "P07",
+        "visible": [
+          "P07.3",
+          "P03.2"
+        ],
+        "ports": [
+          "P03.2",
+          "P04.1",
+          "P02.3"
+        ],
+        "supports": [
+          "Evidence/released@1",
+          "Evidence/route@1",
+          "Evidence/goal@1"
+        ],
+        "count": {
+          "claims": 1,
+          "opportunities": 1,
+          "placements": 2,
+          "supports": 3
+        },
+        "unit": "ms",
+        "clock": "game",
+        "allowEqual": true,
+        "latest": 1518000
+      },
+      "recovered": {
+        "state": "OK",
+        "claim": "ConditionalRule/R@1",
+        "primary": "P07",
+        "visible": [
+          "P07.3",
+          "P03.2"
+        ],
+        "ports": [
+          "P03.2",
+          "P04.1",
+          "P02.3"
+        ],
+        "supports": [
+          "Evidence/fresh-received@1",
+          "Evidence/released@1",
+          "Evidence/route@1",
+          "Evidence/goal@1"
+        ],
+        "count": {
+          "claims": 1,
+          "opportunities": 1,
+          "placements": 2,
+          "supports": 4
+        },
+        "unit": "ms",
+        "clock": "game",
+        "allowEqual": true,
+        "latest": 1518000,
+        "initial": 6000,
+        "eligible": true
+      }
+    },
+    "released": {
+      "lost": {
+        "state": "PARTIAL",
+        "claim": "ConditionalRule/R@1",
+        "primary": "P07",
+        "visible": [
+          "P07.3",
+          "P03.2"
+        ],
+        "ports": [
+          "P03.2",
+          "P04.1",
+          "P02.3"
+        ],
+        "supports": [
+          "Evidence/received@1",
+          "Evidence/route@1",
+          "Evidence/goal@1"
+        ],
+        "count": {
+          "claims": 1,
+          "opportunities": 1,
+          "placements": 2,
+          "supports": 3
+        },
+        "unit": "ms",
+        "clock": "game",
+        "allowEqual": true,
+        "latest": 1518000
+      },
+      "recovered": {
+        "state": "OK",
+        "claim": "ConditionalRule/R@1",
+        "primary": "P07",
+        "visible": [
+          "P07.3",
+          "P03.2"
+        ],
+        "ports": [
+          "P03.2",
+          "P04.1",
+          "P02.3"
+        ],
+        "supports": [
+          "Evidence/received@1",
+          "Evidence/fresh-released@1",
+          "Evidence/route@1",
+          "Evidence/goal@1"
+        ],
+        "count": {
+          "claims": 1,
+          "opportunities": 1,
+          "placements": 2,
+          "supports": 4
+        },
+        "unit": "ms",
+        "clock": "game",
+        "allowEqual": true,
+        "latest": 1518000,
+        "initial": 6000,
+        "eligible": true
+      }
+    },
+    "route": {
+      "lost": {
+        "state": "PARTIAL",
+        "claim": "ConditionalRule/R@1",
+        "primary": "P07",
+        "visible": [
+          "P07.3",
+          "P03.2"
+        ],
+        "ports": [
+          "P03.2",
+          "P04.1",
+          "P02.3"
+        ],
+        "supports": [
+          "Evidence/received@1",
+          "Evidence/released@1",
+          "Evidence/open-only@1",
+          "Evidence/goal@1"
+        ],
+        "count": {
+          "claims": 1,
+          "opportunities": 1,
+          "placements": 2,
+          "supports": 4
+        },
+        "unit": "ms",
+        "clock": "game",
+        "allowEqual": true
+      },
+      "recovered": {
+        "state": "OK",
+        "claim": "ConditionalRule/R@1",
+        "primary": "P07",
+        "visible": [
+          "P07.3",
+          "P03.2"
+        ],
+        "ports": [
+          "P03.2",
+          "P04.1",
+          "P02.3"
+        ],
+        "supports": [
+          "Evidence/received@1",
+          "Evidence/released@1",
+          "Evidence/fresh-route@1",
+          "Evidence/open-only@1",
+          "Evidence/goal@1"
+        ],
+        "count": {
+          "claims": 1,
+          "opportunities": 1,
+          "placements": 2,
+          "supports": 5
+        },
+        "unit": "ms",
+        "clock": "game",
+        "allowEqual": true,
+        "latest": 1518000,
+        "initial": 6000,
+        "eligible": true
+      }
+    },
+    "passage": {
+      "lost": {
+        "state": "PARTIAL",
+        "claim": "ConditionalRule/R@1",
+        "primary": "P07",
+        "visible": [
+          "P07.3",
+          "P03.2"
+        ],
+        "ports": [
+          "P03.2",
+          "P04.1",
+          "P02.3"
+        ],
+        "supports": [
+          "Evidence/received@1",
+          "Evidence/released@1",
+          "Evidence/duration-only@1",
+          "Evidence/goal@1"
+        ],
+        "count": {
+          "claims": 1,
+          "opportunities": 1,
+          "placements": 2,
+          "supports": 4
+        },
+        "unit": "ms",
+        "clock": "game",
+        "allowEqual": true,
+        "latest": 1518000,
+        "conditional": 6000
+      },
+      "recovered": {
+        "state": "OK",
+        "claim": "ConditionalRule/R@1",
+        "primary": "P07",
+        "visible": [
+          "P07.3",
+          "P03.2"
+        ],
+        "ports": [
+          "P03.2",
+          "P04.1",
+          "P02.3"
+        ],
+        "supports": [
+          "Evidence/received@1",
+          "Evidence/released@1",
+          "Evidence/duration-only@1",
+          "Evidence/fresh-passage@1",
+          "Evidence/goal@1"
+        ],
+        "count": {
+          "claims": 1,
+          "opportunities": 1,
+          "placements": 2,
+          "supports": 5
+        },
+        "unit": "ms",
+        "clock": "game",
+        "allowEqual": true,
+        "latest": 1518000,
+        "initial": 6000,
+        "eligible": true
+      }
+    },
+    "goal": {
+      "lost": {
+        "state": "PARTIAL",
+        "claim": "ConditionalRule/R@1",
+        "primary": "P07",
+        "visible": [
+          "P07.3",
+          "P03.2"
+        ],
+        "ports": [
+          "P03.2",
+          "P04.1",
+          "P02.3"
+        ],
+        "supports": [
+          "Evidence/received@1",
+          "Evidence/released@1",
+          "Evidence/route@1"
+        ],
+        "count": {
+          "claims": 1,
+          "opportunities": 1,
+          "placements": 2,
+          "supports": 3
+        },
+        "unit": "ms",
+        "clock": "game",
+        "allowEqual": true
+      },
+      "recovered": {
+        "state": "OK",
+        "claim": "ConditionalRule/R@1",
+        "primary": "P07",
+        "visible": [
+          "P07.3",
+          "P03.2"
+        ],
+        "ports": [
+          "P03.2",
+          "P04.1",
+          "P02.3"
+        ],
+        "supports": [
+          "Evidence/received@1",
+          "Evidence/released@1",
+          "Evidence/route@1",
+          "Evidence/fresh-goal@1"
+        ],
+        "count": {
+          "claims": 1,
+          "opportunities": 1,
+          "placements": 2,
+          "supports": 4
+        },
+        "unit": "ms",
+        "clock": "game",
+        "allowEqual": true,
+        "latest": 1518000,
+        "initial": 6000,
+        "eligible": true
+      }
+    },
+    "query": {
+      "state": "UNAVAILABLE"
+    },
+    "claim": {
+      "state": "UNAVAILABLE"
+    },
+    "both": {
+      "state": "PARTIAL",
+      "claim": "ConditionalRule/R@1",
+      "primary": "P07",
+      "visible": [
+        "P07.3",
+        "P03.2"
+      ],
+      "ports": [
+        "P03.2",
+        "P04.1",
+        "P02.3"
+      ],
+      "supports": [
+        "Evidence/received@1",
+        "Evidence/released@1",
+        "Evidence/goal@1"
+      ],
+      "count": {
+        "claims": 1,
+        "opportunities": 1,
+        "placements": 2,
+        "supports": 3
+      },
+      "unit": "ms",
+      "clock": "game",
+      "allowEqual": true
+    }
+  },
+  "scenarios": {
+    "F1": {
+      "cut": 1512000,
+      "latest": 1518000,
+      "first": 1512000,
+      "slack": 6000
+    },
+    "S": {
+      "cut": 1512000,
+      "latest": 1518000,
+      "first": 1512000,
+      "slack": 6000,
+      "proposed": 1522000,
+      "eta": 1564000,
+      "extra_assumption": true
+    },
+    "T": {
+      "cut": 1522000,
+      "latest": 1518000,
+      "first": 1522000,
+      "slack": -4000,
+      "proposed": 1522000,
+      "eta": 1564000,
+      "extra_assumption": true
+    },
+    "L": {
+      "cut": 1522000,
+      "latest": 1518000,
+      "first": 1522000,
+      "slack": -4000,
+      "proposed": 1540000,
+      "eta": 1582000,
+      "extra_assumption": true
+    },
+    "U": {
+      "cut": 1512000,
+      "latest": 1518000
+    },
+    "E": {
+      "cut": 1518000,
+      "latest": 1518000,
+      "first": 1518000,
+      "slack": 0,
+      "proposed": 1518000,
+      "eta": 1560000,
+      "extra_assumption": false
+    },
+    "E+1": {
+      "cut": 1518001,
+      "latest": 1518000,
+      "first": 1518001,
+      "slack": -1,
+      "proposed": 1518001,
+      "eta": 1560001,
+      "extra_assumption": true
+    },
+    "L at original cut": {
+      "cut": 1512000,
+      "latest": 1518000
+    }
+  },
+  "research": {
+    "aliasesChecked": true,
+    "source": {
+      "known": [
+        4,
+        6
+      ],
+      "matches": [
+        3,
+        5
+      ]
+    },
+    "counterexample": {
+      "Principle/alwaysOnTime@1": {
+        "study": "R-FERRY",
+        "build": "G1",
+        "match": "FG-02",
+        "opportunity": "B",
+        "ready_rel_s": "-46",
+        "outer_s": "42",
+        "adopt": "yes",
+        "arrive_rel_s": "3",
+        "reason": "interrupted"
+      }
+    },
+    "late_ms": 22000
+  },
+  "definition": {
+    "v2.1": {
+      "p": 13,
+      "x": 8,
+      "edges": 22,
+      "with_edge/without_edge": {
+        "X23.d": [
+          83,
+          73
+        ],
+        "X24.c": [
+          109,
+          99
+        ]
+      }
+    },
+    "0002": {
+      "p": 15,
+      "x": 8,
+      "edges": 24,
+      "with_edge/without_edge": {
+        "X23.d": [
+          90,
+          80
+        ],
+        "X24.c": [
+          117,
+          107
+        ]
+      }
+    },
+    "cycle": "X04.a→X04.c→X04.a",
+    "supply": {
+      "supply.X03.a.1": "P03.2",
+      "supply.X03.a.2": "P04.1",
+      "supply.X03.a.3": "P02.3"
+    },
+    "direct": {
+      "P07.3": [
+        "X17.a"
+      ],
+      "P03.2": [
+        "X03.a",
+        "X05.a",
+        "X08.a",
+        "X14.b",
+        "X16.b"
+      ]
+    }
+  },
+  "runtime": {
+    "edges": [
+      {
+        "consumer": "Recording/answer@1",
+        "input": "DimensionResult/time@1",
+        "port": "answer.initial",
+        "role": "输出",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "b2362d23abd3bab737da458054f3e44d401d9016a8fa42bb79dff81272aa7589"
+      },
+      {
+        "consumer": "DimensionResult/time@1",
+        "input": "Run/time@1",
+        "port": "run",
+        "role": "过程",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "257d15c482134d822d5d5279057aa8804670bdb936ad0150610caae4217ff023"
+      },
+      {
+        "consumer": "DimensionResult/time@1",
+        "input": "FeatureValue/slack@1",
+        "port": "features",
+        "role": "过程",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "1fa0baec1b745975d6449a8945e177a5eb72dd37f0c238eba242b569343ccbd8"
+      },
+      {
+        "consumer": "Run/time@1",
+        "input": "FeatureValue/slack@1",
+        "port": "k3.margin",
+        "role": "过程",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "fc450fc5ecabd2f8a557dc37edabd5605a5782a0d5eb82f6432fa1069975a886"
+      },
+      {
+        "consumer": "Recording/raw-time@1",
+        "input": "FeatureValue/slack@1",
+        "port": "read.slack",
+        "role": "过程",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "15cf83a5d94e3b9ab14ea08c11647cd387a9400c5af695bf4b60cc0924f92c23"
+      },
+      {
+        "consumer": "FeatureValue/slack@1",
+        "input": "Run/T106@1",
+        "port": "producer",
+        "role": "过程",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "e616361bb58f71cf57f206e6d679078373a21b59c13654049146e8f2f459d926"
+      },
+      {
+        "consumer": "FeatureValue/slack@1",
+        "input": "FeatureDefinition/decision.slack_ms@1",
+        "port": "definition",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "5c2cc9f0492b49f960db6c1d1c43b7ae5bf94714cc63a0fe80c71c74f9d9a200"
+      },
+      {
+        "consumer": "FeatureValue/slack@1",
+        "input": "Method/T106@1",
+        "port": "method",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "91899b2b75a8f533458c6b75586b25e40178942069b18b59113e1e5d2585ed75"
+      },
+      {
+        "consumer": "FeatureValue/slack@1",
+        "input": "Option/outer@1",
+        "port": "subject",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "eb69546564a21370d9e196b6e63e148f25cbb226b559f260fc0082c401c8d23b"
+      },
+      {
+        "consumer": "Option/outer@1",
+        "input": "Opportunity/FG01A@1",
+        "port": "opportunity",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "c971782ab2eb7c91ce02844f21cfe1df19e1d51ff4636c34d4847d48d52a91b3"
+      },
+      {
+        "consumer": "Opportunity/FG01A@1",
+        "input": "DecisionContext/FG01A@1",
+        "port": "context",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "a0304fe9af5c807e5bcef67320b107d81c317df7f90c4830e6dd888b6b7c9ca8"
+      },
+      {
+        "consumer": "DecisionContext/FG01A@1",
+        "input": "FactRevision/FG01@1",
+        "port": "facts",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "2df9383734d7200358d12c0c240c732cd8237ed3c1683c4f4838998e7ee254ac"
+      },
+      {
+        "consumer": "Run/T106@1",
+        "input": "DecisionContext/FG01A@1",
+        "port": "prefix",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "5ef53af871148b92b5816e4a1bc9bf1f92e28afea28e9f50204b23a9f2a61168"
+      },
+      {
+        "consumer": "Run/T106@1",
+        "input": "AccessGrant/F1@3",
+        "port": "grant",
+        "role": "权限",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "75ed893ca70fa0b6ce46966ccec397cbcca158d8584f495f3a1e72a5c72d2ac7"
+      },
+      {
+        "consumer": "Run/T106@1",
+        "input": "FeatureDefinition/decision.slack_ms@1",
+        "port": "definition",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "1187ead90e5a19833fb3b3c72e329cfaae264dc7e8e14d6ba5a4dd0c78943b26"
+      },
+      {
+        "consumer": "ConditionalRule/R@1",
+        "input": "FeatureDefinition/decision.slack_ms@1",
+        "port": "signals",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "aa36c6c4f2e965036655b5c00b043775d7c37be6c214afc47450715c2995f553"
+      },
+      {
+        "consumer": "Run/time@1",
+        "input": "ConditionalRule/R@1",
+        "port": "condition",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "2f65d69713479c0fea34d1f56226e656a6b96d826f2220c140fccbabe10b72fa"
+      },
+      {
+        "consumer": "Run/time@1",
+        "input": "AccessGrant/F1@3",
+        "port": "grant",
+        "role": "权限",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "247f78ec9b283d8f2d3624ee0c64ff03b54b64d9351936116498fd106ebccdc2"
+      },
+      {
+        "consumer": "Run/time@1",
+        "input": "Manifest/F1@1",
+        "port": "definitions",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "6b7875a0128c572d7cd3ae1dc60c5b80fa7eac7b79a44426bb70fd990ffdc1a3"
+      },
+      {
+        "consumer": "Run/time@1",
+        "input": "Relation/at03@1",
+        "port": "condition.at",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "c90de23305d5cfe173d84705ab7355561cbc3e27603a4c14955e0cc95720156e"
+      },
+      {
+        "consumer": "Run/time@1",
+        "input": "Category/X03.a@1",
+        "port": "node",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "ba3bce5edc7d0e6433742d4034b03e7695c98e477601bac634dcca3724c488bd"
+      },
+      {
+        "consumer": "Run/time@1",
+        "input": "Recording/catalog1@1",
+        "port": "bound-ports",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "7db1a8a7778746febb1524d34bd6cfcf562281eaad37097698c8022c49d3829c"
+      },
+      {
+        "consumer": "Recording/catalog1@1",
+        "input": "Relation/at03@1",
+        "port": "condition.at",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "b1e5767cca29b7deb533290b4843c8ca13d42eede5bbbf215e7383fb4e5f1ec4"
+      },
+      {
+        "consumer": "Recording/catalog1@1",
+        "input": "Relation/at07@1",
+        "port": "condition.at",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "44229ef8c4daa11cf93122cedc3532f8e2824de4920a87764e31073568142bfe"
+      },
+      {
+        "consumer": "Run/time@1",
+        "input": "Category/P03.2@1",
+        "port": "supply.X03.a.1",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "4fffa862eb71472f47ecf1f79ffe807e1499397661d880abf4f97b2e0c5476ba"
+      },
+      {
+        "consumer": "Run/time@1",
+        "input": "Category/P04.1@1",
+        "port": "supply.X03.a.2",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "5384bae91d5355ea6b25372644dcc68ca26b7084341f0fdee3fed4e9185deaf4"
+      },
+      {
+        "consumer": "Run/time@1",
+        "input": "Category/P02.3@1",
+        "port": "supply.X03.a.3",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "2b313fd20d55f6536b6699652e5966a8acee0853f7586d4aba038b5cd2c988fe"
+      },
+      {
+        "consumer": "Run/time@1",
+        "input": "Recording/exception-list@1",
+        "port": "veto",
+        "role": "负查询",
+        "hits": 0,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S",
+          "predicate": "例外",
+          "claim": "ConditionalRule/R@1"
+        },
+        "fingerprint": "1d66ae1f454e7e644a042ae743edba5dd8127acabfe752aaf3b29154e1979a88"
+      },
+      {
+        "consumer": "Run/time@1",
+        "input": "Evidence/received@1",
+        "port": "supply.X03.a.1",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "ea8381ad87a2ed3420e7e3594e6814cfc0a47e9edbac12f3e4cd479bfaae7c84"
+      },
+      {
+        "consumer": "Run/T106@1",
+        "input": "Evidence/received@1",
+        "port": "input.received",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "f955721cbc6393d342387e4711db28c21cf47d6a76908b9544cf4e255f9dbd9b"
+      },
+      {
+        "consumer": "Evidence/received@1",
+        "input": "Recording/prefix@1",
+        "port": "E06.d/receipt",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "fee28e40c299c344a643dce9f8b36b867343c210b115c730554dc83d90a5212a"
+      },
+      {
+        "consumer": "Run/time@1",
+        "input": "Evidence/released@1",
+        "port": "supply.X03.a.3",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "22d3de0703cb37f7ee9fe386b3a9b7cf2534195f67b67c756f27327f73a74c4f"
+      },
+      {
+        "consumer": "Run/T106@1",
+        "input": "Evidence/released@1",
+        "port": "input.released",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "ea894af6a1b725815081cdef2bb844ef5262a5fd46f348fab55eb02519281cc5"
+      },
+      {
+        "consumer": "Evidence/released@1",
+        "input": "Recording/prefix@1",
+        "port": "E06.c",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "d4896bf75fcd919c83044b41092ee30047cff341c0b006dbe3301c42a62d2954"
+      },
+      {
+        "consumer": "Run/time@1",
+        "input": "Evidence/route@1",
+        "port": "supply.X03.a.2",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "df68406f090d04d7bf60d66859c8c64e2f06d647236582410921d33ba43add1b"
+      },
+      {
+        "consumer": "Run/T106@1",
+        "input": "Evidence/route@1",
+        "port": "input.route",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "968943f6f8b0365304eb2caf21a11be92079ea5735a46cbe78ee7b037dec3328"
+      },
+      {
+        "consumer": "Evidence/route@1",
+        "input": "Recording/prefix@1",
+        "port": "E06.b",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "46d5ae2d3d707d67458720aac31022528d87a7d43e5213f76ab8c5a9982a8dbb"
+      },
+      {
+        "consumer": "Run/time@1",
+        "input": "Evidence/goal@1",
+        "port": "supply.X03.a.1",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "0b160d0f6aabcba4cc5b6ead371417bcaa20c22af40eeed80de98798cbb3a6ac"
+      },
+      {
+        "consumer": "Run/T106@1",
+        "input": "Evidence/goal@1",
+        "port": "input.goal",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "020ca257e70dd4312ef0fae4f21bff72155d44e823781c854b37bb0d61f8fb85"
+      },
+      {
+        "consumer": "Evidence/goal@1",
+        "input": "Recording/prefix@1",
+        "port": "E06.a",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "c40c0b0fd8004048e7cc09d023b999aa3b64cc838e43ec6a47bad703c8f7b4b1"
+      },
+      {
+        "consumer": "Run/T106@1",
+        "input": "Recording/G1@1",
+        "port": "duration.check",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "f398ad24b4c5198f72c509003b15eb3e0721b96eeebe624781cc72885f7391df"
+      },
+      {
+        "consumer": "Run/T106@1",
+        "input": "Ruleset/F1-G1@1",
+        "port": "duration.rules",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "7744afbe444ef5a719e1f6a9e8eaa7ed1ed73d97998be87ca5dce1a1eb40aa1a"
+      },
+      {
+        "consumer": "Ruleset/F1-G1@1",
+        "input": "Recording/G1@1",
+        "port": "source",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "5f3e8bf6bf0f4fbcc2123b6bda9c449c41fd79dba9535e8386329269fe4f5050"
+      },
+      {
+        "consumer": "Recording/browse07@1",
+        "input": "Relation/at07@1",
+        "port": "display",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "271e1823552a6d0423017abcfd858b04babf48ce6386130e3fa7398e32d9c033"
+      },
+      {
+        "consumer": "Recording/browse03@1",
+        "input": "Relation/at03@1",
+        "port": "display",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "d99f50deec6d72273dbe3eba8453e77c4bd5dd607ba16f3a92d286f454c5b6fc"
+      },
+      {
+        "consumer": "Recording/browse07@1",
+        "input": "AccessGrant/F1@3",
+        "port": "grant",
+        "role": "权限",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "0274288b269377f255c5e632d9e1e7457457aafe3c55173e211c1c79b1f6bd33"
+      },
+      {
+        "consumer": "Recording/browse03@1",
+        "input": "AccessGrant/F1@3",
+        "port": "grant",
+        "role": "权限",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "c1816c1709b4275a68cd2c951d2b75a354ba93596851df998899946f20c8f44c"
+      },
+      {
+        "consumer": "Recording/raw-time@1",
+        "input": "AccessGrant/F1@3",
+        "port": "grant",
+        "role": "权限",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "47398651d8e20f1c5ea184fe8919a4b41e09ab9b782811c41a3ea1fb4bfdcb8f"
+      },
+      {
+        "consumer": "Relation/at07@1",
+        "input": "ConditionalRule/R@1",
+        "port": "subject",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "37ef62858d87b768e1aa0a4b5f35b8ffa2a286dfbb0084408a516e687399104d"
+      },
+      {
+        "consumer": "Relation/at03@1",
+        "input": "ConditionalRule/R@1",
+        "port": "subject",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "3b8cf900f8ec0c30d0f80c70fe11bae3a27a4724d70b3e87c18f03ad544b5eeb"
+      },
+      {
+        "consumer": "Recording/browse07@1",
+        "input": "Recording/ui07@1",
+        "port": "display",
+        "role": "原始",
+        "hits": 1,
+        "selector": {
+          "workspace": "W",
+          "purpose": "讲解时限",
+          "generation": 3,
+          "build": "G1",
+          "view": "U",
+          "cut_ms": 1512000,
+          "reveal": false,
+          "question": "FG-01/A/1/S"
+        },
+        "fingerprint": "80553cbc5e193471f2cfeea1702bcf14cf82c2ecce16dea4399780ea255113df"
+      }
+    ],
+    "reverse": {
+      "Recording/G1@1": [
+        "DimensionResult/time@1",
+        "FeatureValue/slack@1",
+        "Recording/answer@1",
+        "Recording/raw-time@1",
+        "Ruleset/F1-G1@1",
+        "Run/T106@1",
+        "Run/time@1"
+      ],
+      "Evidence/received@1": [
+        "DimensionResult/time@1",
+        "FeatureValue/slack@1",
+        "Recording/answer@1",
+        "Recording/raw-time@1",
+        "Run/T106@1",
+        "Run/time@1"
+      ],
+      "AccessGrant/F1@3": [
+        "DimensionResult/time@1",
+        "FeatureValue/slack@1",
+        "Recording/answer@1",
+        "Recording/browse03@1",
+        "Recording/browse07@1",
+        "Recording/raw-time@1",
+        "Run/T106@1",
+        "Run/time@1"
+      ],
+      "FeatureDefinition/decision.slack_ms@1": [
+        "ConditionalRule/R@1",
+        "DimensionResult/time@1",
+        "FeatureValue/slack@1",
+        "Recording/answer@1",
+        "Recording/browse03@1",
+        "Recording/browse07@1",
+        "Recording/catalog1@1",
+        "Recording/raw-time@1",
+        "Relation/at03@1",
+        "Relation/at07@1",
+        "Run/T106@1",
+        "Run/time@1"
+      ],
+      "Ruleset/F1-G1@1": [
+        "DimensionResult/time@1",
+        "FeatureValue/slack@1",
+        "Recording/answer@1",
+        "Recording/raw-time@1",
+        "Run/T106@1",
+        "Run/time@1"
+      ],
+      "FactRevision/FG01@1": [
+        "DecisionContext/FG01A@1",
+        "DimensionResult/time@1",
+        "FeatureValue/slack@1",
+        "Opportunity/FG01A@1",
+        "Option/outer@1",
+        "Recording/answer@1",
+        "Recording/raw-time@1",
+        "Run/T106@1",
+        "Run/time@1"
+      ],
+      "Evidence/goal@1": [
+        "DimensionResult/time@1",
+        "FeatureValue/slack@1",
+        "Recording/answer@1",
+        "Recording/raw-time@1",
+        "Run/T106@1",
+        "Run/time@1"
+      ],
+      "Evidence/released@1": [
+        "DimensionResult/time@1",
+        "FeatureValue/slack@1",
+        "Recording/answer@1",
+        "Recording/raw-time@1",
+        "Run/T106@1",
+        "Run/time@1"
+      ],
+      "Evidence/route@1": [
+        "DimensionResult/time@1",
+        "FeatureValue/slack@1",
+        "Recording/answer@1",
+        "Recording/raw-time@1",
+        "Run/T106@1",
+        "Run/time@1"
+      ],
+      "Relation/at07@1": [
+        "DimensionResult/time@1",
+        "Recording/answer@1",
+        "Recording/browse07@1",
+        "Recording/catalog1@1",
+        "Run/time@1"
+      ],
+      "Relation/at03@1": [
+        "DimensionResult/time@1",
+        "Recording/answer@1",
+        "Recording/browse03@1",
+        "Recording/catalog1@1",
+        "Run/time@1"
+      ],
+      "Category/X03.a@1": [
+        "DimensionResult/time@1",
+        "Recording/answer@1",
+        "Run/time@1"
+      ],
+      "ConditionalRule/R@1": [
+        "DimensionResult/time@1",
+        "Recording/answer@1",
+        "Recording/browse03@1",
+        "Recording/browse07@1",
+        "Recording/catalog1@1",
+        "Relation/at03@1",
+        "Relation/at07@1",
+        "Run/time@1"
+      ],
+      "Recording/exception-list@1": [
+        "DimensionResult/time@1",
+        "Recording/answer@1",
+        "Run/time@1"
+      ],
+      "Recording/ui07@1": [
+        "Recording/browse07@1"
+      ]
+    }
+  },
+  "transactions": {
+    "journal": [
+      {
+        "version": 1,
+        "primary": "P07",
+        "placements": [
+          "P03.2",
+          "P07.3"
+        ],
+        "roles": {
+          "P07": "主",
+          "P03": "关联"
+        },
+        "export": "Recording/catalog1@1",
+        "notice": 1
+      },
+      {
+        "version": 2,
+        "primary": "P03",
+        "placements": [
+          "P03.2"
+        ],
+        "roles": {
+          "P03": "主"
+        },
+        "export": "Recording/catalog2@1",
+        "notice": 2
+      },
+      {
+        "version": 3,
+        "primary": null,
+        "placements": [],
+        "roles": {},
+        "export": "Recording/catalog3@1",
+        "notice": 3
+      },
+      {
+        "version": 4,
+        "primary": "P07",
+        "placements": [
+          "P03.2",
+          "P07.3"
+        ],
+        "roles": {
+          "P03": "关联",
+          "P07": "主"
+        },
+        "export": "Recording/catalog4@1",
+        "notice": 4
+      }
+    ],
+    "trials": [
+      [
+        "drop",
+        {
+          "expected": 1,
+          "primary": "P07",
+          "places": [
+            "P03.2"
+          ]
+        },
+        "INVALID",
+        1
+      ],
+      [
+        "move",
+        {
+          "expected": 1,
+          "primary": "P03",
+          "places": [
+            "P03.2"
+          ]
+        },
+        "ABORT",
+        1
+      ],
+      [
+        "move",
+        {
+          "expected": 1,
+          "primary": "P03",
+          "places": [
+            "P03.2"
+          ]
+        },
+        "COMMIT",
+        2
+      ],
+      [
+        "move",
+        {
+          "expected": 1,
+          "primary": "P03",
+          "places": [
+            "P03.2"
+          ]
+        },
+        "REPLAY",
+        2
+      ],
+      [
+        "move",
+        {
+          "expected": 1,
+          "primary": "P03",
+          "places": [
+            "P03.2",
+            "P07.3"
+          ]
+        },
+        "KEY_CONFLICT",
+        2
+      ],
+      [
+        "race",
+        {
+          "expected": 1,
+          "primary": "P07",
+          "places": [
+            "P03.2",
+            "P07.3"
+          ]
+        },
+        "STALE",
+        2
+      ],
+      [
+        "move",
+        {
+          "expected": 1,
+          "primary": "P03",
+          "places": [
+            "P03.2"
+          ]
+        },
+        "UNAVAILABLE",
+        2
+      ],
+      [
+        "move",
+        {
+          "expected": 1,
+          "primary": "P03",
+          "places": [
+            "P03.2"
+          ]
+        },
+        "UNAVAILABLE",
+        2
+      ],
+      [
+        "bad",
+        {
+          "expected": 1,
+          "primary": "P03",
+          "places": [
+            "P03.2"
+          ]
+        },
+        "UNAVAILABLE",
+        2
+      ],
+      [
+        "reset",
+        {
+          "expected": 2,
+          "primary": "P07",
+          "places": [
+            "P03.2",
+            "P07.3"
+          ]
+        },
+        "UNAVAILABLE",
+        2
+      ],
+      [
+        "exit",
+        {
+          "expected": 2,
+          "primary": null,
+          "places": []
+        },
+        "COMMIT",
+        3
+      ],
+      [
+        "new",
+        {
+          "expected": 3,
+          "primary": "P07",
+          "places": [
+            "P03.2",
+            "P07.3"
+          ]
+        },
+        "COMMIT",
+        4
+      ],
+      [
+        "move",
+        {
+          "expected": 1,
+          "primary": "P03",
+          "places": [
+            "P03.2"
+          ]
+        },
+        "REPLAY",
+        4
+      ]
+    ]
+  },
+  "identity": {
+    "term-change": {
+      "from": [
+        "ConditionalRule/R@1"
+      ],
+      "to": [
+        "ConditionalRule/R@2"
+      ],
+      "previous": "ConditionalRule/R@1"
+    },
+    "split": {
+      "from": [
+        "ConditionalRule/legacy@1"
+      ],
+      "to": [
+        "ConditionalRule/R@1",
+        "ConditionalRule/leave@1"
+      ],
+      "relationship": "纠正"
+    },
+    "merge": {
+      "from": [
+        "ConditionalRule/shortA@1",
+        "ConditionalRule/shortB@1"
+      ],
+      "to": [
+        "ConditionalRule/bound@1"
+      ],
+      "relationship": "替代",
+      "before": {
+        "讲解/G1": [
+          "A"
+        ],
+        "练习/G1": [
+          "B"
+        ],
+        "推荐/G1": []
+      },
+      "after": {
+        "讲解/G1": [],
+        "练习/G1": [
+          "B"
+        ],
+        "推荐/G1": []
+      }
+    }
+  }
+}

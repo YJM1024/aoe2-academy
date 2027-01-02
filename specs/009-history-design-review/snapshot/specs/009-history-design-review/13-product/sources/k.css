@@ -1,0 +1,130 @@
+/* 帝国学院 · 009 · 13C1 */
+.k-title{display:grid;gap:6px;margin:22px 0}
+.k-title .eyebrow,.k-detail .eyebrow{color:var(--active)}
+.k-grid{display:grid;grid-template-columns:minmax(0,1fr) var(--rail);gap:var(--gap);margin-bottom:var(--gap)}
+.k-training{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);align-items:start}
+.k-paper{min-width:0;background:var(--surface);padding:clamp(16px,2vw,28px);border:1px solid var(--rule);border-radius:8px;display:flex;flex-direction:column;gap:16px;align-items:stretch}
+.k-paper>button{align-self:flex-start}
+.k-paper>button[type="submit"]{align-self:stretch;min-height:46px}
+.k-training .k-paper{gap:13px}
+.k-training .k-field textarea{min-height:84px}
+.k-detail{padding-top:24px;border-top:3px solid var(--active)}
+.k-detail .k-figure{font-size:1.5rem;line-height:1.32;font-variant-numeric:tabular-nums}
+.k-detail .quiet,.k-short button{color:var(--active);text-decoration:underline;text-underline-offset:4px}
+.k-detail .quiet{padding-inline:0;text-align:left}
+.k-sep{border-top:1px solid var(--rule);margin-top:auto}
+.k-kv{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;padding-block:9px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.k-paper .k-kv+.k-kv{margin-top:-12px}
+.k-kv strong{font-size:1rem}
+.k-map{min-width:0;container-type:inline-size;display:flex;flex-direction:column;overflow:hidden;border-radius:8px;background:var(--surface)}
+.k-maphead{padding:8px 18px;border-bottom:1px solid var(--rule);min-height:54px}
+.k-maphead .bar{font-weight:600}
+.k-maphead svg{color:var(--active)}
+.k-foot{font-size:.875rem;padding:12px 18px;border-top:1px solid var(--rule)}
+
+.k-start{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--gap);margin-bottom:var(--gap)}
+.k-start .k-paper:first-child{border-top:3px solid var(--active)}
+.k-plot{display:grid;gap:14px;background:radial-gradient(circle at 50% 50%,#1c464b6b,transparent 48%),radial-gradient(#2a4053 .8px,transparent 1px) 0 0/19px 19px,var(--page);padding:14px;align-content:center;flex-grow:1}
+.k-node{display:flex;align-items:flex-start;text-align:left;flex-direction:column;gap:4px;padding:12px;background:var(--raised);box-shadow:none;min-height:92px;width:100%}
+.k-node>span,.k-node>small{display:block;font-size:.875rem;font-weight:500;color:var(--muted)}
+.k-node>span{color:var(--blue)}
+.k-node strong{font-size:1.0625rem;line-height:1.45}
+.k-node:is(:hover,[aria-pressed=true]){border-color:var(--active);background:var(--selected);color:var(--ink)}
+.k-node[aria-pressed=true]{box-shadow:inset 4px 0 var(--active)}
+.k-n0{border:2px solid var(--active);background:var(--selected);padding:14px}
+.k-n0 span,.k-n0 small{color:var(--active)}
+.k-neighbor,.k-relations{display:grid;gap:6px;align-items:center;min-width:0}
+.k-edge{padding:7px 8px;font-size:.875rem;background:var(--page);color:var(--active);min-width:52px;min-height:44px;flex-direction:column;gap:4px;line-height:1.3}
+.k-edge[aria-pressed=true]{background:var(--selected);border-color:var(--active)}
+.k-edge.k-neg{border:2px dashed var(--caution);color:var(--caution)}
+.k-edge .k-sentence{color:var(--muted);font-weight:400;line-height:1.55}
+.k-arrow,.k-mode{display:none}
+.k-foot{display:grid;gap:8px}
+.k-control,.k-probe+.k-paper,.k-others{margin-block:var(--gap)}
+.k-choices .k-field{max-width:100%}
+#k-payment{display:grid;gap:16px}
+#k-first{display:grid;gap:8px}
+.k-probe>.k-detail{align-self:start}
+.k-trace{justify-content:flex-start;text-align:left}
+@container (min-width:640px) and (min-width:40rem){
+ :root:not(.lists) .k-mode{display:block}
+ :root:not(.lists) .k-map:not(.k-linear) .k-plot{grid-template-columns:minmax(222px,286px) minmax(144px,208px) minmax(222px,286px);grid-template-rows:1fr 1fr;align-items:center;justify-content:center;gap:24px 8px}
+ :root:not(.lists) .k-map:not(.k-linear) .k-n0{grid-row:1/3;grid-column:2}
+ :root:not(.lists) .k-map:not(.k-linear) .k-neighbor{grid-template-columns:minmax(144px,1fr) 72px}
+ :root:not(.lists) .k-map:not(.k-linear) .k-p2{grid-column:1;grid-row:2}
+ :root:not(.lists) .k-map:not(.k-linear) :is(.k-p3,.k-p4){grid-column:3;grid-template-columns:72px minmax(144px,1fr)}
+ :root:not(.lists) .k-map:not(.k-linear) :is(.k-p3,.k-p4) .k-relations{order:-1}
+ :root:not(.lists) .k-map:not(.k-linear) .k-sentence{display:none}
+ :root:not(.lists) .k-map:not(.k-linear) .k-arrow{display:block;font-size:1.25rem;line-height:1}
+ :root:not(.lists) .k-map:not(.k-linear) .k-edge.k-neg .k-arrow::before{content:'⊣'}
+}
+.k-dir{gap:12px}
+.k-search,.k-choices{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px}
+.k-search .k-field{flex:1 1 205px}
+.k-search .k-grow{flex:2 1 222px}
+.k-field{min-width:0;display:flex;flex-direction:column;gap:6px;font-weight:500;line-height:1.5}
+.k-field :is(textarea,select,input){width:100%;min-height:44px;font-weight:400}
+.k-field textarea{resize:vertical}
+.k-choices .k-field{flex:1 1 42%;min-width:min(100%,204px)}
+.k-result{display:grid;align-items:center;gap:12px;grid-template-columns:72px minmax(0,1fr) auto;border-top:1px solid var(--rule);padding-top:12px}
+.k-result p{font-size:.925rem}
+.k-result b{font-size:1rem}
+.k-result small{font-size:.82rem}
+.k-short{font-size:.875rem;border-bottom:1px solid var(--rule);padding-bottom:8px}
+.k-order{padding:12px;background:var(--page)}
+.k-role{margin-bottom:18px}
+.k-events{list-style:none;display:grid;gap:0;padding:0;margin-left:10px;border-left:2px solid var(--rule)}
+.k-events li{position:relative;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:10px 0 10px 20px;font-size:1rem}
+.k-events li:before{content:"";position:absolute;left:-6px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--active)}
+.k-events b{color:var(--active)}
+.k-reason{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:959.98px){
+ .k-grid{grid-template-columns:minmax(0,1fr)}
+ .k-training{grid-template-columns:minmax(0,1fr)}
+ .k-title{margin:16px 0}
+}
+@media(max-width:759.98px){
+ .k-result{grid-template-columns:minmax(0,1fr);gap:4px}
+ .k-maphead,.k-foot,.k-plot{padding-inline:12px}
+ .k-switch{gap:4px}
+ .k-switch button{padding-inline:8px;min-height:44px}
+ .k-title p{font-size:.9375rem}
+ .k-link{gap:6px}
+ .k-edge{flex-direction:column;justify-content:center;gap:1px}
+ .k-short{gap:4px}
+ .k-short button{padding-inline:6px}
+ .k-choices .k-field{min-width:100%}
+ .k-paper{gap:12px}
+ .k-training .k-paper{padding:14px}
+ .k-grid .k-detail{gap:10px}
+ .k-events li{font-size:.9375rem}
+ .mod-k .subnav button{padding-inline:8px}
+}
+
+
+@media(min-width:960px){.k-detail .k-graph-back{display:none}}
+
+.k-start{grid-template-columns:minmax(0,1fr) var(--rail)}
+.k-headmap{display:grid;gap:18px;min-width:0;padding:clamp(14px,2vw,26px);border-radius:8px;container-type:inline-size;background:radial-gradient(#324752 0.65px,transparent 0.85px) 0 0/21px 21px,var(--surface)}
+.k-headmap .split span,.k-headmap small{color:var(--muted)}
+.k-reasoning{display:grid;grid-template-columns:minmax(0,1fr) minmax(42px,16%) minmax(0,1fr);gap:16px 0;align-items:center}
+.k-reasoning button{width:100%;min-height:74px;background:var(--raised);display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 10px;justify-items:start;padding:10px 16px;text-align:left}
+.k-reasoning button:hover{background:var(--hover);border-color:var(--active)}
+.k-reasoning button strong{font-size:1.0625rem}
+.k-reasoning button span{grid-column:2;color:var(--muted);font-weight:400}
+.k-reasoning button svg{color:var(--blue)}
+.k-reasoning button:nth-child(2){grid-area:2/1}
+.k-reasoning button.k-yield{grid-area:1/3/3/4;color:var(--active);background:var(--selected);border-color:var(--active)}
+.k-yield svg{color:var(--active)}
+.k-converge{grid-area:1/2/3/3;fill:none;stroke:var(--active);stroke-width:2px;width:100%;height:100%}
+.k-converge path{vector-effect:non-scaling-stroke}
+@container (max-width:31rem){
+ .k-reasoning{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+ .k-reasoning button{grid-template-columns:1fr;padding:10px;align-self:stretch;justify-items:center;text-align:center}
+ .k-reasoning button span{grid-column:1}
+ .k-reasoning button:nth-child(2){grid-area:1/2}
+ .k-reasoning button.k-yield{grid-area:3/1/4/3}
+ .k-converge{grid-area:2/1/3/3;justify-self:center;width:36px;height:95%;min-height:36px;transform:rotate(90deg)}
+}
+@media(max-width:959.98px){.k-start{grid-template-columns:minmax(0,1fr)}}
+

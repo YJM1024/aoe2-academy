@@ -1,0 +1,121 @@
+/* 帝国学院 · 009 · 13C1 */
+body.day{background:#f3f5f3}
+.reset{min-height:100svh;display:grid;place-content:center;gap:20px}
+[hidden]{display:none!important}
+#main:focus:not(:focus-visible),#ptitle:focus:not(:focus-visible){outline:none}
+#pbody .stack{gap:14px}
+#pbody input{min-width:0;max-width:100%}
+#panel .panel-head{flex-wrap:wrap;gap:8px}
+#panel .panel-head .bar{margin-left:auto}
+#ptitle{min-width:0;flex:1 1 10em}
+#term{flex:none;width:100%;min-height:44px}
+#main .late{color:var(--active);padding-block:6px}
+:focus-visible{scroll-margin-block:120px}
+@media(max-width:759px){.context .row-sub .bar{flex-wrap:wrap}}
+@media(max-height:599px){:focus-visible{scroll-margin-block:55px}}
+
+/* 统一命中区域，密度只影响信息与留白。 */
+:where(button,summary,select,input,[role=button]){min-height:44px;min-width:44px}
+:where(input,button,summary,textarea,select,[role=button]){min-width:44px!important}
+:where(input,textarea,select){font-size:1rem}
+:where(label:has(>input:is([type=checkbox],[type=radio]))){display:inline-flex;align-items:center;gap:4px}
+:where(input:is([type=checkbox],[type=radio])){
+  appearance:none;display:inline-grid;place-items:center;
+  width:44px;height:44px;vertical-align:middle;margin:0;
+}
+input:is([type=checkbox],[type=radio]):not(.lesson-form *)::before{
+  content:"";display:grid;place-items:center;width:21px;height:21px;
+  background:var(--surface);color:var(--on-active);border:2px solid var(--control);border-radius:4px;
+}
+input[type=radio]::before{border-radius:50%}
+input:is([type=checkbox],[type=radio]):checked::before{background:var(--active);border-color:var(--active)}
+input[type=checkbox]:checked:not(.lesson-form *)::before{content:"✓";font-size:1rem;font-weight:700;line-height:1}
+input[type=radio]:checked::before{box-shadow:inset 0 0 0 3px var(--surface)}
+:where(button.quiet){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+:where(input[type=range]){min-width:44px}
+:where(input,button,select,textarea,a,summary,[tabindex]):focus-visible{outline:2px solid var(--active);outline-offset:2px}
+:where(input,button,select,textarea,summary):focus-visible{box-shadow:0 0 0 2px var(--surface)}
+:root.compact:not(.large) .stack{gap:10px}
+:root.compact:not(.large) .subnav{margin-bottom:8px}
+:root.compact:not(.large) :where(th,td){height:36px;padding-block:6px}
+:root.compact:not(.large) .bar{gap:4px}
+:root.compact:not(.large) #pbody{padding-block:12px}
+@media(forced-colors:active){
+  :where(input:is([type=checkbox],[type=radio])){appearance:auto}
+  input:is([type=checkbox],[type=radio])::before{display:none}
+  :focus-visible{outline:2px solid Highlight!important}
+}
+
+/* 13C1 二版。窄屏的同一导航可随文置底。宽屏的共享任务独占一栏，
+   应用区域和提示各自收窄，不在可操作的底页上盖一层。 */
+#app > nav.bottom{position:static;margin-top:auto}
+:root:has(#app > nav.bottom){--bottom-clear:0px}
+@media(max-width:759.98px){
+  :root.large nav.bottom a{font-size:.8125rem;min-width:0}
+  :root.large .row-top{row-gap:4px}
+}
+@media(max-width:959.98px){
+  #panel{width:100%;margin:auto 0 0;max-width:100%;max-height:94dvh;border-radius:8px 8px 0 0}
+}
+@media(min-width:960px){
+  :root.has-dock{--dock-width:var(--rail)}
+  :root.has-dock #app{width:calc(100% - var(--dock-width));--gap:16px;--pad:20px}
+  :root.has-dock #toast{left:calc((100% - var(--dock-width)) * .5);max-width:calc(100% - var(--dock-width) - 24px)}
+  #panel.docked{
+    position:fixed;inset:0 0 0 auto;z-index:40;margin:0;
+    width:var(--dock-width);height:100dvh;max-height:100dvh;
+    border:none;border-inline-start:1px solid var(--control);border-radius:0;
+    box-shadow:none;overscroll-behavior:contain;scrollbar-gutter:stable;
+    scroll-padding-block:138px 16px
+  }
+  #panel.docked .panel-head{gap:8px;padding:12px 16px}
+  #panel.docked #ptitle{flex-basis:6rem}
+  #panel.docked .panel-head .bar{gap:4px;justify-content:end}
+  #panel.docked .panel-head button{padding-inline:8px}
+  #panel.docked #pbody{padding:16px 16px 32px}
+  #panel.docked :where(input,textarea,select,button,form,details,fieldset){max-width:100%}
+  #panel.docked .sheet{width:100%}
+  :root.has-dock .row-top{gap:4px 12px}
+  :root.has-dock .top>a{padding-inline:8px;gap:6px}
+  :root.has-dock .tools .access span{display:none}
+  :root.has-dock .m-stage{
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:auto auto auto auto;
+    grid-template-areas:"score view" "map map" "rail rail" "inspect inspect"
+  }
+  :root.has-dock .m-stage .m-widectl{display:none}
+  :root.has-dock .m-inspect{margin-top:16px}
+  :root.has-dock .m-stage .m-inspect .bar{gap:8px}
+  :root.has-dock :is(.m-cols,.m-study,.mr-paper,.k-start,.k-grid,.b-grid,.w-layout){grid-template-columns:minmax(0,1fr)}
+  :root.has-dock .w-index{grid-column:1/-1}
+}
+@media(min-width:960px) and (max-width:1199.98px){
+  :root.has-dock #app{--pad:16px}
+  :root.has-dock .top>a{padding-inline:6px;gap:4px}
+  :root.has-dock .top>a .ic{display:none}
+  :root.has-dock .row-top{gap:4px 8px}
+  :root.has-dock .mast .brand{font-size:1rem;gap:4px}
+  :root.has-dock .tools .demo{margin-right:0}
+  :root.has-dock :is(.w-pair,.mr-grid,.mr-tower,.w-feature){grid-template-columns:minmax(0,1fr)}
+  :root.has-dock .m-stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"view" "score" "map" "rail" "inspect"}
+  :root.has-dock .m-view{justify-content:start}
+}
+@media(min-width:960px) and (max-height:599.98px){
+  #panel.docked .panel-head{padding-block:8px}
+}
+
+/* 回到原任务时，鼠标与键盘都标出实际焦点。两像素隔离带与两像素环
+   对应 shell 回位测量的四像素外沿。焦点离开后恢复控件原样。 */
+#panel .task-return:focus{
+  outline:2px solid var(--active);
+  outline-offset:2px;
+  box-shadow:0 0 0 2px var(--surface);
+}
+@media(forced-colors:active){
+  #panel .task-return:focus{outline-color:Highlight;box-shadow:none}
+}
+
+/* 中宽度下实到的地点说明占三行，为两排入口留出一行焦点环的余量。 */
+@media(min-width:960px) and (max-width:1199.98px){
+  .m-stage.m-arrival .m-inspect{gap:12px}
+}

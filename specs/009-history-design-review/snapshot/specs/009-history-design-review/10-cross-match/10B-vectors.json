@@ -1,0 +1,60 @@
+{
+  "scope": "synthetic-only",
+  "requests": [
+    {"wire":"study/1","key":"b1","op":"compare","study":"R-CROSS","rev":"V1","snapshot":"Cross-1","body":{"plan":"terrain-1","view":"summary"}},
+    {"wire":"study/1","key":"b2","op":"compare","study":"R-CROSS","rev":"V1","snapshot":"Cross-1","body":{"plan":"terrain-1","view":"member","id":"C009"}},
+    {"wire":"study/1","key":"b3","op":"compare","study":"R-BENCH","rev":"V1","snapshot":"Bench-1","body":{"plan":"reference-1","view":"summary"}},
+    {"wire":"study/1","key":"b4","op":"compare","study":"R-SERIES","rev":"V1","snapshot":"Series-1","body":{"plan":"draft-1","view":"summary"}},
+    {"wire":"study/1","key":"b5","op":"compare","study":"R-SERIES","rev":"V1","snapshot":"Series-1","body":{"plan":"draft-2","view":"summary"}}
+  ],
+  "terrain": {
+    "strata": ["open","closed"], "arms": ["X","Y"], "weights": [[1,2],[1,2]],
+    "fixed": {"slot":"1","opportunity":"A","map":"river","build":"G1","role":"defender","own_civ":"A","opp_civ":"B","opponent_band":"high","unit":"riders","stage":"castle"},
+    "opponent_test": {"strong":[[0,2],[1,10]],"weak":[[8,10],[2,2]]}
+  },
+  "reference": {
+    "target":"T", "closed_window_ms":[0,60000],
+    "dimensions":["build","rules","map","terrain","role","band","opponent_band","anchor","unit","method"],
+    "expected":["G1","play-1","river","open","defender","high","high","castle","ms","clock-1"],
+    "columns":["match","deviations","seat_elapsed_ms"],
+    "rows":[
+      ["T",{},[15000]],["T",{},[15000]],["TA",{},[1000]],["TB",{"build":"G2"},[2000]],["TC",{},[3000]],
+      ["A",{},[10000,10000]],["B",{},[20000]],["C",{},[30000]],
+      ["D",{"band":null},[25000]],["E",{"opponent_band":"mid"},[5000]],["F",{"rules":"other"},[9000]],
+      ["G",{"role":"support"},[20000]],["H",{"terrain":"closed"},[18000]],["I",{},[null]],
+      ["J",{"unit":"s"},[15]],["K",{"map":"forest"},[1000]],["L",{"anchor":null},[11000]],["M",{"method":"clock-2"},[5000]]
+    ],
+    "links":[["T","TA","series"],["TA","TB","material"],["TB","TC","series"]],
+    "multi_seat":[[1,2],[0,1],null],
+    "seat_weights":[2,1,1],
+    "interval_test_ms":[11000,12000,13000,14000,15000,16000,17000,18000,19000,20000,21000,22000],
+    "min_groups":8, "min_valid":950
+  },
+  "series": {
+    "event":"E","stage":"qualifier","schedule":{"R":[1,2,3],"Q":[1,2]},
+    "columns":["slot","party","player","seat","role","map","civ","anchor_ms","coverage_ms","payments","prior_observation","seen_wall_s","choice_wall_s","legal_wood"],
+    "facts":[
+      ["R1","blueR","uR","left","wing","open","A",600000,120000,[[610000,60],[720000,70]],"pressure",720,0,[60,140]],
+      ["R2","blueR","uR","right","wing","open","B",580000,120000,[[582000,80],[612000,60]],"slow",1720,1000,[60,100,140]],
+      ["R3","blueR","uR","left","wing","open","B",620000,120000,[[642000,100]],null,null,2000,[100,140]],
+      ["Q1","blueQ","uQ","left","wing","open","B",580000,120000,[[582000,80],[612000,60]],"no_slow",720,0,[60,100,140]],
+      ["Q2","blueQ","uQ","right","wing","open","B",620000,120000,[[642000,100]],null,null,1000,[100,140]]
+    ],
+    "observation_scan":{"R1":"full","R2":"full","Q1":"full"},
+    "wood_scan":{"R1":"full","R2":"full","R3":"full","Q1":"full","Q2":"full"},
+    "teammate_picks":{"R1":{"party":"blueR","scan":"full","picks":[["vR","B"]]}},
+    "common":{"build":"G1","rule":"play-1","opp_civ":"C","opp_role":"wing","band":"high","opp_band":"high","terrain":"flat","spawn":"equivalent-1","anchor":"feudal","window_ms":120000,"unit":"wood","method":"paid-1","purpose":"defense"},
+    "control_required":{"map":"open","role":"wing","civ":"B"},
+    "context_changes":{},
+    "columns_draft":["turn","actor","field","operation","value"],
+    "drafts":{
+      "R1":[[1,"blueR","map","pick","open"],[2,"blueR","civ","pick","A"]],
+      "R2":[[1,"redR","map","ban","forest"],[2,"blueR","map","pick","open"],[3,"blueR","civ","pick","B"]],
+      "R3":[[1,"blueR","map","pick","open"],[2,"blueR","civ","pick","B"]],
+      "Q1":[[1,"redQ","map","ban","forest"],[2,"blueQ","map","pick","open"],[3,"blueQ","civ","pick","B"]],
+      "Q2":[[1,"blueQ","map","pick","open"],[2,"blueQ","civ","pick","B"]]
+    },
+    "plans":{"draft-1":{"no_repeat":true,"repeat_scope":"player","read":["R1","R2"]},"draft-2":{"no_repeat":false,"repeat_scope":"none","read":["R1","R2","R3","Q1","Q2"]}},
+    "pools":{"map":["forest","open"],"civ":["A","B"]}
+  }
+}

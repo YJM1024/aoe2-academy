@@ -1,0 +1,19 @@
+{
+ "config":{"input":{"wood":100,"schema":1,"speed":"1.50"},"expected":"{\"schema\":1,\"speed\":\"1.5\",\"wood\":100}"},
+ "tech":{"work_s":[12,20,30],"food":[40,50,0],"gold":[0,0,60],"expected":[[42,62,90,60],[30,50,50,60]],"D":[45,0,100]},
+ "operator":{"base":10,"plus":2,"ratio":[3,2],"round_base":5,"expected":[18,17,14,15]},
+ "combat":{"attack":[8,6],"armor":[3,2],"upgrade":[5000,2],"times":[4999,5000],"expected":[13,7,16,10]},
+ "bonus":{"base":8,"plus":2,"roots":["p1","p1","p2"],"expected":[10,12,10]},
+ "observed":{"times":[1144065,1147224,1148225,1008202,1009008,1009021],"expected":[3159,1001,819,13]},
+ "wood":{"events":[200,100,75,20,40,36],"expected":[175,135,36,4,171,[60,135]]},
+ "map":{"sources":["s1","s1","s2","s3","failed","redrawn"],"distances":{"s1":[10,12],"s2":[15,"blocked"],"s3":[11,null]},"spawn_gap":{"s1":30,"s2":42,"s3":null},"expected":[3,6,5,2,0.75,0.8,36,1],"seeds":{"s1":101,"s2":202,"s3":303,"s4":101},"fingerprints":{"s1":"layout1","s2":"layout2","s3":"layout3","s4":"layout1"}},
+ "mode":{"a":90000,"b":[[91000,91000],[90000,90000],[89000,91000]],"expected":["A","tie","unknown"]},
+ "intake":{"expected":{"transmissions":[5,1,1,1],"lines":[5,1,1],"children":[2,2,2,2],"facts":{"G1.U.duration":[[2000],["alpha","beta"]],"G1.V.power":[[5,6],["beta","gamma"]],"G2.V.duration":[[1000],["eps"]]},"withdrawn":["6"]}},
+ "logic":{"success":[true,false],"plus":["G1","G2"],"minus":["G2","G3"],"expected":[true,false,["G2"]]},
+ "cost":{"cap":12,"hold":8,"request":6,"receipts":[["failed",3],["done",5],["done",5],["correction",-1]],"roots":4,"approved":2,"expected":[false,7,1750,3.5]},
+ "extra":{"penalty_ms":[0,6000,6001],"expected":[[6000,4,6,3,5],[0,4,6,3,5],[-1,4,5,3,4]]},
+ "rights":{"fields":["G1.outer","G1.short","G2.outer","G2.short"],"expected":[[42000,18000,50000,18000],[42000,18000,null,18000],[null,null,null,null],[null,null,null,null],[42000,null,null,null]]},
+ "visible":{"raw":["a","b","c","d","e"],"hidden":["b"],"future":["d"],"expected":[["a","c"],["e"]]},
+ "partial":{"progress_s":5,"committed_food":40,"expected":[37,57,50,60]},
+ "fork":{"right_speed":4,"expected":[-2000,23000]}
+}

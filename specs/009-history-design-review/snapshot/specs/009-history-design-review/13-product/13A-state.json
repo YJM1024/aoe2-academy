@@ -1,0 +1,178 @@
+{
+  "tutorial": "W 合成教学域，时序测试。字段名称为适配标记，密钥、服务端票据及私有内容均不在文件中。",
+  "intent": {
+    "from": "B02",
+    "to": "M04",
+    "action": "returnOrigin",
+    "source": {
+      "kind": "Branch",
+      "id": "try1",
+      "revision": 1
+    },
+    "focusRef": {
+      "kind": "Event",
+      "id": "E08",
+      "revision": 1
+    },
+    "field": "arrived",
+    "viewKey": "v7",
+    "returnKey": "A",
+    "request": "r42",
+    "epoch": 7
+  },
+  "A": {
+    "space": "W",
+    "person": "教甲",
+    "slot": "A",
+    "purpose": "赛后回顾",
+    "page": "M04",
+    "ref": {
+      "kind": "Event",
+      "id": "E08",
+      "revision": 1
+    },
+    "field": "arrived",
+    "match": "FG-01",
+    "build": "G1",
+    "versions": {
+      "facts": "F1",
+      "analysis": "T1",
+      "definition": "V1",
+      "report": "R1"
+    },
+    "question": "FG-01/A/1/S",
+    "branch": "observed",
+    "clock": "game-ms",
+    "at": 1582000,
+    "order": "到场登记后",
+    "item": "四骑到齐",
+    "pov": "赛后",
+    "cutoff": 1680000,
+    "coordinate": "渡口教学图@1",
+    "selection": [
+      "a9@1",
+      "a10@1",
+      "a11@1",
+      "a12@1"
+    ],
+    "track": "A",
+    "scene": "渡口"
+  },
+  "Tdiff": {
+    "field": "started",
+    "at": 1540000,
+    "item": "四骑实启",
+    "order": "受理后实启",
+    "scene": "西坡"
+  },
+  "guards": [
+    "caller",
+    "active",
+    "requested",
+    "source",
+    "target",
+    "recipient",
+    "channel",
+    "use",
+    "published",
+    "phase",
+    "release",
+    "receipt"
+  ],
+  "packet": {
+    "slot": "time",
+    "epoch": 7,
+    "request": "r42",
+    "condition": "c7",
+    "target": "A",
+    "snapshot": "s4",
+    "grant": 3
+  },
+  "result": {
+    "request": "r42",
+    "epoch": 7,
+    "state": "OK",
+    "snapshot": "s4",
+    "projection": {
+      "purpose": "赛后回顾",
+      "page": "M04",
+      "at": 1582000,
+      "clock": "game-ms",
+      "event": "E08",
+      "field": "arrived",
+      "item": "四骑到齐",
+      "source": "FG-01/F1/E08",
+      "unit": "ms",
+      "cutoff": 1680000,
+      "build": "G1",
+      "slot": "A"
+    },
+    "focus": "arrived",
+    "next": null
+  },
+  "dependencies": {
+    "endpoints": [
+      "E08",
+      "after"
+    ],
+    "handoverGap": [
+      "E08",
+      "E06.a",
+      "after"
+    ],
+    "breachGap": [
+      "E08",
+      "E09",
+      "after"
+    ],
+    "initial": [
+      "E06.a",
+      "E06.d",
+      "free",
+      "road",
+      "prefix",
+      "G1",
+      "lesson"
+    ],
+    "branch": [
+      "initial",
+      "scenario"
+    ],
+    "difference": [
+      "G1",
+      "G2",
+      "compare"
+    ],
+    "otherBuild": [
+      "G2",
+      "wiki"
+    ],
+    "gapAnswer": [
+      "E06.a",
+      "free",
+      "road",
+      "prefix",
+      "F1-withdraw",
+      "G1",
+      "gap-use",
+      "explicit"
+    ]
+  },
+  "write": {
+    "space": "W",
+    "caller": "教甲",
+    "operation": "保存报告位置",
+    "key": "q",
+    "body": {
+      "purpose": "本人续读",
+      "target": {
+        "kind": "Report",
+        "id": "R1",
+        "revision": 1
+      },
+      "folder": "slot-1",
+      "expect": 1,
+      "chapter": 2
+    }
+  }
+}

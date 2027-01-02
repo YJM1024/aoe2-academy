@@ -1,0 +1,25 @@
+128 组布局 [ 759, 820, '#W01', 'H1', undefined ] locator.tap: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('#w-mobile summary')[22m
+[2m    - locator resolved to <summary>专题目录</summary>[22m
+[2m  - attempting tap action[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+
+    at ./specs/009-history-design-review/13-product/checks/screen.cjs:136:25
+    at async scenario (./specs/009-history-design-review/13-product/checks/screen.cjs:105:10)
+    at async module.exports (./specs/009-history-design-review/13-product/checks/screen.cjs:112:21)
+    at async run (./specs/009-history-design-review/13-product/checks/run.cjs:63:4)
+    at async ./specs/009-history-design-review/13-product/checks/run.cjs:81:28
+失败 screen 1440 f30aca5907b97132b2c91c06f9c2ff1460fa8e0bf85a7596d4abb86ab3ef7a14 file://./specs/009-history-design-review/13-product/index.html#M04 [] {"id":"AC103","label":"H2 第 12 次 · 1440×900 · 导航位置与宽度、标题栏、正文坐标、底栏及余量","viewport":[1440,900],"route":"#M04","heading":"双汊渡口","focus":["BUTTON","","access","资料范围与设置"],"kind":"check","actual":{"navAt":"top","navWidth":[130,134,130,113],"header":["sticky",57,45],"mOrder":[163,312,308,247],"footer":null,
+./aoe13-screen-38578-fail.png
+AssertionError [ERR_ASSERTION]: 有场景退回 128 组布局
++ actual - expected
+
++ [
++   '128 组布局'
++ ]
+- []
+
+    at module.exports (./specs/009-history-design-review/13-product/checks/screen.cjs:785:10)
+    at async run (./specs/009-history-design-review/13-product/checks/run.cjs:63:4)
+    at async ./specs/009-history-design-review/13-product/checks/run.cjs:81:28

@@ -1,0 +1,50 @@
+{
+  "teaching": {
+    "case-rule": {
+      "case": {"kind": "Case", "id": "case1", "revision": 1},
+      "association": "FG-01/A",
+      "build": {"kind": "GameBuild", "id": "G1", "revision": 1},
+      "rule": {"kind": "GameRule", "id": "outer1", "revision": 1},
+      "book": {"kind": "Recording", "id": "book1", "revision": 1},
+      "source": {"kind": "Recording", "id": "fg1", "revision": 1},
+      "match": "FG-01",
+      "perspective": "seat1",
+      "at_ms": 1512000,
+      "cutoff_ms": 1512000,
+      "map": {"kind": "MatchMap", "id": "map1", "revision": 1},
+      "subject": {"kind": "GameObject", "id": "lead", "revision": 1},
+      "generation": 2,
+      "track": "observed",
+      "rights": ["wiki", "match"],
+      "classroom": true
+    },
+    "case-material": {
+      "member": "/routeMembers/0",
+      "layout": "/layouts/G1/outer_u",
+      "rules": "/rules",
+      "word": "/words/G1/3",
+      "vocabulary": "/vocabulary/3",
+      "alias": "/commonAliases/0",
+      "entry": {
+        "aliases": ["/commonAliases/0"], "code": "outer", "id": "outer1",
+        "kind": "GameRule", "meaning": "外路距离与通行规则",
+        "modes": ["standard"], "name": "外路", "revision": 1
+      },
+      "index": ["G1", "GameRule", "outer1", "outer", "zh-CN", "外路"],
+      "alias_row": ["GameRule", "outer1", "zh-CN", "外圈", "outerAlias"],
+      "course": {
+        "ref": {"kind": "GameRule", "id": "outer1", "revision": 1},
+        "unit": "illustrative_distance",
+        "distance": 84,
+        "rules": {
+          "speed_u_per_s": 2,
+          "preparation_ms": 0,
+          "party": 4,
+          "motion": "same_speed_clear_outer",
+          "rounding": "ceil_ms",
+          "endpoint": "inclusive"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,374 @@
+{
+  "schema": "09-transfer/1",
+  "scope": "synthetic-only",
+  "sessions": {
+    "s1": {
+      "subject": "research-service",
+      "tenant": "demo",
+      "epoch": 1,
+      "purpose": "study",
+      "scope": [
+        "observed-prefix",
+        "observed-action",
+        "observed-result",
+        "observed-global"
+      ]
+    },
+    "s2": {
+      "subject": "research-service",
+      "tenant": "demo",
+      "epoch": 2,
+      "purpose": "study",
+      "scope": []
+    },
+    "s3": {
+      "subject": "research-service",
+      "tenant": "demo",
+      "epoch": 3,
+      "purpose": "study",
+      "scope": [
+        "observed-prefix"
+      ]
+    },
+    "s4": {
+      "subject": "research-service",
+      "tenant": "demo",
+      "epoch": 4,
+      "purpose": "study",
+      "scope": [
+        "observed-action"
+      ]
+    },
+    "s5": {
+      "subject": "research-service",
+      "tenant": "demo",
+      "epoch": 5,
+      "purpose": "study",
+      "scope": [
+        "observed-prefix",
+        "observed-action",
+        "observed-result"
+      ]
+    },
+    "s6": {
+      "subject": "research-service",
+      "tenant": "demo",
+      "epoch": 6,
+      "purpose": "study",
+      "scope": [
+        "observed-prefix",
+        "observed-action",
+        "observed-result",
+        "observed-global"
+      ]
+    }
+  },
+  "request": {
+    "key": "q1",
+    "wire": "09-transfer/1",
+    "study": "R-FERRY",
+    "actor": "A",
+    "match": "FG-01",
+    "task_root": "FG-01/A/1",
+    "question": "FG-01/A/1/S",
+    "build": "G1",
+    "fact": "F1",
+    "branch": "observed",
+    "part": "prefix",
+    "use": "study",
+    "source": "a",
+    "window": 1
+  },
+  "response": {
+    "code": "OK",
+    "key": "q1",
+    "epoch": 1,
+    "edition": "FG-01/F1",
+    "part": "prefix",
+    "row": {
+      "subject": "A",
+      "task_root": "FG-01/A/1",
+      "question": "FG-01/A/1/S",
+      "members": [
+        "a9",
+        "a10",
+        "a11",
+        "a12"
+      ],
+      "clock": "game-ms",
+      "prior": {
+        "goal_ms": 1488000,
+        "deadline_ms": 1560000,
+        "inclusive": true,
+        "delivered_ms": 1512000,
+        "release_ms": 1512000,
+        "route": "S",
+        "travel_ms": 42000,
+        "guaranteed": true,
+        "evidence": [
+          "E06.a",
+          "E06.b",
+          "E06.c",
+          "E06.d"
+        ]
+      }
+    },
+    "gaps": []
+  },
+  "action": {
+    "code": "OK",
+    "key": "q2",
+    "epoch": 1,
+    "edition": "FG-01/F1",
+    "part": "action",
+    "row": {
+      "subject": "A",
+      "task_root": "FG-01/A/1",
+      "question": "FG-01/A/1/S",
+      "members": [
+        "a9",
+        "a10",
+        "a11",
+        "a12"
+      ],
+      "clock": "game-ms",
+      "after": {
+        "ordered_ms": 1540000,
+        "accepted_ms": 1540000,
+        "started_ms": 1540000,
+        "coverage_closed_ms": [
+          1512000,
+          1540000
+        ],
+        "evidence": [
+          "E08.query",
+          "E08.order",
+          "E08.accept",
+          "E08.start"
+        ]
+      }
+    },
+    "gaps": []
+  },
+  "cases": [
+    [
+      "s1",
+      {},
+      "OK"
+    ],
+    [
+      "s1",
+      {},
+      "OK"
+    ],
+    [
+      "s1",
+      {
+        "key": "q2",
+        "part": "action"
+      },
+      "OK"
+    ],
+    [
+      "s1",
+      {
+        "key": "q8",
+        "part": "result"
+      },
+      "OK"
+    ],
+    [
+      "s1",
+      {
+        "key": "q9",
+        "part": "global"
+      },
+      "OK"
+    ],
+    [
+      "s1",
+      {
+        "part": "action"
+      },
+      "KEY_CONFLICT"
+    ],
+    [
+      "s1",
+      {
+        "key": "q3",
+        "fact": "F0"
+      },
+      "VERSION_CONFLICT"
+    ],
+    [
+      "s1",
+      {
+        "key": "q4",
+        "actor": "unknown"
+      },
+      "AMBIGUOUS"
+    ],
+    [
+      "s1",
+      {
+        "key": "q5",
+        "branch": "simulation"
+      },
+      "BAD_REQUEST"
+    ],
+    [
+      "s2",
+      {},
+      "DENIED"
+    ],
+    [
+      "s2",
+      {
+        "fact": "F0"
+      },
+      "DENIED"
+    ],
+    [
+      "s3",
+      {
+        "key": "q2",
+        "part": "action"
+      },
+      "DENIED"
+    ],
+    [
+      "s3",
+      {
+        "key": "q6"
+      },
+      "OK"
+    ],
+    [
+      "s3",
+      {
+        "key": "q7",
+        "fact": "F1-withdraw"
+      },
+      "PARTIAL"
+    ],
+    [
+      "s4",
+      {
+        "key": "q2",
+        "part": "action",
+        "fact": "F1-withdraw"
+      },
+      "OK"
+    ],
+    [
+      "s4",
+      {
+        "key": "q1",
+        "part": "prefix",
+        "fact": "F1-withdraw"
+      },
+      "DENIED"
+    ],
+    [
+      "s4",
+      {
+        "key": "q8",
+        "part": "result",
+        "fact": "F1-withdraw"
+      },
+      "DENIED"
+    ],
+    [
+      "s4",
+      {
+        "key": "q9",
+        "part": "global",
+        "fact": "F1-withdraw"
+      },
+      "DENIED"
+    ],
+    [
+      "s5",
+      {
+        "key": "q8",
+        "part": "result",
+        "fact": "F1-withdraw"
+      },
+      "OK"
+    ],
+    [
+      "s5",
+      {
+        "key": "q9",
+        "part": "global",
+        "fact": "F1-withdraw"
+      },
+      "DENIED"
+    ],
+    [
+      "s6",
+      {
+        "key": "q10",
+        "part": "global",
+        "fact": "F1-withdraw"
+      },
+      "OK"
+    ]
+  ],
+  "result": {
+    "code": "OK",
+    "key": "q8",
+    "epoch": 1,
+    "edition": "FG-01/F1",
+    "part": "result",
+    "row": {
+      "subject": "A",
+      "task_root": "FG-01/A/1",
+      "question": "FG-01/A/1/S",
+      "members": [
+        "a9",
+        "a10",
+        "a11",
+        "a12"
+      ],
+      "clock": "game-ms",
+      "after": {
+        "arrived_ms": 1582000,
+        "evidence": [
+          "E08.arrive"
+        ]
+      }
+    },
+    "gaps": []
+  },
+  "global": {
+    "code": "OK",
+    "key": "q9",
+    "epoch": 1,
+    "edition": "FG-01/F1",
+    "part": "global",
+    "row": {
+      "subject": "A",
+      "task_root": "FG-01/A/1",
+      "question": "FG-01/A/1/S",
+      "members": [
+        "a9",
+        "a10",
+        "a11",
+        "a12"
+      ],
+      "clock": "game-ms",
+      "after": {
+        "blocked_ms": 1534000,
+        "confirmed_ms": 1536000,
+        "breach_ms": 1570000,
+        "evidence": [
+          "E07.block",
+          "E07.receipt",
+          "E09.breach"
+        ]
+      }
+    },
+    "gaps": []
+  }
+}

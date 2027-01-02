@@ -1,0 +1,24 @@
+{
+  "prompt":{
+    "scope":"G1/c1",
+    "task":"只在所给四个前缀上比较两种解释。核同路风险先于整队外路实启、守线任务和异类。发出临时假设及反证，列缺证和补取请求。不得推断必然意图、历史首创或效果。",
+    "columns":["alias","task","risk","receipt","open0","ready","outer0","start","openAtStart","whole","outerAtStart"],
+    "unit":"game_ms","cuts":[10000,20000],
+    "rows":[
+      ["p","line","gate",[8000,9000,1],true,true,true,[12000,12000,2],true,true,true],
+      ["q","line","gate",[8300,9400,1],true,true,true,[13000,13000,2],true,true,true],
+      ["r","gather","gate",[8600,9600,1],true,true,true,[19000,19000,2],true,true,true],
+      ["s","line",null,null,true,true,true,[13000,13000,2],true,true,true]
+    ]
+  },
+  "reply":{
+    "mode":"HYPOTHESIS",
+    "name":"风险触发的提前换防",
+    "support":["p","q"],
+    "required":["line","known_risk","open","ready","outer","whole_launch"],
+    "exclude":[["r","other_task"]],
+    "unresolved":[["s","receipt"]],
+    "alternative":"scheduled_rotation",
+    "request":["p:prior_order","q:prior_order","s:receipt"]
+  }
+}

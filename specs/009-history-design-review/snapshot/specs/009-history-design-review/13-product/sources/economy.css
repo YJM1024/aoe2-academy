@@ -1,0 +1,39 @@
+/* 合成教学习题，左右对读与窄屏同序。 */
+.ec-lab{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:10px auto 36px;max-width:1120px;font-size:1rem;line-height:1.65}
+.ec-lab :is(h1,h2,h3,p){margin:0}
+.ec-lab h1{margin-top:5px}
+.ec-lab :is(.ec-group,.ec-source,.ec-side section){display:flex;flex-direction:column;align-items:stretch;gap:12px;min-width:0}
+.ec-lab .ec-group{gap:6px}
+.ec-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid var(--rule);background:var(--surface)}
+.ec-lab :is(.ec-side section,.ec-source){padding:24px}
+.ec-lab .ec-side section+section{border-inline-start:1px solid var(--rule);background:var(--raised)}
+.ec-lab .ec-side section>button:not(.ec-event){align-self:flex-start}
+.ec-lab .ec-answer{font-size:1.2rem;color:var(--active);font-variant-numeric:tabular-nums}
+.ec-lines{display:grid;gap:2px;font-size:1rem}
+.ec-lines>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;padding-block:6px;border-bottom:1px solid var(--rule)}
+.ec-lines dt,.ec-tag{color:var(--muted)}
+.ec-lines dd{text-align:right;margin:0;font-variant-numeric:tabular-nums}
+.ec-interval>div{position:relative;height:12px;background:var(--rule);margin-top:3px}
+.ec-interval i{display:block;background:var(--active);height:100%;position:absolute;top:0}
+.ec-lab button[aria-pressed=true]{background:var(--selected);border-color:var(--active);color:var(--active);font-weight:650}
+.ec-lab button[aria-pressed=true]::before{content:"";display:inline-block;flex:none;width:.45rem;height:.78rem;border:solid currentColor;border-width:0 .14rem .14rem 0;transform:translateY(-1px) rotate(45deg);margin-inline-end:4px}
+.ec-matrix{display:grid;grid-template-columns:minmax(98px,1fr) repeat(5,minmax(0,1fr));font-variant-numeric:tabular-nums}
+.ec-matrix:has(.ec-row>:nth-child(7)){grid-template-columns:minmax(98px,1fr) repeat(5,minmax(0,1fr)) minmax(0,1.8fr)}
+.ec-row{display:grid;grid-template-columns:subgrid;grid-column:1/-1;align-items:center;padding-block:5px;border-bottom:1px solid var(--rule);text-align:center}
+.ec-selected{background:var(--selected)}
+.ec-label{color:var(--muted)}
+.ec-row small{display:none}
+.ec-lab summary{min-height:44px;padding-block:10px}
+.ec-lab details[open] p{margin-block:10px}
+@media(max-width:959px){
+ .ec-matrix,.ec-matrix:has(.ec-row>:nth-child(7)){display:block}
+ .ec-row{grid-template-columns:repeat(auto-fit,minmax(min(116px,100%),1fr));padding:12px 6px;gap:8px}
+ .ec-row small{display:block;color:var(--muted)}
+ .ec-label{display:none}
+ .ec-lab :is(.ec-side section,.ec-source){padding:16px}
+}
+@media(max-width:759px){
+ .ec-side{grid-template-columns:minmax(0,1fr)}
+ .ec-lab .ec-side section+section{border-inline-start:none;border-top:1px solid var(--rule)}
+ .ec-lab{gap:14px}
+}

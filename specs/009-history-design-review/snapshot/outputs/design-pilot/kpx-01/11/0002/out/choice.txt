@@ -1,0 +1,299 @@
+
+ 5A T0 实读 accept_at,arrival,authorized,band,cancelled,capacity,comms_ok,cut,end,enemy,exclusive,expires,fallback_ok,floor,jobs,mode,ours,overlap,partner_floor,personal_floor,press,ready,responses,retreat_cost,retreat_end,signal,spendable,team_floor,transfer
+  实读链 k6.rank←k6.convert,k6.cooperation,k6.joint,k6.situation,mode k6.situation←band,enemy,ours k6.convert←floor,k6.response,press,spendable k6.response←responses k6.cooperation←capacity,jobs,k6.joint,k6.promise,k6.relay,partner_floor,personal_floor,team_floor,transfer k6.promise←accept_at,authorized,cancelled,comms_ok,cut,end,exclusive,expires k6.relay←arrival,end,overlap k6.joint←capacity,jobs k6.fallback←fallback_ok,k6.rank,ready,retreat_cost,retreat_end,signal
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '接力候选，保留独守'),))
+  T1 改 jobs 重算 k6.cooperation,k6.fallback,k6.joint,k6.rank 值变或新增 k6.joint,k6.rank 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), None) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '接力候选，保留独守'),))
+  T2 改 capacity 重算 k6.cooperation,k6.fallback,k6.joint,k6.rank 值变或新增 ∅ 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '接力候选，保留独守'),))
+  T3 改 mode 重算 k6.fallback,k6.rank 值变或新增 k6.fallback,k6.rank 关闭 k6.cooperation,k6.promise,k6.relay 复用 4 全量相同 6
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), '关闭', ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T4 改 mode 重算 k6.fallback,k6.rank 值变或新增 k6.fallback,k6.rank 关闭 k6.cooperation,k6.promise,k6.relay 复用 4 全量相同 6
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), '模式待核', ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T5 改 accept_at 重算 k6.cooperation,k6.fallback,k6.promise,k6.rank 值变或新增 k6.cooperation,k6.fallback,k6.promise,k6.rank 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('有条件', (0, 1000), ((-10, 16), 6), (), ('承诺',)), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T6 改 accept_at 重算 k6.cooperation,k6.fallback,k6.promise,k6.rank 值变或新增 k6.cooperation,k6.fallback,k6.promise,k6.rank 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('有条件', (0, 1000), ((-10, 16), 6), (), ('承诺',)), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T7 改 exclusive 重算 k6.cooperation,k6.fallback,k6.promise,k6.rank 值变或新增 k6.cooperation,k6.fallback,k6.promise,k6.rank 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('排除协作', (0, 1000), ((-10, 16), 6), ('互斥',), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T8 改 expires 重算 k6.cooperation,k6.fallback,k6.promise,k6.rank 值变或新增 k6.cooperation,k6.fallback,k6.promise,k6.rank 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('排除协作', (0, 1000), ((-10, 16), 6), ('失效',), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T9 改 arrival 重算 k6.cooperation,k6.fallback,k6.rank,k6.relay 值变或新增 k6.cooperation,k6.fallback,k6.rank,k6.relay 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('有条件', (-4000, 1000), ((-10, 16), 6), (), ('同步',)), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T10 改 arrival 重算 k6.cooperation,k6.fallback,k6.rank,k6.relay 值变或新增 k6.cooperation,k6.fallback,k6.rank,k6.relay 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('排除协作', (-3000, -1000), ((-10, 16), 6), ('错窗',), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T11 改 personal_floor 重算 k6.cooperation,k6.fallback,k6.rank 值变或新增 k6.cooperation,k6.fallback,k6.rank 关闭 ∅ 复用 6 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('排除协作', (0, 1000), ((-10, 16), 6), ('甲破底线',), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T12 改 cancelled 重算 k6.cooperation,k6.fallback,k6.promise,k6.rank 值变或新增 k6.cooperation,k6.fallback,k6.promise,k6.rank 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('排除协作', (0, 1000), ((-10, 16), 6), ('失效',), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T13 改 comms_ok 重算 k6.cooperation,k6.fallback,k6.promise,k6.rank 值变或新增 k6.cooperation,k6.fallback,k6.promise,k6.rank 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('有条件', (0, 1000), ((-10, 16), 6), (), ('承诺',)), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T14 改 signal 重算 k6.fallback 值变或新增 k6.fallback 关闭 ∅ 复用 8 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('有条件', (0, 1000), ((-10, 16), 6), (), ('承诺',)), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=0, 分侧=(('X11.c', '不依赖接力'),))
+  T15 改 signal 重算 k6.fallback 值变或新增 k6.fallback 关闭 ∅ 复用 8 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('有条件', (0, 1000), ((-10, 16), 6), (), ('承诺',)), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='既定退路已过期', 最晚=26000, 余量=-1, 分侧=(('X11.c', '不依赖接力'),))
+  T16 改 enemy 重算 k6.fallback,k6.rank,k6.recover,k6.situation 值变或新增 k6.fallback,k6.rank,k6.recover,k6.situation 关闭 k6.convert,k6.response 复用 4 全量相同 8
+   k6.rank=('落后', (-5, -3), (('X12.c', 0),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X12.c', '接力候选，保留独守'),))
+  T17 改 enemy 重算 k6.fallback,k6.rank,k6.recover,k6.situation 值变或新增 k6.fallback,k6.rank,k6.recover,k6.situation 关闭 ∅ 复用 6 全量相同 10
+   k6.rank=('相持', (-2, 2), (('X11.c', '锁定'), ('X12.c', 0)), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '接力候选，保留独守'), ('X12.c', '接力候选，保留独守')))
+  T18 改 enemy 重算 k6.fallback,k6.rank,k6.situation 值变或新增 k6.fallback,k6.rank,k6.situation 关闭 k6.convert,k6.response 复用 4 全量相同 7
+   k6.rank=('未知', (1, 4), (('待判', '仅独立退路'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('待判', '不选侧'),))
+  T19 改 responses 重算 k6.convert,k6.fallback,k6.rank,k6.response 值变或新增 k6.convert,k6.fallback,k6.rank,k6.response 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '收缩'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '该侧未过保底或续压条件'),))
+  T20 改 press 重算 k3.netflow,k3.window,k6.convert,k6.fallback,k6.rank,k6.sequence 值变或新增 k3.netflow,k3.window,k6.convert,k6.rank,k6.sequence 关闭 ∅ 复用 6 全量相同 12
+   k6.rank=('领先', (3, 5), (('X11.c', '可续压'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '接力候选，保留独守'),))
+  T21 改 reserve 重算 k6.convert,k6.fallback,k6.rank,k6.sequence 值变或新增 k6.convert,k6.fallback,k6.rank,k6.sequence 关闭 ∅ 复用 8 全量相同 12
+   k6.rank=('领先', (3, 5), (('X11.c', '停压'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '该侧未过保底或续压条件'),))
+  T22 改 flows 重算 k3.netflow,k6.convert,k6.fallback,k6.rank,k6.sequence 值变或新增 k3.netflow,k6.convert,k6.fallback,k6.rank,k6.sequence 关闭 ∅ 复用 7 全量相同 12
+   k6.rank=('领先', (3, 5), (('X11.c', '停压'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '该侧未过保底或续压条件'),))
+  T23 改 flows 重算 k3.netflow,k6.convert,k6.fallback,k6.rank,k6.sequence 值变或新增 k3.netflow,k6.convert,k6.fallback,k6.rank,k6.sequence 关闭 ∅ 复用 7 全量相同 12
+   k6.rank=('领先', (3, 5), (('X11.c', '撤确定续压'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '该侧未过保底或续压条件'),))
+  T24 改 recovery 重算 k3.window,k6.convert,k6.fallback,k6.rank,k6.sequence 值变或新增 k3.window,k6.convert,k6.fallback,k6.rank,k6.sequence 关闭 ∅ 复用 7 全量相同 12
+   k6.rank=('领先', (3, 5), (('X11.c', '撤确定续压'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '该侧未过保底或续压条件'),))
+  T25 改 recovery 重算 k3.window,k6.convert,k6.fallback,k6.rank,k6.sequence 值变或新增 k3.window,k6.convert,k6.fallback,k6.rank,k6.sequence 关闭 ∅ 复用 7 全量相同 12
+   k6.rank=('领先', (3, 5), (('X11.c', '停压'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '该侧未过保底或续压条件'),))
+  T26 改 enemy 重算 k6.fallback,k6.rank,k6.recover,k6.situation 值变或新增 k6.fallback,k6.rank,k6.recover,k6.situation 关闭 k3.netflow,k3.window,k6.convert,k6.response,k6.sequence 复用 4 全量相同 8
+   k6.rank=('落后', (-5, -3), (('X12.c', 0),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X12.c', '接力候选，保留独守'),))
+  T27 改 enemy 重算 k6.fallback,k6.rank,k6.recover,k6.situation 值变或新增 k6.fallback,k6.rank,k6.recover,k6.situation 关闭 ∅ 复用 9 全量相同 13
+   k6.rank=('相持', (-2, 2), (('X11.c', '可续压'), ('X12.c', 0)), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '接力候选，保留独守'), ('X12.c', '接力候选，保留独守')))
+  T28 改 enemy 重算 k6.fallback,k6.rank,k6.situation 值变或新增 k6.fallback,k6.rank,k6.situation 关闭 k3.netflow,k3.window,k6.convert,k6.response,k6.sequence 复用 4 全量相同 7
+   k6.rank=('未知', (1, 4), (('待判', '仅独立退路'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('待判', '不选侧'),))
+  T29 改 accept_at 重算 k6.cooperation,k6.fallback,k6.promise,k6.rank 值变或新增 ∅ 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '接力候选，保留独守'),))
+  T30 改 expires 重算 k6.cooperation,k6.fallback,k6.promise,k6.rank 值变或新增 ∅ 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '接力候选，保留独守'),))
+  T31 改 arrival 重算 k6.cooperation,k6.fallback,k6.rank,k6.relay 值变或新增 k6.cooperation,k6.rank,k6.relay 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 0), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '接力候选，保留独守'),))
+  T32 改 responses 重算 k6.convert,k6.fallback,k6.rank,k6.response 值变或新增 k6.response 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '接力候选，保留独守'),))
+  T33 改 retreat_cost 重算 k6.fallback 值变或新增 k6.fallback 关闭 ∅ 复用 8 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=20000, 余量=0, 分侧=(('X11.c', '接力候选，保留独守'),))
+  T34 改 retreat_cost 重算 k6.fallback 值变或新增 k6.fallback 关闭 ∅ 复用 8 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='既定退路已过期', 最晚=19999, 余量=-1, 分侧=(('X11.c', '不承诺接力，另核退路'),))
+  T35 改 retreat_cost 重算 k6.fallback 值变或新增 k6.fallback 关闭 ∅ 复用 8 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守待核', 最晚=None, 余量=None, 分侧=(('X11.c', '不承诺接力，另核退路'),))
+  T36 改 ready 重算 k6.fallback 值变或新增 k6.fallback 关闭 ∅ 复用 8 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='既定退路已过期', 最晚=26000, 余量=-1, 分侧=(('X11.c', '不承诺接力，另核退路'),))
+  T37 改 signal 重算 k6.fallback 值变或新增 k6.fallback 关闭 ∅ 复用 8 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=0, 分侧=(('X11.c', '接力候选，保留独守'),))
+  T38 改 signal 重算 k6.fallback 值变或新增 k6.fallback 关闭 ∅ 复用 8 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='既定退路已过期', 最晚=26000, 余量=-1, 分侧=(('X11.c', '不承诺接力，另核退路'),))
+  T39 改 signal 重算 k6.fallback 值变或新增 k6.fallback 关闭 ∅ 复用 8 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守待核', 最晚=26000, 余量=None, 分侧=(('X11.c', '不承诺接力，另核退路'),))
+  T40 改 ready 重算 k6.fallback 值变或新增 k6.fallback 关闭 ∅ 复用 8 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守待核', 最晚=26000, 余量=None, 分侧=(('X11.c', '不承诺接力，另核退路'),))
+  T41 改 retreat_end 重算 k6.fallback 值变或新增 k6.fallback 关闭 ∅ 复用 8 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守待核', 最晚=None, 余量=None, 分侧=(('X11.c', '不承诺接力，另核退路'),))
+  T42 改 fallback_ok 重算 k6.fallback 值变或新增 k6.fallback 关闭 ∅ 复用 8 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='无可用独守案', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不承诺接力，另核退路'),))
+  T43 改 fallback_ok 重算 k6.fallback 值变或新增 k6.fallback 关闭 ∅ 复用 8 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守待核', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不承诺接力，另核退路'),))
+  T44 改 retreat_end 重算 k6.fallback 值变或新增 k6.fallback 关闭 ∅ 复用 8 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=20000, 余量=0, 分侧=(('X11.c', '接力候选，保留独守'),))
+  T45 改 retreat_cost 重算 k6.fallback 值变或新增 k6.fallback 关闭 ∅ 复用 8 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '接力候选，保留独守'),))
+  T46 改 arrival 重算 k6.cooperation,k6.fallback,k6.rank,k6.relay 值变或新增 k6.cooperation,k6.fallback,k6.rank,k6.relay 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('排除协作', (-3000, -1000), ((-10, 16), 6), ('错窗',), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='既定退路已过期', 最晚=19999, 余量=-1, 分侧=(('X11.c', '不依赖接力'),))
+  T47 改 signal 重算 k6.fallback 值变或新增 k6.fallback 关闭 ∅ 复用 8 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='既定退路已过期', 最晚=19999, 余量=None, 分侧=(('X11.c', '不承诺接力，另核退路'),))
+  T48 改 partner_floor 重算 k6.cooperation,k6.fallback,k6.rank 值变或新增 k6.cooperation,k6.fallback,k6.rank 关闭 ∅ 复用 6 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('排除协作', (0, 1000), ((-10, 16), 6), ('乙破底线',), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T49 改 team_floor 重算 k6.cooperation,k6.fallback,k6.rank 值变或新增 k6.cooperation,k6.fallback,k6.rank 关闭 ∅ 复用 6 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('排除协作', (0, 1000), ((-10, 16), 6), ('全队破底线',), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T50 改 team_floor 重算 k6.cooperation,k6.fallback,k6.rank 值变或新增 ∅ 关闭 ∅ 复用 6 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '接力候选，保留独守'),))
+  T51 改 transfer 重算 k6.cooperation,k6.fallback,k6.rank 值变或新增 k6.cooperation,k6.fallback,k6.rank 关闭 ∅ 复用 6 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('有条件', (0, 1000), ((-10, None), None), (), ('乙账或底线', '全队账或底线')), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T52 改 transfer 重算 k6.cooperation,k6.fallback,k6.rank 值变或新增 k6.cooperation,k6.fallback,k6.rank 关闭 ∅ 复用 6 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('排除协作', (0, 1000), ((-11, None), None), ('甲破底线',), ('乙账或底线', '全队账或底线')), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T53 改 personal_floor 重算 k6.cooperation,k6.fallback,k6.rank 值变或新增 k6.cooperation,k6.fallback,k6.rank 关闭 ∅ 复用 6 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('有条件', (0, 1000), ((-10, 16), 6), (), ('甲账或底线',)), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T54 改 authorized 重算 k6.cooperation,k6.fallback,k6.promise,k6.rank 值变或新增 k6.cooperation,k6.fallback,k6.promise,k6.rank 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('排除协作', (0, 1000), ((-10, 16), 6), ('失效',), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T55 改 expires 重算 k6.cooperation,k6.fallback,k6.promise,k6.rank 值变或新增 k6.cooperation,k6.fallback,k6.promise,k6.rank 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('有条件', (0, 1000), ((-10, 16), 6), (), ('承诺',)), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T56 改 arrival 重算 k6.cooperation,k6.fallback,k6.rank,k6.relay 值变或新增 k6.cooperation,k6.fallback,k6.rank,k6.relay 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('有条件', (None, 1000), ((-10, 16), 6), (), ('同步',)), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T57 改 arrival 重算 k6.cooperation,k6.fallback,k6.rank,k6.relay 值变或新增 k6.cooperation,k6.fallback,k6.rank,k6.relay 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('排除协作', (None, -1000), ((-10, 16), 6), ('错窗',), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T58 改 capacity 重算 k6.cooperation,k6.fallback,k6.joint,k6.rank 值变或新增 k6.cooperation,k6.fallback,k6.joint,k6.rank 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('排除协作', (0, 1000), ((-10, 16), 6), ('单派不足',), ()), ((20000, 28000), ((('西',), 1),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T59 改 capacity 重算 k6.cooperation,k6.fallback,k6.joint,k6.rank 值变或新增 k6.cooperation,k6.fallback,k6.joint,k6.rank 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('有条件', (0, 1000), ((-10, 16), 6), (), ('单派占用',)), '待核') k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T60 改 arrival 重算 k6.cooperation,k6.fallback,k6.rank,k6.relay 值变或新增 k6.cooperation,k6.fallback,k6.rank,k6.relay 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('有条件', (None, None), ((-10, 16), 6), (), ('同步',)), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T61 改 floor 重算 k6.convert,k6.fallback,k6.rank 值变或新增 k6.convert,k6.fallback,k6.rank 关闭 ∅ 复用 6 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '收缩'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '该侧未过保底或续压条件'),))
+  T62 改 responses 重算 k6.convert,k6.fallback,k6.rank,k6.response 值变或新增 k6.convert,k6.fallback,k6.rank,k6.response 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '保底待核'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '该侧未过保底或续压条件'),))
+  T63 改 reserve 重算 k6.convert,k6.fallback,k6.rank,k6.sequence 值变或新增 k6.convert,k6.fallback,k6.rank,k6.sequence 关闭 ∅ 复用 8 全量相同 12
+   k6.rank=('领先', (3, 5), (('X11.c', '停压'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '该侧未过保底或续压条件'),))
+  T64 改 reserve 重算 k6.convert,k6.fallback,k6.rank,k6.sequence 值变或新增 k6.convert,k6.fallback,k6.rank,k6.sequence 关闭 ∅ 复用 8 全量相同 12
+   k6.rank=('领先', (3, 5), (('X11.c', '撤确定续压'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '该侧未过保底或续压条件'),))
+  T65 改 flows 重算 k3.netflow,k6.convert,k6.fallback,k6.rank,k6.sequence 值变或新增 k3.netflow,k6.convert,k6.fallback,k6.rank,k6.sequence 关闭 ∅ 复用 7 全量相同 12
+   k6.rank=('领先', (3, 5), (('X11.c', '停压'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '该侧未过保底或续压条件'),))
+  T66 改 recovery 重算 k3.window,k6.convert,k6.fallback,k6.rank,k6.sequence 值变或新增 k3.window,k6.convert,k6.fallback,k6.rank,k6.sequence 关闭 ∅ 复用 7 全量相同 12
+   k6.rank=('领先', (3, 5), (('X11.c', '撤确定续压'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '该侧未过保底或续压条件'),))
+  T67 改 enemy 重算 k6.fallback,k6.rank,k6.situation 值变或新增 k6.fallback,k6.rank,k6.situation 关闭 k6.convert,k6.response 复用 4 全量相同 7
+   k6.rank=('未知', None, (('待判', '仅独立退路'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('待判', '不选侧'),))
+  T68 改 enemy 重算 k6.fallback,k6.rank,k6.recover,k6.situation 值变或新增 k6.fallback,k6.rank,k6.recover,k6.situation 关闭 ∅ 复用 6 全量相同 10
+   k6.rank=('相持', (-2, 2), (('X11.c', '锁定'), ('X12.c', 0)), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '接力候选，保留独守'), ('X12.c', '接力候选，保留独守')))
+  T69 改 repair 重算 k6.fallback,k6.rank,k6.recover 值变或新增 k6.fallback,k6.rank,k6.recover 关闭 ∅ 复用 7 全量相同 10
+   k6.rank=('相持', (-2, 2), (('X11.c', '锁定'), ('X12.c', 3)), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '接力候选，保留独守'), ('X12.c', '该侧未过保底或续压条件')))
+  T70 改 floor 重算 k6.convert,k6.fallback,k6.rank 值变或新增 k6.convert,k6.fallback,k6.rank 关闭 ∅ 复用 7 全量相同 10
+   k6.rank=('相持', (-2, 2), (('X11.c', '收缩'), ('X12.c', 0)), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '该侧未过保底或续压条件'), ('X12.c', '接力候选，保留独守')))
+  T71 改 retreat_cost 重算 k6.fallback 值变或新增 k6.fallback 关闭 ∅ 复用 9 全量相同 10
+   k6.rank=('相持', (-2, 2), (('X11.c', '锁定'), ('X12.c', 0)), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='既定退路已过期', 最晚=19999, 余量=-1, 分侧=(('X11.c', '不承诺接力，另核退路'), ('X12.c', '不承诺接力，另核退路')))
+  T72 改 repair 重算 k6.fallback,k6.rank,k6.recover 值变或新增 k6.fallback,k6.rank,k6.recover 关闭 ∅ 复用 7 全量相同 10
+   k6.rank=('相持', (-2, 2), (('X11.c', '锁定'), ('X12.c', None)), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '接力候选，保留独守'), ('X12.c', '该侧未过保底或续压条件')))
+  T73 改 capacity 重算 k6.cooperation,k6.fallback,k6.joint,k6.rank 值变或新增 k6.cooperation,k6.fallback,k6.joint,k6.rank 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('排除协作', (0, 1000), ((-10, 16), 6), ('单派不足',), ()), ((20000, 28000), ((('西',), 1),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T74 改 jobs 重算 k6.cooperation,k6.fallback,k6.joint,k6.rank 值变或新增 ∅ 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('排除协作', (0, 1000), ((-10, 16), 6), ('单派不足',), ()), ((20000, 28000), ((('西',), 1),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T75 改 jobs 重算 k6.cooperation,k6.fallback,k6.joint,k6.rank 值变或新增 ∅ 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '接力候选，保留独守'),))
+  T76 改 jobs 重算 k6.cooperation,k6.fallback,k6.joint,k6.rank 值变或新增 k6.cooperation,k6.fallback,k6.joint,k6.rank 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东',), 1),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '接力候选，保留独守'),))
+  T77 改 jobs 重算 k6.cooperation,k6.fallback,k6.joint,k6.rank 值变或新增 k6.cooperation,k6.fallback,k6.joint,k6.rank 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东',), 1),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '接力候选，保留独守'),))
+  T78 改 jobs 重算 k6.cooperation,k6.fallback,k6.joint,k6.rank 值变或新增 k6.joint,k6.rank 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('排除协作', (0, 1000), ((-10, 16), 6), ('单派不足',), ()), ((28000, 31999), ((('东',), 1),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T79 改 jobs 重算 k6.cooperation,k6.fallback,k6.joint,k6.rank 值变或新增 k6.joint,k6.rank 关闭 ∅ 复用 5 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('排除协作', (0, 1000), ((-10, 16), 6), ('单派不足',), ()), ((18000, 19000), ((('东',), 1),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '不依赖接力'),))
+  T80 改 press 重算 k6.convert,k6.fallback,k6.rank 值变或新增 k6.convert,k6.fallback,k6.rank 关闭 ∅ 复用 9 全量相同 12
+   k6.rank=('领先', (3, 5), (('X11.c', ('方案待核', ('锁定方案', '锁定'), ('续压方案', '停压'))),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '先核是否续压，仅列条件支路'),))
+  T81 改 press 重算 k3.netflow,k3.window,k6.convert,k6.fallback,k6.rank,k6.sequence 值变或新增 k3.netflow,k3.window,k6.convert,k6.fallback,k6.rank,k6.sequence 关闭 ∅ 复用 6 全量相同 12
+   k6.rank=('领先', (3, 5), (('X11.c', ('方案待核', ('锁定方案', '锁定'), ('续压方案', '可续压'))),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '先核是否续压，仅列条件支路'),))
+  T82 改 press 重算 k6.convert,k6.fallback,k6.rank 值变或新增 k6.convert,k6.fallback,k6.rank 关闭 ∅ 复用 9 全量相同 12
+   k6.rank=('领先', (3, 5), (('X11.c', ('方案待核', ('锁定方案', '锁定'), ('续压方案', '撤确定续压'))),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '先核是否续压，仅列条件支路'),))
+  T83 改 press 重算 k6.convert,k6.fallback,k6.rank 值变或新增 k6.convert,k6.fallback,k6.rank 关闭 ∅ 复用 9 全量相同 12
+   k6.rank=('领先', (3, 5), (('X11.c', '停压'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '该侧未过保底或续压条件'),))
+  T84 改 press 重算 k6.convert,k6.fallback,k6.rank 值变或新增 k6.convert,k6.fallback,k6.rank 关闭 k3.netflow,k3.window,k6.sequence 复用 6 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '锁定'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '接力候选，保留独守'),))
+  T85 改 enemy 重算 k6.fallback,k6.rank,k6.recover,k6.situation 值变或新增 k6.fallback,k6.rank,k6.recover,k6.situation 关闭 k3.netflow,k3.window,k6.convert,k6.response,k6.sequence 复用 4 全量相同 8
+   k6.rank=('落后', (-5, -3), (('X12.c', 0),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X12.c', '接力候选，保留独守'),))
+  T86 改 flows 重算 k3.netflow,k6.convert,k6.fallback,k6.rank,k6.sequence 值变或新增 k3.netflow,k6.convert,k6.rank,k6.sequence 关闭 ∅ 复用 7 全量相同 12
+   k6.rank=('领先', (3, 5), (('X11.c', ('方案待核', ('锁定方案', '锁定'), ('续压方案', '可续压'))),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '先核是否续压，仅列条件支路'),))
+  T87 改 floor 重算 k6.convert,k6.fallback,k6.rank 值变或新增 k6.convert,k6.fallback,k6.rank 关闭 k3.netflow,k3.window,k6.sequence 复用 6 全量相同 9
+   k6.rank=('领先', (3, 5), (('X11.c', '收缩'),), ('可协作', (0, 1000), ((-10, 16), 6), (), ()), ((28000, 32000), ((('东', '西'), 4),))) k6.fallback=Exit(退路='独守', 最晚=26000, 余量=6000, 分侧=(('X11.c', '该侧未过保底或续压条件'),))
+  接力承诺交叉复核 216 组，按保底、已确认、信号和释放两条完成期限独立判定
+
+ 5B P02 P02-0 实读 capacity,gold_idle,jobs,shelter
+  实读链 k6.rank←k6.cooperation,k6.joint k6.joint←capacity,jobs k6.cooperation←gold_idle,shelter
+   k6.rank=('右', (0, 20), (0, 80))
+  P02-1 改 shelter 重算 k6.cooperation,k6.rank 值变或新增 k6.cooperation,k6.rank 关闭 ∅ 复用 1 全量相同 3
+   k6.rank=('左', (3, 0), (0, 80))
+  P02-2 改 shelter 重算 k6.cooperation,k6.rank 值变或新增 k6.cooperation,k6.rank 关闭 ∅ 复用 1 全量相同 3
+   k6.rank=须补可达或避险条件
+  P02-3 改 gold_idle 重算 k6.cooperation,k6.rank 值变或新增 k6.cooperation,k6.rank 关闭 ∅ 复用 1 全量相同 3
+   k6.rank=('两案并列', (0, 20), (0, 20))
+  P02-4 改 capacity 重算 k6.joint,k6.rank 值变或新增 k6.joint,k6.rank 关闭 ∅ 复用 1 全量相同 3
+   k6.rank=单派也超额，撤排序
+  P02-5 改 capacity 重算 k6.joint,k6.rank 值变或新增 k6.joint,k6.rank 关闭 ∅ 复用 1 全量相同 3
+   k6.rank=须补可达或避险条件
+  P02-6 改 gold_idle 重算 k6.cooperation,k6.rank 值变或新增 k6.cooperation,k6.rank 关闭 ∅ 复用 1 全量相同 3
+   k6.rank=须补可达或避险条件
+  P02-7 改 gold_idle 重算 k6.cooperation,k6.rank 值变或新增 k6.cooperation,k6.rank 关闭 ∅ 复用 1 全量相同 3
+   k6.rank=('左', (0, 20), (0, 16))
+
+ 5C P04 P04-0 实读 relic_rule
+  实读链 k6.routes←k0.rule k0.rule←k0.trigger k0.trigger←relic_rule k6.rank←k6.routes
+   k6.routes=('关闭', None) k6.rank=不以倒计时换兵，经济另核
+  P04-1 改 relic_rule 重算 k0.rule,k0.trigger,k6.rank,k6.routes 值变或新增 k0.rule,k0.trigger,k6.rank,k6.routes 关闭 ∅ 复用 0 全量相同 4
+   k6.routes=('运输中', None) k6.rank=仅条件截击
+  P04-2 改 all_stored 重算 k0.rule,k0.trigger,k6.rank,k6.routes 值变或新增 k0.rule,k0.trigger,k6.rank,k6.routes 关闭 ∅ 复用 0 全量相同 4
+   k6.routes=('启动', 69000) k6.rank=('运输截击已过，改查破门', -11000)
+  P04-3 改 relic_rule 重算 k0.rule,k0.trigger,k6.rank,k6.routes 值变或新增 k0.rule,k0.trigger,k6.rank,k6.routes 关闭 ∅ 复用 0 全量相同 4
+   k6.routes=('规则待核', None) k6.rank=条件分支，补设置或入藏证据
+  P04-4 改 all_stored 重算 k0.rule,k0.trigger,k6.rank,k6.routes 值变或新增 k0.rule,k0.trigger,k6.rank,k6.routes 关闭 ∅ 复用 0 全量相同 4
+   k6.routes=('入藏待核', None) k6.rank=条件分支，补设置或入藏证据
+  P04-5 改 hit 重算 k6.rank 值变或新增 k6.rank 关闭 ∅ 复用 3 全量相同 4
+   k6.routes=('运输中', None) k6.rank=来不及，核替代路线
+  P04-6 改 breach 重算 k6.rank 值变或新增 k6.rank 关闭 ∅ 复用 3 全量相同 4
+   k6.routes=('运输中', None) k6.rank=有独立破门路线，保留轻骑
+  P04-7 改 stops_loss 重算 k6.rank 值变或新增 k6.rank 关闭 ∅ 复用 3 全量相同 4
+   k6.routes=('运输中', None) k6.rank=无保胜依据
+  P04-8 改 stops_loss 重算 k6.rank 值变或新增 k6.rank 关闭 ∅ 复用 3 全量相同 4
+   k6.routes=('运输中', None) k6.rank=截击效果待核
+  P04-9 改 breach 重算 k6.rank 值变或新增 k6.rank 关闭 ∅ 复用 3 全量相同 4
+   k6.routes=('运输中', None) k6.rank=时限或替代路线待核
+
+ 6A R03 R03-0 实读 appearances,drafts
+  实读链 k0.pool←drafts k6.series←appearances,k0.pool
+   k0.pool=(True, True, True, True, True) k6.series=(2, 5, '2/5', '禁选次序未定')
+  R03-1 改 drafts 重算 k0.pool,k6.series 值变或新增 k0.pool,k6.series 关闭 ∅ 复用 0 全量相同 2
+   k0.pool=(True, True, False, False, False) k6.series=(2, 2, '1', '禁选次序未定')
+  R03-2 改 drafts 重算 k0.pool,k6.series 值变或新增 k0.pool,k6.series 关闭 ∅ 复用 0 全量相同 2
+   k0.pool=(None, None, None, None, None) k6.series=(2, '仅登场，禁选待核')
+  R03-3 改 drafts 重算 k0.pool,k6.series 值变或新增 ∅ 关闭 ∅ 复用 0 全量相同 2
+   k0.pool=(True, True, True, True, True) k6.series=(2, 5, '2/5', '禁选次序未定')
+  R03-4 改 drafts 重算 k0.pool,k6.series 值变或新增 k0.pool,k6.series 关闭 ∅ 复用 0 全量相同 2
+   k0.pool=(False, True, True, True, True) k6.series=记录冲突
+  R03-5 改 drafts 重算 k0.pool,k6.series 值变或新增 k0.pool,k6.series 关闭 ∅ 复用 0 全量相同 2
+   k0.pool=(True, True, True, False, False) k6.series=(2, 3, '2/3', '禁选次序未定')
+  R03-6 改 drafts 重算 k0.pool,k6.series 值变或新增 k0.pool,k6.series 关闭 ∅ 复用 0 全量相同 2
+   k0.pool=(True, True, True, True) k6.series=局位或登场待核
+
+ 6B S0 实读 chosen,grant,hard_pass,manual,matches,options,required_generation,stated
+  实读链 新投影←X24.a,X24.b,matches X24.b←k7.concordance,k7.position,k7.preference,manual,matches k7.preference←chosen,k7.free k7.free←options k7.position←grant,required_generation,stated k7.concordance←chosen,k7.free,k7.practice k7.practice←k7.position X24.a←hard_pass
+   新投影=('本局可行项', None, (3, 1, 1, '3/4', ('3/5', '4/5')), ('S@1', '守'), (1, 4, ('A', 'B', 'C')), ('攻', '守'))
+  S1 改 matches 重算 X24.b,新投影 值变或新增 X24.b,新投影 关闭 X24.a,k7.concordance,k7.free,k7.practice,k7.preference 复用 1 全量相同 3
+   新投影=仅原述可读
+  S2 改 options 重算 X24.b,k7.concordance,k7.free,k7.preference,新投影 值变或新增 X24.b,k7.concordance,k7.free,k7.preference,新投影 关闭 ∅ 复用 3 全量相同 8
+   新投影=('本局可行项', None, (0, 0, 0, None, None), ('S@1', '守'), None, ('攻', '守'))
+  S3 改 chosen 重算 X24.b,k7.concordance,k7.preference,新投影 值变或新增 X24.b,k7.concordance,k7.preference,新投影 关闭 ∅ 复用 4 全量相同 8
+   新投影=('本局可行项', None, (0, 0, 5, None, ('0', '1')), ('S@1', '守'), None, ('攻', '守'))
+  S4 改 required_generation 重算 X24.b,k7.position,新投影 值变或新增 X24.b,k7.position,新投影 关闭 k7.concordance,k7.practice 复用 3 全量相同 6
+   新投影=('本局可行项', None, (3, 1, 1, '3/4', ('3/5', '4/5')), None, None, ('攻', '守'))
+  S4 禁用闭包 X24.b,k7.concordance,k7.position,k7.practice,新投影 新投影仅重绑独立行为，旧代次回执不可用
+  S5 改 manual 重算 X24.b,新投影 值变或新增 X24.b,新投影 关闭 ∅ 复用 4 全量相同 6
+   新投影=('本局手选', '练习进攻', (3, 1, 1, '3/4', ('3/5', '4/5')), None, None, '可练进攻')
+  S6 改 required_generation 重算 X24.b,k7.position,新投影 值变或新增 X24.b,k7.position,新投影 关闭 ∅ 复用 0 全量相同 3
+   新投影=暂不可用
+  S7 改 stated 重算 X24.b,k7.position,新投影 值变或新增 X24.b,k7.position,新投影 关闭 k7.concordance,k7.practice 复用 3 全量相同 6
+   新投影=('本局可行项', None, (3, 1, 1, '3/4', ('3/5', '4/5')), None, None, ('攻', '守'))
+  S8 改 stated 重算 X24.b,k7.concordance,k7.position,k7.practice,新投影 值变或新增 X24.b,k7.concordance,k7.position,k7.practice,新投影 关闭 ∅ 复用 3 全量相同 8
+   新投影=('本局可行项', None, (3, 1, 1, '3/4', ('3/5', '4/5')), ('S@2', '攻'), (3, 4, ('D',)), ('攻', '守'))
+  S9 改 chosen 重算 X24.b,k7.concordance,k7.preference,新投影 值变或新增 X24.b,k7.concordance,k7.preference,新投影 关闭 ∅ 复用 4 全量相同 8
+   新投影=('本局可行项', None, (2, 2, 1, '1/2', ('2/5', '3/5')), ('S@1', '守'), (2, 4, ('B', 'C')), ('攻', '守'))
+  S10 改 matches 重算 X24.b,新投影 值变或新增 X24.b,新投影 关闭 X24.a,k7.free,k7.preference 复用 1 全量相同 3
+   新投影=暂不可用
+  S11 改 hard_pass 重算 X24.a,新投影 值变或新增 X24.a,新投影 关闭 ∅ 复用 4 全量相同 6
+   新投影=('本局手选', '练习进攻', (3, 1, 1, '3/4', ('3/5', '4/5')), None, None, ('守',))
+  S12 改 chosen 重算 X24.b,k7.concordance,k7.preference,新投影 值变或新增 ∅ 关闭 ∅ 复用 4 全量相同 8
+   新投影=('本局可行项', None, (3, 1, 1, '3/4', ('3/5', '4/5')), ('S@1', '守'), (1, 4, ('A', 'B', 'C')), ('攻', '守'))
+  S13 改 grant 重算 X24.b,k7.position,新投影 值变或新增 X24.b,k7.position,新投影 关闭 k7.concordance,k7.practice 复用 3 全量相同 6
+   新投影=('本局可行项', None, (3, 1, 1, '3/4', ('3/5', '4/5')), None, None, ('攻', '守'))
+  S14 改 required_generation 重算 ∅ 值变或新增 ∅ 关闭 ∅ 复用 6 全量相同 6
+   新投影=('本局可行项', None, (3, 1, 1, '3/4', ('3/5', '4/5')), None, None, ('攻', '守'))
+
+ 6B 复选 U0 实读 trials
+  实读链 k7.tradeoff←trials
+   k7.tradeoff=(2, 3)
+  U1 改 trials 重算 k7.tradeoff 值变或新增 k7.tradeoff 关闭 ∅ 复用 0 全量相同 1
+   k7.tradeoff=需补反序复测
+  U2 改 trials 重算 k7.tradeoff 值变或新增 k7.tradeoff 关闭 ∅ 复用 0 全量相同 1
+   k7.tradeoff=风险同时改变
+  U3 改 trials 重算 k7.tradeoff 值变或新增 k7.tradeoff 关闭 ∅ 复用 0 全量相同 1
+   k7.tradeoff=无单一反转界
+  U4 改 trials 重算 k7.tradeoff 值变或新增 k7.tradeoff 关闭 ∅ 复用 0 全量相同 1
+   k7.tradeoff=答卷冲突
+  U5 改 trials 重算 k7.tradeoff 值变或新增 k7.tradeoff 关闭 ∅ 复用 0 全量相同 1
+   k7.tradeoff=需补有效答卷
+
+ 6C E04 E04-0 实读 cut,grant,observed,required_generation,signal_at,stated
+  实读链 战报←k3.diagnosis,k7.position,observed k3.diagnosis←k3.visible k3.visible←cut,signal_at k7.position←grant,required_generation,stated
+   战报=(('撤村', '击杀追兵'), ('预设诱敌', '临机反打'), ('I@1', '赛后自称预设诱敌'), '事前意图未证')
+  E04-1 改 stated 重算 k7.position,战报 值变或新增 k7.position,战报 关闭 ∅ 复用 2 全量相同 4
+   战报=(('撤村', '击杀追兵'), ('预设诱敌', '临机反打'), ('I@2', '赛后自称漏看后反打'), '事前意图未证')
+  E04-2 改 required_generation 重算 k7.position,战报 值变或新增 k7.position,战报 关闭 ∅ 复用 2 全量相同 4
+   战报=(('撤村', '击杀追兵'), ('预设诱敌', '临机反打'), None, '事前意图未证')
+  E04-3 改 observed 重算 战报 值变或新增 战报 关闭 ∅ 复用 3 全量相同 4
+   战报=(('撤村',), ('预设诱敌', '临机反打'), ('I@1', '赛后自称预设诱敌'), '事前意图未证')
+  E04-4 改 signal_at 重算 k3.diagnosis,k3.visible,战报 值变或新增 k3.diagnosis,k3.visible,战报 关闭 ∅ 复用 1 全量相同 4
+   战报=(('撤村', '击杀追兵'), ('证据不足',), ('I@1', '赛后自称预设诱敌'), '事前意图未证')
+  E04-5 改 signal_at 重算 k3.diagnosis,k3.visible,战报 值变或新增 k3.diagnosis,k3.visible,战报 关闭 ∅ 复用 1 全量相同 4
+   战报=(('撤村', '击杀追兵'), ('证据不足',), ('I@1', '赛后自称预设诱敌'), '事前意图未证')
+
+实际触及 26 个 C6 分项 k0.pool,k0.rule,k0.trigger,k3.diagnosis,k3.netflow,k3.visible,k3.window,k6.convert,k6.cooperation,k6.fallback,k6.joint,k6.promise,k6.rank,k6.recover,k6.relay,k6.response,k6.routes,k6.sequence,k6.series,k6.situation,k7.concordance,k7.free,k7.position,k7.practice,k7.preference,k7.tradeoff
+局部对照全量 133 次，逐键值、启用集合与实读边均相同，合计 1002 个全量分项

@@ -1,0 +1,48 @@
+/* 009 · 报告正文按原序排列。窄屏在选中句旁内联查证。 */
+.mr-tower,.mr-grid,.mr-paper{display:grid;grid-template-columns:minmax(210px,21%) minmax(0,1fr);gap:var(--gap);align-items:start;margin-block:18px;min-width:0}
+.mr-tower{grid-template-columns:minmax(240px,24%) minmax(0,52rem)}
+.mr-paper{grid-template-columns:minmax(0,1fr) minmax(20rem,36%);margin:0}
+.mr-nav,.mr-options,.mr-sources,.mr-fields,.mr-body{min-width:0;display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
+.mr-nav{gap:6px}
+.mr-nav .bar{margin-bottom:12px}
+.mr-reading,.mr-topic,.mr-example,.mr-evidence,.mr-book,.mr-dossier{min-width:0;overflow-wrap:anywhere}
+.mr-reading,.mr-topic,.mr-example{border-top:2px solid var(--active);background:var(--surface);padding:clamp(12px,1.6vw,26px)}
+.mr-reading{gap:12px}
+.mr-origin,.mr-reason{border-left:3px solid var(--active);padding-left:12px}
+.mr-dossier,.mr-evidence{margin-block:16px}
+.mr-dossier .mr-value,.mr-example h2{font-size:clamp(1.18rem,2vw,1.62rem)}
+.mr-fields button,.mr-options button,.mr-sources button,.mr-sentence{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;text-align:start;padding:9px 12px;min-height:44px}
+.mr-fields small,.mr-options small,.mr-sources small,.mr-sentence small{color:var(--muted);font-variant-numeric:tabular-nums}
+.mr-body{padding:clamp(14px,1.8vw,32px);gap:2px;background:var(--surface)}
+.mr-body .mr-sentence{font-size:1rem;line-height:1.8;box-shadow:none;border:0;border-left:3px solid transparent;border-bottom:1px solid var(--rule);border-radius:0;padding-block:14px}
+.mr-body .mr-sentence[aria-pressed=true]{border-left-color:var(--active);background:var(--selected);color:var(--active)}
+.mr-body .mr-sentence[aria-pressed=true] small::after{content:' · 当前句';color:var(--active);font-weight:650}
+.mr-pair{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-block:1px solid var(--rule);padding:12px 0}
+.mr-gap{padding:12px 0}
+.mr-example .m-band{font-size:1.16rem}
+.mr-topic p,.mr-reading p,.mr-book p,.mr-origin,.mr-example p{margin-block:0}
+@media(min-width:1200px){
+ .mr-reading,.mr-nav{position:sticky;top:calc(var(--top-clear) + 12px);max-height:calc(100dvh - var(--top-clear) - var(--bottom-clear) - 36px);overflow:auto;scroll-padding:8px}
+ .mr-reading:focus-within,.mr-nav:focus-within{outline-offset:4px}
+}
+@media(max-width:1199px){
+ .mr-paper{grid-template-columns:minmax(0,1fr);gap:0}
+ .mr-body{display:contents}
+ .mr-body>*{background:var(--surface);color:var(--ink)}
+ .mr-body>h2,.mr-body>.m-note{padding:12px;margin:0}
+ .mr-reading{grid-row:var(--mr-row);border-bottom:2px solid var(--active)}
+}
+@media(max-width:959px){
+ .mr-grid,.mr-tower{grid-template-columns:minmax(0,1fr)}
+ .mr-nav.m-directory,.mr-nav>.m-directory{grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:3px}
+ .mr-nav.m-directory button,.mr-nav>.m-directory button{padding:7px 4px;gap:6px}
+ .mr-nav .bar{margin-bottom:2px}
+}
+@media(max-width:480px){
+ .mr-nav.m-directory,.mr-nav>.m-directory{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mr-nav.m-directory button,.mr-nav>.m-directory button{font-size:.875rem}
+}
+.mr-quote,.mr-context,.mr-citation{display:block}
+.mr-context{margin-top:4px;font-size:.88rem;color:var(--muted)}
+.mr-citation{margin-top:3px;line-height:1.65}
+.mr-citation b{font-weight:750;text-decoration:underline;text-underline-offset:.25em}
